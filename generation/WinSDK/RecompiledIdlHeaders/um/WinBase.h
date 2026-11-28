@@ -3258,6 +3258,7 @@ IsTextUnicode(
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
 #if(_WIN32_WINNT >= 0x0400)
+_Win32_SetLastError_
 WINBASEAPI
 DWORD
 WINAPI
@@ -8536,6 +8537,7 @@ RegisterWaitForSingleObject(
     _Win32_AssociatedEnum_(WORKER_THREAD_FLAGS) _In_        ULONG dwFlags
     );
 
+_Win32_SetLastError_
 WINBASEAPI
 _Must_inspect_result_
 BOOL

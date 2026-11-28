@@ -386,6 +386,7 @@ ReleaseMutex(
     );
 
 _Win32_PreserveResult_
+_Win32_SetLastError_
 WINBASEAPI
 DWORD
 WINAPI
@@ -404,6 +405,7 @@ SleepEx(
     );
 
 _Win32_PreserveResult_
+_Win32_SetLastError_
 WINBASEAPI
 DWORD
 WINAPI
@@ -414,6 +416,7 @@ WaitForSingleObjectEx(
     );
 
 _Win32_PreserveResult_
+_Win32_SetLastError_
 WINBASEAPI
 DWORD
 WINAPI
@@ -814,6 +817,7 @@ WakeByAddressAll(
 #ifndef MIDL_PASS
 
 _Win32_PreserveResult_
+_Win32_SetLastError_
 WINBASEAPI
 DWORD
 WINAPI
@@ -833,6 +837,7 @@ SignalObjectAndWait(
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
 _Win32_PreserveResult_
+_Win32_SetLastError_
 WINBASEAPI
 DWORD
 WINAPI

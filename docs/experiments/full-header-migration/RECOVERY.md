@@ -1,6 +1,60 @@
 # Working-first recovery and sidecar reduction
 
-## Current qualified checkpoint and saved FileSystem30 proposal
+## Current qualified checkpoint and saved synchronization12 proposal
+
+FileSystem30 at `e2fbf7b2e9c51a05653443f0e9f692423e280fd8`, ordinary
+46138678802 attempt 1, is independently hosted-qualified by `E93C23C8` and
+separate record verification `51BF06AA`. Qualified LastError facts are
+**305 retired /162 residual**, plus the separately qualified getter correction.
+Thirty FileSystem retirements were twenty-six new prefixes and four
+already-native generic redundancies covering eight A/W sites. Main
+**65/424/290** and zero repair credit are unchanged.
+
+The next family is **saved-only**, above that exact qualified head: twelve
+RSP rows, thirteen physical prefixes in synchapi.h, threadpoolapiset.h and
+WinBase.h. SignalObjectAndWait has two real declaration owners. All selected
+imports already preserve LastError in the genuine qualified parent, and all
+twelve official API pages document GetLastError. Candidate **317/150** is
+unqualified; no source incorporation, commit, push or publication is released.
+All preceding native annotations and every original declaration are conserved.
+The three complete directly consumed owners use pinned post-MIDL patches.
+No handle/type JSON, enum, cleanup, reader, consumer or semantic journal change.
+
+Actual WinProg/Threading scraping refreshes four whole bodies in the 987-C#
+union, retaining 983 bodies and all seventeen other inputs. The 3451 prepared
+headers change only those three owners. Complete emission produces
+`2223A9A9`; the entire 35,385-type/36,304,763-byte `93793909` API equals the
+actual qualified hosted `1949218B` parent unmasked. All 82 actual import
+policies preserve library, entrypoint, signature shape and implementation
+flags. Thirty-six native C/C++ objects form eighteen complete non-timestamp
+pairs; all three entire pinned headers replay byte-exactly.
+
+The original new nine-case fixture is honestly three Passed/six Failed.
+Three WinBase cases omitted AreFileApisANSI's actual fileapi.h owner; three
+threadpool cases omitted existing opaque-type and callback-environment
+dependencies. The fixture now captures the actual control owner, traverses
+an exact native winnt.h dependency block with whole-header reconstruction,
+and uses seven unchanged autoTypes records through the existing settings
+and native typedef writers. All genuine CloseApi declarations are additional
+negative controls. These are dependency mechanics, not type migration credit
+or invented opaque layouts. The existing fixture emitter and every import,
+implementation and entire legacy/native image assertion remain strict.
+Separate bounded executions supply passing results for all nine rows.
+
+All intermediate failures remain raw evidence: unsupported `--include`,
+missing CloseApi namespace inference, unnecessarily broad namespace imports,
+and the CLI treating hidden CS8933 as a failing diagnostic. The last boundary
+is an isolated generated-source limitation, not a production annotation
+failure: the complete production candidate already emits. SDK-property,
+missing-assets and read-only verifier mistakes have zero credit. The complete
+and complementary cohorts are recorded separately; focused passing rows do
+not replace failing historical results.
+
+All merge/restack, original reference, lower-stack, source, disputed-policy,
+consumer and disabled Agent merge holds remain. SDK patches are experimental,
+not OS-landed. The earlier checkpoints below remain historical evidence.
+
+## Historical qualified checkpoint and saved FileSystem30 proposal
 
 Published `2b997fc06e67661bb3d1e28da7fa5e54d2e4cb88` is independently
 hosted-qualified by ordinary run 46120136302, attempt 1. Qualified LastError

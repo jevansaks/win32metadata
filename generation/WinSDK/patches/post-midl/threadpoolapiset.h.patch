@@ -7,7 +7,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  /********************************************************************************
  *                                                                               *
  * threadpoolapi.h -- ApiSet Contract for api-ms-win-core-threadpool-l1          *
-@@ -49,6 +50,7 @@
+@@ -42,6 +43,7 @@ VOID
+ 
+ #if (_WIN32_WINNT >= 0x0600)
+ 
++_Win32_SetLastError_
+ WINBASEAPI
+ _Must_inspect_result_
+ PTP_POOL
+@@ -49,6 +51,7 @@ WINAPI
  CreateThreadpool(
      _Reserved_ PVOID reserved
      );
@@ -15,7 +23,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -57,6 +59,8 @@
+@@ -57,6 +60,8 @@ SetThreadpoolThreadMaximum(
      _Inout_ PTP_POOL ptpp,
      _In_ DWORD cthrdMost
      );
@@ -24,7 +32,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  BOOL
-@@ -65,6 +69,8 @@
+@@ -65,6 +70,8 @@ SetThreadpoolThreadMinimum(
      _Inout_ PTP_POOL ptpp,
      _In_ DWORD cthrdMic
      );
@@ -33,7 +41,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  BOOL
-@@ -73,6 +79,8 @@
+@@ -73,6 +80,8 @@ SetThreadpoolStackInformation(
      _Inout_ PTP_POOL ptpp,
      _In_ PTP_POOL_STACK_INFORMATION ptpsi
      );
@@ -42,7 +50,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  BOOL
-@@ -81,6 +89,7 @@
+@@ -81,6 +90,7 @@ QueryThreadpoolStackInformation(
      _In_ PTP_POOL ptpp,
      _Out_ PTP_POOL_STACK_INFORMATION ptpsi
      );
@@ -50,7 +58,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -96,6 +105,7 @@
+@@ -89,6 +99,7 @@ CloseThreadpool(
+     _Inout_ PTP_POOL ptpp
+     );
+ 
++_Win32_SetLastError_
+ WINBASEAPI
+ _Must_inspect_result_
+ PTP_CLEANUP_GROUP
+@@ -96,6 +107,7 @@ WINAPI
  CreateThreadpoolCleanupGroup(
      VOID
      );
@@ -58,7 +74,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -105,6 +115,7 @@
+@@ -105,6 +117,7 @@ CloseThreadpoolCleanupGroupMembers(
      _In_ BOOL fCancelPendingCallbacks,
      _Inout_opt_ PVOID pvCleanupContext
      );
@@ -66,7 +82,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -112,6 +123,7 @@
+@@ -112,6 +125,7 @@ WINAPI
  CloseThreadpoolCleanupGroup(
      _Inout_ PTP_CLEANUP_GROUP ptpcg
      );
@@ -74,7 +90,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -120,6 +132,7 @@
+@@ -120,6 +134,7 @@ SetEventWhenCallbackReturns(
      _Inout_ PTP_CALLBACK_INSTANCE pci,
      _In_ HANDLE evt
      );
@@ -82,7 +98,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -129,6 +142,7 @@
+@@ -129,6 +144,7 @@ ReleaseSemaphoreWhenCallbackReturns(
      _In_ HANDLE sem,
      _In_ DWORD crel
      );
@@ -90,7 +106,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -137,6 +151,7 @@
+@@ -137,6 +153,7 @@ ReleaseMutexWhenCallbackReturns(
      _Inout_ PTP_CALLBACK_INSTANCE pci,
      _In_ HANDLE mut
      );
@@ -98,7 +114,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -145,6 +160,7 @@
+@@ -145,6 +162,7 @@ LeaveCriticalSectionWhenCallbackReturns(
      _Inout_ PTP_CALLBACK_INSTANCE pci,
      _Inout_ PCRITICAL_SECTION pcs
      );
@@ -106,7 +122,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -153,6 +169,7 @@
+@@ -153,6 +171,7 @@ FreeLibraryWhenCallbackReturns(
      _Inout_ PTP_CALLBACK_INSTANCE pci,
      _In_ HMODULE mod
      );
@@ -114,7 +130,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  BOOL
-@@ -160,6 +177,7 @@
+@@ -160,6 +179,7 @@ WINAPI
  CallbackMayRunLong(
      _Inout_ PTP_CALLBACK_INSTANCE pci
      );
@@ -122,7 +138,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -167,6 +185,8 @@
+@@ -167,6 +187,8 @@ WINAPI
  DisassociateCurrentThreadFromCallback(
      _Inout_ PTP_CALLBACK_INSTANCE pci
      );
@@ -131,7 +147,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  _Must_inspect_result_
-@@ -187,6 +207,7 @@
+@@ -178,6 +200,7 @@ TrySubmitThreadpoolCallback(
+     _In_opt_ PTP_CALLBACK_ENVIRON pcbe
+     );
+ 
++_Win32_SetLastError_
+ WINBASEAPI
+ _Must_inspect_result_
+ PTP_WORK
+@@ -187,6 +210,7 @@ CreateThreadpoolWork(
      _Inout_opt_ PVOID pv,
      _In_opt_ PTP_CALLBACK_ENVIRON pcbe
      );
@@ -139,7 +163,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -194,6 +215,7 @@
+@@ -194,6 +218,7 @@ WINAPI
  SubmitThreadpoolWork(
      _Inout_ PTP_WORK pwk
      );
@@ -147,7 +171,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -202,6 +224,7 @@
+@@ -202,6 +227,7 @@ WaitForThreadpoolWorkCallbacks(
      _Inout_ PTP_WORK pwk,
      _In_ BOOL fCancelPendingCallbacks
      );
@@ -155,7 +179,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -219,6 +242,7 @@
+@@ -210,6 +236,7 @@ CloseThreadpoolWork(
+     _Inout_ PTP_WORK pwk
+     );
+ 
++_Win32_SetLastError_
+ WINBASEAPI
+ _Must_inspect_result_
+ PTP_TIMER
+@@ -219,6 +246,7 @@ CreateThreadpoolTimer(
      _Inout_opt_ PVOID pv,
      _In_opt_ PTP_CALLBACK_ENVIRON pcbe
      );
@@ -163,7 +195,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -229,6 +253,7 @@
+@@ -229,6 +257,7 @@ SetThreadpoolTimer(
      _In_ DWORD msPeriod,
      _In_opt_ DWORD msWindowLength
      );
@@ -171,7 +203,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  BOOL
-@@ -236,6 +261,7 @@
+@@ -236,6 +265,7 @@ WINAPI
  IsThreadpoolTimerSet(
      _Inout_ PTP_TIMER pti
      );
@@ -179,7 +211,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -244,6 +270,7 @@
+@@ -244,6 +274,7 @@ WaitForThreadpoolTimerCallbacks(
      _Inout_ PTP_TIMER pti,
      _In_ BOOL fCancelPendingCallbacks
      );
@@ -187,7 +219,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -261,6 +288,7 @@
+@@ -252,6 +283,7 @@ CloseThreadpoolTimer(
+     _Inout_ PTP_TIMER pti
+     );
+ 
++_Win32_SetLastError_
+ WINBASEAPI
+ _Must_inspect_result_
+ PTP_WAIT
+@@ -261,6 +293,7 @@ CreateThreadpoolWait(
      _Inout_opt_ PVOID pv,
      _In_opt_ PTP_CALLBACK_ENVIRON pcbe
      );
@@ -195,7 +235,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -270,6 +298,7 @@
+@@ -270,6 +303,7 @@ SetThreadpoolWait(
      _In_opt_ HANDLE h,
      _In_opt_ PFILETIME pftTimeout
      );
@@ -203,7 +243,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -278,6 +307,7 @@
+@@ -278,6 +312,7 @@ WaitForThreadpoolWaitCallbacks(
      _Inout_ PTP_WAIT pwa,
      _In_ BOOL fCancelPendingCallbacks
      );
@@ -211,7 +251,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -296,6 +326,7 @@
+@@ -286,6 +321,7 @@ CloseThreadpoolWait(
+     _Inout_ PTP_WAIT pwa
+     );
+ 
++_Win32_SetLastError_
+ WINBASEAPI
+ _Must_inspect_result_
+ PTP_IO
+@@ -296,6 +332,7 @@ CreateThreadpoolIo(
      _Inout_opt_ PVOID pv,
      _In_opt_ PTP_CALLBACK_ENVIRON pcbe
      );
@@ -219,7 +267,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -303,6 +334,7 @@
+@@ -303,6 +340,7 @@ WINAPI
  StartThreadpoolIo(
      _Inout_ PTP_IO pio
      );
@@ -227,7 +275,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -310,6 +342,7 @@
+@@ -310,6 +348,7 @@ WINAPI
  CancelThreadpoolIo(
      _Inout_ PTP_IO pio
      );
@@ -235,7 +283,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -318,6 +351,7 @@
+@@ -318,6 +357,7 @@ WaitForThreadpoolIoCallbacks(
      _Inout_ PTP_IO pio,
      _In_ BOOL fCancelPendingCallbacks
      );
@@ -243,7 +291,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  VOID
-@@ -331,6 +365,7 @@
+@@ -331,6 +371,7 @@ CloseThreadpoolIo(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -251,7 +299,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/threadpoolapiset.h b/gene
  
  WINBASEAPI
  BOOL
-@@ -341,6 +376,7 @@
+@@ -341,6 +382,7 @@ SetThreadpoolTimerEx(
      _In_ DWORD msPeriod,
      _In_opt_ DWORD msWindowLength
      );

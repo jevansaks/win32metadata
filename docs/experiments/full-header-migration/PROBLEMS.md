@@ -10,7 +10,57 @@ historical repros and raw diagnostics are retained in [README.md](README.md)
 and [RECOVERY.md](RECOVERY.md); the current counts are at the top of
 RECOVERY.md. A rejected trial is not migrated coverage.
 
-## Saved FileSystem30: distinguish native contracts from fixture slicing
+## Saved synchronization12: dependency boundaries are not annotation failures
+
+Qualified FileSystem30 is `e2fbf7b2`, ordinary 46138678802 attempt 1:
+305 LastError facts retired, 162 residual and the existing separate getter
+correction. The next saved-only family transfers twelve facts through thirteen
+real native prefixes, including both SignalObjectAndWait declarations.
+Candidate 317/150 is not qualified. No new type, handle, enum, cleanup,
+semantic journal, reader or consumer change is proposed.
+
+The complete conserved 987-C# production candidate emits and preserves the
+entire `93793909` API unmasked, including all 82 selected/protected import
+policies. Three complete pinned owner replays and eighteen native object
+pairs also pass. The original isolated nine-case fixture has three passes
+and six failures; its missing prerequisites must not be mislabeled as
+production reader defects.
+
+WinBase's false AreFileApisANSI control is declared in fileapi.h, not WinBase.h.
+Capturing that actual unchanged owner fixes the declaration-count failures.
+Threadpool's native callback-environment layout and seven existing opaque
+handle records remain necessary dependencies. The fixture reuses the actual
+winnt.h declaration block and existing autoTypes writers, retaining every
+field, namespace/CloseApi relationship, invalid value and type identity.
+Its temporary dependency include reconstructs the entire original winnt.h.
+All closing APIs are genuine additional false-LastError controls. This is
+zero handle/type migration credit; no JSON corpus or reduced opaque layout
+is introduced. All original positive/negative, implementation-flag and
+whole-image assertions remain.
+
+Additional raw failures are separately retained. The proposed `--include`
+filter is not accepted by the current scraper response reader; scoped native
+dependency traversal avoids requiring a reader extension. Selected autoTypes
+cannot infer namespaces without their actual CloseApi declarations. Passing
+the full requiredNamespaces map into an isolated source imports absent SDK
+namespaces; the native typedef writer itself has only two ordinary imports.
+After removing that unnecessary caller map, the standalone CLI still exits
+on hidden CS8933 for an already globally imported metadata namespace, despite
+zero compiler errors. The unchanged standard fixture emitter correctly checks
+compiler-error diagnostics and emits the genuine complete owner image.
+Keep the original CLI failure for a measured follow-up; do not modify readers
+or suppress diagnostics in this experiment.
+
+All nine new rows have genuine separately bounded passing executions; the
+original and intermediate raw failures remain immutable. Whole-project and
+complementary results are distinct evidence. Fresh SDK setup required the
+actual TargetPlatformSdkRootOverride caller property, not merely restored
+package path properties or VS INCLUDE. Empty no-restore invocations without
+TRXs remain rejected, and dependency restore followed actual missing assets.
+These setup corrections, including the initially wrong read-only endpoint
+and assembly path, earn no execution, migration or repair credit.
+
+## Historical saved FileSystem30: distinguish native contracts from fixture slicing
 
 EventLog18 is independently hosted-qualified at `2b997fc0`, ordinary run
 46120136302 attempt 1: 275 LastError transfers, 192 residual rows and one

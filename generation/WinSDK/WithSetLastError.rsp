@@ -25,12 +25,6 @@ CreateBoundaryDescriptorA
 CreatePrivateNamespaceA
 CreateSymbolicLinkA
 CreateSymbolicLinkW
-CreateThreadpool
-CreateThreadpoolCleanupGroup
-CreateThreadpoolIo
-CreateThreadpoolTimer
-CreateThreadpoolWait
-CreateThreadpoolWork
 CryptCATAdminAddCatalog
 DdeImpersonateClient
 DeleteMenu
@@ -133,7 +127,6 @@ SetThreadPriorityBoost
 SetupDecompressOrCopyFileW
 SetupGetFileCompressionInfoW
 ShellMessageBoxW
-SignalObjectAndWait
 SystemParametersInfoW
 SystemTimeToFileTime
 SystemTimeToTzSpecificLocalTimeEx
@@ -144,16 +137,11 @@ TzSpecificLocalTimeToSystemTime
 UnDecorateSymbolName
 UnDecorateSymbolNameW
 UnregisterTouchWindow
-UnregisterWait
 VirtualAlloc
 VirtualFreeEx
 VirtualProtect
 VirtualProtectEx
 VirtualQuery
-WaitForMultipleObjects
-WaitForMultipleObjectsEx
-WaitForSingleObject
-WaitForSingleObjectEx
 WinHttpAddRequestHeaders
 WinHttpSetCredentials
 WintrustGetDefaultForUsage
