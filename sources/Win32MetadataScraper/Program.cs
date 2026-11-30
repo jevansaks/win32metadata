@@ -175,7 +175,8 @@ class Program
             Debug.Assert(translationUnit is not null);
 
             // ── Walk AST to discover all typedef-tag and function pointer relationships ──
-            var annotations = new LastErrorAnnotations();
+            using var declarationPrefixes = new DeclarationPrefixTokens(translationUnit);
+            var annotations = new LastErrorAnnotations(declarationPrefixes);
             var discovery = RemapDiscovery.WalkTranslationUnit(translationUnit.TranslationUnitDecl, annotations.Visit);
 
             // Resolve tag remaps using disambiguation, then apply opt-outs for
