@@ -176,8 +176,9 @@ class Program
 
             // ── Walk AST to discover all typedef-tag and function pointer relationships ──
             using var declarationPrefixes = new DeclarationPrefixTokens(translationUnit);
-            var annotations = new LastErrorAnnotations(declarationPrefixes);
+            var annotations = new HeaderAnnotations(declarationPrefixes);
             var discovery = RemapDiscovery.WalkTranslationUnit(translationUnit.TranslationUnitDecl, annotations.Visit);
+            annotations.ValidateEnumAssociations();
 
             // Resolve tag remaps using disambiguation, then apply opt-outs for
             // compatibility cases where we intentionally keep the historical public name.
