@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
-using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -240,12 +239,26 @@ namespace ClangSharpSourceToWinmdTests
             Assert.AreEqual(0, result.ExitCode, result.Output);
             fixture.ScrapeConstants();
             string expected = Decompile(fixture.Emit());
-            var legacyJson = LastErrorHeaderTests.Run("git", "show", "bb3933cc87779d67e06887852002934b5e0ea55d:generation/WinSDK/enums.json");
-            Assert.AreEqual(0, legacyJson.ExitCode, legacyJson.Output);
-            using var document = JsonDocument.Parse(legacyJson.Output);
-            string retired = "{\"items\":[" + string.Join(",", document.RootElement.GetProperty("items")
-                .EnumerateArray().Where(item => item.TryGetProperty("name", out var name) && names.Contains(name.GetString()))
-                .Select(item => item.GetRawText())) + "]}";
+            const string retired = @"{""items"":[
+                {""name"":""WINHTTP_OPEN_REQUEST_FLAGS"",""flags"":true,""members"":[
+                    {""name"":""WINHTTP_FLAG_BYPASS_PROXY_CACHE""},
+                    {""name"":""WINHTTP_FLAG_ESCAPE_DISABLE""},
+                    {""name"":""WINHTTP_FLAG_ESCAPE_DISABLE_QUERY""},
+                    {""name"":""WINHTTP_FLAG_ESCAPE_PERCENT""},
+                    {""name"":""WINHTTP_FLAG_NULL_CODEPAGE""},
+                    {""name"":""WINHTTP_FLAG_REFRESH""},
+                    {""name"":""WINHTTP_FLAG_SECURE""}
+                ],""uses"":[{""method"":""WinHttpOpenRequest"",""parameter"":""dwFlags""}]},
+                {""name"":""WINHTTP_ACCESS_TYPE"",""members"":[
+                    {""name"":""WINHTTP_ACCESS_TYPE_NO_PROXY""},
+                    {""name"":""WINHTTP_ACCESS_TYPE_DEFAULT_PROXY""},
+                    {""name"":""WINHTTP_ACCESS_TYPE_NAMED_PROXY""},
+                    {""name"":""WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY""}
+                ],""uses"":[
+                    {""method"":""WinHttpOpen"",""parameter"":""dwAccessType""},
+                    {""struct"":""WINHTTP_PROXY_INFO"",""field"":""dwAccessType""}
+                ]}
+            ]}";
             string legacySource = Regex.Replace(source.Replace(groups, ""), @"_Win32_AssociatedEnum_\([^)]+\)\s*", "");
             result = fixture.Scrape(legacySource, target, sal: true, extraSettings: settings);
             Assert.AreEqual(0, result.ExitCode, result.Output);

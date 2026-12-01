@@ -20,6 +20,13 @@ Project-specific settings are included within [scraper.settings.rsp](../generati
 
 [scraper.header.txt](../generation/WinSDK/scraper.header.txt) includes using statements that are added to the generated C# files to resolve cross-namespace dependencies.
 
+Annotation placement validation indexes physical-file tokens once per translation unit.
+`DeclarationPrefixTokens` is scoped inside the translation-unit lifetime and disposes
+native token buffers immediately after copying; it retains no static native handles.
+Physical expansion offsets are retained because macro-backed declaration extents are
+not always directly tokenizable. Prefix checks, including invalid placement failures,
+remain unchanged.
+
 ### ConstantsScraper
 
 [ConstantsScraper](../sources/MetadataUtils/ConstantsScraper.cs) walks the header files included within [Partitions](../generation/WinSDK/Partitions) and generates C# constants based on regular expression pattern matching.
