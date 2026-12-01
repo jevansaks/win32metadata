@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
@@ -12,8 +13,6 @@ namespace ClangSharpSourceToWinmdTests
     [TestClass]
     public class SupportedOSHeaderTests
     {
-        private const string Predecessor = "19ab9e3800c641060f47d0e8369227e83ced55f3";
-
         [TestMethod]
         public void LegacyHeaderBothAndNeither_PreserveExactFinalMetadata()
         {
@@ -245,11 +244,15 @@ struct __declspec(uuid(""00000002-0000-0000-C000-000000000046"")) IMalloc : publ
         public void OwningDeclarations_RetireOnlyExactlyMatchingSidecars()
         {
             string root = LastErrorHeaderTests.RepositoryRoot();
+            // Complete original files exported from 19ab9e3800c641060f47d0e8369227e83ced55f3.
+            using var legacyInputs = ZipFile.OpenRead(Path.Combine(root, "tests",
+                "ClangSharpSourceToWinmdTests", "SupportedOSLegacyInputs.zip"));
             string Legacy(string path)
             {
-                var result = LastErrorHeaderTests.Run("git", "-C", root, "show", Predecessor + ":" + path);
-                Assert.AreEqual(0, result.ExitCode, result.Output);
-                return result.Output.Replace("\r\n", "\n");
+                var entry = legacyInputs.GetEntry(path);
+                Assert.IsNotNull(entry, path);
+                using var reader = new StreamReader(entry.Open());
+                return reader.ReadToEnd().Replace("\r\n", "\n");
             }
             string helper = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders",
                 "shared", "win32metadata_annotations.h"));
