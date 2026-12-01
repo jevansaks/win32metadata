@@ -50,7 +50,7 @@ not count as members or uses.
 | Input | Residual |
 | --- | --- |
 | `WithSetLastError.rsp` | 144 rows, down from 150 |
-| `autoTypes.json` | 436 records; 147 CloseApi, 176 invalid-value lists, 10 AlsoUsableFor; these properties overlap |
+| `autoTypes.json` | 436 records; 147 CloseApi, 223 invalid-value lists (including 47 containing only zero), 10 AlsoUsableFor; these properties overlap |
 | `enums.json` | 290 records: 266 named definitions and 24 addUsesTo records; 1,929 explicit members, 771 use sites, 71 autoPopulate records |
 | `functionPointerFixups.json` | Four alias/pointer fixups |
 | `scraper.settings.rsp` | 542 remaps, 52 type overrides, 114 exclusions, nine compatibility-name pins, one library override |
