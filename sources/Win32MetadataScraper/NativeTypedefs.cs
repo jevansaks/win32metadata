@@ -12,6 +12,11 @@ namespace Win32MetadataScraper
     // Nominal projection is a reader policy; storage and alias relationships come from this TU.
     internal sealed class NativeTypedefs
     {
+        private readonly DeclarationPrefixTokens declarationPrefixes;
+
+        public NativeTypedefs(DeclarationPrefixTokens declarationPrefixes) =>
+            this.declarationPrefixes = declarationPrefixes;
+
         private const string Association = "Win32Metadata.AlsoUsableFor";
         private readonly Dictionary<string, TypedefNameDecl> declarations = new(StringComparer.Ordinal);
         private readonly Dictionary<string, TypedefNameDecl> associations = new(StringComparer.Ordinal);
@@ -36,7 +41,7 @@ namespace Win32MetadataScraper
                     RemapDiscovery.UnwrapType(size.ArgumentType) is not TypedefType target)
                     throw Error(declaration, "Unknown or malformed AlsoUsableFor association; expected one compiler-resolved native typedef operand.");
                 attribute.Extent.Start.GetExpansionLocation(out _, out _, out _, out uint offset);
-                if (offset > HeaderAnnotations.GetDeclarationStart(declaration, attribute))
+                if (offset > this.declarationPrefixes.GetDeclarationStart(declaration, attribute))
                     throw Error(declaration, "AlsoUsableFor must precede the complete native typedef declaration.");
                 if (this.associations.ContainsKey(Name(site)))
                     throw Error(declaration, "Duplicate or conflicting AlsoUsableFor associations.");
