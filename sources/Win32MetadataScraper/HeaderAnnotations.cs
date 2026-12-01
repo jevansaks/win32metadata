@@ -11,6 +11,11 @@ namespace Win32MetadataScraper
 {
     internal sealed class HeaderAnnotations
     {
+        private readonly DeclarationPrefixTokens declarationPrefixes;
+
+        public HeaderAnnotations(DeclarationPrefixTokens declarationPrefixes) =>
+            this.declarationPrefixes = declarationPrefixes;
+
         private const string Owner = "Win32Metadata.";
         public HashSet<string> FunctionNames { get; } = new(StringComparer.Ordinal);
         private readonly List<(Attr Attribute, string EnumName, ClangSharp.Type Storage)> enumAssociations = new();
@@ -122,7 +127,7 @@ namespace Win32MetadataScraper
                     if (callback.Attrs.Count(a => a.Spelling == payload) != 1)
                         throw Error(attribute, "Duplicate PreserveResult annotations.");
                     attribute.Extent.Start.GetExpansionLocation(out _, out _, out _, out uint offset);
-                    if (offset > GetDeclarationStart(callback, attribute))
+                    if (offset > this.declarationPrefixes.GetDeclarationStart(callback, attribute))
                         throw Error(attribute, "PreserveResult must precede the complete callback typedef.");
                     continue;
                 }
@@ -139,7 +144,7 @@ namespace Win32MetadataScraper
                 attribute.Extent.Start.GetExpansionLocation(out var attributeFile, out _, out _, out uint attributeOffset);
                 declaration.Extent.Start.GetExpansionLocation(out var declarationFile, out _, out _, out _);
                 declaration.Extent.End.GetExpansionLocation(out _, out _, out _, out uint declarationEnd);
-                uint functionStart = GetDeclarationStart(function, attribute, preserveResult && declaration is CXXMethodDecl);
+                uint functionStart = this.declarationPrefixes.GetDeclarationStart(function, attribute, preserveResult && declaration is CXXMethodDecl);
                 // Clang propagates an annotation to other redeclarations, including earlier ones.
                 if (attributeFile.Equals(declarationFile) &&
                     attributeOffset > functionStart && attributeOffset < declarationEnd)
@@ -214,7 +219,7 @@ namespace Win32MetadataScraper
                 throw Error(attribute, "RAIIFree must appear on the first native declaration; late-only producer annotations are unsupported.");
             declaration.Extent.Start.GetExpansionLocation(out var siteFile, out _, out _, out _);
             declaration.Extent.End.GetExpansionLocation(out _, out _, out _, out uint siteEnd);
-            if (attributeFile.Equals(siteFile) && offset > GetDeclarationStart(declaration, attribute, declaration is CXXMethodDecl) && offset < siteEnd)
+            if (attributeFile.Equals(siteFile) && offset > this.declarationPrefixes.GetDeclarationStart(declaration, attribute, declaration is CXXMethodDecl) && offset < siteEnd)
                 throw Error(attribute, "RAIIFree must precede the native declaration type and calling convention.");
 
             var arguments = attribute.CursorChildren.ToArray();
@@ -315,7 +320,7 @@ namespace Win32MetadataScraper
             declaration.Extent.Start.GetExpansionLocation(out var declarationFile, out _, out _, out _);
             declaration.Extent.End.GetExpansionLocation(out _, out _, out _, out uint declarationEnd);
             if (attributeFile.Equals(declarationFile) &&
-                attributeOffset > GetDeclarationStart(function, attribute) && attributeOffset < declarationEnd)
+                attributeOffset > this.declarationPrefixes.GetDeclarationStart(function, attribute) && attributeOffset < declarationEnd)
                 throw Error(attribute, "ImportLibrary must precede the complete function declaration.");
             string module = match.Groups[1].Value;
             if (this.importLibraries.TryGetValue(function.Name, out var existing) && existing.Module != module)
@@ -457,7 +462,7 @@ namespace Win32MetadataScraper
             attribute.Extent.Start.GetExpansionLocation(out var attributeFile, out _, out _, out uint attributeOffset);
             declaration.Extent.Start.GetExpansionLocation(out var declarationFile, out _, out _, out _);
             declaration.Extent.End.GetExpansionLocation(out _, out _, out _, out uint declarationEnd);
-            declarationStart ??= GetDeclarationStart(declaration, attribute);
+            declarationStart ??= this.declarationPrefixes.GetDeclarationStart(declaration, attribute);
             if (attributeFile.Equals(declarationFile) &&
                 attributeOffset > declarationStart.Value && attributeOffset < declarationEnd)
                 throw Error(attribute, $"{attribute.Spelling} must precede the native declaration type.");
@@ -487,61 +492,6 @@ namespace Win32MetadataScraper
                     throw Error(attribute, "AssociatedEnum requires integer or native enum storage, optionally through one pointer.");
                 this.enumAssociations.Add((attribute, annotation.EnumName, storage));
             }
-        }
-
-        internal static uint GetDeclarationStart(Decl function, Attr annotation, bool allowMidlVirtual = false)
-        {
-            string name = (function as NamedDecl)?.Name;
-            var unit = function.TranslationUnit.Handle;
-            var annotations = function.Attrs.Where(attr => attr.Kind == CX_AttrKind.CX_AttrKind_Annotate)
-                .Select(attr =>
-                {
-                    attr.Extent.Start.GetExpansionLocation(out var file, out _, out _, out uint start);
-                    return (File: file, Start: start);
-                }).ToArray();
-            function.Extent.Start.GetExpansionLocation(out var sourceFile, out _, out _, out uint sourceStart);
-            function.Extent.End.GetExpansionLocation(out var endFile, out _, out _, out uint sourceEnd);
-            if (!sourceFile.Equals(endFile))
-                throw Error(annotation, $"Cannot locate native declaration prefix for '{name}' across files.");
-            var range = CXSourceRange.Create(unit.GetLocationForOffset(sourceFile, sourceStart),
-                unit.GetLocationForOffset(sourceFile, sourceEnd));
-            var tokens = unit.Tokenize(range);
-            try
-            {
-                for (int index = 0; index < tokens.Length; index++)
-                {
-                    var token = tokens[index];
-                    if (token.Kind == CXTokenKind.CXToken_Comment) continue;
-                    token.GetLocation(unit).GetExpansionLocation(out var file, out _, out _, out uint offset);
-                    using var spelling = token.GetSpelling(unit);
-                    string text = spelling.ToString();
-                    if (allowMidlVirtual && text == "virtual") continue;
-                    bool annotationMacro = annotations.Any(attr => attr.File.Equals(file) && attr.Start == offset);
-                    if (text != "__attribute__" && text != "[" && !annotationMacro) return offset;
-
-                    // Macro attribute extents can collapse to the invocation token.
-                    // Consume prefix arguments once, not once per annotation.
-                    if (index + 1 < tokens.Length)
-                    {
-                        using var next = tokens[index + 1].GetSpelling(unit);
-                        if (next.ToString() == "(" || text == "[")
-                        {
-                            string open = text == "[" ? "[" : "(";
-                            string close = text == "[" ? "]" : ")";
-                            int depth = text == "[" ? 1 : 0;
-                            do
-                            {
-                                index++;
-                                using var part = tokens[index].GetSpelling(unit);
-                                if (part.ToString() == open) depth++;
-                                else if (part.ToString() == close) depth--;
-                            } while (depth > 0 && index + 1 < tokens.Length);
-                        }
-                    }
-                }
-                throw Error(annotation, $"Cannot locate native declaration prefix for '{name}'.");
-            }
-            finally { unit.DisposeTokens(tokens); }
         }
 
         private static FormatException Error(Attr attribute, string message)

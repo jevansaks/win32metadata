@@ -176,8 +176,9 @@ class Program
             Debug.Assert(translationUnit is not null);
 
             // ── Walk AST to discover all typedef-tag and function pointer relationships ──
-            var annotations = new HeaderAnnotations();
-            var nativeTypedefs = new NativeTypedefs();
+            using var declarationPrefixes = new DeclarationPrefixTokens(translationUnit);
+            var annotations = new HeaderAnnotations(declarationPrefixes);
+            var nativeTypedefs = new NativeTypedefs(declarationPrefixes);
             var emittedEnumNames = new HashSet<string>(StringComparer.Ordinal);
             var traversalNames = new HashSet<string>(
                 (settings.GetValueOrDefault("--traverse") ?? new List<string>()).Select(Path.GetFullPath),
