@@ -1,6 +1,71 @@
 # Working-first recovery and sidecar reduction
 
-## Current qualified checkpoint and saved synchronization12 proposal
+## Current memory-management continuation
+
+The user resumed migration after ordinary run
+[46549046530](https://github.com/jevansaks/win32metadata/actions/runs/46549046530)
+passed all ten jobs at `a581bf1298bb423be69d5a1aa21b19126a2d14f0`.
+That head normally merged parent `4390a35a` and inherits the TU-scoped annotation
+token cache. Tooling took 33m27s under the unchanged 40-minute limit.
+The earlier synchronization timeout and collector failure remain historical;
+they are not an extra approval or archive gate on this continuation.
+
+This batch retires exactly six `WithSetLastError.rsp` rows:
+`VirtualAlloc`, `VirtualProtect`, `VirtualProtectEx`, `VirtualFreeEx`,
+`VirtualQuery`, and `HeapSetInformation`. Five new prefixes belong to the
+import declarations in `memoryapi.h`; one belongs to `heapapi.h`.
+All six official SDK API return contracts explicitly document GetLastError.
+The App-only inline VirtualAlloc/VirtualProtect definitions remain unchanged.
+These are directly consumed shipped headers, so their existing SDK-pinned
+post-MIDL patches are updated; no generated-header or IDL ownership is bypassed.
+No type JSON, enum, reader, namespace, cleanup policy or timeout changes.
+
+The focused test compares complete legacy/native WinMD images on x86, x64
+and ARM64, including native signatures, enum associations, SAL and implementation
+flags. It preserves VirtualAllocEx/VirtualFree as existing positive controls
+and HeapAlloc as a negative control. Native MEMORY_BASIC_INFORMATION and
+HEAP_INFORMATION_CLASS declarations are traversed at their real include sites;
+whole-header reconstruction guards the dependency slicing. A separate test
+replays both complete patches from SDK 10.0.28000.2705 through the production
+patch runner. All four cases pass. Initial fixture-only failures exposed inline
+body matching, omitted valueless SAL prefixes, and an unnecessarily old NTDDI
+override; the corrected fixture keeps the strict complete-image assertions.
+
+The incremental OLD is the actual a581 ordinary `winmd` artifact 15444454098:
+WinMD `D0F08B54EE5E868F8EFA9C76F2CD3AE6C1282C36622D155D091A701CF62A89D3`,
+complete API `93793909FF04C8B475A979E66BB29CD7093DC53156D16C4FDD08754C2D544D29`.
+Its recorded candidate commit is the Actions synthetic merge `057ac20a`.
+Its ordinary comparison selected exact parent 4390a35a, not an upstream fallback.
+The parent-to-experiment API patch is 1,187,517 bytes, not an empty diff.
+The next ordinary candidate must be compared directly to a581 to isolate this
+batch; the separate comprehensive OLD/NEW analysis uses parent 4390a35a.
+
+### Actual residual inputs after the six-row move
+
+These are configuration counts, not counts of unsupported annotations. Except
+for LastError, this batch changes none of these inputs. Named enum definitions
+and use-only records are counted separately; JSON null/missing properties do
+not count as members or uses.
+
+| Input | Residual |
+| --- | --- |
+| `WithSetLastError.rsp` | 144 rows, down from 150 |
+| `autoTypes.json` | 436 records; 147 CloseApi, 176 invalid-value lists, 10 AlsoUsableFor; these properties overlap |
+| `enums.json` | 290 records: 266 named definitions and 24 addUsesTo records; 1,929 explicit members, 771 use sites, 71 autoPopulate records |
+| `functionPointerFixups.json` | Four alias/pointer fixups |
+| `scraper.settings.rsp` | 542 remaps, 52 type overrides, 114 exclusions, nine compatibility-name pins, one library override |
+| `emitter.settings.rsp` | 1,274 member-remap rows, 79 enumMakeFlags, 12 enumAddition, 11 type imports |
+| `supportedOS.rsp` | 7,883 attribute rows |
+| `libMappingsManual.rsp` / `requiredNamespacesForNames.rsp` | 358 library overrides / 2,259 namespace assignments |
+
+The 1,274 member-remap rows comprise 790 pure name/type rows and 484 rows
+with attributes (495 attribute occurrences). Examples include 121
+AssociatedEnum, 81 StructLayout, 39 ComOutPtr, 30 FreeWith, 30 NativeArrayInfo,
+29 ScopedEnum, 29 Optional and 17 Reserved occurrences. Counts overlap where
+one row contains multiple attributes. The residual interpretation and specific
+mechanism/policy boundaries are in [PROBLEMS.md](PROBLEMS.md).
+
+## Historical qualified checkpoint and saved synchronization12 proposal
 
 FileSystem30 at `e2fbf7b2e9c51a05653443f0e9f692423e280fd8`, ordinary
 46138678802 attempt 1, is independently hosted-qualified by `E93C23C8` and

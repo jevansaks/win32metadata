@@ -10,7 +10,45 @@ historical repros and raw diagnostics are retained in [README.md](README.md)
 and [RECOVERY.md](RECOVERY.md); the current counts are at the top of
 RECOVERY.md. A rejected trial is not migrated coverage.
 
-## Saved synchronization12: dependency boundaries are not annotation failures
+## Current memory batch: remaining work is not synonymous with reader gaps
+
+Six memory-management LastError rows now move to their actual imported
+declarations in memoryapi.h/heapapi.h, leaving 144 actual rows. Existing
+vocabulary handles every selected fact; no new production-reader gap was
+found in this family. The focused complete legacy/native images agree on
+all three architectures, and both whole SDK-pinned patches replay exactly.
+The first fixture failures were extraction/setup errors, not SDK annotation
+failures: a semicolon-only prototype matcher entered App-only inline bodies,
+the prefix matcher omitted valueless `_Ret_maybenull_`, and a historical NTDDI
+override hid newer constants referenced by unrelated included annotations.
+The fixture now uses real prototype boundaries, complete prefixes and the
+same SDK default as the existing owner tests.
+
+The [current inventory](RECOVERY.md#actual-residual-inputs-after-the-six-row-move)
+is counted from the live RSP/JSON inputs, not the old saved-proposal totals.
+Its categories must remain distinct:
+
+| Category | Concrete residual evidence and next action |
+| --- | --- |
+| Not yet migrated | The remaining LastError/availability/library rows and many of the 266 named enum definitions still need owner-by-owner native authoring and output review. Their mere presence is not a reader failure. |
+| Already-native redundancy | `DXCoreHardwareTypeFilterFlags=[ScopedEnum]` occurs twice in the emitter sidecar although dxcore_interface.h declares a genuine enum class. Matching native/legacy deduplication is supported; prove each use before retiring a row. Do not equate group-definition retirement with retiring all use-site associations. |
+| Erroneous or retired legacy policy | Four Agile remap entries remain (three patterns and IRestrictedErrorInfo). The accepted spec intentionally retires Agile rather than defining a new header carrier. These are legacy policy cleanup, not missing syntax. |
+| Current reader capability | Scalar typedef identity is not supplied by callback-alias recovery. `autoTypes.json` still creates wrappers such as BOOL/HANDLE; native scalar-typedef/AlsoUsableFor emission needs its own proven capability. Native buffer capacities are supported, but a separate initialized extent has no second final NativeArrayInfo/MemorySize payload. |
+| Non-header/projector policy | The 2,259 namespace assignments, external WinRT type-import identities, and nine `--exclude-auto-remap` compatibility-name pins encode projection/compatibility choices. Do not replace them with invented native declarations or annotation names. |
+| Native semantic/identity decision | HANDLE/CloseApi type defaults cannot simply be copied to every producer. Borrowed GetProcessHeap, pointer aliases, and cleanup APIs needing meaningful additional arguments require per-producer evidence. BeginUpdateResource's EndUpdateResource boolean and ClosePrivateNamespace's flags have no automatic reserved-NULL cleanup default. |
+| Explicit deferred compatibility | Nine CLR output selectors remain in the emitter sidecar (ten attribute occurrences because CLRCreateInstance also supplies Out). Twelve field-relative NativeArrayInfo rows plus CERT_INFO::rgExtension retain deferred CountFieldName projection. CreatePipe's two IgnoreIfReturn rows have no accepted header carrier. Keep these separate from supported stock SAL/COM-output migrations. |
+
+The four remaining callback-fixup records name PTHREAD_START_ROUTINE,
+INTERNET_STATUS_CALLBACK, PBMCALLBACKFN and LPFNADDPROPSHEETPAGE. They need
+actual typedef-graph and partition-ownership proof, not another callback
+annotation. No assertion here classifies every untouched residual as
+unsupported or grants migration credit for a redundant fact.
+
+Ordinary CI/API comparison is the production validation for this continuation.
+The prior original synchronization failure remains preserved, but its frozen
+collector, custom output proofs and approval lifecycle are not restarted.
+
+## Historical saved synchronization12: dependency boundaries are not annotation failures
 
 Qualified FileSystem30 is `e2fbf7b2`, ordinary 46138678802 attempt 1:
 305 LastError facts retired, 162 residual and the existing separate getter

@@ -72,7 +72,6 @@ GetWindowDisplayAffinity
 GetWindowLongPtrW
 GetWindowLongW
 HasOverlappedIoCompleted
-HeapSetInformation
 HttpAddRequestHeadersW
 HttpSendRequestA
 IEnroll
@@ -137,11 +136,6 @@ TzSpecificLocalTimeToSystemTime
 UnDecorateSymbolName
 UnDecorateSymbolNameW
 UnregisterTouchWindow
-VirtualAlloc
-VirtualFreeEx
-VirtualProtect
-VirtualProtectEx
-VirtualQuery
 WinHttpAddRequestHeaders
 WinHttpSetCredentials
 WintrustGetDefaultForUsage

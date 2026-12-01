@@ -149,6 +149,7 @@ HeapCompact(
     _In_ DWORD dwFlags
     );
 
+_Win32_SetLastError_
 WINBASEAPI
 BOOL
 WINAPI
