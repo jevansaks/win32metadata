@@ -12,6 +12,16 @@ RECOVERY.md. A rejected trial is not migrated coverage.
 
 ## Current source-owner batches: classify the residue before proposing readers
 
+The current [cross-category inventory](RECOVERY.md#current-cross-category-inventory)
+distinguishes actual remaining inputs from demonstrated gaps. Another 941
+source-proven function-like macro availability selectors have no effective
+fact in the qualified image and are removed as cleanup, leaving 2,403 rows.
+Native macros remain unchanged; this is not 941 migrated APIs. Sixteen
+already-native DXCore/MLOperator scope bridges are also removed separately,
+with all 15 compiler-owned enum scope facts and strict historical-legacy
+compatibility coverage preserved. Unmatched rows outside this bounded proof
+are not presumed dead.
+
 Following the actual DirectShow/VDS `#include` graphs finds another 171
 supported native interface owners that a same-basename IDL/header lookup
 misses. These now move through ten authoritative fragments and their two
@@ -149,9 +159,9 @@ Its categories must remain distinct:
 | Category | Concrete residual evidence and next action |
 | --- | --- |
 | Not yet migrated | The remaining LastError/availability/library rows and many of the 266 named enum definitions still need owner-by-owner native authoring and output review. Their mere presence is not a reader failure. |
-| Already-native redundancy | `DXCoreHardwareTypeFilterFlags=[ScopedEnum]` occurs twice in the emitter sidecar although dxcore_interface.h declares a genuine enum class. Matching native/legacy deduplication is supported; prove each use before retiring a row. Do not equate group-definition retirement with retiring all use-site associations. |
+| Already-native redundancy | Sixteen genuine DXCore/MLOperator enum-class scope bridges, including the duplicate DXCoreHardwareTypeFilterFlags row, are now retired with native production facts preserved. The real duplicate remains a strict legacy fixture control. Other rows still need individual proof; group-definition retirement is not use-site retirement. |
 | Erroneous or retired legacy policy | Four Agile remap entries remain (three patterns and IRestrictedErrorInfo). The accepted spec intentionally retires Agile rather than defining a new header carrier. These are legacy policy cleanup, not missing syntax. |
-| Current reader capability | Scalar typedef identity is not supplied by callback-alias recovery. `autoTypes.json` still creates wrappers such as BOOL/HANDLE; native scalar-typedef/AlsoUsableFor emission needs its own proven capability. Native buffer capacities are supported, but a separate initialized extent has no second final NativeArrayInfo/MemorySize payload. |
+| Current reader capability | Native nominal-typedef/AlsoUsableFor emission now exists separately from callback recovery: storage and aliases come from the compiler TU, while nominal selection/namespace policy stays explicit. This does not qualify all remaining BOOL/HANDLE wrapper/lifetime facts. Native buffer capacities are supported, but a separate initialized extent has no second final NativeArrayInfo/MemorySize payload. |
 | Non-header/projector policy | The 2,259 namespace assignments, external WinRT type-import identities, and nine `--exclude-auto-remap` compatibility-name pins encode projection/compatibility choices. Do not replace them with invented native declarations or annotation names. |
 | Native semantic/identity decision | HANDLE/CloseApi type defaults cannot simply be copied to every producer. Borrowed GetProcessHeap, pointer aliases, and cleanup APIs needing meaningful additional arguments require per-producer evidence. BeginUpdateResource's EndUpdateResource boolean and ClosePrivateNamespace's flags have no automatic reserved-NULL cleanup default. |
 | Explicit deferred compatibility | Nine CLR output selectors remain in the emitter sidecar (ten attribute occurrences because CLRCreateInstance also supplies Out). Twelve field-relative NativeArrayInfo rows plus CERT_INFO::rgExtension retain deferred CountFieldName projection. CreatePipe's two IgnoreIfReturn rows have no accepted header carrier. Keep these separate from supported stock SAL/COM-output migrations. |

@@ -1,5 +1,58 @@
 # Working-first recovery and sidecar reduction
 
+## Ineffective function-like macro availability selectors
+
+Another 941 availability rows are removed as ineffective legacy inputs, not
+header transfers. Each selector names an actual function-like macro in the
+selected SDK and current native header, across 48 owning headers. The
+qualified actual `b475` image has no availability attribute for the selector,
+its A/W variants or its native import name; the check covers methods,
+types and fields, not just imported functions. Selectors with a separately
+parsed declaration, configured remap, manual-module entry or compatibility
+hold are not in this cleanup.
+
+The control is ordinary run `47201942118`, WinMD artifact `15779413659`,
+SHA256 `BC802B3C33CC2CC4C242FBD301DD4D1A19E2DDAE1A5C06F9FD36E0A53EE7FB8E`.
+The [exact inventory](source-owner-interface-retirements.csv) records each
+removed row, real native macro spelling and source owner. Examples include
+AmsiResultIsMalware, BCRYPT_INIT_AUTH_MODE_INFO and the ordinary CommCtrl,
+Vfw and windowsx message-wrapper families. No native macro, declaration or
+functional metadata API is added or removed. An unprojected macro is not a
+failed declaration-annotation reader; exposing a new functional API for it
+would be a separate projection decision. Other unmatched selectors are
+not presumed ineffective. Actual Controls x86/x64/ARM64 and Multimedia
+consumer scrapes still succeed; final-image parity remains an ordinary-CI
+comparison requirement.
+
+The current three RSP residues are **6 LastError / 2,403 availability /
+175 manual libraries**. This cleanup is separate from the 171 composite-IDL
+transfers and 16 already-native enum-scope redundancies below.
+
+## Current cross-category inventory
+
+Counts are actual input records/occurrences, not unique APIs; properties can
+overlap. None of these raw totals is a count of demonstrated reader gaps.
+
+| Input | Current retained inventory | Classification and concrete boundary |
+| --- | --- | --- |
+| `autoTypes.json` | 436 records; 424 `NativeTypedef`, 147 `CloseApi`, 223 invalid-value lists, 10 `AlsoUsableFor` properties | Mixed explicit nominal-projection/namespace choices and contextual lifetime semantics. Native storage/alias discovery already exists in `NativeTypedefs`; copying type-wide cleanup to borrowed and owned producers would be wrong. HMODULE from LoadLibrary and GetModuleHandle cannot share an inferred ownership claim. AlsoUsableFor requires compiler-resolved canonical-compatible aliases; matching width alone does not qualify every strict handle conversion. |
+| `enums.json` | 290 records: 266 named groups, 24 existing-enum use extensions; 1,929 explicit member records, 771 use records, 71 auto-population rules | Substantial ordinary owner authoring remains with existing enum/association vocabulary. Native member provenance, complete names, owner/include closure and legacy type-substitution versus native storage must be checked per group. These are not 290 unsupported annotations. Explicit legacy aliases such as THREAD_CREATE_RUN_IMMEDIATELY must not be invented as SDK constants. |
+| `functionPointerFixups.json` | Four alias pairs; two request pointer-level reduction | Current task generates four remaps/exclusions plus the two reductions. PTHREAD_START_ROUTINE/LPTHREAD_START_ROUTINE and the other exact pairs require whole alias/partition/public-name proof before retirement; generic callback SAL recovery alone is not that proof. No new callback annotation is needed. |
+| `emitter.settings.rsp` | 1,360 rows: 11 type imports, 12 enum additions, 79 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
+| `scraper.settings.rsp` | 542 remaps, 52 type overrides, 114 exclusions, nine auto-remap exclusions, plus three configuration/library facts | Mixed native relationships and explicit compatibility policy. Native tag discovery is per translation unit; a partial-partition match is insufficient to delete global cross-partition routing. ABI namespace flattening, DWORD_PTR/UIntPtr projection and explicit exclusions are different from a missing native typedef. |
+| `ConstantsScraper.settings.rsp` | 614 rows: 15 attributes, 445 type overrides, 154 exclusions | Native constant-value/width authoring remains alongside deliberate constant-surface exclusions. HRESULT/NTSTATUS native type hints and address-family ushort overrides are concrete examples, not evidence that every row requires new syntax. |
+| Namespace and external type identity | 2,259 namespace assignments; the 11 emitter type imports above | Projector/assembly ownership, including external WinRT contract identities. Do not invent C++ namespaces or native declarations to encode them. |
+| Generated library scan and documentation | 26,376 scanned module rows; 90,502 documentation mappings | Scanner output remains the default, not a header migration target. Documentation routing is outside functional WinMD equivalence. |
+
+Within the 2,403 availability rows, the 18 demonstrated exported-name/C++
+overload cases, partial IRangeException/IResourceManager identities, missing
+authoritative IDL for always-generated headers and four conditional MSXML6
+namespace cases remain concrete, separate boundaries. The 175 manual-module
+rows remain 145 p2p, 27 CLR and three OPMXbox compatibility cases. The six
+LastError entries are the explicit AllJoyn compatibility hold.
+Unfinished supported authoring remains, so this is not a claim that the
+remaining totals are the final minimal non-header set.
+
 ## Already-native enum scope bridges
 
 Sixteen emitter rows for 15 DXCore/MLOperator types are redundant: their
@@ -47,7 +100,7 @@ This source/readback proof does not replace the ordinary final-image comparison.
 The generic IResourceManager row remains because these roots do not cover
 all actual native identities; no partial transfer is counted.
 
-Current remaining rows are six LastError, 3,344 availability and 175 manual
+After this composite group, remaining rows were six LastError, 3,344 availability and 175 manual
 libraries. Cumulative interface/supplemental/composite transfers above the
 direct checkpoint are 2,922 availability and 82 module rows, plus the same
 two separately counted ineffective-library cleanups. Other ordinary
