@@ -93,6 +93,10 @@ extern "C"{
 /* interface __MIDL_itf_portabledeviceconnectapi_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IPortableDeviceConnector;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -133,7 +137,7 @@ EXTERN_C const IID IID_IEnumPortableDeviceConnectors;
             /* [annotation][length_is][size_is][out] */ 
             _Out_writes_to_(cRequested,*pcFetched)  IPortableDeviceConnector **pConnectors,
             /* [annotation][unique][out][in] */ 
-            _Inout_  UINT32 *pcFetched) = 0;
+            _Inout_opt_  UINT32 *pcFetched) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Skip( 
             /* [annotation][in] */ 
@@ -178,7 +182,7 @@ EXTERN_C const IID IID_IEnumPortableDeviceConnectors;
             /* [annotation][length_is][size_is][out] */ 
             _Out_writes_to_(cRequested,*pcFetched)  IPortableDeviceConnector **pConnectors,
             /* [annotation][unique][out][in] */ 
-            _Inout_  UINT32 *pcFetched);
+            _Inout_opt_  UINT32 *pcFetched);
         
         DECLSPEC_XFGVIRT(IEnumPortableDeviceConnectors, Skip)
         HRESULT ( STDMETHODCALLTYPE *Skip )( 

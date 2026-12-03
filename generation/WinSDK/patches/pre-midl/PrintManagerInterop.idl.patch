@@ -1,0 +1,14 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/PrintManagerInterop.idl b/generation/WinSDK/RecompiledIdlHeaders/um/PrintManagerInterop.idl
+index 9fb51cca..3d12b9e9 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/PrintManagerInterop.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/PrintManagerInterop.idl
+@@ -1,3 +1,8 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IPrintManagerInterop;")
++cpp_quote("#endif")
++
+ /*  PrintManagerInterop.idl
+  *
+  *	IDL defines for COM APIs to support interop with Windows.Graphics.Printing.PrintManager

@@ -405,6 +405,55 @@ extern "C"{
 /* interface __MIDL_itf_mmc_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IImageList;
+struct _Win32_SupportedOS_WindowsVista_ IColumnData;
+struct _Win32_SupportedOS_WindowsVista_ IComponent;
+struct _Win32_SupportedOS_WindowsVista_ IComponent2;
+struct _Win32_SupportedOS_WindowsVista_ IComponentData;
+struct _Win32_SupportedOS_WindowsVista_ IComponentData2;
+struct _Win32_SupportedOS_WindowsVista_ IConsole;
+struct _Win32_SupportedOS_WindowsVista_ IConsole2;
+struct _Win32_SupportedOS_WindowsVista_ IConsole3;
+struct _Win32_SupportedOS_WindowsVista_ IConsoleNameSpace;
+struct _Win32_SupportedOS_WindowsVista_ IConsoleNameSpace2;
+struct _Win32_SupportedOS_WindowsVista_ IConsolePower;
+struct _Win32_SupportedOS_WindowsVista_ IConsolePowerSink;
+struct _Win32_SupportedOS_WindowsVista_ IConsoleVerb;
+struct _Win32_SupportedOS_WindowsVista_ IContextMenuCallback;
+struct _Win32_SupportedOS_WindowsVista_ IContextMenuCallback2;
+struct _Win32_SupportedOS_WindowsVista_ IContextMenuProvider;
+struct _Win32_SupportedOS_WindowsVista_ IControlbar;
+struct _Win32_SupportedOS_WindowsVista_ IDisplayHelp;
+struct _Win32_SupportedOS_WindowsVista_ IEnumTASK;
+struct _Win32_SupportedOS_WindowsVista_ IExtendContextMenu;
+struct _Win32_SupportedOS_WindowsVista_ IExtendControlbar;
+struct _Win32_SupportedOS_WindowsVista_ IExtendPropertySheet;
+struct _Win32_SupportedOS_WindowsVista_ IExtendPropertySheet2;
+struct _Win32_SupportedOS_WindowsVista_ IExtendTaskPad;
+struct _Win32_SupportedOS_WindowsVista_ IExtendView;
+struct _Win32_SupportedOS_WindowsVista_ IHeaderCtrl;
+struct _Win32_SupportedOS_WindowsVista_ IHeaderCtrl2;
+struct _Win32_SupportedOS_WindowsVista_ IMenuButton;
+struct _Win32_SupportedOS_WindowsVista_ IMessageView;
+struct _Win32_SupportedOS_WindowsVista_ IMMCVersionInfo;
+struct _Win32_SupportedOS_WindowsVista_ INodeProperties;
+struct _Win32_SupportedOS_WindowsVista_ IPropertySheetCallback;
+struct _Win32_SupportedOS_WindowsVista_ IPropertySheetProvider;
+struct _Win32_SupportedOS_WindowsVista_ IRequiredExtensions;
+struct _Win32_SupportedOS_WindowsVista_ IResultData;
+struct _Win32_SupportedOS_WindowsVista_ IResultData2;
+struct _Win32_SupportedOS_WindowsVista_ IResultDataCompare;
+struct _Win32_SupportedOS_WindowsVista_ IResultDataCompareEx;
+struct _Win32_SupportedOS_WindowsVista_ IResultOwnerData;
+struct _Win32_SupportedOS_WindowsVista_ ISnapinAbout;
+struct _Win32_SupportedOS_WindowsVista_ ISnapinHelp;
+struct _Win32_SupportedOS_WindowsVista_ ISnapinHelp2;
+struct _Win32_SupportedOS_WindowsVista_ IStringTable;
+struct _Win32_SupportedOS_WindowsVista_ IToolbar;
+struct _Win32_SupportedOS_WindowsVista_ IViewExtensionCallback;
+#endif
 #ifndef MMC_VER
 #define MMC_VER 0x0210
 #endif
@@ -2280,7 +2329,7 @@ EXTERN_C const IID IID_IContextMenuProvider;
             /* [annotation][in] */ 
             _In_  long yPos,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plSelected) = 0;
+            _Out_  long *plSelected) = 0;
         
     };
     
@@ -2341,7 +2390,7 @@ EXTERN_C const IID IID_IContextMenuProvider;
             /* [annotation][in] */ 
             _In_  long yPos,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plSelected);
+            _Out_  long *plSelected);
         
         END_INTERFACE
     } IContextMenuProviderVtbl;
@@ -3357,7 +3406,7 @@ EXTERN_C const IID IID_IPropertySheetCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IPropertySheetCallback * This,
+            __RPC__in IPropertySheetCallback * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3365,21 +3414,21 @@ EXTERN_C const IID IID_IPropertySheetCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IPropertySheetCallback * This);
+            __RPC__in IPropertySheetCallback * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IPropertySheetCallback * This);
+            __RPC__in IPropertySheetCallback * This);
         
         DECLSPEC_XFGVIRT(IPropertySheetCallback, AddPage)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *AddPage )( 
-            IPropertySheetCallback * This,
+            __RPC__in IPropertySheetCallback * This,
             /* [annotation][in] */ 
             _In_  HPROPSHEETPAGE hPage);
         
         DECLSPEC_XFGVIRT(IPropertySheetCallback, RemovePage)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *RemovePage )( 
-            IPropertySheetCallback * This,
+            __RPC__in IPropertySheetCallback * This,
             /* [annotation][in] */ 
             _In_  HPROPSHEETPAGE hPage);
         
@@ -5187,7 +5236,7 @@ EXTERN_C const IID IID_IEnumTASK;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IEnumTASK * This,
+            __RPC__in IEnumTASK * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5195,15 +5244,15 @@ EXTERN_C const IID IID_IEnumTASK;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IEnumTASK * This);
+            __RPC__in IEnumTASK * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IEnumTASK * This);
+            __RPC__in IEnumTASK * This);
         
         DECLSPEC_XFGVIRT(IEnumTASK, Next)
         HRESULT ( STDMETHODCALLTYPE *Next )( 
-            IEnumTASK * This,
+            __RPC__in IEnumTASK * This,
             /* [annotation][in] */ 
             _In_  ULONG celt,
             /* [annotation][length_is][size_is][out] */ 
@@ -5213,17 +5262,17 @@ EXTERN_C const IID IID_IEnumTASK;
         
         DECLSPEC_XFGVIRT(IEnumTASK, Skip)
         HRESULT ( STDMETHODCALLTYPE *Skip )( 
-            IEnumTASK * This,
+            __RPC__in IEnumTASK * This,
             /* [annotation][in] */ 
             _In_  ULONG celt);
         
         DECLSPEC_XFGVIRT(IEnumTASK, Reset)
         HRESULT ( STDMETHODCALLTYPE *Reset )( 
-            IEnumTASK * This);
+            __RPC__in IEnumTASK * This);
         
         DECLSPEC_XFGVIRT(IEnumTASK, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
-            IEnumTASK * This,
+            __RPC__in IEnumTASK * This,
             /* [annotation][out] */ 
             _Out_  IEnumTASK **ppenum);
         
@@ -5339,7 +5388,7 @@ EXTERN_C const IID IID_IExtendTaskPad;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IExtendTaskPad * This,
+            __RPC__in IExtendTaskPad * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5347,15 +5396,15 @@ EXTERN_C const IID IID_IExtendTaskPad;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IExtendTaskPad * This);
+            __RPC__in IExtendTaskPad * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IExtendTaskPad * This);
+            __RPC__in IExtendTaskPad * This);
         
         DECLSPEC_XFGVIRT(IExtendTaskPad, TaskNotify)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *TaskNotify )( 
-            IExtendTaskPad * This,
+            __RPC__in IExtendTaskPad * This,
             /* [annotation][in] */ 
             _In_  IDataObject *pdo,
             /* [annotation][in] */ 
@@ -5365,7 +5414,7 @@ EXTERN_C const IID IID_IExtendTaskPad;
         
         DECLSPEC_XFGVIRT(IExtendTaskPad, EnumTasks)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *EnumTasks )( 
-            IExtendTaskPad * This,
+            __RPC__in IExtendTaskPad * This,
             /* [annotation][in] */ 
             _In_  IDataObject *pdo,
             /* [annotation][string][in] */ 
@@ -5375,7 +5424,7 @@ EXTERN_C const IID IID_IExtendTaskPad;
         
         DECLSPEC_XFGVIRT(IExtendTaskPad, GetTitle)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetTitle )( 
-            IExtendTaskPad * This,
+            __RPC__in IExtendTaskPad * This,
             /* [annotation][string][in] */ 
             _In_  LPOLESTR pszGroup,
             /* [annotation][string][out] */ 
@@ -5383,7 +5432,7 @@ EXTERN_C const IID IID_IExtendTaskPad;
         
         DECLSPEC_XFGVIRT(IExtendTaskPad, GetDescriptiveText)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetDescriptiveText )( 
-            IExtendTaskPad * This,
+            __RPC__in IExtendTaskPad * This,
             /* [annotation][string][in] */ 
             _In_  LPOLESTR pszGroup,
             /* [annotation][string][out] */ 
@@ -5391,7 +5440,7 @@ EXTERN_C const IID IID_IExtendTaskPad;
         
         DECLSPEC_XFGVIRT(IExtendTaskPad, GetBackground)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetBackground )( 
-            IExtendTaskPad * This,
+            __RPC__in IExtendTaskPad * This,
             /* [annotation][string][in] */ 
             _In_  LPOLESTR pszGroup,
             /* [annotation][out] */ 
@@ -5399,7 +5448,7 @@ EXTERN_C const IID IID_IExtendTaskPad;
         
         DECLSPEC_XFGVIRT(IExtendTaskPad, GetListPadInfo)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetListPadInfo )( 
-            IExtendTaskPad * This,
+            __RPC__in IExtendTaskPad * This,
             /* [annotation][string][in] */ 
             _In_  LPOLESTR pszGroup,
             /* [annotation][out] */ 
@@ -5805,7 +5854,7 @@ EXTERN_C const IID IID_IRequiredExtensions;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IRequiredExtensions * This,
+            __RPC__in IRequiredExtensions * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5813,25 +5862,25 @@ EXTERN_C const IID IID_IRequiredExtensions;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IRequiredExtensions * This);
+            __RPC__in IRequiredExtensions * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IRequiredExtensions * This);
+            __RPC__in IRequiredExtensions * This);
         
         DECLSPEC_XFGVIRT(IRequiredExtensions, EnableAllExtensions)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *EnableAllExtensions )( 
-            IRequiredExtensions * This);
+            __RPC__in IRequiredExtensions * This);
         
         DECLSPEC_XFGVIRT(IRequiredExtensions, GetFirstExtension)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetFirstExtension )( 
-            IRequiredExtensions * This,
+            __RPC__in IRequiredExtensions * This,
             /* [annotation][out] */ 
             _Out_  LPCLSID pExtCLSID);
         
         DECLSPEC_XFGVIRT(IRequiredExtensions, GetNextExtension)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetNextExtension )( 
-            IRequiredExtensions * This,
+            __RPC__in IRequiredExtensions * This,
             /* [annotation][out] */ 
             _Out_  LPCLSID pExtCLSID);
         

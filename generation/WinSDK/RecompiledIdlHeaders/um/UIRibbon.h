@@ -166,6 +166,21 @@ extern "C"{
 /* interface __MIDL_itf_uiribbon_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IUIApplication;
+struct _Win32_SupportedOS_Windows7_ IUICollection;
+struct _Win32_SupportedOS_Windows7_ IUICollectionChangedEvent;
+struct _Win32_SupportedOS_Windows7_ IUICommandHandler;
+struct _Win32_SupportedOS_Windows7_ IUIContextualUI;
+struct _Win32_SupportedOS_Windows8_ IUIEventingManager;
+struct _Win32_SupportedOS_Windows8_ IUIEventLogger;
+struct _Win32_SupportedOS_Windows7_ IUIFramework;
+struct _Win32_SupportedOS_Windows7_ IUIImage;
+struct _Win32_SupportedOS_Windows7_ IUIImageFromBitmap;
+struct _Win32_SupportedOS_Windows7_ IUIRibbon;
+struct _Win32_SupportedOS_Windows7_ IUISimplePropertySet;
+#endif
 //****************************************************************************
 //
 //  Copyright (c) Microsoft Corporation. All rights reserved.

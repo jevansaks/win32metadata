@@ -1,0 +1,16 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Wsdhost.idl b/generation/WinSDK/RecompiledIdlHeaders/um/Wsdhost.idl
+index 82f97195..2b8defde 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/Wsdhost.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/Wsdhost.idl
+@@ -1,3 +1,10 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDDeviceHost;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDDeviceHostNotify;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDServiceMessaging;")
++cpp_quote("#endif")
++
+ //+-------------------------------------------------------------------------
+ //
+ //  Microsoft Windows

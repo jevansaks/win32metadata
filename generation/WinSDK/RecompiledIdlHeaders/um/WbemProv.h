@@ -282,6 +282,22 @@ extern "C"{
 /* interface __MIDL_itf_wbemprov_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IWbemDecoupledBasicEventProvider;
+struct _Win32_SupportedOS_WindowsVista_ IWbemDecoupledRegistrar;
+struct _Win32_SupportedOS_WindowsVista_ IWbemEventConsumerProvider;
+struct _Win32_SupportedOS_WindowsVista_ IWbemEventProvider;
+struct _Win32_SupportedOS_WindowsVista_ IWbemEventProviderQuerySink;
+struct _Win32_SupportedOS_WindowsVista_ IWbemEventProviderSecurity;
+struct _Win32_SupportedOS_WindowsVista_ IWbemEventSink;
+struct _Win32_SupportedOS_WindowsVista_ IWbemHiPerfProvider;
+struct _Win32_SupportedOS_WindowsVista_ IWbemPropertyProvider;
+struct _Win32_SupportedOS_WindowsVista_ IWbemProviderIdentity;
+struct _Win32_SupportedOS_WindowsVista_ IWbemProviderInit;
+struct _Win32_SupportedOS_WindowsVista_ IWbemProviderInitSink;
+struct _Win32_SupportedOS_WindowsVista_ IWbemUnboundObjectSink;
+#endif
 /*******************************************************************************/
 /*                                                                             */
 /*    Copyright (c) Microsoft Corporation.  All rights reserved.               */
@@ -789,7 +805,7 @@ EXTERN_C const IID IID_IWbemEventProviderSecurity;
             /* [annotation][in] */ 
             _In_  long lSidLength,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(lSidLength)  const BYTE *pSid) = 0;
+            _In_reads_opt_(lSidLength)  const BYTE *pSid) = 0;
         
     };
     
@@ -826,7 +842,7 @@ EXTERN_C const IID IID_IWbemEventProviderSecurity;
             /* [annotation][in] */ 
             _In_  long lSidLength,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(lSidLength)  const BYTE *pSid);
+            _In_reads_opt_(lSidLength)  const BYTE *pSid);
         
         END_INTERFACE
     } IWbemEventProviderSecurityVtbl;
@@ -1064,13 +1080,13 @@ EXTERN_C const IID IID_IWbemProviderInit;
     public:
         virtual HRESULT STDMETHODCALLTYPE Initialize( 
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszUser,
+            _In_opt_  LPWSTR wszUser,
             /* [annotation][in] */ 
             _In_  LONG lFlags,
             /* [annotation][string][in] */ 
             _In_  LPWSTR wszNamespace,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszLocale,
+            _In_opt_  LPWSTR wszLocale,
             /* [annotation][in] */ 
             _In_  IWbemServices *pNamespace,
             /* [annotation][in] */ 
@@ -1107,13 +1123,13 @@ EXTERN_C const IID IID_IWbemProviderInit;
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
             __RPC__in IWbemProviderInit * This,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszUser,
+            _In_opt_  LPWSTR wszUser,
             /* [annotation][in] */ 
             _In_  LONG lFlags,
             /* [annotation][string][in] */ 
             _In_  LPWSTR wszNamespace,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszLocale,
+            _In_opt_  LPWSTR wszLocale,
             /* [annotation][in] */ 
             _In_  IWbemServices *pNamespace,
             /* [annotation][in] */ 
@@ -1256,7 +1272,7 @@ EXTERN_C const IID IID_IWbemHiPerfProvider;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWbemHiPerfProvider * This,
+            __RPC__in IWbemHiPerfProvider * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1264,15 +1280,15 @@ EXTERN_C const IID IID_IWbemHiPerfProvider;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWbemHiPerfProvider * This);
+            __RPC__in IWbemHiPerfProvider * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWbemHiPerfProvider * This);
+            __RPC__in IWbemHiPerfProvider * This);
         
         DECLSPEC_XFGVIRT(IWbemHiPerfProvider, QueryInstances)
         HRESULT ( STDMETHODCALLTYPE *QueryInstances )( 
-            IWbemHiPerfProvider * This,
+            __RPC__in IWbemHiPerfProvider * This,
             /* [annotation][in] */ 
             _In_  IWbemServices *pNamespace,
             /* [annotation][string][in] */ 
@@ -1286,7 +1302,7 @@ EXTERN_C const IID IID_IWbemHiPerfProvider;
         
         DECLSPEC_XFGVIRT(IWbemHiPerfProvider, CreateRefresher)
         HRESULT ( STDMETHODCALLTYPE *CreateRefresher )( 
-            IWbemHiPerfProvider * This,
+            __RPC__in IWbemHiPerfProvider * This,
             /* [annotation][in] */ 
             _In_  IWbemServices *pNamespace,
             /* [annotation][in] */ 
@@ -1296,7 +1312,7 @@ EXTERN_C const IID IID_IWbemHiPerfProvider;
         
         DECLSPEC_XFGVIRT(IWbemHiPerfProvider, CreateRefreshableObject)
         HRESULT ( STDMETHODCALLTYPE *CreateRefreshableObject )( 
-            IWbemHiPerfProvider * This,
+            __RPC__in IWbemHiPerfProvider * This,
             /* [annotation][in] */ 
             _In_  IWbemServices *pNamespace,
             /* [annotation][in] */ 
@@ -1314,7 +1330,7 @@ EXTERN_C const IID IID_IWbemHiPerfProvider;
         
         DECLSPEC_XFGVIRT(IWbemHiPerfProvider, StopRefreshing)
         HRESULT ( STDMETHODCALLTYPE *StopRefreshing )( 
-            IWbemHiPerfProvider * This,
+            __RPC__in IWbemHiPerfProvider * This,
             /* [annotation][in] */ 
             _In_  IWbemRefresher *pRefresher,
             /* [annotation][in] */ 
@@ -1324,7 +1340,7 @@ EXTERN_C const IID IID_IWbemHiPerfProvider;
         
         DECLSPEC_XFGVIRT(IWbemHiPerfProvider, CreateRefreshableEnum)
         HRESULT ( STDMETHODCALLTYPE *CreateRefreshableEnum )( 
-            IWbemHiPerfProvider * This,
+            __RPC__in IWbemHiPerfProvider * This,
             /* [annotation][in] */ 
             _In_  IWbemServices *pNamespace,
             /* [annotation][string][in] */ 
@@ -1342,7 +1358,7 @@ EXTERN_C const IID IID_IWbemHiPerfProvider;
         
         DECLSPEC_XFGVIRT(IWbemHiPerfProvider, GetObjects)
         HRESULT ( STDMETHODCALLTYPE *GetObjects )( 
-            IWbemHiPerfProvider * This,
+            __RPC__in IWbemHiPerfProvider * This,
             /* [annotation][in] */ 
             _In_  IWbemServices *pNamespace,
             /* [annotation][in] */ 
@@ -1450,7 +1466,7 @@ EXTERN_C const IID IID_IWbemDecoupledRegistrar;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWbemDecoupledRegistrar * This,
+            __RPC__in IWbemDecoupledRegistrar * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1458,15 +1474,15 @@ EXTERN_C const IID IID_IWbemDecoupledRegistrar;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWbemDecoupledRegistrar * This);
+            __RPC__in IWbemDecoupledRegistrar * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWbemDecoupledRegistrar * This);
+            __RPC__in IWbemDecoupledRegistrar * This);
         
         DECLSPEC_XFGVIRT(IWbemDecoupledRegistrar, Register)
         HRESULT ( STDMETHODCALLTYPE *Register )( 
-            IWbemDecoupledRegistrar * This,
+            __RPC__in IWbemDecoupledRegistrar * This,
             /* [annotation][in] */ 
             _In_  long a_Flags,
             /* [annotation][in] */ 
@@ -1484,7 +1500,7 @@ EXTERN_C const IID IID_IWbemDecoupledRegistrar;
         
         DECLSPEC_XFGVIRT(IWbemDecoupledRegistrar, UnRegister)
         HRESULT ( STDMETHODCALLTYPE *UnRegister )( 
-            IWbemDecoupledRegistrar * This);
+            __RPC__in IWbemDecoupledRegistrar * This);
         
         END_INTERFACE
     } IWbemDecoupledRegistrarVtbl;
@@ -1725,7 +1741,7 @@ EXTERN_C const IID IID_IWbemDecoupledBasicEventProvider;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWbemDecoupledBasicEventProvider * This,
+            __RPC__in IWbemDecoupledBasicEventProvider * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1733,15 +1749,15 @@ EXTERN_C const IID IID_IWbemDecoupledBasicEventProvider;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWbemDecoupledBasicEventProvider * This);
+            __RPC__in IWbemDecoupledBasicEventProvider * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWbemDecoupledBasicEventProvider * This);
+            __RPC__in IWbemDecoupledBasicEventProvider * This);
         
         DECLSPEC_XFGVIRT(IWbemDecoupledRegistrar, Register)
         HRESULT ( STDMETHODCALLTYPE *Register )( 
-            IWbemDecoupledBasicEventProvider * This,
+            __RPC__in IWbemDecoupledBasicEventProvider * This,
             /* [annotation][in] */ 
             _In_  long a_Flags,
             /* [annotation][in] */ 
@@ -1759,11 +1775,11 @@ EXTERN_C const IID IID_IWbemDecoupledBasicEventProvider;
         
         DECLSPEC_XFGVIRT(IWbemDecoupledRegistrar, UnRegister)
         HRESULT ( STDMETHODCALLTYPE *UnRegister )( 
-            IWbemDecoupledBasicEventProvider * This);
+            __RPC__in IWbemDecoupledBasicEventProvider * This);
         
         DECLSPEC_XFGVIRT(IWbemDecoupledBasicEventProvider, GetSink)
         HRESULT ( STDMETHODCALLTYPE *GetSink )( 
-            IWbemDecoupledBasicEventProvider * This,
+            __RPC__in IWbemDecoupledBasicEventProvider * This,
             /* [annotation][in] */ 
             _In_  long a_Flags,
             /* [annotation][in] */ 
@@ -1773,7 +1789,7 @@ EXTERN_C const IID IID_IWbemDecoupledBasicEventProvider;
         
         DECLSPEC_XFGVIRT(IWbemDecoupledBasicEventProvider, GetService)
         HRESULT ( STDMETHODCALLTYPE *GetService )( 
-            IWbemDecoupledBasicEventProvider * This,
+            __RPC__in IWbemDecoupledBasicEventProvider * This,
             /* [annotation][in] */ 
             _In_  long a_Flags,
             /* [annotation][in] */ 
@@ -1926,9 +1942,9 @@ EXTERN_C const IID IID_IWbemEventSink;
             /* [annotation][in] */ 
             _In_  HRESULT hResult,
             /* [annotation][unique][in] */ 
-            _In_  BSTR strParam,
+            _In_opt_  BSTR strParam,
             /* [annotation][unique][in] */ 
-            _In_  IWbemClassObject *pObjParam);
+            _In_opt_  IWbemClassObject *pObjParam);
         
         DECLSPEC_XFGVIRT(IWbemEventSink, SetSinkSecurity)
         HRESULT ( STDMETHODCALLTYPE *SetSinkSecurity )( 

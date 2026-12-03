@@ -221,6 +221,32 @@ extern "C"{
 /* interface __MIDL_itf_sbe_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IEnumStreamBufferRecordingAttrib;
+struct _Win32_SupportedOS_Windows7_ ISBE2Crossbar;
+struct _Win32_SupportedOS_Windows7_ ISBE2EnumStream;
+struct _Win32_SupportedOS_Windows7_ ISBE2FileScan;
+struct _Win32_SupportedOS_Windows7_ ISBE2GlobalEvent;
+struct _Win32_SupportedOS_Windows7_ ISBE2GlobalEvent2;
+struct _Win32_SupportedOS_Windows7_ ISBE2MediaTypeProfile;
+struct _Win32_SupportedOS_Windows7_ ISBE2SpanningEvent;
+struct _Win32_SupportedOS_Windows7_ ISBE2StreamMap;
+struct _Win32_SupportedOS_WindowsXP_ IStreamBufferConfigure;
+struct _Win32_SupportedOS_WindowsXP_ IStreamBufferConfigure2;
+struct _Win32_SupportedOS_WindowsVista_ IStreamBufferConfigure3;
+struct _Win32_SupportedOS_WindowsXP_ IStreamBufferDataCounters;
+struct _Win32_SupportedOS_WindowsXP_ IStreamBufferInitialize;
+struct _Win32_SupportedOS_WindowsXP_ IStreamBufferMediaSeeking;
+struct _Win32_SupportedOS_WindowsXP_ IStreamBufferMediaSeeking2;
+struct _Win32_SupportedOS_WindowsXP_ IStreamBufferRecComp;
+struct _Win32_SupportedOS_WindowsXP_ IStreamBufferRecordControl;
+struct _Win32_SupportedOS_WindowsXP_ IStreamBufferRecordingAttribute;
+struct _Win32_SupportedOS_WindowsXP_ IStreamBufferSink;
+struct _Win32_SupportedOS_WindowsXP_ IStreamBufferSink2;
+struct _Win32_SupportedOS_WindowsXP_ IStreamBufferSink3;
+struct _Win32_SupportedOS_WindowsXP_ IStreamBufferSource;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -266,7 +292,7 @@ EXTERN_C const IID IID_IStreamBufferInitialize;
         virtual HRESULT STDMETHODCALLTYPE SetSIDs( 
             /* [annotation][in] */ 
             _In_  DWORD cSIDs,
-            /* [size_is][in] */ PSID *ppSID) = 0;
+            /* [size_is][in] */ __RPC__in_ecount_full(cSIDs) PSID *ppSID) = 0;
         
     };
     
@@ -279,7 +305,7 @@ EXTERN_C const IID IID_IStreamBufferInitialize;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IStreamBufferInitialize * This,
+            __RPC__in IStreamBufferInitialize * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -287,24 +313,24 @@ EXTERN_C const IID IID_IStreamBufferInitialize;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IStreamBufferInitialize * This);
+            __RPC__in IStreamBufferInitialize * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IStreamBufferInitialize * This);
+            __RPC__in IStreamBufferInitialize * This);
         
         DECLSPEC_XFGVIRT(IStreamBufferInitialize, SetHKEY)
         HRESULT ( STDMETHODCALLTYPE *SetHKEY )( 
-            IStreamBufferInitialize * This,
+            __RPC__in IStreamBufferInitialize * This,
             /* [annotation][in] */ 
             _In_  HKEY hkeyRoot);
         
         DECLSPEC_XFGVIRT(IStreamBufferInitialize, SetSIDs)
         HRESULT ( STDMETHODCALLTYPE *SetSIDs )( 
-            IStreamBufferInitialize * This,
+            __RPC__in IStreamBufferInitialize * This,
             /* [annotation][in] */ 
             _In_  DWORD cSIDs,
-            /* [size_is][in] */ PSID *ppSID);
+            /* [size_is][in] */ __RPC__in_ecount_full(cSIDs) PSID *ppSID);
         
         END_INTERFACE
     } IStreamBufferInitializeVtbl;

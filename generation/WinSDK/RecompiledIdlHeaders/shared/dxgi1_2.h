@@ -122,6 +122,18 @@ extern "C"{
 /* [local] */ 
 
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IDXGIAdapter2;
+struct _Win32_SupportedOS_Windows8_ IDXGIDevice2;
+struct _Win32_SupportedOS_Windows8_ IDXGIDisplayControl;
+struct _Win32_SupportedOS_Windows8_ IDXGIFactory2;
+struct _Win32_SupportedOS_Windows8_ IDXGIOutput1;
+struct _Win32_SupportedOS_Windows8_ IDXGIOutputDuplication;
+struct _Win32_SupportedOS_Windows8_ IDXGIResource1;
+struct _Win32_SupportedOS_Windows8_ IDXGISurface2;
+struct _Win32_SupportedOS_Windows8_ IDXGISwapChain1;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)

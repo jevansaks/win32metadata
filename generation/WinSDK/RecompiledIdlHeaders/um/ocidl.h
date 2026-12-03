@@ -342,6 +342,43 @@ extern "C"{
 /* [local] */ 
 
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IAdviseSinkEx;
+struct _Win32_SupportedOS_Windows2000_ IClassFactory2;
+struct _Win32_SupportedOS_Windows2000_ IConnectionPoint;
+struct _Win32_SupportedOS_Windows2000_ IConnectionPointContainer;
+struct _Win32_SupportedOS_Windows2000_ IEnumConnectionPoints;
+struct _Win32_SupportedOS_Windows2000_ IEnumConnections;
+struct _Win32_SupportedOS_Windows2000_ IEnumOleUndoUnits;
+struct _Win32_SupportedOS_Windows2000_ IFont;
+struct _Win32_SupportedOS_Windows2000_ IFontDisp;
+struct _Win32_SupportedOS_Windows2000_ IObjectWithSite;
+struct _Win32_SupportedOS_Windows2000_ IOleControl;
+struct _Win32_SupportedOS_Windows2000_ IOleControlSite;
+struct _Win32_SupportedOS_Windows2000_ IOleInPlaceObjectWindowless;
+struct _Win32_SupportedOS_Windows2000_ IOleInPlaceSiteEx;
+struct _Win32_SupportedOS_Windows2000_ IOleInPlaceSiteWindowless;
+struct _Win32_SupportedOS_Windows2000_ IOleParentUndoUnit;
+struct _Win32_SupportedOS_Windows2000_ IOleUndoManager;
+struct _Win32_SupportedOS_Windows2000_ IOleUndoUnit;
+struct _Win32_SupportedOS_Windows2000_ IPerPropertyBrowsing;
+struct _Win32_SupportedOS_Windows2000_ IPersistStreamInit;
+struct _Win32_SupportedOS_Windows2000_ IPicture;
+struct _Win32_SupportedOS_Windows2000_ IPictureDisp;
+struct _Win32_SupportedOS_Windows2000_ IPointerInactive;
+struct _Win32_SupportedOS_Windows2000_ IPropertyNotifySink;
+struct _Win32_SupportedOS_Windows2000_ IPropertyPage;
+struct _Win32_SupportedOS_Windows2000_ IPropertyPage2;
+struct _Win32_SupportedOS_Windows2000_ IPropertyPageSite;
+struct _Win32_SupportedOS_Windows2000_ IProvideClassInfo;
+struct _Win32_SupportedOS_Windows2000_ IProvideClassInfo2;
+struct _Win32_SupportedOS_Windows2000_ IProvideMultipleClassInfo;
+struct _Win32_SupportedOS_Windows2000_ IQuickActivate;
+struct _Win32_SupportedOS_Windows2000_ ISimpleFrameSite;
+struct _Win32_SupportedOS_Windows2000_ ISpecifyPropertyPages;
+struct _Win32_SupportedOS_Windows2000_ IViewObjectEx;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 //+-------------------------------------------------------------------------
 //

@@ -1,4 +1,16 @@
 cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows81_ IDXGIDecodeSwapChain;")
+cpp_quote("struct _Win32_SupportedOS_Windows81_ IDXGIDevice3;")
+cpp_quote("struct _Win32_SupportedOS_Windows81_ IDXGIFactory3;")
+cpp_quote("struct _Win32_SupportedOS_Windows81_ IDXGIFactoryMedia;")
+cpp_quote("struct _Win32_SupportedOS_Windows81_ IDXGIOutput2;")
+cpp_quote("struct _Win32_SupportedOS_Windows81_ IDXGIOutput3;")
+cpp_quote("struct _Win32_SupportedOS_Windows81_ IDXGISwapChain2;")
+cpp_quote("struct _Win32_SupportedOS_Windows81_ IDXGISwapChainMedia;")
+cpp_quote("#endif")
+
+cpp_quote("#include <win32metadata_annotations.h>")
 #include <win32metadata_annotations.h>
 // Copyright (c) Microsoft Corporation.  All Rights Reserved
 

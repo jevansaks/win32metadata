@@ -1,3 +1,13 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFunctionDiscovery;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFunctionDiscoveryNotification;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFunctionInstance;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFunctionInstanceCollection;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFunctionInstanceCollectionQuery;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFunctionInstanceQuery;")
+cpp_quote("#endif")
+
 //
 //  Copyright (c) Microsoft Corporation. All rights reserved.
 //

@@ -129,6 +129,19 @@ extern "C"{
 /* interface __MIDL_itf_wincodecsdk_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IWICComponentFactory;
+struct _Win32_SupportedOS_WindowsXP_ IWICMetadataBlockReader;
+struct _Win32_SupportedOS_WindowsXP_ IWICMetadataBlockWriter;
+struct _Win32_SupportedOS_WindowsXP_ IWICMetadataHandlerInfo;
+struct _Win32_SupportedOS_WindowsXP_ IWICMetadataReader;
+struct _Win32_SupportedOS_WindowsXP_ IWICMetadataReaderInfo;
+struct _Win32_SupportedOS_WindowsXP_ IWICMetadataWriter;
+struct _Win32_SupportedOS_WindowsXP_ IWICMetadataWriterInfo;
+struct _Win32_SupportedOS_WindowsXP_ IWICPersistStream;
+struct _Win32_SupportedOS_WindowsXP_ IWICStreamProvider;
+#endif
 DEFINE_GUID(GUID_MetadataFormatUnknown, 0xA45E592F, 0x9078, 0x4A7C, 0xAD, 0xB5, 0x4E, 0xDC, 0x4F, 0xD6, 0x1B, 0x1F);
 DEFINE_GUID(GUID_MetadataFormatIfd, 0x537396C6, 0x2D8A, 0x4BB6, 0x9B, 0xF8, 0x2F, 0x0A, 0x8E, 0x2A, 0x3A, 0xDF);
 DEFINE_GUID(GUID_MetadataFormatSubIfd, 0x58A2E128, 0x2DB9, 0x4E57, 0xBB, 0x14, 0x51, 0x77, 0x89, 0x1E, 0xD3, 0x31);

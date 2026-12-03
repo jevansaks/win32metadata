@@ -1,0 +1,23 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fsrmscreen.idl b/generation/WinSDK/RecompiledIdlHeaders/um/fsrmscreen.idl
+index 0ea71530..5224603e 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/fsrmscreen.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/fsrmscreen.idl
+@@ -1,3 +1,17 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileGroup;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileGroupImported;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileGroupManager;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileScreen;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileScreenBase;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileScreenException;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileScreenManager;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileScreenTemplate;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileScreenTemplateImported;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileScreenTemplateManager;")
++cpp_quote("#endif")
++
+ //////////////////////////////////////
+ //        Imports
+ //

@@ -1,3 +1,17 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICComponentFactory;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataBlockReader;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataBlockWriter;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataHandlerInfo;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataReader;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataReaderInfo;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataWriter;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataWriterInfo;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICPersistStream;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICStreamProvider;")
+cpp_quote("#endif")
+
 //+-----------------------------------------------------------------------
 //
 //  Copyright (c) Microsoft Corporation.  All rights reserved.

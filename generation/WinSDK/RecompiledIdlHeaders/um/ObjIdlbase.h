@@ -520,6 +520,41 @@ extern "C"{
 /* interface __MIDL_itf_objidlbase_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IAgileObject;
+struct _Win32_SupportedOS_Windows81_ IAgileReference;
+struct _Win32_SupportedOS_Windows2000_ ICallFactory;
+struct _Win32_SupportedOS_Windows2000_ ICancelMethodCalls;
+struct _Win32_SupportedOS_Windows2000_ IClientSecurity;
+struct _Win32_SupportedOS_Windows2000_ IComThreadingInfo;
+struct _Win32_SupportedOS_Windows2000_ IContext;
+struct _Win32_SupportedOS_Windows2000_ IEnumContextProps;
+struct _Win32_SupportedOS_Windows2000_ IEnumString;
+struct _Win32_SupportedOS_Windows2000_ IEnumUnknown;
+struct _Win32_SupportedOS_Windows2000_ IExternalConnection;
+struct _Win32_SupportedOS_Windows8_ IFastRundown;
+struct _Win32_SupportedOS_Windows2000_ IGlobalInterfaceTable;
+struct _Win32_SupportedOS_WindowsVista_ IGlobalOptions;
+struct _Win32_SupportedOS_Windows2000_ IInternalUnknown;
+struct _Win32_SupportedOS_Windows2000_ IMarshal;
+struct _Win32_SupportedOS_Windows8_ IMarshalingStream;
+struct _Win32_SupportedOS_Windows2000_ IMultiQI;
+struct _Win32_SupportedOS_Windows8_ INoMarshal;
+struct _Win32_SupportedOS_Windows2000_ IProcessInitControl;
+struct _Win32_SupportedOS_Windows2000_ IPSFactoryBuffer;
+struct _Win32_SupportedOS_Windows2000_ IRpcChannelBuffer;
+struct _Win32_SupportedOS_Windows2000_ IRpcOptions;
+struct _Win32_SupportedOS_Windows2000_ IRpcProxyBuffer;
+struct _Win32_SupportedOS_Windows2000_ IRpcStubBuffer;
+struct _Win32_SupportedOS_Windows2000_ IServerSecurity;
+struct _Win32_SupportedOS_Windows2000_ IStdMarshalInfo;
+struct _Win32_SupportedOS_Windows2000_ ISurrogate;
+struct _Win32_SupportedOS_Windows2000_ ISynchronize;
+struct _Win32_SupportedOS_Windows2000_ ISynchronizeContainer;
+struct _Win32_SupportedOS_Windows2000_ ISynchronizeEvent;
+struct _Win32_SupportedOS_Windows2000_ ISynchronizeHandle;
+#endif
 #include <winapifamily.h>
 #include <win32metadata_annotations.h>
 #if defined(__cplusplus) && !defined(CINTERFACE)

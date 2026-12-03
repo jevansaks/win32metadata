@@ -1,0 +1,20 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MSAAText.Idl b/generation/WinSDK/RecompiledIdlHeaders/um/MSAAText.Idl
+index 37955e28..90472c23 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/MSAAText.Idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/MSAAText.Idl
+@@ -1,3 +1,14 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAccClientDocMgr;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAccDictionary;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAccServerDocMgr;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ICoCreatedLocally;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ICoCreateLocally;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITfMSAAControl;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVersionInfo;")
++cpp_quote("#endif")
++
+ // MSAAText.idl : IDL source for MSAAText.dll
+ //
+ 

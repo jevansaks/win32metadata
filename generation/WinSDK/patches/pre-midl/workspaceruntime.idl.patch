@@ -1,0 +1,22 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/workspaceruntime.idl b/generation/WinSDK/RecompiledIdlHeaders/um/workspaceruntime.idl
+index fa8c7a3e..1ad72f2f 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/workspaceruntime.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/workspaceruntime.idl
+@@ -1,3 +1,16 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IWorkspace;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IWorkspace2;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IWorkspace3;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IWorkspaceRegistration;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IWorkspaceRegistration2;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IWorkspaceReportMessage;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IWorkspaceScriptable;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IWorkspaceScriptable2;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IWorkspaceScriptable3;")
++cpp_quote("#endif")
++
+ // WorkspaceRuntime.idl : IDL source for WorkspaceRuntime
+ //
+ 

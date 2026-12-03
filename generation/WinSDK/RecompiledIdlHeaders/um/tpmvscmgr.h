@@ -111,6 +111,11 @@ extern "C"{
 /* interface __MIDL_itf_tpmvscmgr_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ ITpmVirtualSmartCardManager;
+struct _Win32_SupportedOS_Windows8_ ITpmVirtualSmartCardManagerStatusCallback;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -304,11 +309,11 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager;
             /* [annotation][in] */ 
             _In_  DWORD cbAdminKey,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbAdminKcv)  const BYTE *pbAdminKcv,
+            _In_reads_opt_(cbAdminKcv)  const BYTE *pbAdminKcv,
             /* [annotation][in] */ 
             _In_  DWORD cbAdminKcv,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbPuk)  const BYTE *pbPuk,
+            _In_reads_opt_(cbPuk)  const BYTE *pbPuk,
             /* [annotation][in] */ 
             _In_  DWORD cbPuk,
             /* [annotation][size_is][in] */ 
@@ -318,7 +323,7 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager;
             /* [annotation][in] */ 
             _In_  BOOL fGenerate,
             /* [annotation][unique][in] */ 
-            _In_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
+            _In_opt_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppszInstanceId,
             /* [annotation][out] */ 
@@ -328,7 +333,7 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszInstanceId,
             /* [annotation][unique][in] */ 
-            _In_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
+            _In_opt_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
             /* [annotation][out] */ 
             _Out_  BOOL *pfNeedReboot) = 0;
         
@@ -369,11 +374,11 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager;
             /* [annotation][in] */ 
             _In_  DWORD cbAdminKey,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbAdminKcv)  const BYTE *pbAdminKcv,
+            _In_reads_opt_(cbAdminKcv)  const BYTE *pbAdminKcv,
             /* [annotation][in] */ 
             _In_  DWORD cbAdminKcv,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbPuk)  const BYTE *pbPuk,
+            _In_reads_opt_(cbPuk)  const BYTE *pbPuk,
             /* [annotation][in] */ 
             _In_  DWORD cbPuk,
             /* [annotation][size_is][in] */ 
@@ -383,7 +388,7 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager;
             /* [annotation][in] */ 
             _In_  BOOL fGenerate,
             /* [annotation][unique][in] */ 
-            _In_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
+            _In_opt_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppszInstanceId,
             /* [annotation][out] */ 
@@ -395,7 +400,7 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszInstanceId,
             /* [annotation][unique][in] */ 
-            _In_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
+            _In_opt_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
             /* [annotation][out] */ 
             _Out_  BOOL *pfNeedReboot);
         
@@ -474,11 +479,11 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager2;
             /* [annotation][in] */ 
             _In_  DWORD cbAdminKey,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbAdminKcv)  const BYTE *pbAdminKcv,
+            _In_reads_opt_(cbAdminKcv)  const BYTE *pbAdminKcv,
             /* [annotation][in] */ 
             _In_  DWORD cbAdminKcv,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbPuk)  const BYTE *pbPuk,
+            _In_reads_opt_(cbPuk)  const BYTE *pbPuk,
             /* [annotation][in] */ 
             _In_  DWORD cbPuk,
             /* [annotation][size_is][in] */ 
@@ -486,13 +491,13 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager2;
             /* [annotation][in] */ 
             _In_  DWORD cbPin,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbPinPolicy)  const BYTE *pbPinPolicy,
+            _In_reads_opt_(cbPinPolicy)  const BYTE *pbPinPolicy,
             /* [annotation][in] */ 
             _In_  DWORD cbPinPolicy,
             /* [annotation][in] */ 
             _In_  BOOL fGenerate,
             /* [annotation][unique][in] */ 
-            _In_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
+            _In_opt_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppszInstanceId,
             /* [annotation][out] */ 
@@ -535,11 +540,11 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager2;
             /* [annotation][in] */ 
             _In_  DWORD cbAdminKey,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbAdminKcv)  const BYTE *pbAdminKcv,
+            _In_reads_opt_(cbAdminKcv)  const BYTE *pbAdminKcv,
             /* [annotation][in] */ 
             _In_  DWORD cbAdminKcv,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbPuk)  const BYTE *pbPuk,
+            _In_reads_opt_(cbPuk)  const BYTE *pbPuk,
             /* [annotation][in] */ 
             _In_  DWORD cbPuk,
             /* [annotation][size_is][in] */ 
@@ -549,7 +554,7 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager2;
             /* [annotation][in] */ 
             _In_  BOOL fGenerate,
             /* [annotation][unique][in] */ 
-            _In_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
+            _In_opt_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppszInstanceId,
             /* [annotation][out] */ 
@@ -561,7 +566,7 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager2;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszInstanceId,
             /* [annotation][unique][in] */ 
-            _In_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
+            _In_opt_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
             /* [annotation][out] */ 
             _Out_  BOOL *pfNeedReboot);
         
@@ -577,11 +582,11 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager2;
             /* [annotation][in] */ 
             _In_  DWORD cbAdminKey,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbAdminKcv)  const BYTE *pbAdminKcv,
+            _In_reads_opt_(cbAdminKcv)  const BYTE *pbAdminKcv,
             /* [annotation][in] */ 
             _In_  DWORD cbAdminKcv,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbPuk)  const BYTE *pbPuk,
+            _In_reads_opt_(cbPuk)  const BYTE *pbPuk,
             /* [annotation][in] */ 
             _In_  DWORD cbPuk,
             /* [annotation][size_is][in] */ 
@@ -589,13 +594,13 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager2;
             /* [annotation][in] */ 
             _In_  DWORD cbPin,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbPinPolicy)  const BYTE *pbPinPolicy,
+            _In_reads_opt_(cbPinPolicy)  const BYTE *pbPinPolicy,
             /* [annotation][in] */ 
             _In_  DWORD cbPinPolicy,
             /* [annotation][in] */ 
             _In_  BOOL fGenerate,
             /* [annotation][unique][in] */ 
-            _In_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
+            _In_opt_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppszInstanceId,
             /* [annotation][out] */ 
@@ -680,11 +685,11 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager3;
             /* [annotation][in] */ 
             _In_  DWORD cbAdminKey,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbAdminKcv)  const BYTE *pbAdminKcv,
+            _In_reads_opt_(cbAdminKcv)  const BYTE *pbAdminKcv,
             /* [annotation][in] */ 
             _In_  DWORD cbAdminKcv,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbPuk)  const BYTE *pbPuk,
+            _In_reads_opt_(cbPuk)  const BYTE *pbPuk,
             /* [annotation][in] */ 
             _In_  DWORD cbPuk,
             /* [annotation][size_is][in] */ 
@@ -692,7 +697,7 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager3;
             /* [annotation][in] */ 
             _In_  DWORD cbPin,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbPinPolicy)  const BYTE *pbPinPolicy,
+            _In_reads_opt_(cbPinPolicy)  const BYTE *pbPinPolicy,
             /* [annotation][in] */ 
             _In_  DWORD cbPinPolicy,
             /* [annotation][in] */ 
@@ -700,7 +705,7 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager3;
             /* [annotation][in] */ 
             _In_  BOOL fGenerate,
             /* [annotation][unique][in] */ 
-            _In_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
+            _In_opt_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppszInstanceId) = 0;
         
@@ -741,11 +746,11 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager3;
             /* [annotation][in] */ 
             _In_  DWORD cbAdminKey,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbAdminKcv)  const BYTE *pbAdminKcv,
+            _In_reads_opt_(cbAdminKcv)  const BYTE *pbAdminKcv,
             /* [annotation][in] */ 
             _In_  DWORD cbAdminKcv,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbPuk)  const BYTE *pbPuk,
+            _In_reads_opt_(cbPuk)  const BYTE *pbPuk,
             /* [annotation][in] */ 
             _In_  DWORD cbPuk,
             /* [annotation][size_is][in] */ 
@@ -755,7 +760,7 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager3;
             /* [annotation][in] */ 
             _In_  BOOL fGenerate,
             /* [annotation][unique][in] */ 
-            _In_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
+            _In_opt_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppszInstanceId,
             /* [annotation][out] */ 
@@ -767,7 +772,7 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager3;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pszInstanceId,
             /* [annotation][unique][in] */ 
-            _In_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
+            _In_opt_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
             /* [annotation][out] */ 
             _Out_  BOOL *pfNeedReboot);
         
@@ -783,11 +788,11 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager3;
             /* [annotation][in] */ 
             _In_  DWORD cbAdminKey,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbAdminKcv)  const BYTE *pbAdminKcv,
+            _In_reads_opt_(cbAdminKcv)  const BYTE *pbAdminKcv,
             /* [annotation][in] */ 
             _In_  DWORD cbAdminKcv,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbPuk)  const BYTE *pbPuk,
+            _In_reads_opt_(cbPuk)  const BYTE *pbPuk,
             /* [annotation][in] */ 
             _In_  DWORD cbPuk,
             /* [annotation][size_is][in] */ 
@@ -795,13 +800,13 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager3;
             /* [annotation][in] */ 
             _In_  DWORD cbPin,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbPinPolicy)  const BYTE *pbPinPolicy,
+            _In_reads_opt_(cbPinPolicy)  const BYTE *pbPinPolicy,
             /* [annotation][in] */ 
             _In_  DWORD cbPinPolicy,
             /* [annotation][in] */ 
             _In_  BOOL fGenerate,
             /* [annotation][unique][in] */ 
-            _In_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
+            _In_opt_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppszInstanceId,
             /* [annotation][out] */ 
@@ -819,11 +824,11 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager3;
             /* [annotation][in] */ 
             _In_  DWORD cbAdminKey,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbAdminKcv)  const BYTE *pbAdminKcv,
+            _In_reads_opt_(cbAdminKcv)  const BYTE *pbAdminKcv,
             /* [annotation][in] */ 
             _In_  DWORD cbAdminKcv,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbPuk)  const BYTE *pbPuk,
+            _In_reads_opt_(cbPuk)  const BYTE *pbPuk,
             /* [annotation][in] */ 
             _In_  DWORD cbPuk,
             /* [annotation][size_is][in] */ 
@@ -831,7 +836,7 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager3;
             /* [annotation][in] */ 
             _In_  DWORD cbPin,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbPinPolicy)  const BYTE *pbPinPolicy,
+            _In_reads_opt_(cbPinPolicy)  const BYTE *pbPinPolicy,
             /* [annotation][in] */ 
             _In_  DWORD cbPinPolicy,
             /* [annotation][in] */ 
@@ -839,7 +844,7 @@ EXTERN_C const IID IID_ITpmVirtualSmartCardManager3;
             /* [annotation][in] */ 
             _In_  BOOL fGenerate,
             /* [annotation][unique][in] */ 
-            _In_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
+            _In_opt_  ITpmVirtualSmartCardManagerStatusCallback *pStatusCallback,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppszInstanceId);
         

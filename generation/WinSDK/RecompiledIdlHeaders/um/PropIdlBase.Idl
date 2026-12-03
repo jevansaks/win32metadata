@@ -1,4 +1,12 @@
 cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumSTATPROPSETSTG;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumSTATPROPSTG;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPropertySetStorage;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPropertyStorage;")
+cpp_quote("#endif")
+
+cpp_quote("#include <win32metadata_annotations.h>")
 #include <win32metadata_annotations.h>
 cpp_quote("#include <winapifamily.h>")
 

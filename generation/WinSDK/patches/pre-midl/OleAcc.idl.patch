@@ -1,9 +1,23 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/OleAcc.idl b/generation/WinSDK/RecompiledIdlHeaders/um/OleAcc.idl
-index e391a3cf..7b95b3ca 100644
+index e391a3cf..0d63be33 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/OleAcc.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/OleAcc.idl
-@@ -76,15 +76,26 @@ cpp_quote("// MSAA API Prototypes")
+@@ -1,3 +1,13 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAccessible;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAccessibleHandler;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IAccessibleWindowlessSite;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAccIdentity;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAccPropServer;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAccPropServices;")
++cpp_quote("#endif")
++
+ //+-------------------------------------------------------------------------
+ //
+ //  Microsoft Windows
+@@ -76,15 +86,26 @@ cpp_quote("// MSAA API Prototypes")
  cpp_quote("//=--------------------------------------------------------------------------=")
  cpp_quote("")
  
@@ -31,7 +45,7 @@ index e391a3cf..7b95b3ca 100644
  cpp_quote("STDAPI_(UINT)   GetRoleTextW(_In_ DWORD lRole, _Out_writes_opt_(cchRoleMax) LPWSTR lpszRole, _In_ UINT cchRoleMax);")
  cpp_quote("")
  cpp_quote("#ifdef UNICODE")
-@@ -93,7 +104,11 @@ cpp_quote("#else")
+@@ -93,7 +114,11 @@ cpp_quote("#else")
  cpp_quote("#define GetRoleText     GetRoleTextA")
  cpp_quote("#endif // UNICODE")
  cpp_quote("")
@@ -43,7 +57,7 @@ index e391a3cf..7b95b3ca 100644
  cpp_quote("STDAPI_(UINT)   GetStateTextW(_In_ DWORD lStateBit, _Out_writes_opt_(cchState) LPWSTR lpszState, _In_ UINT cchState);")
  cpp_quote("#ifdef UNICODE")
  cpp_quote("#define GetStateText    GetStateTextW")
-@@ -101,12 +116,16 @@ cpp_quote("#else")
+@@ -101,12 +126,16 @@ cpp_quote("#else")
  cpp_quote("#define GetStateText    GetStateTextA")
  cpp_quote("#endif // UNICODE")
  cpp_quote("")
@@ -63,7 +77,7 @@ index e391a3cf..7b95b3ca 100644
  cpp_quote("")
  cpp_quote("#ifdef UNICODE")
  cpp_quote("#define CreateStdAccessibleProxy     CreateStdAccessibleProxyW")
-@@ -120,8 +139,10 @@ cpp_quote("#define ANRUS_PRIORITY_AUDIO_ACTIVE     0x0000004")
+@@ -120,8 +149,10 @@ cpp_quote("#define ANRUS_PRIORITY_AUDIO_ACTIVE     0x0000004")
  cpp_quote("#define ANRUS_PRIORITY_AUDIO_ACTIVE_NODUCK 0x0000008")
  cpp_quote("#define ANRUS_PRIORITY_AUDIO_DYNAMIC_DUCK 0x0000010")
  cpp_quote("")

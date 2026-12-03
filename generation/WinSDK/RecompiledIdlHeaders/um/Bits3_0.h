@@ -186,6 +186,17 @@ extern "C"{
 /* [local] */ 
 
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IBackgroundCopyCallback2;
+struct _Win32_SupportedOS_WindowsVista_ IBackgroundCopyFile3;
+struct _Win32_SupportedOS_WindowsVista_ IBackgroundCopyJob4;
+struct _Win32_SupportedOS_WindowsVista_ IBitsPeer;
+struct _Win32_SupportedOS_WindowsVista_ IBitsPeerCacheAdministration;
+struct _Win32_SupportedOS_WindowsVista_ IBitsPeerCacheRecord;
+struct _Win32_SupportedOS_WindowsVista_ IEnumBitsPeerCacheRecords;
+struct _Win32_SupportedOS_WindowsVista_ IEnumBitsPeers;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)

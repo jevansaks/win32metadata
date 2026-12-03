@@ -86,6 +86,12 @@ extern "C"{
 /* interface __MIDL_itf_dxgi1_6_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_17134_ IDXGIFactory6;
+struct _Win32_SupportedOS_17763_ IDXGIFactory7;
+struct _Win32_SupportedOS_10240_ IDXGIOutput6;
+#endif
 // Copyright (c) Microsoft Corporation.  All Rights Reserved
 #include <win32metadata_annotations.h>
 #include <winapifamily.h>

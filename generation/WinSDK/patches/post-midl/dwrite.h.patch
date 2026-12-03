@@ -1,0 +1,38 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dwrite.h b/generation/WinSDK/RecompiledIdlHeaders/um/dwrite.h
+index 8ade596a..befaa2d4 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/dwrite.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/dwrite.h
+@@ -1,3 +1,32 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows7_ IDWriteBitmapRenderTarget;
++struct _Win32_SupportedOS_Windows7_ IDWriteFactory;
++struct _Win32_SupportedOS_Windows7_ IDWriteFont;
++struct _Win32_SupportedOS_Windows7_ IDWriteFontCollection;
++struct _Win32_SupportedOS_Windows7_ IDWriteFontCollectionLoader;
++struct _Win32_SupportedOS_Windows7_ IDWriteFontFace;
++struct _Win32_SupportedOS_Windows7_ IDWriteFontFamily;
++struct _Win32_SupportedOS_Windows7_ IDWriteFontFile;
++struct _Win32_SupportedOS_Windows7_ IDWriteFontFileEnumerator;
++struct _Win32_SupportedOS_Windows7_ IDWriteFontFileLoader;
++struct _Win32_SupportedOS_Windows7_ IDWriteFontFileStream;
++struct _Win32_SupportedOS_Windows7_ IDWriteFontList;
++struct _Win32_SupportedOS_Windows7_ IDWriteGdiInterop;
++struct _Win32_SupportedOS_Windows7_ IDWriteGlyphRunAnalysis;
++struct _Win32_SupportedOS_Windows7_ IDWriteInlineObject;
++struct _Win32_SupportedOS_Windows7_ IDWriteLocalizedStrings;
++struct _Win32_SupportedOS_Windows7_ IDWritePixelSnapping;
++struct _Win32_SupportedOS_Windows7_ IDWriteRenderingParams;
++struct _Win32_SupportedOS_Windows7_ IDWriteTextAnalysisSink;
++struct _Win32_SupportedOS_Windows7_ IDWriteTextAnalysisSource;
++struct _Win32_SupportedOS_Windows7_ IDWriteTextAnalyzer;
++struct _Win32_SupportedOS_Windows7_ IDWriteTextFormat;
++struct _Win32_SupportedOS_Windows7_ IDWriteTextLayout;
++struct _Win32_SupportedOS_Windows7_ IDWriteTextRenderer;
++struct _Win32_SupportedOS_Windows7_ IDWriteTypography;
++#endif
++
+ //+--------------------------------------------------------------------------
+ //
+ //  Copyright (c) Microsoft Corporation.  All rights reserved.

@@ -1,4 +1,9 @@
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IQueryAssociations;
+#endif
+
+#include <win32metadata_annotations.h>
 
 /*****************************************************************************\
 *                                                                             *

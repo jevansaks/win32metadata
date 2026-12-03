@@ -1,13 +1,28 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj.h b/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj.h
+index 438dff65..8fe0d61d 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj.h
-@@ -1,3 +1,4 @@
+@@ -1,3 +1,18 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows2000_ IActiveDesktopP;
++struct _Win32_SupportedOS_Windows2000_ IADesktopP2;
++struct _Win32_SupportedOS_Windows2000_ IColumnProvider;
++struct _Win32_SupportedOS_Windows2000_ ICurrentWorkingDirectory;
++struct _Win32_SupportedOS_Windows2000_ IDockingWindowFrame;
++struct _Win32_SupportedOS_Windows2000_ IDocViewSite;
++struct _Win32_SupportedOS_WindowsXP_ INewShortcutHookA;
++struct _Win32_SupportedOS_WindowsXP_ INewShortcutHookW;
++struct _Win32_SupportedOS_WindowsXP_ IShellFolderBand;
++struct _Win32_SupportedOS_WindowsXP_ IThumbnailCapture;
++#endif
++
 +#include <win32metadata_annotations.h>
  /*===========================================================================
  
  Copyright (c) Microsoft Corporation. All rights reserved.
-@@ -438,7 +439,7 @@
+@@ -438,7 +453,7 @@ DECLARE_INTERFACE_IID_(IDockingWindowFrame, IOleWindow, "47d2657a-7b27-11d0-8ca9
  {
      STDMETHOD(AddToolbar) (THIS_ _In_ IUnknown* punkSrc, _In_ PCWSTR pwszItem, DWORD dwAddFlags) PURE;
      STDMETHOD(RemoveToolbar) (THIS_ _In_ IUnknown* punkSrc, DWORD dwRemoveFlags) PURE;
@@ -16,7 +31,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj.h b/generation/Win
  };
  
  
-@@ -750,6 +751,7 @@
+@@ -750,6 +765,7 @@ typedef struct _SHChangeProductKeyAsIDList {
  #endif /* NTDDI_WIN2K */
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -24,7 +39,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj.h b/generation/Win
  //  use SHChangeNotifyRegisterThread() to enable Async Register and Deregister.
  //  call with SCNRT_ENABLE at the thread proc begining and SCNRT_DISABLE at the end
  //  the call with SCNRT_DISABLE can block while it synchronizes with the main ChangeNotify thread
-@@ -762,17 +764,22 @@
+@@ -762,17 +778,22 @@ STDAPI_(void) SHChangeNotifyRegisterThread(SCNRT_STATUS status);
  #if (NTDDI_VERSION >= NTDDI_WINXP)
  #endif
  SHSTDAPI_(void) PathQualify(_Inout_ PWSTR psz);
@@ -47,7 +62,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj.h b/generation/Win
  
  WINSHELLAPI HPSXA WINAPI SHCreatePropSheetExtArray(_In_ HKEY hKey, _In_opt_ PCWSTR pszSubKey, UINT max_iface);
  
-@@ -796,11 +803,13 @@
+@@ -796,11 +817,13 @@ DECLARE_INTERFACE_IID_(IDefViewFrame, IUnknown, "710EB7A0-45ED-11D0-924A-0020AFC
  #define PPCF_NODIRECTORIES           0x00000010        // don't match to directories
  #define PPCF_FORCEQUALIFY            0x00000040        // qualify even non-relative names
  #define PPCF_LONGESTPOSSIBLE         0x00000080        // always find the longest possible name
@@ -61,7 +76,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj.h b/generation/Win
  SHSTDAPI SHLoadOLE(LPARAM lParam);
  #endif
  
-@@ -865,10 +874,12 @@
+@@ -865,10 +888,12 @@ typedef struct _TBINFO
      UINT        uFlags;         // out (one of TBIF_ flags)
  } TBINFO;
  typedef TBINFO * LPTBINFO;
@@ -74,7 +89,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj.h b/generation/Win
  SHSTDAPI_(BOOL) SHOpenPropSheetW(_In_opt_ LPCWSTR pszCaption, _In_reads_opt_(ckeys) HKEY ahkeys[], UINT ckeys,
                                   _In_opt_ const CLSID * pclsidDefault, _In_ IDataObject *pdtobj,
                                   _In_opt_ IShellBrowser *psb, _In_opt_ LPCWSTR pStartPage);
-@@ -943,6 +954,7 @@
+@@ -943,6 +968,7 @@ typedef const SFV_SETITEMPOS *PCSFV_SETITEMPOS;
  #include <poppack.h>        /* Return to byte packing */
  
  #ifdef __urlmon_h__
@@ -82,7 +97,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj.h b/generation/Win
  //    NOTE: urlmon.h must be included before shlobj.h to access this function.
  //
  //    SoftwareUpdateMessageBox
-@@ -994,6 +1006,7 @@
+@@ -994,6 +1020,7 @@ SHDOCAPI_(DWORD) SoftwareUpdateMessageBox( _In_opt_ HWND hWnd,
  #endif  // NTDDI_WINXP
  
  #if (NTDDI_VERSION >= NTDDI_WIN2K)
@@ -90,7 +105,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj.h b/generation/Win
  
  //
  // The SHMultiFileProperties API displays a property sheet for a
-@@ -1015,9 +1028,12 @@
+@@ -1015,9 +1042,12 @@ SHDOCAPI_(DWORD) SoftwareUpdateMessageBox( _In_opt_ HWND hWnd,
  SHSTDAPI SHMultiFileProperties(_In_ IDataObject *pdtobj, DWORD dwFlags);
  
  #endif  // NTDDI_WIN2K

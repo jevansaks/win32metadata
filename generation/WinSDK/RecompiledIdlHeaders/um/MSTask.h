@@ -102,6 +102,15 @@ extern "C"{
 /* [local] */ 
 
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IEnumWorkItems;
+struct _Win32_SupportedOS_Windows2000_ IProvideTaskPage;
+struct _Win32_SupportedOS_Windows2000_ IScheduledWorkItem;
+struct _Win32_SupportedOS_Windows2000_ ITask;
+struct _Win32_SupportedOS_Windows2000_ ITaskScheduler;
+struct _Win32_SupportedOS_Windows2000_ ITaskTrigger;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)

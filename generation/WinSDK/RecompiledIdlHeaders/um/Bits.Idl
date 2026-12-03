@@ -1,3 +1,14 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IBackgroundCopyCallback;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IBackgroundCopyError;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IBackgroundCopyFile;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IBackgroundCopyJob;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IBackgroundCopyManager;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IEnumBackgroundCopyFiles;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IEnumBackgroundCopyJobs;")
+cpp_quote("#endif")
+
 //=======================================================================
 //
 //  Copyright (c) 2000 Microsoft Corporation.  All Rights Reserved.

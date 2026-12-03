@@ -1,0 +1,16 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/DocumentTarget.idl b/generation/WinSDK/RecompiledIdlHeaders/um/DocumentTarget.idl
+index e5ad72cc..3a56307c 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/DocumentTarget.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/DocumentTarget.idl
+@@ -1,3 +1,10 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IPrintDocumentPackageStatusEvent;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IPrintDocumentPackageTarget;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IPrintDocumentPackageTargetFactory;")
++cpp_quote("#endif")
++
+ //+--------------------------------------------------------------------------
+ //
+ //  Copyright (c) Microsoft Corporation

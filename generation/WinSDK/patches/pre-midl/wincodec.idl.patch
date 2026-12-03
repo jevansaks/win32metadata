@@ -1,9 +1,59 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wincodec.idl b/generation/WinSDK/RecompiledIdlHeaders/um/wincodec.idl
-index eaee871f..97711523 100644
+index eaee871f..5d8a3ce2 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/wincodec.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/wincodec.idl
-@@ -2212,7 +2212,7 @@ interface IWICD3DTextureSource : IUnknown
+@@ -1,3 +1,49 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICBitmap;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICBitmapClipper;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICBitmapCodecInfo;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICBitmapCodecProgressNotification;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICBitmapDecoder;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICBitmapDecoderInfo;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICBitmapEncoderInfo;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICBitmapFlipRotator;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICBitmapFrameDecode;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICBitmapFrameEncode;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICBitmapLock;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICBitmapScaler;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICBitmapSource;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICBitmapSourceTransform;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICColorContext;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICColorTransform;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICComponentInfo;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IWICDdsDecoder;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IWICDdsEncoder;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IWICDdsFrameDecode;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICDevelopRaw;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICDevelopRawNotificationCallback;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICEnumMetadataItem;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICFastMetadataEncoder;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICFormatConverter;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICFormatConverterInfo;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IWICImageEncoder;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICImagingFactory;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IWICImagingFactory2;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IWICJpegFrameDecode;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IWICJpegFrameEncode;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataQueryReader;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataQueryWriter;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICPalette;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICPixelFormatInfo;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IWICPixelFormatInfo2;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IWICPlanarBitmapFrameEncode;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IWICPlanarBitmapSourceTransform;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IWICPlanarFormatConverter;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IWICProgressCallback;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IWICProgressiveLevelControl;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICStream;")
++cpp_quote("#endif")
++
+ /*++ BUILD Version: 0002    // Increment this if a change has global effects
+ 
+ Copyright (c) 2000 Microsoft Corporation
+@@ -2212,7 +2258,7 @@ interface IWICD3DTextureSource : IUnknown
          [annotation("_In_")] IUnknown* pD3DDevice,
          [annotation("_In_opt_")] IPropertyBag2* pID3DTextureOptions,
          REFIID riid,
@@ -12,7 +62,7 @@ index eaee871f..97711523 100644
          );
  
      HRESULT GetTransformedTexture(
-@@ -2224,7 +2224,7 @@ interface IWICD3DTextureSource : IUnknown
+@@ -2224,7 +2270,7 @@ interface IWICD3DTextureSource : IUnknown
          [annotation("_In_")] IUnknown* pD3DDevice,
          [annotation("_In_opt_")] IPropertyBag2* pID3DTextureOptions,
          REFIID riid,
@@ -21,7 +71,7 @@ index eaee871f..97711523 100644
          );
  
      HRESULT DoesSupportD3DDeviceType(
-@@ -2443,7 +2443,7 @@ interface IWICBitmapCodecInfo : IWICComponentInfo
+@@ -2443,7 +2489,7 @@ interface IWICBitmapCodecInfo : IWICComponentInfo
  interface IWICBitmapEncoderInfo : IWICBitmapCodecInfo
  {
      HRESULT CreateInstance(
@@ -30,7 +80,7 @@ index eaee871f..97711523 100644
          );
  };
  
-@@ -2478,7 +2478,7 @@ interface IWICBitmapDecoderInfo : IWICBitmapCodecInfo
+@@ -2478,7 +2524,7 @@ interface IWICBitmapDecoderInfo : IWICBitmapCodecInfo
          );
  
      HRESULT CreateInstance(

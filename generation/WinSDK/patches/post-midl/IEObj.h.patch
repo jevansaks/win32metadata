@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/IEObj.h b/generation/WinSDK/RecompiledIdlHeaders/um/IEObj.h
-index c42be908..ce635c0e 100644
+index c42be908..e0ec22c3 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/IEObj.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/IEObj.h
 @@ -35,6 +35,7 @@
@@ -18,4 +18,28 @@ index c42be908..ce635c0e 100644
 +_Win32_ImportLibrary_("Ieframe.dll")
  STDAPI IEDisassociateThreadWithTab(_In_ DWORD dwTabThreadID,
                                     _In_ DWORD dwAssociatedThreadID);
+ 
+@@ -56,6 +58,7 @@ STDAPI IEDisassociateThreadWithTab(_In_ DWORD dwTabThreadID,
+ // TRUE- InPrivate Browsing is enabled.
+ // FALSE - InPrivate Browsing is not enabled.
+ //
++_Win32_ImportLibrary_("Ieframe.dll")
+ BOOL IEIsInPrivateBrowsing();
+ 
+ // This method returns Internet Explorer's InPrivate Blocking status.
+@@ -64,6 +67,7 @@ BOOL IEIsInPrivateBrowsing();
+ // TRUE- InPrivate Blocking is enabled.
+ // FALSE - InPrivate Blocking is not enabled.
+ //
++_Win32_ImportLibrary_("Ieframe.dll")
+ BOOL IEInPrivateFilteringEnabled();
+ 
+ // This method returns Internet Explorer's Tracking Protection status.
+@@ -72,6 +76,7 @@ BOOL IEInPrivateFilteringEnabled();
+ // TRUE- Tracking Protection is enabled.
+ // FALSE - Tracking Protection is not enabled.
+ //
++_Win32_ImportLibrary_("Ieframe.dll")
+ BOOL IETrackingProtectionEnabled();
+ 
  

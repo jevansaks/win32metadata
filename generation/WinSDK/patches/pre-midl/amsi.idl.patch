@@ -1,8 +1,20 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/amsi.idl b/generation/WinSDK/RecompiledIdlHeaders/um/amsi.idl
+index 72a8aa66..3df77cbb 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/amsi.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/amsi.idl
-@@ -5,6 +5,7 @@
+@@ -1,3 +1,10 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_10240_ IAmsiStream;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IAntimalware;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IAntimalwareProvider;")
++cpp_quote("#endif")
++
+ /*******************************************************
+  *                                                     *
+  *     Copyright (C) Microsoft. All rights reserved.   *
+@@ -5,6 +12,7 @@
   *******************************************************/
  
  cpp_quote("#include <winapifamily.h>")
@@ -10,19 +22,45 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/amsi.idl b/generation/Win
  cpp_quote("")
  
  #pragma region Desktop Family
-@@ -313,9 +314,14 @@ cpp_quote("")
+@@ -313,21 +321,32 @@ cpp_quote("")
  cpp_quote("DECLARE_HANDLE(HAMSICONTEXT);")
  cpp_quote("DECLARE_HANDLE(HAMSISESSION);")
  cpp_quote("")
 +cpp_quote("#if defined(WIN32METADATA) && defined(__clang__)")
++cpp_quote("_Win32_SupportedOS_10240_")
 +cpp_quote("STDAPI_(VOID) AmsiUninitialize(")
 +cpp_quote("    _In_  HAMSICONTEXT amsiContext);")
 +cpp_quote("#endif")
 +cpp_quote("")
++cpp_quote("_Win32_SupportedOS_10240_")
  cpp_quote("STDAPI AmsiInitialize(")
  cpp_quote("    _In_  LPCWSTR appName,")
 -cpp_quote("    _Outptr_ HAMSICONTEXT* amsiContext);")
 +cpp_quote("    _Outptr_ _Win32_RAIIFree_(AmsiUninitialize) HAMSICONTEXT* amsiContext);")
  cpp_quote("")
++cpp_quote("_Win32_SupportedOS_10240_")
  cpp_quote("STDAPI_(VOID) AmsiUninitialize(")
  cpp_quote("    _In_  HAMSICONTEXT amsiContext);")
+ cpp_quote("")
++cpp_quote("_Win32_SupportedOS_10240_")
+ cpp_quote("STDAPI AmsiOpenSession(")
+ cpp_quote("    _In_  HAMSICONTEXT amsiContext,")
+ cpp_quote("    _Out_ HAMSISESSION* amsiSession);")
+ cpp_quote("")
++cpp_quote("_Win32_SupportedOS_10240_")
+ cpp_quote("STDAPI_(VOID) AmsiCloseSession(")
+ cpp_quote("    _In_  HAMSICONTEXT amsiContext,")
+ cpp_quote("    _In_  HAMSISESSION amsiSession);")
+ cpp_quote("")
++cpp_quote("_Win32_SupportedOS_10240_")
+ cpp_quote("STDAPI AmsiScanBuffer(")
+ cpp_quote("    _In_  HAMSICONTEXT amsiContext,")
+ cpp_quote("    _In_reads_bytes_(length) PVOID buffer,")
+@@ -343,6 +362,7 @@ cpp_quote("    _In_  ULONG length,")
+ cpp_quote("    _In_opt_  LPCWSTR contentName,")
+ cpp_quote("    _Out_ AMSI_RESULT* result);")
+ cpp_quote("")
++cpp_quote("_Win32_SupportedOS_10240_")
+ cpp_quote("STDAPI AmsiScanString(")
+ cpp_quote("    _In_  HAMSICONTEXT amsiContext,")
+ cpp_quote("    _In_  LPCWSTR string,")

@@ -395,6 +395,28 @@ extern "C"{
 /* interface __MIDL_itf_netfw_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ INetFwAuthorizedApplication;
+struct _Win32_SupportedOS_WindowsVista_ INetFwAuthorizedApplications;
+struct _Win32_SupportedOS_WindowsVista_ INetFwIcmpSettings;
+struct _Win32_SupportedOS_WindowsVista_ INetFwMgr;
+struct _Win32_SupportedOS_WindowsVista_ INetFwOpenPort;
+struct _Win32_SupportedOS_WindowsVista_ INetFwOpenPorts;
+struct _Win32_SupportedOS_WindowsVista_ INetFwPolicy;
+struct _Win32_SupportedOS_WindowsVista_ INetFwPolicy2;
+struct _Win32_SupportedOS_Windows7_ INetFwProduct;
+struct _Win32_SupportedOS_Windows7_ INetFwProducts;
+struct _Win32_SupportedOS_WindowsVista_ INetFwProfile;
+struct _Win32_SupportedOS_WindowsVista_ INetFwRemoteAdminSettings;
+struct _Win32_SupportedOS_WindowsVista_ INetFwRule;
+struct _Win32_SupportedOS_Windows7_ INetFwRule2;
+struct _Win32_SupportedOS_Windows8_ INetFwRule3;
+struct _Win32_SupportedOS_WindowsVista_ INetFwRules;
+struct _Win32_SupportedOS_WindowsVista_ INetFwService;
+struct _Win32_SupportedOS_WindowsVista_ INetFwServiceRestriction;
+struct _Win32_SupportedOS_WindowsVista_ INetFwServices;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -498,6 +520,7 @@ WINAPI
 NetworkIsolationUnregisterForAppContainerChanges(
     _In_ HANDLE registrationObject 
     );
+_Win32_ImportLibrary_("Firewallapi.dll")
 HRESULT
 WINAPI
 NetworkIsolationEnumerateAppContainerRules(
@@ -555,6 +578,7 @@ typedef void (CALLBACK *PNETISO_EDP_ID_CALLBACK_FN) (
     );
 #define NETISO_GEID_FOR_WDAG 0x01
 #define NETISO_GEID_FOR_NEUTRAL_AWARE 0x02
+_Win32_ImportLibrary_("Firewallapi.dll")
 DWORD
 WINAPI
 NetworkIsolationGetEnterpriseIdAsync(
@@ -564,6 +588,7 @@ NetworkIsolationGetEnterpriseIdAsync(
     _In_   PNETISO_EDP_ID_CALLBACK_FN callback,
     _Out_  HANDLE *hOperation 
     );
+_Win32_ImportLibrary_("Firewallapi.dll")
 DWORD
 WINAPI
 NetworkIsolationGetEnterpriseIdClose(
@@ -670,7 +695,7 @@ EXTERN_C const IID IID_INetFwRemoteAdminSettings;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_IpVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_IP_VERSION *ipVersion) = 0;
+            _Out_  NET_FW_IP_VERSION *ipVersion) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_IpVersion( 
             /* [annotation][in] */ 
@@ -678,7 +703,7 @@ EXTERN_C const IID IID_INetFwRemoteAdminSettings;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Scope( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_SCOPE *scope) = 0;
+            _Out_  NET_FW_SCOPE *scope) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Scope( 
             /* [annotation][in] */ 
@@ -686,7 +711,7 @@ EXTERN_C const IID IID_INetFwRemoteAdminSettings;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_RemoteAddresses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *remoteAddrs) = 0;
+            _Out_  BSTR *remoteAddrs) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_RemoteAddresses( 
             /* [annotation][in] */ 
@@ -694,7 +719,7 @@ EXTERN_C const IID IID_INetFwRemoteAdminSettings;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Enabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled) = 0;
+            _Out_  VARIANT_BOOL *enabled) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Enabled( 
             /* [annotation][in] */ 
@@ -756,7 +781,7 @@ EXTERN_C const IID IID_INetFwRemoteAdminSettings;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwRemoteAdminSettings * This,
+            __RPC__in INetFwRemoteAdminSettings * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -778,7 +803,7 @@ EXTERN_C const IID IID_INetFwRemoteAdminSettings;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IpVersion )( 
             __RPC__in INetFwRemoteAdminSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_IP_VERSION *ipVersion);
+            _Out_  NET_FW_IP_VERSION *ipVersion);
         
         DECLSPEC_XFGVIRT(INetFwRemoteAdminSettings, put_IpVersion)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IpVersion )( 
@@ -790,7 +815,7 @@ EXTERN_C const IID IID_INetFwRemoteAdminSettings;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Scope )( 
             __RPC__in INetFwRemoteAdminSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_SCOPE *scope);
+            _Out_  NET_FW_SCOPE *scope);
         
         DECLSPEC_XFGVIRT(INetFwRemoteAdminSettings, put_Scope)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Scope )( 
@@ -802,7 +827,7 @@ EXTERN_C const IID IID_INetFwRemoteAdminSettings;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RemoteAddresses )( 
             __RPC__in INetFwRemoteAdminSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *remoteAddrs);
+            _Out_  BSTR *remoteAddrs);
         
         DECLSPEC_XFGVIRT(INetFwRemoteAdminSettings, put_RemoteAddresses)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_RemoteAddresses )( 
@@ -814,7 +839,7 @@ EXTERN_C const IID IID_INetFwRemoteAdminSettings;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Enabled )( 
             __RPC__in INetFwRemoteAdminSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled);
+            _Out_  VARIANT_BOOL *enabled);
         
         DECLSPEC_XFGVIRT(INetFwRemoteAdminSettings, put_Enabled)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Enabled )( 
@@ -910,7 +935,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_AllowOutboundDestinationUnreachable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow) = 0;
+            _Out_  VARIANT_BOOL *allow) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_AllowOutboundDestinationUnreachable( 
             /* [annotation][in] */ 
@@ -918,7 +943,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_AllowRedirect( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow) = 0;
+            _Out_  VARIANT_BOOL *allow) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_AllowRedirect( 
             /* [annotation][in] */ 
@@ -926,7 +951,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_AllowInboundEchoRequest( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow) = 0;
+            _Out_  VARIANT_BOOL *allow) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_AllowInboundEchoRequest( 
             /* [annotation][in] */ 
@@ -934,7 +959,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_AllowOutboundTimeExceeded( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow) = 0;
+            _Out_  VARIANT_BOOL *allow) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_AllowOutboundTimeExceeded( 
             /* [annotation][in] */ 
@@ -942,7 +967,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_AllowOutboundParameterProblem( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow) = 0;
+            _Out_  VARIANT_BOOL *allow) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_AllowOutboundParameterProblem( 
             /* [annotation][in] */ 
@@ -950,7 +975,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_AllowOutboundSourceQuench( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow) = 0;
+            _Out_  VARIANT_BOOL *allow) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_AllowOutboundSourceQuench( 
             /* [annotation][in] */ 
@@ -958,7 +983,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_AllowInboundRouterRequest( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow) = 0;
+            _Out_  VARIANT_BOOL *allow) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_AllowInboundRouterRequest( 
             /* [annotation][in] */ 
@@ -966,7 +991,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_AllowInboundTimestampRequest( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow) = 0;
+            _Out_  VARIANT_BOOL *allow) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_AllowInboundTimestampRequest( 
             /* [annotation][in] */ 
@@ -974,7 +999,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_AllowInboundMaskRequest( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow) = 0;
+            _Out_  VARIANT_BOOL *allow) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_AllowInboundMaskRequest( 
             /* [annotation][in] */ 
@@ -982,7 +1007,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_AllowOutboundPacketTooBig( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow) = 0;
+            _Out_  VARIANT_BOOL *allow) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_AllowOutboundPacketTooBig( 
             /* [annotation][in] */ 
@@ -1044,7 +1069,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwIcmpSettings * This,
+            __RPC__in INetFwIcmpSettings * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1066,7 +1091,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AllowOutboundDestinationUnreachable )( 
             __RPC__in INetFwIcmpSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow);
+            _Out_  VARIANT_BOOL *allow);
         
         DECLSPEC_XFGVIRT(INetFwIcmpSettings, put_AllowOutboundDestinationUnreachable)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AllowOutboundDestinationUnreachable )( 
@@ -1078,7 +1103,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AllowRedirect )( 
             __RPC__in INetFwIcmpSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow);
+            _Out_  VARIANT_BOOL *allow);
         
         DECLSPEC_XFGVIRT(INetFwIcmpSettings, put_AllowRedirect)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AllowRedirect )( 
@@ -1090,7 +1115,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AllowInboundEchoRequest )( 
             __RPC__in INetFwIcmpSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow);
+            _Out_  VARIANT_BOOL *allow);
         
         DECLSPEC_XFGVIRT(INetFwIcmpSettings, put_AllowInboundEchoRequest)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AllowInboundEchoRequest )( 
@@ -1102,7 +1127,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AllowOutboundTimeExceeded )( 
             __RPC__in INetFwIcmpSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow);
+            _Out_  VARIANT_BOOL *allow);
         
         DECLSPEC_XFGVIRT(INetFwIcmpSettings, put_AllowOutboundTimeExceeded)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AllowOutboundTimeExceeded )( 
@@ -1114,7 +1139,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AllowOutboundParameterProblem )( 
             __RPC__in INetFwIcmpSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow);
+            _Out_  VARIANT_BOOL *allow);
         
         DECLSPEC_XFGVIRT(INetFwIcmpSettings, put_AllowOutboundParameterProblem)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AllowOutboundParameterProblem )( 
@@ -1126,7 +1151,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AllowOutboundSourceQuench )( 
             __RPC__in INetFwIcmpSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow);
+            _Out_  VARIANT_BOOL *allow);
         
         DECLSPEC_XFGVIRT(INetFwIcmpSettings, put_AllowOutboundSourceQuench)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AllowOutboundSourceQuench )( 
@@ -1138,7 +1163,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AllowInboundRouterRequest )( 
             __RPC__in INetFwIcmpSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow);
+            _Out_  VARIANT_BOOL *allow);
         
         DECLSPEC_XFGVIRT(INetFwIcmpSettings, put_AllowInboundRouterRequest)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AllowInboundRouterRequest )( 
@@ -1150,7 +1175,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AllowInboundTimestampRequest )( 
             __RPC__in INetFwIcmpSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow);
+            _Out_  VARIANT_BOOL *allow);
         
         DECLSPEC_XFGVIRT(INetFwIcmpSettings, put_AllowInboundTimestampRequest)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AllowInboundTimestampRequest )( 
@@ -1162,7 +1187,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AllowInboundMaskRequest )( 
             __RPC__in INetFwIcmpSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow);
+            _Out_  VARIANT_BOOL *allow);
         
         DECLSPEC_XFGVIRT(INetFwIcmpSettings, put_AllowInboundMaskRequest)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AllowInboundMaskRequest )( 
@@ -1174,7 +1199,7 @@ EXTERN_C const IID IID_INetFwIcmpSettings;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AllowOutboundPacketTooBig )( 
             __RPC__in INetFwIcmpSettings * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *allow);
+            _Out_  VARIANT_BOOL *allow);
         
         DECLSPEC_XFGVIRT(INetFwIcmpSettings, put_AllowOutboundPacketTooBig)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AllowOutboundPacketTooBig )( 
@@ -1306,7 +1331,7 @@ EXTERN_C const IID IID_INetFwOpenPort;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -1314,7 +1339,7 @@ EXTERN_C const IID IID_INetFwOpenPort;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_IpVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_IP_VERSION *ipVersion) = 0;
+            _Out_  NET_FW_IP_VERSION *ipVersion) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_IpVersion( 
             /* [annotation][in] */ 
@@ -1322,7 +1347,7 @@ EXTERN_C const IID IID_INetFwOpenPort;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Protocol( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_IP_PROTOCOL *ipProtocol) = 0;
+            _Out_  NET_FW_IP_PROTOCOL *ipProtocol) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Protocol( 
             /* [annotation][in] */ 
@@ -1330,7 +1355,7 @@ EXTERN_C const IID IID_INetFwOpenPort;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Port( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *portNumber) = 0;
+            _Out_  LONG *portNumber) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Port( 
             /* [annotation][in] */ 
@@ -1338,7 +1363,7 @@ EXTERN_C const IID IID_INetFwOpenPort;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Scope( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_SCOPE *scope) = 0;
+            _Out_  NET_FW_SCOPE *scope) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Scope( 
             /* [annotation][in] */ 
@@ -1346,7 +1371,7 @@ EXTERN_C const IID IID_INetFwOpenPort;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_RemoteAddresses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *remoteAddrs) = 0;
+            _Out_  BSTR *remoteAddrs) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_RemoteAddresses( 
             /* [annotation][in] */ 
@@ -1354,7 +1379,7 @@ EXTERN_C const IID IID_INetFwOpenPort;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Enabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled) = 0;
+            _Out_  VARIANT_BOOL *enabled) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Enabled( 
             /* [annotation][in] */ 
@@ -1362,7 +1387,7 @@ EXTERN_C const IID IID_INetFwOpenPort;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_BuiltIn( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *builtIn) = 0;
+            _Out_  VARIANT_BOOL *builtIn) = 0;
         
     };
     
@@ -1420,7 +1445,7 @@ EXTERN_C const IID IID_INetFwOpenPort;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwOpenPort * This,
+            __RPC__in INetFwOpenPort * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1442,7 +1467,7 @@ EXTERN_C const IID IID_INetFwOpenPort;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in INetFwOpenPort * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(INetFwOpenPort, put_Name)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -1454,7 +1479,7 @@ EXTERN_C const IID IID_INetFwOpenPort;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IpVersion )( 
             __RPC__in INetFwOpenPort * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_IP_VERSION *ipVersion);
+            _Out_  NET_FW_IP_VERSION *ipVersion);
         
         DECLSPEC_XFGVIRT(INetFwOpenPort, put_IpVersion)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IpVersion )( 
@@ -1466,7 +1491,7 @@ EXTERN_C const IID IID_INetFwOpenPort;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Protocol )( 
             __RPC__in INetFwOpenPort * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_IP_PROTOCOL *ipProtocol);
+            _Out_  NET_FW_IP_PROTOCOL *ipProtocol);
         
         DECLSPEC_XFGVIRT(INetFwOpenPort, put_Protocol)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Protocol )( 
@@ -1478,7 +1503,7 @@ EXTERN_C const IID IID_INetFwOpenPort;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Port )( 
             __RPC__in INetFwOpenPort * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *portNumber);
+            _Out_  LONG *portNumber);
         
         DECLSPEC_XFGVIRT(INetFwOpenPort, put_Port)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Port )( 
@@ -1490,7 +1515,7 @@ EXTERN_C const IID IID_INetFwOpenPort;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Scope )( 
             __RPC__in INetFwOpenPort * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_SCOPE *scope);
+            _Out_  NET_FW_SCOPE *scope);
         
         DECLSPEC_XFGVIRT(INetFwOpenPort, put_Scope)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Scope )( 
@@ -1502,7 +1527,7 @@ EXTERN_C const IID IID_INetFwOpenPort;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RemoteAddresses )( 
             __RPC__in INetFwOpenPort * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *remoteAddrs);
+            _Out_  BSTR *remoteAddrs);
         
         DECLSPEC_XFGVIRT(INetFwOpenPort, put_RemoteAddresses)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_RemoteAddresses )( 
@@ -1514,7 +1539,7 @@ EXTERN_C const IID IID_INetFwOpenPort;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Enabled )( 
             __RPC__in INetFwOpenPort * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled);
+            _Out_  VARIANT_BOOL *enabled);
         
         DECLSPEC_XFGVIRT(INetFwOpenPort, put_Enabled)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Enabled )( 
@@ -1526,7 +1551,7 @@ EXTERN_C const IID IID_INetFwOpenPort;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BuiltIn )( 
             __RPC__in INetFwOpenPort * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *builtIn);
+            _Out_  VARIANT_BOOL *builtIn);
         
         END_INTERFACE
     } INetFwOpenPortVtbl;
@@ -1637,7 +1662,7 @@ EXTERN_C const IID IID_INetFwOpenPorts;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *count) = 0;
+            _Out_  long *count) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -1655,11 +1680,11 @@ EXTERN_C const IID IID_INetFwOpenPorts;
             /* [annotation][in] */ 
             _In_  NET_FW_IP_PROTOCOL ipProtocol,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwOpenPort **openPort) = 0;
+            _Out_  INetFwOpenPort **openPort) = 0;
         
         virtual /* [restricted][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **newEnum) = 0;
+            _Out_  IUnknown **newEnum) = 0;
         
     };
     
@@ -1717,7 +1742,7 @@ EXTERN_C const IID IID_INetFwOpenPorts;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwOpenPorts * This,
+            __RPC__in INetFwOpenPorts * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1739,7 +1764,7 @@ EXTERN_C const IID IID_INetFwOpenPorts;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in INetFwOpenPorts * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *count);
+            _Out_  long *count);
         
         DECLSPEC_XFGVIRT(INetFwOpenPorts, Add)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -1763,13 +1788,13 @@ EXTERN_C const IID IID_INetFwOpenPorts;
             /* [annotation][in] */ 
             _In_  NET_FW_IP_PROTOCOL ipProtocol,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwOpenPort **openPort);
+            _Out_  INetFwOpenPort **openPort);
         
         DECLSPEC_XFGVIRT(INetFwOpenPorts, get__NewEnum)
         /* [restricted][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in INetFwOpenPorts * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **newEnum);
+            _Out_  IUnknown **newEnum);
         
         END_INTERFACE
     } INetFwOpenPortsVtbl;
@@ -1850,19 +1875,19 @@ EXTERN_C const IID IID_INetFwService;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_SERVICE_TYPE *type) = 0;
+            _Out_  NET_FW_SERVICE_TYPE *type) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Customized( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *customized) = 0;
+            _Out_  VARIANT_BOOL *customized) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_IpVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_IP_VERSION *ipVersion) = 0;
+            _Out_  NET_FW_IP_VERSION *ipVersion) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_IpVersion( 
             /* [annotation][in] */ 
@@ -1870,7 +1895,7 @@ EXTERN_C const IID IID_INetFwService;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Scope( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_SCOPE *scope) = 0;
+            _Out_  NET_FW_SCOPE *scope) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Scope( 
             /* [annotation][in] */ 
@@ -1878,7 +1903,7 @@ EXTERN_C const IID IID_INetFwService;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_RemoteAddresses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *remoteAddrs) = 0;
+            _Out_  BSTR *remoteAddrs) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_RemoteAddresses( 
             /* [annotation][in] */ 
@@ -1886,7 +1911,7 @@ EXTERN_C const IID IID_INetFwService;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Enabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled) = 0;
+            _Out_  VARIANT_BOOL *enabled) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Enabled( 
             /* [annotation][in] */ 
@@ -1894,7 +1919,7 @@ EXTERN_C const IID IID_INetFwService;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_GloballyOpenPorts( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwOpenPorts **openPorts) = 0;
+            _Out_  INetFwOpenPorts **openPorts) = 0;
         
     };
     
@@ -1952,7 +1977,7 @@ EXTERN_C const IID IID_INetFwService;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwService * This,
+            __RPC__in INetFwService * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1974,25 +1999,25 @@ EXTERN_C const IID IID_INetFwService;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in INetFwService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(INetFwService, get_Type)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in INetFwService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_SERVICE_TYPE *type);
+            _Out_  NET_FW_SERVICE_TYPE *type);
         
         DECLSPEC_XFGVIRT(INetFwService, get_Customized)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Customized )( 
             __RPC__in INetFwService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *customized);
+            _Out_  VARIANT_BOOL *customized);
         
         DECLSPEC_XFGVIRT(INetFwService, get_IpVersion)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IpVersion )( 
             __RPC__in INetFwService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_IP_VERSION *ipVersion);
+            _Out_  NET_FW_IP_VERSION *ipVersion);
         
         DECLSPEC_XFGVIRT(INetFwService, put_IpVersion)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IpVersion )( 
@@ -2004,7 +2029,7 @@ EXTERN_C const IID IID_INetFwService;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Scope )( 
             __RPC__in INetFwService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_SCOPE *scope);
+            _Out_  NET_FW_SCOPE *scope);
         
         DECLSPEC_XFGVIRT(INetFwService, put_Scope)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Scope )( 
@@ -2016,7 +2041,7 @@ EXTERN_C const IID IID_INetFwService;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RemoteAddresses )( 
             __RPC__in INetFwService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *remoteAddrs);
+            _Out_  BSTR *remoteAddrs);
         
         DECLSPEC_XFGVIRT(INetFwService, put_RemoteAddresses)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_RemoteAddresses )( 
@@ -2028,7 +2053,7 @@ EXTERN_C const IID IID_INetFwService;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Enabled )( 
             __RPC__in INetFwService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled);
+            _Out_  VARIANT_BOOL *enabled);
         
         DECLSPEC_XFGVIRT(INetFwService, put_Enabled)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Enabled )( 
@@ -2040,7 +2065,7 @@ EXTERN_C const IID IID_INetFwService;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_GloballyOpenPorts )( 
             __RPC__in INetFwService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwOpenPorts **openPorts);
+            _Out_  INetFwOpenPorts **openPorts);
         
         END_INTERFACE
     } INetFwServiceVtbl;
@@ -2142,17 +2167,17 @@ EXTERN_C const IID IID_INetFwServices;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *count) = 0;
+            _Out_  long *count) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Item( 
             /* [annotation][in] */ 
             _In_  NET_FW_SERVICE_TYPE svcType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwService **service) = 0;
+            _Out_  INetFwService **service) = 0;
         
         virtual /* [restricted][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **newEnum) = 0;
+            _Out_  IUnknown **newEnum) = 0;
         
     };
     
@@ -2210,7 +2235,7 @@ EXTERN_C const IID IID_INetFwServices;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwServices * This,
+            __RPC__in INetFwServices * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2232,7 +2257,7 @@ EXTERN_C const IID IID_INetFwServices;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in INetFwServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *count);
+            _Out_  long *count);
         
         DECLSPEC_XFGVIRT(INetFwServices, Item)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Item )( 
@@ -2240,13 +2265,13 @@ EXTERN_C const IID IID_INetFwServices;
             /* [annotation][in] */ 
             _In_  NET_FW_SERVICE_TYPE svcType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwService **service);
+            _Out_  INetFwService **service);
         
         DECLSPEC_XFGVIRT(INetFwServices, get__NewEnum)
         /* [restricted][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in INetFwServices * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **newEnum);
+            _Out_  IUnknown **newEnum);
         
         END_INTERFACE
     } INetFwServicesVtbl;
@@ -2321,7 +2346,7 @@ EXTERN_C const IID IID_INetFwAuthorizedApplication;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -2329,7 +2354,7 @@ EXTERN_C const IID IID_INetFwAuthorizedApplication;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_ProcessImageFileName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *imageFileName) = 0;
+            _Out_  BSTR *imageFileName) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_ProcessImageFileName( 
             /* [annotation][in] */ 
@@ -2337,7 +2362,7 @@ EXTERN_C const IID IID_INetFwAuthorizedApplication;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_IpVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_IP_VERSION *ipVersion) = 0;
+            _Out_  NET_FW_IP_VERSION *ipVersion) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_IpVersion( 
             /* [annotation][in] */ 
@@ -2345,7 +2370,7 @@ EXTERN_C const IID IID_INetFwAuthorizedApplication;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Scope( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_SCOPE *scope) = 0;
+            _Out_  NET_FW_SCOPE *scope) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Scope( 
             /* [annotation][in] */ 
@@ -2353,7 +2378,7 @@ EXTERN_C const IID IID_INetFwAuthorizedApplication;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_RemoteAddresses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *remoteAddrs) = 0;
+            _Out_  BSTR *remoteAddrs) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_RemoteAddresses( 
             /* [annotation][in] */ 
@@ -2361,7 +2386,7 @@ EXTERN_C const IID IID_INetFwAuthorizedApplication;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Enabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled) = 0;
+            _Out_  VARIANT_BOOL *enabled) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Enabled( 
             /* [annotation][in] */ 
@@ -2423,7 +2448,7 @@ EXTERN_C const IID IID_INetFwAuthorizedApplication;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwAuthorizedApplication * This,
+            __RPC__in INetFwAuthorizedApplication * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2445,7 +2470,7 @@ EXTERN_C const IID IID_INetFwAuthorizedApplication;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in INetFwAuthorizedApplication * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(INetFwAuthorizedApplication, put_Name)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -2457,7 +2482,7 @@ EXTERN_C const IID IID_INetFwAuthorizedApplication;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ProcessImageFileName )( 
             __RPC__in INetFwAuthorizedApplication * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *imageFileName);
+            _Out_  BSTR *imageFileName);
         
         DECLSPEC_XFGVIRT(INetFwAuthorizedApplication, put_ProcessImageFileName)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ProcessImageFileName )( 
@@ -2469,7 +2494,7 @@ EXTERN_C const IID IID_INetFwAuthorizedApplication;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IpVersion )( 
             __RPC__in INetFwAuthorizedApplication * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_IP_VERSION *ipVersion);
+            _Out_  NET_FW_IP_VERSION *ipVersion);
         
         DECLSPEC_XFGVIRT(INetFwAuthorizedApplication, put_IpVersion)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IpVersion )( 
@@ -2481,7 +2506,7 @@ EXTERN_C const IID IID_INetFwAuthorizedApplication;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Scope )( 
             __RPC__in INetFwAuthorizedApplication * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_SCOPE *scope);
+            _Out_  NET_FW_SCOPE *scope);
         
         DECLSPEC_XFGVIRT(INetFwAuthorizedApplication, put_Scope)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Scope )( 
@@ -2493,7 +2518,7 @@ EXTERN_C const IID IID_INetFwAuthorizedApplication;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RemoteAddresses )( 
             __RPC__in INetFwAuthorizedApplication * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *remoteAddrs);
+            _Out_  BSTR *remoteAddrs);
         
         DECLSPEC_XFGVIRT(INetFwAuthorizedApplication, put_RemoteAddresses)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_RemoteAddresses )( 
@@ -2505,7 +2530,7 @@ EXTERN_C const IID IID_INetFwAuthorizedApplication;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Enabled )( 
             __RPC__in INetFwAuthorizedApplication * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled);
+            _Out_  VARIANT_BOOL *enabled);
         
         DECLSPEC_XFGVIRT(INetFwAuthorizedApplication, put_Enabled)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Enabled )( 
@@ -2613,7 +2638,7 @@ EXTERN_C const IID IID_INetFwAuthorizedApplications;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *count) = 0;
+            _Out_  long *count) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -2627,11 +2652,11 @@ EXTERN_C const IID IID_INetFwAuthorizedApplications;
             /* [annotation][in] */ 
             _In_  BSTR imageFileName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwAuthorizedApplication **app) = 0;
+            _Out_  INetFwAuthorizedApplication **app) = 0;
         
         virtual /* [restricted][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **newEnum) = 0;
+            _Out_  IUnknown **newEnum) = 0;
         
     };
     
@@ -2689,7 +2714,7 @@ EXTERN_C const IID IID_INetFwAuthorizedApplications;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwAuthorizedApplications * This,
+            __RPC__in INetFwAuthorizedApplications * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2711,7 +2736,7 @@ EXTERN_C const IID IID_INetFwAuthorizedApplications;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in INetFwAuthorizedApplications * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *count);
+            _Out_  long *count);
         
         DECLSPEC_XFGVIRT(INetFwAuthorizedApplications, Add)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -2731,13 +2756,13 @@ EXTERN_C const IID IID_INetFwAuthorizedApplications;
             /* [annotation][in] */ 
             _In_  BSTR imageFileName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwAuthorizedApplication **app);
+            _Out_  INetFwAuthorizedApplication **app);
         
         DECLSPEC_XFGVIRT(INetFwAuthorizedApplications, get__NewEnum)
         /* [restricted][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in INetFwAuthorizedApplications * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **newEnum);
+            _Out_  IUnknown **newEnum);
         
         END_INTERFACE
     } INetFwAuthorizedApplicationsVtbl;
@@ -2818,7 +2843,7 @@ EXTERN_C const IID IID_INetFwRule;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -2826,7 +2851,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *desc) = 0;
+            _Out_  BSTR *desc) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Description( 
             /* [annotation][in] */ 
@@ -2834,7 +2859,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_ApplicationName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *imageFileName) = 0;
+            _Out_  BSTR *imageFileName) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_ApplicationName( 
             /* [annotation][in] */ 
@@ -2842,7 +2867,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_ServiceName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *serviceName) = 0;
+            _Out_  BSTR *serviceName) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_ServiceName( 
             /* [annotation][in] */ 
@@ -2850,7 +2875,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Protocol( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *protocol) = 0;
+            _Out_  LONG *protocol) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Protocol( 
             /* [annotation][in] */ 
@@ -2858,7 +2883,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_LocalPorts( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *portNumbers) = 0;
+            _Out_  BSTR *portNumbers) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_LocalPorts( 
             /* [annotation][in] */ 
@@ -2866,7 +2891,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_RemotePorts( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *portNumbers) = 0;
+            _Out_  BSTR *portNumbers) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_RemotePorts( 
             /* [annotation][in] */ 
@@ -2874,7 +2899,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_LocalAddresses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *localAddrs) = 0;
+            _Out_  BSTR *localAddrs) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_LocalAddresses( 
             /* [annotation][in] */ 
@@ -2882,7 +2907,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_RemoteAddresses( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *remoteAddrs) = 0;
+            _Out_  BSTR *remoteAddrs) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_RemoteAddresses( 
             /* [annotation][in] */ 
@@ -2890,7 +2915,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_IcmpTypesAndCodes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *icmpTypesAndCodes) = 0;
+            _Out_  BSTR *icmpTypesAndCodes) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_IcmpTypesAndCodes( 
             /* [annotation][in] */ 
@@ -2898,7 +2923,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Direction( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_RULE_DIRECTION *dir) = 0;
+            _Out_  NET_FW_RULE_DIRECTION *dir) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Direction( 
             /* [annotation][in] */ 
@@ -2906,7 +2931,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Interfaces( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *interfaces) = 0;
+            _Out_  VARIANT *interfaces) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Interfaces( 
             /* [annotation][in] */ 
@@ -2914,7 +2939,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_InterfaceTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *interfaceTypes) = 0;
+            _Out_  BSTR *interfaceTypes) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_InterfaceTypes( 
             /* [annotation][in] */ 
@@ -2922,7 +2947,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Enabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled) = 0;
+            _Out_  VARIANT_BOOL *enabled) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Enabled( 
             /* [annotation][in] */ 
@@ -2930,7 +2955,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Grouping( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *context) = 0;
+            _Out_  BSTR *context) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Grouping( 
             /* [annotation][in] */ 
@@ -2938,7 +2963,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Profiles( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *profileTypesBitmask) = 0;
+            _Out_  long *profileTypesBitmask) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Profiles( 
             /* [annotation][in] */ 
@@ -2946,7 +2971,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_EdgeTraversal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled) = 0;
+            _Out_  VARIANT_BOOL *enabled) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_EdgeTraversal( 
             /* [annotation][in] */ 
@@ -2954,7 +2979,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Action( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_ACTION *action) = 0;
+            _Out_  NET_FW_ACTION *action) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Action( 
             /* [annotation][in] */ 
@@ -2971,7 +2996,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2979,21 +3004,21 @@ EXTERN_C const IID IID_INetFwRule;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            INetFwRule * This);
+            __RPC__in INetFwRule * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            INetFwRule * This);
+            __RPC__in INetFwRule * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -3003,12 +3028,12 @@ EXTERN_C const IID IID_INetFwRule;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -3016,7 +3041,7 @@ EXTERN_C const IID IID_INetFwRule;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3036,217 +3061,217 @@ EXTERN_C const IID IID_INetFwRule;
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Name)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Name)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  BSTR name);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Description)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *desc);
+            _Out_  BSTR *desc);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Description)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  BSTR desc);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_ApplicationName)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ApplicationName )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *imageFileName);
+            _Out_  BSTR *imageFileName);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_ApplicationName)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ApplicationName )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  BSTR imageFileName);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_ServiceName)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceName )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *serviceName);
+            _Out_  BSTR *serviceName);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_ServiceName)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ServiceName )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  BSTR serviceName);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Protocol)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Protocol )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *protocol);
+            _Out_  LONG *protocol);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Protocol)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Protocol )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  LONG protocol);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_LocalPorts)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocalPorts )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *portNumbers);
+            _Out_  BSTR *portNumbers);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_LocalPorts)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_LocalPorts )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  BSTR portNumbers);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_RemotePorts)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RemotePorts )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *portNumbers);
+            _Out_  BSTR *portNumbers);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_RemotePorts)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_RemotePorts )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  BSTR portNumbers);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_LocalAddresses)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocalAddresses )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *localAddrs);
+            _Out_  BSTR *localAddrs);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_LocalAddresses)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_LocalAddresses )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  BSTR localAddrs);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_RemoteAddresses)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RemoteAddresses )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *remoteAddrs);
+            _Out_  BSTR *remoteAddrs);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_RemoteAddresses)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_RemoteAddresses )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  BSTR remoteAddrs);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_IcmpTypesAndCodes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IcmpTypesAndCodes )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *icmpTypesAndCodes);
+            _Out_  BSTR *icmpTypesAndCodes);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_IcmpTypesAndCodes)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IcmpTypesAndCodes )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  BSTR icmpTypesAndCodes);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Direction)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Direction )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_RULE_DIRECTION *dir);
+            _Out_  NET_FW_RULE_DIRECTION *dir);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Direction)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Direction )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  NET_FW_RULE_DIRECTION dir);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Interfaces)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Interfaces )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *interfaces);
+            _Out_  VARIANT *interfaces);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Interfaces)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Interfaces )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  VARIANT interfaces);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_InterfaceTypes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_InterfaceTypes )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *interfaceTypes);
+            _Out_  BSTR *interfaceTypes);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_InterfaceTypes)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_InterfaceTypes )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  BSTR interfaceTypes);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Enabled)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Enabled )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled);
+            _Out_  VARIANT_BOOL *enabled);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Enabled)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Enabled )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL enabled);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Grouping)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Grouping )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *context);
+            _Out_  BSTR *context);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Grouping)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Grouping )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  BSTR context);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Profiles)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Profiles )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *profileTypesBitmask);
+            _Out_  long *profileTypesBitmask);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Profiles)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Profiles )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  long profileTypesBitmask);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_EdgeTraversal)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EdgeTraversal )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled);
+            _Out_  VARIANT_BOOL *enabled);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_EdgeTraversal)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_EdgeTraversal )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL enabled);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Action)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Action )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_ACTION *action);
+            _Out_  NET_FW_ACTION *action);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Action)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Action )( 
-            INetFwRule * This,
+            __RPC__in INetFwRule * This,
             /* [annotation][in] */ 
             _In_  NET_FW_ACTION action);
         
@@ -3422,7 +3447,7 @@ EXTERN_C const IID IID_INetFwRule2;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_EdgeTraversalOptions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lOptions) = 0;
+            _Out_  long *lOptions) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_EdgeTraversalOptions( 
             /* [annotation][in] */ 
@@ -3439,7 +3464,7 @@ EXTERN_C const IID IID_INetFwRule2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3447,21 +3472,21 @@ EXTERN_C const IID IID_INetFwRule2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            INetFwRule2 * This);
+            __RPC__in INetFwRule2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            INetFwRule2 * This);
+            __RPC__in INetFwRule2 * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -3471,12 +3496,12 @@ EXTERN_C const IID IID_INetFwRule2;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -3484,7 +3509,7 @@ EXTERN_C const IID IID_INetFwRule2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3504,229 +3529,229 @@ EXTERN_C const IID IID_INetFwRule2;
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Name)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Name)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  BSTR name);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Description)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *desc);
+            _Out_  BSTR *desc);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Description)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  BSTR desc);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_ApplicationName)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ApplicationName )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *imageFileName);
+            _Out_  BSTR *imageFileName);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_ApplicationName)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ApplicationName )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  BSTR imageFileName);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_ServiceName)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceName )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *serviceName);
+            _Out_  BSTR *serviceName);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_ServiceName)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ServiceName )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  BSTR serviceName);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Protocol)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Protocol )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *protocol);
+            _Out_  LONG *protocol);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Protocol)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Protocol )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  LONG protocol);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_LocalPorts)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocalPorts )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *portNumbers);
+            _Out_  BSTR *portNumbers);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_LocalPorts)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_LocalPorts )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  BSTR portNumbers);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_RemotePorts)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RemotePorts )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *portNumbers);
+            _Out_  BSTR *portNumbers);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_RemotePorts)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_RemotePorts )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  BSTR portNumbers);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_LocalAddresses)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocalAddresses )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *localAddrs);
+            _Out_  BSTR *localAddrs);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_LocalAddresses)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_LocalAddresses )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  BSTR localAddrs);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_RemoteAddresses)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RemoteAddresses )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *remoteAddrs);
+            _Out_  BSTR *remoteAddrs);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_RemoteAddresses)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_RemoteAddresses )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  BSTR remoteAddrs);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_IcmpTypesAndCodes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IcmpTypesAndCodes )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *icmpTypesAndCodes);
+            _Out_  BSTR *icmpTypesAndCodes);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_IcmpTypesAndCodes)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IcmpTypesAndCodes )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  BSTR icmpTypesAndCodes);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Direction)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Direction )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_RULE_DIRECTION *dir);
+            _Out_  NET_FW_RULE_DIRECTION *dir);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Direction)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Direction )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  NET_FW_RULE_DIRECTION dir);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Interfaces)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Interfaces )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *interfaces);
+            _Out_  VARIANT *interfaces);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Interfaces)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Interfaces )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  VARIANT interfaces);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_InterfaceTypes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_InterfaceTypes )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *interfaceTypes);
+            _Out_  BSTR *interfaceTypes);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_InterfaceTypes)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_InterfaceTypes )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  BSTR interfaceTypes);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Enabled)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Enabled )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled);
+            _Out_  VARIANT_BOOL *enabled);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Enabled)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Enabled )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL enabled);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Grouping)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Grouping )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *context);
+            _Out_  BSTR *context);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Grouping)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Grouping )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  BSTR context);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Profiles)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Profiles )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *profileTypesBitmask);
+            _Out_  long *profileTypesBitmask);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Profiles)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Profiles )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  long profileTypesBitmask);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_EdgeTraversal)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EdgeTraversal )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled);
+            _Out_  VARIANT_BOOL *enabled);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_EdgeTraversal)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_EdgeTraversal )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL enabled);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Action)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Action )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_ACTION *action);
+            _Out_  NET_FW_ACTION *action);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Action)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Action )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  NET_FW_ACTION action);
         
         DECLSPEC_XFGVIRT(INetFwRule2, get_EdgeTraversalOptions)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EdgeTraversalOptions )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lOptions);
+            _Out_  long *lOptions);
         
         DECLSPEC_XFGVIRT(INetFwRule2, put_EdgeTraversalOptions)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_EdgeTraversalOptions )( 
-            INetFwRule2 * This,
+            __RPC__in INetFwRule2 * This,
             /* [annotation][in] */ 
             _In_  long lOptions);
         
@@ -3909,7 +3934,7 @@ EXTERN_C const IID IID_INetFwRule3;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_LocalAppPackageId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *wszPackageId) = 0;
+            _Out_  BSTR *wszPackageId) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_LocalAppPackageId( 
             /* [annotation][in] */ 
@@ -3917,7 +3942,7 @@ EXTERN_C const IID IID_INetFwRule3;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_LocalUserOwner( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *wszUserOwner) = 0;
+            _Out_  BSTR *wszUserOwner) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_LocalUserOwner( 
             /* [annotation][in] */ 
@@ -3925,7 +3950,7 @@ EXTERN_C const IID IID_INetFwRule3;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_LocalUserAuthorizedList( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *wszUserAuthList) = 0;
+            _Out_  BSTR *wszUserAuthList) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_LocalUserAuthorizedList( 
             /* [annotation][in] */ 
@@ -3933,7 +3958,7 @@ EXTERN_C const IID IID_INetFwRule3;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_RemoteUserAuthorizedList( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *wszUserAuthList) = 0;
+            _Out_  BSTR *wszUserAuthList) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_RemoteUserAuthorizedList( 
             /* [annotation][in] */ 
@@ -3941,7 +3966,7 @@ EXTERN_C const IID IID_INetFwRule3;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_RemoteMachineAuthorizedList( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *wszUserAuthList) = 0;
+            _Out_  BSTR *wszUserAuthList) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_RemoteMachineAuthorizedList( 
             /* [annotation][in] */ 
@@ -3949,7 +3974,7 @@ EXTERN_C const IID IID_INetFwRule3;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_SecureFlags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lOptions) = 0;
+            _Out_  long *lOptions) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_SecureFlags( 
             /* [annotation][in] */ 
@@ -3966,7 +3991,7 @@ EXTERN_C const IID IID_INetFwRule3;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3974,21 +3999,21 @@ EXTERN_C const IID IID_INetFwRule3;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            INetFwRule3 * This);
+            __RPC__in INetFwRule3 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            INetFwRule3 * This);
+            __RPC__in INetFwRule3 * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -3998,12 +4023,12 @@ EXTERN_C const IID IID_INetFwRule3;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -4011,7 +4036,7 @@ EXTERN_C const IID IID_INetFwRule3;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -4031,301 +4056,301 @@ EXTERN_C const IID IID_INetFwRule3;
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Name)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Name)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  BSTR name);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Description)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *desc);
+            _Out_  BSTR *desc);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Description)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  BSTR desc);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_ApplicationName)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ApplicationName )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *imageFileName);
+            _Out_  BSTR *imageFileName);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_ApplicationName)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ApplicationName )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  BSTR imageFileName);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_ServiceName)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceName )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *serviceName);
+            _Out_  BSTR *serviceName);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_ServiceName)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ServiceName )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  BSTR serviceName);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Protocol)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Protocol )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *protocol);
+            _Out_  LONG *protocol);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Protocol)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Protocol )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  LONG protocol);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_LocalPorts)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocalPorts )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *portNumbers);
+            _Out_  BSTR *portNumbers);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_LocalPorts)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_LocalPorts )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  BSTR portNumbers);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_RemotePorts)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RemotePorts )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *portNumbers);
+            _Out_  BSTR *portNumbers);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_RemotePorts)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_RemotePorts )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  BSTR portNumbers);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_LocalAddresses)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocalAddresses )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *localAddrs);
+            _Out_  BSTR *localAddrs);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_LocalAddresses)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_LocalAddresses )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  BSTR localAddrs);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_RemoteAddresses)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RemoteAddresses )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *remoteAddrs);
+            _Out_  BSTR *remoteAddrs);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_RemoteAddresses)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_RemoteAddresses )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  BSTR remoteAddrs);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_IcmpTypesAndCodes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IcmpTypesAndCodes )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *icmpTypesAndCodes);
+            _Out_  BSTR *icmpTypesAndCodes);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_IcmpTypesAndCodes)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_IcmpTypesAndCodes )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  BSTR icmpTypesAndCodes);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Direction)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Direction )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_RULE_DIRECTION *dir);
+            _Out_  NET_FW_RULE_DIRECTION *dir);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Direction)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Direction )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  NET_FW_RULE_DIRECTION dir);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Interfaces)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Interfaces )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *interfaces);
+            _Out_  VARIANT *interfaces);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Interfaces)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Interfaces )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  VARIANT interfaces);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_InterfaceTypes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_InterfaceTypes )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *interfaceTypes);
+            _Out_  BSTR *interfaceTypes);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_InterfaceTypes)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_InterfaceTypes )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  BSTR interfaceTypes);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Enabled)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Enabled )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled);
+            _Out_  VARIANT_BOOL *enabled);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Enabled)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Enabled )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL enabled);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Grouping)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Grouping )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *context);
+            _Out_  BSTR *context);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Grouping)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Grouping )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  BSTR context);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Profiles)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Profiles )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *profileTypesBitmask);
+            _Out_  long *profileTypesBitmask);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Profiles)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Profiles )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  long profileTypesBitmask);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_EdgeTraversal)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EdgeTraversal )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled);
+            _Out_  VARIANT_BOOL *enabled);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_EdgeTraversal)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_EdgeTraversal )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL enabled);
         
         DECLSPEC_XFGVIRT(INetFwRule, get_Action)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Action )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_ACTION *action);
+            _Out_  NET_FW_ACTION *action);
         
         DECLSPEC_XFGVIRT(INetFwRule, put_Action)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Action )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  NET_FW_ACTION action);
         
         DECLSPEC_XFGVIRT(INetFwRule2, get_EdgeTraversalOptions)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_EdgeTraversalOptions )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lOptions);
+            _Out_  long *lOptions);
         
         DECLSPEC_XFGVIRT(INetFwRule2, put_EdgeTraversalOptions)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_EdgeTraversalOptions )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  long lOptions);
         
         DECLSPEC_XFGVIRT(INetFwRule3, get_LocalAppPackageId)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocalAppPackageId )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *wszPackageId);
+            _Out_  BSTR *wszPackageId);
         
         DECLSPEC_XFGVIRT(INetFwRule3, put_LocalAppPackageId)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_LocalAppPackageId )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  BSTR wszPackageId);
         
         DECLSPEC_XFGVIRT(INetFwRule3, get_LocalUserOwner)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocalUserOwner )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *wszUserOwner);
+            _Out_  BSTR *wszUserOwner);
         
         DECLSPEC_XFGVIRT(INetFwRule3, put_LocalUserOwner)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_LocalUserOwner )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  BSTR wszUserOwner);
         
         DECLSPEC_XFGVIRT(INetFwRule3, get_LocalUserAuthorizedList)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocalUserAuthorizedList )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *wszUserAuthList);
+            _Out_  BSTR *wszUserAuthList);
         
         DECLSPEC_XFGVIRT(INetFwRule3, put_LocalUserAuthorizedList)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_LocalUserAuthorizedList )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  BSTR wszUserAuthList);
         
         DECLSPEC_XFGVIRT(INetFwRule3, get_RemoteUserAuthorizedList)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RemoteUserAuthorizedList )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *wszUserAuthList);
+            _Out_  BSTR *wszUserAuthList);
         
         DECLSPEC_XFGVIRT(INetFwRule3, put_RemoteUserAuthorizedList)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_RemoteUserAuthorizedList )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  BSTR wszUserAuthList);
         
         DECLSPEC_XFGVIRT(INetFwRule3, get_RemoteMachineAuthorizedList)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RemoteMachineAuthorizedList )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *wszUserAuthList);
+            _Out_  BSTR *wszUserAuthList);
         
         DECLSPEC_XFGVIRT(INetFwRule3, put_RemoteMachineAuthorizedList)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_RemoteMachineAuthorizedList )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  BSTR wszUserAuthList);
         
         DECLSPEC_XFGVIRT(INetFwRule3, get_SecureFlags)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SecureFlags )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *lOptions);
+            _Out_  long *lOptions);
         
         DECLSPEC_XFGVIRT(INetFwRule3, put_SecureFlags)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_SecureFlags )( 
-            INetFwRule3 * This,
+            __RPC__in INetFwRule3 * This,
             /* [annotation][in] */ 
             _In_  long lOptions);
         
@@ -4545,7 +4570,7 @@ EXTERN_C const IID IID_INetFwRules;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *count) = 0;
+            _Out_  long *count) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -4559,11 +4584,11 @@ EXTERN_C const IID IID_INetFwRules;
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwRule **rule) = 0;
+            _Out_  INetFwRule **rule) = 0;
         
         virtual /* [restricted][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **newEnum) = 0;
+            _Out_  IUnknown **newEnum) = 0;
         
     };
     
@@ -4576,7 +4601,7 @@ EXTERN_C const IID IID_INetFwRules;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            INetFwRules * This,
+            __RPC__in INetFwRules * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4584,21 +4609,21 @@ EXTERN_C const IID IID_INetFwRules;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            INetFwRules * This);
+            __RPC__in INetFwRules * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            INetFwRules * This);
+            __RPC__in INetFwRules * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            INetFwRules * This,
+            __RPC__in INetFwRules * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            INetFwRules * This,
+            __RPC__in INetFwRules * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -4608,12 +4633,12 @@ EXTERN_C const IID IID_INetFwRules;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            INetFwRules * This,
+            __RPC__in INetFwRules * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -4621,7 +4646,7 @@ EXTERN_C const IID IID_INetFwRules;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwRules * This,
+            __RPC__in INetFwRules * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -4641,35 +4666,35 @@ EXTERN_C const IID IID_INetFwRules;
         
         DECLSPEC_XFGVIRT(INetFwRules, get_Count)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
-            INetFwRules * This,
+            __RPC__in INetFwRules * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *count);
+            _Out_  long *count);
         
         DECLSPEC_XFGVIRT(INetFwRules, Add)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
-            INetFwRules * This,
+            __RPC__in INetFwRules * This,
             /* [annotation][in] */ 
             _In_  INetFwRule *rule);
         
         DECLSPEC_XFGVIRT(INetFwRules, Remove)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Remove )( 
-            INetFwRules * This,
+            __RPC__in INetFwRules * This,
             /* [annotation][in] */ 
             _In_  BSTR name);
         
         DECLSPEC_XFGVIRT(INetFwRules, Item)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Item )( 
-            INetFwRules * This,
+            __RPC__in INetFwRules * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwRule **rule);
+            _Out_  INetFwRule **rule);
         
         DECLSPEC_XFGVIRT(INetFwRules, get__NewEnum)
         /* [restricted][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
-            INetFwRules * This,
+            __RPC__in INetFwRules * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **newEnum);
+            _Out_  IUnknown **newEnum);
         
         END_INTERFACE
     } INetFwRulesVtbl;
@@ -4764,11 +4789,11 @@ EXTERN_C const IID IID_INetFwServiceRestriction;
             /* [annotation][in] */ 
             _In_  BSTR appName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *serviceRestricted) = 0;
+            _Out_  VARIANT_BOOL *serviceRestricted) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Rules( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwRules **rules) = 0;
+            _Out_  INetFwRules **rules) = 0;
         
     };
     
@@ -4781,7 +4806,7 @@ EXTERN_C const IID IID_INetFwServiceRestriction;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            INetFwServiceRestriction * This,
+            __RPC__in INetFwServiceRestriction * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4789,21 +4814,21 @@ EXTERN_C const IID IID_INetFwServiceRestriction;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            INetFwServiceRestriction * This);
+            __RPC__in INetFwServiceRestriction * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            INetFwServiceRestriction * This);
+            __RPC__in INetFwServiceRestriction * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            INetFwServiceRestriction * This,
+            __RPC__in INetFwServiceRestriction * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            INetFwServiceRestriction * This,
+            __RPC__in INetFwServiceRestriction * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -4813,12 +4838,12 @@ EXTERN_C const IID IID_INetFwServiceRestriction;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            INetFwServiceRestriction * This,
+            __RPC__in INetFwServiceRestriction * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -4826,7 +4851,7 @@ EXTERN_C const IID IID_INetFwServiceRestriction;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwServiceRestriction * This,
+            __RPC__in INetFwServiceRestriction * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -4846,7 +4871,7 @@ EXTERN_C const IID IID_INetFwServiceRestriction;
         
         DECLSPEC_XFGVIRT(INetFwServiceRestriction, RestrictService)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RestrictService )( 
-            INetFwServiceRestriction * This,
+            __RPC__in INetFwServiceRestriction * This,
             /* [annotation][in] */ 
             _In_  BSTR serviceName,
             /* [annotation][in] */ 
@@ -4858,19 +4883,19 @@ EXTERN_C const IID IID_INetFwServiceRestriction;
         
         DECLSPEC_XFGVIRT(INetFwServiceRestriction, ServiceRestricted)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *ServiceRestricted )( 
-            INetFwServiceRestriction * This,
+            __RPC__in INetFwServiceRestriction * This,
             /* [annotation][in] */ 
             _In_  BSTR serviceName,
             /* [annotation][in] */ 
             _In_  BSTR appName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *serviceRestricted);
+            _Out_  VARIANT_BOOL *serviceRestricted);
         
         DECLSPEC_XFGVIRT(INetFwServiceRestriction, get_Rules)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Rules )( 
-            INetFwServiceRestriction * This,
+            __RPC__in INetFwServiceRestriction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwRules **rules);
+            _Out_  INetFwRules **rules);
         
         END_INTERFACE
     } INetFwServiceRestrictionVtbl;
@@ -4945,11 +4970,11 @@ EXTERN_C const IID IID_INetFwProfile;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_PROFILE_TYPE *type) = 0;
+            _Out_  NET_FW_PROFILE_TYPE *type) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_FirewallEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled) = 0;
+            _Out_  VARIANT_BOOL *enabled) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_FirewallEnabled( 
             /* [annotation][in] */ 
@@ -4957,7 +4982,7 @@ EXTERN_C const IID IID_INetFwProfile;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_ExceptionsNotAllowed( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *notAllowed) = 0;
+            _Out_  VARIANT_BOOL *notAllowed) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_ExceptionsNotAllowed( 
             /* [annotation][in] */ 
@@ -4965,7 +4990,7 @@ EXTERN_C const IID IID_INetFwProfile;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_NotificationsDisabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *disabled) = 0;
+            _Out_  VARIANT_BOOL *disabled) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_NotificationsDisabled( 
             /* [annotation][in] */ 
@@ -4973,7 +4998,7 @@ EXTERN_C const IID IID_INetFwProfile;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_UnicastResponsesToMulticastBroadcastDisabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *disabled) = 0;
+            _Out_  VARIANT_BOOL *disabled) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_UnicastResponsesToMulticastBroadcastDisabled( 
             /* [annotation][in] */ 
@@ -4981,23 +5006,23 @@ EXTERN_C const IID IID_INetFwProfile;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_RemoteAdminSettings( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwRemoteAdminSettings **remoteAdminSettings) = 0;
+            _Out_  INetFwRemoteAdminSettings **remoteAdminSettings) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_IcmpSettings( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwIcmpSettings **icmpSettings) = 0;
+            _Out_  INetFwIcmpSettings **icmpSettings) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_GloballyOpenPorts( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwOpenPorts **openPorts) = 0;
+            _Out_  INetFwOpenPorts **openPorts) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Services( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwServices **services) = 0;
+            _Out_  INetFwServices **services) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_AuthorizedApplications( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwAuthorizedApplications **apps) = 0;
+            _Out_  INetFwAuthorizedApplications **apps) = 0;
         
     };
     
@@ -5055,7 +5080,7 @@ EXTERN_C const IID IID_INetFwProfile;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwProfile * This,
+            __RPC__in INetFwProfile * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5077,13 +5102,13 @@ EXTERN_C const IID IID_INetFwProfile;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in INetFwProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_PROFILE_TYPE *type);
+            _Out_  NET_FW_PROFILE_TYPE *type);
         
         DECLSPEC_XFGVIRT(INetFwProfile, get_FirewallEnabled)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_FirewallEnabled )( 
             __RPC__in INetFwProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled);
+            _Out_  VARIANT_BOOL *enabled);
         
         DECLSPEC_XFGVIRT(INetFwProfile, put_FirewallEnabled)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_FirewallEnabled )( 
@@ -5095,7 +5120,7 @@ EXTERN_C const IID IID_INetFwProfile;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ExceptionsNotAllowed )( 
             __RPC__in INetFwProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *notAllowed);
+            _Out_  VARIANT_BOOL *notAllowed);
         
         DECLSPEC_XFGVIRT(INetFwProfile, put_ExceptionsNotAllowed)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ExceptionsNotAllowed )( 
@@ -5107,7 +5132,7 @@ EXTERN_C const IID IID_INetFwProfile;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_NotificationsDisabled )( 
             __RPC__in INetFwProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *disabled);
+            _Out_  VARIANT_BOOL *disabled);
         
         DECLSPEC_XFGVIRT(INetFwProfile, put_NotificationsDisabled)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_NotificationsDisabled )( 
@@ -5119,7 +5144,7 @@ EXTERN_C const IID IID_INetFwProfile;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UnicastResponsesToMulticastBroadcastDisabled )( 
             __RPC__in INetFwProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *disabled);
+            _Out_  VARIANT_BOOL *disabled);
         
         DECLSPEC_XFGVIRT(INetFwProfile, put_UnicastResponsesToMulticastBroadcastDisabled)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_UnicastResponsesToMulticastBroadcastDisabled )( 
@@ -5131,31 +5156,31 @@ EXTERN_C const IID IID_INetFwProfile;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RemoteAdminSettings )( 
             __RPC__in INetFwProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwRemoteAdminSettings **remoteAdminSettings);
+            _Out_  INetFwRemoteAdminSettings **remoteAdminSettings);
         
         DECLSPEC_XFGVIRT(INetFwProfile, get_IcmpSettings)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IcmpSettings )( 
             __RPC__in INetFwProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwIcmpSettings **icmpSettings);
+            _Out_  INetFwIcmpSettings **icmpSettings);
         
         DECLSPEC_XFGVIRT(INetFwProfile, get_GloballyOpenPorts)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_GloballyOpenPorts )( 
             __RPC__in INetFwProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwOpenPorts **openPorts);
+            _Out_  INetFwOpenPorts **openPorts);
         
         DECLSPEC_XFGVIRT(INetFwProfile, get_Services)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Services )( 
             __RPC__in INetFwProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwServices **services);
+            _Out_  INetFwServices **services);
         
         DECLSPEC_XFGVIRT(INetFwProfile, get_AuthorizedApplications)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AuthorizedApplications )( 
             __RPC__in INetFwProfile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwAuthorizedApplications **apps);
+            _Out_  INetFwAuthorizedApplications **apps);
         
         END_INTERFACE
     } INetFwProfileVtbl;
@@ -5263,13 +5288,13 @@ EXTERN_C const IID IID_INetFwPolicy;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_CurrentProfile( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwProfile **profile) = 0;
+            _Out_  INetFwProfile **profile) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetProfileByType( 
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE profileType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwProfile **profile) = 0;
+            _Out_  INetFwProfile **profile) = 0;
         
     };
     
@@ -5327,7 +5352,7 @@ EXTERN_C const IID IID_INetFwPolicy;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwPolicy * This,
+            __RPC__in INetFwPolicy * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5349,7 +5374,7 @@ EXTERN_C const IID IID_INetFwPolicy;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProfile )( 
             __RPC__in INetFwPolicy * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwProfile **profile);
+            _Out_  INetFwProfile **profile);
         
         DECLSPEC_XFGVIRT(INetFwPolicy, GetProfileByType)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetProfileByType )( 
@@ -5357,7 +5382,7 @@ EXTERN_C const IID IID_INetFwPolicy;
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE profileType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwProfile **profile);
+            _Out_  INetFwProfile **profile);
         
         END_INTERFACE
     } INetFwPolicyVtbl;
@@ -5429,13 +5454,13 @@ EXTERN_C const IID IID_INetFwPolicy2;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_CurrentProfileTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *profileTypesBitmask) = 0;
+            _Out_  long *profileTypesBitmask) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_FirewallEnabled( 
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled) = 0;
+            _Out_  VARIANT_BOOL *enabled) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_FirewallEnabled( 
             /* [annotation][in] */ 
@@ -5447,7 +5472,7 @@ EXTERN_C const IID IID_INetFwPolicy2;
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *interfaces) = 0;
+            _Out_  VARIANT *interfaces) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_ExcludedInterfaces( 
             /* [annotation][in] */ 
@@ -5459,7 +5484,7 @@ EXTERN_C const IID IID_INetFwPolicy2;
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *Block) = 0;
+            _Out_  VARIANT_BOOL *Block) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_BlockAllInboundTraffic( 
             /* [annotation][in] */ 
@@ -5471,7 +5496,7 @@ EXTERN_C const IID IID_INetFwPolicy2;
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *disabled) = 0;
+            _Out_  VARIANT_BOOL *disabled) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_NotificationsDisabled( 
             /* [annotation][in] */ 
@@ -5483,7 +5508,7 @@ EXTERN_C const IID IID_INetFwPolicy2;
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *disabled) = 0;
+            _Out_  VARIANT_BOOL *disabled) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_UnicastResponsesToMulticastBroadcastDisabled( 
             /* [annotation][in] */ 
@@ -5493,11 +5518,11 @@ EXTERN_C const IID IID_INetFwPolicy2;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Rules( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwRules **rules) = 0;
+            _Out_  INetFwRules **rules) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_ServiceRestriction( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwServiceRestriction **ServiceRestriction) = 0;
+            _Out_  INetFwServiceRestriction **ServiceRestriction) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE EnableRuleGroup( 
             /* [annotation][in] */ 
@@ -5513,7 +5538,7 @@ EXTERN_C const IID IID_INetFwPolicy2;
             /* [annotation][in] */ 
             _In_  BSTR group,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled) = 0;
+            _Out_  VARIANT_BOOL *enabled) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE RestoreLocalFirewallDefaults( void) = 0;
         
@@ -5521,7 +5546,7 @@ EXTERN_C const IID IID_INetFwPolicy2;
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_ACTION *action) = 0;
+            _Out_  NET_FW_ACTION *action) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_DefaultInboundAction( 
             /* [annotation][in] */ 
@@ -5533,7 +5558,7 @@ EXTERN_C const IID IID_INetFwPolicy2;
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_ACTION *action) = 0;
+            _Out_  NET_FW_ACTION *action) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_DefaultOutboundAction( 
             /* [annotation][in] */ 
@@ -5545,11 +5570,11 @@ EXTERN_C const IID IID_INetFwPolicy2;
             /* [annotation][in] */ 
             _In_  BSTR group,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled) = 0;
+            _Out_  VARIANT_BOOL *enabled) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_LocalPolicyModifyState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_MODIFY_STATE *modifyState) = 0;
+            _Out_  NET_FW_MODIFY_STATE *modifyState) = 0;
         
     };
     
@@ -5562,7 +5587,7 @@ EXTERN_C const IID IID_INetFwPolicy2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5570,21 +5595,21 @@ EXTERN_C const IID IID_INetFwPolicy2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            INetFwPolicy2 * This);
+            __RPC__in INetFwPolicy2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            INetFwPolicy2 * This);
+            __RPC__in INetFwPolicy2 * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -5594,12 +5619,12 @@ EXTERN_C const IID IID_INetFwPolicy2;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -5607,7 +5632,7 @@ EXTERN_C const IID IID_INetFwPolicy2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5627,21 +5652,21 @@ EXTERN_C const IID IID_INetFwPolicy2;
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, get_CurrentProfileTypes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProfileTypes )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *profileTypesBitmask);
+            _Out_  long *profileTypesBitmask);
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, get_FirewallEnabled)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_FirewallEnabled )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled);
+            _Out_  VARIANT_BOOL *enabled);
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, put_FirewallEnabled)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_FirewallEnabled )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][in] */ 
@@ -5649,15 +5674,15 @@ EXTERN_C const IID IID_INetFwPolicy2;
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, get_ExcludedInterfaces)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ExcludedInterfaces )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *interfaces);
+            _Out_  VARIANT *interfaces);
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, put_ExcludedInterfaces)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ExcludedInterfaces )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][in] */ 
@@ -5665,15 +5690,15 @@ EXTERN_C const IID IID_INetFwPolicy2;
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, get_BlockAllInboundTraffic)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_BlockAllInboundTraffic )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *Block);
+            _Out_  VARIANT_BOOL *Block);
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, put_BlockAllInboundTraffic)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_BlockAllInboundTraffic )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][in] */ 
@@ -5681,15 +5706,15 @@ EXTERN_C const IID IID_INetFwPolicy2;
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, get_NotificationsDisabled)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_NotificationsDisabled )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *disabled);
+            _Out_  VARIANT_BOOL *disabled);
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, put_NotificationsDisabled)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_NotificationsDisabled )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][in] */ 
@@ -5697,15 +5722,15 @@ EXTERN_C const IID IID_INetFwPolicy2;
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, get_UnicastResponsesToMulticastBroadcastDisabled)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UnicastResponsesToMulticastBroadcastDisabled )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *disabled);
+            _Out_  VARIANT_BOOL *disabled);
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, put_UnicastResponsesToMulticastBroadcastDisabled)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_UnicastResponsesToMulticastBroadcastDisabled )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][in] */ 
@@ -5713,19 +5738,19 @@ EXTERN_C const IID IID_INetFwPolicy2;
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, get_Rules)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Rules )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwRules **rules);
+            _Out_  INetFwRules **rules);
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, get_ServiceRestriction)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ServiceRestriction )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwServiceRestriction **ServiceRestriction);
+            _Out_  INetFwServiceRestriction **ServiceRestriction);
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, EnableRuleGroup)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnableRuleGroup )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  long profileTypesBitmask,
             /* [annotation][in] */ 
@@ -5735,29 +5760,29 @@ EXTERN_C const IID IID_INetFwPolicy2;
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, IsRuleGroupEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsRuleGroupEnabled )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  long profileTypesBitmask,
             /* [annotation][in] */ 
             _In_  BSTR group,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled);
+            _Out_  VARIANT_BOOL *enabled);
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, RestoreLocalFirewallDefaults)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RestoreLocalFirewallDefaults )( 
-            INetFwPolicy2 * This);
+            __RPC__in INetFwPolicy2 * This);
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, get_DefaultInboundAction)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultInboundAction )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_ACTION *action);
+            _Out_  NET_FW_ACTION *action);
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, put_DefaultInboundAction)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultInboundAction )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][in] */ 
@@ -5765,15 +5790,15 @@ EXTERN_C const IID IID_INetFwPolicy2;
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, get_DefaultOutboundAction)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultOutboundAction )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_ACTION *action);
+            _Out_  NET_FW_ACTION *action);
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, put_DefaultOutboundAction)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultOutboundAction )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  NET_FW_PROFILE_TYPE2 profileType,
             /* [annotation][in] */ 
@@ -5781,17 +5806,17 @@ EXTERN_C const IID IID_INetFwPolicy2;
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, get_IsRuleGroupCurrentlyEnabled)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsRuleGroupCurrentlyEnabled )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][in] */ 
             _In_  BSTR group,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enabled);
+            _Out_  VARIANT_BOOL *enabled);
         
         DECLSPEC_XFGVIRT(INetFwPolicy2, get_LocalPolicyModifyState)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocalPolicyModifyState )( 
-            INetFwPolicy2 * This,
+            __RPC__in INetFwPolicy2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_MODIFY_STATE *modifyState);
+            _Out_  NET_FW_MODIFY_STATE *modifyState);
         
         END_INTERFACE
     } INetFwPolicy2Vtbl;
@@ -5923,11 +5948,11 @@ EXTERN_C const IID IID_INetFwMgr;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_LocalPolicy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwPolicy **localPolicy) = 0;
+            _Out_  INetFwPolicy **localPolicy) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_CurrentProfileType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_PROFILE_TYPE *profileType) = 0;
+            _Out_  NET_FW_PROFILE_TYPE *profileType) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE RestoreDefaults( void) = 0;
         
@@ -6015,7 +6040,7 @@ EXTERN_C const IID IID_INetFwMgr;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwMgr * This,
+            __RPC__in INetFwMgr * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -6037,13 +6062,13 @@ EXTERN_C const IID IID_INetFwMgr;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocalPolicy )( 
             __RPC__in INetFwMgr * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwPolicy **localPolicy);
+            _Out_  INetFwPolicy **localPolicy);
         
         DECLSPEC_XFGVIRT(INetFwMgr, get_CurrentProfileType)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentProfileType )( 
             __RPC__in INetFwMgr * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  NET_FW_PROFILE_TYPE *profileType);
+            _Out_  NET_FW_PROFILE_TYPE *profileType);
         
         DECLSPEC_XFGVIRT(INetFwMgr, RestoreDefaults)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RestoreDefaults )( 
@@ -6160,7 +6185,7 @@ EXTERN_C const IID IID_INetFwProduct;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_RuleCategories( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *ruleCategories) = 0;
+            _Out_  VARIANT *ruleCategories) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_RuleCategories( 
             /* [annotation][in] */ 
@@ -6168,7 +6193,7 @@ EXTERN_C const IID IID_INetFwProduct;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_DisplayName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *displayName) = 0;
+            _Out_  BSTR *displayName) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_DisplayName( 
             /* [annotation][in] */ 
@@ -6176,7 +6201,7 @@ EXTERN_C const IID IID_INetFwProduct;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_PathToSignedProductExe( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path) = 0;
+            _Out_  BSTR *path) = 0;
         
     };
     
@@ -6189,7 +6214,7 @@ EXTERN_C const IID IID_INetFwProduct;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            INetFwProduct * This,
+            __RPC__in INetFwProduct * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6197,21 +6222,21 @@ EXTERN_C const IID IID_INetFwProduct;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            INetFwProduct * This);
+            __RPC__in INetFwProduct * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            INetFwProduct * This);
+            __RPC__in INetFwProduct * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            INetFwProduct * This,
+            __RPC__in INetFwProduct * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            INetFwProduct * This,
+            __RPC__in INetFwProduct * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -6221,12 +6246,12 @@ EXTERN_C const IID IID_INetFwProduct;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            INetFwProduct * This,
+            __RPC__in INetFwProduct * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -6234,7 +6259,7 @@ EXTERN_C const IID IID_INetFwProduct;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwProduct * This,
+            __RPC__in INetFwProduct * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -6254,33 +6279,33 @@ EXTERN_C const IID IID_INetFwProduct;
         
         DECLSPEC_XFGVIRT(INetFwProduct, get_RuleCategories)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RuleCategories )( 
-            INetFwProduct * This,
+            __RPC__in INetFwProduct * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *ruleCategories);
+            _Out_  VARIANT *ruleCategories);
         
         DECLSPEC_XFGVIRT(INetFwProduct, put_RuleCategories)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_RuleCategories )( 
-            INetFwProduct * This,
+            __RPC__in INetFwProduct * This,
             /* [annotation][in] */ 
             _In_  VARIANT ruleCategories);
         
         DECLSPEC_XFGVIRT(INetFwProduct, get_DisplayName)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
-            INetFwProduct * This,
+            __RPC__in INetFwProduct * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *displayName);
+            _Out_  BSTR *displayName);
         
         DECLSPEC_XFGVIRT(INetFwProduct, put_DisplayName)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_DisplayName )( 
-            INetFwProduct * This,
+            __RPC__in INetFwProduct * This,
             /* [annotation][in] */ 
             _In_  BSTR displayName);
         
         DECLSPEC_XFGVIRT(INetFwProduct, get_PathToSignedProductExe)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_PathToSignedProductExe )( 
-            INetFwProduct * This,
+            __RPC__in INetFwProduct * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path);
+            _Out_  BSTR *path);
         
         END_INTERFACE
     } INetFwProductVtbl;
@@ -6361,23 +6386,23 @@ EXTERN_C const IID IID_INetFwProducts;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *count) = 0;
+            _Out_  long *count) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Register( 
             /* [annotation][in] */ 
             _In_  INetFwProduct *product,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **registration) = 0;
+            _Out_  IUnknown **registration) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Item( 
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwProduct **product) = 0;
+            _Out_  INetFwProduct **product) = 0;
         
         virtual /* [restricted][propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **newEnum) = 0;
+            _Out_  IUnknown **newEnum) = 0;
         
     };
     
@@ -6390,7 +6415,7 @@ EXTERN_C const IID IID_INetFwProducts;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            INetFwProducts * This,
+            __RPC__in INetFwProducts * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6398,21 +6423,21 @@ EXTERN_C const IID IID_INetFwProducts;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            INetFwProducts * This);
+            __RPC__in INetFwProducts * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            INetFwProducts * This);
+            __RPC__in INetFwProducts * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            INetFwProducts * This,
+            __RPC__in INetFwProducts * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            INetFwProducts * This,
+            __RPC__in INetFwProducts * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -6422,12 +6447,12 @@ EXTERN_C const IID IID_INetFwProducts;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            INetFwProducts * This,
+            __RPC__in INetFwProducts * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -6435,7 +6460,7 @@ EXTERN_C const IID IID_INetFwProducts;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            INetFwProducts * This,
+            __RPC__in INetFwProducts * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -6455,31 +6480,31 @@ EXTERN_C const IID IID_INetFwProducts;
         
         DECLSPEC_XFGVIRT(INetFwProducts, get_Count)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
-            INetFwProducts * This,
+            __RPC__in INetFwProducts * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *count);
+            _Out_  long *count);
         
         DECLSPEC_XFGVIRT(INetFwProducts, Register)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Register )( 
-            INetFwProducts * This,
+            __RPC__in INetFwProducts * This,
             /* [annotation][in] */ 
             _In_  INetFwProduct *product,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **registration);
+            _Out_  IUnknown **registration);
         
         DECLSPEC_XFGVIRT(INetFwProducts, Item)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Item )( 
-            INetFwProducts * This,
+            __RPC__in INetFwProducts * This,
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INetFwProduct **product);
+            _Out_  INetFwProduct **product);
         
         DECLSPEC_XFGVIRT(INetFwProducts, get__NewEnum)
         /* [restricted][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
-            INetFwProducts * This,
+            __RPC__in INetFwProducts * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **newEnum);
+            _Out_  IUnknown **newEnum);
         
         END_INTERFACE
     } INetFwProductsVtbl;

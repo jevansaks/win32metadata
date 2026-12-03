@@ -65,6 +65,10 @@ extern "C"{
 /* interface __MIDL_itf_notificationactivationcallback_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_10240_ INotificationActivationCallback;
+#endif
 #include <winapifamily.h>
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 #if (NTDDI_VERSION >= NTDDI_WIN10)
@@ -98,9 +102,9 @@ EXTERN_C const IID IID_INotificationActivationCallback;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR appUserModelId,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR invokedArgs,
+            _In_opt_  LPCWSTR invokedArgs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(count)  const NOTIFICATION_USER_INPUT_DATA *data,
+            _In_reads_opt_(count)  const NOTIFICATION_USER_INPUT_DATA *data,
             /* [annotation][in] */ 
             _In_  ULONG count) = 0;
         
@@ -135,9 +139,9 @@ EXTERN_C const IID IID_INotificationActivationCallback;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR appUserModelId,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR invokedArgs,
+            _In_opt_  LPCWSTR invokedArgs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(count)  const NOTIFICATION_USER_INPUT_DATA *data,
+            _In_reads_opt_(count)  const NOTIFICATION_USER_INPUT_DATA *data,
             /* [annotation][in] */ 
             _In_  ULONG count);
         

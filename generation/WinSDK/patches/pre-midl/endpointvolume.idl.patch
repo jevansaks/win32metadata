@@ -1,0 +1,17 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/endpointvolume.idl b/generation/WinSDK/RecompiledIdlHeaders/um/endpointvolume.idl
+index 7ff8408d..5d0c8927 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/endpointvolume.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/endpointvolume.idl
+@@ -1,3 +1,11 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioEndpointVolume;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioEndpointVolumeCallback;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IAudioEndpointVolumeEx;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioMeterInformation;")
++cpp_quote("#endif")
++
+ cpp_quote("#include <winapifamily.h>")
+ 
+ //**@@@*@@@****************************************************

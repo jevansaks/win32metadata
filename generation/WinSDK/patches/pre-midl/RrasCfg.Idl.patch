@@ -1,0 +1,14 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/RrasCfg.Idl b/generation/WinSDK/RecompiledIdlHeaders/um/RrasCfg.Idl
+index c77ec8de..ee90a85b 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/RrasCfg.Idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/RrasCfg.Idl
+@@ -1,3 +1,8 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEAPProviderConfig;")
++cpp_quote("#endif")
++
+ //+---------------------------------------------------------------------------
+ //
+ //  (C) Copyright 1998 Microsoft Corporation. All Rights Reserved.

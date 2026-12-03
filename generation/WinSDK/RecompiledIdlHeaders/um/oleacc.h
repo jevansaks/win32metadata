@@ -147,6 +147,15 @@ extern "C"{
 /* interface __MIDL_itf_oleacc_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IAccessible;
+struct _Win32_SupportedOS_WindowsXP_ IAccessibleHandler;
+struct _Win32_SupportedOS_Windows8_ IAccessibleWindowlessSite;
+struct _Win32_SupportedOS_Windows2000_ IAccIdentity;
+struct _Win32_SupportedOS_WindowsXP_ IAccPropServer;
+struct _Win32_SupportedOS_WindowsXP_ IAccPropServices;
+#endif
 #include <winapifamily.h>
 //=--------------------------------------------------------------------------=
 // OLEACC.H

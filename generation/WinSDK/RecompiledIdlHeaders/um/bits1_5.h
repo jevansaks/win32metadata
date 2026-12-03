@@ -84,6 +84,10 @@ extern "C"{
 /* interface __MIDL_itf_bits1_5_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IBackgroundCopyJob2;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -155,9 +159,9 @@ EXTERN_C const IID IID_IBackgroundCopyJob2;
     public:
         virtual HRESULT STDMETHODCALLTYPE SetNotifyCmdLine( 
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR Program,
+            _In_opt_  LPCWSTR Program,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR Parameters) = 0;
+            _In_opt_  LPCWSTR Parameters) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetNotifyCmdLine( 
             /* [annotation][out] */ 
@@ -172,11 +176,11 @@ EXTERN_C const IID IID_IBackgroundCopyJob2;
         virtual HRESULT STDMETHODCALLTYPE GetReplyData( 
             /* [size_is][size_is][out] */ __RPC__deref_out_ecount_full_opt(( unsigned long  )*pLength) byte **ppBuffer,
             /* [annotation][unique][out][in] */ 
-            _Inout_  UINT64 *pLength) = 0;
+            _Inout_opt_  UINT64 *pLength) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetReplyFileName( 
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR ReplyFileName) = 0;
+            _In_opt_  LPCWSTR ReplyFileName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetReplyFileName( 
             /* [annotation][out] */ 
@@ -390,9 +394,9 @@ EXTERN_C const IID IID_IBackgroundCopyJob2;
             /* [annotation][in] */ 
             _In_  BG_JOB_PROXY_USAGE ProxyUsage,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *ProxyList,
+            _In_opt_  const WCHAR *ProxyList,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *ProxyBypassList);
+            _In_opt_  const WCHAR *ProxyBypassList);
         
         DECLSPEC_XFGVIRT(IBackgroundCopyJob, GetProxySettings)
         HRESULT ( STDMETHODCALLTYPE *GetProxySettings )( 
@@ -412,9 +416,9 @@ EXTERN_C const IID IID_IBackgroundCopyJob2;
         HRESULT ( STDMETHODCALLTYPE *SetNotifyCmdLine )( 
             __RPC__in IBackgroundCopyJob2 * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR Program,
+            _In_opt_  LPCWSTR Program,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR Parameters);
+            _In_opt_  LPCWSTR Parameters);
         
         DECLSPEC_XFGVIRT(IBackgroundCopyJob2, GetNotifyCmdLine)
         HRESULT ( STDMETHODCALLTYPE *GetNotifyCmdLine )( 
@@ -435,13 +439,13 @@ EXTERN_C const IID IID_IBackgroundCopyJob2;
             __RPC__in IBackgroundCopyJob2 * This,
             /* [size_is][size_is][out] */ __RPC__deref_out_ecount_full_opt(( unsigned long  )*pLength) byte **ppBuffer,
             /* [annotation][unique][out][in] */ 
-            _Inout_  UINT64 *pLength);
+            _Inout_opt_  UINT64 *pLength);
         
         DECLSPEC_XFGVIRT(IBackgroundCopyJob2, SetReplyFileName)
         HRESULT ( STDMETHODCALLTYPE *SetReplyFileName )( 
             __RPC__in IBackgroundCopyJob2 * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR ReplyFileName);
+            _In_opt_  LPCWSTR ReplyFileName);
         
         DECLSPEC_XFGVIRT(IBackgroundCopyJob2, GetReplyFileName)
         HRESULT ( STDMETHODCALLTYPE *GetReplyFileName )( 

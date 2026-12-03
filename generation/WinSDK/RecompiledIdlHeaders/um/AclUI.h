@@ -1,4 +1,15 @@
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IEffectivePermission;
+struct _Win32_SupportedOS_Windows8_ IEffectivePermission2;
+struct _Win32_SupportedOS_WindowsXP_ ISecurityInformation;
+struct _Win32_SupportedOS_WindowsXP_ ISecurityInformation2;
+struct _Win32_SupportedOS_WindowsVista_ ISecurityInformation3;
+struct _Win32_SupportedOS_Windows8_ ISecurityInformation4;
+struct _Win32_SupportedOS_WindowsXP_ ISecurityObjectTypeInfo;
+#endif
+
+#include <win32metadata_annotations.h>
 /*+--------------------------------------------------------------------------
 
  Microsoft Windows

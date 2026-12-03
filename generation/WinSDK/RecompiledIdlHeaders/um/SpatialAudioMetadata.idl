@@ -1,3 +1,16 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_15063_ ISpatialAudioMetadataClient;")
+cpp_quote("struct _Win32_SupportedOS_15063_ ISpatialAudioMetadataCopier;")
+cpp_quote("struct _Win32_SupportedOS_15063_ ISpatialAudioMetadataItems;")
+cpp_quote("struct _Win32_SupportedOS_15063_ ISpatialAudioMetadataItemsBuffer;")
+cpp_quote("struct _Win32_SupportedOS_15063_ ISpatialAudioMetadataReader;")
+cpp_quote("struct _Win32_SupportedOS_15063_ ISpatialAudioMetadataWriter;")
+cpp_quote("struct _Win32_SupportedOS_15063_ ISpatialAudioObjectForMetadataCommands;")
+cpp_quote("struct _Win32_SupportedOS_15063_ ISpatialAudioObjectForMetadataItems;")
+cpp_quote("struct _Win32_SupportedOS_15063_ ISpatialAudioObjectRenderStreamForMetadata;")
+cpp_quote("#endif")
+
 cpp_quote("#include <winapifamily.h>")
 
 //

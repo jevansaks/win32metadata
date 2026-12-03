@@ -264,6 +264,36 @@ extern "C"{
 /* interface __MIDL_itf_mfobjects_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IMF2DBuffer;
+struct _Win32_SupportedOS_Windows8_ IMF2DBuffer2;
+struct _Win32_SupportedOS_WindowsVista_ IMFActivate;
+struct _Win32_SupportedOS_WindowsVista_ IMFAsyncCallback;
+struct _Win32_SupportedOS_Windows8_ IMFAsyncCallbackLogging;
+struct _Win32_SupportedOS_WindowsVista_ IMFAsyncResult;
+struct _Win32_SupportedOS_WindowsVista_ IMFAttributes;
+struct _Win32_SupportedOS_WindowsVista_ IMFAudioMediaType;
+struct _Win32_SupportedOS_WindowsVista_ IMFByteStream;
+struct _Win32_SupportedOS_Windows8_ IMFByteStreamProxyClassFactory;
+struct _Win32_SupportedOS_WindowsVista_ IMFCollection;
+struct _Win32_SupportedOS_Windows8_ IMFDXGIBuffer;
+struct _Win32_SupportedOS_Windows8_ IMFDXGIDeviceManager;
+struct _Win32_SupportedOS_WindowsVista_ IMFMediaBuffer;
+struct _Win32_SupportedOS_WindowsVista_ IMFMediaEvent;
+struct _Win32_SupportedOS_WindowsVista_ IMFMediaEventGenerator;
+struct _Win32_SupportedOS_WindowsVista_ IMFMediaEventQueue;
+struct _Win32_SupportedOS_WindowsVista_ IMFMediaType;
+struct _Win32_SupportedOS_15063_ IMFMuxStreamAttributesManager;
+struct _Win32_SupportedOS_15063_ IMFMuxStreamMediaTypeManager;
+struct _Win32_SupportedOS_15063_ IMFMuxStreamSampleManager;
+struct _Win32_SupportedOS_Windows7_ IMFPluginControl;
+struct _Win32_SupportedOS_Windows8_ IMFPluginControl2;
+struct _Win32_SupportedOS_WindowsVista_ IMFRemoteAsyncCallback;
+struct _Win32_SupportedOS_WindowsVista_ IMFSample;
+struct _Win32_SupportedOS_Windows8_ IMFSampleOutputStream;
+struct _Win32_SupportedOS_WindowsVista_ IMFVideoMediaType;
+#endif
 #include <winapifamily.h>
 typedef ULONGLONG QWORD;
 

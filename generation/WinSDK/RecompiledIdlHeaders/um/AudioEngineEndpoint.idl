@@ -1,3 +1,17 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IAudioDeviceEndpoint;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IAudioEndpoint;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IAudioEndpointControl;")
+cpp_quote("struct _Win32_SupportedOS_Windows81_ IAudioEndpointLastBufferControl;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IAudioEndpointOffloadStreamMute;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IAudioEndpointRT;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IAudioInputEndpointRT;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IAudioLfxControl;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IAudioOutputEndpointRT;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IHardwareAudioEngineBase;")
+cpp_quote("#endif")
+
 //
 // audioengineendpoint.idl -- Copyright (c) 2003 Microsoft Corporation
 //

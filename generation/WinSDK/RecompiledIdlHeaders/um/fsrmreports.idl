@@ -1,3 +1,15 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Server2012_ IFsrmFileConditionProperty;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileManagementJob;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileManagementJobManager;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmPropertyCondition;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmReport;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmReportJob;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmReportManager;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmReportScheduler;")
+cpp_quote("#endif")
+
 //////////////////////////////////////
 //        Imports
 //

@@ -342,6 +342,22 @@ extern "C"{
 /* interface __MIDL_itf_credentialprovider_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IConnectableCredentialProviderCredential;
+struct _Win32_SupportedOS_WindowsVista_ ICredentialProvider;
+struct _Win32_SupportedOS_WindowsVista_ ICredentialProviderCredential;
+struct _Win32_SupportedOS_Windows8_ ICredentialProviderCredential2;
+struct _Win32_SupportedOS_WindowsVista_ ICredentialProviderCredentialEvents;
+struct _Win32_SupportedOS_Windows8_ ICredentialProviderCredentialEvents2;
+struct _Win32_SupportedOS_Windows8_ ICredentialProviderCredentialWithFieldOptions;
+struct _Win32_SupportedOS_WindowsVista_ ICredentialProviderEvents;
+struct _Win32_SupportedOS_WindowsVista_ ICredentialProviderFilter;
+struct _Win32_SupportedOS_Windows8_ ICredentialProviderSetUserArray;
+struct _Win32_SupportedOS_Windows8_ ICredentialProviderUser;
+struct _Win32_SupportedOS_Windows8_ ICredentialProviderUserArray;
+struct _Win32_SupportedOS_WindowsVista_ IQueryContinueWithStatus;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -497,42 +513,49 @@ EXTERN_C const IID IID_ICredentialProviderCredential;
             _Out_  CREDENTIAL_PROVIDER_FIELD_INTERACTIVE_STATE *pcpfis) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetStringValue( 
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *ppsz) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetBitmapValue( 
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Outptr_result_nullonfailure_  HBITMAP *phbmp) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCheckboxValue( 
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  BOOL *pbChecked,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *ppszLabel) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSubmitButtonValue( 
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwAdjacentTo) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetComboBoxValueCount( 
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  DWORD *pcItems,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwSelectedItem) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetComboBoxValueAt( 
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             DWORD dwItem,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *ppszItem) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetStringValue( 
-            /* [in] */ DWORD dwFieldID,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR psz) = 0;
         
@@ -583,7 +606,7 @@ EXTERN_C const IID IID_ICredentialProviderCredential;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ICredentialProviderCredential * This,
+            __RPC__in ICredentialProviderCredential * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -591,35 +614,35 @@ EXTERN_C const IID IID_ICredentialProviderCredential;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ICredentialProviderCredential * This);
+            __RPC__in ICredentialProviderCredential * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ICredentialProviderCredential * This);
+            __RPC__in ICredentialProviderCredential * This);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, Advise)
         HRESULT ( STDMETHODCALLTYPE *Advise )( 
-            ICredentialProviderCredential * This,
+            __RPC__in ICredentialProviderCredential * This,
             /* [annotation][in] */ 
             _In_  ICredentialProviderCredentialEvents *pcpce);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, UnAdvise)
         HRESULT ( STDMETHODCALLTYPE *UnAdvise )( 
-            ICredentialProviderCredential * This);
+            __RPC__in ICredentialProviderCredential * This);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, SetSelected)
         HRESULT ( STDMETHODCALLTYPE *SetSelected )( 
-            ICredentialProviderCredential * This,
+            __RPC__in ICredentialProviderCredential * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbAutoLogon);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, SetDeselected)
         HRESULT ( STDMETHODCALLTYPE *SetDeselected )( 
-            ICredentialProviderCredential * This);
+            __RPC__in ICredentialProviderCredential * This);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetFieldState)
         HRESULT ( STDMETHODCALLTYPE *GetFieldState )( 
-            ICredentialProviderCredential * This,
+            __RPC__in ICredentialProviderCredential * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
@@ -629,22 +652,25 @@ EXTERN_C const IID IID_ICredentialProviderCredential;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetStringValue)
         HRESULT ( STDMETHODCALLTYPE *GetStringValue )( 
-            ICredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in ICredentialProviderCredential * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *ppsz);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetBitmapValue)
         HRESULT ( STDMETHODCALLTYPE *GetBitmapValue )( 
-            ICredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in ICredentialProviderCredential * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Outptr_result_nullonfailure_  HBITMAP *phbmp);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetCheckboxValue)
         HRESULT ( STDMETHODCALLTYPE *GetCheckboxValue )( 
-            ICredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in ICredentialProviderCredential * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  BOOL *pbChecked,
             /* [annotation][string][out] */ 
@@ -652,15 +678,17 @@ EXTERN_C const IID IID_ICredentialProviderCredential;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetSubmitButtonValue)
         HRESULT ( STDMETHODCALLTYPE *GetSubmitButtonValue )( 
-            ICredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in ICredentialProviderCredential * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwAdjacentTo);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetComboBoxValueCount)
         HRESULT ( STDMETHODCALLTYPE *GetComboBoxValueCount )( 
-            ICredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in ICredentialProviderCredential * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  DWORD *pcItems,
             /* [annotation][out] */ 
@@ -668,22 +696,24 @@ EXTERN_C const IID IID_ICredentialProviderCredential;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetComboBoxValueAt)
         HRESULT ( STDMETHODCALLTYPE *GetComboBoxValueAt )( 
-            ICredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in ICredentialProviderCredential * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             DWORD dwItem,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *ppszItem);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, SetStringValue)
         HRESULT ( STDMETHODCALLTYPE *SetStringValue )( 
-            ICredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in ICredentialProviderCredential * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR psz);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, SetCheckboxValue)
         HRESULT ( STDMETHODCALLTYPE *SetCheckboxValue )( 
-            ICredentialProviderCredential * This,
+            __RPC__in ICredentialProviderCredential * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFieldID,
             /* [annotation][in] */ 
@@ -691,7 +721,7 @@ EXTERN_C const IID IID_ICredentialProviderCredential;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, SetComboBoxSelectedValue)
         HRESULT ( STDMETHODCALLTYPE *SetComboBoxSelectedValue )( 
-            ICredentialProviderCredential * This,
+            __RPC__in ICredentialProviderCredential * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFieldID,
             /* [annotation][in] */ 
@@ -699,13 +729,13 @@ EXTERN_C const IID IID_ICredentialProviderCredential;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, CommandLinkClicked)
         HRESULT ( STDMETHODCALLTYPE *CommandLinkClicked )( 
-            ICredentialProviderCredential * This,
+            __RPC__in ICredentialProviderCredential * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFieldID);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetSerialization)
         HRESULT ( STDMETHODCALLTYPE *GetSerialization )( 
-            ICredentialProviderCredential * This,
+            __RPC__in ICredentialProviderCredential * This,
             /* [annotation][out] */ 
             _Out_  CREDENTIAL_PROVIDER_GET_SERIALIZATION_RESPONSE *pcpgsr,
             /* [annotation][out] */ 
@@ -717,7 +747,7 @@ EXTERN_C const IID IID_ICredentialProviderCredential;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, ReportResult)
         HRESULT ( STDMETHODCALLTYPE *ReportResult )( 
-            ICredentialProviderCredential * This,
+            __RPC__in ICredentialProviderCredential * This,
             /* [annotation][in] */ 
             _In_  NTSTATUS ntsStatus,
             /* [annotation][in] */ 
@@ -842,7 +872,7 @@ EXTERN_C const IID IID_IQueryContinueWithStatus;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IQueryContinueWithStatus * This,
+            __RPC__in IQueryContinueWithStatus * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -850,19 +880,19 @@ EXTERN_C const IID IID_IQueryContinueWithStatus;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IQueryContinueWithStatus * This);
+            __RPC__in IQueryContinueWithStatus * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IQueryContinueWithStatus * This);
+            __RPC__in IQueryContinueWithStatus * This);
         
         DECLSPEC_XFGVIRT(IQueryContinue, QueryContinue)
         HRESULT ( STDMETHODCALLTYPE *QueryContinue )( 
-            IQueryContinueWithStatus * This);
+            __RPC__in IQueryContinueWithStatus * This);
         
         DECLSPEC_XFGVIRT(IQueryContinueWithStatus, SetStatusMessage)
         HRESULT ( STDMETHODCALLTYPE *SetStatusMessage )( 
-            IQueryContinueWithStatus * This,
+            __RPC__in IQueryContinueWithStatus * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR psz);
         
@@ -939,7 +969,7 @@ EXTERN_C const IID IID_IConnectableCredentialProviderCredential;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IConnectableCredentialProviderCredential * This,
+            __RPC__in IConnectableCredentialProviderCredential * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -947,35 +977,35 @@ EXTERN_C const IID IID_IConnectableCredentialProviderCredential;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IConnectableCredentialProviderCredential * This);
+            __RPC__in IConnectableCredentialProviderCredential * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IConnectableCredentialProviderCredential * This);
+            __RPC__in IConnectableCredentialProviderCredential * This);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, Advise)
         HRESULT ( STDMETHODCALLTYPE *Advise )( 
-            IConnectableCredentialProviderCredential * This,
+            __RPC__in IConnectableCredentialProviderCredential * This,
             /* [annotation][in] */ 
             _In_  ICredentialProviderCredentialEvents *pcpce);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, UnAdvise)
         HRESULT ( STDMETHODCALLTYPE *UnAdvise )( 
-            IConnectableCredentialProviderCredential * This);
+            __RPC__in IConnectableCredentialProviderCredential * This);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, SetSelected)
         HRESULT ( STDMETHODCALLTYPE *SetSelected )( 
-            IConnectableCredentialProviderCredential * This,
+            __RPC__in IConnectableCredentialProviderCredential * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbAutoLogon);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, SetDeselected)
         HRESULT ( STDMETHODCALLTYPE *SetDeselected )( 
-            IConnectableCredentialProviderCredential * This);
+            __RPC__in IConnectableCredentialProviderCredential * This);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetFieldState)
         HRESULT ( STDMETHODCALLTYPE *GetFieldState )( 
-            IConnectableCredentialProviderCredential * This,
+            __RPC__in IConnectableCredentialProviderCredential * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
@@ -985,22 +1015,25 @@ EXTERN_C const IID IID_IConnectableCredentialProviderCredential;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetStringValue)
         HRESULT ( STDMETHODCALLTYPE *GetStringValue )( 
-            IConnectableCredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in IConnectableCredentialProviderCredential * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *ppsz);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetBitmapValue)
         HRESULT ( STDMETHODCALLTYPE *GetBitmapValue )( 
-            IConnectableCredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in IConnectableCredentialProviderCredential * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Outptr_result_nullonfailure_  HBITMAP *phbmp);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetCheckboxValue)
         HRESULT ( STDMETHODCALLTYPE *GetCheckboxValue )( 
-            IConnectableCredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in IConnectableCredentialProviderCredential * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  BOOL *pbChecked,
             /* [annotation][string][out] */ 
@@ -1008,15 +1041,17 @@ EXTERN_C const IID IID_IConnectableCredentialProviderCredential;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetSubmitButtonValue)
         HRESULT ( STDMETHODCALLTYPE *GetSubmitButtonValue )( 
-            IConnectableCredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in IConnectableCredentialProviderCredential * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwAdjacentTo);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetComboBoxValueCount)
         HRESULT ( STDMETHODCALLTYPE *GetComboBoxValueCount )( 
-            IConnectableCredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in IConnectableCredentialProviderCredential * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  DWORD *pcItems,
             /* [annotation][out] */ 
@@ -1024,22 +1059,24 @@ EXTERN_C const IID IID_IConnectableCredentialProviderCredential;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetComboBoxValueAt)
         HRESULT ( STDMETHODCALLTYPE *GetComboBoxValueAt )( 
-            IConnectableCredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in IConnectableCredentialProviderCredential * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             DWORD dwItem,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *ppszItem);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, SetStringValue)
         HRESULT ( STDMETHODCALLTYPE *SetStringValue )( 
-            IConnectableCredentialProviderCredential * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in IConnectableCredentialProviderCredential * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR psz);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, SetCheckboxValue)
         HRESULT ( STDMETHODCALLTYPE *SetCheckboxValue )( 
-            IConnectableCredentialProviderCredential * This,
+            __RPC__in IConnectableCredentialProviderCredential * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFieldID,
             /* [annotation][in] */ 
@@ -1047,7 +1084,7 @@ EXTERN_C const IID IID_IConnectableCredentialProviderCredential;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, SetComboBoxSelectedValue)
         HRESULT ( STDMETHODCALLTYPE *SetComboBoxSelectedValue )( 
-            IConnectableCredentialProviderCredential * This,
+            __RPC__in IConnectableCredentialProviderCredential * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFieldID,
             /* [annotation][in] */ 
@@ -1055,13 +1092,13 @@ EXTERN_C const IID IID_IConnectableCredentialProviderCredential;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, CommandLinkClicked)
         HRESULT ( STDMETHODCALLTYPE *CommandLinkClicked )( 
-            IConnectableCredentialProviderCredential * This,
+            __RPC__in IConnectableCredentialProviderCredential * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFieldID);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetSerialization)
         HRESULT ( STDMETHODCALLTYPE *GetSerialization )( 
-            IConnectableCredentialProviderCredential * This,
+            __RPC__in IConnectableCredentialProviderCredential * This,
             /* [annotation][out] */ 
             _Out_  CREDENTIAL_PROVIDER_GET_SERIALIZATION_RESPONSE *pcpgsr,
             /* [annotation][out] */ 
@@ -1073,7 +1110,7 @@ EXTERN_C const IID IID_IConnectableCredentialProviderCredential;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, ReportResult)
         HRESULT ( STDMETHODCALLTYPE *ReportResult )( 
-            IConnectableCredentialProviderCredential * This,
+            __RPC__in IConnectableCredentialProviderCredential * This,
             /* [annotation][in] */ 
             _In_  NTSTATUS ntsStatus,
             /* [annotation][in] */ 
@@ -1085,13 +1122,13 @@ EXTERN_C const IID IID_IConnectableCredentialProviderCredential;
         
         DECLSPEC_XFGVIRT(IConnectableCredentialProviderCredential, Connect)
         HRESULT ( STDMETHODCALLTYPE *Connect )( 
-            IConnectableCredentialProviderCredential * This,
+            __RPC__in IConnectableCredentialProviderCredential * This,
             /* [annotation][in] */ 
             _In_  IQueryContinueWithStatus *pqcws);
         
         DECLSPEC_XFGVIRT(IConnectableCredentialProviderCredential, Disconnect)
         HRESULT ( STDMETHODCALLTYPE *Disconnect )( 
-            IConnectableCredentialProviderCredential * This);
+            __RPC__in IConnectableCredentialProviderCredential * This);
         
         END_INTERFACE
     } IConnectableCredentialProviderCredentialVtbl;
@@ -1222,7 +1259,7 @@ EXTERN_C const IID IID_ICredentialProviderCredentialEvents;
             /* [annotation][in] */ 
             _In_  DWORD dwFieldID,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR psz) = 0;
+            _In_opt_  LPCWSTR psz) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetFieldCheckbox( 
             /* [annotation][in] */ 
@@ -1331,7 +1368,7 @@ EXTERN_C const IID IID_ICredentialProviderCredentialEvents;
             /* [annotation][in] */ 
             _In_  DWORD dwFieldID,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR psz);
+            _In_opt_  LPCWSTR psz);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredentialEvents, SetFieldCheckbox)
         HRESULT ( STDMETHODCALLTYPE *SetFieldCheckbox )( 
@@ -1542,7 +1579,7 @@ EXTERN_C const IID IID_ICredentialProvider;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ICredentialProvider * This,
+            __RPC__in ICredentialProvider * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1550,15 +1587,15 @@ EXTERN_C const IID IID_ICredentialProvider;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ICredentialProvider * This);
+            __RPC__in ICredentialProvider * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ICredentialProvider * This);
+            __RPC__in ICredentialProvider * This);
         
         DECLSPEC_XFGVIRT(ICredentialProvider, SetUsageScenario)
         HRESULT ( STDMETHODCALLTYPE *SetUsageScenario )( 
-            ICredentialProvider * This,
+            __RPC__in ICredentialProvider * This,
             /* [annotation][in] */ 
             _In_  CREDENTIAL_PROVIDER_USAGE_SCENARIO cpus,
             /* [annotation][in] */ 
@@ -1566,13 +1603,13 @@ EXTERN_C const IID IID_ICredentialProvider;
         
         DECLSPEC_XFGVIRT(ICredentialProvider, SetSerialization)
         HRESULT ( STDMETHODCALLTYPE *SetSerialization )( 
-            ICredentialProvider * This,
+            __RPC__in ICredentialProvider * This,
             /* [annotation][in] */ 
             _In_  const CREDENTIAL_PROVIDER_CREDENTIAL_SERIALIZATION *pcpcs);
         
         DECLSPEC_XFGVIRT(ICredentialProvider, Advise)
         HRESULT ( STDMETHODCALLTYPE *Advise )( 
-            ICredentialProvider * This,
+            __RPC__in ICredentialProvider * This,
             /* [annotation][in] */ 
             _In_  ICredentialProviderEvents *pcpe,
             /* [annotation][in] */ 
@@ -1580,17 +1617,17 @@ EXTERN_C const IID IID_ICredentialProvider;
         
         DECLSPEC_XFGVIRT(ICredentialProvider, UnAdvise)
         HRESULT ( STDMETHODCALLTYPE *UnAdvise )( 
-            ICredentialProvider * This);
+            __RPC__in ICredentialProvider * This);
         
         DECLSPEC_XFGVIRT(ICredentialProvider, GetFieldDescriptorCount)
         HRESULT ( STDMETHODCALLTYPE *GetFieldDescriptorCount )( 
-            ICredentialProvider * This,
+            __RPC__in ICredentialProvider * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwCount);
         
         DECLSPEC_XFGVIRT(ICredentialProvider, GetFieldDescriptorAt)
         HRESULT ( STDMETHODCALLTYPE *GetFieldDescriptorAt )( 
-            ICredentialProvider * This,
+            __RPC__in ICredentialProvider * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][out] */ 
@@ -1598,7 +1635,7 @@ EXTERN_C const IID IID_ICredentialProvider;
         
         DECLSPEC_XFGVIRT(ICredentialProvider, GetCredentialCount)
         HRESULT ( STDMETHODCALLTYPE *GetCredentialCount )( 
-            ICredentialProvider * This,
+            __RPC__in ICredentialProvider * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwCount,
             /* [annotation][out] */ 
@@ -1608,7 +1645,7 @@ EXTERN_C const IID IID_ICredentialProvider;
         
         DECLSPEC_XFGVIRT(ICredentialProvider, GetCredentialAt)
         HRESULT ( STDMETHODCALLTYPE *GetCredentialAt )( 
-            ICredentialProvider * This,
+            __RPC__in ICredentialProvider * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][out] */ 
@@ -1803,7 +1840,7 @@ EXTERN_C const IID IID_ICredentialProviderFilter;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ICredentialProviderFilter * This,
+            __RPC__in ICredentialProviderFilter * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1811,15 +1848,15 @@ EXTERN_C const IID IID_ICredentialProviderFilter;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ICredentialProviderFilter * This);
+            __RPC__in ICredentialProviderFilter * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ICredentialProviderFilter * This);
+            __RPC__in ICredentialProviderFilter * This);
         
         DECLSPEC_XFGVIRT(ICredentialProviderFilter, Filter)
         HRESULT ( STDMETHODCALLTYPE *Filter )( 
-            ICredentialProviderFilter * This,
+            __RPC__in ICredentialProviderFilter * This,
             /* [annotation][in] */ 
             _In_  CREDENTIAL_PROVIDER_USAGE_SCENARIO cpus,
             /* [annotation][in] */ 
@@ -1833,7 +1870,7 @@ EXTERN_C const IID IID_ICredentialProviderFilter;
         
         DECLSPEC_XFGVIRT(ICredentialProviderFilter, UpdateRemoteCredential)
         HRESULT ( STDMETHODCALLTYPE *UpdateRemoteCredential )( 
-            ICredentialProviderFilter * This,
+            __RPC__in ICredentialProviderFilter * This,
             /* [annotation][in] */ 
             _In_  const CREDENTIAL_PROVIDER_CREDENTIAL_SERIALIZATION *pcpcsIn,
             /* [annotation][out] */ 
@@ -1918,7 +1955,7 @@ EXTERN_C const IID IID_ICredentialProviderCredential2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ICredentialProviderCredential2 * This,
+            __RPC__in ICredentialProviderCredential2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1926,35 +1963,35 @@ EXTERN_C const IID IID_ICredentialProviderCredential2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ICredentialProviderCredential2 * This);
+            __RPC__in ICredentialProviderCredential2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ICredentialProviderCredential2 * This);
+            __RPC__in ICredentialProviderCredential2 * This);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, Advise)
         HRESULT ( STDMETHODCALLTYPE *Advise )( 
-            ICredentialProviderCredential2 * This,
+            __RPC__in ICredentialProviderCredential2 * This,
             /* [annotation][in] */ 
             _In_  ICredentialProviderCredentialEvents *pcpce);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, UnAdvise)
         HRESULT ( STDMETHODCALLTYPE *UnAdvise )( 
-            ICredentialProviderCredential2 * This);
+            __RPC__in ICredentialProviderCredential2 * This);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, SetSelected)
         HRESULT ( STDMETHODCALLTYPE *SetSelected )( 
-            ICredentialProviderCredential2 * This,
+            __RPC__in ICredentialProviderCredential2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbAutoLogon);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, SetDeselected)
         HRESULT ( STDMETHODCALLTYPE *SetDeselected )( 
-            ICredentialProviderCredential2 * This);
+            __RPC__in ICredentialProviderCredential2 * This);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetFieldState)
         HRESULT ( STDMETHODCALLTYPE *GetFieldState )( 
-            ICredentialProviderCredential2 * This,
+            __RPC__in ICredentialProviderCredential2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
@@ -1964,22 +2001,25 @@ EXTERN_C const IID IID_ICredentialProviderCredential2;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetStringValue)
         HRESULT ( STDMETHODCALLTYPE *GetStringValue )( 
-            ICredentialProviderCredential2 * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in ICredentialProviderCredential2 * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *ppsz);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetBitmapValue)
         HRESULT ( STDMETHODCALLTYPE *GetBitmapValue )( 
-            ICredentialProviderCredential2 * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in ICredentialProviderCredential2 * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Outptr_result_nullonfailure_  HBITMAP *phbmp);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetCheckboxValue)
         HRESULT ( STDMETHODCALLTYPE *GetCheckboxValue )( 
-            ICredentialProviderCredential2 * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in ICredentialProviderCredential2 * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  BOOL *pbChecked,
             /* [annotation][string][out] */ 
@@ -1987,15 +2027,17 @@ EXTERN_C const IID IID_ICredentialProviderCredential2;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetSubmitButtonValue)
         HRESULT ( STDMETHODCALLTYPE *GetSubmitButtonValue )( 
-            ICredentialProviderCredential2 * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in ICredentialProviderCredential2 * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwAdjacentTo);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetComboBoxValueCount)
         HRESULT ( STDMETHODCALLTYPE *GetComboBoxValueCount )( 
-            ICredentialProviderCredential2 * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in ICredentialProviderCredential2 * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][out] */ 
             _Out_  DWORD *pcItems,
             /* [annotation][out] */ 
@@ -2003,22 +2045,24 @@ EXTERN_C const IID IID_ICredentialProviderCredential2;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetComboBoxValueAt)
         HRESULT ( STDMETHODCALLTYPE *GetComboBoxValueAt )( 
-            ICredentialProviderCredential2 * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in ICredentialProviderCredential2 * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             DWORD dwItem,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *ppszItem);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, SetStringValue)
         HRESULT ( STDMETHODCALLTYPE *SetStringValue )( 
-            ICredentialProviderCredential2 * This,
-            /* [in] */ DWORD dwFieldID,
+            __RPC__in ICredentialProviderCredential2 * This,
+            /* [annotation][in] */ 
+            _In_  DWORD dwFieldID,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR psz);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, SetCheckboxValue)
         HRESULT ( STDMETHODCALLTYPE *SetCheckboxValue )( 
-            ICredentialProviderCredential2 * This,
+            __RPC__in ICredentialProviderCredential2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFieldID,
             /* [annotation][in] */ 
@@ -2026,7 +2070,7 @@ EXTERN_C const IID IID_ICredentialProviderCredential2;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, SetComboBoxSelectedValue)
         HRESULT ( STDMETHODCALLTYPE *SetComboBoxSelectedValue )( 
-            ICredentialProviderCredential2 * This,
+            __RPC__in ICredentialProviderCredential2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFieldID,
             /* [annotation][in] */ 
@@ -2034,13 +2078,13 @@ EXTERN_C const IID IID_ICredentialProviderCredential2;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, CommandLinkClicked)
         HRESULT ( STDMETHODCALLTYPE *CommandLinkClicked )( 
-            ICredentialProviderCredential2 * This,
+            __RPC__in ICredentialProviderCredential2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFieldID);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, GetSerialization)
         HRESULT ( STDMETHODCALLTYPE *GetSerialization )( 
-            ICredentialProviderCredential2 * This,
+            __RPC__in ICredentialProviderCredential2 * This,
             /* [annotation][out] */ 
             _Out_  CREDENTIAL_PROVIDER_GET_SERIALIZATION_RESPONSE *pcpgsr,
             /* [annotation][out] */ 
@@ -2052,7 +2096,7 @@ EXTERN_C const IID IID_ICredentialProviderCredential2;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential, ReportResult)
         HRESULT ( STDMETHODCALLTYPE *ReportResult )( 
-            ICredentialProviderCredential2 * This,
+            __RPC__in ICredentialProviderCredential2 * This,
             /* [annotation][in] */ 
             _In_  NTSTATUS ntsStatus,
             /* [annotation][in] */ 
@@ -2064,7 +2108,7 @@ EXTERN_C const IID IID_ICredentialProviderCredential2;
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredential2, GetUserSid)
         HRESULT ( STDMETHODCALLTYPE *GetUserSid )( 
-            ICredentialProviderCredential2 * This,
+            __RPC__in ICredentialProviderCredential2 * This,
             /* [annotation][string][out] */ 
             _Outptr_result_maybenull_  LPWSTR *sid);
         
@@ -2189,7 +2233,7 @@ EXTERN_C const IID IID_ICredentialProviderCredentialWithFieldOptions;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ICredentialProviderCredentialWithFieldOptions * This,
+            __RPC__in ICredentialProviderCredentialWithFieldOptions * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2197,15 +2241,15 @@ EXTERN_C const IID IID_ICredentialProviderCredentialWithFieldOptions;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ICredentialProviderCredentialWithFieldOptions * This);
+            __RPC__in ICredentialProviderCredentialWithFieldOptions * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ICredentialProviderCredentialWithFieldOptions * This);
+            __RPC__in ICredentialProviderCredentialWithFieldOptions * This);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredentialWithFieldOptions, GetFieldOptions)
         HRESULT ( STDMETHODCALLTYPE *GetFieldOptions )( 
-            ICredentialProviderCredentialWithFieldOptions * This,
+            __RPC__in ICredentialProviderCredentialWithFieldOptions * This,
             /* [annotation][in] */ 
             _In_  DWORD fieldID,
             /* [annotation][out] */ 
@@ -2328,7 +2372,7 @@ EXTERN_C const IID IID_ICredentialProviderCredentialEvents2;
             /* [annotation][in] */ 
             _In_  DWORD dwFieldID,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR psz);
+            _In_opt_  LPCWSTR psz);
         
         DECLSPEC_XFGVIRT(ICredentialProviderCredentialEvents, SetFieldCheckbox)
         HRESULT ( STDMETHODCALLTYPE *SetFieldCheckbox )( 
@@ -2536,7 +2580,7 @@ EXTERN_C const IID IID_ICredentialProviderUser;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ICredentialProviderUser * This,
+            __RPC__in ICredentialProviderUser * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2544,27 +2588,27 @@ EXTERN_C const IID IID_ICredentialProviderUser;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ICredentialProviderUser * This);
+            __RPC__in ICredentialProviderUser * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ICredentialProviderUser * This);
+            __RPC__in ICredentialProviderUser * This);
         
         DECLSPEC_XFGVIRT(ICredentialProviderUser, GetSid)
         HRESULT ( STDMETHODCALLTYPE *GetSid )( 
-            ICredentialProviderUser * This,
+            __RPC__in ICredentialProviderUser * This,
             /* [annotation][string][out] */ 
             _Outptr_result_nullonfailure_  LPWSTR *sid);
         
         DECLSPEC_XFGVIRT(ICredentialProviderUser, GetProviderID)
         HRESULT ( STDMETHODCALLTYPE *GetProviderID )( 
-            ICredentialProviderUser * This,
+            __RPC__in ICredentialProviderUser * This,
             /* [annotation][out] */ 
             _Out_  GUID *providerID);
         
         DECLSPEC_XFGVIRT(ICredentialProviderUser, GetStringValue)
         HRESULT ( STDMETHODCALLTYPE *GetStringValue )( 
-            ICredentialProviderUser * This,
+            __RPC__in ICredentialProviderUser * This,
             /* [annotation][in] */ 
             _In_  REFPROPERTYKEY key,
             /* [annotation][string][out] */ 
@@ -2572,7 +2616,7 @@ EXTERN_C const IID IID_ICredentialProviderUser;
         
         DECLSPEC_XFGVIRT(ICredentialProviderUser, GetValue)
         HRESULT ( STDMETHODCALLTYPE *GetValue )( 
-            ICredentialProviderUser * This,
+            __RPC__in ICredentialProviderUser * This,
             /* [annotation][in] */ 
             _In_  REFPROPERTYKEY key,
             /* [annotation][out] */ 
@@ -2661,7 +2705,8 @@ EXTERN_C const IID IID_ICredentialProviderUserArray;
             _Out_  DWORD *userCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
-            /* [in] */ DWORD userIndex,
+            /* [annotation][in] */ 
+            _In_  DWORD userIndex,
             /* [annotation][out] */ 
             _COM_Outptr_  ICredentialProviderUser **user) = 0;
         
@@ -2676,7 +2721,7 @@ EXTERN_C const IID IID_ICredentialProviderUserArray;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ICredentialProviderUserArray * This,
+            __RPC__in ICredentialProviderUserArray * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2684,34 +2729,35 @@ EXTERN_C const IID IID_ICredentialProviderUserArray;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ICredentialProviderUserArray * This);
+            __RPC__in ICredentialProviderUserArray * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ICredentialProviderUserArray * This);
+            __RPC__in ICredentialProviderUserArray * This);
         
         DECLSPEC_XFGVIRT(ICredentialProviderUserArray, SetProviderFilter)
         HRESULT ( STDMETHODCALLTYPE *SetProviderFilter )( 
-            ICredentialProviderUserArray * This,
+            __RPC__in ICredentialProviderUserArray * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidProviderToFilterTo);
         
         DECLSPEC_XFGVIRT(ICredentialProviderUserArray, GetAccountOptions)
         HRESULT ( STDMETHODCALLTYPE *GetAccountOptions )( 
-            ICredentialProviderUserArray * This,
+            __RPC__in ICredentialProviderUserArray * This,
             /* [annotation][out] */ 
             _Out_  CREDENTIAL_PROVIDER_ACCOUNT_OPTIONS *credentialProviderAccountOptions);
         
         DECLSPEC_XFGVIRT(ICredentialProviderUserArray, GetCount)
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
-            ICredentialProviderUserArray * This,
+            __RPC__in ICredentialProviderUserArray * This,
             /* [annotation][out] */ 
             _Out_  DWORD *userCount);
         
         DECLSPEC_XFGVIRT(ICredentialProviderUserArray, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
-            ICredentialProviderUserArray * This,
-            /* [in] */ DWORD userIndex,
+            __RPC__in ICredentialProviderUserArray * This,
+            /* [annotation][in] */ 
+            _In_  DWORD userIndex,
             /* [annotation][out] */ 
             _COM_Outptr_  ICredentialProviderUser **user);
         
@@ -2791,7 +2837,7 @@ EXTERN_C const IID IID_ICredentialProviderSetUserArray;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ICredentialProviderSetUserArray * This,
+            __RPC__in ICredentialProviderSetUserArray * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2799,15 +2845,15 @@ EXTERN_C const IID IID_ICredentialProviderSetUserArray;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ICredentialProviderSetUserArray * This);
+            __RPC__in ICredentialProviderSetUserArray * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ICredentialProviderSetUserArray * This);
+            __RPC__in ICredentialProviderSetUserArray * This);
         
         DECLSPEC_XFGVIRT(ICredentialProviderSetUserArray, SetUserArray)
         HRESULT ( STDMETHODCALLTYPE *SetUserArray )( 
-            ICredentialProviderSetUserArray * This,
+            __RPC__in ICredentialProviderSetUserArray * This,
             /* [annotation][in] */ 
             _In_  ICredentialProviderUserArray *users);
         

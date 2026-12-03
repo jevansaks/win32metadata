@@ -1,6 +1,99 @@
 # Working-first recovery and sidecar reduction
 
-## Current direct-source-owner continuation
+## Current interface and supplemental-source continuation
+
+The next coherent group retires 2,833 existing-vocabulary facts above
+`b47504fde1f7b3c62576c1af9e1cba78914f7c7e`: 2,751 availability rows and
+82 manual import-library rows. Two ineffective library selectors are removed
+separately. The complete [row inventory](source-owner-interface-retirements.csv)
+also records the retained partial IRangeException identity, without transfer
+credit for that row.
+
+| Input | Previous direct checkpoint | Header/IDL transfers | Ineffective cleanup | Residual |
+| --- | ---: | ---: | ---: | ---: |
+| `WithSetLastError.rsp` | 6 | 0 | 0 | 6 |
+| `supportedOS.rsp` | 6,266 | 2,751 | 0 | 3,515 |
+| `libMappingsManual.rsp` | 259 | 82 | 2 | 175 |
+
+The interface group moves 2,590 rows through 224 actual current-SDK IDLs,
+their complete pinned pre-MIDL patches and real regenerated headers.
+The existing annotated C++ forward-declaration pattern targets native
+interfaces with matching control-image GUIDs; no substitute types or
+generated-header patches are introduced. A further 80 rows use the same
+pattern in 11 genuinely nongenerated SDK headers containing complete
+`DECLARE_INTERFACE_IID` definitions. Every selected control GUID matches.
+Another 23 effective export rows belong to complete existing `STDAPI`
+`cpp_quote` prototypes in eight of those IDL owners: AMSI, DXVA2, Media
+Foundation, audio activation, NetCon and Shell. Both conditional native
+declarations of AmsiUninitialize are covered. Their eight complete patches
+replay exactly, and regenerated outputs differ only by the inventoried
+export prefixes.
+All 58 remaining DirectWrite interface rows move through their complete
+`DWRITE_DECLARE_INTERFACE` definitions in four nongenerated shipped headers.
+Every native GUID matches the qualified control identity, the existing
+guarded forward-declaration vocabulary is reused, and all four complete
+post-MIDL patches replay byte-exactly.
+Every previous IDL/header byte is retained, apart from the generated SAL
+changes described below and the explicitly inventoried annotation additions.
+
+The generic IRangeException row remains: MsHTML's
+`3051072d-98b5-11cf-bb82-00aa00bdce0b` identity is annotated, but WindowsSync's
+`75ae8777-6848-49f7-956c-a3a92f5096e8` still lacks an admitted authoritative
+IDL owner. Four conditional MSXML6 namespace cases also remain separate.
+Missing authoritative IDL for an always-generated header is not permission
+to patch that header directly.
+
+All 224 MIDL owners compile. After removing the new owner preamble,
+67 complete headers conserve all previous bytes; 157 expose existing
+production-converter and `/sal /sal_local` regeneration drift. The raw
+27,379-hunk review accounts for 26,925 ordinary stock-SAL/native-retval
+transports, 453 capacity/range/explicit-unique/inherited-enum annotation
+hunks, and one exact ObjIdlbase availability preamble propagated into ObjIdl.
+No remaining changed nonannotation declaration tokens were identified.
+This analysis is not a WinMD equivalence test or a mask on the API comparison.
+Native `[unique]` on TextStor filter buffers and endpoint-volume event GUIDs
+now supplies optionality; AppxPackaging's native `GetHash` size/retval list
+supplies stock buffer SAL while retaining its retval comment. These facts
+must remain visible in actual output review, not be stripped for parity.
+
+The library group covers five authoritative AdditionalHeaders sources
+(63 rows), IEObj/IEPMapi (10), AtlThunk (4), and complete existing
+NetCon/netfw IDL `cpp_quote` prototypes (2 and 3).
+Source/consumed supplemental copies match. The two library-specific MIDL
+outputs retain every previous byte after removing exactly five prefixes.
+AtlThunk's four declarations exist in the SDK but have no imported method
+in the control image; no active-output coverage is claimed for them.
+The removed `symsrv` selector has no control import and matches only comment
+text in native inputs. ProcessPrng's module already belongs to its manual
+C# DllImport; the scraper-only library row does not affect that input.
+Neither cleanup is a header transfer.
+
+The 175 remaining manual module rows are 145 p2p, 27 CLR and three OPMXbox
+compatibility entries. The six remaining LastError entries are AllJoyn.
+These retained compatibility surfaces need an explicit source/SDK policy
+decision, not invented native declarations. ProcessPrng's manual C# API
+itself remains unchanged. Availability still contains ordinary migration
+work alongside ownership and reader boundaries; 1,127 rows match control
+types, 572 match control methods, and 1,816 lack a simple control-name match.
+The last category is not automatically dead or unsupported: aliases,
+selectors and actual native ownership need separate review.
+For example, the DirectShow definitions in `axextend.idl` contribute to
+`strmif.h`, rather than a same-basename header: this is ordinary include-owner
+work, not evidence that the reader cannot annotate those interfaces.
+All JSON, enum, emitter, namespace, reader, helper, CI and timeout inputs
+remain unchanged.
+
+Existing availability/scope/production replay coverage passes 132 cases;
+the earlier supplemental-library mechanism coverage passes 38.
+Real SDK scrapes cover AppxPackaging, Com, Audio.Endpoints, MsHtml, Shell,
+Audio, Mf, Media.DShow, WindowsFirewall and DirectWrite. The 23 export rows
+are read back on every configured consumer architecture, and all 58
+DirectWrite interfaces transport their exact prior OS payloads to the emitter.
+Complete SDK patch replay and the actual new ordinary WinMD/API diff
+remain the production checks; availability-only parity is not assumed in
+the presence of authoritative SAL regeneration.
+
+## Previous direct-source-owner continuation
 
 The control is published `986ec0555991a9b1ce3a28393e8277bf18d4d3f1`,
 ordinary run [46591395691](https://github.com/jevansaks/win32metadata/actions/runs/46591395691).

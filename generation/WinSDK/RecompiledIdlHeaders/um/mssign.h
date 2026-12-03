@@ -181,12 +181,15 @@ typedef struct _SIGNER_SUBJECT_INFO {
     };
 } SIGNER_SUBJECT_INFO, *PSIGNER_SUBJECT_INFO;
 
+_Win32_ImportLibrary_("Mssign32.dll")
 HRESULT WINAPI SignError(void);
 
+_Win32_ImportLibrary_("Mssign32.dll")
 HRESULT WINAPI SignerFreeSignerContext(
     _In_ SIGNER_CONTEXT *pSignerContext
     );
 
+_Win32_ImportLibrary_("Mssign32.dll")
 HRESULT WINAPI SignerSign(
     _In_     SIGNER_SUBJECT_INFO   *pSubjectInfo,
     _In_     SIGNER_CERT           *pSignerCert,
@@ -197,6 +200,7 @@ HRESULT WINAPI SignerSign(
     _In_opt_ LPVOID                pSipData
     );
 
+_Win32_ImportLibrary_("Mssign32.dll")
 HRESULT WINAPI SignerSignEx(
     _In_     DWORD                 dwFlags,
     _In_     SIGNER_SUBJECT_INFO   *pSubjectInfo,
@@ -209,6 +213,7 @@ HRESULT WINAPI SignerSignEx(
     _Out_    SIGNER_CONTEXT        **ppSignerContext
     );
 
+_Win32_ImportLibrary_("Mssign32.dll")
 HRESULT WINAPI SignerSignEx2(
     _In_       DWORD                  dwFlags,
     _In_       SIGNER_SUBJECT_INFO    *pSubjectInfo,
@@ -225,6 +230,7 @@ HRESULT WINAPI SignerSignEx2(
     _Reserved_ PVOID                  pReserved
     );
 
+_Win32_ImportLibrary_("Mssign32.dll")
 HRESULT WINAPI SignerSignEx3(
     _In_       DWORD                  dwFlags,
     _In_       SIGNER_SUBJECT_INFO    *pSubjectInfo,
@@ -242,6 +248,7 @@ HRESULT WINAPI SignerSignEx3(
     _Reserved_ PVOID                  pReserved
     );
 
+_Win32_ImportLibrary_("Mssign32.dll")
 HRESULT WINAPI SignerTimeStamp(
     _In_     SIGNER_SUBJECT_INFO *pSubjectInfo,
     _In_     LPCWSTR             pwszHttpTimeStamp,
@@ -249,6 +256,7 @@ HRESULT WINAPI SignerTimeStamp(
     _In_opt_ LPVOID              pSipData
     );
 
+_Win32_ImportLibrary_("Mssign32.dll")
 HRESULT WINAPI SignerTimeStampEx(
     _Reserved_ DWORD               dwFlags,
     _In_       SIGNER_SUBJECT_INFO *pSubjectInfo,
@@ -258,6 +266,7 @@ HRESULT WINAPI SignerTimeStampEx(
     _Out_      SIGNER_CONTEXT      **ppSignerContext 
     );
 
+_Win32_ImportLibrary_("Mssign32.dll")
 HRESULT WINAPI SignerTimeStampEx2(
     _Win32_AssociatedEnum_(SIGNER_TIMESTAMP_FLAGS) _Reserved_ DWORD               dwFlags,
     _In_       SIGNER_SUBJECT_INFO *pSubjectInfo,
@@ -268,6 +277,7 @@ HRESULT WINAPI SignerTimeStampEx2(
     _Out_      SIGNER_CONTEXT      **ppSignerContext 
     );
 
+_Win32_ImportLibrary_("Mssign32.dll")
 HRESULT WINAPI SignerTimeStampEx3(
     _Win32_AssociatedEnum_(SIGNER_TIMESTAMP_FLAGS) _In_       DWORD                  dwFlags,
     _In_       DWORD                  dwIndex,

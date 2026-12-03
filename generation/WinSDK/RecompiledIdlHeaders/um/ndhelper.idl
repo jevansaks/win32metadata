@@ -1,3 +1,11 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ INetDiagHelper;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ INetDiagHelperEx;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ INetDiagHelperInfo;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ INetDiagHelperUtilFactory;")
+cpp_quote("#endif")
+
 // Copyright (C) Microsoft Corporation. All rights reserved.
 //
 // IDL source for Network Diagnostics Helper Class provider

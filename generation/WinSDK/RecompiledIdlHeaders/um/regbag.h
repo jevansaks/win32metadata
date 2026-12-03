@@ -67,6 +67,10 @@ extern "C"{
 /* interface __MIDL_itf_regbag_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ ICreatePropBagOnRegKey;
+#endif
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows

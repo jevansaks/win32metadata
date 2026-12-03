@@ -117,6 +117,17 @@ extern "C"{
 /* interface __MIDL_itf_functiondiscoveryprovider_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IFunctionDiscoveryProvider;
+struct _Win32_SupportedOS_WindowsVista_ IFunctionDiscoveryProviderFactory;
+struct _Win32_SupportedOS_WindowsVista_ IFunctionDiscoveryProviderQuery;
+struct _Win32_SupportedOS_WindowsVista_ IFunctionDiscoveryServiceProvider;
+struct _Win32_SupportedOS_WindowsVista_ IProviderProperties;
+struct _Win32_SupportedOS_WindowsVista_ IProviderPropertyConstraintCollection;
+struct _Win32_SupportedOS_WindowsVista_ IProviderPublishing;
+struct _Win32_SupportedOS_WindowsVista_ IProviderQueryConstraintCollection;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -552,7 +563,7 @@ EXTERN_C const IID IID_IProviderPublishing;
             /* [annotation][in] */ 
             _In_  SystemVisibilityFlags enumVisibilityFlags,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pszSubCategory,
+            _In_opt_  const WCHAR *pszSubCategory,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *pszProviderInstanceIdentity,
             /* [annotation][out] */ 
@@ -562,7 +573,7 @@ EXTERN_C const IID IID_IProviderPublishing;
             /* [annotation][in] */ 
             _In_  SystemVisibilityFlags enumVisibilityFlags,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pszSubCategory,
+            _In_opt_  const WCHAR *pszSubCategory,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *pszProviderInstanceIdentity) = 0;
         
@@ -597,7 +608,7 @@ EXTERN_C const IID IID_IProviderPublishing;
             /* [annotation][in] */ 
             _In_  SystemVisibilityFlags enumVisibilityFlags,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pszSubCategory,
+            _In_opt_  const WCHAR *pszSubCategory,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *pszProviderInstanceIdentity,
             /* [annotation][out] */ 
@@ -609,7 +620,7 @@ EXTERN_C const IID IID_IProviderPublishing;
             /* [annotation][in] */ 
             _In_  SystemVisibilityFlags enumVisibilityFlags,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pszSubCategory,
+            _In_opt_  const WCHAR *pszSubCategory,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *pszProviderInstanceIdentity);
         
@@ -674,7 +685,7 @@ EXTERN_C const IID IID_IFunctionDiscoveryProviderFactory;
         
         virtual HRESULT STDMETHODCALLTYPE CreateInstance( 
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pszSubCategory,
+            _In_opt_  const WCHAR *pszSubCategory,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *pszProviderInstanceIdentity,
             /* [annotation][in] */ 
@@ -725,7 +736,7 @@ EXTERN_C const IID IID_IFunctionDiscoveryProviderFactory;
         HRESULT ( STDMETHODCALLTYPE *CreateInstance )( 
             __RPC__in IFunctionDiscoveryProviderFactory * This,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pszSubCategory,
+            _In_opt_  const WCHAR *pszSubCategory,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *pszProviderInstanceIdentity,
             /* [annotation][in] */ 
@@ -1273,7 +1284,7 @@ EXTERN_C const IID IID_IFunctionDiscoveryServiceProvider;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **ppv) = 0;
+            _COM_Outptr_  void **ppv) = 0;
         
     };
     
@@ -1308,7 +1319,7 @@ EXTERN_C const IID IID_IFunctionDiscoveryServiceProvider;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][retval][iid_is][out] */ 
-            _COM_Outptr_retval_  void **ppv);
+            _COM_Outptr_  void **ppv);
         
         END_INTERFACE
     } IFunctionDiscoveryServiceProviderVtbl;

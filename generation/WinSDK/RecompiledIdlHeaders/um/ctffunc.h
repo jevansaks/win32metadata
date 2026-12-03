@@ -241,6 +241,32 @@ extern "C"{
 /* interface __MIDL_itf_ctffunc_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IEnumTfCandidates;
+struct _Win32_SupportedOS_Windows2000_ IEnumTfLatticeElements;
+struct _Win32_SupportedOS_Windows2000_ ITfCandidateList;
+struct _Win32_SupportedOS_Windows2000_ ITfCandidateString;
+struct _Win32_SupportedOS_Windows2000_ ITfFnAdviseText;
+struct _Win32_SupportedOS_Windows2000_ ITfFnBalloon;
+struct _Win32_SupportedOS_Windows2000_ ITfFnConfigure;
+struct _Win32_SupportedOS_Windows2000_ ITfFnConfigureRegisterEudc;
+struct _Win32_SupportedOS_Windows2000_ ITfFnConfigureRegisterWord;
+struct _Win32_SupportedOS_Windows81_ ITfFnGetLinguisticAlternates;
+struct _Win32_SupportedOS_Windows8_ ITfFnGetPreferredTouchKeyboardLayout;
+struct _Win32_SupportedOS_Windows2000_ ITfFnGetSAPIObject;
+struct _Win32_SupportedOS_Windows2000_ ITfFnLangProfileUtil;
+struct _Win32_SupportedOS_Windows2000_ ITfFnLMInternal;
+struct _Win32_SupportedOS_Windows2000_ ITfFnLMProcessor;
+struct _Win32_SupportedOS_Windows2000_ ITfFnPlayBack;
+struct _Win32_SupportedOS_Windows2000_ ITfFnPropertyUIStatus;
+struct _Win32_SupportedOS_Windows2000_ ITfFnReconversion;
+struct _Win32_SupportedOS_Windows8_ ITfFnSearchCandidateProvider;
+struct _Win32_SupportedOS_Windows2000_ ITfFnShowHelp;
+struct _Win32_SupportedOS_Windows8_ ITfIntegratableCandidateListUIElement;
+struct _Win32_SupportedOS_Windows2000_ ITfLMLattice;
+struct _Win32_SupportedOS_Windows81_ IUIManagerEventSink;
+#endif
 #include <winapifamily.h>
 //=--------------------------------------------------------------------------=
 // ctffunc.h
@@ -677,7 +703,7 @@ EXTERN_C const IID IID_ITfFnReconversion;
             /* [annotation][in] */ 
             _In_  ITfRange *pRange,
             /* [annotation][unique][out][in] */ 
-            _Inout_  ITfRange **ppNewRange,
+            _Inout_opt_  ITfRange **ppNewRange,
             /* [annotation][out] */ 
             _Out_  BOOL *pfConvertable) = 0;
         
@@ -728,7 +754,7 @@ EXTERN_C const IID IID_ITfFnReconversion;
             /* [annotation][in] */ 
             _In_  ITfRange *pRange,
             /* [annotation][unique][out][in] */ 
-            _Inout_  ITfRange **ppNewRange,
+            _Inout_opt_  ITfRange **ppNewRange,
             /* [annotation][out] */ 
             _Out_  BOOL *pfConvertable);
         
@@ -1177,7 +1203,7 @@ EXTERN_C const IID IID_ITfFnConfigureRegisterWord;
             /* [annotation][in] */ 
             _In_  REFGUID rguidProfile,
             /* [annotation][unique][in] */ 
-            _In_  BSTR bstrRegistered) = 0;
+            _In_opt_  BSTR bstrRegistered) = 0;
         
     };
     
@@ -1220,7 +1246,7 @@ EXTERN_C const IID IID_ITfFnConfigureRegisterWord;
             /* [annotation][in] */ 
             _In_  REFGUID rguidProfile,
             /* [annotation][unique][in] */ 
-            _In_  BSTR bstrRegistered);
+            _In_opt_  BSTR bstrRegistered);
         
         END_INTERFACE
     } ITfFnConfigureRegisterWordVtbl;
@@ -1286,7 +1312,7 @@ EXTERN_C const IID IID_ITfFnConfigureRegisterEudc;
             /* [annotation][in] */ 
             _In_  REFGUID rguidProfile,
             /* [annotation][unique][in] */ 
-            _In_  BSTR bstrRegistered) = 0;
+            _In_opt_  BSTR bstrRegistered) = 0;
         
     };
     
@@ -1329,7 +1355,7 @@ EXTERN_C const IID IID_ITfFnConfigureRegisterEudc;
             /* [annotation][in] */ 
             _In_  REFGUID rguidProfile,
             /* [annotation][unique][in] */ 
-            _In_  BSTR bstrRegistered);
+            _In_opt_  BSTR bstrRegistered);
         
         END_INTERFACE
     } ITfFnConfigureRegisterEudcVtbl;
@@ -3393,7 +3419,7 @@ EXTERN_C const IID IID_ITfFnGetLinguisticAlternates;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfFnGetLinguisticAlternates * This,
+            __RPC__in ITfFnGetLinguisticAlternates * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3401,21 +3427,21 @@ EXTERN_C const IID IID_ITfFnGetLinguisticAlternates;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfFnGetLinguisticAlternates * This);
+            __RPC__in ITfFnGetLinguisticAlternates * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfFnGetLinguisticAlternates * This);
+            __RPC__in ITfFnGetLinguisticAlternates * This);
         
         DECLSPEC_XFGVIRT(ITfFunction, GetDisplayName)
         HRESULT ( STDMETHODCALLTYPE *GetDisplayName )( 
-            ITfFnGetLinguisticAlternates * This,
+            __RPC__in ITfFnGetLinguisticAlternates * This,
             /* [annotation][out] */ 
             _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(ITfFnGetLinguisticAlternates, GetAlternates)
         HRESULT ( STDMETHODCALLTYPE *GetAlternates )( 
-            ITfFnGetLinguisticAlternates * This,
+            __RPC__in ITfFnGetLinguisticAlternates * This,
             /* [annotation][in] */ 
             _In_  ITfRange *pRange,
             /* [annotation][out] */ 
@@ -3508,7 +3534,7 @@ EXTERN_C const IID IID_IUIManagerEventSink;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIManagerEventSink * This,
+            __RPC__in IUIManagerEventSink * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3516,43 +3542,43 @@ EXTERN_C const IID IID_IUIManagerEventSink;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIManagerEventSink * This);
+            __RPC__in IUIManagerEventSink * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIManagerEventSink * This);
+            __RPC__in IUIManagerEventSink * This);
         
         DECLSPEC_XFGVIRT(IUIManagerEventSink, OnWindowOpening)
         HRESULT ( STDMETHODCALLTYPE *OnWindowOpening )( 
-            IUIManagerEventSink * This,
+            __RPC__in IUIManagerEventSink * This,
             /* [annotation][in] */ 
             _In_  RECT *prcBounds);
         
         DECLSPEC_XFGVIRT(IUIManagerEventSink, OnWindowOpened)
         HRESULT ( STDMETHODCALLTYPE *OnWindowOpened )( 
-            IUIManagerEventSink * This,
+            __RPC__in IUIManagerEventSink * This,
             /* [annotation][in] */ 
             _In_  RECT *prcBounds);
         
         DECLSPEC_XFGVIRT(IUIManagerEventSink, OnWindowUpdating)
         HRESULT ( STDMETHODCALLTYPE *OnWindowUpdating )( 
-            IUIManagerEventSink * This,
+            __RPC__in IUIManagerEventSink * This,
             /* [annotation][in] */ 
             _In_  RECT *prcUpdatedBounds);
         
         DECLSPEC_XFGVIRT(IUIManagerEventSink, OnWindowUpdated)
         HRESULT ( STDMETHODCALLTYPE *OnWindowUpdated )( 
-            IUIManagerEventSink * This,
+            __RPC__in IUIManagerEventSink * This,
             /* [annotation][in] */ 
             _In_  RECT *prcUpdatedBounds);
         
         DECLSPEC_XFGVIRT(IUIManagerEventSink, OnWindowClosing)
         HRESULT ( STDMETHODCALLTYPE *OnWindowClosing )( 
-            IUIManagerEventSink * This);
+            __RPC__in IUIManagerEventSink * This);
         
         DECLSPEC_XFGVIRT(IUIManagerEventSink, OnWindowClosed)
         HRESULT ( STDMETHODCALLTYPE *OnWindowClosed )( 
-            IUIManagerEventSink * This);
+            __RPC__in IUIManagerEventSink * This);
         
         END_INTERFACE
     } IUIManagerEventSinkVtbl;

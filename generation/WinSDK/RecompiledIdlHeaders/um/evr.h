@@ -152,6 +152,22 @@ extern "C"{
 /* interface __MIDL_itf_evr_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IEVRFilterConfig;
+struct _Win32_SupportedOS_Windows7_ IEVRFilterConfigEx;
+struct _Win32_SupportedOS_WindowsVista_ IEVRTrustedVideoPlugin;
+struct _Win32_SupportedOS_WindowsVista_ IMFDesiredSample;
+struct _Win32_SupportedOS_WindowsVista_ IMFTopologyServiceLookup;
+struct _Win32_SupportedOS_WindowsVista_ IMFTopologyServiceLookupClient;
+struct _Win32_SupportedOS_WindowsVista_ IMFVideoDeviceID;
+struct _Win32_SupportedOS_WindowsVista_ IMFVideoDisplayControl;
+struct _Win32_SupportedOS_WindowsVista_ IMFVideoMixerControl;
+struct _Win32_SupportedOS_Windows7_ IMFVideoMixerControl2;
+struct _Win32_SupportedOS_WindowsVista_ IMFVideoPositionMapper;
+struct _Win32_SupportedOS_WindowsVista_ IMFVideoPresenter;
+struct _Win32_SupportedOS_WindowsVista_ IMFVideoRenderer;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)

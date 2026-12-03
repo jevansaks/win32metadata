@@ -1,3 +1,24 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Server2003_ IGetClusterDataInfo;")
+cpp_quote("struct _Win32_SupportedOS_Server2003_ IGetClusterGroupInfo;")
+cpp_quote("struct _Win32_SupportedOS_Server2003_ IGetClusterNetInterfaceInfo;")
+cpp_quote("struct _Win32_SupportedOS_Server2003_ IGetClusterNetworkInfo;")
+cpp_quote("struct _Win32_SupportedOS_Server2003_ IGetClusterNodeInfo;")
+cpp_quote("struct _Win32_SupportedOS_Server2003_ IGetClusterObjectInfo;")
+cpp_quote("struct _Win32_SupportedOS_Server2003_ IGetClusterResourceInfo;")
+cpp_quote("struct _Win32_SupportedOS_Server2003_ IGetClusterUIInfo;")
+cpp_quote("struct _Win32_SupportedOS_Server2003_ IWCContextMenuCallback;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IWCPropertySheetCallback;")
+cpp_quote("struct _Win32_SupportedOS_Server2003_ IWCWizard97Callback;")
+cpp_quote("struct _Win32_SupportedOS_Server2003_ IWCWizardCallback;")
+cpp_quote("struct _Win32_SupportedOS_Server2003_ IWEExtendContextMenu;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IWEExtendPropertySheet;")
+cpp_quote("struct _Win32_SupportedOS_Server2003_ IWEExtendWizard;")
+cpp_quote("struct _Win32_SupportedOS_Server2003_ IWEExtendWizard97;")
+cpp_quote("struct _Win32_SupportedOS_Server2003_ IWEInvokeCommand;")
+cpp_quote("#endif")
+
 /////////////////////////////////////////////////////////////////////////////
 //
 //	Copyright (c) 1996-1997 Microsoft Corporation

@@ -248,6 +248,24 @@ extern "C"{
 /* interface __MIDL_itf_structuredquery_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IConditionFactory;
+struct _Win32_SupportedOS_Windows7_ IConditionFactory2;
+struct _Win32_SupportedOS_WindowsXP_ IConditionGenerator;
+struct _Win32_SupportedOS_WindowsXP_ IEntity;
+struct _Win32_SupportedOS_WindowsXP_ IInterval;
+struct _Win32_SupportedOS_WindowsXP_ IMetaData;
+struct _Win32_SupportedOS_WindowsXP_ INamedEntity;
+struct _Win32_SupportedOS_WindowsXP_ INamedEntityCollector;
+struct _Win32_SupportedOS_WindowsXP_ IQueryParser;
+struct _Win32_SupportedOS_WindowsXP_ IQueryParserManager;
+struct _Win32_SupportedOS_WindowsXP_ IQuerySolution;
+struct _Win32_SupportedOS_WindowsXP_ IRelationship;
+struct _Win32_SupportedOS_WindowsXP_ ISchemaLocalizerSupport;
+struct _Win32_SupportedOS_WindowsXP_ ISchemaProvider;
+struct _Win32_SupportedOS_WindowsXP_ ITokenCollection;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -380,7 +398,7 @@ EXTERN_C const IID IID_IQueryParser;
             /* [annotation][in] */ 
             _In_  IEnumUnknown *pCustomProperties,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IQuerySolution **ppSolution) = 0;
+            _Out_  IQuerySolution **ppSolution) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetOption( 
             /* [annotation][in] */ 
@@ -392,7 +410,7 @@ EXTERN_C const IID IID_IQueryParser;
             /* [annotation][in] */ 
             _In_  STRUCTURED_QUERY_SINGLE_OPTION option,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PROPVARIANT *pOptionValue) = 0;
+            _Out_  PROPVARIANT *pOptionValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetMultiOption( 
             /* [annotation][in] */ 
@@ -404,7 +422,7 @@ EXTERN_C const IID IID_IQueryParser;
         
         virtual HRESULT STDMETHODCALLTYPE GetSchemaProvider( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaProvider **ppSchemaProvider) = 0;
+            _Out_  ISchemaProvider **ppSchemaProvider) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RestateToString( 
             /* [annotation][in] */ 
@@ -420,7 +438,7 @@ EXTERN_C const IID IID_IQueryParser;
             /* [annotation][in] */ 
             _In_  LPCWSTR pszInputString,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IQuerySolution **ppSolution) = 0;
+            _Out_  IQuerySolution **ppSolution) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RestatePropertyValueToString( 
             /* [annotation][in] */ 
@@ -465,7 +483,7 @@ EXTERN_C const IID IID_IQueryParser;
             /* [annotation][in] */ 
             _In_  IEnumUnknown *pCustomProperties,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IQuerySolution **ppSolution);
+            _Out_  IQuerySolution **ppSolution);
         
         DECLSPEC_XFGVIRT(IQueryParser, SetOption)
         HRESULT ( STDMETHODCALLTYPE *SetOption )( 
@@ -481,7 +499,7 @@ EXTERN_C const IID IID_IQueryParser;
             /* [annotation][in] */ 
             _In_  STRUCTURED_QUERY_SINGLE_OPTION option,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PROPVARIANT *pOptionValue);
+            _Out_  PROPVARIANT *pOptionValue);
         
         DECLSPEC_XFGVIRT(IQueryParser, SetMultiOption)
         HRESULT ( STDMETHODCALLTYPE *SetMultiOption )( 
@@ -497,7 +515,7 @@ EXTERN_C const IID IID_IQueryParser;
         HRESULT ( STDMETHODCALLTYPE *GetSchemaProvider )( 
             __RPC__in IQueryParser * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaProvider **ppSchemaProvider);
+            _Out_  ISchemaProvider **ppSchemaProvider);
         
         DECLSPEC_XFGVIRT(IQueryParser, RestateToString)
         HRESULT ( STDMETHODCALLTYPE *RestateToString )( 
@@ -517,7 +535,7 @@ EXTERN_C const IID IID_IQueryParser;
             /* [annotation][in] */ 
             _In_  LPCWSTR pszInputString,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IQuerySolution **ppSolution);
+            _Out_  IQuerySolution **ppSolution);
         
         DECLSPEC_XFGVIRT(IQueryParser, RestatePropertyValueToString)
         HRESULT ( STDMETHODCALLTYPE *RestatePropertyValueToString )( 
@@ -610,7 +628,7 @@ EXTERN_C const IID IID_IConditionFactory;
             /* [annotation][in] */ 
             _In_  BOOL fSimplify,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppcResult) = 0;
+            _Out_  ICondition **ppcResult) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MakeAndOr( 
             /* [annotation][in] */ 
@@ -620,15 +638,15 @@ EXTERN_C const IID IID_IConditionFactory;
             /* [annotation][in] */ 
             _In_  BOOL fSimplify,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppcResult) = 0;
+            _Out_  ICondition **ppcResult) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MakeLeaf( 
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             /* [annotation][in] */ 
             _In_  CONDITION_OPERATION cop,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pszValueType,
+            _In_opt_  LPCWSTR pszValueType,
             /* [annotation][in] */ 
             _In_  const PROPVARIANT *ppropvar,
             /* [annotation][in] */ 
@@ -640,7 +658,7 @@ EXTERN_C const IID IID_IConditionFactory;
             /* [annotation][in] */ 
             _In_  BOOL fExpand,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppcResult) = 0;
+            _Out_  ICondition **ppcResult) = 0;
         
         virtual /* [local] */ HRESULT STDMETHODCALLTYPE Resolve( 
             /* [annotation][in] */ 
@@ -685,7 +703,7 @@ EXTERN_C const IID IID_IConditionFactory;
             /* [annotation][in] */ 
             _In_  BOOL fSimplify,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppcResult);
+            _Out_  ICondition **ppcResult);
         
         DECLSPEC_XFGVIRT(IConditionFactory, MakeAndOr)
         HRESULT ( STDMETHODCALLTYPE *MakeAndOr )( 
@@ -697,17 +715,17 @@ EXTERN_C const IID IID_IConditionFactory;
             /* [annotation][in] */ 
             _In_  BOOL fSimplify,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppcResult);
+            _Out_  ICondition **ppcResult);
         
         DECLSPEC_XFGVIRT(IConditionFactory, MakeLeaf)
         HRESULT ( STDMETHODCALLTYPE *MakeLeaf )( 
             __RPC__in IConditionFactory * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             /* [annotation][in] */ 
             _In_  CONDITION_OPERATION cop,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pszValueType,
+            _In_opt_  LPCWSTR pszValueType,
             /* [annotation][in] */ 
             _In_  const PROPVARIANT *ppropvar,
             /* [annotation][in] */ 
@@ -719,11 +737,11 @@ EXTERN_C const IID IID_IConditionFactory;
             /* [annotation][in] */ 
             _In_  BOOL fExpand,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppcResult);
+            _Out_  ICondition **ppcResult);
         
         DECLSPEC_XFGVIRT(IConditionFactory, Resolve)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Resolve )( 
-            IConditionFactory * This,
+            __RPC__in IConditionFactory * This,
             /* [annotation][in] */ 
             _In_  ICondition *pc,
             /* [annotation][in] */ 
@@ -804,7 +822,7 @@ EXTERN_C const IID IID_IQuerySolution;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **ppParseErrors) = 0;
+            _COM_Outptr_  void **ppParseErrors) = 0;
         
         virtual /* [local] */ HRESULT STDMETHODCALLTYPE GetLexicalData( 
             /* [annotation][out] */ 
@@ -849,7 +867,7 @@ EXTERN_C const IID IID_IQuerySolution;
             /* [annotation][in] */ 
             _In_  BOOL fSimplify,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppcResult);
+            _Out_  ICondition **ppcResult);
         
         DECLSPEC_XFGVIRT(IConditionFactory, MakeAndOr)
         HRESULT ( STDMETHODCALLTYPE *MakeAndOr )( 
@@ -861,17 +879,17 @@ EXTERN_C const IID IID_IQuerySolution;
             /* [annotation][in] */ 
             _In_  BOOL fSimplify,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppcResult);
+            _Out_  ICondition **ppcResult);
         
         DECLSPEC_XFGVIRT(IConditionFactory, MakeLeaf)
         HRESULT ( STDMETHODCALLTYPE *MakeLeaf )( 
             __RPC__in IQuerySolution * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             /* [annotation][in] */ 
             _In_  CONDITION_OPERATION cop,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pszValueType,
+            _In_opt_  LPCWSTR pszValueType,
             /* [annotation][in] */ 
             _In_  const PROPVARIANT *ppropvar,
             /* [annotation][in] */ 
@@ -883,11 +901,11 @@ EXTERN_C const IID IID_IQuerySolution;
             /* [annotation][in] */ 
             _In_  BOOL fExpand,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppcResult);
+            _Out_  ICondition **ppcResult);
         
         DECLSPEC_XFGVIRT(IConditionFactory, Resolve)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Resolve )( 
-            IQuerySolution * This,
+            __RPC__in IQuerySolution * This,
             /* [annotation][in] */ 
             _In_  ICondition *pc,
             /* [annotation][in] */ 
@@ -899,7 +917,7 @@ EXTERN_C const IID IID_IQuerySolution;
         
         DECLSPEC_XFGVIRT(IQuerySolution, GetQuery)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetQuery )( 
-            IQuerySolution * This,
+            __RPC__in IQuerySolution * This,
             /* [annotation][out] */ 
             _Out_opt_  ICondition **ppQueryNode,
             /* [annotation][out] */ 
@@ -911,11 +929,11 @@ EXTERN_C const IID IID_IQuerySolution;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **ppParseErrors);
+            _COM_Outptr_  void **ppParseErrors);
         
         DECLSPEC_XFGVIRT(IQuerySolution, GetLexicalData)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetLexicalData )( 
-            IQuerySolution * This,
+            __RPC__in IQuerySolution * This,
             /* [annotation][out] */ 
             _Outptr_opt_  LPWSTR *ppszInputString,
             /* [annotation][out] */ 
@@ -1154,7 +1172,7 @@ EXTERN_C const IID IID_IConditionFactory2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IConditionFactory2 * This,
+            __RPC__in IConditionFactory2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1162,25 +1180,25 @@ EXTERN_C const IID IID_IConditionFactory2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IConditionFactory2 * This);
+            __RPC__in IConditionFactory2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IConditionFactory2 * This);
+            __RPC__in IConditionFactory2 * This);
         
         DECLSPEC_XFGVIRT(IConditionFactory, MakeNot)
         HRESULT ( STDMETHODCALLTYPE *MakeNot )( 
-            IConditionFactory2 * This,
+            __RPC__in IConditionFactory2 * This,
             /* [annotation][in] */ 
             _In_  ICondition *pcSub,
             /* [annotation][in] */ 
             _In_  BOOL fSimplify,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppcResult);
+            _Out_  ICondition **ppcResult);
         
         DECLSPEC_XFGVIRT(IConditionFactory, MakeAndOr)
         HRESULT ( STDMETHODCALLTYPE *MakeAndOr )( 
-            IConditionFactory2 * This,
+            __RPC__in IConditionFactory2 * This,
             /* [annotation][in] */ 
             _In_  CONDITION_TYPE ct,
             /* [annotation][in] */ 
@@ -1188,17 +1206,17 @@ EXTERN_C const IID IID_IConditionFactory2;
             /* [annotation][in] */ 
             _In_  BOOL fSimplify,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppcResult);
+            _Out_  ICondition **ppcResult);
         
         DECLSPEC_XFGVIRT(IConditionFactory, MakeLeaf)
         HRESULT ( STDMETHODCALLTYPE *MakeLeaf )( 
-            IConditionFactory2 * This,
+            __RPC__in IConditionFactory2 * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             /* [annotation][in] */ 
             _In_  CONDITION_OPERATION cop,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pszValueType,
+            _In_opt_  LPCWSTR pszValueType,
             /* [annotation][in] */ 
             _In_  const PROPVARIANT *ppropvar,
             /* [annotation][in] */ 
@@ -1210,11 +1228,11 @@ EXTERN_C const IID IID_IConditionFactory2;
             /* [annotation][in] */ 
             _In_  BOOL fExpand,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppcResult);
+            _Out_  ICondition **ppcResult);
         
         DECLSPEC_XFGVIRT(IConditionFactory, Resolve)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Resolve )( 
-            IConditionFactory2 * This,
+            __RPC__in IConditionFactory2 * This,
             /* [annotation][in] */ 
             _In_  ICondition *pc,
             /* [annotation][in] */ 
@@ -1226,7 +1244,7 @@ EXTERN_C const IID IID_IConditionFactory2;
         
         DECLSPEC_XFGVIRT(IConditionFactory2, CreateTrueFalse)
         HRESULT ( STDMETHODCALLTYPE *CreateTrueFalse )( 
-            IConditionFactory2 * This,
+            __RPC__in IConditionFactory2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fVal,
             /* [annotation][in] */ 
@@ -1238,7 +1256,7 @@ EXTERN_C const IID IID_IConditionFactory2;
         
         DECLSPEC_XFGVIRT(IConditionFactory2, CreateNegation)
         HRESULT ( STDMETHODCALLTYPE *CreateNegation )( 
-            IConditionFactory2 * This,
+            __RPC__in IConditionFactory2 * This,
             /* [annotation][in] */ 
             _In_  ICondition *pcSub,
             /* [annotation][in] */ 
@@ -1250,7 +1268,7 @@ EXTERN_C const IID IID_IConditionFactory2;
         
         DECLSPEC_XFGVIRT(IConditionFactory2, CreateCompoundFromObjectArray)
         HRESULT ( STDMETHODCALLTYPE *CreateCompoundFromObjectArray )( 
-            IConditionFactory2 * This,
+            __RPC__in IConditionFactory2 * This,
             /* [annotation][in] */ 
             _In_  CONDITION_TYPE ct,
             /* [annotation][in] */ 
@@ -1264,7 +1282,7 @@ EXTERN_C const IID IID_IConditionFactory2;
         
         DECLSPEC_XFGVIRT(IConditionFactory2, CreateCompoundFromArray)
         HRESULT ( STDMETHODCALLTYPE *CreateCompoundFromArray )( 
-            IConditionFactory2 * This,
+            __RPC__in IConditionFactory2 * This,
             /* [annotation][in] */ 
             _In_  CONDITION_TYPE ct,
             /* [annotation][size_is][in] */ 
@@ -1280,7 +1298,7 @@ EXTERN_C const IID IID_IConditionFactory2;
         
         DECLSPEC_XFGVIRT(IConditionFactory2, CreateStringLeaf)
         HRESULT ( STDMETHODCALLTYPE *CreateStringLeaf )( 
-            IConditionFactory2 * This,
+            __RPC__in IConditionFactory2 * This,
             /* [annotation][in] */ 
             _In_  REFPROPERTYKEY propkey,
             /* [annotation][in] */ 
@@ -1298,7 +1316,7 @@ EXTERN_C const IID IID_IConditionFactory2;
         
         DECLSPEC_XFGVIRT(IConditionFactory2, CreateIntegerLeaf)
         HRESULT ( STDMETHODCALLTYPE *CreateIntegerLeaf )( 
-            IConditionFactory2 * This,
+            __RPC__in IConditionFactory2 * This,
             /* [annotation][in] */ 
             _In_  REFPROPERTYKEY propkey,
             /* [annotation][in] */ 
@@ -1314,7 +1332,7 @@ EXTERN_C const IID IID_IConditionFactory2;
         
         DECLSPEC_XFGVIRT(IConditionFactory2, CreateBooleanLeaf)
         HRESULT ( STDMETHODCALLTYPE *CreateBooleanLeaf )( 
-            IConditionFactory2 * This,
+            __RPC__in IConditionFactory2 * This,
             /* [annotation][in] */ 
             _In_  REFPROPERTYKEY propkey,
             /* [annotation][in] */ 
@@ -1330,7 +1348,7 @@ EXTERN_C const IID IID_IConditionFactory2;
         
         DECLSPEC_XFGVIRT(IConditionFactory2, CreateLeaf)
         HRESULT ( STDMETHODCALLTYPE *CreateLeaf )( 
-            IConditionFactory2 * This,
+            __RPC__in IConditionFactory2 * This,
             /* [annotation][in] */ 
             _In_  REFPROPERTYKEY propkey,
             /* [annotation][in] */ 
@@ -1356,7 +1374,7 @@ EXTERN_C const IID IID_IConditionFactory2;
         
         DECLSPEC_XFGVIRT(IConditionFactory2, ResolveCondition)
         HRESULT ( STDMETHODCALLTYPE *ResolveCondition )( 
-            IConditionFactory2 * This,
+            __RPC__in IConditionFactory2 * This,
             /* [annotation][in] */ 
             _In_  ICondition *pc,
             /* [annotation][in] */ 
@@ -1475,15 +1493,15 @@ EXTERN_C const IID IID_IConditionGenerator;
             /* [annotation][in] */ 
             _In_  IConditionFactory *pConditionFactory,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             /* [annotation][in] */ 
             _In_  CONDITION_OPERATION cop,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pszValueType,
+            _In_opt_  LPCWSTR pszValueType,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszValue,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pszValue2,
+            _In_opt_  LPCWSTR pszValue2,
             /* [annotation][in] */ 
             _In_  IRichChunk *pPropertyNameTerm,
             /* [annotation][in] */ 
@@ -1495,12 +1513,15 @@ EXTERN_C const IID IID_IConditionGenerator;
             /* [annotation][out] */ 
             _Out_  BOOL *pNoStringQuery,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppQueryExpression) = 0;
+            _Out_  ICondition **ppQueryExpression) = 0;
         
         virtual /* [local] */ HRESULT STDMETHODCALLTYPE DefaultPhrase( 
-            /* [unique][in] */ LPCWSTR pszValueType,
-            /* [in] */ const PROPVARIANT *ppropvar,
-            /* [in] */ BOOL fUseEnglish,
+            /* [annotation][unique][in] */ 
+            _In_opt_  LPCWSTR pszValueType,
+            /* [annotation][in] */ 
+            _In_  const PROPVARIANT *ppropvar,
+            /* [annotation][in] */ 
+            _In_  BOOL fUseEnglish,
             /* [retval][annotation][out] */ 
             _Outptr_opt_  LPWSTR *ppszPhrase) = 0;
         
@@ -1553,15 +1574,15 @@ EXTERN_C const IID IID_IConditionGenerator;
             /* [annotation][in] */ 
             _In_  IConditionFactory *pConditionFactory,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             /* [annotation][in] */ 
             _In_  CONDITION_OPERATION cop,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pszValueType,
+            _In_opt_  LPCWSTR pszValueType,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszValue,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pszValue2,
+            _In_opt_  LPCWSTR pszValue2,
             /* [annotation][in] */ 
             _In_  IRichChunk *pPropertyNameTerm,
             /* [annotation][in] */ 
@@ -1573,14 +1594,17 @@ EXTERN_C const IID IID_IConditionGenerator;
             /* [annotation][out] */ 
             _Out_  BOOL *pNoStringQuery,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppQueryExpression);
+            _Out_  ICondition **ppQueryExpression);
         
         DECLSPEC_XFGVIRT(IConditionGenerator, DefaultPhrase)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *DefaultPhrase )( 
-            IConditionGenerator * This,
-            /* [unique][in] */ LPCWSTR pszValueType,
-            /* [in] */ const PROPVARIANT *ppropvar,
-            /* [in] */ BOOL fUseEnglish,
+            __RPC__in IConditionGenerator * This,
+            /* [annotation][unique][in] */ 
+            _In_opt_  LPCWSTR pszValueType,
+            /* [annotation][in] */ 
+            _In_  const PROPVARIANT *ppropvar,
+            /* [annotation][in] */ 
+            _In_  BOOL fUseEnglish,
             /* [retval][annotation][out] */ 
             _Outptr_opt_  LPWSTR *ppszPhrase);
         
@@ -1777,7 +1801,7 @@ EXTERN_C const IID IID_IMetaData;
         
         DECLSPEC_XFGVIRT(IMetaData, GetData)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetData )( 
-            IMetaData * This,
+            __RPC__in IMetaData * This,
             /* [annotation][out] */ 
             _Outptr_opt_  LPWSTR *ppszKey,
             /* [annotation][out] */ 
@@ -1850,37 +1874,37 @@ EXTERN_C const IID IID_IEntity;
         
         virtual HRESULT STDMETHODCALLTYPE Base( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEntity **pBaseEntity) = 0;
+            _Out_  IEntity **pBaseEntity) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Relationships( 
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **pRelationships) = 0;
+            _COM_Outptr_  void **pRelationships) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetRelationship( 
             /* [annotation][in] */ 
             _In_  LPCWSTR pszRelationName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRelationship **pRelationship) = 0;
+            _Out_  IRelationship **pRelationship) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MetaData( 
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **pMetaData) = 0;
+            _COM_Outptr_  void **pMetaData) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE NamedEntities( 
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **pNamedEntities) = 0;
+            _COM_Outptr_  void **pNamedEntities) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetNamedEntity( 
             /* [annotation][in] */ 
             _In_  LPCWSTR pszValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INamedEntity **ppNamedEntity) = 0;
+            _Out_  INamedEntity **ppNamedEntity) = 0;
         
         virtual /* [local] */ HRESULT STDMETHODCALLTYPE DefaultPhrase( 
             /* [retval][annotation][out] */ 
@@ -1913,7 +1937,7 @@ EXTERN_C const IID IID_IEntity;
         
         DECLSPEC_XFGVIRT(IEntity, Name)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Name )( 
-            IEntity * This,
+            __RPC__in IEntity * This,
             /* [retval][annotation][out] */ 
             _Outptr_opt_  LPWSTR *ppszName);
         
@@ -1921,7 +1945,7 @@ EXTERN_C const IID IID_IEntity;
         HRESULT ( STDMETHODCALLTYPE *Base )( 
             __RPC__in IEntity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEntity **pBaseEntity);
+            _Out_  IEntity **pBaseEntity);
         
         DECLSPEC_XFGVIRT(IEntity, Relationships)
         HRESULT ( STDMETHODCALLTYPE *Relationships )( 
@@ -1929,7 +1953,7 @@ EXTERN_C const IID IID_IEntity;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **pRelationships);
+            _COM_Outptr_  void **pRelationships);
         
         DECLSPEC_XFGVIRT(IEntity, GetRelationship)
         HRESULT ( STDMETHODCALLTYPE *GetRelationship )( 
@@ -1937,7 +1961,7 @@ EXTERN_C const IID IID_IEntity;
             /* [annotation][in] */ 
             _In_  LPCWSTR pszRelationName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRelationship **pRelationship);
+            _Out_  IRelationship **pRelationship);
         
         DECLSPEC_XFGVIRT(IEntity, MetaData)
         HRESULT ( STDMETHODCALLTYPE *MetaData )( 
@@ -1945,7 +1969,7 @@ EXTERN_C const IID IID_IEntity;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **pMetaData);
+            _COM_Outptr_  void **pMetaData);
         
         DECLSPEC_XFGVIRT(IEntity, NamedEntities)
         HRESULT ( STDMETHODCALLTYPE *NamedEntities )( 
@@ -1953,7 +1977,7 @@ EXTERN_C const IID IID_IEntity;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **pNamedEntities);
+            _COM_Outptr_  void **pNamedEntities);
         
         DECLSPEC_XFGVIRT(IEntity, GetNamedEntity)
         HRESULT ( STDMETHODCALLTYPE *GetNamedEntity )( 
@@ -1961,11 +1985,11 @@ EXTERN_C const IID IID_IEntity;
             /* [annotation][in] */ 
             _In_  LPCWSTR pszValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INamedEntity **ppNamedEntity);
+            _Out_  INamedEntity **ppNamedEntity);
         
         DECLSPEC_XFGVIRT(IEntity, DefaultPhrase)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *DefaultPhrase )( 
-            IEntity * This,
+            __RPC__in IEntity * This,
             /* [retval][annotation][out] */ 
             _Outptr_opt_  LPWSTR *ppszPhrase);
         
@@ -2048,17 +2072,17 @@ EXTERN_C const IID IID_IRelationship;
         
         virtual HRESULT STDMETHODCALLTYPE IsReal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pIsReal) = 0;
+            _Out_  BOOL *pIsReal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Destination( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEntity **pDestinationEntity) = 0;
+            _Out_  IEntity **pDestinationEntity) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MetaData( 
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **pMetaData) = 0;
+            _COM_Outptr_  void **pMetaData) = 0;
         
         virtual /* [local] */ HRESULT STDMETHODCALLTYPE DefaultPhrase( 
             /* [retval][annotation][out] */ 
@@ -2091,7 +2115,7 @@ EXTERN_C const IID IID_IRelationship;
         
         DECLSPEC_XFGVIRT(IRelationship, Name)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Name )( 
-            IRelationship * This,
+            __RPC__in IRelationship * This,
             /* [retval][annotation][out] */ 
             _Outptr_opt_  LPWSTR *ppszName);
         
@@ -2099,13 +2123,13 @@ EXTERN_C const IID IID_IRelationship;
         HRESULT ( STDMETHODCALLTYPE *IsReal )( 
             __RPC__in IRelationship * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pIsReal);
+            _Out_  BOOL *pIsReal);
         
         DECLSPEC_XFGVIRT(IRelationship, Destination)
         HRESULT ( STDMETHODCALLTYPE *Destination )( 
             __RPC__in IRelationship * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEntity **pDestinationEntity);
+            _Out_  IEntity **pDestinationEntity);
         
         DECLSPEC_XFGVIRT(IRelationship, MetaData)
         HRESULT ( STDMETHODCALLTYPE *MetaData )( 
@@ -2113,11 +2137,11 @@ EXTERN_C const IID IID_IRelationship;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **pMetaData);
+            _COM_Outptr_  void **pMetaData);
         
         DECLSPEC_XFGVIRT(IRelationship, DefaultPhrase)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *DefaultPhrase )( 
-            IRelationship * This,
+            __RPC__in IRelationship * This,
             /* [retval][annotation][out] */ 
             _Outptr_opt_  LPWSTR *ppszPhrase);
         
@@ -2187,7 +2211,7 @@ EXTERN_C const IID IID_INamedEntity;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszValue) = 0;
+            _Out_  LPWSTR *ppszValue) = 0;
         
         virtual /* [local] */ HRESULT STDMETHODCALLTYPE DefaultPhrase( 
             /* [retval][annotation][out] */ 
@@ -2222,11 +2246,11 @@ EXTERN_C const IID IID_INamedEntity;
         HRESULT ( STDMETHODCALLTYPE *GetValue )( 
             __RPC__in INamedEntity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszValue);
+            _Out_  LPWSTR *ppszValue);
         
         DECLSPEC_XFGVIRT(INamedEntity, DefaultPhrase)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *DefaultPhrase )( 
-            INamedEntity * This,
+            __RPC__in INamedEntity * This,
             /* [retval][annotation][out] */ 
             _Outptr_opt_  LPWSTR *ppszPhrase);
         
@@ -2289,23 +2313,23 @@ EXTERN_C const IID IID_ISchemaProvider;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **pEntities) = 0;
+            _COM_Outptr_  void **pEntities) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RootEntity( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEntity **pRootEntity) = 0;
+            _Out_  IEntity **pRootEntity) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetEntity( 
             /* [annotation][in] */ 
             _In_  LPCWSTR pszEntityName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEntity **pEntity) = 0;
+            _Out_  IEntity **pEntity) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MetaData( 
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **pMetaData) = 0;
+            _COM_Outptr_  void **pMetaData) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Localize( 
             /* [annotation][in] */ 
@@ -2362,13 +2386,13 @@ EXTERN_C const IID IID_ISchemaProvider;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **pEntities);
+            _COM_Outptr_  void **pEntities);
         
         DECLSPEC_XFGVIRT(ISchemaProvider, RootEntity)
         HRESULT ( STDMETHODCALLTYPE *RootEntity )( 
             __RPC__in ISchemaProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEntity **pRootEntity);
+            _Out_  IEntity **pRootEntity);
         
         DECLSPEC_XFGVIRT(ISchemaProvider, GetEntity)
         HRESULT ( STDMETHODCALLTYPE *GetEntity )( 
@@ -2376,7 +2400,7 @@ EXTERN_C const IID IID_ISchemaProvider;
             /* [annotation][in] */ 
             _In_  LPCWSTR pszEntityName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEntity **pEntity);
+            _Out_  IEntity **pEntity);
         
         DECLSPEC_XFGVIRT(ISchemaProvider, MetaData)
         HRESULT ( STDMETHODCALLTYPE *MetaData )( 
@@ -2384,7 +2408,7 @@ EXTERN_C const IID IID_ISchemaProvider;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **pMetaData);
+            _COM_Outptr_  void **pMetaData);
         
         DECLSPEC_XFGVIRT(ISchemaProvider, Localize)
         HRESULT ( STDMETHODCALLTYPE *Localize )( 
@@ -2490,7 +2514,8 @@ EXTERN_C const IID IID_ITokenCollection;
             __RPC__in ULONG *pCount) = 0;
         
         virtual /* [local] */ HRESULT STDMETHODCALLTYPE GetToken( 
-            /* [in] */ ULONG i,
+            /* [annotation][in] */ 
+            _In_  ULONG i,
             /* [annotation][out] */ 
             _Out_opt_  ULONG *pBegin,
             /* [annotation][out] */ 
@@ -2530,8 +2555,9 @@ EXTERN_C const IID IID_ITokenCollection;
         
         DECLSPEC_XFGVIRT(ITokenCollection, GetToken)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetToken )( 
-            ITokenCollection * This,
-            /* [in] */ ULONG i,
+            __RPC__in ITokenCollection * This,
+            /* [annotation][in] */ 
+            _In_  ULONG i,
             /* [annotation][out] */ 
             _Out_opt_  ULONG *pBegin,
             /* [annotation][out] */ 
@@ -2725,7 +2751,7 @@ EXTERN_C const IID IID_ISchemaLocalizerSupport;
             /* [annotation][in] */ 
             _In_  LPCWSTR pszGlobalString,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszLocalString) = 0;
+            _Out_  LPWSTR *ppszLocalString) = 0;
         
     };
     
@@ -2758,7 +2784,7 @@ EXTERN_C const IID IID_ISchemaLocalizerSupport;
             /* [annotation][in] */ 
             _In_  LPCWSTR pszGlobalString,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszLocalString);
+            _Out_  LPWSTR *ppszLocalString);
         
         END_INTERFACE
     } ISchemaLocalizerSupportVtbl;
@@ -2820,7 +2846,7 @@ EXTERN_C const IID IID_IQueryParserManager;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **ppQueryParser) = 0;
+            _COM_Outptr_  void **ppQueryParser) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE InitializeOptions( 
             /* [annotation][in] */ 
@@ -2871,7 +2897,7 @@ EXTERN_C const IID IID_IQueryParserManager;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **ppQueryParser);
+            _COM_Outptr_  void **ppQueryParser);
         
         DECLSPEC_XFGVIRT(IQueryParserManager, InitializeOptions)
         HRESULT ( STDMETHODCALLTYPE *InitializeOptions )( 

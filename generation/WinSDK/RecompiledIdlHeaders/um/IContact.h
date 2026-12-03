@@ -118,6 +118,14 @@ extern "C"{
 /* interface __MIDL_itf_icontact_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IContact;
+struct _Win32_SupportedOS_WindowsVista_ IContactCollection;
+struct _Win32_SupportedOS_WindowsVista_ IContactManager;
+struct _Win32_SupportedOS_WindowsVista_ IContactProperties;
+struct _Win32_SupportedOS_WindowsVista_ IContactPropertyCollection;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -147,21 +155,21 @@ EXTERN_C const IID IID_IContactManager;
     public:
         virtual HRESULT STDMETHODCALLTYPE Initialize( 
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszAppName,
+            _In_opt_  LPCWSTR pszAppName,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszAppVersion) = 0;
+            _In_opt_  LPCWSTR pszAppVersion) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Load( 
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszContactID,
+            _In_opt_  LPCWSTR pszContactID,
             /* [annotation][out] */ 
             _Out_  IContact **ppContact) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MergeContactIDs( 
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszNewContactID,
+            _In_opt_  LPCWSTR pszNewContactID,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszOldContactID) = 0;
+            _In_opt_  LPCWSTR pszOldContactID) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMeContact( 
             /* [annotation][out] */ 
@@ -204,15 +212,15 @@ EXTERN_C const IID IID_IContactManager;
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
             __RPC__in IContactManager * This,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszAppName,
+            _In_opt_  LPCWSTR pszAppName,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszAppVersion);
+            _In_opt_  LPCWSTR pszAppVersion);
         
         DECLSPEC_XFGVIRT(IContactManager, Load)
         HRESULT ( STDMETHODCALLTYPE *Load )( 
             __RPC__in IContactManager * This,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszContactID,
+            _In_opt_  LPCWSTR pszContactID,
             /* [annotation][out] */ 
             _Out_  IContact **ppContact);
         
@@ -220,9 +228,9 @@ EXTERN_C const IID IID_IContactManager;
         HRESULT ( STDMETHODCALLTYPE *MergeContactIDs )( 
             __RPC__in IContactManager * This,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszNewContactID,
+            _In_opt_  LPCWSTR pszNewContactID,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszOldContactID);
+            _In_opt_  LPCWSTR pszOldContactID);
         
         DECLSPEC_XFGVIRT(IContactManager, GetMeContact)
         HRESULT ( STDMETHODCALLTYPE *GetMeContact )( 
@@ -417,102 +425,102 @@ EXTERN_C const IID IID_IContactProperties;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetString( 
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             DWORD dwFlags,
             /* [annotation][size_is][unique][string][out][in] */ 
-            _Inout_updates_(cchValue)  LPWSTR pszValue,
+            _Inout_updates_opt_(cchValue)  LPWSTR pszValue,
             /* [annotation][in] */ 
             _In_  DWORD cchValue,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwcchPropertyValueRequired) = 0;
+            _Inout_opt_  DWORD *pdwcchPropertyValueRequired) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDate( 
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             DWORD dwFlags,
             /* [annotation][unique][out][in] */ 
-            _Inout_  FILETIME *pftDateTime) = 0;
+            _Inout_opt_  FILETIME *pftDateTime) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetBinary( 
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             DWORD dwFlags,
             /* [annotation][size_is][unique][out][in] */ 
-            _Inout_updates_(cchContentType)  LPWSTR pszContentType,
+            _Inout_updates_opt_(cchContentType)  LPWSTR pszContentType,
             /* [annotation][in] */ 
             _In_  DWORD cchContentType,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwcchContentTypeRequired,
+            _Inout_opt_  DWORD *pdwcchContentTypeRequired,
             /* [annotation][out] */ 
             _Out_  IStream **ppStream) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetLabels( 
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszArrayElementName,
+            _In_opt_  LPCWSTR pszArrayElementName,
             DWORD dwFlags,
             /* [annotation][size_is][unique][out][in] */ 
-            _Inout_updates_(cchLabels)  LPWSTR pszLabels,
+            _Inout_updates_opt_(cchLabels)  LPWSTR pszLabels,
             /* [annotation][in] */ 
             _In_  DWORD cchLabels,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwcchLabelsRequired) = 0;
+            _Inout_opt_  DWORD *pdwcchLabelsRequired) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetString( 
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             DWORD dwFlags,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszValue) = 0;
+            _In_opt_  LPCWSTR pszValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetDate( 
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             DWORD dwFlags,
             /* [annotation][in] */ 
             _In_  FILETIME ftDateTime) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetBinary( 
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             DWORD dwFlags,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszContentType,
+            _In_opt_  LPCWSTR pszContentType,
             /* [annotation][unique][in] */ 
-            _In_  IStream *pStream) = 0;
+            _In_opt_  IStream *pStream) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetLabels( 
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszArrayElementName,
+            _In_opt_  LPCWSTR pszArrayElementName,
             DWORD dwFlags,
             /* [annotation][in] */ 
             _In_  DWORD dwLabelCount,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(dwLabelCount)  LPCWSTR ppszLabels[  ]) = 0;
+            _In_reads_opt_(dwLabelCount)  LPCWSTR ppszLabels[  ]) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateArrayNode( 
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszArrayName,
+            _In_opt_  LPCWSTR pszArrayName,
             DWORD dwFlags,
             BOOL fAppend,
             /* [annotation][size_is][string][unique][out][in] */ 
-            _Inout_updates_(cchNewArrayElementName)  LPWSTR pszNewArrayElementName,
+            _Inout_updates_opt_(cchNewArrayElementName)  LPWSTR pszNewArrayElementName,
             DWORD cchNewArrayElementName,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwcchNewArrayElementNameRequired) = 0;
+            _Inout_opt_  DWORD *pdwcchNewArrayElementNameRequired) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE DeleteProperty( 
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             DWORD dwFlags) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE DeleteArrayNode( 
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszArrayElementName,
+            _In_opt_  LPCWSTR pszArrayElementName,
             DWORD dwFlags) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE DeleteLabels( 
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszArrayElementName,
+            _In_opt_  LPCWSTR pszArrayElementName,
             DWORD dwFlags) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPropertyCollection( 
@@ -520,11 +528,11 @@ EXTERN_C const IID IID_IContactProperties;
             _Out_  IContactPropertyCollection **ppPropertyCollection,
             DWORD dwFlags,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszMultiValueName,
+            _In_opt_  LPCWSTR pszMultiValueName,
             /* [annotation][in] */ 
             _In_  DWORD dwLabelCount,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(dwLabelCount)  LPCWSTR ppszLabels[  ],
+            _In_reads_opt_(dwLabelCount)  LPCWSTR ppszLabels[  ],
             BOOL fAnyLabelMatches) = 0;
         
     };
@@ -556,36 +564,36 @@ EXTERN_C const IID IID_IContactProperties;
         HRESULT ( STDMETHODCALLTYPE *GetString )( 
             __RPC__in IContactProperties * This,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             DWORD dwFlags,
             /* [annotation][size_is][unique][string][out][in] */ 
-            _Inout_updates_(cchValue)  LPWSTR pszValue,
+            _Inout_updates_opt_(cchValue)  LPWSTR pszValue,
             /* [annotation][in] */ 
             _In_  DWORD cchValue,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwcchPropertyValueRequired);
+            _Inout_opt_  DWORD *pdwcchPropertyValueRequired);
         
         DECLSPEC_XFGVIRT(IContactProperties, GetDate)
         HRESULT ( STDMETHODCALLTYPE *GetDate )( 
             __RPC__in IContactProperties * This,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             DWORD dwFlags,
             /* [annotation][unique][out][in] */ 
-            _Inout_  FILETIME *pftDateTime);
+            _Inout_opt_  FILETIME *pftDateTime);
         
         DECLSPEC_XFGVIRT(IContactProperties, GetBinary)
         HRESULT ( STDMETHODCALLTYPE *GetBinary )( 
             __RPC__in IContactProperties * This,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             DWORD dwFlags,
             /* [annotation][size_is][unique][out][in] */ 
-            _Inout_updates_(cchContentType)  LPWSTR pszContentType,
+            _Inout_updates_opt_(cchContentType)  LPWSTR pszContentType,
             /* [annotation][in] */ 
             _In_  DWORD cchContentType,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwcchContentTypeRequired,
+            _Inout_opt_  DWORD *pdwcchContentTypeRequired,
             /* [annotation][out] */ 
             _Out_  IStream **ppStream);
         
@@ -593,29 +601,29 @@ EXTERN_C const IID IID_IContactProperties;
         HRESULT ( STDMETHODCALLTYPE *GetLabels )( 
             __RPC__in IContactProperties * This,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszArrayElementName,
+            _In_opt_  LPCWSTR pszArrayElementName,
             DWORD dwFlags,
             /* [annotation][size_is][unique][out][in] */ 
-            _Inout_updates_(cchLabels)  LPWSTR pszLabels,
+            _Inout_updates_opt_(cchLabels)  LPWSTR pszLabels,
             /* [annotation][in] */ 
             _In_  DWORD cchLabels,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwcchLabelsRequired);
+            _Inout_opt_  DWORD *pdwcchLabelsRequired);
         
         DECLSPEC_XFGVIRT(IContactProperties, SetString)
         HRESULT ( STDMETHODCALLTYPE *SetString )( 
             __RPC__in IContactProperties * This,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             DWORD dwFlags,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszValue);
+            _In_opt_  LPCWSTR pszValue);
         
         DECLSPEC_XFGVIRT(IContactProperties, SetDate)
         HRESULT ( STDMETHODCALLTYPE *SetDate )( 
             __RPC__in IContactProperties * This,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             DWORD dwFlags,
             /* [annotation][in] */ 
             _In_  FILETIME ftDateTime);
@@ -624,56 +632,56 @@ EXTERN_C const IID IID_IContactProperties;
         HRESULT ( STDMETHODCALLTYPE *SetBinary )( 
             __RPC__in IContactProperties * This,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             DWORD dwFlags,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszContentType,
+            _In_opt_  LPCWSTR pszContentType,
             /* [annotation][unique][in] */ 
-            _In_  IStream *pStream);
+            _In_opt_  IStream *pStream);
         
         DECLSPEC_XFGVIRT(IContactProperties, SetLabels)
         HRESULT ( STDMETHODCALLTYPE *SetLabels )( 
             __RPC__in IContactProperties * This,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszArrayElementName,
+            _In_opt_  LPCWSTR pszArrayElementName,
             DWORD dwFlags,
             /* [annotation][in] */ 
             _In_  DWORD dwLabelCount,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(dwLabelCount)  LPCWSTR ppszLabels[  ]);
+            _In_reads_opt_(dwLabelCount)  LPCWSTR ppszLabels[  ]);
         
         DECLSPEC_XFGVIRT(IContactProperties, CreateArrayNode)
         HRESULT ( STDMETHODCALLTYPE *CreateArrayNode )( 
             __RPC__in IContactProperties * This,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszArrayName,
+            _In_opt_  LPCWSTR pszArrayName,
             DWORD dwFlags,
             BOOL fAppend,
             /* [annotation][size_is][string][unique][out][in] */ 
-            _Inout_updates_(cchNewArrayElementName)  LPWSTR pszNewArrayElementName,
+            _Inout_updates_opt_(cchNewArrayElementName)  LPWSTR pszNewArrayElementName,
             DWORD cchNewArrayElementName,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwcchNewArrayElementNameRequired);
+            _Inout_opt_  DWORD *pdwcchNewArrayElementNameRequired);
         
         DECLSPEC_XFGVIRT(IContactProperties, DeleteProperty)
         HRESULT ( STDMETHODCALLTYPE *DeleteProperty )( 
             __RPC__in IContactProperties * This,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszPropertyName,
+            _In_opt_  LPCWSTR pszPropertyName,
             DWORD dwFlags);
         
         DECLSPEC_XFGVIRT(IContactProperties, DeleteArrayNode)
         HRESULT ( STDMETHODCALLTYPE *DeleteArrayNode )( 
             __RPC__in IContactProperties * This,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszArrayElementName,
+            _In_opt_  LPCWSTR pszArrayElementName,
             DWORD dwFlags);
         
         DECLSPEC_XFGVIRT(IContactProperties, DeleteLabels)
         HRESULT ( STDMETHODCALLTYPE *DeleteLabels )( 
             __RPC__in IContactProperties * This,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszArrayElementName,
+            _In_opt_  LPCWSTR pszArrayElementName,
             DWORD dwFlags);
         
         DECLSPEC_XFGVIRT(IContactProperties, GetPropertyCollection)
@@ -683,11 +691,11 @@ EXTERN_C const IID IID_IContactProperties;
             _Out_  IContactPropertyCollection **ppPropertyCollection,
             DWORD dwFlags,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pszMultiValueName,
+            _In_opt_  LPCWSTR pszMultiValueName,
             /* [annotation][in] */ 
             _In_  DWORD dwLabelCount,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(dwLabelCount)  LPCWSTR ppszLabels[  ],
+            _In_reads_opt_(dwLabelCount)  LPCWSTR ppszLabels[  ],
             BOOL fAnyLabelMatches);
         
         END_INTERFACE
@@ -784,7 +792,7 @@ EXTERN_C const IID IID_IContact;
             /* [annotation][in] */ 
             _In_  DWORD cchContactID,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwcchContactIDRequired) = 0;
+            _Inout_opt_  DWORD *pdwcchContactIDRequired) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPath( 
             /* [annotation][size_is][string][out][in] */ 
@@ -792,7 +800,7 @@ EXTERN_C const IID IID_IContact;
             /* [annotation][in] */ 
             _In_  DWORD cchPath,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwcchPathRequired) = 0;
+            _Inout_opt_  DWORD *pdwcchPathRequired) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CommitChanges( 
             /* [annotation][in] */ 
@@ -831,7 +839,7 @@ EXTERN_C const IID IID_IContact;
             /* [annotation][in] */ 
             _In_  DWORD cchContactID,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwcchContactIDRequired);
+            _Inout_opt_  DWORD *pdwcchContactIDRequired);
         
         DECLSPEC_XFGVIRT(IContact, GetPath)
         HRESULT ( STDMETHODCALLTYPE *GetPath )( 
@@ -841,7 +849,7 @@ EXTERN_C const IID IID_IContact;
             /* [annotation][in] */ 
             _In_  DWORD cchPath,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwcchPathRequired);
+            _Inout_opt_  DWORD *pdwcchPathRequired);
         
         DECLSPEC_XFGVIRT(IContact, CommitChanges)
         HRESULT ( STDMETHODCALLTYPE *CommitChanges )( 
@@ -918,31 +926,31 @@ EXTERN_C const IID IID_IContactPropertyCollection;
         
         virtual HRESULT STDMETHODCALLTYPE GetPropertyName( 
             /* [annotation][unique][size_is][string][unique][out][in] */ 
-            _Inout_updates_(cchPropertyName)  LPWSTR pszPropertyName,
+            _Inout_updates_opt_(cchPropertyName)  LPWSTR pszPropertyName,
             /* [annotation][in] */ 
             _In_  DWORD cchPropertyName,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwcchPropertyNameRequired) = 0;
+            _Inout_opt_  DWORD *pdwcchPropertyNameRequired) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPropertyType( 
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwType) = 0;
+            _Inout_opt_  DWORD *pdwType) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPropertyVersion( 
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwVersion) = 0;
+            _Inout_opt_  DWORD *pdwVersion) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPropertyModificationDate( 
             /* [annotation][unique][out][in] */ 
-            _Inout_  FILETIME *pftModificationDate) = 0;
+            _Inout_opt_  FILETIME *pftModificationDate) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPropertyArrayElementID( 
             /* [annotation][unique][size_is][string][unique][out][in] */ 
-            _Inout_updates_(cchArrayElementID)  LPWSTR pszArrayElementID,
+            _Inout_updates_opt_(cchArrayElementID)  LPWSTR pszArrayElementID,
             /* [annotation][in] */ 
             _In_  DWORD cchArrayElementID,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwcchArrayElementIDRequired) = 0;
+            _Inout_opt_  DWORD *pdwcchArrayElementIDRequired) = 0;
         
     };
     
@@ -981,39 +989,39 @@ EXTERN_C const IID IID_IContactPropertyCollection;
         HRESULT ( STDMETHODCALLTYPE *GetPropertyName )( 
             __RPC__in IContactPropertyCollection * This,
             /* [annotation][unique][size_is][string][unique][out][in] */ 
-            _Inout_updates_(cchPropertyName)  LPWSTR pszPropertyName,
+            _Inout_updates_opt_(cchPropertyName)  LPWSTR pszPropertyName,
             /* [annotation][in] */ 
             _In_  DWORD cchPropertyName,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwcchPropertyNameRequired);
+            _Inout_opt_  DWORD *pdwcchPropertyNameRequired);
         
         DECLSPEC_XFGVIRT(IContactPropertyCollection, GetPropertyType)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyType )( 
             __RPC__in IContactPropertyCollection * This,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwType);
+            _Inout_opt_  DWORD *pdwType);
         
         DECLSPEC_XFGVIRT(IContactPropertyCollection, GetPropertyVersion)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyVersion )( 
             __RPC__in IContactPropertyCollection * This,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwVersion);
+            _Inout_opt_  DWORD *pdwVersion);
         
         DECLSPEC_XFGVIRT(IContactPropertyCollection, GetPropertyModificationDate)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyModificationDate )( 
             __RPC__in IContactPropertyCollection * This,
             /* [annotation][unique][out][in] */ 
-            _Inout_  FILETIME *pftModificationDate);
+            _Inout_opt_  FILETIME *pftModificationDate);
         
         DECLSPEC_XFGVIRT(IContactPropertyCollection, GetPropertyArrayElementID)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyArrayElementID )( 
             __RPC__in IContactPropertyCollection * This,
             /* [annotation][unique][size_is][string][unique][out][in] */ 
-            _Inout_updates_(cchArrayElementID)  LPWSTR pszArrayElementID,
+            _Inout_updates_opt_(cchArrayElementID)  LPWSTR pszArrayElementID,
             /* [annotation][in] */ 
             _In_  DWORD cchArrayElementID,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *pdwcchArrayElementIDRequired);
+            _Inout_opt_  DWORD *pdwcchArrayElementIDRequired);
         
         END_INTERFACE
     } IContactPropertyCollectionVtbl;

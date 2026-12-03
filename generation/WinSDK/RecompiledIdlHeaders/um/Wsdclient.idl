@@ -1,3 +1,15 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDAsyncCallback;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDAsyncResult;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDDeviceProxy;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDEndpointProxy;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDEventingStatus;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDMetadataExchange;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDServiceProxy;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IWSDServiceProxyEventing;")
+cpp_quote("#endif")
+
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows

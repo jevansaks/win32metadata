@@ -298,6 +298,18 @@ extern "C"{
 /* [local] */ 
 
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IPortableDeviceContent2;
+struct _Win32_SupportedOS_Windows7_ IPortableDeviceDispatchFactory;
+struct _Win32_SupportedOS_Windows7_ IPortableDeviceService;
+struct _Win32_SupportedOS_Windows7_ IPortableDeviceServiceCapabilities;
+struct _Win32_SupportedOS_Windows7_ IPortableDeviceServiceManager;
+struct _Win32_SupportedOS_Windows7_ IPortableDeviceServiceMethodCallback;
+struct _Win32_SupportedOS_Windows7_ IPortableDeviceServiceMethods;
+struct _Win32_SupportedOS_Windows8_ IPortableDeviceUnitsStream;
+struct _Win32_SupportedOS_Windows8_ IPortableDeviceWebControl;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #if (_WIN32_WINNT >= 0x0501) // XP and later
 #pragma region Application Family

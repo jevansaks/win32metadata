@@ -1,13 +1,46 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dcomp.h b/generation/WinSDK/RecompiledIdlHeaders/um/dcomp.h
+index 0181947e..8cd53944 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/dcomp.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/dcomp.h
-@@ -1,3 +1,4 @@
+@@ -1,3 +1,36 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows8_ IDCompositionClip;
++struct _Win32_SupportedOS_Windows81_ IDCompositionDesktopDevice;
++struct _Win32_SupportedOS_Windows8_ IDCompositionDevice;
++struct _Win32_SupportedOS_Windows81_ IDCompositionDevice2;
++struct _Win32_SupportedOS_Windows81_ IDCompositionDevice3;
++struct _Win32_SupportedOS_Windows8_ IDCompositionEffect;
++struct _Win32_SupportedOS_Windows8_ IDCompositionEffectGroup;
++struct _Win32_SupportedOS_Windows8_ IDCompositionFilterEffect;
++struct _Win32_SupportedOS_Windows8_ IDCompositionMatrixTransform;
++struct _Win32_SupportedOS_Windows8_ IDCompositionMatrixTransform3D;
++struct _Win32_SupportedOS_Windows8_ IDCompositionRectangleClip;
++struct _Win32_SupportedOS_Windows8_ IDCompositionRotateTransform;
++struct _Win32_SupportedOS_Windows8_ IDCompositionRotateTransform3D;
++struct _Win32_SupportedOS_Windows8_ IDCompositionScaleTransform;
++struct _Win32_SupportedOS_Windows8_ IDCompositionScaleTransform3D;
++struct _Win32_SupportedOS_Windows8_ IDCompositionSkewTransform;
++struct _Win32_SupportedOS_Windows8_ IDCompositionSurface;
++struct _Win32_SupportedOS_Windows81_ IDCompositionSurfaceFactory;
++struct _Win32_SupportedOS_Windows8_ IDCompositionTarget;
++struct _Win32_SupportedOS_Windows8_ IDCompositionTransform;
++struct _Win32_SupportedOS_Windows8_ IDCompositionTransform3D;
++struct _Win32_SupportedOS_Windows8_ IDCompositionTranslateTransform;
++struct _Win32_SupportedOS_Windows8_ IDCompositionTranslateTransform3D;
++struct _Win32_SupportedOS_Windows8_ IDCompositionVirtualSurface;
++struct _Win32_SupportedOS_Windows8_ IDCompositionVisual;
++struct _Win32_SupportedOS_Windows81_ IDCompositionVisual2;
++struct _Win32_SupportedOS_Windows81_ IDCompositionVisual3;
++struct _Win32_SupportedOS_Windows81_ IDCompositionVisualDebug;
++#endif
++
 +#include <win32metadata_annotations.h>
  //---------------------------------------------------------------------------
  // Copyright (c) Microsoft Corporation.  All rights reserved.
  //---------------------------------------------------------------------------
-@@ -53,6 +54,7 @@
+@@ -53,6 +86,7 @@ typedef interface IDCompositionTranslateTransform3D      IDCompositionTranslateT
  typedef interface IDCompositionTurbulenceEffect          IDCompositionTurbulenceEffect;
  typedef interface IDCompositionVirtualSurface            IDCompositionVirtualSurface;
  typedef interface IDCompositionVisual                    IDCompositionVisual;
@@ -15,7 +48,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dcomp.h b/generation/WinS
  
  //+-----------------------------------------------------------------------------
  //
-@@ -67,10 +69,11 @@
+@@ -67,10 +101,11 @@ typedef interface IDCompositionVisual                    IDCompositionVisual;
  STDAPI DCompositionCreateDevice(
      _In_opt_ IDXGIDevice *dxgiDevice,
      _In_ REFIID iid,
@@ -28,7 +61,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dcomp.h b/generation/WinS
  //+-----------------------------------------------------------------------------
  //
  //  Function:
-@@ -84,7 +87,7 @@
+@@ -84,7 +119,7 @@ STDAPI DCompositionCreateDevice(
  STDAPI DCompositionCreateDevice2(
      _In_opt_ IUnknown *renderingDevice,
      _In_ REFIID iid,
@@ -37,7 +70,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dcomp.h b/generation/WinS
      );
  #endif  // (_WIN32_WINNT >= _WIN32_WINNT_WINBLUE)
  
-@@ -102,10 +105,11 @@
+@@ -102,10 +137,11 @@ STDAPI DCompositionCreateDevice2(
  STDAPI DCompositionCreateDevice3(
      _In_opt_ IUnknown *renderingDevice,
      _In_ REFIID iid,
@@ -50,7 +83,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dcomp.h b/generation/WinS
  
  //+-----------------------------------------------------------------------------
  //
-@@ -190,7 +194,7 @@
+@@ -190,7 +226,7 @@ STDAPI DCompositionGetStatistics(
      _In_ COMPOSITION_FRAME_ID frameId,
      _Out_ COMPOSITION_FRAME_STATS* frameStats,
      _In_ UINT targetIdCount,
@@ -59,7 +92,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dcomp.h b/generation/WinS
      _Out_opt_ UINT* actualTargetIdCount);
  
  //+-----------------------------------------------------------------------------
-@@ -205,7 +209,7 @@
+@@ -205,7 +241,7 @@ STDAPI DCompositionGetStatistics(
  STDAPI DCompositionGetTargetStatistics(
      _In_ COMPOSITION_FRAME_ID frameId,
      _In_ const COMPOSITION_TARGET_ID* targetId,
@@ -68,7 +101,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dcomp.h b/generation/WinS
  
  //+-----------------------------------------------------------------------------
  //
-@@ -259,7 +263,7 @@
+@@ -259,7 +295,7 @@ DECLARE_INTERFACE_IID_(IDCompositionDevice, IUnknown, "C37EA93A-E7AA-450D-B16F-9
  
      // Gets timing information about the composition engine.
      STDMETHOD(GetFrameStatistics)(THIS_
@@ -77,7 +110,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dcomp.h b/generation/WinS
          ) PURE;
  
      // Creates a composition target bound to a window represented by an HWND.
-@@ -1240,7 +1244,7 @@
+@@ -1240,7 +1276,7 @@ DECLARE_INTERFACE_IID_(IDCompositionSurface, IUnknown, "BB8A4953-2C99-4F5A-96F5-
      STDMETHOD(BeginDraw)(THIS_
          _In_opt_ const RECT *updateRect,
          _In_ REFIID iid,
@@ -86,7 +119,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dcomp.h b/generation/WinS
          _Out_ POINT *updateOffset
          ) PURE;
  
-@@ -1318,7 +1322,7 @@
+@@ -1318,7 +1354,7 @@ DECLARE_INTERFACE_IID_(IDCompositionDevice2, IUnknown, "75F6468D-1B8E-447C-9BC6-
  
      // Gets timing information about the composition engine.
      STDMETHOD(GetFrameStatistics)(THIS_
@@ -95,7 +128,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dcomp.h b/generation/WinS
          ) PURE;
  
      // Creates a new visual object.
-@@ -2435,7 +2439,7 @@
+@@ -2435,7 +2471,7 @@ DECLARE_INTERFACE_IID_(IDCompositionTexture, IUnknown, "929BB1AA-725F-433B-ABD7-
      STDMETHOD(GetAvailableFence)(THIS_
          _Out_ UINT64* fenceValue,
          _In_ REFIID iid,

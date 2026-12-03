@@ -108,6 +108,15 @@ extern "C"{
 /* interface __MIDL_itf_windowsstoragecom_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_10240_ IOplockBreakingHandler;
+struct _Win32_SupportedOS_10240_ IRandomAccessStreamFileAccessMode;
+struct _Win32_SupportedOS_10240_ IStorageFolderHandleAccess;
+struct _Win32_SupportedOS_10240_ IStorageItemHandleAccess;
+struct _Win32_SupportedOS_10240_ IUnbufferedFileHandleOplockCallback;
+struct _Win32_SupportedOS_10240_ IUnbufferedFileHandleProvider;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -231,7 +240,7 @@ EXTERN_C const IID IID_IUnbufferedFileHandleOplockCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUnbufferedFileHandleOplockCallback * This,
+            __RPC__in IUnbufferedFileHandleOplockCallback * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -239,15 +248,15 @@ EXTERN_C const IID IID_IUnbufferedFileHandleOplockCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUnbufferedFileHandleOplockCallback * This);
+            __RPC__in IUnbufferedFileHandleOplockCallback * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUnbufferedFileHandleOplockCallback * This);
+            __RPC__in IUnbufferedFileHandleOplockCallback * This);
         
         DECLSPEC_XFGVIRT(IUnbufferedFileHandleOplockCallback, OnBrokenCallback)
         HRESULT ( STDMETHODCALLTYPE *OnBrokenCallback )( 
-            IUnbufferedFileHandleOplockCallback * This);
+            __RPC__in IUnbufferedFileHandleOplockCallback * This);
         
         END_INTERFACE
     } IUnbufferedFileHandleOplockCallbackVtbl;
@@ -305,7 +314,7 @@ EXTERN_C const IID IID_IUnbufferedFileHandleProvider;
             /* [annotation][in] */ 
             _In_  IUnbufferedFileHandleOplockCallback *oplockBreakCallback,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD_PTR *fileHandle) = 0;
+            _Out_  DWORD_PTR *fileHandle) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CloseUnbufferedFileHandle( void) = 0;
         
@@ -340,7 +349,7 @@ EXTERN_C const IID IID_IUnbufferedFileHandleProvider;
             /* [annotation][in] */ 
             _In_  IUnbufferedFileHandleOplockCallback *oplockBreakCallback,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD_PTR *fileHandle);
+            _Out_  DWORD_PTR *fileHandle);
         
         DECLSPEC_XFGVIRT(IUnbufferedFileHandleProvider, CloseUnbufferedFileHandle)
         HRESULT ( STDMETHODCALLTYPE *CloseUnbufferedFileHandle )( 

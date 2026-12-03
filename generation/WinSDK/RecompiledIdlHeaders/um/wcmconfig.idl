@@ -1,3 +1,15 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IItemEnumerator;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISettingsContext;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISettingsEngine;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISettingsIdentity;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISettingsItem;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISettingsNamespace;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISettingsResult;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ITargetInfo;")
+cpp_quote("#endif")
+
 /***********************************************************************************
 *                                                                                  *
 * Copyright (c) 1999 - 2002, Microsoft Corporation.  All rights reserved.          *

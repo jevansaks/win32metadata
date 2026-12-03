@@ -1,0 +1,43 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/UIAnimation.idl b/generation/WinSDK/RecompiledIdlHeaders/um/UIAnimation.idl
+index 74a5d512..c503b64a 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/UIAnimation.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/UIAnimation.idl
+@@ -1,3 +1,37 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIAnimationInterpolator;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IUIAnimationInterpolator2;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IUIAnimationLoopIterationChangeHandler2;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIAnimationManager;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IUIAnimationManager2;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIAnimationManagerEventHandler;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IUIAnimationManagerEventHandler2;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IUIAnimationPrimitiveInterpolation;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIAnimationPriorityComparison;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IUIAnimationPriorityComparison2;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIAnimationStoryboard;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIAnimationStoryboardEventHandler;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IUIAnimationStoryboardEventHandler2;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIAnimationTimer;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIAnimationTimerClientEventHandler;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIAnimationTimerEventHandler;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIAnimationTimerUpdateHandler;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIAnimationTransition;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IUIAnimationTransition2;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIAnimationTransitionFactory;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IUIAnimationTransitionFactory2;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIAnimationTransitionLibrary;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IUIAnimationTransitionLibrary2;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIAnimationVariable;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IUIAnimationVariable2;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIAnimationVariableChangeHandler;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IUIAnimationVariableChangeHandler2;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IUIAnimationVariableCurveChangeHandler2;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIAnimationVariableIntegerChangeHandler;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IUIAnimationVariableIntegerChangeHandler2;")
++cpp_quote("#endif")
++
+ //--------------------------------------------------------------------------
+ //
+ //  UIAnimation.idl

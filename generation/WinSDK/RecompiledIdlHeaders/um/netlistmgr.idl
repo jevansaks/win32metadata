@@ -1,3 +1,19 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumNetworkConnections;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumNetworks;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ INetwork;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ INetworkConnection;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ INetworkConnectionCost;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ INetworkConnectionCostEvents;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ INetworkConnectionEvents;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ INetworkCostManager;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ INetworkCostManagerEvents;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ INetworkEvents;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ INetworkListManager;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ INetworkListManagerEvents;")
+cpp_quote("#endif")
+
 // Copyright (C) Microsoft Corporation. All rights reserved.
 
 // Interface definitions for Network List Manager.

@@ -114,6 +114,15 @@ extern "C"{
 /* interface __MIDL_itf_vsmgmt_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IVssDifferentialSoftwareSnapshotMgmt;
+struct _Win32_SupportedOS_WindowsVista_ IVssDifferentialSoftwareSnapshotMgmt2;
+struct _Win32_SupportedOS_WindowsVista_ IVssDifferentialSoftwareSnapshotMgmt3;
+struct _Win32_SupportedOS_WindowsVista_ IVssEnumMgmtObject;
+struct _Win32_SupportedOS_WindowsVista_ IVssSnapshotMgmt;
+struct _Win32_SupportedOS_WindowsVista_ IVssSnapshotMgmt2;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)

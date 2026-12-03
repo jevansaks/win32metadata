@@ -1,0 +1,26 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WbemProv.Idl b/generation/WinSDK/RecompiledIdlHeaders/um/WbemProv.Idl
+index 345aaa3f..3114eac2 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/WbemProv.Idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/WbemProv.Idl
+@@ -1,3 +1,20 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemDecoupledBasicEventProvider;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemDecoupledRegistrar;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemEventConsumerProvider;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemEventProvider;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemEventProviderQuerySink;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemEventProviderSecurity;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemEventSink;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemHiPerfProvider;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemPropertyProvider;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemProviderIdentity;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemProviderInit;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemProviderInitSink;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemUnboundObjectSink;")
++cpp_quote("#endif")
++
+ cpp_quote("/*******************************************************************************/" )
+ cpp_quote("/*                                                                             */" )
+ cpp_quote("/*    Copyright (c) Microsoft Corporation.  All rights reserved.               */" )

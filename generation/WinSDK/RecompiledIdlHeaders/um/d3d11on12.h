@@ -82,6 +82,11 @@ extern "C"{
 /* interface __MIDL_itf_d3d11on12_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_18362_ ID3D11On12Device1;
+struct _Win32_SupportedOS_19041_ ID3D11On12Device2;
+#endif
 #include <winapifamily.h>
 #pragma region App Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_GAMES)
@@ -212,7 +217,7 @@ EXTERN_C const IID IID_ID3D11On12Device;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D11On12Device * This,
+            __RPC__in ID3D11On12Device * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -220,15 +225,15 @@ EXTERN_C const IID IID_ID3D11On12Device;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D11On12Device * This);
+            __RPC__in ID3D11On12Device * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D11On12Device * This);
+            __RPC__in ID3D11On12Device * This);
         
         DECLSPEC_XFGVIRT(ID3D11On12Device, CreateWrappedResource)
         HRESULT ( STDMETHODCALLTYPE *CreateWrappedResource )( 
-            ID3D11On12Device * This,
+            __RPC__in ID3D11On12Device * This,
             /* [annotation] */ 
             _In_  IUnknown *pResource12,
             /* [annotation] */ 
@@ -242,14 +247,14 @@ EXTERN_C const IID IID_ID3D11On12Device;
         
         DECLSPEC_XFGVIRT(ID3D11On12Device, ReleaseWrappedResources)
         void ( STDMETHODCALLTYPE *ReleaseWrappedResources )( 
-            ID3D11On12Device * This,
+            __RPC__in ID3D11On12Device * This,
             /* [annotation] */ 
             _In_reads_( NumResources )  ID3D11Resource *const *ppResources,
             UINT NumResources);
         
         DECLSPEC_XFGVIRT(ID3D11On12Device, AcquireWrappedResources)
         void ( STDMETHODCALLTYPE *AcquireWrappedResources )( 
-            ID3D11On12Device * This,
+            __RPC__in ID3D11On12Device * This,
             /* [annotation] */ 
             _In_reads_( NumResources )  ID3D11Resource *const *ppResources,
             UINT NumResources);
@@ -313,7 +318,7 @@ EXTERN_C const IID IID_ID3D11On12Device1;
     {
     public:
         virtual HRESULT STDMETHODCALLTYPE GetD3D12Device( 
-            REFIID riid,
+            __RPC__in REFIID riid,
             /* [annotation] */ 
             _COM_Outptr_  void **ppvDevice) = 0;
         
@@ -328,7 +333,7 @@ EXTERN_C const IID IID_ID3D11On12Device1;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D11On12Device1 * This,
+            __RPC__in ID3D11On12Device1 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -336,15 +341,15 @@ EXTERN_C const IID IID_ID3D11On12Device1;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D11On12Device1 * This);
+            __RPC__in ID3D11On12Device1 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D11On12Device1 * This);
+            __RPC__in ID3D11On12Device1 * This);
         
         DECLSPEC_XFGVIRT(ID3D11On12Device, CreateWrappedResource)
         HRESULT ( STDMETHODCALLTYPE *CreateWrappedResource )( 
-            ID3D11On12Device1 * This,
+            __RPC__in ID3D11On12Device1 * This,
             /* [annotation] */ 
             _In_  IUnknown *pResource12,
             /* [annotation] */ 
@@ -358,22 +363,22 @@ EXTERN_C const IID IID_ID3D11On12Device1;
         
         DECLSPEC_XFGVIRT(ID3D11On12Device, ReleaseWrappedResources)
         void ( STDMETHODCALLTYPE *ReleaseWrappedResources )( 
-            ID3D11On12Device1 * This,
+            __RPC__in ID3D11On12Device1 * This,
             /* [annotation] */ 
             _In_reads_( NumResources )  ID3D11Resource *const *ppResources,
             UINT NumResources);
         
         DECLSPEC_XFGVIRT(ID3D11On12Device, AcquireWrappedResources)
         void ( STDMETHODCALLTYPE *AcquireWrappedResources )( 
-            ID3D11On12Device1 * This,
+            __RPC__in ID3D11On12Device1 * This,
             /* [annotation] */ 
             _In_reads_( NumResources )  ID3D11Resource *const *ppResources,
             UINT NumResources);
         
         DECLSPEC_XFGVIRT(ID3D11On12Device1, GetD3D12Device)
         HRESULT ( STDMETHODCALLTYPE *GetD3D12Device )( 
-            ID3D11On12Device1 * This,
-            REFIID riid,
+            __RPC__in ID3D11On12Device1 * This,
+            __RPC__in REFIID riid,
             /* [annotation] */ 
             _COM_Outptr_  void **ppvDevice);
         
@@ -444,7 +449,7 @@ EXTERN_C const IID IID_ID3D11On12Device2;
             _In_  ID3D11Resource *pResource11,
             /* [annotation] */ 
             _In_  ID3D12CommandQueue *pCommandQueue,
-            REFIID riid,
+            __RPC__in REFIID riid,
             /* [annotation] */ 
             _COM_Outptr_  void **ppvResource12) = 0;
         
@@ -468,7 +473,7 @@ EXTERN_C const IID IID_ID3D11On12Device2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D11On12Device2 * This,
+            __RPC__in ID3D11On12Device2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -476,15 +481,15 @@ EXTERN_C const IID IID_ID3D11On12Device2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D11On12Device2 * This);
+            __RPC__in ID3D11On12Device2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D11On12Device2 * This);
+            __RPC__in ID3D11On12Device2 * This);
         
         DECLSPEC_XFGVIRT(ID3D11On12Device, CreateWrappedResource)
         HRESULT ( STDMETHODCALLTYPE *CreateWrappedResource )( 
-            ID3D11On12Device2 * This,
+            __RPC__in ID3D11On12Device2 * This,
             /* [annotation] */ 
             _In_  IUnknown *pResource12,
             /* [annotation] */ 
@@ -498,39 +503,39 @@ EXTERN_C const IID IID_ID3D11On12Device2;
         
         DECLSPEC_XFGVIRT(ID3D11On12Device, ReleaseWrappedResources)
         void ( STDMETHODCALLTYPE *ReleaseWrappedResources )( 
-            ID3D11On12Device2 * This,
+            __RPC__in ID3D11On12Device2 * This,
             /* [annotation] */ 
             _In_reads_( NumResources )  ID3D11Resource *const *ppResources,
             UINT NumResources);
         
         DECLSPEC_XFGVIRT(ID3D11On12Device, AcquireWrappedResources)
         void ( STDMETHODCALLTYPE *AcquireWrappedResources )( 
-            ID3D11On12Device2 * This,
+            __RPC__in ID3D11On12Device2 * This,
             /* [annotation] */ 
             _In_reads_( NumResources )  ID3D11Resource *const *ppResources,
             UINT NumResources);
         
         DECLSPEC_XFGVIRT(ID3D11On12Device1, GetD3D12Device)
         HRESULT ( STDMETHODCALLTYPE *GetD3D12Device )( 
-            ID3D11On12Device2 * This,
-            REFIID riid,
+            __RPC__in ID3D11On12Device2 * This,
+            __RPC__in REFIID riid,
             /* [annotation] */ 
             _COM_Outptr_  void **ppvDevice);
         
         DECLSPEC_XFGVIRT(ID3D11On12Device2, UnwrapUnderlyingResource)
         HRESULT ( STDMETHODCALLTYPE *UnwrapUnderlyingResource )( 
-            ID3D11On12Device2 * This,
+            __RPC__in ID3D11On12Device2 * This,
             /* [annotation] */ 
             _In_  ID3D11Resource *pResource11,
             /* [annotation] */ 
             _In_  ID3D12CommandQueue *pCommandQueue,
-            REFIID riid,
+            __RPC__in REFIID riid,
             /* [annotation] */ 
             _COM_Outptr_  void **ppvResource12);
         
         DECLSPEC_XFGVIRT(ID3D11On12Device2, ReturnUnderlyingResource)
         HRESULT ( STDMETHODCALLTYPE *ReturnUnderlyingResource )( 
-            ID3D11On12Device2 * This,
+            __RPC__in ID3D11On12Device2 * This,
             /* [annotation] */ 
             _In_  ID3D11Resource *pResource11,
             UINT NumSync,

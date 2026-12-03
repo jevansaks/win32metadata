@@ -1,3 +1,13 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INATEventManager;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INATExternalIPAddressCallback;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INATNumberOfEntriesCallback;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IStaticPortMapping;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IStaticPortMappingCollection;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUPnPNAT;")
+cpp_quote("#endif")
+
 // NATUPnP.idl : IDL source for NATUPnP.dll
 //
 

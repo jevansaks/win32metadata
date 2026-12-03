@@ -710,6 +710,23 @@ extern "C"{
 /* interface __MIDL_itf_wmsdkidl_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IWMBackupRestoreProps;
+struct _Win32_SupportedOS_WindowsXP_ IWMDeviceRegistration;
+struct _Win32_SupportedOS_Windows2000_ IWMDRMEditor;
+struct _Win32_SupportedOS_WindowsXP_ IWMDRMMessageParser;
+struct _Win32_SupportedOS_Windows2000_ IWMDRMReader;
+struct _Win32_SupportedOS_WindowsXP_ IWMDRMReader2;
+struct _Win32_SupportedOS_WindowsXP_ IWMDRMReader3;
+struct _Win32_SupportedOS_WindowsXP_ IWMDRMTranscryptor;
+struct _Win32_SupportedOS_Windows2000_ IWMDRMWriter;
+struct _Win32_SupportedOS_WindowsXP_ IWMDRMWriter2;
+struct _Win32_SupportedOS_WindowsXP_ IWMDRMWriter3;
+struct _Win32_SupportedOS_Windows2000_ IWMLicenseBackup;
+struct _Win32_SupportedOS_Windows2000_ IWMLicenseRestore;
+struct _Win32_SupportedOS_WindowsXP_ IWMProximityDetection;
+#endif
 //=========================================================================
 //
 // Microsoft Windows Media Technologies

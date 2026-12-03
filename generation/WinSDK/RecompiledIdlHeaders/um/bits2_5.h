@@ -86,6 +86,10 @@ extern "C"{
 /* interface __MIDL_itf_bits2_5_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IBackgroundCopyJobHttpOptions;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -147,7 +151,7 @@ EXTERN_C const IID IID_IBackgroundCopyJobHttpOptions;
         
         virtual HRESULT STDMETHODCALLTYPE SetCustomHeaders( 
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR RequestHeaders) = 0;
+            _In_opt_  LPCWSTR RequestHeaders) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCustomHeaders( 
             /* [ref][out] */ __RPC__deref_out_opt LPWSTR *pRequestHeaders) = 0;
@@ -219,7 +223,7 @@ EXTERN_C const IID IID_IBackgroundCopyJobHttpOptions;
         HRESULT ( STDMETHODCALLTYPE *SetCustomHeaders )( 
             __RPC__in IBackgroundCopyJobHttpOptions * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR RequestHeaders);
+            _In_opt_  LPCWSTR RequestHeaders);
         
         DECLSPEC_XFGVIRT(IBackgroundCopyJobHttpOptions, GetCustomHeaders)
         HRESULT ( STDMETHODCALLTYPE *GetCustomHeaders )( 

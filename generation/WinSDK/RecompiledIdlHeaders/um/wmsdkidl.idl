@@ -1,3 +1,21 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IWMBackupRestoreProps;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDeviceRegistration;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IWMDRMEditor;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDRMMessageParser;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IWMDRMReader;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDRMReader2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDRMReader3;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDRMTranscryptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IWMDRMWriter;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDRMWriter2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDRMWriter3;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IWMLicenseBackup;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IWMLicenseRestore;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMProximityDetection;")
+cpp_quote("#endif")
+
 //*@@@+++@@@@******************************************************************
 //
 // Microsoft Windows Media

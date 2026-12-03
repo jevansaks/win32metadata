@@ -1,0 +1,19 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/natupnp.idl b/generation/WinSDK/RecompiledIdlHeaders/um/natupnp.idl
+index a6642e4d..ebb15f67 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/natupnp.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/natupnp.idl
+@@ -1,3 +1,13 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INATEventManager;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INATExternalIPAddressCallback;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INATNumberOfEntriesCallback;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IStaticPortMapping;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IStaticPortMappingCollection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUPnPNAT;")
++cpp_quote("#endif")
++
+ // NATUPnP.idl : IDL source for NATUPnP.dll
+ //
+ 

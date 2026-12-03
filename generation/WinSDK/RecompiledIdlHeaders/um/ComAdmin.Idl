@@ -1,3 +1,11 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICatalogCollection;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICatalogObject;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICOMAdminCatalog;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ICOMAdminCatalog2;")
+cpp_quote("#endif")
+
 // comadmin.idl : IDL source for comadmin.dll
 //
 

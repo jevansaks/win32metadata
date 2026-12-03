@@ -244,6 +244,24 @@ extern "C"{
 /* [local] */ 
 
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IEnumEventObject;
+struct _Win32_SupportedOS_Windows2000_ IEventClass;
+struct _Win32_SupportedOS_Windows2000_ IEventClass2;
+struct _Win32_SupportedOS_Windows2000_ IEventControl;
+struct _Win32_SupportedOS_Windows2000_ IEventObjectChange;
+struct _Win32_SupportedOS_Windows2000_ IEventObjectChange2;
+struct _Win32_SupportedOS_Windows2000_ IEventObjectCollection;
+struct _Win32_SupportedOS_Windows2000_ IEventProperty;
+struct _Win32_SupportedOS_Windows2000_ IEventPublisher;
+struct _Win32_SupportedOS_Windows2000_ IEventSubscription;
+struct _Win32_SupportedOS_Windows2000_ IEventSystem;
+struct _Win32_SupportedOS_Windows2000_ IFiringControl;
+struct _Win32_SupportedOS_Windows2000_ IMultiInterfaceEventControl;
+struct _Win32_SupportedOS_Windows2000_ IMultiInterfacePublisherFilter;
+struct _Win32_SupportedOS_Windows2000_ IPublisherFilter;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)

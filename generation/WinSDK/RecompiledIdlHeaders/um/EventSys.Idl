@@ -1,4 +1,23 @@
 cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumEventObject;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEventClass;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEventClass2;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEventControl;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEventObjectChange;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEventObjectChange2;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEventObjectCollection;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEventProperty;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEventPublisher;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEventSubscription;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEventSystem;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IFiringControl;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMultiInterfaceEventControl;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMultiInterfacePublisherFilter;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPublisherFilter;")
+cpp_quote("#endif")
+
+cpp_quote("#include <win32metadata_annotations.h>")
 #include <win32metadata_annotations.h>
 ////////////////////////////////// -*- C++ -*- /////////////////////////////////
 //

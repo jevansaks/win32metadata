@@ -117,6 +117,17 @@ extern "C"{
 /* interface __MIDL_itf_wsdclient_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IWSDAsyncCallback;
+struct _Win32_SupportedOS_WindowsVista_ IWSDAsyncResult;
+struct _Win32_SupportedOS_WindowsVista_ IWSDDeviceProxy;
+struct _Win32_SupportedOS_WindowsVista_ IWSDEndpointProxy;
+struct _Win32_SupportedOS_WindowsVista_ IWSDEventingStatus;
+struct _Win32_SupportedOS_WindowsVista_ IWSDMetadataExchange;
+struct _Win32_SupportedOS_WindowsVista_ IWSDServiceProxy;
+struct _Win32_SupportedOS_Windows7_ IWSDServiceProxyEventing;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -226,7 +237,7 @@ EXTERN_C const IID IID_IWSDEndpointProxy;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDEndpointProxy * This,
+            __RPC__in IWSDEndpointProxy * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -234,15 +245,15 @@ EXTERN_C const IID IID_IWSDEndpointProxy;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDEndpointProxy * This);
+            __RPC__in IWSDEndpointProxy * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDEndpointProxy * This);
+            __RPC__in IWSDEndpointProxy * This);
         
         DECLSPEC_XFGVIRT(IWSDEndpointProxy, SendOneWayRequest)
         HRESULT ( STDMETHODCALLTYPE *SendOneWayRequest )( 
-            IWSDEndpointProxy * This,
+            __RPC__in IWSDEndpointProxy * This,
             /* [annotation][in] */ 
             _In_  const void *pBody,
             /* [annotation][in] */ 
@@ -250,7 +261,7 @@ EXTERN_C const IID IID_IWSDEndpointProxy;
         
         DECLSPEC_XFGVIRT(IWSDEndpointProxy, SendTwoWayRequest)
         HRESULT ( STDMETHODCALLTYPE *SendTwoWayRequest )( 
-            IWSDEndpointProxy * This,
+            __RPC__in IWSDEndpointProxy * This,
             /* [annotation][in] */ 
             _In_  const void *pBody,
             /* [annotation][in] */ 
@@ -260,7 +271,7 @@ EXTERN_C const IID IID_IWSDEndpointProxy;
         
         DECLSPEC_XFGVIRT(IWSDEndpointProxy, SendTwoWayRequestAsync)
         HRESULT ( STDMETHODCALLTYPE *SendTwoWayRequestAsync )( 
-            IWSDEndpointProxy * This,
+            __RPC__in IWSDEndpointProxy * This,
             /* [annotation][in] */ 
             _In_  const void *pBody,
             /* [annotation][in] */ 
@@ -274,25 +285,25 @@ EXTERN_C const IID IID_IWSDEndpointProxy;
         
         DECLSPEC_XFGVIRT(IWSDEndpointProxy, AbortAsyncOperation)
         HRESULT ( STDMETHODCALLTYPE *AbortAsyncOperation )( 
-            IWSDEndpointProxy * This,
+            __RPC__in IWSDEndpointProxy * This,
             /* [annotation][in] */ 
             _In_  IWSDAsyncResult *pAsyncResult);
         
         DECLSPEC_XFGVIRT(IWSDEndpointProxy, ProcessFault)
         HRESULT ( STDMETHODCALLTYPE *ProcessFault )( 
-            IWSDEndpointProxy * This,
+            __RPC__in IWSDEndpointProxy * This,
             /* [annotation][in] */ 
             _In_  const WSD_SOAP_FAULT *pFault);
         
         DECLSPEC_XFGVIRT(IWSDEndpointProxy, GetErrorInfo)
         HRESULT ( STDMETHODCALLTYPE *GetErrorInfo )( 
-            IWSDEndpointProxy * This,
+            __RPC__in IWSDEndpointProxy * This,
             /* [annotation][out] */ 
             _Outptr_  LPCWSTR *ppszErrorInfo);
         
         DECLSPEC_XFGVIRT(IWSDEndpointProxy, GetFaultInfo)
         HRESULT ( STDMETHODCALLTYPE *GetFaultInfo )( 
-            IWSDEndpointProxy * This,
+            __RPC__in IWSDEndpointProxy * This,
             /* [annotation][out] */ 
             _Outptr_  WSD_SOAP_FAULT **ppFault);
         
@@ -381,7 +392,7 @@ EXTERN_C const IID IID_IWSDMetadataExchange;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDMetadataExchange * This,
+            __RPC__in IWSDMetadataExchange * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -389,15 +400,15 @@ EXTERN_C const IID IID_IWSDMetadataExchange;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDMetadataExchange * This);
+            __RPC__in IWSDMetadataExchange * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDMetadataExchange * This);
+            __RPC__in IWSDMetadataExchange * This);
         
         DECLSPEC_XFGVIRT(IWSDMetadataExchange, GetMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetMetadata )( 
-            IWSDMetadataExchange * This,
+            __RPC__in IWSDMetadataExchange * This,
             /* [annotation][out] */ 
             _Outptr_  WSD_METADATA_SECTION_LIST **MetadataOut);
         
@@ -500,7 +511,7 @@ EXTERN_C const IID IID_IWSDServiceProxy;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDServiceProxy * This,
+            __RPC__in IWSDServiceProxy * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -508,27 +519,27 @@ EXTERN_C const IID IID_IWSDServiceProxy;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDServiceProxy * This);
+            __RPC__in IWSDServiceProxy * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDServiceProxy * This);
+            __RPC__in IWSDServiceProxy * This);
         
         DECLSPEC_XFGVIRT(IWSDMetadataExchange, GetMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetMetadata )( 
-            IWSDServiceProxy * This,
+            __RPC__in IWSDServiceProxy * This,
             /* [annotation][out] */ 
             _Outptr_  WSD_METADATA_SECTION_LIST **MetadataOut);
         
         DECLSPEC_XFGVIRT(IWSDServiceProxy, BeginGetMetadata)
         HRESULT ( STDMETHODCALLTYPE *BeginGetMetadata )( 
-            IWSDServiceProxy * This,
+            __RPC__in IWSDServiceProxy * This,
             /* [annotation][out] */ 
             _Outptr_  IWSDAsyncResult **ppResult);
         
         DECLSPEC_XFGVIRT(IWSDServiceProxy, EndGetMetadata)
         HRESULT ( STDMETHODCALLTYPE *EndGetMetadata )( 
-            IWSDServiceProxy * This,
+            __RPC__in IWSDServiceProxy * This,
             /* [annotation][in] */ 
             _In_  IWSDAsyncResult *pResult,
             /* [annotation][out] */ 
@@ -536,13 +547,13 @@ EXTERN_C const IID IID_IWSDServiceProxy;
         
         DECLSPEC_XFGVIRT(IWSDServiceProxy, GetServiceMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetServiceMetadata )( 
-            IWSDServiceProxy * This,
+            __RPC__in IWSDServiceProxy * This,
             /* [annotation][out] */ 
             _Outptr_  WSD_SERVICE_METADATA **ppServiceMetadata);
         
         DECLSPEC_XFGVIRT(IWSDServiceProxy, SubscribeToOperation)
         HRESULT ( STDMETHODCALLTYPE *SubscribeToOperation )( 
-            IWSDServiceProxy * This,
+            __RPC__in IWSDServiceProxy * This,
             /* [annotation][in] */ 
             _In_  const WSD_OPERATION *pOperation,
             /* [annotation][in] */ 
@@ -554,19 +565,19 @@ EXTERN_C const IID IID_IWSDServiceProxy;
         
         DECLSPEC_XFGVIRT(IWSDServiceProxy, UnsubscribeToOperation)
         HRESULT ( STDMETHODCALLTYPE *UnsubscribeToOperation )( 
-            IWSDServiceProxy * This,
+            __RPC__in IWSDServiceProxy * This,
             /* [annotation][in] */ 
             _In_  const WSD_OPERATION *pOperation);
         
         DECLSPEC_XFGVIRT(IWSDServiceProxy, SetEventingStatusCallback)
         HRESULT ( STDMETHODCALLTYPE *SetEventingStatusCallback )( 
-            IWSDServiceProxy * This,
+            __RPC__in IWSDServiceProxy * This,
             /* [annotation][optional][in] */ 
             _In_opt_  IWSDEventingStatus *pStatus);
         
         DECLSPEC_XFGVIRT(IWSDServiceProxy, GetEndpointProxy)
         HRESULT ( STDMETHODCALLTYPE *GetEndpointProxy )( 
-            IWSDServiceProxy * This,
+            __RPC__in IWSDServiceProxy * This,
             /* [annotation][out] */ 
             _Outptr_  IWSDEndpointProxy **ppProxy);
         
@@ -820,7 +831,7 @@ EXTERN_C const IID IID_IWSDServiceProxyEventing;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -828,27 +839,27 @@ EXTERN_C const IID IID_IWSDServiceProxyEventing;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDServiceProxyEventing * This);
+            __RPC__in IWSDServiceProxyEventing * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDServiceProxyEventing * This);
+            __RPC__in IWSDServiceProxyEventing * This);
         
         DECLSPEC_XFGVIRT(IWSDMetadataExchange, GetMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetMetadata )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][out] */ 
             _Outptr_  WSD_METADATA_SECTION_LIST **MetadataOut);
         
         DECLSPEC_XFGVIRT(IWSDServiceProxy, BeginGetMetadata)
         HRESULT ( STDMETHODCALLTYPE *BeginGetMetadata )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][out] */ 
             _Outptr_  IWSDAsyncResult **ppResult);
         
         DECLSPEC_XFGVIRT(IWSDServiceProxy, EndGetMetadata)
         HRESULT ( STDMETHODCALLTYPE *EndGetMetadata )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][in] */ 
             _In_  IWSDAsyncResult *pResult,
             /* [annotation][out] */ 
@@ -856,13 +867,13 @@ EXTERN_C const IID IID_IWSDServiceProxyEventing;
         
         DECLSPEC_XFGVIRT(IWSDServiceProxy, GetServiceMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetServiceMetadata )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][out] */ 
             _Outptr_  WSD_SERVICE_METADATA **ppServiceMetadata);
         
         DECLSPEC_XFGVIRT(IWSDServiceProxy, SubscribeToOperation)
         HRESULT ( STDMETHODCALLTYPE *SubscribeToOperation )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][in] */ 
             _In_  const WSD_OPERATION *pOperation,
             /* [annotation][in] */ 
@@ -874,25 +885,25 @@ EXTERN_C const IID IID_IWSDServiceProxyEventing;
         
         DECLSPEC_XFGVIRT(IWSDServiceProxy, UnsubscribeToOperation)
         HRESULT ( STDMETHODCALLTYPE *UnsubscribeToOperation )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][in] */ 
             _In_  const WSD_OPERATION *pOperation);
         
         DECLSPEC_XFGVIRT(IWSDServiceProxy, SetEventingStatusCallback)
         HRESULT ( STDMETHODCALLTYPE *SetEventingStatusCallback )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][optional][in] */ 
             _In_opt_  IWSDEventingStatus *pStatus);
         
         DECLSPEC_XFGVIRT(IWSDServiceProxy, GetEndpointProxy)
         HRESULT ( STDMETHODCALLTYPE *GetEndpointProxy )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][out] */ 
             _Outptr_  IWSDEndpointProxy **ppProxy);
         
         DECLSPEC_XFGVIRT(IWSDServiceProxyEventing, SubscribeToMultipleOperations)
         HRESULT ( STDMETHODCALLTYPE *SubscribeToMultipleOperations )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][in] */ 
             _In_reads_(dwOperationCount)  const WSD_OPERATION *pOperations,
             /* [annotation][in] */ 
@@ -910,7 +921,7 @@ EXTERN_C const IID IID_IWSDServiceProxyEventing;
         
         DECLSPEC_XFGVIRT(IWSDServiceProxyEventing, BeginSubscribeToMultipleOperations)
         HRESULT ( STDMETHODCALLTYPE *BeginSubscribeToMultipleOperations )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][in] */ 
             _In_reads_(dwOperationCount)  const WSD_OPERATION *pOperations,
             /* [annotation][in] */ 
@@ -930,7 +941,7 @@ EXTERN_C const IID IID_IWSDServiceProxyEventing;
         
         DECLSPEC_XFGVIRT(IWSDServiceProxyEventing, EndSubscribeToMultipleOperations)
         HRESULT ( STDMETHODCALLTYPE *EndSubscribeToMultipleOperations )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][in] */ 
             _In_reads_(dwOperationCount)  const WSD_OPERATION *pOperations,
             /* [annotation][in] */ 
@@ -944,7 +955,7 @@ EXTERN_C const IID IID_IWSDServiceProxyEventing;
         
         DECLSPEC_XFGVIRT(IWSDServiceProxyEventing, UnsubscribeToMultipleOperations)
         HRESULT ( STDMETHODCALLTYPE *UnsubscribeToMultipleOperations )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][in] */ 
             _In_reads_(dwOperationCount)  const WSD_OPERATION *pOperations,
             /* [annotation][in] */ 
@@ -954,7 +965,7 @@ EXTERN_C const IID IID_IWSDServiceProxyEventing;
         
         DECLSPEC_XFGVIRT(IWSDServiceProxyEventing, BeginUnsubscribeToMultipleOperations)
         HRESULT ( STDMETHODCALLTYPE *BeginUnsubscribeToMultipleOperations )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][in] */ 
             _In_reads_(dwOperationCount)  const WSD_OPERATION *pOperations,
             /* [annotation][in] */ 
@@ -970,7 +981,7 @@ EXTERN_C const IID IID_IWSDServiceProxyEventing;
         
         DECLSPEC_XFGVIRT(IWSDServiceProxyEventing, EndUnsubscribeToMultipleOperations)
         HRESULT ( STDMETHODCALLTYPE *EndUnsubscribeToMultipleOperations )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][in] */ 
             _In_reads_(dwOperationCount)  const WSD_OPERATION *pOperations,
             /* [annotation][in] */ 
@@ -980,7 +991,7 @@ EXTERN_C const IID IID_IWSDServiceProxyEventing;
         
         DECLSPEC_XFGVIRT(IWSDServiceProxyEventing, RenewMultipleOperations)
         HRESULT ( STDMETHODCALLTYPE *RenewMultipleOperations )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][in] */ 
             _In_reads_(dwOperationCount)  const WSD_OPERATION *pOperations,
             /* [annotation][in] */ 
@@ -996,7 +1007,7 @@ EXTERN_C const IID IID_IWSDServiceProxyEventing;
         
         DECLSPEC_XFGVIRT(IWSDServiceProxyEventing, BeginRenewMultipleOperations)
         HRESULT ( STDMETHODCALLTYPE *BeginRenewMultipleOperations )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][in] */ 
             _In_reads_(dwOperationCount)  const WSD_OPERATION *pOperations,
             /* [annotation][in] */ 
@@ -1014,7 +1025,7 @@ EXTERN_C const IID IID_IWSDServiceProxyEventing;
         
         DECLSPEC_XFGVIRT(IWSDServiceProxyEventing, EndRenewMultipleOperations)
         HRESULT ( STDMETHODCALLTYPE *EndRenewMultipleOperations )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][in] */ 
             _In_reads_(dwOperationCount)  const WSD_OPERATION *pOperations,
             /* [annotation][in] */ 
@@ -1028,7 +1039,7 @@ EXTERN_C const IID IID_IWSDServiceProxyEventing;
         
         DECLSPEC_XFGVIRT(IWSDServiceProxyEventing, GetStatusForMultipleOperations)
         HRESULT ( STDMETHODCALLTYPE *GetStatusForMultipleOperations )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][in] */ 
             _In_reads_(dwOperationCount)  const WSD_OPERATION *pOperations,
             /* [annotation][in] */ 
@@ -1042,7 +1053,7 @@ EXTERN_C const IID IID_IWSDServiceProxyEventing;
         
         DECLSPEC_XFGVIRT(IWSDServiceProxyEventing, BeginGetStatusForMultipleOperations)
         HRESULT ( STDMETHODCALLTYPE *BeginGetStatusForMultipleOperations )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][in] */ 
             _In_reads_(dwOperationCount)  const WSD_OPERATION *pOperations,
             /* [annotation][in] */ 
@@ -1058,7 +1069,7 @@ EXTERN_C const IID IID_IWSDServiceProxyEventing;
         
         DECLSPEC_XFGVIRT(IWSDServiceProxyEventing, EndGetStatusForMultipleOperations)
         HRESULT ( STDMETHODCALLTYPE *EndGetStatusForMultipleOperations )( 
-            IWSDServiceProxyEventing * This,
+            __RPC__in IWSDServiceProxyEventing * This,
             /* [annotation][in] */ 
             _In_reads_(dwOperationCount)  const WSD_OPERATION *pOperations,
             /* [annotation][in] */ 
@@ -1253,7 +1264,7 @@ EXTERN_C const IID IID_IWSDDeviceProxy;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDDeviceProxy * This,
+            __RPC__in IWSDDeviceProxy * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1261,15 +1272,15 @@ EXTERN_C const IID IID_IWSDDeviceProxy;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDDeviceProxy * This);
+            __RPC__in IWSDDeviceProxy * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDDeviceProxy * This);
+            __RPC__in IWSDDeviceProxy * This);
         
         DECLSPEC_XFGVIRT(IWSDDeviceProxy, Init)
         HRESULT ( STDMETHODCALLTYPE *Init )( 
-            IWSDDeviceProxy * This,
+            __RPC__in IWSDDeviceProxy * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszDeviceId,
             /* [annotation][in] */ 
@@ -1283,43 +1294,43 @@ EXTERN_C const IID IID_IWSDDeviceProxy;
         
         DECLSPEC_XFGVIRT(IWSDDeviceProxy, BeginGetMetadata)
         HRESULT ( STDMETHODCALLTYPE *BeginGetMetadata )( 
-            IWSDDeviceProxy * This,
+            __RPC__in IWSDDeviceProxy * This,
             /* [annotation][out] */ 
             _Outptr_  IWSDAsyncResult **ppResult);
         
         DECLSPEC_XFGVIRT(IWSDDeviceProxy, EndGetMetadata)
         HRESULT ( STDMETHODCALLTYPE *EndGetMetadata )( 
-            IWSDDeviceProxy * This,
+            __RPC__in IWSDDeviceProxy * This,
             /* [annotation][in] */ 
             _In_  IWSDAsyncResult *pResult);
         
         DECLSPEC_XFGVIRT(IWSDDeviceProxy, GetHostMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetHostMetadata )( 
-            IWSDDeviceProxy * This,
+            __RPC__in IWSDDeviceProxy * This,
             /* [annotation][out] */ 
             _Outptr_  WSD_HOST_METADATA **ppHostMetadata);
         
         DECLSPEC_XFGVIRT(IWSDDeviceProxy, GetThisModelMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetThisModelMetadata )( 
-            IWSDDeviceProxy * This,
+            __RPC__in IWSDDeviceProxy * This,
             /* [annotation][out] */ 
             _Outptr_  WSD_THIS_MODEL_METADATA **ppManufacturerMetadata);
         
         DECLSPEC_XFGVIRT(IWSDDeviceProxy, GetThisDeviceMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetThisDeviceMetadata )( 
-            IWSDDeviceProxy * This,
+            __RPC__in IWSDDeviceProxy * This,
             /* [annotation][out] */ 
             _Outptr_  WSD_THIS_DEVICE_METADATA **ppThisDeviceMetadata);
         
         DECLSPEC_XFGVIRT(IWSDDeviceProxy, GetAllMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetAllMetadata )( 
-            IWSDDeviceProxy * This,
+            __RPC__in IWSDDeviceProxy * This,
             /* [annotation][out] */ 
             _Outptr_  WSD_METADATA_SECTION_LIST **ppMetadata);
         
         DECLSPEC_XFGVIRT(IWSDDeviceProxy, GetServiceProxyById)
         HRESULT ( STDMETHODCALLTYPE *GetServiceProxyById )( 
-            IWSDDeviceProxy * This,
+            __RPC__in IWSDDeviceProxy * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszServiceId,
             /* [annotation][out] */ 
@@ -1327,7 +1338,7 @@ EXTERN_C const IID IID_IWSDDeviceProxy;
         
         DECLSPEC_XFGVIRT(IWSDDeviceProxy, GetServiceProxyByType)
         HRESULT ( STDMETHODCALLTYPE *GetServiceProxyByType )( 
-            IWSDDeviceProxy * This,
+            __RPC__in IWSDDeviceProxy * This,
             /* [annotation][in] */ 
             _In_  const WSDXML_NAME *pType,
             /* [annotation][out] */ 
@@ -1335,7 +1346,7 @@ EXTERN_C const IID IID_IWSDDeviceProxy;
         
         DECLSPEC_XFGVIRT(IWSDDeviceProxy, GetEndpointProxy)
         HRESULT ( STDMETHODCALLTYPE *GetEndpointProxy )( 
-            IWSDDeviceProxy * This,
+            __RPC__in IWSDDeviceProxy * This,
             /* [annotation][out] */ 
             _Outptr_  IWSDEndpointProxy **ppProxy);
         
@@ -1455,7 +1466,7 @@ EXTERN_C const IID IID_IWSDAsyncResult;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDAsyncResult * This,
+            __RPC__in IWSDAsyncResult * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1463,15 +1474,15 @@ EXTERN_C const IID IID_IWSDAsyncResult;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDAsyncResult * This);
+            __RPC__in IWSDAsyncResult * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDAsyncResult * This);
+            __RPC__in IWSDAsyncResult * This);
         
         DECLSPEC_XFGVIRT(IWSDAsyncResult, SetCallback)
         HRESULT ( STDMETHODCALLTYPE *SetCallback )( 
-            IWSDAsyncResult * This,
+            __RPC__in IWSDAsyncResult * This,
             /* [annotation][in] */ 
             _In_  IWSDAsyncCallback *pCallback,
             /* [annotation][in] */ 
@@ -1479,33 +1490,33 @@ EXTERN_C const IID IID_IWSDAsyncResult;
         
         DECLSPEC_XFGVIRT(IWSDAsyncResult, SetWaitHandle)
         HRESULT ( STDMETHODCALLTYPE *SetWaitHandle )( 
-            IWSDAsyncResult * This,
+            __RPC__in IWSDAsyncResult * This,
             /* [annotation][in] */ 
             _In_  HANDLE hWaitHandle);
         
         DECLSPEC_XFGVIRT(IWSDAsyncResult, HasCompleted)
         HRESULT ( STDMETHODCALLTYPE *HasCompleted )( 
-            IWSDAsyncResult * This);
+            __RPC__in IWSDAsyncResult * This);
         
         DECLSPEC_XFGVIRT(IWSDAsyncResult, GetAsyncState)
         HRESULT ( STDMETHODCALLTYPE *GetAsyncState )( 
-            IWSDAsyncResult * This,
+            __RPC__in IWSDAsyncResult * This,
             /* [annotation][out] */ 
             _Outptr_  IUnknown **ppAsyncState);
         
         DECLSPEC_XFGVIRT(IWSDAsyncResult, Abort)
         HRESULT ( STDMETHODCALLTYPE *Abort )( 
-            IWSDAsyncResult * This);
+            __RPC__in IWSDAsyncResult * This);
         
         DECLSPEC_XFGVIRT(IWSDAsyncResult, GetEvent)
         HRESULT ( STDMETHODCALLTYPE *GetEvent )( 
-            IWSDAsyncResult * This,
+            __RPC__in IWSDAsyncResult * This,
             /* [annotation][out] */ 
             _Out_  WSD_EVENT *pEvent);
         
         DECLSPEC_XFGVIRT(IWSDAsyncResult, GetEndpointProxy)
         HRESULT ( STDMETHODCALLTYPE *GetEndpointProxy )( 
-            IWSDAsyncResult * This,
+            __RPC__in IWSDAsyncResult * This,
             /* [annotation][out] */ 
             _Outptr_  IWSDEndpointProxy **ppEndpoint);
         
@@ -1596,7 +1607,7 @@ EXTERN_C const IID IID_IWSDAsyncCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDAsyncCallback * This,
+            __RPC__in IWSDAsyncCallback * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1604,15 +1615,15 @@ EXTERN_C const IID IID_IWSDAsyncCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDAsyncCallback * This);
+            __RPC__in IWSDAsyncCallback * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDAsyncCallback * This);
+            __RPC__in IWSDAsyncCallback * This);
         
         DECLSPEC_XFGVIRT(IWSDAsyncCallback, AsyncOperationComplete)
         HRESULT ( STDMETHODCALLTYPE *AsyncOperationComplete )( 
-            IWSDAsyncCallback * This,
+            __RPC__in IWSDAsyncCallback * This,
             /* [annotation][in] */ 
             _In_  IWSDAsyncResult *pAsyncResult,
             /* [annotation][in] */ 
@@ -1695,7 +1706,7 @@ EXTERN_C const IID IID_IWSDEventingStatus;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDEventingStatus * This,
+            __RPC__in IWSDEventingStatus * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1703,21 +1714,21 @@ EXTERN_C const IID IID_IWSDEventingStatus;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDEventingStatus * This);
+            __RPC__in IWSDEventingStatus * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDEventingStatus * This);
+            __RPC__in IWSDEventingStatus * This);
         
         DECLSPEC_XFGVIRT(IWSDEventingStatus, SubscriptionRenewed)
         void ( STDMETHODCALLTYPE *SubscriptionRenewed )( 
-            IWSDEventingStatus * This,
+            __RPC__in IWSDEventingStatus * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszSubscriptionAction);
         
         DECLSPEC_XFGVIRT(IWSDEventingStatus, SubscriptionRenewalFailed)
         void ( STDMETHODCALLTYPE *SubscriptionRenewalFailed )( 
-            IWSDEventingStatus * This,
+            __RPC__in IWSDEventingStatus * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszSubscriptionAction,
             /* [annotation][in] */ 
@@ -1725,7 +1736,7 @@ EXTERN_C const IID IID_IWSDEventingStatus;
         
         DECLSPEC_XFGVIRT(IWSDEventingStatus, SubscriptionEnded)
         void ( STDMETHODCALLTYPE *SubscriptionEnded )( 
-            IWSDEventingStatus * This,
+            __RPC__in IWSDEventingStatus * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszSubscriptionAction);
         

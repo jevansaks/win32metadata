@@ -1,0 +1,36 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sbe.idl b/generation/WinSDK/RecompiledIdlHeaders/um/sbe.idl
+index 017dd18e..a7891a25 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/sbe.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/sbe.idl
+@@ -1,3 +1,30 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IEnumStreamBufferRecordingAttrib;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ISBE2Crossbar;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ISBE2EnumStream;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ISBE2FileScan;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ISBE2GlobalEvent;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ISBE2GlobalEvent2;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ISBE2MediaTypeProfile;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ISBE2SpanningEvent;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ISBE2StreamMap;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IStreamBufferConfigure;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IStreamBufferConfigure2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IStreamBufferConfigure3;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IStreamBufferDataCounters;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IStreamBufferInitialize;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IStreamBufferMediaSeeking;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IStreamBufferMediaSeeking2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IStreamBufferRecComp;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IStreamBufferRecordControl;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IStreamBufferRecordingAttribute;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IStreamBufferSink;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IStreamBufferSink2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IStreamBufferSink3;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IStreamBufferSource;")
++cpp_quote("#endif")
++
+ 
+ /*++
+ 

@@ -698,6 +698,99 @@ extern "C"{
 /* interface __MIDL_itf_msctf_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IEnumITfCompositionView;
+struct _Win32_SupportedOS_Windows2000_ IEnumTfContexts;
+struct _Win32_SupportedOS_Windows2000_ IEnumTfDisplayAttributeInfo;
+struct _Win32_SupportedOS_Windows2000_ IEnumTfDocumentMgrs;
+struct _Win32_SupportedOS_Windows2000_ IEnumTfFunctionProviders;
+struct _Win32_SupportedOS_Windows2000_ IEnumTfInputProcessorProfiles;
+struct _Win32_SupportedOS_Windows2000_ IEnumTfLanguageProfiles;
+struct _Win32_SupportedOS_Windows2000_ IEnumTfProperties;
+struct _Win32_SupportedOS_Windows2000_ IEnumTfPropertyValue;
+struct _Win32_SupportedOS_Windows2000_ IEnumTfRanges;
+struct _Win32_SupportedOS_Windows2000_ IEnumTfUIElements;
+struct _Win32_SupportedOS_Windows2000_ ITextStoreACPServices;
+struct _Win32_SupportedOS_Windows2000_ ITfActiveLanguageProfileNotifySink;
+struct _Win32_SupportedOS_Windows2000_ ITfCandidateListUIElement;
+struct _Win32_SupportedOS_Windows2000_ ITfCandidateListUIElementBehavior;
+struct _Win32_SupportedOS_Windows2000_ ITfCategoryMgr;
+struct _Win32_SupportedOS_Windows2000_ ITfCleanupContextDurationSink;
+struct _Win32_SupportedOS_Windows2000_ ITfCleanupContextSink;
+struct _Win32_SupportedOS_Windows2000_ ITfClientId;
+struct _Win32_SupportedOS_Windows2000_ ITfCompartment;
+struct _Win32_SupportedOS_Windows2000_ ITfCompartmentEventSink;
+struct _Win32_SupportedOS_Windows2000_ ITfCompartmentMgr;
+struct _Win32_SupportedOS_Windows2000_ ITfComposition;
+struct _Win32_SupportedOS_Windows2000_ ITfCompositionSink;
+struct _Win32_SupportedOS_Windows2000_ ITfCompositionView;
+struct _Win32_SupportedOS_Windows2000_ ITfConfigureSystemKeystrokeFeed;
+struct _Win32_SupportedOS_Windows2000_ ITfContext;
+struct _Win32_SupportedOS_Windows2000_ ITfContextComposition;
+struct _Win32_SupportedOS_Windows2000_ ITfContextKeyEventSink;
+struct _Win32_SupportedOS_Windows2000_ ITfContextOwner;
+struct _Win32_SupportedOS_Windows2000_ ITfContextOwnerCompositionServices;
+struct _Win32_SupportedOS_Windows2000_ ITfContextOwnerCompositionSink;
+struct _Win32_SupportedOS_Windows2000_ ITfContextOwnerServices;
+struct _Win32_SupportedOS_Windows2000_ ITfContextView;
+struct _Win32_SupportedOS_Windows2000_ ITfCreatePropertyStore;
+struct _Win32_SupportedOS_Windows2000_ ITfDisplayAttributeInfo;
+struct _Win32_SupportedOS_Windows2000_ ITfDisplayAttributeMgr;
+struct _Win32_SupportedOS_Windows2000_ ITfDisplayAttributeNotifySink;
+struct _Win32_SupportedOS_Windows2000_ ITfDisplayAttributeProvider;
+struct _Win32_SupportedOS_Windows2000_ ITfDocumentMgr;
+struct _Win32_SupportedOS_Windows2000_ ITfEditRecord;
+struct _Win32_SupportedOS_Windows2000_ ITfEditSession;
+struct _Win32_SupportedOS_Windows2000_ ITfEditTransactionSink;
+struct _Win32_SupportedOS_Windows2000_ ITfFunction;
+struct _Win32_SupportedOS_Windows2000_ ITfFunctionProvider;
+struct _Win32_SupportedOS_Windows2000_ ITfInputProcessorProfileActivationSink;
+struct _Win32_SupportedOS_WindowsVista_ ITfInputProcessorProfileMgr;
+struct _Win32_SupportedOS_Windows2000_ ITfInputProcessorProfiles;
+struct _Win32_SupportedOS_Windows2000_ ITfInputProcessorProfilesEx;
+struct _Win32_SupportedOS_Windows2000_ ITfInputProcessorProfileSubstituteLayout;
+struct _Win32_SupportedOS_Windows2000_ ITfInsertAtSelection;
+struct _Win32_SupportedOS_Windows2000_ ITfKeyEventSink;
+struct _Win32_SupportedOS_Windows2000_ ITfKeystrokeMgr;
+struct _Win32_SupportedOS_Windows2000_ ITfKeyTraceEventSink;
+struct _Win32_SupportedOS_Windows2000_ ITfLanguageProfileNotifySink;
+struct _Win32_SupportedOS_Windows2000_ ITfMessagePump;
+struct _Win32_SupportedOS_Windows2000_ ITfMouseSink;
+struct _Win32_SupportedOS_Windows2000_ ITfMouseTracker;
+struct _Win32_SupportedOS_Windows2000_ ITfMouseTrackerACP;
+struct _Win32_SupportedOS_Windows2000_ ITfPersistentPropertyLoaderACP;
+struct _Win32_SupportedOS_Windows2000_ ITfPreservedKeyNotifySink;
+struct _Win32_SupportedOS_Windows2000_ ITfProperty;
+struct _Win32_SupportedOS_Windows2000_ ITfPropertyStore;
+struct _Win32_SupportedOS_Windows2000_ ITfQueryEmbedded;
+struct _Win32_SupportedOS_Windows2000_ ITfRange;
+struct _Win32_SupportedOS_Windows2000_ ITfRangeACP;
+struct _Win32_SupportedOS_Windows2000_ ITfRangeBackup;
+struct _Win32_SupportedOS_Windows2000_ ITfReadingInformationUIElement;
+struct _Win32_SupportedOS_Windows2000_ ITfReadOnlyProperty;
+struct _Win32_SupportedOS_WindowsVista_ ITfReverseConversion;
+struct _Win32_SupportedOS_WindowsVista_ ITfReverseConversionList;
+struct _Win32_SupportedOS_WindowsVista_ ITfReverseConversionMgr;
+struct _Win32_SupportedOS_Windows2000_ ITfSource;
+struct _Win32_SupportedOS_Windows2000_ ITfSourceSingle;
+struct _Win32_SupportedOS_Windows2000_ ITfStatusSink;
+struct _Win32_SupportedOS_Windows2000_ ITfTextEditSink;
+struct _Win32_SupportedOS_Windows2000_ ITfTextInputProcessor;
+struct _Win32_SupportedOS_Windows2000_ ITfTextInputProcessorEx;
+struct _Win32_SupportedOS_Windows2000_ ITfTextLayoutSink;
+struct _Win32_SupportedOS_Windows2000_ ITfThreadFocusSink;
+struct _Win32_SupportedOS_Windows2000_ ITfThreadMgr;
+struct _Win32_SupportedOS_Windows8_ ITfThreadMgr2;
+struct _Win32_SupportedOS_Windows2000_ ITfThreadMgrEventSink;
+struct _Win32_SupportedOS_Windows2000_ ITfThreadMgrEx;
+struct _Win32_SupportedOS_Windows2000_ ITfToolTipUIElement;
+struct _Win32_SupportedOS_Windows2000_ ITfTransitoryExtensionSink;
+struct _Win32_SupportedOS_Windows2000_ ITfTransitoryExtensionUIElement;
+struct _Win32_SupportedOS_Windows2000_ ITfUIElement;
+struct _Win32_SupportedOS_Windows2000_ ITfUIElementMgr;
+struct _Win32_SupportedOS_Windows2000_ ITfUIElementSink;
+#endif
 #include <winapifamily.h>
 //=--------------------------------------------------------------------------=
 // msctf.h
@@ -1102,7 +1195,7 @@ EXTERN_C const IID IID_ITfThreadMgr;
             /* [annotation][in] */ 
             _In_  HWND hwnd,
             /* [annotation][unique][in] */ 
-            _In_  ITfDocumentMgr *pdimNew,
+            _In_opt_  ITfDocumentMgr *pdimNew,
             /* [annotation][out] */ 
             _Out_  ITfDocumentMgr **ppdimPrev) = 0;
         
@@ -1189,7 +1282,7 @@ EXTERN_C const IID IID_ITfThreadMgr;
             /* [annotation][in] */ 
             _In_  HWND hwnd,
             /* [annotation][unique][in] */ 
-            _In_  ITfDocumentMgr *pdimNew,
+            _In_opt_  ITfDocumentMgr *pdimNew,
             /* [annotation][out] */ 
             _Out_  ITfDocumentMgr **ppdimPrev);
         
@@ -1376,7 +1469,7 @@ EXTERN_C const IID IID_ITfThreadMgrEx;
             /* [annotation][in] */ 
             _In_  HWND hwnd,
             /* [annotation][unique][in] */ 
-            _In_  ITfDocumentMgr *pdimNew,
+            _In_opt_  ITfDocumentMgr *pdimNew,
             /* [annotation][out] */ 
             _Out_  ITfDocumentMgr **ppdimPrev);
         
@@ -1955,7 +2048,7 @@ EXTERN_C const IID IID_ITfConfigureSystemKeystrokeFeed;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfConfigureSystemKeystrokeFeed * This,
+            __RPC__in ITfConfigureSystemKeystrokeFeed * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1963,19 +2056,19 @@ EXTERN_C const IID IID_ITfConfigureSystemKeystrokeFeed;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfConfigureSystemKeystrokeFeed * This);
+            __RPC__in ITfConfigureSystemKeystrokeFeed * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfConfigureSystemKeystrokeFeed * This);
+            __RPC__in ITfConfigureSystemKeystrokeFeed * This);
         
         DECLSPEC_XFGVIRT(ITfConfigureSystemKeystrokeFeed, DisableSystemKeystrokeFeed)
         HRESULT ( STDMETHODCALLTYPE *DisableSystemKeystrokeFeed )( 
-            ITfConfigureSystemKeystrokeFeed * This);
+            __RPC__in ITfConfigureSystemKeystrokeFeed * This);
         
         DECLSPEC_XFGVIRT(ITfConfigureSystemKeystrokeFeed, EnableSystemKeystrokeFeed)
         HRESULT ( STDMETHODCALLTYPE *EnableSystemKeystrokeFeed )( 
-            ITfConfigureSystemKeystrokeFeed * This);
+            __RPC__in ITfConfigureSystemKeystrokeFeed * This);
         
         END_INTERFACE
     } ITfConfigureSystemKeystrokeFeedVtbl;
@@ -2170,7 +2263,7 @@ EXTERN_C const IID IID_ITfDocumentMgr;
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *punk,
+            _In_opt_  IUnknown *punk,
             /* [annotation][out] */ 
             _Out_  ITfContext **ppic,
             /* [annotation][out] */ 
@@ -2229,7 +2322,7 @@ EXTERN_C const IID IID_ITfDocumentMgr;
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *punk,
+            _In_opt_  IUnknown *punk,
             /* [annotation][out] */ 
             _Out_  ITfContext **ppic,
             /* [annotation][out] */ 
@@ -4984,7 +5077,7 @@ EXTERN_C const IID IID_ITfMouseSink;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfMouseSink * This,
+            __RPC__in ITfMouseSink * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4992,15 +5085,15 @@ EXTERN_C const IID IID_ITfMouseSink;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfMouseSink * This);
+            __RPC__in ITfMouseSink * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfMouseSink * This);
+            __RPC__in ITfMouseSink * This);
         
         DECLSPEC_XFGVIRT(ITfMouseSink, OnMouseEvent)
         HRESULT ( STDMETHODCALLTYPE *OnMouseEvent )( 
-            ITfMouseSink * This,
+            __RPC__in ITfMouseSink * This,
             /* [annotation][in] */ 
             _In_  ULONG uEdge,
             /* [annotation][in] */ 
@@ -6025,7 +6118,7 @@ EXTERN_C const IID IID_ITfContextKeyEventSink;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfContextKeyEventSink * This,
+            __RPC__in ITfContextKeyEventSink * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6033,15 +6126,15 @@ EXTERN_C const IID IID_ITfContextKeyEventSink;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfContextKeyEventSink * This);
+            __RPC__in ITfContextKeyEventSink * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfContextKeyEventSink * This);
+            __RPC__in ITfContextKeyEventSink * This);
         
         DECLSPEC_XFGVIRT(ITfContextKeyEventSink, OnKeyDown)
         HRESULT ( STDMETHODCALLTYPE *OnKeyDown )( 
-            ITfContextKeyEventSink * This,
+            __RPC__in ITfContextKeyEventSink * This,
             /* [annotation][in] */ 
             _In_  WPARAM wParam,
             /* [annotation][in] */ 
@@ -6051,7 +6144,7 @@ EXTERN_C const IID IID_ITfContextKeyEventSink;
         
         DECLSPEC_XFGVIRT(ITfContextKeyEventSink, OnKeyUp)
         HRESULT ( STDMETHODCALLTYPE *OnKeyUp )( 
-            ITfContextKeyEventSink * This,
+            __RPC__in ITfContextKeyEventSink * This,
             /* [annotation][in] */ 
             _In_  WPARAM wParam,
             /* [annotation][in] */ 
@@ -6061,7 +6154,7 @@ EXTERN_C const IID IID_ITfContextKeyEventSink;
         
         DECLSPEC_XFGVIRT(ITfContextKeyEventSink, OnTestKeyDown)
         HRESULT ( STDMETHODCALLTYPE *OnTestKeyDown )( 
-            ITfContextKeyEventSink * This,
+            __RPC__in ITfContextKeyEventSink * This,
             /* [annotation][in] */ 
             _In_  WPARAM wParam,
             /* [annotation][in] */ 
@@ -6071,7 +6164,7 @@ EXTERN_C const IID IID_ITfContextKeyEventSink;
         
         DECLSPEC_XFGVIRT(ITfContextKeyEventSink, OnTestKeyUp)
         HRESULT ( STDMETHODCALLTYPE *OnTestKeyUp )( 
-            ITfContextKeyEventSink * This,
+            __RPC__in ITfContextKeyEventSink * This,
             /* [annotation][in] */ 
             _In_  WPARAM wParam,
             /* [annotation][in] */ 
@@ -6290,7 +6383,7 @@ EXTERN_C const IID IID_ITfRange;
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cch)  const WCHAR *pchText,
+            _In_reads_opt_(cch)  const WCHAR *pchText,
             /* [annotation][in] */ 
             _In_  LONG cch) = 0;
         
@@ -6326,7 +6419,7 @@ EXTERN_C const IID IID_ITfRange;
             /* [annotation][out] */ 
             _Out_  LONG *pcch,
             /* [annotation][unique][in] */ 
-            _In_  const TF_HALTCOND *pHalt) = 0;
+            _In_opt_  const TF_HALTCOND *pHalt) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ShiftEnd( 
             /* [annotation][in] */ 
@@ -6336,7 +6429,7 @@ EXTERN_C const IID IID_ITfRange;
             /* [annotation][out] */ 
             _Out_  LONG *pcch,
             /* [annotation][unique][in] */ 
-            _In_  const TF_HALTCOND *pHalt) = 0;
+            _In_opt_  const TF_HALTCOND *pHalt) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ShiftStartToRange( 
             /* [annotation][in] */ 
@@ -6499,7 +6592,7 @@ EXTERN_C const IID IID_ITfRange;
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cch)  const WCHAR *pchText,
+            _In_reads_opt_(cch)  const WCHAR *pchText,
             /* [annotation][in] */ 
             _In_  LONG cch);
         
@@ -6543,7 +6636,7 @@ EXTERN_C const IID IID_ITfRange;
             /* [annotation][out] */ 
             _Out_  LONG *pcch,
             /* [annotation][unique][in] */ 
-            _In_  const TF_HALTCOND *pHalt);
+            _In_opt_  const TF_HALTCOND *pHalt);
         
         DECLSPEC_XFGVIRT(ITfRange, ShiftEnd)
         HRESULT ( STDMETHODCALLTYPE *ShiftEnd )( 
@@ -6555,7 +6648,7 @@ EXTERN_C const IID IID_ITfRange;
             /* [annotation][out] */ 
             _Out_  LONG *pcch,
             /* [annotation][unique][in] */ 
-            _In_  const TF_HALTCOND *pHalt);
+            _In_opt_  const TF_HALTCOND *pHalt);
         
         DECLSPEC_XFGVIRT(ITfRange, ShiftStartToRange)
         HRESULT ( STDMETHODCALLTYPE *ShiftStartToRange )( 
@@ -6875,7 +6968,7 @@ EXTERN_C const IID IID_ITfRangeACP;
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cch)  const WCHAR *pchText,
+            _In_reads_opt_(cch)  const WCHAR *pchText,
             /* [annotation][in] */ 
             _In_  LONG cch);
         
@@ -6919,7 +7012,7 @@ EXTERN_C const IID IID_ITfRangeACP;
             /* [annotation][out] */ 
             _Out_  LONG *pcch,
             /* [annotation][unique][in] */ 
-            _In_  const TF_HALTCOND *pHalt);
+            _In_opt_  const TF_HALTCOND *pHalt);
         
         DECLSPEC_XFGVIRT(ITfRange, ShiftEnd)
         HRESULT ( STDMETHODCALLTYPE *ShiftEnd )( 
@@ -6931,7 +7024,7 @@ EXTERN_C const IID IID_ITfRangeACP;
             /* [annotation][out] */ 
             _Out_  LONG *pcch,
             /* [annotation][unique][in] */ 
-            _In_  const TF_HALTCOND *pHalt);
+            _In_opt_  const TF_HALTCOND *pHalt);
         
         DECLSPEC_XFGVIRT(ITfRange, ShiftStartToRange)
         HRESULT ( STDMETHODCALLTYPE *ShiftStartToRange )( 
@@ -10968,7 +11061,7 @@ EXTERN_C const IID IID_ITfKeystrokeMgr;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfKeystrokeMgr * This,
+            __RPC__in ITfKeystrokeMgr * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -10976,15 +11069,15 @@ EXTERN_C const IID IID_ITfKeystrokeMgr;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfKeystrokeMgr * This);
+            __RPC__in ITfKeystrokeMgr * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfKeystrokeMgr * This);
+            __RPC__in ITfKeystrokeMgr * This);
         
         DECLSPEC_XFGVIRT(ITfKeystrokeMgr, AdviseKeyEventSink)
         HRESULT ( STDMETHODCALLTYPE *AdviseKeyEventSink )( 
-            ITfKeystrokeMgr * This,
+            __RPC__in ITfKeystrokeMgr * This,
             /* [annotation][in] */ 
             _In_  TfClientId tid,
             /* [annotation][in] */ 
@@ -10994,19 +11087,19 @@ EXTERN_C const IID IID_ITfKeystrokeMgr;
         
         DECLSPEC_XFGVIRT(ITfKeystrokeMgr, UnadviseKeyEventSink)
         HRESULT ( STDMETHODCALLTYPE *UnadviseKeyEventSink )( 
-            ITfKeystrokeMgr * This,
+            __RPC__in ITfKeystrokeMgr * This,
             /* [annotation][in] */ 
             _In_  TfClientId tid);
         
         DECLSPEC_XFGVIRT(ITfKeystrokeMgr, GetForeground)
         HRESULT ( STDMETHODCALLTYPE *GetForeground )( 
-            ITfKeystrokeMgr * This,
+            __RPC__in ITfKeystrokeMgr * This,
             /* [annotation][out] */ 
             _Out_  CLSID *pclsid);
         
         DECLSPEC_XFGVIRT(ITfKeystrokeMgr, TestKeyDown)
         HRESULT ( STDMETHODCALLTYPE *TestKeyDown )( 
-            ITfKeystrokeMgr * This,
+            __RPC__in ITfKeystrokeMgr * This,
             /* [annotation][in] */ 
             _In_  WPARAM wParam,
             /* [annotation][in] */ 
@@ -11016,7 +11109,7 @@ EXTERN_C const IID IID_ITfKeystrokeMgr;
         
         DECLSPEC_XFGVIRT(ITfKeystrokeMgr, TestKeyUp)
         HRESULT ( STDMETHODCALLTYPE *TestKeyUp )( 
-            ITfKeystrokeMgr * This,
+            __RPC__in ITfKeystrokeMgr * This,
             /* [annotation][in] */ 
             _In_  WPARAM wParam,
             /* [annotation][in] */ 
@@ -11026,7 +11119,7 @@ EXTERN_C const IID IID_ITfKeystrokeMgr;
         
         DECLSPEC_XFGVIRT(ITfKeystrokeMgr, KeyDown)
         HRESULT ( STDMETHODCALLTYPE *KeyDown )( 
-            ITfKeystrokeMgr * This,
+            __RPC__in ITfKeystrokeMgr * This,
             /* [annotation][in] */ 
             _In_  WPARAM wParam,
             /* [annotation][in] */ 
@@ -11036,7 +11129,7 @@ EXTERN_C const IID IID_ITfKeystrokeMgr;
         
         DECLSPEC_XFGVIRT(ITfKeystrokeMgr, KeyUp)
         HRESULT ( STDMETHODCALLTYPE *KeyUp )( 
-            ITfKeystrokeMgr * This,
+            __RPC__in ITfKeystrokeMgr * This,
             /* [annotation][in] */ 
             _In_  WPARAM wParam,
             /* [annotation][in] */ 
@@ -11046,7 +11139,7 @@ EXTERN_C const IID IID_ITfKeystrokeMgr;
         
         DECLSPEC_XFGVIRT(ITfKeystrokeMgr, GetPreservedKey)
         HRESULT ( STDMETHODCALLTYPE *GetPreservedKey )( 
-            ITfKeystrokeMgr * This,
+            __RPC__in ITfKeystrokeMgr * This,
             /* [annotation][in] */ 
             _In_  ITfContext *pic,
             /* [annotation][in] */ 
@@ -11056,7 +11149,7 @@ EXTERN_C const IID IID_ITfKeystrokeMgr;
         
         DECLSPEC_XFGVIRT(ITfKeystrokeMgr, IsPreservedKey)
         HRESULT ( STDMETHODCALLTYPE *IsPreservedKey )( 
-            ITfKeystrokeMgr * This,
+            __RPC__in ITfKeystrokeMgr * This,
             /* [annotation][in] */ 
             _In_  REFGUID rguid,
             /* [annotation][in] */ 
@@ -11066,7 +11159,7 @@ EXTERN_C const IID IID_ITfKeystrokeMgr;
         
         DECLSPEC_XFGVIRT(ITfKeystrokeMgr, PreserveKey)
         HRESULT ( STDMETHODCALLTYPE *PreserveKey )( 
-            ITfKeystrokeMgr * This,
+            __RPC__in ITfKeystrokeMgr * This,
             /* [annotation][in] */ 
             _In_  TfClientId tid,
             /* [annotation][in] */ 
@@ -11080,7 +11173,7 @@ EXTERN_C const IID IID_ITfKeystrokeMgr;
         
         DECLSPEC_XFGVIRT(ITfKeystrokeMgr, UnpreserveKey)
         HRESULT ( STDMETHODCALLTYPE *UnpreserveKey )( 
-            ITfKeystrokeMgr * This,
+            __RPC__in ITfKeystrokeMgr * This,
             /* [annotation][in] */ 
             _In_  REFGUID rguid,
             /* [annotation][in] */ 
@@ -11088,7 +11181,7 @@ EXTERN_C const IID IID_ITfKeystrokeMgr;
         
         DECLSPEC_XFGVIRT(ITfKeystrokeMgr, SetPreservedKeyDescription)
         HRESULT ( STDMETHODCALLTYPE *SetPreservedKeyDescription )( 
-            ITfKeystrokeMgr * This,
+            __RPC__in ITfKeystrokeMgr * This,
             /* [annotation][in] */ 
             _In_  REFGUID rguid,
             /* [annotation][size_is][in] */ 
@@ -11098,7 +11191,7 @@ EXTERN_C const IID IID_ITfKeystrokeMgr;
         
         DECLSPEC_XFGVIRT(ITfKeystrokeMgr, GetPreservedKeyDescription)
         HRESULT ( STDMETHODCALLTYPE *GetPreservedKeyDescription )( 
-            ITfKeystrokeMgr * This,
+            __RPC__in ITfKeystrokeMgr * This,
             /* [annotation][in] */ 
             _In_  REFGUID rguid,
             /* [annotation][out] */ 
@@ -11106,7 +11199,7 @@ EXTERN_C const IID IID_ITfKeystrokeMgr;
         
         DECLSPEC_XFGVIRT(ITfKeystrokeMgr, SimulatePreservedKey)
         HRESULT ( STDMETHODCALLTYPE *SimulatePreservedKey )( 
-            ITfKeystrokeMgr * This,
+            __RPC__in ITfKeystrokeMgr * This,
             /* [annotation][in] */ 
             _In_  ITfContext *pic,
             /* [annotation][in] */ 
@@ -11268,7 +11361,7 @@ EXTERN_C const IID IID_ITfKeyEventSink;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfKeyEventSink * This,
+            __RPC__in ITfKeyEventSink * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11276,21 +11369,21 @@ EXTERN_C const IID IID_ITfKeyEventSink;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfKeyEventSink * This);
+            __RPC__in ITfKeyEventSink * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfKeyEventSink * This);
+            __RPC__in ITfKeyEventSink * This);
         
         DECLSPEC_XFGVIRT(ITfKeyEventSink, OnSetFocus)
         HRESULT ( STDMETHODCALLTYPE *OnSetFocus )( 
-            ITfKeyEventSink * This,
+            __RPC__in ITfKeyEventSink * This,
             /* [annotation][in] */ 
             _In_  BOOL fForeground);
         
         DECLSPEC_XFGVIRT(ITfKeyEventSink, OnTestKeyDown)
         HRESULT ( STDMETHODCALLTYPE *OnTestKeyDown )( 
-            ITfKeyEventSink * This,
+            __RPC__in ITfKeyEventSink * This,
             /* [annotation][in] */ 
             _In_  ITfContext *pic,
             /* [annotation][in] */ 
@@ -11302,7 +11395,7 @@ EXTERN_C const IID IID_ITfKeyEventSink;
         
         DECLSPEC_XFGVIRT(ITfKeyEventSink, OnTestKeyUp)
         HRESULT ( STDMETHODCALLTYPE *OnTestKeyUp )( 
-            ITfKeyEventSink * This,
+            __RPC__in ITfKeyEventSink * This,
             /* [annotation][in] */ 
             _In_  ITfContext *pic,
             /* [annotation][in] */ 
@@ -11314,7 +11407,7 @@ EXTERN_C const IID IID_ITfKeyEventSink;
         
         DECLSPEC_XFGVIRT(ITfKeyEventSink, OnKeyDown)
         HRESULT ( STDMETHODCALLTYPE *OnKeyDown )( 
-            ITfKeyEventSink * This,
+            __RPC__in ITfKeyEventSink * This,
             /* [annotation][in] */ 
             _In_  ITfContext *pic,
             /* [annotation][in] */ 
@@ -11326,7 +11419,7 @@ EXTERN_C const IID IID_ITfKeyEventSink;
         
         DECLSPEC_XFGVIRT(ITfKeyEventSink, OnKeyUp)
         HRESULT ( STDMETHODCALLTYPE *OnKeyUp )( 
-            ITfKeyEventSink * This,
+            __RPC__in ITfKeyEventSink * This,
             /* [annotation][in] */ 
             _In_  ITfContext *pic,
             /* [annotation][in] */ 
@@ -11338,7 +11431,7 @@ EXTERN_C const IID IID_ITfKeyEventSink;
         
         DECLSPEC_XFGVIRT(ITfKeyEventSink, OnPreservedKey)
         HRESULT ( STDMETHODCALLTYPE *OnPreservedKey )( 
-            ITfKeyEventSink * This,
+            __RPC__in ITfKeyEventSink * This,
             /* [annotation][in] */ 
             _In_  ITfContext *pic,
             /* [annotation][in] */ 
@@ -11436,7 +11529,7 @@ EXTERN_C const IID IID_ITfKeyTraceEventSink;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfKeyTraceEventSink * This,
+            __RPC__in ITfKeyTraceEventSink * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11444,15 +11537,15 @@ EXTERN_C const IID IID_ITfKeyTraceEventSink;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfKeyTraceEventSink * This);
+            __RPC__in ITfKeyTraceEventSink * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfKeyTraceEventSink * This);
+            __RPC__in ITfKeyTraceEventSink * This);
         
         DECLSPEC_XFGVIRT(ITfKeyTraceEventSink, OnKeyTraceDown)
         HRESULT ( STDMETHODCALLTYPE *OnKeyTraceDown )( 
-            ITfKeyTraceEventSink * This,
+            __RPC__in ITfKeyTraceEventSink * This,
             /* [annotation][in] */ 
             _In_  WPARAM wParam,
             /* [annotation][in] */ 
@@ -11460,7 +11553,7 @@ EXTERN_C const IID IID_ITfKeyTraceEventSink;
         
         DECLSPEC_XFGVIRT(ITfKeyTraceEventSink, OnKeyTraceUp)
         HRESULT ( STDMETHODCALLTYPE *OnKeyTraceUp )( 
-            ITfKeyTraceEventSink * This,
+            __RPC__in ITfKeyTraceEventSink * This,
             /* [annotation][in] */ 
             _In_  WPARAM wParam,
             /* [annotation][in] */ 
@@ -11683,7 +11776,7 @@ EXTERN_C const IID IID_ITfMessagePump;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfMessagePump * This,
+            __RPC__in ITfMessagePump * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11691,15 +11784,15 @@ EXTERN_C const IID IID_ITfMessagePump;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfMessagePump * This);
+            __RPC__in ITfMessagePump * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfMessagePump * This);
+            __RPC__in ITfMessagePump * This);
         
         DECLSPEC_XFGVIRT(ITfMessagePump, PeekMessageA)
         HRESULT ( STDMETHODCALLTYPE *PeekMessageA )( 
-            ITfMessagePump * This,
+            __RPC__in ITfMessagePump * This,
             /* [annotation][out] */ 
             _Out_  LPMSG pMsg,
             /* [annotation][in] */ 
@@ -11715,7 +11808,7 @@ EXTERN_C const IID IID_ITfMessagePump;
         
         DECLSPEC_XFGVIRT(ITfMessagePump, GetMessageA)
         HRESULT ( STDMETHODCALLTYPE *GetMessageA )( 
-            ITfMessagePump * This,
+            __RPC__in ITfMessagePump * This,
             /* [annotation][out] */ 
             _Out_  LPMSG pMsg,
             /* [annotation][in] */ 
@@ -11729,7 +11822,7 @@ EXTERN_C const IID IID_ITfMessagePump;
         
         DECLSPEC_XFGVIRT(ITfMessagePump, PeekMessageW)
         HRESULT ( STDMETHODCALLTYPE *PeekMessageW )( 
-            ITfMessagePump * This,
+            __RPC__in ITfMessagePump * This,
             /* [annotation][out] */ 
             _Out_  LPMSG pMsg,
             /* [annotation][in] */ 
@@ -11745,7 +11838,7 @@ EXTERN_C const IID IID_ITfMessagePump;
         
         DECLSPEC_XFGVIRT(ITfMessagePump, GetMessageW)
         HRESULT ( STDMETHODCALLTYPE *GetMessageW )( 
-            ITfMessagePump * This,
+            __RPC__in ITfMessagePump * This,
             /* [annotation][out] */ 
             _Out_  LPMSG pMsg,
             /* [annotation][in] */ 
@@ -11833,7 +11926,7 @@ EXTERN_C const IID IID_ITfThreadFocusSink;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfThreadFocusSink * This,
+            __RPC__in ITfThreadFocusSink * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11841,19 +11934,19 @@ EXTERN_C const IID IID_ITfThreadFocusSink;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfThreadFocusSink * This);
+            __RPC__in ITfThreadFocusSink * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfThreadFocusSink * This);
+            __RPC__in ITfThreadFocusSink * This);
         
         DECLSPEC_XFGVIRT(ITfThreadFocusSink, OnSetThreadFocus)
         HRESULT ( STDMETHODCALLTYPE *OnSetThreadFocus )( 
-            ITfThreadFocusSink * This);
+            __RPC__in ITfThreadFocusSink * This);
         
         DECLSPEC_XFGVIRT(ITfThreadFocusSink, OnKillThreadFocus)
         HRESULT ( STDMETHODCALLTYPE *OnKillThreadFocus )( 
-            ITfThreadFocusSink * This);
+            __RPC__in ITfThreadFocusSink * This);
         
         END_INTERFACE
     } ITfThreadFocusSinkVtbl;
@@ -11929,7 +12022,7 @@ EXTERN_C const IID IID_ITfTextInputProcessor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfTextInputProcessor * This,
+            __RPC__in ITfTextInputProcessor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11937,15 +12030,15 @@ EXTERN_C const IID IID_ITfTextInputProcessor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfTextInputProcessor * This);
+            __RPC__in ITfTextInputProcessor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfTextInputProcessor * This);
+            __RPC__in ITfTextInputProcessor * This);
         
         DECLSPEC_XFGVIRT(ITfTextInputProcessor, Activate)
         HRESULT ( STDMETHODCALLTYPE *Activate )( 
-            ITfTextInputProcessor * This,
+            __RPC__in ITfTextInputProcessor * This,
             /* [annotation][in] */ 
             _In_  ITfThreadMgr *ptim,
             /* [annotation][in] */ 
@@ -11953,7 +12046,7 @@ EXTERN_C const IID IID_ITfTextInputProcessor;
         
         DECLSPEC_XFGVIRT(ITfTextInputProcessor, Deactivate)
         HRESULT ( STDMETHODCALLTYPE *Deactivate )( 
-            ITfTextInputProcessor * This);
+            __RPC__in ITfTextInputProcessor * This);
         
         END_INTERFACE
     } ITfTextInputProcessorVtbl;
@@ -12029,7 +12122,7 @@ EXTERN_C const IID IID_ITfTextInputProcessorEx;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfTextInputProcessorEx * This,
+            __RPC__in ITfTextInputProcessorEx * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -12037,15 +12130,15 @@ EXTERN_C const IID IID_ITfTextInputProcessorEx;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfTextInputProcessorEx * This);
+            __RPC__in ITfTextInputProcessorEx * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfTextInputProcessorEx * This);
+            __RPC__in ITfTextInputProcessorEx * This);
         
         DECLSPEC_XFGVIRT(ITfTextInputProcessor, Activate)
         HRESULT ( STDMETHODCALLTYPE *Activate )( 
-            ITfTextInputProcessorEx * This,
+            __RPC__in ITfTextInputProcessorEx * This,
             /* [annotation][in] */ 
             _In_  ITfThreadMgr *ptim,
             /* [annotation][in] */ 
@@ -12053,11 +12146,11 @@ EXTERN_C const IID IID_ITfTextInputProcessorEx;
         
         DECLSPEC_XFGVIRT(ITfTextInputProcessor, Deactivate)
         HRESULT ( STDMETHODCALLTYPE *Deactivate )( 
-            ITfTextInputProcessorEx * This);
+            __RPC__in ITfTextInputProcessorEx * This);
         
         DECLSPEC_XFGVIRT(ITfTextInputProcessorEx, ActivateEx)
         HRESULT ( STDMETHODCALLTYPE *ActivateEx )( 
-            ITfTextInputProcessorEx * This,
+            __RPC__in ITfTextInputProcessorEx * This,
             /* [annotation][in] */ 
             _In_  ITfThreadMgr *ptim,
             /* [annotation][in] */ 
@@ -12141,7 +12234,7 @@ EXTERN_C const IID IID_ITfClientId;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfClientId * This,
+            __RPC__in ITfClientId * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -12149,15 +12242,15 @@ EXTERN_C const IID IID_ITfClientId;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfClientId * This);
+            __RPC__in ITfClientId * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfClientId * This);
+            __RPC__in ITfClientId * This);
         
         DECLSPEC_XFGVIRT(ITfClientId, GetClientId)
         HRESULT ( STDMETHODCALLTYPE *GetClientId )( 
-            ITfClientId * This,
+            __RPC__in ITfClientId * This,
             /* [annotation][in] */ 
             _In_  REFCLSID rclsid,
             /* [annotation][out] */ 
@@ -12671,7 +12764,7 @@ EXTERN_C const IID IID_ITfDisplayAttributeMgr;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfDisplayAttributeMgr * This,
+            __RPC__in ITfDisplayAttributeMgr * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -12679,25 +12772,25 @@ EXTERN_C const IID IID_ITfDisplayAttributeMgr;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfDisplayAttributeMgr * This);
+            __RPC__in ITfDisplayAttributeMgr * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfDisplayAttributeMgr * This);
+            __RPC__in ITfDisplayAttributeMgr * This);
         
         DECLSPEC_XFGVIRT(ITfDisplayAttributeMgr, OnUpdateInfo)
         HRESULT ( STDMETHODCALLTYPE *OnUpdateInfo )( 
-            ITfDisplayAttributeMgr * This);
+            __RPC__in ITfDisplayAttributeMgr * This);
         
         DECLSPEC_XFGVIRT(ITfDisplayAttributeMgr, EnumDisplayAttributeInfo)
         HRESULT ( STDMETHODCALLTYPE *EnumDisplayAttributeInfo )( 
-            ITfDisplayAttributeMgr * This,
+            __RPC__in ITfDisplayAttributeMgr * This,
             /* [annotation][out] */ 
             _Out_  IEnumTfDisplayAttributeInfo **ppEnum);
         
         DECLSPEC_XFGVIRT(ITfDisplayAttributeMgr, GetDisplayAttributeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetDisplayAttributeInfo )( 
-            ITfDisplayAttributeMgr * This,
+            __RPC__in ITfDisplayAttributeMgr * This,
             /* [annotation][in] */ 
             _In_  REFGUID guid,
             /* [annotation][out] */ 
@@ -12957,7 +13050,7 @@ EXTERN_C const IID IID_ITfCategoryMgr;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfCategoryMgr * This,
+            __RPC__in ITfCategoryMgr * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -12965,15 +13058,15 @@ EXTERN_C const IID IID_ITfCategoryMgr;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfCategoryMgr * This);
+            __RPC__in ITfCategoryMgr * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfCategoryMgr * This);
+            __RPC__in ITfCategoryMgr * This);
         
         DECLSPEC_XFGVIRT(ITfCategoryMgr, RegisterCategory)
         HRESULT ( STDMETHODCALLTYPE *RegisterCategory )( 
-            ITfCategoryMgr * This,
+            __RPC__in ITfCategoryMgr * This,
             /* [annotation][in] */ 
             _In_  REFCLSID rclsid,
             /* [annotation][in] */ 
@@ -12983,7 +13076,7 @@ EXTERN_C const IID IID_ITfCategoryMgr;
         
         DECLSPEC_XFGVIRT(ITfCategoryMgr, UnregisterCategory)
         HRESULT ( STDMETHODCALLTYPE *UnregisterCategory )( 
-            ITfCategoryMgr * This,
+            __RPC__in ITfCategoryMgr * This,
             /* [annotation][in] */ 
             _In_  REFCLSID rclsid,
             /* [annotation][in] */ 
@@ -12993,7 +13086,7 @@ EXTERN_C const IID IID_ITfCategoryMgr;
         
         DECLSPEC_XFGVIRT(ITfCategoryMgr, EnumCategoriesInItem)
         HRESULT ( STDMETHODCALLTYPE *EnumCategoriesInItem )( 
-            ITfCategoryMgr * This,
+            __RPC__in ITfCategoryMgr * This,
             /* [annotation][in] */ 
             _In_  REFGUID rguid,
             /* [annotation][out] */ 
@@ -13001,7 +13094,7 @@ EXTERN_C const IID IID_ITfCategoryMgr;
         
         DECLSPEC_XFGVIRT(ITfCategoryMgr, EnumItemsInCategory)
         HRESULT ( STDMETHODCALLTYPE *EnumItemsInCategory )( 
-            ITfCategoryMgr * This,
+            __RPC__in ITfCategoryMgr * This,
             /* [annotation][in] */ 
             _In_  REFGUID rcatid,
             /* [annotation][out] */ 
@@ -13009,7 +13102,7 @@ EXTERN_C const IID IID_ITfCategoryMgr;
         
         DECLSPEC_XFGVIRT(ITfCategoryMgr, FindClosestCategory)
         HRESULT ( STDMETHODCALLTYPE *FindClosestCategory )( 
-            ITfCategoryMgr * This,
+            __RPC__in ITfCategoryMgr * This,
             /* [annotation][in] */ 
             _In_  REFGUID rguid,
             /* [annotation][out] */ 
@@ -13021,7 +13114,7 @@ EXTERN_C const IID IID_ITfCategoryMgr;
         
         DECLSPEC_XFGVIRT(ITfCategoryMgr, RegisterGUIDDescription)
         HRESULT ( STDMETHODCALLTYPE *RegisterGUIDDescription )( 
-            ITfCategoryMgr * This,
+            __RPC__in ITfCategoryMgr * This,
             /* [annotation][in] */ 
             _In_  REFCLSID rclsid,
             /* [annotation][in] */ 
@@ -13033,7 +13126,7 @@ EXTERN_C const IID IID_ITfCategoryMgr;
         
         DECLSPEC_XFGVIRT(ITfCategoryMgr, UnregisterGUIDDescription)
         HRESULT ( STDMETHODCALLTYPE *UnregisterGUIDDescription )( 
-            ITfCategoryMgr * This,
+            __RPC__in ITfCategoryMgr * This,
             /* [annotation][in] */ 
             _In_  REFCLSID rclsid,
             /* [annotation][in] */ 
@@ -13041,7 +13134,7 @@ EXTERN_C const IID IID_ITfCategoryMgr;
         
         DECLSPEC_XFGVIRT(ITfCategoryMgr, GetGUIDDescription)
         HRESULT ( STDMETHODCALLTYPE *GetGUIDDescription )( 
-            ITfCategoryMgr * This,
+            __RPC__in ITfCategoryMgr * This,
             /* [annotation][in] */ 
             _In_  REFGUID rguid,
             /* [annotation][out] */ 
@@ -13049,7 +13142,7 @@ EXTERN_C const IID IID_ITfCategoryMgr;
         
         DECLSPEC_XFGVIRT(ITfCategoryMgr, RegisterGUIDDWORD)
         HRESULT ( STDMETHODCALLTYPE *RegisterGUIDDWORD )( 
-            ITfCategoryMgr * This,
+            __RPC__in ITfCategoryMgr * This,
             /* [annotation][in] */ 
             _In_  REFCLSID rclsid,
             /* [annotation][in] */ 
@@ -13059,7 +13152,7 @@ EXTERN_C const IID IID_ITfCategoryMgr;
         
         DECLSPEC_XFGVIRT(ITfCategoryMgr, UnregisterGUIDDWORD)
         HRESULT ( STDMETHODCALLTYPE *UnregisterGUIDDWORD )( 
-            ITfCategoryMgr * This,
+            __RPC__in ITfCategoryMgr * This,
             /* [annotation][in] */ 
             _In_  REFCLSID rclsid,
             /* [annotation][in] */ 
@@ -13067,7 +13160,7 @@ EXTERN_C const IID IID_ITfCategoryMgr;
         
         DECLSPEC_XFGVIRT(ITfCategoryMgr, GetGUIDDWORD)
         HRESULT ( STDMETHODCALLTYPE *GetGUIDDWORD )( 
-            ITfCategoryMgr * This,
+            __RPC__in ITfCategoryMgr * This,
             /* [annotation][in] */ 
             _In_  REFGUID rguid,
             /* [annotation][out] */ 
@@ -13075,7 +13168,7 @@ EXTERN_C const IID IID_ITfCategoryMgr;
         
         DECLSPEC_XFGVIRT(ITfCategoryMgr, RegisterGUID)
         HRESULT ( STDMETHODCALLTYPE *RegisterGUID )( 
-            ITfCategoryMgr * This,
+            __RPC__in ITfCategoryMgr * This,
             /* [annotation][in] */ 
             _In_  REFGUID rguid,
             /* [annotation][out] */ 
@@ -13083,7 +13176,7 @@ EXTERN_C const IID IID_ITfCategoryMgr;
         
         DECLSPEC_XFGVIRT(ITfCategoryMgr, GetGUID)
         HRESULT ( STDMETHODCALLTYPE *GetGUID )( 
-            ITfCategoryMgr * This,
+            __RPC__in ITfCategoryMgr * This,
             /* [annotation][in] */ 
             _In_  TfGuidAtom guidatom,
             /* [annotation][out] */ 
@@ -13091,7 +13184,7 @@ EXTERN_C const IID IID_ITfCategoryMgr;
         
         DECLSPEC_XFGVIRT(ITfCategoryMgr, IsEqualTfGuidAtom)
         HRESULT ( STDMETHODCALLTYPE *IsEqualTfGuidAtom )( 
-            ITfCategoryMgr * This,
+            __RPC__in ITfCategoryMgr * This,
             /* [annotation][in] */ 
             _In_  TfGuidAtom guidatom,
             /* [annotation][in] */ 
@@ -13457,7 +13550,7 @@ EXTERN_C const IID IID_ITfUIElementMgr;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfUIElementMgr * This,
+            __RPC__in ITfUIElementMgr * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -13465,15 +13558,15 @@ EXTERN_C const IID IID_ITfUIElementMgr;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfUIElementMgr * This);
+            __RPC__in ITfUIElementMgr * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfUIElementMgr * This);
+            __RPC__in ITfUIElementMgr * This);
         
         DECLSPEC_XFGVIRT(ITfUIElementMgr, BeginUIElement)
         HRESULT ( STDMETHODCALLTYPE *BeginUIElement )( 
-            ITfUIElementMgr * This,
+            __RPC__in ITfUIElementMgr * This,
             /* [annotation][in] */ 
             _In_  ITfUIElement *pElement,
             /* [annotation][out][in] */ 
@@ -13483,19 +13576,19 @@ EXTERN_C const IID IID_ITfUIElementMgr;
         
         DECLSPEC_XFGVIRT(ITfUIElementMgr, UpdateUIElement)
         HRESULT ( STDMETHODCALLTYPE *UpdateUIElement )( 
-            ITfUIElementMgr * This,
+            __RPC__in ITfUIElementMgr * This,
             /* [annotation][in] */ 
             _In_  DWORD dwUIElementId);
         
         DECLSPEC_XFGVIRT(ITfUIElementMgr, EndUIElement)
         HRESULT ( STDMETHODCALLTYPE *EndUIElement )( 
-            ITfUIElementMgr * This,
+            __RPC__in ITfUIElementMgr * This,
             /* [annotation][in] */ 
             _In_  DWORD dwUIElementId);
         
         DECLSPEC_XFGVIRT(ITfUIElementMgr, GetUIElement)
         HRESULT ( STDMETHODCALLTYPE *GetUIElement )( 
-            ITfUIElementMgr * This,
+            __RPC__in ITfUIElementMgr * This,
             /* [annotation][in] */ 
             _In_  DWORD dwUIELementId,
             /* [annotation][out] */ 
@@ -13503,7 +13596,7 @@ EXTERN_C const IID IID_ITfUIElementMgr;
         
         DECLSPEC_XFGVIRT(ITfUIElementMgr, EnumUIElements)
         HRESULT ( STDMETHODCALLTYPE *EnumUIElements )( 
-            ITfUIElementMgr * This,
+            __RPC__in ITfUIElementMgr * This,
             /* [annotation][out] */ 
             _Out_  IEnumTfUIElements **ppEnum);
         
@@ -13600,7 +13693,7 @@ EXTERN_C const IID IID_IEnumTfUIElements;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IEnumTfUIElements * This,
+            __RPC__in IEnumTfUIElements * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -13608,21 +13701,21 @@ EXTERN_C const IID IID_IEnumTfUIElements;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IEnumTfUIElements * This);
+            __RPC__in IEnumTfUIElements * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IEnumTfUIElements * This);
+            __RPC__in IEnumTfUIElements * This);
         
         DECLSPEC_XFGVIRT(IEnumTfUIElements, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
-            IEnumTfUIElements * This,
+            __RPC__in IEnumTfUIElements * This,
             /* [annotation][out] */ 
             _Out_  IEnumTfUIElements **ppEnum);
         
         DECLSPEC_XFGVIRT(IEnumTfUIElements, Next)
         HRESULT ( STDMETHODCALLTYPE *Next )( 
-            IEnumTfUIElements * This,
+            __RPC__in IEnumTfUIElements * This,
             /* [annotation][in] */ 
             _In_  ULONG ulCount,
             /* [annotation][length_is][size_is][out] */ 
@@ -13632,11 +13725,11 @@ EXTERN_C const IID IID_IEnumTfUIElements;
         
         DECLSPEC_XFGVIRT(IEnumTfUIElements, Reset)
         HRESULT ( STDMETHODCALLTYPE *Reset )( 
-            IEnumTfUIElements * This);
+            __RPC__in IEnumTfUIElements * This);
         
         DECLSPEC_XFGVIRT(IEnumTfUIElements, Skip)
         HRESULT ( STDMETHODCALLTYPE *Skip )( 
-            IEnumTfUIElements * This,
+            __RPC__in IEnumTfUIElements * This,
             /* [annotation][in] */ 
             _In_  ULONG ulCount);
         
@@ -13726,7 +13819,7 @@ EXTERN_C const IID IID_ITfUIElementSink;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfUIElementSink * This,
+            __RPC__in ITfUIElementSink * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -13734,15 +13827,15 @@ EXTERN_C const IID IID_ITfUIElementSink;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfUIElementSink * This);
+            __RPC__in ITfUIElementSink * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfUIElementSink * This);
+            __RPC__in ITfUIElementSink * This);
         
         DECLSPEC_XFGVIRT(ITfUIElementSink, BeginUIElement)
         HRESULT ( STDMETHODCALLTYPE *BeginUIElement )( 
-            ITfUIElementSink * This,
+            __RPC__in ITfUIElementSink * This,
             /* [annotation][in] */ 
             _In_  DWORD dwUIElementId,
             /* [annotation][out][in] */ 
@@ -13750,13 +13843,13 @@ EXTERN_C const IID IID_ITfUIElementSink;
         
         DECLSPEC_XFGVIRT(ITfUIElementSink, UpdateUIElement)
         HRESULT ( STDMETHODCALLTYPE *UpdateUIElement )( 
-            ITfUIElementSink * This,
+            __RPC__in ITfUIElementSink * This,
             /* [annotation][in] */ 
             _In_  DWORD dwUIElementId);
         
         DECLSPEC_XFGVIRT(ITfUIElementSink, EndUIElement)
         HRESULT ( STDMETHODCALLTYPE *EndUIElement )( 
-            ITfUIElementSink * This,
+            __RPC__in ITfUIElementSink * This,
             /* [annotation][in] */ 
             _In_  DWORD dwUIElementId);
         
@@ -13845,7 +13938,7 @@ EXTERN_C const IID IID_ITfUIElement;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfUIElement * This,
+            __RPC__in ITfUIElement * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -13853,33 +13946,33 @@ EXTERN_C const IID IID_ITfUIElement;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfUIElement * This);
+            __RPC__in ITfUIElement * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfUIElement * This);
+            __RPC__in ITfUIElement * This);
         
         DECLSPEC_XFGVIRT(ITfUIElement, GetDescription)
         HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
-            ITfUIElement * This,
+            __RPC__in ITfUIElement * This,
             /* [annotation][out] */ 
             _Out_  BSTR *pbstrDescription);
         
         DECLSPEC_XFGVIRT(ITfUIElement, GetGUID)
         HRESULT ( STDMETHODCALLTYPE *GetGUID )( 
-            ITfUIElement * This,
+            __RPC__in ITfUIElement * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguid);
         
         DECLSPEC_XFGVIRT(ITfUIElement, Show)
         HRESULT ( STDMETHODCALLTYPE *Show )( 
-            ITfUIElement * This,
+            __RPC__in ITfUIElement * This,
             /* [annotation][in] */ 
             _In_  BOOL bShow);
         
         DECLSPEC_XFGVIRT(ITfUIElement, IsShown)
         HRESULT ( STDMETHODCALLTYPE *IsShown )( 
-            ITfUIElement * This,
+            __RPC__in ITfUIElement * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbShow);
         
@@ -13995,7 +14088,7 @@ EXTERN_C const IID IID_ITfCandidateListUIElement;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfCandidateListUIElement * This,
+            __RPC__in ITfCandidateListUIElement * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -14003,63 +14096,63 @@ EXTERN_C const IID IID_ITfCandidateListUIElement;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfCandidateListUIElement * This);
+            __RPC__in ITfCandidateListUIElement * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfCandidateListUIElement * This);
+            __RPC__in ITfCandidateListUIElement * This);
         
         DECLSPEC_XFGVIRT(ITfUIElement, GetDescription)
         HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
-            ITfCandidateListUIElement * This,
+            __RPC__in ITfCandidateListUIElement * This,
             /* [annotation][out] */ 
             _Out_  BSTR *pbstrDescription);
         
         DECLSPEC_XFGVIRT(ITfUIElement, GetGUID)
         HRESULT ( STDMETHODCALLTYPE *GetGUID )( 
-            ITfCandidateListUIElement * This,
+            __RPC__in ITfCandidateListUIElement * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguid);
         
         DECLSPEC_XFGVIRT(ITfUIElement, Show)
         HRESULT ( STDMETHODCALLTYPE *Show )( 
-            ITfCandidateListUIElement * This,
+            __RPC__in ITfCandidateListUIElement * This,
             /* [annotation][in] */ 
             _In_  BOOL bShow);
         
         DECLSPEC_XFGVIRT(ITfUIElement, IsShown)
         HRESULT ( STDMETHODCALLTYPE *IsShown )( 
-            ITfCandidateListUIElement * This,
+            __RPC__in ITfCandidateListUIElement * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbShow);
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElement, GetUpdatedFlags)
         HRESULT ( STDMETHODCALLTYPE *GetUpdatedFlags )( 
-            ITfCandidateListUIElement * This,
+            __RPC__in ITfCandidateListUIElement * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwFlags);
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElement, GetDocumentMgr)
         HRESULT ( STDMETHODCALLTYPE *GetDocumentMgr )( 
-            ITfCandidateListUIElement * This,
+            __RPC__in ITfCandidateListUIElement * This,
             /* [annotation][out] */ 
             _Out_  ITfDocumentMgr **ppdim);
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElement, GetCount)
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
-            ITfCandidateListUIElement * This,
+            __RPC__in ITfCandidateListUIElement * This,
             /* [annotation][out] */ 
             _Out_  UINT *puCount);
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElement, GetSelection)
         HRESULT ( STDMETHODCALLTYPE *GetSelection )( 
-            ITfCandidateListUIElement * This,
+            __RPC__in ITfCandidateListUIElement * This,
             /* [annotation][out] */ 
             _Out_  UINT *puIndex);
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElement, GetString)
         HRESULT ( STDMETHODCALLTYPE *GetString )( 
-            ITfCandidateListUIElement * This,
+            __RPC__in ITfCandidateListUIElement * This,
             /* [annotation][in] */ 
             _In_  UINT uIndex,
             /* [annotation][out] */ 
@@ -14067,7 +14160,7 @@ EXTERN_C const IID IID_ITfCandidateListUIElement;
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElement, GetPageIndex)
         HRESULT ( STDMETHODCALLTYPE *GetPageIndex )( 
-            ITfCandidateListUIElement * This,
+            __RPC__in ITfCandidateListUIElement * This,
             /* [annotation][length_is][size_is][out] */ 
             _Out_writes_to_(uSize,*puPageCnt)  UINT *pIndex,
             /* [annotation][in] */ 
@@ -14077,7 +14170,7 @@ EXTERN_C const IID IID_ITfCandidateListUIElement;
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElement, SetPageIndex)
         HRESULT ( STDMETHODCALLTYPE *SetPageIndex )( 
-            ITfCandidateListUIElement * This,
+            __RPC__in ITfCandidateListUIElement * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(uPageCnt)  UINT *pIndex,
             /* [annotation][in] */ 
@@ -14085,7 +14178,7 @@ EXTERN_C const IID IID_ITfCandidateListUIElement;
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElement, GetCurrentPage)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPage )( 
-            ITfCandidateListUIElement * This,
+            __RPC__in ITfCandidateListUIElement * This,
             /* [annotation][out] */ 
             _Out_  UINT *puPage);
         
@@ -14194,7 +14287,7 @@ EXTERN_C const IID IID_ITfCandidateListUIElementBehavior;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfCandidateListUIElementBehavior * This,
+            __RPC__in ITfCandidateListUIElementBehavior * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -14202,63 +14295,63 @@ EXTERN_C const IID IID_ITfCandidateListUIElementBehavior;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfCandidateListUIElementBehavior * This);
+            __RPC__in ITfCandidateListUIElementBehavior * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfCandidateListUIElementBehavior * This);
+            __RPC__in ITfCandidateListUIElementBehavior * This);
         
         DECLSPEC_XFGVIRT(ITfUIElement, GetDescription)
         HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
-            ITfCandidateListUIElementBehavior * This,
+            __RPC__in ITfCandidateListUIElementBehavior * This,
             /* [annotation][out] */ 
             _Out_  BSTR *pbstrDescription);
         
         DECLSPEC_XFGVIRT(ITfUIElement, GetGUID)
         HRESULT ( STDMETHODCALLTYPE *GetGUID )( 
-            ITfCandidateListUIElementBehavior * This,
+            __RPC__in ITfCandidateListUIElementBehavior * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguid);
         
         DECLSPEC_XFGVIRT(ITfUIElement, Show)
         HRESULT ( STDMETHODCALLTYPE *Show )( 
-            ITfCandidateListUIElementBehavior * This,
+            __RPC__in ITfCandidateListUIElementBehavior * This,
             /* [annotation][in] */ 
             _In_  BOOL bShow);
         
         DECLSPEC_XFGVIRT(ITfUIElement, IsShown)
         HRESULT ( STDMETHODCALLTYPE *IsShown )( 
-            ITfCandidateListUIElementBehavior * This,
+            __RPC__in ITfCandidateListUIElementBehavior * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbShow);
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElement, GetUpdatedFlags)
         HRESULT ( STDMETHODCALLTYPE *GetUpdatedFlags )( 
-            ITfCandidateListUIElementBehavior * This,
+            __RPC__in ITfCandidateListUIElementBehavior * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwFlags);
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElement, GetDocumentMgr)
         HRESULT ( STDMETHODCALLTYPE *GetDocumentMgr )( 
-            ITfCandidateListUIElementBehavior * This,
+            __RPC__in ITfCandidateListUIElementBehavior * This,
             /* [annotation][out] */ 
             _Out_  ITfDocumentMgr **ppdim);
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElement, GetCount)
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
-            ITfCandidateListUIElementBehavior * This,
+            __RPC__in ITfCandidateListUIElementBehavior * This,
             /* [annotation][out] */ 
             _Out_  UINT *puCount);
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElement, GetSelection)
         HRESULT ( STDMETHODCALLTYPE *GetSelection )( 
-            ITfCandidateListUIElementBehavior * This,
+            __RPC__in ITfCandidateListUIElementBehavior * This,
             /* [annotation][out] */ 
             _Out_  UINT *puIndex);
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElement, GetString)
         HRESULT ( STDMETHODCALLTYPE *GetString )( 
-            ITfCandidateListUIElementBehavior * This,
+            __RPC__in ITfCandidateListUIElementBehavior * This,
             /* [annotation][in] */ 
             _In_  UINT uIndex,
             /* [annotation][out] */ 
@@ -14266,7 +14359,7 @@ EXTERN_C const IID IID_ITfCandidateListUIElementBehavior;
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElement, GetPageIndex)
         HRESULT ( STDMETHODCALLTYPE *GetPageIndex )( 
-            ITfCandidateListUIElementBehavior * This,
+            __RPC__in ITfCandidateListUIElementBehavior * This,
             /* [annotation][length_is][size_is][out] */ 
             _Out_writes_to_(uSize,*puPageCnt)  UINT *pIndex,
             /* [annotation][in] */ 
@@ -14276,7 +14369,7 @@ EXTERN_C const IID IID_ITfCandidateListUIElementBehavior;
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElement, SetPageIndex)
         HRESULT ( STDMETHODCALLTYPE *SetPageIndex )( 
-            ITfCandidateListUIElementBehavior * This,
+            __RPC__in ITfCandidateListUIElementBehavior * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(uPageCnt)  UINT *pIndex,
             /* [annotation][in] */ 
@@ -14284,23 +14377,23 @@ EXTERN_C const IID IID_ITfCandidateListUIElementBehavior;
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElement, GetCurrentPage)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentPage )( 
-            ITfCandidateListUIElementBehavior * This,
+            __RPC__in ITfCandidateListUIElementBehavior * This,
             /* [annotation][out] */ 
             _Out_  UINT *puPage);
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElementBehavior, SetSelection)
         HRESULT ( STDMETHODCALLTYPE *SetSelection )( 
-            ITfCandidateListUIElementBehavior * This,
+            __RPC__in ITfCandidateListUIElementBehavior * This,
             /* [annotation][in] */ 
             _In_  UINT nIndex);
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElementBehavior, Finalize)
         HRESULT ( STDMETHODCALLTYPE *Finalize )( 
-            ITfCandidateListUIElementBehavior * This);
+            __RPC__in ITfCandidateListUIElementBehavior * This);
         
         DECLSPEC_XFGVIRT(ITfCandidateListUIElementBehavior, Abort)
         HRESULT ( STDMETHODCALLTYPE *Abort )( 
-            ITfCandidateListUIElementBehavior * This);
+            __RPC__in ITfCandidateListUIElementBehavior * This);
         
         END_INTERFACE
     } ITfCandidateListUIElementBehaviorVtbl;
@@ -14433,7 +14526,7 @@ EXTERN_C const IID IID_ITfReadingInformationUIElement;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfReadingInformationUIElement * This,
+            __RPC__in ITfReadingInformationUIElement * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -14441,69 +14534,69 @@ EXTERN_C const IID IID_ITfReadingInformationUIElement;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfReadingInformationUIElement * This);
+            __RPC__in ITfReadingInformationUIElement * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfReadingInformationUIElement * This);
+            __RPC__in ITfReadingInformationUIElement * This);
         
         DECLSPEC_XFGVIRT(ITfUIElement, GetDescription)
         HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
-            ITfReadingInformationUIElement * This,
+            __RPC__in ITfReadingInformationUIElement * This,
             /* [annotation][out] */ 
             _Out_  BSTR *pbstrDescription);
         
         DECLSPEC_XFGVIRT(ITfUIElement, GetGUID)
         HRESULT ( STDMETHODCALLTYPE *GetGUID )( 
-            ITfReadingInformationUIElement * This,
+            __RPC__in ITfReadingInformationUIElement * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguid);
         
         DECLSPEC_XFGVIRT(ITfUIElement, Show)
         HRESULT ( STDMETHODCALLTYPE *Show )( 
-            ITfReadingInformationUIElement * This,
+            __RPC__in ITfReadingInformationUIElement * This,
             /* [annotation][in] */ 
             _In_  BOOL bShow);
         
         DECLSPEC_XFGVIRT(ITfUIElement, IsShown)
         HRESULT ( STDMETHODCALLTYPE *IsShown )( 
-            ITfReadingInformationUIElement * This,
+            __RPC__in ITfReadingInformationUIElement * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbShow);
         
         DECLSPEC_XFGVIRT(ITfReadingInformationUIElement, GetUpdatedFlags)
         HRESULT ( STDMETHODCALLTYPE *GetUpdatedFlags )( 
-            ITfReadingInformationUIElement * This,
+            __RPC__in ITfReadingInformationUIElement * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwFlags);
         
         DECLSPEC_XFGVIRT(ITfReadingInformationUIElement, GetContext)
         HRESULT ( STDMETHODCALLTYPE *GetContext )( 
-            ITfReadingInformationUIElement * This,
+            __RPC__in ITfReadingInformationUIElement * This,
             /* [annotation][out] */ 
             _Out_  ITfContext **ppic);
         
         DECLSPEC_XFGVIRT(ITfReadingInformationUIElement, GetString)
         HRESULT ( STDMETHODCALLTYPE *GetString )( 
-            ITfReadingInformationUIElement * This,
+            __RPC__in ITfReadingInformationUIElement * This,
             /* [annotation][out] */ 
             _Out_  BSTR *pstr);
         
         DECLSPEC_XFGVIRT(ITfReadingInformationUIElement, GetMaxReadingStringLength)
         HRESULT ( STDMETHODCALLTYPE *GetMaxReadingStringLength )( 
-            ITfReadingInformationUIElement * This,
+            __RPC__in ITfReadingInformationUIElement * This,
             /* [annotation][out] */ 
             _Out_  UINT *pcchMax);
         
         DECLSPEC_XFGVIRT(ITfReadingInformationUIElement, GetErrorIndex)
         HRESULT ( STDMETHODCALLTYPE *GetErrorIndex )( 
-            ITfReadingInformationUIElement * This,
+            __RPC__in ITfReadingInformationUIElement * This,
             /* [annotation][out] */ 
             _Out_  UINT *pErrorIndex);
         
         DECLSPEC_XFGVIRT(ITfReadingInformationUIElement, IsVerticalOrderPreferred)
         HRESULT ( STDMETHODCALLTYPE *IsVerticalOrderPreferred )( 
-            ITfReadingInformationUIElement * This,
+            __RPC__in ITfReadingInformationUIElement * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfVertical);
         
@@ -14614,7 +14707,7 @@ EXTERN_C const IID IID_ITfTransitoryExtensionUIElement;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfTransitoryExtensionUIElement * This,
+            __RPC__in ITfTransitoryExtensionUIElement * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -14622,39 +14715,39 @@ EXTERN_C const IID IID_ITfTransitoryExtensionUIElement;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfTransitoryExtensionUIElement * This);
+            __RPC__in ITfTransitoryExtensionUIElement * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfTransitoryExtensionUIElement * This);
+            __RPC__in ITfTransitoryExtensionUIElement * This);
         
         DECLSPEC_XFGVIRT(ITfUIElement, GetDescription)
         HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
-            ITfTransitoryExtensionUIElement * This,
+            __RPC__in ITfTransitoryExtensionUIElement * This,
             /* [annotation][out] */ 
             _Out_  BSTR *pbstrDescription);
         
         DECLSPEC_XFGVIRT(ITfUIElement, GetGUID)
         HRESULT ( STDMETHODCALLTYPE *GetGUID )( 
-            ITfTransitoryExtensionUIElement * This,
+            __RPC__in ITfTransitoryExtensionUIElement * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguid);
         
         DECLSPEC_XFGVIRT(ITfUIElement, Show)
         HRESULT ( STDMETHODCALLTYPE *Show )( 
-            ITfTransitoryExtensionUIElement * This,
+            __RPC__in ITfTransitoryExtensionUIElement * This,
             /* [annotation][in] */ 
             _In_  BOOL bShow);
         
         DECLSPEC_XFGVIRT(ITfUIElement, IsShown)
         HRESULT ( STDMETHODCALLTYPE *IsShown )( 
-            ITfTransitoryExtensionUIElement * This,
+            __RPC__in ITfTransitoryExtensionUIElement * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbShow);
         
         DECLSPEC_XFGVIRT(ITfTransitoryExtensionUIElement, GetDocumentMgr)
         HRESULT ( STDMETHODCALLTYPE *GetDocumentMgr )( 
-            ITfTransitoryExtensionUIElement * This,
+            __RPC__in ITfTransitoryExtensionUIElement * This,
             /* [annotation][out] */ 
             _Out_  ITfDocumentMgr **ppdim);
         
@@ -14746,7 +14839,7 @@ EXTERN_C const IID IID_ITfTransitoryExtensionSink;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfTransitoryExtensionSink * This,
+            __RPC__in ITfTransitoryExtensionSink * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -14754,15 +14847,15 @@ EXTERN_C const IID IID_ITfTransitoryExtensionSink;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfTransitoryExtensionSink * This);
+            __RPC__in ITfTransitoryExtensionSink * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfTransitoryExtensionSink * This);
+            __RPC__in ITfTransitoryExtensionSink * This);
         
         DECLSPEC_XFGVIRT(ITfTransitoryExtensionSink, OnTransitoryExtensionUpdated)
         HRESULT ( STDMETHODCALLTYPE *OnTransitoryExtensionUpdated )( 
-            ITfTransitoryExtensionSink * This,
+            __RPC__in ITfTransitoryExtensionSink * This,
             /* [annotation][in] */ 
             _In_  ITfContext *pic,
             /* [annotation][in] */ 
@@ -14841,7 +14934,7 @@ EXTERN_C const IID IID_ITfToolTipUIElement;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITfToolTipUIElement * This,
+            __RPC__in ITfToolTipUIElement * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -14849,39 +14942,39 @@ EXTERN_C const IID IID_ITfToolTipUIElement;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITfToolTipUIElement * This);
+            __RPC__in ITfToolTipUIElement * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITfToolTipUIElement * This);
+            __RPC__in ITfToolTipUIElement * This);
         
         DECLSPEC_XFGVIRT(ITfUIElement, GetDescription)
         HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
-            ITfToolTipUIElement * This,
+            __RPC__in ITfToolTipUIElement * This,
             /* [annotation][out] */ 
             _Out_  BSTR *pbstrDescription);
         
         DECLSPEC_XFGVIRT(ITfUIElement, GetGUID)
         HRESULT ( STDMETHODCALLTYPE *GetGUID )( 
-            ITfToolTipUIElement * This,
+            __RPC__in ITfToolTipUIElement * This,
             /* [annotation][out] */ 
             _Out_  GUID *pguid);
         
         DECLSPEC_XFGVIRT(ITfUIElement, Show)
         HRESULT ( STDMETHODCALLTYPE *Show )( 
-            ITfToolTipUIElement * This,
+            __RPC__in ITfToolTipUIElement * This,
             /* [annotation][in] */ 
             _In_  BOOL bShow);
         
         DECLSPEC_XFGVIRT(ITfUIElement, IsShown)
         HRESULT ( STDMETHODCALLTYPE *IsShown )( 
-            ITfToolTipUIElement * This,
+            __RPC__in ITfToolTipUIElement * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbShow);
         
         DECLSPEC_XFGVIRT(ITfToolTipUIElement, GetString)
         HRESULT ( STDMETHODCALLTYPE *GetString )( 
-            ITfToolTipUIElement * This,
+            __RPC__in ITfToolTipUIElement * This,
             /* [annotation][out] */ 
             _Out_  BSTR *pstr);
         

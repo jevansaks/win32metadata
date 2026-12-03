@@ -430,6 +430,30 @@ extern "C"{
 /* [local] */ 
 
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IEnumWbemClassObject;
+struct _Win32_SupportedOS_WindowsVista_ IMofCompiler;
+struct _Win32_SupportedOS_WindowsVista_ IUnsecuredApartment;
+struct _Win32_SupportedOS_WindowsVista_ IWbemBackupRestore;
+struct _Win32_SupportedOS_WindowsVista_ IWbemBackupRestoreEx;
+struct _Win32_SupportedOS_WindowsVista_ IWbemCallResult;
+struct _Win32_SupportedOS_WindowsVista_ IWbemClassObject;
+struct _Win32_SupportedOS_WindowsVista_ IWbemConfigureRefresher;
+struct _Win32_SupportedOS_WindowsVista_ IWbemContext;
+struct _Win32_SupportedOS_WindowsVista_ IWbemHiPerfEnum;
+struct _Win32_SupportedOS_WindowsVista_ IWbemLocator;
+struct _Win32_SupportedOS_WindowsVista_ IWbemObjectAccess;
+struct _Win32_SupportedOS_WindowsVista_ IWbemObjectSink;
+struct _Win32_SupportedOS_WindowsVista_ IWbemObjectSinkEx;
+struct _Win32_SupportedOS_WindowsVista_ IWbemObjectTextSrc;
+struct _Win32_SupportedOS_WindowsVista_ IWbemQualifierSet;
+struct _Win32_SupportedOS_WindowsVista_ IWbemRefresher;
+struct _Win32_SupportedOS_WindowsVista_ IWbemServices;
+struct _Win32_SupportedOS_WindowsVista_ IWbemShutdown;
+struct _Win32_SupportedOS_WindowsVista_ IWbemStatusCodeText;
+struct _Win32_SupportedOS_Server2008_ IWbemUnsecuredApartment;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Desktop Family or WinMgmt Package
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_PKG_WINMGMT)

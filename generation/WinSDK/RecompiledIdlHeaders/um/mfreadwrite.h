@@ -129,6 +129,17 @@ extern "C"{
 /* interface __MIDL_itf_mfreadwrite_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IMFReadWriteClassFactory;
+struct _Win32_SupportedOS_Windows7_ IMFSinkWriter;
+struct _Win32_SupportedOS_Windows7_ IMFSinkWriterCallback;
+struct _Win32_SupportedOS_Windows81_ IMFSinkWriterEncoderConfig;
+struct _Win32_SupportedOS_Windows8_ IMFSinkWriterEx;
+struct _Win32_SupportedOS_Windows7_ IMFSourceReader;
+struct _Win32_SupportedOS_Windows7_ IMFSourceReaderCallback;
+struct _Win32_SupportedOS_Windows8_ IMFSourceReaderEx;
+#endif
 #include <winapifamily.h>
 #if (WINVER >= _WIN32_WINNT_WIN7) 
 #pragma region Application or Games Family

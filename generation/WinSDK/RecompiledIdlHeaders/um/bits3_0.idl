@@ -1,4 +1,16 @@
 cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IBackgroundCopyCallback2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IBackgroundCopyFile3;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IBackgroundCopyJob4;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IBitsPeer;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IBitsPeerCacheAdministration;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IBitsPeerCacheRecord;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumBitsPeerCacheRecords;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumBitsPeers;")
+cpp_quote("#endif")
+
+cpp_quote("#include <win32metadata_annotations.h>")
 #include <win32metadata_annotations.h>
 
 /*++

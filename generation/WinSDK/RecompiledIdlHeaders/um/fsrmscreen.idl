@@ -1,3 +1,17 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileGroup;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileGroupImported;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileGroupManager;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileScreen;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileScreenBase;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileScreenException;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileScreenManager;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileScreenTemplate;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileScreenTemplateImported;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmFileScreenTemplateManager;")
+cpp_quote("#endif")
+
 //////////////////////////////////////
 //        Imports
 //

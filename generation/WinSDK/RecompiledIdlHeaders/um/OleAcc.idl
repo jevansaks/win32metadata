@@ -1,3 +1,13 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAccessible;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAccessibleHandler;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IAccessibleWindowlessSite;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAccIdentity;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAccPropServer;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAccPropServices;")
+cpp_quote("#endif")
+
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows

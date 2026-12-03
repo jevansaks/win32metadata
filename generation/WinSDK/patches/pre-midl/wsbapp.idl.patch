@@ -1,0 +1,16 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wsbapp.idl b/generation/WinSDK/RecompiledIdlHeaders/um/wsbapp.idl
+index eea2ea69..b6e0b997 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/wsbapp.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/wsbapp.idl
+@@ -1,3 +1,10 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IWsbApplicationAsync;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IWsbApplicationBackupSupport;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IWsbApplicationRestoreSupport;")
++cpp_quote("#endif")
++
+ /*++
+ 
+ Copyright (C) 2004 Microsoft Corporation

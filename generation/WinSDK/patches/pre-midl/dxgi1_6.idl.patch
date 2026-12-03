@@ -1,8 +1,16 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/dxgi1_6.idl b/generation/WinSDK/RecompiledIdlHeaders/shared/dxgi1_6.idl
+index 97ad75b7..39c81414 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/shared/dxgi1_6.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/shared/dxgi1_6.idl
-@@ -1,5 +1,7 @@
+@@ -1,5 +1,14 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_17134_ IDXGIFactory6;")
++cpp_quote("struct _Win32_SupportedOS_17763_ IDXGIFactory7;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IDXGIOutput6;")
++cpp_quote("#endif")
++
  // Copyright (c) Microsoft Corporation.  All Rights Reserved
  cpp_quote("// Copyright (c) Microsoft Corporation.  All Rights Reserved")
 +cpp_quote("#include <win32metadata_annotations.h>")
@@ -10,7 +18,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/dxgi1_6.idl b/generat
  
  import "dxgi1_5.idl";
  
-@@ -56,7 +58,7 @@
+@@ -56,7 +65,7 @@ typedef struct DXGI_ADAPTER_DESC3
  interface IDXGIAdapter4 :
      IDXGIAdapter3
  {
@@ -19,7 +27,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/dxgi1_6.idl b/generat
  };
  
  //--------------------------------------------------------------------------------------------------------
-@@ -121,9 +123,10 @@
+@@ -121,9 +130,10 @@ cpp_quote("DEFINE_ENUM_FLAG_OPERATORS( DXGI_HARDWARE_COMPOSITION_SUPPORT_FLAGS )
  interface IDXGIOutput6 :
      IDXGIOutput5
  {

@@ -66,6 +66,10 @@ extern "C"{
 /* interface __MIDL_itf_dcompanimation_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IDCompositionAnimation;
+#endif
 //---------------------------------------------------------------------------
 // Copyright (c) Microsoft Corporation.  All rights reserved.
 //
@@ -131,7 +135,7 @@ EXTERN_C const IID IID_IDCompositionAnimation;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDCompositionAnimation * This,
+            __RPC__in IDCompositionAnimation * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -139,24 +143,24 @@ EXTERN_C const IID IID_IDCompositionAnimation;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDCompositionAnimation * This);
+            __RPC__in IDCompositionAnimation * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDCompositionAnimation * This);
+            __RPC__in IDCompositionAnimation * This);
         
         DECLSPEC_XFGVIRT(IDCompositionAnimation, Reset)
         HRESULT ( STDMETHODCALLTYPE *Reset )( 
-            IDCompositionAnimation * This);
+            __RPC__in IDCompositionAnimation * This);
         
         DECLSPEC_XFGVIRT(IDCompositionAnimation, SetAbsoluteBeginTime)
         HRESULT ( STDMETHODCALLTYPE *SetAbsoluteBeginTime )( 
-            IDCompositionAnimation * This,
+            __RPC__in IDCompositionAnimation * This,
             LARGE_INTEGER beginTime);
         
         DECLSPEC_XFGVIRT(IDCompositionAnimation, AddCubic)
         HRESULT ( STDMETHODCALLTYPE *AddCubic )( 
-            IDCompositionAnimation * This,
+            __RPC__in IDCompositionAnimation * This,
             double beginOffset,
             float constantCoefficient,
             float linearCoefficient,
@@ -165,7 +169,7 @@ EXTERN_C const IID IID_IDCompositionAnimation;
         
         DECLSPEC_XFGVIRT(IDCompositionAnimation, AddSinusoidal)
         HRESULT ( STDMETHODCALLTYPE *AddSinusoidal )( 
-            IDCompositionAnimation * This,
+            __RPC__in IDCompositionAnimation * This,
             double beginOffset,
             float bias,
             float amplitude,
@@ -174,13 +178,13 @@ EXTERN_C const IID IID_IDCompositionAnimation;
         
         DECLSPEC_XFGVIRT(IDCompositionAnimation, AddRepeat)
         HRESULT ( STDMETHODCALLTYPE *AddRepeat )( 
-            IDCompositionAnimation * This,
+            __RPC__in IDCompositionAnimation * This,
             double beginOffset,
             double durationToRepeat);
         
         DECLSPEC_XFGVIRT(IDCompositionAnimation, End)
         HRESULT ( STDMETHODCALLTYPE *End )( 
-            IDCompositionAnimation * This,
+            __RPC__in IDCompositionAnimation * This,
             double endOffset,
             float endValue);
         

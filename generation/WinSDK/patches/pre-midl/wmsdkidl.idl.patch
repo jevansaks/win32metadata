@@ -1,9 +1,31 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wmsdkidl.idl b/generation/WinSDK/RecompiledIdlHeaders/um/wmsdkidl.idl
-index eb0664bf..3cc5d60f 100644
+index eb0664bf..0036fdfd 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/wmsdkidl.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/wmsdkidl.idl
-@@ -5470,7 +5470,7 @@ interface IWMReaderAccelerator : IUnknown
+@@ -1,3 +1,21 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IWMBackupRestoreProps;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDeviceRegistration;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IWMDRMEditor;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDRMMessageParser;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IWMDRMReader;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDRMReader2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDRMReader3;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDRMTranscryptor;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IWMDRMWriter;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDRMWriter2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDRMWriter3;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IWMLicenseBackup;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IWMLicenseRestore;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMProximityDetection;")
++cpp_quote("#endif")
++
+ //*@@@+++@@@@******************************************************************
+ //
+ // Microsoft Windows Media
+@@ -5470,7 +5488,7 @@ interface IWMReaderAccelerator : IUnknown
  {
      HRESULT GetCodecInterface( [in]             DWORD  dwOutputNum,
                                 [in]             REFIID riid,

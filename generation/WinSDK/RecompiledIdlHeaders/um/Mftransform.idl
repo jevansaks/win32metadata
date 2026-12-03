@@ -1,3 +1,10 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_15063_ IMFDeviceTransform;")
+cpp_quote("struct _Win32_SupportedOS_17134_ IMFDeviceTransformCallback;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFTransform;")
+cpp_quote("#endif")
+
 cpp_quote("#include <winapifamily.h>")
 
 #pragma region Desktop or Games Family

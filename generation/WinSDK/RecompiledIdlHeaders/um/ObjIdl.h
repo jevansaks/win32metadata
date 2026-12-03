@@ -800,6 +800,42 @@ extern "C"{
 /* interface __MIDL_itf_objidl_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IAdviseSink;
+struct _Win32_SupportedOS_Windows2000_ IAdviseSink2;
+struct _Win32_SupportedOS_Windows8_ IApartmentShutdown;
+struct _Win32_SupportedOS_Windows2000_ IBindCtx;
+struct _Win32_SupportedOS_Windows2000_ IBlockingLock;
+struct _Win32_SupportedOS_Windows2000_ IClassActivator;
+struct _Win32_SupportedOS_Windows2000_ IDataAdviseHolder;
+struct _Win32_SupportedOS_Windows2000_ IDataObject;
+struct _Win32_SupportedOS_Windows2000_ IDirectWriterLock;
+struct _Win32_SupportedOS_Windows2000_ IEnumFORMATETC;
+struct _Win32_SupportedOS_Windows2000_ IEnumMoniker;
+struct _Win32_SupportedOS_Windows2000_ IEnumSTATDATA;
+struct _Win32_SupportedOS_Windows2000_ IEnumSTATSTG;
+struct _Win32_SupportedOS_Windows2000_ IFillLockBytes;
+struct _Win32_SupportedOS_Windows2000_ IForegroundTransfer;
+struct _Win32_SupportedOS_WindowsXP_ IInitializeSpy;
+struct _Win32_SupportedOS_Windows2000_ ILayoutStorage;
+struct _Win32_SupportedOS_Windows2000_ ILockBytes;
+struct _Win32_SupportedOS_Windows2000_ IMallocSpy;
+struct _Win32_SupportedOS_Windows2000_ IMessageFilter;
+struct _Win32_SupportedOS_Windows2000_ IMoniker;
+struct _Win32_SupportedOS_Windows2000_ IPersist;
+struct _Win32_SupportedOS_Windows2000_ IPersistFile;
+struct _Win32_SupportedOS_Windows2000_ IPersistStorage;
+struct _Win32_SupportedOS_Windows2000_ IPersistStream;
+struct _Win32_SupportedOS_Windows2000_ IProcessLock;
+struct _Win32_SupportedOS_Windows2000_ IProgressNotify;
+struct _Win32_SupportedOS_Windows2000_ IRootStorage;
+struct _Win32_SupportedOS_Windows2000_ IROTData;
+struct _Win32_SupportedOS_Windows2000_ IRunnableObject;
+struct _Win32_SupportedOS_Windows2000_ IRunningObjectTable;
+struct _Win32_SupportedOS_Windows2000_ IStorage;
+struct _Win32_SupportedOS_Windows2000_ ISurrogateService;
+#endif
 #include <winapifamily.h>
 #include <win32metadata_annotations.h>
 //+-------------------------------------------------------------------------
@@ -833,6 +869,41 @@ extern "C"{
 #endif
 #if ( _MSC_VER >= 1020 )
 #pragma once
+#endif
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IAgileObject;
+struct _Win32_SupportedOS_Windows81_ IAgileReference;
+struct _Win32_SupportedOS_Windows2000_ ICallFactory;
+struct _Win32_SupportedOS_Windows2000_ ICancelMethodCalls;
+struct _Win32_SupportedOS_Windows2000_ IClientSecurity;
+struct _Win32_SupportedOS_Windows2000_ IComThreadingInfo;
+struct _Win32_SupportedOS_Windows2000_ IContext;
+struct _Win32_SupportedOS_Windows2000_ IEnumContextProps;
+struct _Win32_SupportedOS_Windows2000_ IEnumString;
+struct _Win32_SupportedOS_Windows2000_ IEnumUnknown;
+struct _Win32_SupportedOS_Windows2000_ IExternalConnection;
+struct _Win32_SupportedOS_Windows8_ IFastRundown;
+struct _Win32_SupportedOS_Windows2000_ IGlobalInterfaceTable;
+struct _Win32_SupportedOS_WindowsVista_ IGlobalOptions;
+struct _Win32_SupportedOS_Windows2000_ IInternalUnknown;
+struct _Win32_SupportedOS_Windows2000_ IMarshal;
+struct _Win32_SupportedOS_Windows8_ IMarshalingStream;
+struct _Win32_SupportedOS_Windows2000_ IMultiQI;
+struct _Win32_SupportedOS_Windows8_ INoMarshal;
+struct _Win32_SupportedOS_Windows2000_ IProcessInitControl;
+struct _Win32_SupportedOS_Windows2000_ IPSFactoryBuffer;
+struct _Win32_SupportedOS_Windows2000_ IRpcChannelBuffer;
+struct _Win32_SupportedOS_Windows2000_ IRpcOptions;
+struct _Win32_SupportedOS_Windows2000_ IRpcProxyBuffer;
+struct _Win32_SupportedOS_Windows2000_ IRpcStubBuffer;
+struct _Win32_SupportedOS_Windows2000_ IServerSecurity;
+struct _Win32_SupportedOS_Windows2000_ IStdMarshalInfo;
+struct _Win32_SupportedOS_Windows2000_ ISurrogate;
+struct _Win32_SupportedOS_Windows2000_ ISynchronize;
+struct _Win32_SupportedOS_Windows2000_ ISynchronizeContainer;
+struct _Win32_SupportedOS_Windows2000_ ISynchronizeEvent;
+struct _Win32_SupportedOS_Windows2000_ ISynchronizeHandle;
 #endif
 #include <winapifamily.h>
 #include <win32metadata_annotations.h>

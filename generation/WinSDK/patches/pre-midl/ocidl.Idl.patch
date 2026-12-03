@@ -1,14 +1,53 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ocidl.Idl b/generation/WinSDK/RecompiledIdlHeaders/um/ocidl.Idl
+index 81102394..c2312621 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/ocidl.Idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/ocidl.Idl
-@@ -1,3 +1,5 @@
+@@ -1,3 +1,43 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAdviseSinkEx;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IClassFactory2;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IConnectionPoint;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IConnectionPointContainer;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumConnectionPoints;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumConnections;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumOleUndoUnits;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IFont;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IFontDisp;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IObjectWithSite;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleControl;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleControlSite;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleInPlaceObjectWindowless;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleInPlaceSiteEx;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleInPlaceSiteWindowless;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleParentUndoUnit;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleUndoManager;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleUndoUnit;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPerPropertyBrowsing;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPersistStreamInit;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPicture;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPictureDisp;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPointerInactive;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPropertyNotifySink;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPropertyPage;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPropertyPage2;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPropertyPageSite;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IProvideClassInfo;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IProvideClassInfo2;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IProvideMultipleClassInfo;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IQuickActivate;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ISimpleFrameSite;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ISpecifyPropertyPages;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IViewObjectEx;")
++cpp_quote("#endif")
++
 +#include <win32metadata_annotations.h>
 +cpp_quote("#include <win32metadata_annotations.h>")
  cpp_quote("#include <winapifamily.h>")
  
  //+---------------------------------------------------------------------------
-@@ -230,6 +232,7 @@ interface IEnumConnections : IUnknown
+@@ -230,6 +270,7 @@ interface IEnumConnections : IUnknown
                  [out] IEnumConnections ** ppEnum
              );
  }
@@ -16,7 +55,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ocidl.Idl b/generation/Wi
  
  
  [
-@@ -305,6 +308,7 @@ interface IEnumConnectionPoints : IUnknown
+@@ -305,6 +346,7 @@ interface IEnumConnectionPoints : IUnknown
                  [out] IEnumConnectionPoints ** ppEnum
              );
  }
@@ -24,7 +63,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ocidl.Idl b/generation/Wi
  
  
  [
-@@ -369,7 +373,7 @@ interface IClassFactory2 : IClassFactory
+@@ -369,7 +411,7 @@ interface IClassFactory2 : IClassFactory
                  [in, annotation("_Reserved_")] IUnknown * pUnkReserved,
                  [in, annotation("__RPC__in")] REFIID riid,
                  [in, annotation("__RPC__in")] BSTR bstrKey,
@@ -33,7 +72,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ocidl.Idl b/generation/Wi
              );
  
      [call_as(CreateInstanceLic)]
-@@ -548,6 +552,7 @@ interface IOleControlSite : IUnknown
+@@ -548,6 +590,7 @@ interface IOleControlSite : IUnknown
                  void
              );
  }
@@ -41,7 +80,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ocidl.Idl b/generation/Wi
  
  
  [
-@@ -668,6 +673,7 @@ interface IPropertyPageSite : IUnknown
+@@ -668,6 +711,7 @@ interface IPropertyPageSite : IUnknown
                  [in] MSG * pMsg
              );
  }
@@ -49,7 +88,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ocidl.Idl b/generation/Wi
  
  
  [
-@@ -761,6 +767,7 @@ interface IPersistMemory : IPersist
+@@ -761,6 +805,7 @@ interface IPersistMemory : IPersist
                  void
              );
  }
@@ -57,7 +96,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ocidl.Idl b/generation/Wi
  
  
  [
-@@ -794,6 +801,7 @@ interface IPersistStreamInit : IPersist
+@@ -794,6 +839,7 @@ interface IPersistStreamInit : IPersist
                  void
              );
  }
@@ -65,7 +104,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ocidl.Idl b/generation/Wi
  
  
  [
-@@ -1520,6 +1528,7 @@ interface IEnumOleUndoUnits : IUnknown
+@@ -1520,6 +1566,7 @@ interface IEnumOleUndoUnits : IUnknown
                  [out] IEnumOleUndoUnits ** ppEnum
              );
  }
@@ -73,7 +112,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ocidl.Idl b/generation/Wi
  
  
  [
-@@ -1583,6 +1592,7 @@ cpp_quote("#define SID_SOleUndoManager IID_IOleUndoManager")
+@@ -1583,6 +1630,7 @@ cpp_quote("#define SID_SOleUndoManager IID_IOleUndoManager")
                  [in] BOOL fEnable
              );
  }
@@ -81,7 +120,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ocidl.Idl b/generation/Wi
  
  
  [
-@@ -1620,6 +1630,8 @@ interface IPointerInactive : IUnknown
+@@ -1620,6 +1668,8 @@ interface IPointerInactive : IUnknown
                  [in] BOOL fSetAlways
              );
  }
@@ -90,7 +129,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ocidl.Idl b/generation/Wi
  
  
  [
-@@ -1810,6 +1822,7 @@ interface IPersistPropertyBag2 : IPersist
+@@ -1810,6 +1860,7 @@ interface IPersistPropertyBag2 : IPersist
                  void
              );
  }

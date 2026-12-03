@@ -1,9 +1,27 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wincodecsdk.idl b/generation/WinSDK/RecompiledIdlHeaders/um/wincodecsdk.idl
-index f6340380..b1872b2a 100644
+index f6340380..d75f23d0 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/wincodecsdk.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/wincodecsdk.idl
-@@ -481,7 +481,7 @@ interface IWICMetadataReaderInfo : IWICMetadataHandlerInfo
+@@ -1,3 +1,17 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICComponentFactory;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataBlockReader;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataBlockWriter;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataHandlerInfo;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataReader;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataReaderInfo;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataWriter;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataWriterInfo;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICPersistStream;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICStreamProvider;")
++cpp_quote("#endif")
++
+ //+-----------------------------------------------------------------------
+ //
+ //  Copyright (c) Microsoft Corporation.  All rights reserved.
+@@ -481,7 +495,7 @@ interface IWICMetadataReaderInfo : IWICMetadataHandlerInfo
          );
  
      HRESULT CreateInstance(

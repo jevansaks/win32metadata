@@ -1,14 +1,45 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/SyncMgr.idl b/generation/WinSDK/RecompiledIdlHeaders/um/SyncMgr.idl
+index 15d9d527..0cf4820e 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/SyncMgr.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/SyncMgr.idl
-@@ -1,3 +1,5 @@
+@@ -1,3 +1,35 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumSyncMgrConflict;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumSyncMgrEvents;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumSyncMgrSyncItems;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrConflict;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrConflictFolder;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrConflictItems;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrConflictPresenter;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrConflictResolutionItems;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrConflictResolveInfo;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrConflictStore;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrControl;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrEvent;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrEventLinkUIOperation;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrEventStore;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrHandler;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrHandlerCollection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrHandlerInfo;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrResolutionHandler;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrScheduleWizardUIOperation;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrSessionCreator;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrSyncCallback;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrSyncItem;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrSyncItemContainer;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrSyncItemInfo;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrSyncResult;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISyncMgrUIOperation;")
++cpp_quote("#endif")
++
 +cpp_quote("#include <win32metadata_annotations.h>")
 +#include <win32metadata_annotations.h>
  //****************************************************************************
  //
  //  Copyright (c) Microsoft Corporation. All rights reserved.
-@@ -364,6 +366,7 @@
+@@ -364,6 +396,7 @@ interface ISyncMgrSyncItemInfo : IUnknown
      HRESULT IsEnabled();
      HRESULT IsConnected();
  }
@@ -16,7 +47,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/SyncMgr.idl b/generation/
  
  //
  // The IEnumSyncMgrSyncItems interface simply enumerates the sync item objects
-@@ -561,6 +564,7 @@
+@@ -561,6 +594,7 @@ interface ISyncMgrUIOperation : IUnknown
  {
      HRESULT Run([in, unique] HWND hwndOwner);
  }

@@ -152,6 +152,14 @@ extern "C"{
 /* interface __MIDL_itf_ehstorapi_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IEnhancedStorageACT;
+struct _Win32_SupportedOS_Windows7_ IEnhancedStorageACT2;
+struct _Win32_SupportedOS_WindowsVista_ IEnhancedStorageSilo;
+struct _Win32_SupportedOS_WindowsVista_ IEnhancedStorageSiloAction;
+struct _Win32_SupportedOS_WindowsVista_ IEnumEnhancedStorageACT;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -230,7 +238,7 @@ EXTERN_C const IID IID_IEnumEnhancedStorageACT;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IEnumEnhancedStorageACT * This,
+            __RPC__in IEnumEnhancedStorageACT * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -238,15 +246,15 @@ EXTERN_C const IID IID_IEnumEnhancedStorageACT;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IEnumEnhancedStorageACT * This);
+            __RPC__in IEnumEnhancedStorageACT * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IEnumEnhancedStorageACT * This);
+            __RPC__in IEnumEnhancedStorageACT * This);
         
         DECLSPEC_XFGVIRT(IEnumEnhancedStorageACT, GetACTs)
         HRESULT ( STDMETHODCALLTYPE *GetACTs )( 
-            IEnumEnhancedStorageACT * This,
+            __RPC__in IEnumEnhancedStorageACT * This,
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*pcEnhancedStorageACTs)  IEnhancedStorageACT ***pppIEnhancedStorageACTs,
             /* [annotation][out] */ 
@@ -254,7 +262,7 @@ EXTERN_C const IID IID_IEnumEnhancedStorageACT;
         
         DECLSPEC_XFGVIRT(IEnumEnhancedStorageACT, GetMatchingACT)
         HRESULT ( STDMETHODCALLTYPE *GetMatchingACT )( 
-            IEnumEnhancedStorageACT * This,
+            __RPC__in IEnumEnhancedStorageACT * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR szVolume,
             /* [annotation][out] */ 
@@ -362,7 +370,7 @@ EXTERN_C const IID IID_IEnhancedStorageACT;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IEnhancedStorageACT * This,
+            __RPC__in IEnhancedStorageACT * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -370,15 +378,15 @@ EXTERN_C const IID IID_IEnhancedStorageACT;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IEnhancedStorageACT * This);
+            __RPC__in IEnhancedStorageACT * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IEnhancedStorageACT * This);
+            __RPC__in IEnhancedStorageACT * This);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT, Authorize)
         HRESULT ( STDMETHODCALLTYPE *Authorize )( 
-            IEnhancedStorageACT * This,
+            __RPC__in IEnhancedStorageACT * This,
             /* [annotation][in] */ 
             _In_  DWORD hwndParent,
             /* [annotation][in] */ 
@@ -386,29 +394,29 @@ EXTERN_C const IID IID_IEnhancedStorageACT;
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT, Unauthorize)
         HRESULT ( STDMETHODCALLTYPE *Unauthorize )( 
-            IEnhancedStorageACT * This);
+            __RPC__in IEnhancedStorageACT * This);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT, GetAuthorizationState)
         HRESULT ( STDMETHODCALLTYPE *GetAuthorizationState )( 
-            IEnhancedStorageACT * This,
+            __RPC__in IEnhancedStorageACT * This,
             /* [annotation][out] */ 
             _Out_  ACT_AUTHORIZATION_STATE *pState);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT, GetMatchingVolume)
         HRESULT ( STDMETHODCALLTYPE *GetMatchingVolume )( 
-            IEnhancedStorageACT * This,
+            __RPC__in IEnhancedStorageACT * This,
             /* [annotation][out] */ 
             _Out_  LPWSTR *ppwszVolume);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT, GetUniqueIdentity)
         HRESULT ( STDMETHODCALLTYPE *GetUniqueIdentity )( 
-            IEnhancedStorageACT * This,
+            __RPC__in IEnhancedStorageACT * This,
             /* [annotation][out] */ 
             _Out_  LPWSTR *ppwszIdentity);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT, GetSilos)
         HRESULT ( STDMETHODCALLTYPE *GetSilos )( 
-            IEnhancedStorageACT * This,
+            __RPC__in IEnhancedStorageACT * This,
             /* [annotation][size_is][size_is][size_is][out] */ 
             _Out_writes_(*pcEnhancedStorageSilos)  IEnhancedStorageSilo ***pppIEnhancedStorageSilos,
             /* [annotation][out] */ 
@@ -500,7 +508,7 @@ EXTERN_C const IID IID_IEnhancedStorageACT2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IEnhancedStorageACT2 * This,
+            __RPC__in IEnhancedStorageACT2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -508,15 +516,15 @@ EXTERN_C const IID IID_IEnhancedStorageACT2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IEnhancedStorageACT2 * This);
+            __RPC__in IEnhancedStorageACT2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IEnhancedStorageACT2 * This);
+            __RPC__in IEnhancedStorageACT2 * This);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT, Authorize)
         HRESULT ( STDMETHODCALLTYPE *Authorize )( 
-            IEnhancedStorageACT2 * This,
+            __RPC__in IEnhancedStorageACT2 * This,
             /* [annotation][in] */ 
             _In_  DWORD hwndParent,
             /* [annotation][in] */ 
@@ -524,29 +532,29 @@ EXTERN_C const IID IID_IEnhancedStorageACT2;
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT, Unauthorize)
         HRESULT ( STDMETHODCALLTYPE *Unauthorize )( 
-            IEnhancedStorageACT2 * This);
+            __RPC__in IEnhancedStorageACT2 * This);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT, GetAuthorizationState)
         HRESULT ( STDMETHODCALLTYPE *GetAuthorizationState )( 
-            IEnhancedStorageACT2 * This,
+            __RPC__in IEnhancedStorageACT2 * This,
             /* [annotation][out] */ 
             _Out_  ACT_AUTHORIZATION_STATE *pState);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT, GetMatchingVolume)
         HRESULT ( STDMETHODCALLTYPE *GetMatchingVolume )( 
-            IEnhancedStorageACT2 * This,
+            __RPC__in IEnhancedStorageACT2 * This,
             /* [annotation][out] */ 
             _Out_  LPWSTR *ppwszVolume);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT, GetUniqueIdentity)
         HRESULT ( STDMETHODCALLTYPE *GetUniqueIdentity )( 
-            IEnhancedStorageACT2 * This,
+            __RPC__in IEnhancedStorageACT2 * This,
             /* [annotation][out] */ 
             _Out_  LPWSTR *ppwszIdentity);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT, GetSilos)
         HRESULT ( STDMETHODCALLTYPE *GetSilos )( 
-            IEnhancedStorageACT2 * This,
+            __RPC__in IEnhancedStorageACT2 * This,
             /* [annotation][size_is][size_is][size_is][out] */ 
             _Out_writes_(*pcEnhancedStorageSilos)  IEnhancedStorageSilo ***pppIEnhancedStorageSilos,
             /* [annotation][out] */ 
@@ -554,13 +562,13 @@ EXTERN_C const IID IID_IEnhancedStorageACT2;
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT2, GetDeviceName)
         HRESULT ( STDMETHODCALLTYPE *GetDeviceName )( 
-            IEnhancedStorageACT2 * This,
+            __RPC__in IEnhancedStorageACT2 * This,
             /* [annotation][out] */ 
             _Out_  LPWSTR *ppwszDeviceName);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT2, IsDeviceRemovable)
         HRESULT ( STDMETHODCALLTYPE *IsDeviceRemovable )( 
-            IEnhancedStorageACT2 * This,
+            __RPC__in IEnhancedStorageACT2 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pIsDeviceRemovable);
         
@@ -671,7 +679,7 @@ EXTERN_C const IID IID_IEnhancedStorageACT3;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IEnhancedStorageACT3 * This,
+            __RPC__in IEnhancedStorageACT3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -679,15 +687,15 @@ EXTERN_C const IID IID_IEnhancedStorageACT3;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IEnhancedStorageACT3 * This);
+            __RPC__in IEnhancedStorageACT3 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IEnhancedStorageACT3 * This);
+            __RPC__in IEnhancedStorageACT3 * This);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT, Authorize)
         HRESULT ( STDMETHODCALLTYPE *Authorize )( 
-            IEnhancedStorageACT3 * This,
+            __RPC__in IEnhancedStorageACT3 * This,
             /* [annotation][in] */ 
             _In_  DWORD hwndParent,
             /* [annotation][in] */ 
@@ -695,29 +703,29 @@ EXTERN_C const IID IID_IEnhancedStorageACT3;
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT, Unauthorize)
         HRESULT ( STDMETHODCALLTYPE *Unauthorize )( 
-            IEnhancedStorageACT3 * This);
+            __RPC__in IEnhancedStorageACT3 * This);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT, GetAuthorizationState)
         HRESULT ( STDMETHODCALLTYPE *GetAuthorizationState )( 
-            IEnhancedStorageACT3 * This,
+            __RPC__in IEnhancedStorageACT3 * This,
             /* [annotation][out] */ 
             _Out_  ACT_AUTHORIZATION_STATE *pState);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT, GetMatchingVolume)
         HRESULT ( STDMETHODCALLTYPE *GetMatchingVolume )( 
-            IEnhancedStorageACT3 * This,
+            __RPC__in IEnhancedStorageACT3 * This,
             /* [annotation][out] */ 
             _Out_  LPWSTR *ppwszVolume);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT, GetUniqueIdentity)
         HRESULT ( STDMETHODCALLTYPE *GetUniqueIdentity )( 
-            IEnhancedStorageACT3 * This,
+            __RPC__in IEnhancedStorageACT3 * This,
             /* [annotation][out] */ 
             _Out_  LPWSTR *ppwszIdentity);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT, GetSilos)
         HRESULT ( STDMETHODCALLTYPE *GetSilos )( 
-            IEnhancedStorageACT3 * This,
+            __RPC__in IEnhancedStorageACT3 * This,
             /* [annotation][size_is][size_is][size_is][out] */ 
             _Out_writes_(*pcEnhancedStorageSilos)  IEnhancedStorageSilo ***pppIEnhancedStorageSilos,
             /* [annotation][out] */ 
@@ -725,31 +733,31 @@ EXTERN_C const IID IID_IEnhancedStorageACT3;
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT2, GetDeviceName)
         HRESULT ( STDMETHODCALLTYPE *GetDeviceName )( 
-            IEnhancedStorageACT3 * This,
+            __RPC__in IEnhancedStorageACT3 * This,
             /* [annotation][out] */ 
             _Out_  LPWSTR *ppwszDeviceName);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT2, IsDeviceRemovable)
         HRESULT ( STDMETHODCALLTYPE *IsDeviceRemovable )( 
-            IEnhancedStorageACT3 * This,
+            __RPC__in IEnhancedStorageACT3 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pIsDeviceRemovable);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT3, UnauthorizeEx)
         HRESULT ( STDMETHODCALLTYPE *UnauthorizeEx )( 
-            IEnhancedStorageACT3 * This,
+            __RPC__in IEnhancedStorageACT3 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT3, IsQueueFrozen)
         HRESULT ( STDMETHODCALLTYPE *IsQueueFrozen )( 
-            IEnhancedStorageACT3 * This,
+            __RPC__in IEnhancedStorageACT3 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pIsQueueFrozen);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageACT3, GetShellExtSupport)
         HRESULT ( STDMETHODCALLTYPE *GetShellExtSupport )( 
-            IEnhancedStorageACT3 * This,
+            __RPC__in IEnhancedStorageACT3 * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pShellExtSupport);
         
@@ -878,7 +886,7 @@ EXTERN_C const IID IID_IEnhancedStorageSilo;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IEnhancedStorageSilo * This,
+            __RPC__in IEnhancedStorageSilo * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -886,21 +894,21 @@ EXTERN_C const IID IID_IEnhancedStorageSilo;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IEnhancedStorageSilo * This);
+            __RPC__in IEnhancedStorageSilo * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IEnhancedStorageSilo * This);
+            __RPC__in IEnhancedStorageSilo * This);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageSilo, GetInfo)
         HRESULT ( STDMETHODCALLTYPE *GetInfo )( 
-            IEnhancedStorageSilo * This,
+            __RPC__in IEnhancedStorageSilo * This,
             /* [annotation][out] */ 
             _Out_  SILO_INFO *pSiloInfo);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageSilo, GetActions)
         HRESULT ( STDMETHODCALLTYPE *GetActions )( 
-            IEnhancedStorageSilo * This,
+            __RPC__in IEnhancedStorageSilo * This,
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*pcEnhancedStorageSiloActions)  IEnhancedStorageSiloAction ***pppIEnhancedStorageSiloActions,
             /* [annotation][out] */ 
@@ -908,7 +916,7 @@ EXTERN_C const IID IID_IEnhancedStorageSilo;
         
         DECLSPEC_XFGVIRT(IEnhancedStorageSilo, SendCommand)
         HRESULT ( STDMETHODCALLTYPE *SendCommand )( 
-            IEnhancedStorageSilo * This,
+            __RPC__in IEnhancedStorageSilo * This,
             /* [annotation][in] */ 
             _In_  UCHAR Command,
             /* [annotation][size_is][in] */ 
@@ -922,13 +930,13 @@ EXTERN_C const IID IID_IEnhancedStorageSilo;
         
         DECLSPEC_XFGVIRT(IEnhancedStorageSilo, GetPortableDevice)
         HRESULT ( STDMETHODCALLTYPE *GetPortableDevice )( 
-            IEnhancedStorageSilo * This,
+            __RPC__in IEnhancedStorageSilo * This,
             /* [annotation][out] */ 
             _Out_  IPortableDevice **ppIPortableDevice);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageSilo, GetDevicePath)
         HRESULT ( STDMETHODCALLTYPE *GetDevicePath )( 
-            IEnhancedStorageSilo * This,
+            __RPC__in IEnhancedStorageSilo * This,
             /* [annotation][out] */ 
             _Out_  LPWSTR *ppwszSiloDevicePath);
         
@@ -1017,7 +1025,7 @@ EXTERN_C const IID IID_IEnhancedStorageSiloAction;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IEnhancedStorageSiloAction * This,
+            __RPC__in IEnhancedStorageSiloAction * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1025,27 +1033,27 @@ EXTERN_C const IID IID_IEnhancedStorageSiloAction;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IEnhancedStorageSiloAction * This);
+            __RPC__in IEnhancedStorageSiloAction * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IEnhancedStorageSiloAction * This);
+            __RPC__in IEnhancedStorageSiloAction * This);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageSiloAction, GetName)
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
-            IEnhancedStorageSiloAction * This,
+            __RPC__in IEnhancedStorageSiloAction * This,
             /* [annotation][out] */ 
             _Out_  LPWSTR *ppwszActionName);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageSiloAction, GetDescription)
         HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
-            IEnhancedStorageSiloAction * This,
+            __RPC__in IEnhancedStorageSiloAction * This,
             /* [annotation][out] */ 
             _Out_  LPWSTR *ppwszActionDescription);
         
         DECLSPEC_XFGVIRT(IEnhancedStorageSiloAction, Invoke)
         HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IEnhancedStorageSiloAction * This);
+            __RPC__in IEnhancedStorageSiloAction * This);
         
         END_INTERFACE
     } IEnhancedStorageSiloActionVtbl;

@@ -1,0 +1,19 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WindowsStorageCOM.idl b/generation/WinSDK/RecompiledIdlHeaders/um/WindowsStorageCOM.idl
+index 1a722ce4..dd5fc673 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/WindowsStorageCOM.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/WindowsStorageCOM.idl
+@@ -1,3 +1,13 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_10240_ IOplockBreakingHandler;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IRandomAccessStreamFileAccessMode;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IStorageFolderHandleAccess;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IStorageItemHandleAccess;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IUnbufferedFileHandleOplockCallback;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IUnbufferedFileHandleProvider;")
++cpp_quote("#endif")
++
+ //+-------------------------------------------------------------------------
+ //
+ //  Microsoft Windows

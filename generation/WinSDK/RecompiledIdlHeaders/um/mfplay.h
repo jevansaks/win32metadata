@@ -82,6 +82,12 @@ extern "C"{
 /* interface __MIDL_itf_mfplay_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IMFPMediaItem;
+struct _Win32_SupportedOS_Windows7_ IMFPMediaPlayer;
+struct _Win32_SupportedOS_Windows7_ IMFPMediaPlayerCallback;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -332,7 +338,7 @@ EXTERN_C const IID IID_IMFPMediaPlayer;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -340,31 +346,31 @@ EXTERN_C const IID IID_IMFPMediaPlayer;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IMFPMediaPlayer * This);
+            __RPC__in IMFPMediaPlayer * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IMFPMediaPlayer * This);
+            __RPC__in IMFPMediaPlayer * This);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, Play)
         HRESULT ( STDMETHODCALLTYPE *Play )( 
-            IMFPMediaPlayer * This);
+            __RPC__in IMFPMediaPlayer * This);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, Pause)
         HRESULT ( STDMETHODCALLTYPE *Pause )( 
-            IMFPMediaPlayer * This);
+            __RPC__in IMFPMediaPlayer * This);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, Stop)
         HRESULT ( STDMETHODCALLTYPE *Stop )( 
-            IMFPMediaPlayer * This);
+            __RPC__in IMFPMediaPlayer * This);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, FrameStep)
         HRESULT ( STDMETHODCALLTYPE *FrameStep )( 
-            IMFPMediaPlayer * This);
+            __RPC__in IMFPMediaPlayer * This);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, SetPosition)
         HRESULT ( STDMETHODCALLTYPE *SetPosition )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidPositionType,
             /* [annotation][in] */ 
@@ -372,7 +378,7 @@ EXTERN_C const IID IID_IMFPMediaPlayer;
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, GetPosition)
         HRESULT ( STDMETHODCALLTYPE *GetPosition )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidPositionType,
             /* [annotation][out] */ 
@@ -380,7 +386,7 @@ EXTERN_C const IID IID_IMFPMediaPlayer;
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, GetDuration)
         HRESULT ( STDMETHODCALLTYPE *GetDuration )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidPositionType,
             /* [annotation][out] */ 
@@ -388,19 +394,19 @@ EXTERN_C const IID IID_IMFPMediaPlayer;
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, SetRate)
         HRESULT ( STDMETHODCALLTYPE *SetRate )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][in] */ 
             _In_  float flRate);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, GetRate)
         HRESULT ( STDMETHODCALLTYPE *GetRate )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][out] */ 
             _Out_  float *pflRate);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, GetSupportedRates)
         HRESULT ( STDMETHODCALLTYPE *GetSupportedRates )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][in] */ 
             _In_  BOOL fForwardDirection,
             /* [annotation][out] */ 
@@ -410,13 +416,13 @@ EXTERN_C const IID IID_IMFPMediaPlayer;
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, GetState)
         HRESULT ( STDMETHODCALLTYPE *GetState )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][out] */ 
             _Out_  MFP_MEDIAPLAYER_STATE *peState);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, CreateMediaItemFromURL)
         HRESULT ( STDMETHODCALLTYPE *CreateMediaItemFromURL )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszURL,
             /* [annotation][in] */ 
@@ -428,7 +434,7 @@ EXTERN_C const IID IID_IMFPMediaPlayer;
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, CreateMediaItemFromObject)
         HRESULT ( STDMETHODCALLTYPE *CreateMediaItemFromObject )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][in] */ 
             _In_  IUnknown *pIUnknownObj,
             /* [annotation][in] */ 
@@ -440,59 +446,59 @@ EXTERN_C const IID IID_IMFPMediaPlayer;
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, SetMediaItem)
         HRESULT ( STDMETHODCALLTYPE *SetMediaItem )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][in] */ 
             _In_  IMFPMediaItem *pIMFPMediaItem);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, ClearMediaItem)
         HRESULT ( STDMETHODCALLTYPE *ClearMediaItem )( 
-            IMFPMediaPlayer * This);
+            __RPC__in IMFPMediaPlayer * This);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, GetMediaItem)
         HRESULT ( STDMETHODCALLTYPE *GetMediaItem )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][out] */ 
             _Out_  IMFPMediaItem **ppIMFPMediaItem);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, GetVolume)
         HRESULT ( STDMETHODCALLTYPE *GetVolume )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][out] */ 
             _Out_  float *pflVolume);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, SetVolume)
         HRESULT ( STDMETHODCALLTYPE *SetVolume )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][in] */ 
             _In_  float flVolume);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, GetBalance)
         HRESULT ( STDMETHODCALLTYPE *GetBalance )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][out] */ 
             _Out_  float *pflBalance);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, SetBalance)
         HRESULT ( STDMETHODCALLTYPE *SetBalance )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][in] */ 
             _In_  float flBalance);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, GetMute)
         HRESULT ( STDMETHODCALLTYPE *GetMute )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfMute);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, SetMute)
         HRESULT ( STDMETHODCALLTYPE *SetMute )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][in] */ 
             _In_  BOOL fMute);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, GetNativeVideoSize)
         HRESULT ( STDMETHODCALLTYPE *GetNativeVideoSize )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][out] */ 
             _Out_opt_  SIZE *pszVideo,
             /* [annotation][out] */ 
@@ -500,7 +506,7 @@ EXTERN_C const IID IID_IMFPMediaPlayer;
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, GetIdealVideoSize)
         HRESULT ( STDMETHODCALLTYPE *GetIdealVideoSize )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][out] */ 
             _Out_opt_  SIZE *pszMin,
             /* [annotation][out] */ 
@@ -508,53 +514,53 @@ EXTERN_C const IID IID_IMFPMediaPlayer;
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, SetVideoSourceRect)
         HRESULT ( STDMETHODCALLTYPE *SetVideoSourceRect )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][in] */ 
             _In_  const MFVideoNormalizedRect *pnrcSource);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, GetVideoSourceRect)
         HRESULT ( STDMETHODCALLTYPE *GetVideoSourceRect )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][out] */ 
             _Out_  MFVideoNormalizedRect *pnrcSource);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, SetAspectRatioMode)
         HRESULT ( STDMETHODCALLTYPE *SetAspectRatioMode )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][in] */ 
             _In_  DWORD dwAspectRatioMode);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, GetAspectRatioMode)
         HRESULT ( STDMETHODCALLTYPE *GetAspectRatioMode )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwAspectRatioMode);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, GetVideoWindow)
         HRESULT ( STDMETHODCALLTYPE *GetVideoWindow )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][out] */ 
             _Out_  HWND *phwndVideo);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, UpdateVideo)
         HRESULT ( STDMETHODCALLTYPE *UpdateVideo )( 
-            IMFPMediaPlayer * This);
+            __RPC__in IMFPMediaPlayer * This);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, SetBorderColor)
         HRESULT ( STDMETHODCALLTYPE *SetBorderColor )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][in] */ 
             _In_  COLORREF Clr);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, GetBorderColor)
         HRESULT ( STDMETHODCALLTYPE *GetBorderColor )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][out] */ 
             _Out_  COLORREF *pClr);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, InsertEffect)
         HRESULT ( STDMETHODCALLTYPE *InsertEffect )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][in] */ 
             _In_  IUnknown *pEffect,
             /* [annotation][in] */ 
@@ -562,17 +568,17 @@ EXTERN_C const IID IID_IMFPMediaPlayer;
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, RemoveEffect)
         HRESULT ( STDMETHODCALLTYPE *RemoveEffect )( 
-            IMFPMediaPlayer * This,
+            __RPC__in IMFPMediaPlayer * This,
             /* [annotation][in] */ 
             _In_  IUnknown *pEffect);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, RemoveAllEffects)
         HRESULT ( STDMETHODCALLTYPE *RemoveAllEffects )( 
-            IMFPMediaPlayer * This);
+            __RPC__in IMFPMediaPlayer * This);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayer, Shutdown)
         HRESULT ( STDMETHODCALLTYPE *Shutdown )( 
-            IMFPMediaPlayer * This);
+            __RPC__in IMFPMediaPlayer * This);
         
         END_INTERFACE
     } IMFPMediaPlayerVtbl;
@@ -857,7 +863,7 @@ EXTERN_C const IID IID_IMFPMediaItem;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -865,45 +871,45 @@ EXTERN_C const IID IID_IMFPMediaItem;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IMFPMediaItem * This);
+            __RPC__in IMFPMediaItem * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IMFPMediaItem * This);
+            __RPC__in IMFPMediaItem * This);
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, GetMediaPlayer)
         HRESULT ( STDMETHODCALLTYPE *GetMediaPlayer )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][out] */ 
             _Out_  IMFPMediaPlayer **ppMediaPlayer);
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, GetURL)
         HRESULT ( STDMETHODCALLTYPE *GetURL )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][out] */ 
             _Out_  LPWSTR *ppwszURL);
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, GetObject)
         HRESULT ( STDMETHODCALLTYPE *GetObject )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][out] */ 
             _Out_  IUnknown **ppIUnknown);
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, GetUserData)
         HRESULT ( STDMETHODCALLTYPE *GetUserData )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][out] */ 
             _Out_  DWORD_PTR *pdwUserData);
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, SetUserData)
         HRESULT ( STDMETHODCALLTYPE *SetUserData )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][in] */ 
             _In_  DWORD_PTR dwUserData);
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, GetStartStopPosition)
         HRESULT ( STDMETHODCALLTYPE *GetStartStopPosition )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][out] */ 
             _Out_opt_  GUID *pguidStartPositionType,
             /* [annotation][out] */ 
@@ -915,7 +921,7 @@ EXTERN_C const IID IID_IMFPMediaItem;
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, SetStartStopPosition)
         HRESULT ( STDMETHODCALLTYPE *SetStartStopPosition )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][in] */ 
             _In_opt_  const GUID *pguidStartPositionType,
             /* [annotation][in] */ 
@@ -927,7 +933,7 @@ EXTERN_C const IID IID_IMFPMediaItem;
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, HasVideo)
         HRESULT ( STDMETHODCALLTYPE *HasVideo )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][out] */ 
             _Out_opt_  BOOL *pfHasVideo,
             /* [annotation][out] */ 
@@ -935,7 +941,7 @@ EXTERN_C const IID IID_IMFPMediaItem;
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, HasAudio)
         HRESULT ( STDMETHODCALLTYPE *HasAudio )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][out] */ 
             _Out_opt_  BOOL *pfHasAudio,
             /* [annotation][out] */ 
@@ -943,13 +949,13 @@ EXTERN_C const IID IID_IMFPMediaItem;
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, IsProtected)
         HRESULT ( STDMETHODCALLTYPE *IsProtected )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfProtected);
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, GetDuration)
         HRESULT ( STDMETHODCALLTYPE *GetDuration )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidPositionType,
             /* [annotation][out] */ 
@@ -957,13 +963,13 @@ EXTERN_C const IID IID_IMFPMediaItem;
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, GetNumberOfStreams)
         HRESULT ( STDMETHODCALLTYPE *GetNumberOfStreams )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwStreamCount);
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, GetStreamSelection)
         HRESULT ( STDMETHODCALLTYPE *GetStreamSelection )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamIndex,
             /* [annotation][out] */ 
@@ -971,7 +977,7 @@ EXTERN_C const IID IID_IMFPMediaItem;
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, SetStreamSelection)
         HRESULT ( STDMETHODCALLTYPE *SetStreamSelection )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamIndex,
             /* [annotation][in] */ 
@@ -979,7 +985,7 @@ EXTERN_C const IID IID_IMFPMediaItem;
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, GetStreamAttribute)
         HRESULT ( STDMETHODCALLTYPE *GetStreamAttribute )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamIndex,
             /* [annotation][in] */ 
@@ -989,7 +995,7 @@ EXTERN_C const IID IID_IMFPMediaItem;
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, GetPresentationAttribute)
         HRESULT ( STDMETHODCALLTYPE *GetPresentationAttribute )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][in] */ 
             _In_  REFGUID guidMFAttribute,
             /* [annotation][out] */ 
@@ -997,13 +1003,13 @@ EXTERN_C const IID IID_IMFPMediaItem;
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, GetCharacteristics)
         HRESULT ( STDMETHODCALLTYPE *GetCharacteristics )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][out] */ 
             _Out_  MFP_MEDIAITEM_CHARACTERISTICS *pCharacteristics);
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, SetStreamSink)
         HRESULT ( STDMETHODCALLTYPE *SetStreamSink )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamIndex,
             /* [annotation][in] */ 
@@ -1011,7 +1017,7 @@ EXTERN_C const IID IID_IMFPMediaItem;
         
         DECLSPEC_XFGVIRT(IMFPMediaItem, GetMetadata)
         HRESULT ( STDMETHODCALLTYPE *GetMetadata )( 
-            IMFPMediaItem * This,
+            __RPC__in IMFPMediaItem * This,
             /* [annotation][out] */ 
             _Out_  IPropertyStore **ppMetadataStore);
         
@@ -1277,7 +1283,7 @@ EXTERN_C const IID IID_IMFPMediaPlayerCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IMFPMediaPlayerCallback * This,
+            __RPC__in IMFPMediaPlayerCallback * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1285,15 +1291,15 @@ EXTERN_C const IID IID_IMFPMediaPlayerCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IMFPMediaPlayerCallback * This);
+            __RPC__in IMFPMediaPlayerCallback * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IMFPMediaPlayerCallback * This);
+            __RPC__in IMFPMediaPlayerCallback * This);
         
         DECLSPEC_XFGVIRT(IMFPMediaPlayerCallback, OnMediaPlayerEvent)
         void ( STDMETHODCALLTYPE *OnMediaPlayerEvent )( 
-            IMFPMediaPlayerCallback * This,
+            __RPC__in IMFPMediaPlayerCallback * This,
             /* [annotation][in] */ 
             _In_  MFP_EVENT_HEADER *pEventHeader);
         

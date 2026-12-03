@@ -1,3 +1,17 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDAddress;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDHttpAddress;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IWSDHttpAuthParameters;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDHttpMessageParameters;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDMessageParameters;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IWSDSignatureProperty;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IWSDSSLClientCertificate;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDTransportAddress;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDUdpAddress;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDUdpMessageParameters;")
+cpp_quote("#endif")
+
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows

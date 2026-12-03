@@ -339,6 +339,35 @@ extern "C"{
 /* [local] */ 
 
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IEnumSyncMgrConflict;
+struct _Win32_SupportedOS_WindowsVista_ IEnumSyncMgrEvents;
+struct _Win32_SupportedOS_WindowsVista_ IEnumSyncMgrSyncItems;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrConflict;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrConflictFolder;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrConflictItems;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrConflictPresenter;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrConflictResolutionItems;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrConflictResolveInfo;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrConflictStore;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrControl;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrEvent;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrEventLinkUIOperation;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrEventStore;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrHandler;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrHandlerCollection;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrHandlerInfo;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrResolutionHandler;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrScheduleWizardUIOperation;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrSessionCreator;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrSyncCallback;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrSyncItem;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrSyncItemContainer;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrSyncItemInfo;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrSyncResult;
+struct _Win32_SupportedOS_WindowsVista_ ISyncMgrUIOperation;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)

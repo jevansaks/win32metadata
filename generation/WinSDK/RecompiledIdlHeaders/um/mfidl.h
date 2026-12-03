@@ -1046,6 +1046,129 @@ extern "C"{
 /* interface __MIDL_itf_mfidl_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IMFAudioPolicy;
+struct _Win32_SupportedOS_WindowsVista_ IMFAudioStreamVolume;
+struct _Win32_SupportedOS_WindowsVista_ IMFByteStreamBuffering;
+struct _Win32_SupportedOS_Windows7_ IMFByteStreamCacheControl;
+struct _Win32_SupportedOS_Windows8_ IMFByteStreamCacheControl2;
+struct _Win32_SupportedOS_WindowsVista_ IMFByteStreamHandler;
+struct _Win32_SupportedOS_Windows8_ IMFByteStreamTimeSeek;
+struct _Win32_SupportedOS_WindowsVista_ IMFClock;
+struct _Win32_SupportedOS_15063_ IMFClockConsumer;
+struct _Win32_SupportedOS_WindowsVista_ IMFClockStateSink;
+struct _Win32_SupportedOS_10240_ IMFContentDecryptorContext;
+struct _Win32_SupportedOS_WindowsVista_ IMFContentEnabler;
+struct _Win32_SupportedOS_10240_ IMFContentProtectionDevice;
+struct _Win32_SupportedOS_WindowsVista_ IMFContentProtectionManager;
+struct _Win32_SupportedOS_Windows81_ IMFDXGIDeviceManagerSource;
+struct _Win32_SupportedOS_Windows7_ IMFFieldOfUseMFTUnlock;
+struct _Win32_SupportedOS_WindowsVista_ IMFFinalizableMediaSink;
+struct _Win32_SupportedOS_WindowsVista_ IMFGetService;
+struct _Win32_SupportedOS_15063_ IMFHttpDownloadRequest;
+struct _Win32_SupportedOS_15063_ IMFHttpDownloadSession;
+struct _Win32_SupportedOS_15063_ IMFHttpDownloadSessionProvider;
+struct _Win32_SupportedOS_WindowsVista_ IMFInputTrustAuthority;
+struct _Win32_SupportedOS_Windows7_ IMFLocalMFTRegistration;
+struct _Win32_SupportedOS_WindowsVista_ IMFMediaSession;
+struct _Win32_SupportedOS_WindowsVista_ IMFMediaSink;
+struct _Win32_SupportedOS_WindowsVista_ IMFMediaSinkPreroll;
+struct _Win32_SupportedOS_WindowsVista_ IMFMediaSource;
+struct _Win32_SupportedOS_Windows8_ IMFMediaSourceEx;
+struct _Win32_SupportedOS_WindowsVista_ IMFMediaSourcePresentationProvider;
+struct _Win32_SupportedOS_WindowsVista_ IMFMediaSourceTopologyProvider;
+struct _Win32_SupportedOS_WindowsVista_ IMFMediaStream;
+struct _Win32_SupportedOS_Windows81_ IMFMediaStreamSourceSampleRequest;
+struct _Win32_SupportedOS_WindowsVista_ IMFMediaTypeHandler;
+struct _Win32_SupportedOS_WindowsVista_ IMFMetadata;
+struct _Win32_SupportedOS_WindowsVista_ IMFMetadataProvider;
+struct _Win32_SupportedOS_WindowsVista_ IMFNetCredential;
+struct _Win32_SupportedOS_WindowsVista_ IMFNetCredentialCache;
+struct _Win32_SupportedOS_WindowsVista_ IMFNetCredentialManager;
+struct _Win32_SupportedOS_10240_ IMFNetCrossOriginSupport;
+struct _Win32_SupportedOS_WindowsVista_ IMFNetProxyLocator;
+struct _Win32_SupportedOS_WindowsVista_ IMFNetProxyLocatorFactory;
+struct _Win32_SupportedOS_Windows8_ IMFNetResourceFilter;
+struct _Win32_SupportedOS_WindowsVista_ IMFNetSchemeHandlerConfig;
+struct _Win32_SupportedOS_WindowsVista_ IMFObjectReferenceStream;
+struct _Win32_SupportedOS_WindowsVista_ IMFOutputPolicy;
+struct _Win32_SupportedOS_WindowsVista_ IMFOutputSchema;
+struct _Win32_SupportedOS_WindowsVista_ IMFOutputTrustAuthority;
+struct _Win32_SupportedOS_WindowsVista_ IMFPMPClient;
+struct _Win32_SupportedOS_Windows8_ IMFPMPClientApp;
+struct _Win32_SupportedOS_WindowsVista_ IMFPMPHost;
+struct _Win32_SupportedOS_Windows8_ IMFPMPHostApp;
+struct _Win32_SupportedOS_WindowsVista_ IMFPMPServer;
+struct _Win32_SupportedOS_WindowsVista_ IMFPresentationClock;
+struct _Win32_SupportedOS_WindowsVista_ IMFPresentationDescriptor;
+struct _Win32_SupportedOS_WindowsVista_ IMFPresentationTimeSource;
+struct _Win32_SupportedOS_Windows8_ IMFProtectedEnvironmentAccess;
+struct _Win32_SupportedOS_WindowsVista_ IMFQualityAdvise;
+struct _Win32_SupportedOS_Windows7_ IMFQualityAdvise2;
+struct _Win32_SupportedOS_Windows7_ IMFQualityAdviseLimits;
+struct _Win32_SupportedOS_WindowsVista_ IMFQualityManager;
+struct _Win32_SupportedOS_WindowsVista_ IMFRateControl;
+struct _Win32_SupportedOS_WindowsVista_ IMFRateSupport;
+struct _Win32_SupportedOS_WindowsVista_ IMFRealTimeClient;
+struct _Win32_SupportedOS_Windows8_ IMFRealTimeClientEx;
+struct _Win32_SupportedOS_19041_ IMFRelativePanelReport;
+struct _Win32_SupportedOS_19041_ IMFRelativePanelWatcher;
+struct _Win32_SupportedOS_WindowsVista_ IMFRemoteDesktopPlugin;
+struct _Win32_SupportedOS_WindowsVista_ IMFRemoteProxy;
+struct _Win32_SupportedOS_WindowsVista_ IMFSAMIStyle;
+struct _Win32_SupportedOS_19041_ IMFSampleAllocatorControl;
+struct _Win32_SupportedOS_WindowsVista_ IMFSampleGrabberSinkCallback;
+struct _Win32_SupportedOS_Windows7_ IMFSampleGrabberSinkCallback2;
+struct _Win32_SupportedOS_WindowsVista_ IMFSampleProtection;
+struct _Win32_SupportedOS_WindowsVista_ IMFSaveJob;
+struct _Win32_SupportedOS_WindowsVista_ IMFSchemeHandler;
+struct _Win32_SupportedOS_WindowsVista_ IMFSecureChannel;
+struct _Win32_SupportedOS_Windows8_ IMFSeekInfo;
+struct _Win32_SupportedOS_15063_ IMFSensorActivitiesReport;
+struct _Win32_SupportedOS_15063_ IMFSensorActivitiesReportCallback;
+struct _Win32_SupportedOS_15063_ IMFSensorActivityMonitor;
+struct _Win32_SupportedOS_15063_ IMFSensorActivityReport;
+struct _Win32_SupportedOS_14393_ IMFSensorDevice;
+struct _Win32_SupportedOS_14393_ IMFSensorGroup;
+struct _Win32_SupportedOS_15063_ IMFSensorProcessActivity;
+struct _Win32_SupportedOS_17134_ IMFSensorProfile;
+struct _Win32_SupportedOS_17134_ IMFSensorProfileCollection;
+struct _Win32_SupportedOS_15063_ IMFSensorStream;
+struct _Win32_SupportedOS_15063_ IMFSensorTransformFactory;
+struct _Win32_SupportedOS_WindowsVista_ IMFSequencerSource;
+struct _Win32_SupportedOS_WindowsVista_ IMFShutdown;
+struct _Win32_SupportedOS_Windows8_ IMFSignedLibrary;
+struct _Win32_SupportedOS_WindowsVista_ IMFSimpleAudioVolume;
+struct _Win32_SupportedOS_WindowsVista_ IMFSourceOpenMonitor;
+struct _Win32_SupportedOS_WindowsVista_ IMFSourceResolver;
+struct _Win32_SupportedOS_Windows7_ IMFSSLCertificateManager;
+struct _Win32_SupportedOS_WindowsVista_ IMFStreamDescriptor;
+struct _Win32_SupportedOS_Windows7_ IMFStreamingSinkConfig;
+struct _Win32_SupportedOS_WindowsVista_ IMFStreamSink;
+struct _Win32_SupportedOS_Windows8_ IMFSystemId;
+struct _Win32_SupportedOS_Windows7_ IMFTimecodeTranslate;
+struct _Win32_SupportedOS_WindowsVista_ IMFTimer;
+struct _Win32_SupportedOS_WindowsVista_ IMFTopoLoader;
+struct _Win32_SupportedOS_WindowsVista_ IMFTopology;
+struct _Win32_SupportedOS_WindowsVista_ IMFTopologyNode;
+struct _Win32_SupportedOS_WindowsVista_ IMFTopologyNodeAttributeEditor;
+struct _Win32_SupportedOS_WindowsVista_ IMFTrackedSample;
+struct _Win32_SupportedOS_Windows7_ IMFTranscodeProfile;
+struct _Win32_SupportedOS_Windows7_ IMFTranscodeSinkInfoProvider;
+struct _Win32_SupportedOS_WindowsVista_ IMFTrustedInput;
+struct _Win32_SupportedOS_WindowsVista_ IMFTrustedOutput;
+struct _Win32_SupportedOS_19041_ IMFVideoCaptureSampleAllocator;
+struct _Win32_SupportedOS_Windows8_ IMFVideoProcessorControl;
+struct _Win32_SupportedOS_10240_ IMFVideoProcessorControl2;
+struct _Win32_SupportedOS_WindowsVista_ IMFVideoSampleAllocator;
+struct _Win32_SupportedOS_Windows7_ IMFVideoSampleAllocatorCallback;
+struct _Win32_SupportedOS_Windows8_ IMFVideoSampleAllocatorEx;
+struct _Win32_SupportedOS_Windows7_ IMFVideoSampleAllocatorNotify;
+struct _Win32_SupportedOS_10240_ IMFVideoSampleAllocatorNotifyEx;
+struct _Win32_SupportedOS_WindowsVista_ IMFWorkQueueServices;
+struct _Win32_SupportedOS_Windows8_ IMFWorkQueueServicesEx;
+#endif
 #include <winapifamily.h>
 #include <windef.h>
 #pragma region Desktop Family
@@ -7098,6 +7221,7 @@ STDAPI MFCreatePresentationDescriptor(
 #pragma endregion
 #pragma region Desktop or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_GAMES)
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFRequireProtectedEnvironment(
      _In_ IMFPresentationDescriptor* pPresentationDescriptor
      );
@@ -18022,6 +18146,7 @@ EXTERN_GUID( MF_SD_SAMI_LANGUAGE, 0x36fcb98a, 0x6cd0, 0x44cb, 0xac, 0xb9, 0xa8, 
 #if (WINVER >= _WIN32_WINNT_WIN7) 
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
+_Win32_SupportedOS_Windows7_
 STDAPI MFCreateSampleCopierMFT(_Outptr_ IMFTransform** ppCopierMFT);
 
 
@@ -19781,6 +19906,7 @@ EXTERN_C const IID IID_IMFContentProtectionDevice;
 STDAPI MFCreateContentProtectionDevice( 
    _In_ REFGUID ProtectionSystemId, 
    _Outptr_ IMFContentProtectionDevice **ContentProtectionDevice); 
+_Win32_SupportedOS_10240_
 STDAPI MFIsContentProtectionDeviceSupported( 
    _In_ REFGUID ProtectionSystemId, 
    _Out_ BOOL *isSupported); 

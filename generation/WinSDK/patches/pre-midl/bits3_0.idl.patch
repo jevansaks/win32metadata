@@ -1,14 +1,27 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bits3_0.idl b/generation/WinSDK/RecompiledIdlHeaders/um/bits3_0.idl
+index f09af5b1..aed75e55 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/bits3_0.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/bits3_0.idl
-@@ -1,3 +1,5 @@
+@@ -1,3 +1,17 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IBackgroundCopyCallback2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IBackgroundCopyFile3;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IBackgroundCopyJob4;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IBitsPeer;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IBitsPeerCacheAdministration;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IBitsPeerCacheRecord;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumBitsPeerCacheRecords;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumBitsPeers;")
++cpp_quote("#endif")
++
 +cpp_quote("#include <win32metadata_annotations.h>")
 +#include <win32metadata_annotations.h>
  
  /*++
  
-@@ -187,6 +189,7 @@
+@@ -187,6 +201,7 @@ cpp_quote("#define   BG_DISABLE_BRANCH_CACHE        0x0004")
  
      HRESULT DiscoverPeers();
  };

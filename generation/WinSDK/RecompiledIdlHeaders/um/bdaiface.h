@@ -411,6 +411,27 @@ extern "C"{
 /* [local] */ 
 
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IBDA_AutoDemodulateEx;
+struct _Win32_SupportedOS_WindowsVista_ IBDA_ConditionalAccess;
+struct _Win32_SupportedOS_Windows7_ IBDA_ConditionalAccessEx;
+struct _Win32_SupportedOS_Windows7_ IBDA_DRIDRMService;
+struct _Win32_SupportedOS_WindowsVista_ IBDA_DRM;
+struct _Win32_SupportedOS_WindowsVista_ IBDA_EasMessage;
+struct _Win32_SupportedOS_Windows7_ IBDA_Encoder;
+struct _Win32_SupportedOS_Windows7_ IBDA_EventingService;
+struct _Win32_SupportedOS_Windows7_ IBDA_FDC;
+struct _Win32_SupportedOS_Windows7_ IBDA_GuideDataDeliveryService;
+struct _Win32_SupportedOS_Windows7_ IBDA_ISDBConditionalAccess;
+struct _Win32_SupportedOS_Windows7_ IBDA_MUX;
+struct _Win32_SupportedOS_Windows7_ IBDA_UserActivityService;
+struct _Win32_SupportedOS_Windows2000_ IEnumPIDMap;
+struct _Win32_SupportedOS_WindowsXP_ IMPEG2PIDMap;
+struct _Win32_SupportedOS_WindowsXP_ IBroadcastEvent;
+struct _Win32_SupportedOS_Windows7_ IESEvent;
+struct _Win32_SupportedOS_Windows7_ IESEvents;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)

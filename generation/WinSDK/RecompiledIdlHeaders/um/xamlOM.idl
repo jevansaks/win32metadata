@@ -1,3 +1,13 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_14393_ IBitmapData;")
+cpp_quote("struct _Win32_SupportedOS_14393_ IVisualTreeService2;")
+cpp_quote("struct _Win32_SupportedOS_15063_ IVisualTreeService3;")
+cpp_quote("struct _Win32_SupportedOS_10240_ IVisualTreeServiceCallback;")
+cpp_quote("struct _Win32_SupportedOS_14393_ IVisualTreeServiceCallback2;")
+cpp_quote("struct _Win32_SupportedOS_10240_ IXamlDiagnostics;")
+cpp_quote("#endif")
+
 // Copyright (c) Microsoft Corporation.  All rights reserved.
 
 cpp_quote("#pragma region Application Family")

@@ -129,6 +129,19 @@ extern "C"{
 /* interface __MIDL_itf_wsdbase_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IWSDAddress;
+struct _Win32_SupportedOS_WindowsVista_ IWSDHttpAddress;
+struct _Win32_SupportedOS_Windows8_ IWSDHttpAuthParameters;
+struct _Win32_SupportedOS_WindowsVista_ IWSDHttpMessageParameters;
+struct _Win32_SupportedOS_WindowsVista_ IWSDMessageParameters;
+struct _Win32_SupportedOS_Windows7_ IWSDSignatureProperty;
+struct _Win32_SupportedOS_Windows7_ IWSDSSLClientCertificate;
+struct _Win32_SupportedOS_WindowsVista_ IWSDTransportAddress;
+struct _Win32_SupportedOS_WindowsVista_ IWSDUdpAddress;
+struct _Win32_SupportedOS_WindowsVista_ IWSDUdpMessageParameters;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -272,7 +285,7 @@ EXTERN_C const IID IID_IWSDAddress;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDAddress * This,
+            __RPC__in IWSDAddress * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -280,15 +293,15 @@ EXTERN_C const IID IID_IWSDAddress;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDAddress * This);
+            __RPC__in IWSDAddress * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDAddress * This);
+            __RPC__in IWSDAddress * This);
         
         DECLSPEC_XFGVIRT(IWSDAddress, Serialize)
         HRESULT ( STDMETHODCALLTYPE *Serialize )( 
-            IWSDAddress * This,
+            __RPC__in IWSDAddress * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(cchLength)  LPWSTR pszBuffer,
             /* [annotation][in] */ 
@@ -298,7 +311,7 @@ EXTERN_C const IID IID_IWSDAddress;
         
         DECLSPEC_XFGVIRT(IWSDAddress, Deserialize)
         HRESULT ( STDMETHODCALLTYPE *Deserialize )( 
-            IWSDAddress * This,
+            __RPC__in IWSDAddress * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszBuffer);
         
@@ -390,7 +403,7 @@ EXTERN_C const IID IID_IWSDTransportAddress;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDTransportAddress * This,
+            __RPC__in IWSDTransportAddress * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -398,15 +411,15 @@ EXTERN_C const IID IID_IWSDTransportAddress;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDTransportAddress * This);
+            __RPC__in IWSDTransportAddress * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDTransportAddress * This);
+            __RPC__in IWSDTransportAddress * This);
         
         DECLSPEC_XFGVIRT(IWSDAddress, Serialize)
         HRESULT ( STDMETHODCALLTYPE *Serialize )( 
-            IWSDTransportAddress * This,
+            __RPC__in IWSDTransportAddress * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(cchLength)  LPWSTR pszBuffer,
             /* [annotation][in] */ 
@@ -416,31 +429,31 @@ EXTERN_C const IID IID_IWSDTransportAddress;
         
         DECLSPEC_XFGVIRT(IWSDAddress, Deserialize)
         HRESULT ( STDMETHODCALLTYPE *Deserialize )( 
-            IWSDTransportAddress * This,
+            __RPC__in IWSDTransportAddress * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszBuffer);
         
         DECLSPEC_XFGVIRT(IWSDTransportAddress, GetPort)
         HRESULT ( STDMETHODCALLTYPE *GetPort )( 
-            IWSDTransportAddress * This,
+            __RPC__in IWSDTransportAddress * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwPort);
         
         DECLSPEC_XFGVIRT(IWSDTransportAddress, SetPort)
         HRESULT ( STDMETHODCALLTYPE *SetPort )( 
-            IWSDTransportAddress * This,
+            __RPC__in IWSDTransportAddress * This,
             /* [annotation][in] */ 
             _In_  WORD wPort);
         
         DECLSPEC_XFGVIRT(IWSDTransportAddress, GetTransportAddress)
         HRESULT ( STDMETHODCALLTYPE *GetTransportAddress )( 
-            IWSDTransportAddress * This,
+            __RPC__in IWSDTransportAddress * This,
             /* [annotation][out] */ 
             _Outptr_  LPCWSTR *ppszAddress);
         
         DECLSPEC_XFGVIRT(IWSDTransportAddress, GetTransportAddressEx)
         HRESULT ( STDMETHODCALLTYPE *GetTransportAddressEx )( 
-            IWSDTransportAddress * This,
+            __RPC__in IWSDTransportAddress * This,
             /* [annotation][in] */ 
             _In_  BOOL fSafe,
             /* [annotation][out] */ 
@@ -448,7 +461,7 @@ EXTERN_C const IID IID_IWSDTransportAddress;
         
         DECLSPEC_XFGVIRT(IWSDTransportAddress, SetTransportAddress)
         HRESULT ( STDMETHODCALLTYPE *SetTransportAddress )( 
-            IWSDTransportAddress * This,
+            __RPC__in IWSDTransportAddress * This,
             /* [annotation][in] */ 
             _In_opt_  LPCWSTR pszAddress);
         
@@ -904,7 +917,7 @@ EXTERN_C const IID IID_IWSDUdpAddress;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDUdpAddress * This,
+            __RPC__in IWSDUdpAddress * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -912,15 +925,15 @@ EXTERN_C const IID IID_IWSDUdpAddress;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDUdpAddress * This);
+            __RPC__in IWSDUdpAddress * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDUdpAddress * This);
+            __RPC__in IWSDUdpAddress * This);
         
         DECLSPEC_XFGVIRT(IWSDAddress, Serialize)
         HRESULT ( STDMETHODCALLTYPE *Serialize )( 
-            IWSDUdpAddress * This,
+            __RPC__in IWSDUdpAddress * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(cchLength)  LPWSTR pszBuffer,
             /* [annotation][in] */ 
@@ -930,31 +943,31 @@ EXTERN_C const IID IID_IWSDUdpAddress;
         
         DECLSPEC_XFGVIRT(IWSDAddress, Deserialize)
         HRESULT ( STDMETHODCALLTYPE *Deserialize )( 
-            IWSDUdpAddress * This,
+            __RPC__in IWSDUdpAddress * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszBuffer);
         
         DECLSPEC_XFGVIRT(IWSDTransportAddress, GetPort)
         HRESULT ( STDMETHODCALLTYPE *GetPort )( 
-            IWSDUdpAddress * This,
+            __RPC__in IWSDUdpAddress * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwPort);
         
         DECLSPEC_XFGVIRT(IWSDTransportAddress, SetPort)
         HRESULT ( STDMETHODCALLTYPE *SetPort )( 
-            IWSDUdpAddress * This,
+            __RPC__in IWSDUdpAddress * This,
             /* [annotation][in] */ 
             _In_  WORD wPort);
         
         DECLSPEC_XFGVIRT(IWSDTransportAddress, GetTransportAddress)
         HRESULT ( STDMETHODCALLTYPE *GetTransportAddress )( 
-            IWSDUdpAddress * This,
+            __RPC__in IWSDUdpAddress * This,
             /* [annotation][out] */ 
             _Outptr_  LPCWSTR *ppszAddress);
         
         DECLSPEC_XFGVIRT(IWSDTransportAddress, GetTransportAddressEx)
         HRESULT ( STDMETHODCALLTYPE *GetTransportAddressEx )( 
-            IWSDUdpAddress * This,
+            __RPC__in IWSDUdpAddress * This,
             /* [annotation][in] */ 
             _In_  BOOL fSafe,
             /* [annotation][out] */ 
@@ -962,65 +975,65 @@ EXTERN_C const IID IID_IWSDUdpAddress;
         
         DECLSPEC_XFGVIRT(IWSDTransportAddress, SetTransportAddress)
         HRESULT ( STDMETHODCALLTYPE *SetTransportAddress )( 
-            IWSDUdpAddress * This,
+            __RPC__in IWSDUdpAddress * This,
             /* [annotation][in] */ 
             _In_opt_  LPCWSTR pszAddress);
         
         DECLSPEC_XFGVIRT(IWSDUdpAddress, SetSockaddr)
         HRESULT ( STDMETHODCALLTYPE *SetSockaddr )( 
-            IWSDUdpAddress * This,
+            __RPC__in IWSDUdpAddress * This,
             /* [annotation][in] */ 
             _In_  const SOCKADDR_STORAGE *pSockAddr);
         
         DECLSPEC_XFGVIRT(IWSDUdpAddress, GetSockaddr)
         HRESULT ( STDMETHODCALLTYPE *GetSockaddr )( 
-            IWSDUdpAddress * This,
+            __RPC__in IWSDUdpAddress * This,
             /* [annotation][out] */ 
             _Out_  SOCKADDR_STORAGE *pSockAddr);
         
         DECLSPEC_XFGVIRT(IWSDUdpAddress, SetExclusive)
         HRESULT ( STDMETHODCALLTYPE *SetExclusive )( 
-            IWSDUdpAddress * This,
+            __RPC__in IWSDUdpAddress * This,
             /* [annotation][in] */ 
             _In_  BOOL fExclusive);
         
         DECLSPEC_XFGVIRT(IWSDUdpAddress, GetExclusive)
         HRESULT ( STDMETHODCALLTYPE *GetExclusive )( 
-            IWSDUdpAddress * This);
+            __RPC__in IWSDUdpAddress * This);
         
         DECLSPEC_XFGVIRT(IWSDUdpAddress, SetMessageType)
         HRESULT ( STDMETHODCALLTYPE *SetMessageType )( 
-            IWSDUdpAddress * This,
+            __RPC__in IWSDUdpAddress * This,
             /* [annotation][in] */ 
             _In_  WSDUdpMessageType messageType);
         
         DECLSPEC_XFGVIRT(IWSDUdpAddress, GetMessageType)
         HRESULT ( STDMETHODCALLTYPE *GetMessageType )( 
-            IWSDUdpAddress * This,
+            __RPC__in IWSDUdpAddress * This,
             /* [annotation][out] */ 
             _Out_  WSDUdpMessageType *pMessageType);
         
         DECLSPEC_XFGVIRT(IWSDUdpAddress, SetTTL)
         HRESULT ( STDMETHODCALLTYPE *SetTTL )( 
-            IWSDUdpAddress * This,
+            __RPC__in IWSDUdpAddress * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTTL);
         
         DECLSPEC_XFGVIRT(IWSDUdpAddress, GetTTL)
         HRESULT ( STDMETHODCALLTYPE *GetTTL )( 
-            IWSDUdpAddress * This,
+            __RPC__in IWSDUdpAddress * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwTTL);
         
         DECLSPEC_XFGVIRT(IWSDUdpAddress, SetAlias)
         HRESULT ( STDMETHODCALLTYPE *SetAlias )( 
-            IWSDUdpAddress * This,
+            __RPC__in IWSDUdpAddress * This,
             /* [annotation][in] */ 
             _In_  const GUID *pAlias);
         
         DECLSPEC_XFGVIRT(IWSDUdpAddress, GetAlias)
         HRESULT ( STDMETHODCALLTYPE *GetAlias )( 
-            IWSDUdpAddress * This,
+            __RPC__in IWSDUdpAddress * This,
             /* [annotation][out] */ 
             _Out_  GUID *pAlias);
         
@@ -1182,7 +1195,7 @@ EXTERN_C const IID IID_IWSDHttpMessageParameters;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDHttpMessageParameters * This,
+            __RPC__in IWSDHttpMessageParameters * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1190,93 +1203,93 @@ EXTERN_C const IID IID_IWSDHttpMessageParameters;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDHttpMessageParameters * This);
+            __RPC__in IWSDHttpMessageParameters * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDHttpMessageParameters * This);
+            __RPC__in IWSDHttpMessageParameters * This);
         
         DECLSPEC_XFGVIRT(IWSDMessageParameters, GetLocalAddress)
         HRESULT ( STDMETHODCALLTYPE *GetLocalAddress )( 
-            IWSDHttpMessageParameters * This,
+            __RPC__in IWSDHttpMessageParameters * This,
             /* [annotation][out] */ 
             _Out_  IWSDAddress **ppAddress);
         
         DECLSPEC_XFGVIRT(IWSDMessageParameters, SetLocalAddress)
         HRESULT ( STDMETHODCALLTYPE *SetLocalAddress )( 
-            IWSDHttpMessageParameters * This,
+            __RPC__in IWSDHttpMessageParameters * This,
             /* [annotation][in] */ 
             _In_  IWSDAddress *pAddress);
         
         DECLSPEC_XFGVIRT(IWSDMessageParameters, GetRemoteAddress)
         HRESULT ( STDMETHODCALLTYPE *GetRemoteAddress )( 
-            IWSDHttpMessageParameters * This,
+            __RPC__in IWSDHttpMessageParameters * This,
             /* [annotation][out] */ 
             _Out_  IWSDAddress **ppAddress);
         
         DECLSPEC_XFGVIRT(IWSDMessageParameters, SetRemoteAddress)
         HRESULT ( STDMETHODCALLTYPE *SetRemoteAddress )( 
-            IWSDHttpMessageParameters * This,
+            __RPC__in IWSDHttpMessageParameters * This,
             /* [annotation][in] */ 
             _In_  IWSDAddress *pAddress);
         
         DECLSPEC_XFGVIRT(IWSDMessageParameters, GetLowerParameters)
         HRESULT ( STDMETHODCALLTYPE *GetLowerParameters )( 
-            IWSDHttpMessageParameters * This,
+            __RPC__in IWSDHttpMessageParameters * This,
             /* [annotation][out] */ 
             _Out_  IWSDMessageParameters **ppTxParams);
         
         DECLSPEC_XFGVIRT(IWSDHttpMessageParameters, SetInboundHttpHeaders)
         HRESULT ( STDMETHODCALLTYPE *SetInboundHttpHeaders )( 
-            IWSDHttpMessageParameters * This,
+            __RPC__in IWSDHttpMessageParameters * This,
             /* [annotation][in] */ 
             _In_opt_  LPCWSTR pszHeaders);
         
         DECLSPEC_XFGVIRT(IWSDHttpMessageParameters, GetInboundHttpHeaders)
         HRESULT ( STDMETHODCALLTYPE *GetInboundHttpHeaders )( 
-            IWSDHttpMessageParameters * This,
+            __RPC__in IWSDHttpMessageParameters * This,
             /* [annotation][out] */ 
             _Outptr_  LPCWSTR *ppszHeaders);
         
         DECLSPEC_XFGVIRT(IWSDHttpMessageParameters, SetOutboundHttpHeaders)
         HRESULT ( STDMETHODCALLTYPE *SetOutboundHttpHeaders )( 
-            IWSDHttpMessageParameters * This,
+            __RPC__in IWSDHttpMessageParameters * This,
             /* [annotation][in] */ 
             _In_opt_  LPCWSTR pszHeaders);
         
         DECLSPEC_XFGVIRT(IWSDHttpMessageParameters, GetOutboundHttpHeaders)
         HRESULT ( STDMETHODCALLTYPE *GetOutboundHttpHeaders )( 
-            IWSDHttpMessageParameters * This,
+            __RPC__in IWSDHttpMessageParameters * This,
             /* [annotation][out] */ 
             _Outptr_  LPCWSTR *ppszHeaders);
         
         DECLSPEC_XFGVIRT(IWSDHttpMessageParameters, SetID)
         HRESULT ( STDMETHODCALLTYPE *SetID )( 
-            IWSDHttpMessageParameters * This,
+            __RPC__in IWSDHttpMessageParameters * This,
             /* [annotation][in] */ 
             _In_opt_  LPCWSTR pszId);
         
         DECLSPEC_XFGVIRT(IWSDHttpMessageParameters, GetID)
         HRESULT ( STDMETHODCALLTYPE *GetID )( 
-            IWSDHttpMessageParameters * This,
+            __RPC__in IWSDHttpMessageParameters * This,
             /* [annotation][out] */ 
             _Outptr_  LPCWSTR *ppszId);
         
         DECLSPEC_XFGVIRT(IWSDHttpMessageParameters, SetContext)
         HRESULT ( STDMETHODCALLTYPE *SetContext )( 
-            IWSDHttpMessageParameters * This,
+            __RPC__in IWSDHttpMessageParameters * This,
             /* [annotation][in] */ 
             _In_  IUnknown *pContext);
         
         DECLSPEC_XFGVIRT(IWSDHttpMessageParameters, GetContext)
         HRESULT ( STDMETHODCALLTYPE *GetContext )( 
-            IWSDHttpMessageParameters * This,
+            __RPC__in IWSDHttpMessageParameters * This,
             /* [annotation][out] */ 
             _Outptr_  IUnknown **ppContext);
         
         DECLSPEC_XFGVIRT(IWSDHttpMessageParameters, Clear)
         HRESULT ( STDMETHODCALLTYPE *Clear )( 
-            IWSDHttpMessageParameters * This);
+            __RPC__in IWSDHttpMessageParameters * This);
         
         END_INTERFACE
     } IWSDHttpMessageParametersVtbl;
@@ -1406,7 +1419,7 @@ EXTERN_C const IID IID_IWSDHttpAddress;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDHttpAddress * This,
+            __RPC__in IWSDHttpAddress * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1414,15 +1427,15 @@ EXTERN_C const IID IID_IWSDHttpAddress;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDHttpAddress * This);
+            __RPC__in IWSDHttpAddress * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDHttpAddress * This);
+            __RPC__in IWSDHttpAddress * This);
         
         DECLSPEC_XFGVIRT(IWSDAddress, Serialize)
         HRESULT ( STDMETHODCALLTYPE *Serialize )( 
-            IWSDHttpAddress * This,
+            __RPC__in IWSDHttpAddress * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(cchLength)  LPWSTR pszBuffer,
             /* [annotation][in] */ 
@@ -1432,31 +1445,31 @@ EXTERN_C const IID IID_IWSDHttpAddress;
         
         DECLSPEC_XFGVIRT(IWSDAddress, Deserialize)
         HRESULT ( STDMETHODCALLTYPE *Deserialize )( 
-            IWSDHttpAddress * This,
+            __RPC__in IWSDHttpAddress * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszBuffer);
         
         DECLSPEC_XFGVIRT(IWSDTransportAddress, GetPort)
         HRESULT ( STDMETHODCALLTYPE *GetPort )( 
-            IWSDHttpAddress * This,
+            __RPC__in IWSDHttpAddress * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwPort);
         
         DECLSPEC_XFGVIRT(IWSDTransportAddress, SetPort)
         HRESULT ( STDMETHODCALLTYPE *SetPort )( 
-            IWSDHttpAddress * This,
+            __RPC__in IWSDHttpAddress * This,
             /* [annotation][in] */ 
             _In_  WORD wPort);
         
         DECLSPEC_XFGVIRT(IWSDTransportAddress, GetTransportAddress)
         HRESULT ( STDMETHODCALLTYPE *GetTransportAddress )( 
-            IWSDHttpAddress * This,
+            __RPC__in IWSDHttpAddress * This,
             /* [annotation][out] */ 
             _Outptr_  LPCWSTR *ppszAddress);
         
         DECLSPEC_XFGVIRT(IWSDTransportAddress, GetTransportAddressEx)
         HRESULT ( STDMETHODCALLTYPE *GetTransportAddressEx )( 
-            IWSDHttpAddress * This,
+            __RPC__in IWSDHttpAddress * This,
             /* [annotation][in] */ 
             _In_  BOOL fSafe,
             /* [annotation][out] */ 
@@ -1464,29 +1477,29 @@ EXTERN_C const IID IID_IWSDHttpAddress;
         
         DECLSPEC_XFGVIRT(IWSDTransportAddress, SetTransportAddress)
         HRESULT ( STDMETHODCALLTYPE *SetTransportAddress )( 
-            IWSDHttpAddress * This,
+            __RPC__in IWSDHttpAddress * This,
             /* [annotation][in] */ 
             _In_opt_  LPCWSTR pszAddress);
         
         DECLSPEC_XFGVIRT(IWSDHttpAddress, GetSecure)
         HRESULT ( STDMETHODCALLTYPE *GetSecure )( 
-            IWSDHttpAddress * This);
+            __RPC__in IWSDHttpAddress * This);
         
         DECLSPEC_XFGVIRT(IWSDHttpAddress, SetSecure)
         HRESULT ( STDMETHODCALLTYPE *SetSecure )( 
-            IWSDHttpAddress * This,
+            __RPC__in IWSDHttpAddress * This,
             /* [annotation][in] */ 
             _In_  BOOL fSecure);
         
         DECLSPEC_XFGVIRT(IWSDHttpAddress, GetPath)
         HRESULT ( STDMETHODCALLTYPE *GetPath )( 
-            IWSDHttpAddress * This,
+            __RPC__in IWSDHttpAddress * This,
             /* [annotation][out] */ 
             _Outptr_  LPCWSTR *ppszPath);
         
         DECLSPEC_XFGVIRT(IWSDHttpAddress, SetPath)
         HRESULT ( STDMETHODCALLTYPE *SetPath )( 
-            IWSDHttpAddress * This,
+            __RPC__in IWSDHttpAddress * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszPath);
         
@@ -1602,7 +1615,7 @@ EXTERN_C const IID IID_IWSDSSLClientCertificate;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDSSLClientCertificate * This,
+            __RPC__in IWSDSSLClientCertificate * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1610,21 +1623,21 @@ EXTERN_C const IID IID_IWSDSSLClientCertificate;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDSSLClientCertificate * This);
+            __RPC__in IWSDSSLClientCertificate * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDSSLClientCertificate * This);
+            __RPC__in IWSDSSLClientCertificate * This);
         
         DECLSPEC_XFGVIRT(IWSDSSLClientCertificate, GetClientCertificate)
         HRESULT ( STDMETHODCALLTYPE *GetClientCertificate )( 
-            IWSDSSLClientCertificate * This,
+            __RPC__in IWSDSSLClientCertificate * This,
             /* [annotation][out][in] */ 
             _Outptr_  PCCERT_CONTEXT *ppCertContext);
         
         DECLSPEC_XFGVIRT(IWSDSSLClientCertificate, GetMappedAccessToken)
         HRESULT ( STDMETHODCALLTYPE *GetMappedAccessToken )( 
-            IWSDSSLClientCertificate * This,
+            __RPC__in IWSDSSLClientCertificate * This,
             /* [annotation][out][in] */ 
             _Out_  HANDLE *phToken);
         
@@ -1702,7 +1715,7 @@ EXTERN_C const IID IID_IWSDHttpAuthParameters;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDHttpAuthParameters * This,
+            __RPC__in IWSDHttpAuthParameters * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1710,21 +1723,21 @@ EXTERN_C const IID IID_IWSDHttpAuthParameters;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDHttpAuthParameters * This);
+            __RPC__in IWSDHttpAuthParameters * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDHttpAuthParameters * This);
+            __RPC__in IWSDHttpAuthParameters * This);
         
         DECLSPEC_XFGVIRT(IWSDHttpAuthParameters, GetClientAccessToken)
         HRESULT ( STDMETHODCALLTYPE *GetClientAccessToken )( 
-            IWSDHttpAuthParameters * This,
+            __RPC__in IWSDHttpAuthParameters * This,
             /* [annotation][out] */ 
             _Out_  HANDLE *phToken);
         
         DECLSPEC_XFGVIRT(IWSDHttpAuthParameters, GetAuthType)
         HRESULT ( STDMETHODCALLTYPE *GetAuthType )( 
-            IWSDHttpAuthParameters * This,
+            __RPC__in IWSDHttpAuthParameters * This,
             /* [annotation][out] */ 
             _Out_  PWSD_SECURITY_HTTP_AUTH_SCHEMES pAuthType);
         
@@ -1820,7 +1833,7 @@ EXTERN_C const IID IID_IWSDSignatureProperty;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDSignatureProperty * This,
+            __RPC__in IWSDSignatureProperty * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1828,27 +1841,27 @@ EXTERN_C const IID IID_IWSDSignatureProperty;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDSignatureProperty * This);
+            __RPC__in IWSDSignatureProperty * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDSignatureProperty * This);
+            __RPC__in IWSDSignatureProperty * This);
         
         DECLSPEC_XFGVIRT(IWSDSignatureProperty, IsMessageSigned)
         HRESULT ( STDMETHODCALLTYPE *IsMessageSigned )( 
-            IWSDSignatureProperty * This,
+            __RPC__in IWSDSignatureProperty * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbSigned);
         
         DECLSPEC_XFGVIRT(IWSDSignatureProperty, IsMessageSignatureTrusted)
         HRESULT ( STDMETHODCALLTYPE *IsMessageSignatureTrusted )( 
-            IWSDSignatureProperty * This,
+            __RPC__in IWSDSignatureProperty * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbSignatureTrusted);
         
         DECLSPEC_XFGVIRT(IWSDSignatureProperty, GetKeyInfo)
         HRESULT ( STDMETHODCALLTYPE *GetKeyInfo )( 
-            IWSDSignatureProperty * This,
+            __RPC__in IWSDSignatureProperty * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_bytes_to_opt_(*pdwKeyInfoSize, *pdwKeyInfoSize)  BYTE *pbKeyInfo,
             /* [annotation][out][in] */ 
@@ -1856,7 +1869,7 @@ EXTERN_C const IID IID_IWSDSignatureProperty;
         
         DECLSPEC_XFGVIRT(IWSDSignatureProperty, GetSignature)
         HRESULT ( STDMETHODCALLTYPE *GetSignature )( 
-            IWSDSignatureProperty * This,
+            __RPC__in IWSDSignatureProperty * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_bytes_to_opt_(*pdwSignatureSize, *pdwSignatureSize)  BYTE *pbSignature,
             /* [annotation][out][in] */ 
@@ -1864,7 +1877,7 @@ EXTERN_C const IID IID_IWSDSignatureProperty;
         
         DECLSPEC_XFGVIRT(IWSDSignatureProperty, GetSignedInfoHash)
         HRESULT ( STDMETHODCALLTYPE *GetSignedInfoHash )( 
-            IWSDSignatureProperty * This,
+            __RPC__in IWSDSignatureProperty * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_bytes_to_opt_(*pdwHashSize, *pdwHashSize)  BYTE *pbSignedInfoHash,
             /* [annotation][out][in] */ 

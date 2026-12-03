@@ -116,6 +116,14 @@ extern "C"{
 /* interface __MIDL_itf_sdoias_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Server2008_ ISdo;
+struct _Win32_SupportedOS_Server2008_ ISdoCollection;
+struct _Win32_SupportedOS_Server2008_ ISdoDictionaryOld;
+struct _Win32_SupportedOS_Server2008_ ISdoMachine;
+struct _Win32_SupportedOS_Server2008_ ISdoServiceControl;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -829,7 +837,7 @@ EXTERN_C const IID IID_ISdoMachine;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetDictionarySDO( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppDictionarySDO) = 0;
+            _Out_  IUnknown **ppDictionarySDO) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetServiceSDO( 
             /* [annotation][in] */ 
@@ -837,7 +845,7 @@ EXTERN_C const IID IID_ISdoMachine;
             /* [annotation][in] */ 
             _In_  BSTR bstrServiceName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppServiceSDO) = 0;
+            _Out_  IUnknown **ppServiceSDO) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetUserSDO( 
             /* [annotation][in] */ 
@@ -845,27 +853,27 @@ EXTERN_C const IID IID_ISdoMachine;
             /* [annotation][in] */ 
             _In_  BSTR bstrUserName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUserSDO) = 0;
+            _Out_  IUnknown **ppUserSDO) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetOSType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IASOSTYPE *eOSType) = 0;
+            _Out_  IASOSTYPE *eOSType) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetDomainType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IASDOMAINTYPE *eDomainType) = 0;
+            _Out_  IASDOMAINTYPE *eDomainType) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE IsDirectoryAvailable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *boolDirectoryAvailable) = 0;
+            _Out_  VARIANT_BOOL *boolDirectoryAvailable) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetAttachedComputer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrComputerName) = 0;
+            _Out_  BSTR *bstrComputerName) = 0;
         
         virtual /* [hidden][id] */ HRESULT STDMETHODCALLTYPE GetSDOSchema( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppSDOSchema) = 0;
+            _Out_  IUnknown **ppSDOSchema) = 0;
         
     };
     
@@ -923,7 +931,7 @@ EXTERN_C const IID IID_ISdoMachine;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISdoMachine * This,
+            __RPC__in ISdoMachine * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -951,7 +959,7 @@ EXTERN_C const IID IID_ISdoMachine;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetDictionarySDO )( 
             __RPC__in ISdoMachine * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppDictionarySDO);
+            _Out_  IUnknown **ppDictionarySDO);
         
         DECLSPEC_XFGVIRT(ISdoMachine, GetServiceSDO)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetServiceSDO )( 
@@ -961,7 +969,7 @@ EXTERN_C const IID IID_ISdoMachine;
             /* [annotation][in] */ 
             _In_  BSTR bstrServiceName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppServiceSDO);
+            _Out_  IUnknown **ppServiceSDO);
         
         DECLSPEC_XFGVIRT(ISdoMachine, GetUserSDO)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetUserSDO )( 
@@ -971,37 +979,37 @@ EXTERN_C const IID IID_ISdoMachine;
             /* [annotation][in] */ 
             _In_  BSTR bstrUserName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUserSDO);
+            _Out_  IUnknown **ppUserSDO);
         
         DECLSPEC_XFGVIRT(ISdoMachine, GetOSType)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetOSType )( 
             __RPC__in ISdoMachine * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IASOSTYPE *eOSType);
+            _Out_  IASOSTYPE *eOSType);
         
         DECLSPEC_XFGVIRT(ISdoMachine, GetDomainType)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetDomainType )( 
             __RPC__in ISdoMachine * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IASDOMAINTYPE *eDomainType);
+            _Out_  IASDOMAINTYPE *eDomainType);
         
         DECLSPEC_XFGVIRT(ISdoMachine, IsDirectoryAvailable)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsDirectoryAvailable )( 
             __RPC__in ISdoMachine * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *boolDirectoryAvailable);
+            _Out_  VARIANT_BOOL *boolDirectoryAvailable);
         
         DECLSPEC_XFGVIRT(ISdoMachine, GetAttachedComputer)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetAttachedComputer )( 
             __RPC__in ISdoMachine * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrComputerName);
+            _Out_  BSTR *bstrComputerName);
         
         DECLSPEC_XFGVIRT(ISdoMachine, GetSDOSchema)
         /* [hidden][id] */ HRESULT ( STDMETHODCALLTYPE *GetSDOSchema )( 
             __RPC__in ISdoMachine * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppSDOSchema);
+            _Out_  IUnknown **ppSDOSchema);
         
         END_INTERFACE
     } ISdoMachineVtbl;
@@ -1096,7 +1104,7 @@ EXTERN_C const IID IID_ISdoMachine2;
             /* [annotation][in] */ 
             _In_  BSTR bstrServiceName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppTemplatesSDO) = 0;
+            _Out_  IUnknown **ppTemplatesSDO) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE EnableTemplates( void) = 0;
         
@@ -1172,7 +1180,7 @@ EXTERN_C const IID IID_ISdoMachine2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISdoMachine2 * This,
+            __RPC__in ISdoMachine2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1200,7 +1208,7 @@ EXTERN_C const IID IID_ISdoMachine2;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetDictionarySDO )( 
             __RPC__in ISdoMachine2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppDictionarySDO);
+            _Out_  IUnknown **ppDictionarySDO);
         
         DECLSPEC_XFGVIRT(ISdoMachine, GetServiceSDO)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetServiceSDO )( 
@@ -1210,7 +1218,7 @@ EXTERN_C const IID IID_ISdoMachine2;
             /* [annotation][in] */ 
             _In_  BSTR bstrServiceName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppServiceSDO);
+            _Out_  IUnknown **ppServiceSDO);
         
         DECLSPEC_XFGVIRT(ISdoMachine, GetUserSDO)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetUserSDO )( 
@@ -1220,37 +1228,37 @@ EXTERN_C const IID IID_ISdoMachine2;
             /* [annotation][in] */ 
             _In_  BSTR bstrUserName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUserSDO);
+            _Out_  IUnknown **ppUserSDO);
         
         DECLSPEC_XFGVIRT(ISdoMachine, GetOSType)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetOSType )( 
             __RPC__in ISdoMachine2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IASOSTYPE *eOSType);
+            _Out_  IASOSTYPE *eOSType);
         
         DECLSPEC_XFGVIRT(ISdoMachine, GetDomainType)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetDomainType )( 
             __RPC__in ISdoMachine2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IASDOMAINTYPE *eDomainType);
+            _Out_  IASDOMAINTYPE *eDomainType);
         
         DECLSPEC_XFGVIRT(ISdoMachine, IsDirectoryAvailable)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsDirectoryAvailable )( 
             __RPC__in ISdoMachine2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *boolDirectoryAvailable);
+            _Out_  VARIANT_BOOL *boolDirectoryAvailable);
         
         DECLSPEC_XFGVIRT(ISdoMachine, GetAttachedComputer)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetAttachedComputer )( 
             __RPC__in ISdoMachine2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrComputerName);
+            _Out_  BSTR *bstrComputerName);
         
         DECLSPEC_XFGVIRT(ISdoMachine, GetSDOSchema)
         /* [hidden][id] */ HRESULT ( STDMETHODCALLTYPE *GetSDOSchema )( 
             __RPC__in ISdoMachine2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppSDOSchema);
+            _Out_  IUnknown **ppSDOSchema);
         
         DECLSPEC_XFGVIRT(ISdoMachine2, GetTemplatesSDO)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetTemplatesSDO )( 
@@ -1258,7 +1266,7 @@ EXTERN_C const IID IID_ISdoMachine2;
             /* [annotation][in] */ 
             _In_  BSTR bstrServiceName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppTemplatesSDO);
+            _Out_  IUnknown **ppTemplatesSDO);
         
         DECLSPEC_XFGVIRT(ISdoMachine2, EnableTemplates)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnableTemplates )( 
@@ -1397,7 +1405,7 @@ EXTERN_C const IID IID_ISdoServiceControl;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetServiceStatus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *status) = 0;
+            _Out_  LONG *status) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE ResetService( void) = 0;
         
@@ -1457,7 +1465,7 @@ EXTERN_C const IID IID_ISdoServiceControl;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISdoServiceControl * This,
+            __RPC__in ISdoServiceControl * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1487,7 +1495,7 @@ EXTERN_C const IID IID_ISdoServiceControl;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetServiceStatus )( 
             __RPC__in ISdoServiceControl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *status);
+            _Out_  LONG *status);
         
         DECLSPEC_XFGVIRT(ISdoServiceControl, ResetService)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *ResetService )( 
@@ -1571,13 +1579,13 @@ EXTERN_C const IID IID_ISdo;
             /* [annotation][in] */ 
             _In_  LONG Id,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppPropertyInfo) = 0;
+            _Out_  IUnknown **ppPropertyInfo) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetProperty( 
             /* [annotation][in] */ 
             _In_  LONG Id,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue) = 0;
+            _Out_  VARIANT *pValue) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE PutProperty( 
             /* [annotation][in] */ 
@@ -1595,7 +1603,7 @@ EXTERN_C const IID IID_ISdo;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppEnumVARIANT) = 0;
+            _Out_  IUnknown **ppEnumVARIANT) = 0;
         
     };
     
@@ -1653,7 +1661,7 @@ EXTERN_C const IID IID_ISdo;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISdo * This,
+            __RPC__in ISdo * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1677,7 +1685,7 @@ EXTERN_C const IID IID_ISdo;
             /* [annotation][in] */ 
             _In_  LONG Id,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppPropertyInfo);
+            _Out_  IUnknown **ppPropertyInfo);
         
         DECLSPEC_XFGVIRT(ISdo, GetProperty)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetProperty )( 
@@ -1685,7 +1693,7 @@ EXTERN_C const IID IID_ISdo;
             /* [annotation][in] */ 
             _In_  LONG Id,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue);
+            _Out_  VARIANT *pValue);
         
         DECLSPEC_XFGVIRT(ISdo, PutProperty)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *PutProperty )( 
@@ -1713,7 +1721,7 @@ EXTERN_C const IID IID_ISdo;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISdo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppEnumVARIANT);
+            _Out_  IUnknown **ppEnumVARIANT);
         
         END_INTERFACE
     } ISdoVtbl;
@@ -1800,7 +1808,7 @@ EXTERN_C const IID IID_ISdoCollection;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pCount) = 0;
+            _Out_  long *pCount) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -1820,17 +1828,17 @@ EXTERN_C const IID IID_ISdoCollection;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool) = 0;
+            _Out_  VARIANT_BOOL *pBool) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Item( 
             /* [annotation][in] */ 
             _In_  VARIANT *Name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **pItem) = 0;
+            _Out_  IDispatch **pItem) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppEnumVARIANT) = 0;
+            _Out_  IUnknown **ppEnumVARIANT) = 0;
         
     };
     
@@ -1888,7 +1896,7 @@ EXTERN_C const IID IID_ISdoCollection;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISdoCollection * This,
+            __RPC__in ISdoCollection * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1910,7 +1918,7 @@ EXTERN_C const IID IID_ISdoCollection;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ISdoCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pCount);
+            _Out_  long *pCount);
         
         DECLSPEC_XFGVIRT(ISdoCollection, Add)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -1940,7 +1948,7 @@ EXTERN_C const IID IID_ISdoCollection;
             /* [annotation][in] */ 
             _In_  BSTR bstrName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(ISdoCollection, Item)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Item )( 
@@ -1948,13 +1956,13 @@ EXTERN_C const IID IID_ISdoCollection;
             /* [annotation][in] */ 
             _In_  VARIANT *Name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **pItem);
+            _Out_  IDispatch **pItem);
         
         DECLSPEC_XFGVIRT(ISdoCollection, get__NewEnum)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ISdoCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppEnumVARIANT);
+            _Out_  IUnknown **ppEnumVARIANT);
         
         END_INTERFACE
     } ISdoCollectionVtbl;
@@ -2120,7 +2128,7 @@ EXTERN_C const IID IID_ITemplateSdo;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ITemplateSdo * This,
+            __RPC__in ITemplateSdo * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2144,7 +2152,7 @@ EXTERN_C const IID IID_ITemplateSdo;
             /* [annotation][in] */ 
             _In_  LONG Id,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppPropertyInfo);
+            _Out_  IUnknown **ppPropertyInfo);
         
         DECLSPEC_XFGVIRT(ISdo, GetProperty)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetProperty )( 
@@ -2152,7 +2160,7 @@ EXTERN_C const IID IID_ITemplateSdo;
             /* [annotation][in] */ 
             _In_  LONG Id,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValue);
+            _Out_  VARIANT *pValue);
         
         DECLSPEC_XFGVIRT(ISdo, PutProperty)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *PutProperty )( 
@@ -2180,7 +2188,7 @@ EXTERN_C const IID IID_ITemplateSdo;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ITemplateSdo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppEnumVARIANT);
+            _Out_  IUnknown **ppEnumVARIANT);
         
         DECLSPEC_XFGVIRT(ITemplateSdo, AddToCollection)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddToCollection )( 
@@ -2307,7 +2315,7 @@ EXTERN_C const IID IID_ISdoDictionaryOld;
             /* [annotation][out][in] */ 
             _Inout_  VARIANT *Id,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValues) = 0;
+            _Out_  VARIANT *pValues) = 0;
         
         virtual /* [hidden][id] */ HRESULT STDMETHODCALLTYPE GetAttributeInfo( 
             /* [annotation][in] */ 
@@ -2315,7 +2323,7 @@ EXTERN_C const IID IID_ISdoDictionaryOld;
             /* [annotation][in] */ 
             _In_  VARIANT *pInfoIDs,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pInfoValues) = 0;
+            _Out_  VARIANT *pInfoValues) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE EnumAttributeValues( 
             /* [annotation][in] */ 
@@ -2323,19 +2331,19 @@ EXTERN_C const IID IID_ISdoDictionaryOld;
             /* [annotation][out] */ 
             _Out_  VARIANT *pValueIds,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValuesDesc) = 0;
+            _Out_  VARIANT *pValuesDesc) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE CreateAttribute( 
             /* [annotation][in] */ 
             _In_  ATTRIBUTEID Id,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppAttributeObject) = 0;
+            _Out_  IDispatch **ppAttributeObject) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetAttributeID( 
             /* [annotation][in] */ 
             _In_  BSTR bstrAttributeName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ATTRIBUTEID *pId) = 0;
+            _Out_  ATTRIBUTEID *pId) = 0;
         
     };
     
@@ -2393,7 +2401,7 @@ EXTERN_C const IID IID_ISdoDictionaryOld;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISdoDictionaryOld * This,
+            __RPC__in ISdoDictionaryOld * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2417,7 +2425,7 @@ EXTERN_C const IID IID_ISdoDictionaryOld;
             /* [annotation][out][in] */ 
             _Inout_  VARIANT *Id,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValues);
+            _Out_  VARIANT *pValues);
         
         DECLSPEC_XFGVIRT(ISdoDictionaryOld, GetAttributeInfo)
         /* [hidden][id] */ HRESULT ( STDMETHODCALLTYPE *GetAttributeInfo )( 
@@ -2427,7 +2435,7 @@ EXTERN_C const IID IID_ISdoDictionaryOld;
             /* [annotation][in] */ 
             _In_  VARIANT *pInfoIDs,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pInfoValues);
+            _Out_  VARIANT *pInfoValues);
         
         DECLSPEC_XFGVIRT(ISdoDictionaryOld, EnumAttributeValues)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnumAttributeValues )( 
@@ -2437,7 +2445,7 @@ EXTERN_C const IID IID_ISdoDictionaryOld;
             /* [annotation][out] */ 
             _Out_  VARIANT *pValueIds,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pValuesDesc);
+            _Out_  VARIANT *pValuesDesc);
         
         DECLSPEC_XFGVIRT(ISdoDictionaryOld, CreateAttribute)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *CreateAttribute )( 
@@ -2445,7 +2453,7 @@ EXTERN_C const IID IID_ISdoDictionaryOld;
             /* [annotation][in] */ 
             _In_  ATTRIBUTEID Id,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppAttributeObject);
+            _Out_  IDispatch **ppAttributeObject);
         
         DECLSPEC_XFGVIRT(ISdoDictionaryOld, GetAttributeID)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetAttributeID )( 
@@ -2453,7 +2461,7 @@ EXTERN_C const IID IID_ISdoDictionaryOld;
             /* [annotation][in] */ 
             _In_  BSTR bstrAttributeName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ATTRIBUTEID *pId);
+            _Out_  ATTRIBUTEID *pId);
         
         END_INTERFACE
     } ISdoDictionaryOldVtbl;

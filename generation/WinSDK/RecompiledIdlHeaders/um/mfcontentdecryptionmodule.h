@@ -93,6 +93,14 @@ extern "C"{
 /* interface __MIDL_itf_mfcontentdecryptionmodule_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_19041_ IMFContentDecryptionModule;
+struct _Win32_SupportedOS_19041_ IMFContentDecryptionModuleAccess;
+struct _Win32_SupportedOS_19041_ IMFContentDecryptionModuleFactory;
+struct _Win32_SupportedOS_19041_ IMFContentDecryptionModuleSession;
+struct _Win32_SupportedOS_19041_ IMFContentDecryptionModuleSessionCallbacks;
+#endif
 #pragma region Application Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP)
 
@@ -735,7 +743,7 @@ EXTERN_C const IID IID_IMFContentDecryptionModuleFactory;
         virtual BOOL STDMETHODCALLTYPE IsTypeSupported( 
             /* [annotation][in] */ 
             _In_  LPCWSTR keySystem,
-            /* [optional][in] */ LPCWSTR contentType) = 0;
+            /* [optional][in] */ __RPC__in LPCWSTR contentType) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateContentDecryptionModuleAccess( 
             /* [annotation][in] */ 
@@ -758,7 +766,7 @@ EXTERN_C const IID IID_IMFContentDecryptionModuleFactory;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IMFContentDecryptionModuleFactory * This,
+            __RPC__in IMFContentDecryptionModuleFactory * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -766,22 +774,22 @@ EXTERN_C const IID IID_IMFContentDecryptionModuleFactory;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IMFContentDecryptionModuleFactory * This);
+            __RPC__in IMFContentDecryptionModuleFactory * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IMFContentDecryptionModuleFactory * This);
+            __RPC__in IMFContentDecryptionModuleFactory * This);
         
         DECLSPEC_XFGVIRT(IMFContentDecryptionModuleFactory, IsTypeSupported)
         BOOL ( STDMETHODCALLTYPE *IsTypeSupported )( 
-            IMFContentDecryptionModuleFactory * This,
+            __RPC__in IMFContentDecryptionModuleFactory * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR keySystem,
-            /* [optional][in] */ LPCWSTR contentType);
+            /* [optional][in] */ __RPC__in LPCWSTR contentType);
         
         DECLSPEC_XFGVIRT(IMFContentDecryptionModuleFactory, CreateContentDecryptionModuleAccess)
         HRESULT ( STDMETHODCALLTYPE *CreateContentDecryptionModuleAccess )( 
-            IMFContentDecryptionModuleFactory * This,
+            __RPC__in IMFContentDecryptionModuleFactory * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR keySystem,
             /* [annotation][size_is][size_is][in] */ 
@@ -841,6 +849,7 @@ EXTERN_GUID(MF_ENCRYPTEDMEDIAEXTENSIONS_ACTIVATABLE_CLASS_ID,
     0x77631a31, 0xe5e7, 0x4785, 0xbf, 0x17, 0x20, 0xf5, 0x7b, 0x22, 0x48, 0x02);
 EXTERN_GUID(MF_ENCRYPTEDMEDIAEXTENSIONS_INITIALIZATION_DATA,
     0x3e73735c, 0xe6c0, 0x481d, 0x82, 0x60, 0xee, 0x5d, 0xb1, 0x34, 0x3b, 0x5f);
+_Win32_SupportedOS_19041_
 STDAPI MFCreateEncryptedMediaExtensionsStoreActivate(
     _In_ IMFPMPHostApp *pmpHost,
     _In_ IStream *objectStream,

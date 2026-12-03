@@ -1,4 +1,19 @@
 cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioCaptureClient;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioClient;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IAudioClient2;")
+cpp_quote("struct _Win32_SupportedOS_10240_ IAudioClient3;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioClock;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IAudioClock2;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IAudioClockAdjustment;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioRenderClient;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioStreamVolume;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IChannelAudioVolume;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISimpleAudioVolume;")
+cpp_quote("#endif")
+
+cpp_quote("#include <win32metadata_annotations.h>")
 #include <win32metadata_annotations.h>
 cpp_quote("#include <winapifamily.h>")
 

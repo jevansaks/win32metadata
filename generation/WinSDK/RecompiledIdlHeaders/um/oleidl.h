@@ -227,6 +227,32 @@ extern "C"{
 /* [local] */ 
 
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IDropSource;
+struct _Win32_SupportedOS_WindowsVista_ IDropSourceNotify;
+struct _Win32_SupportedOS_Windows2000_ IDropTarget;
+struct _Win32_SupportedOS_10240_ IEnterpriseDropTarget;
+struct _Win32_SupportedOS_Windows2000_ IEnumOLEVERB;
+struct _Win32_SupportedOS_Windows2000_ IOleAdviseHolder;
+struct _Win32_SupportedOS_Windows2000_ IOleCache;
+struct _Win32_SupportedOS_Windows2000_ IOleCache2;
+struct _Win32_SupportedOS_Windows2000_ IOleCacheControl;
+struct _Win32_SupportedOS_Windows2000_ IOleClientSite;
+struct _Win32_SupportedOS_Windows2000_ IOleContainer;
+struct _Win32_SupportedOS_Windows2000_ IOleInPlaceActiveObject;
+struct _Win32_SupportedOS_Windows2000_ IOleInPlaceFrame;
+struct _Win32_SupportedOS_Windows2000_ IOleInPlaceObject;
+struct _Win32_SupportedOS_Windows2000_ IOleInPlaceSite;
+struct _Win32_SupportedOS_Windows2000_ IOleInPlaceUIWindow;
+struct _Win32_SupportedOS_Windows2000_ IOleItemContainer;
+struct _Win32_SupportedOS_Windows2000_ IOleLink;
+struct _Win32_SupportedOS_Windows2000_ IOleObject;
+struct _Win32_SupportedOS_Windows2000_ IOleWindow;
+struct _Win32_SupportedOS_Windows2000_ IParseDisplayName;
+struct _Win32_SupportedOS_Windows2000_ IViewObject;
+struct _Win32_SupportedOS_Windows2000_ IViewObject2;
+#endif
+#include <win32metadata_annotations.h>
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows

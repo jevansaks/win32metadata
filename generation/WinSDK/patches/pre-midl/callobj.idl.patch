@@ -1,9 +1,23 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/callobj.idl b/generation/WinSDK/RecompiledIdlHeaders/um/callobj.idl
-index 8e441d0a..387e5437 100644
+index 8e441d0a..eaa86a2f 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/callobj.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/callobj.idl
-@@ -344,7 +344,7 @@ interface ICallFrameAPIs {
+@@ -1,3 +1,13 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallFrame;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallFrameEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallFrameWalker;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallIndirect;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallInterceptor;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallUnmarshal;")
++cpp_quote("#endif")
++
+ /* 
+ 
+    CallObjects: A  Suite of Interfaces for Manipulating CallFrames as Objects
+@@ -344,7 +354,7 @@ interface ICallFrameAPIs {
  		[in]   REFIID iidIntercepted,
  		[in]   IUnknown* punkOuter, 
  		[in]   REFIID iid,
@@ -12,7 +26,7 @@ index 8e441d0a..387e5437 100644
  	);
  
  
-@@ -354,7 +354,7 @@ interface ICallFrameAPIs {
+@@ -354,7 +364,7 @@ interface ICallFrameAPIs {
  		[in]   IUnknown* punkOuter,
  		[in]   ITypeInfo* typeInfo,
  		[in]   REFIID iid,        

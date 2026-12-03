@@ -1,0 +1,14 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Filter.idl b/generation/WinSDK/RecompiledIdlHeaders/um/Filter.idl
+index 9ef001e7..aace8068 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/Filter.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/Filter.idl
+@@ -1,3 +1,8 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IFilter;")
++cpp_quote("#endif")
++
+ //+-------------------------------------------------------------------------
+ //
+ //  Microsoft Windows

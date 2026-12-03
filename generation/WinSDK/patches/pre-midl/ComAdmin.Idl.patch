@@ -1,0 +1,17 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ComAdmin.Idl b/generation/WinSDK/RecompiledIdlHeaders/um/ComAdmin.Idl
+index e83d6109..bc155683 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/ComAdmin.Idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/ComAdmin.Idl
+@@ -1,3 +1,11 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICatalogCollection;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICatalogObject;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICOMAdminCatalog;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ICOMAdminCatalog2;")
++cpp_quote("#endif")
++
+ // comadmin.idl : IDL source for comadmin.dll
+ //
+ 

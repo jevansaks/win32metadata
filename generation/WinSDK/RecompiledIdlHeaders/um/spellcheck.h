@@ -128,6 +128,17 @@ extern "C"{
 /* [local] */ 
 
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IEnumSpellingError;
+struct _Win32_SupportedOS_Windows8_ IOptionDescription;
+struct _Win32_SupportedOS_Windows8_ ISpellChecker;
+struct _Win32_SupportedOS_10240_ ISpellChecker2;
+struct _Win32_SupportedOS_Windows8_ ISpellCheckerChangedEventHandler;
+struct _Win32_SupportedOS_Windows8_ ISpellCheckerFactory;
+struct _Win32_SupportedOS_Windows8_ ISpellingError;
+struct _Win32_SupportedOS_Windows8_ IUserDictionariesRegistrar;
+#endif
+#include <win32metadata_annotations.h>
 // Copyright (c) Microsoft Corporation. All Rights Reserved.
 #ifndef MIN_SPELLING_NTDDI
 #define MIN_SPELLING_NTDDI NTDDI_WIN8

@@ -1,4 +1,10 @@
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IPrintDialogCallback;
+struct _Win32_SupportedOS_Windows2000_ IPrintDialogServices;
+#endif
+
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #if defined(WIN32METADATA) && defined(__clang__)
 #include <cderr.h>

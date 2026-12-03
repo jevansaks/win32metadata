@@ -102,6 +102,10 @@ extern "C"{
 /* interface __MIDL_itf_rrascfg_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IEAPProviderConfig;
+#endif
 //=--------------------------------------------------------------------------=
 // RRasCfg.h
 //=--------------------------------------------------------------------------=
@@ -181,7 +185,7 @@ EXTERN_C const IID IID_IRouterProtocolConfig;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IRouterProtocolConfig * This,
+            __RPC__in IRouterProtocolConfig * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -189,15 +193,15 @@ EXTERN_C const IID IID_IRouterProtocolConfig;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IRouterProtocolConfig * This);
+            __RPC__in IRouterProtocolConfig * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IRouterProtocolConfig * This);
+            __RPC__in IRouterProtocolConfig * This);
         
         DECLSPEC_XFGVIRT(IRouterProtocolConfig, AddProtocol)
         HRESULT ( STDMETHODCALLTYPE *AddProtocol )( 
-            IRouterProtocolConfig * This,
+            __RPC__in IRouterProtocolConfig * This,
             /* [annotation][string][in] */ 
             _In_  LPCOLESTR pszMachineName,
             /* [annotation][in] */ 
@@ -215,7 +219,7 @@ EXTERN_C const IID IID_IRouterProtocolConfig;
         
         DECLSPEC_XFGVIRT(IRouterProtocolConfig, RemoveProtocol)
         HRESULT ( STDMETHODCALLTYPE *RemoveProtocol )( 
-            IRouterProtocolConfig * This,
+            __RPC__in IRouterProtocolConfig * This,
             /* [annotation][string][in] */ 
             _In_  LPCOLESTR pszMachineName,
             /* [annotation][in] */ 
@@ -359,7 +363,7 @@ EXTERN_C const IID IID_IAuthenticationProviderConfig;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IAuthenticationProviderConfig * This,
+            __RPC__in IAuthenticationProviderConfig * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -367,15 +371,15 @@ EXTERN_C const IID IID_IAuthenticationProviderConfig;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IAuthenticationProviderConfig * This);
+            __RPC__in IAuthenticationProviderConfig * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IAuthenticationProviderConfig * This);
+            __RPC__in IAuthenticationProviderConfig * This);
         
         DECLSPEC_XFGVIRT(IAuthenticationProviderConfig, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IAuthenticationProviderConfig * This,
+            __RPC__in IAuthenticationProviderConfig * This,
             /* [annotation][string][in] */ 
             _In_  LPCOLESTR pszMachineName,
             /* [annotation][out] */ 
@@ -383,13 +387,13 @@ EXTERN_C const IID IID_IAuthenticationProviderConfig;
         
         DECLSPEC_XFGVIRT(IAuthenticationProviderConfig, Uninitialize)
         HRESULT ( STDMETHODCALLTYPE *Uninitialize )( 
-            IAuthenticationProviderConfig * This,
+            __RPC__in IAuthenticationProviderConfig * This,
             /* [annotation][in] */ 
             _In_  ULONG_PTR uConnectionParam);
         
         DECLSPEC_XFGVIRT(IAuthenticationProviderConfig, Configure)
         HRESULT ( STDMETHODCALLTYPE *Configure )( 
-            IAuthenticationProviderConfig * This,
+            __RPC__in IAuthenticationProviderConfig * This,
             /* [annotation][in] */ 
             _In_  ULONG_PTR uConnectionParam,
             /* [annotation][in] */ 
@@ -403,7 +407,7 @@ EXTERN_C const IID IID_IAuthenticationProviderConfig;
         
         DECLSPEC_XFGVIRT(IAuthenticationProviderConfig, Activate)
         HRESULT ( STDMETHODCALLTYPE *Activate )( 
-            IAuthenticationProviderConfig * This,
+            __RPC__in IAuthenticationProviderConfig * This,
             /* [annotation][in] */ 
             _In_  ULONG_PTR uConnectionParam,
             /* [annotation][in] */ 
@@ -413,7 +417,7 @@ EXTERN_C const IID IID_IAuthenticationProviderConfig;
         
         DECLSPEC_XFGVIRT(IAuthenticationProviderConfig, Deactivate)
         HRESULT ( STDMETHODCALLTYPE *Deactivate )( 
-            IAuthenticationProviderConfig * This,
+            __RPC__in IAuthenticationProviderConfig * This,
             /* [annotation][in] */ 
             _In_  ULONG_PTR uConnectionParam,
             /* [annotation][in] */ 
@@ -566,7 +570,7 @@ EXTERN_C const IID IID_IAccountingProviderConfig;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IAccountingProviderConfig * This,
+            __RPC__in IAccountingProviderConfig * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -574,15 +578,15 @@ EXTERN_C const IID IID_IAccountingProviderConfig;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IAccountingProviderConfig * This);
+            __RPC__in IAccountingProviderConfig * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IAccountingProviderConfig * This);
+            __RPC__in IAccountingProviderConfig * This);
         
         DECLSPEC_XFGVIRT(IAccountingProviderConfig, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IAccountingProviderConfig * This,
+            __RPC__in IAccountingProviderConfig * This,
             /* [annotation][string][in] */ 
             _In_  LPCOLESTR pszMachineName,
             /* [annotation][out] */ 
@@ -590,13 +594,13 @@ EXTERN_C const IID IID_IAccountingProviderConfig;
         
         DECLSPEC_XFGVIRT(IAccountingProviderConfig, Uninitialize)
         HRESULT ( STDMETHODCALLTYPE *Uninitialize )( 
-            IAccountingProviderConfig * This,
+            __RPC__in IAccountingProviderConfig * This,
             /* [annotation][in] */ 
             _In_  ULONG_PTR uConnectionParam);
         
         DECLSPEC_XFGVIRT(IAccountingProviderConfig, Configure)
         HRESULT ( STDMETHODCALLTYPE *Configure )( 
-            IAccountingProviderConfig * This,
+            __RPC__in IAccountingProviderConfig * This,
             /* [annotation][in] */ 
             _In_  ULONG_PTR uConnectionParam,
             /* [annotation][in] */ 
@@ -610,7 +614,7 @@ EXTERN_C const IID IID_IAccountingProviderConfig;
         
         DECLSPEC_XFGVIRT(IAccountingProviderConfig, Activate)
         HRESULT ( STDMETHODCALLTYPE *Activate )( 
-            IAccountingProviderConfig * This,
+            __RPC__in IAccountingProviderConfig * This,
             /* [annotation][in] */ 
             _In_  ULONG_PTR uConnectionParam,
             /* [annotation][in] */ 
@@ -620,7 +624,7 @@ EXTERN_C const IID IID_IAccountingProviderConfig;
         
         DECLSPEC_XFGVIRT(IAccountingProviderConfig, Deactivate)
         HRESULT ( STDMETHODCALLTYPE *Deactivate )( 
-            IAccountingProviderConfig * This,
+            __RPC__in IAccountingProviderConfig * This,
             /* [annotation][in] */ 
             _In_  ULONG_PTR uConnectionParam,
             /* [annotation][in] */ 
@@ -800,7 +804,7 @@ EXTERN_C const IID IID_IEAPProviderConfig;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IEAPProviderConfig * This,
+            __RPC__in IEAPProviderConfig * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -808,15 +812,15 @@ EXTERN_C const IID IID_IEAPProviderConfig;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IEAPProviderConfig * This);
+            __RPC__in IEAPProviderConfig * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IEAPProviderConfig * This);
+            __RPC__in IEAPProviderConfig * This);
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IEAPProviderConfig * This,
+            __RPC__in IEAPProviderConfig * This,
             /* [annotation][string][in] */ 
             _In_  LPCOLESTR pszMachineName,
             /* [annotation][in] */ 
@@ -826,7 +830,7 @@ EXTERN_C const IID IID_IEAPProviderConfig;
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig, Uninitialize)
         HRESULT ( STDMETHODCALLTYPE *Uninitialize )( 
-            IEAPProviderConfig * This,
+            __RPC__in IEAPProviderConfig * This,
             /* [annotation][in] */ 
             _In_  DWORD dwEapTypeId,
             /* [annotation][in] */ 
@@ -834,7 +838,7 @@ EXTERN_C const IID IID_IEAPProviderConfig;
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig, ServerInvokeConfigUI)
         HRESULT ( STDMETHODCALLTYPE *ServerInvokeConfigUI )( 
-            IEAPProviderConfig * This,
+            __RPC__in IEAPProviderConfig * This,
             /* [annotation][in] */ 
             _In_  DWORD dwEapTypeId,
             /* [annotation][in] */ 
@@ -848,7 +852,7 @@ EXTERN_C const IID IID_IEAPProviderConfig;
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig, RouterInvokeConfigUI)
         HRESULT ( STDMETHODCALLTYPE *RouterInvokeConfigUI )( 
-            IEAPProviderConfig * This,
+            __RPC__in IEAPProviderConfig * This,
             /* [annotation][in] */ 
             _In_  DWORD dwEapTypeId,
             /* [annotation][in] */ 
@@ -868,7 +872,7 @@ EXTERN_C const IID IID_IEAPProviderConfig;
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig, RouterInvokeCredentialsUI)
         HRESULT ( STDMETHODCALLTYPE *RouterInvokeCredentialsUI )( 
-            IEAPProviderConfig * This,
+            __RPC__in IEAPProviderConfig * This,
             /* [annotation][in] */ 
             _In_  DWORD dwEapTypeId,
             /* [annotation][in] */ 
@@ -957,16 +961,16 @@ EXTERN_C const IID IID_IEAPProviderConfig2;
         virtual HRESULT STDMETHODCALLTYPE ServerInvokeConfigUI2( 
             DWORD dwEapTypeId,
             ULONG_PTR uConnectionParam,
-            HWND hWnd,
-            const BYTE *pConfigDataIn,
+            __RPC__in HWND hWnd,
+            __RPC__in const BYTE *pConfigDataIn,
             DWORD dwSizeOfConfigDataIn,
-            BYTE **ppConfigDataOut,
-            DWORD *pdwSizeOfConfigDataOut) = 0;
+            __RPC__deref_in_opt BYTE **ppConfigDataOut,
+            __RPC__in DWORD *pdwSizeOfConfigDataOut) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetGlobalConfig( 
             DWORD dwEapTypeId,
-            BYTE **ppConfigDataOut,
-            DWORD *pdwSizeOfConfigDataOut) = 0;
+            __RPC__deref_in_opt BYTE **ppConfigDataOut,
+            __RPC__in DWORD *pdwSizeOfConfigDataOut) = 0;
         
     };
     
@@ -979,7 +983,7 @@ EXTERN_C const IID IID_IEAPProviderConfig2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IEAPProviderConfig2 * This,
+            __RPC__in IEAPProviderConfig2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -987,15 +991,15 @@ EXTERN_C const IID IID_IEAPProviderConfig2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IEAPProviderConfig2 * This);
+            __RPC__in IEAPProviderConfig2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IEAPProviderConfig2 * This);
+            __RPC__in IEAPProviderConfig2 * This);
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IEAPProviderConfig2 * This,
+            __RPC__in IEAPProviderConfig2 * This,
             /* [annotation][string][in] */ 
             _In_  LPCOLESTR pszMachineName,
             /* [annotation][in] */ 
@@ -1005,7 +1009,7 @@ EXTERN_C const IID IID_IEAPProviderConfig2;
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig, Uninitialize)
         HRESULT ( STDMETHODCALLTYPE *Uninitialize )( 
-            IEAPProviderConfig2 * This,
+            __RPC__in IEAPProviderConfig2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwEapTypeId,
             /* [annotation][in] */ 
@@ -1013,7 +1017,7 @@ EXTERN_C const IID IID_IEAPProviderConfig2;
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig, ServerInvokeConfigUI)
         HRESULT ( STDMETHODCALLTYPE *ServerInvokeConfigUI )( 
-            IEAPProviderConfig2 * This,
+            __RPC__in IEAPProviderConfig2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwEapTypeId,
             /* [annotation][in] */ 
@@ -1027,7 +1031,7 @@ EXTERN_C const IID IID_IEAPProviderConfig2;
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig, RouterInvokeConfigUI)
         HRESULT ( STDMETHODCALLTYPE *RouterInvokeConfigUI )( 
-            IEAPProviderConfig2 * This,
+            __RPC__in IEAPProviderConfig2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwEapTypeId,
             /* [annotation][in] */ 
@@ -1047,7 +1051,7 @@ EXTERN_C const IID IID_IEAPProviderConfig2;
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig, RouterInvokeCredentialsUI)
         HRESULT ( STDMETHODCALLTYPE *RouterInvokeCredentialsUI )( 
-            IEAPProviderConfig2 * This,
+            __RPC__in IEAPProviderConfig2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwEapTypeId,
             /* [annotation][in] */ 
@@ -1071,21 +1075,21 @@ EXTERN_C const IID IID_IEAPProviderConfig2;
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig2, ServerInvokeConfigUI2)
         HRESULT ( STDMETHODCALLTYPE *ServerInvokeConfigUI2 )( 
-            IEAPProviderConfig2 * This,
+            __RPC__in IEAPProviderConfig2 * This,
             DWORD dwEapTypeId,
             ULONG_PTR uConnectionParam,
-            HWND hWnd,
-            const BYTE *pConfigDataIn,
+            __RPC__in HWND hWnd,
+            __RPC__in const BYTE *pConfigDataIn,
             DWORD dwSizeOfConfigDataIn,
-            BYTE **ppConfigDataOut,
-            DWORD *pdwSizeOfConfigDataOut);
+            __RPC__deref_in_opt BYTE **ppConfigDataOut,
+            __RPC__in DWORD *pdwSizeOfConfigDataOut);
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig2, GetGlobalConfig)
         HRESULT ( STDMETHODCALLTYPE *GetGlobalConfig )( 
-            IEAPProviderConfig2 * This,
+            __RPC__in IEAPProviderConfig2 * This,
             DWORD dwEapTypeId,
-            BYTE **ppConfigDataOut,
-            DWORD *pdwSizeOfConfigDataOut);
+            __RPC__deref_in_opt BYTE **ppConfigDataOut,
+            __RPC__in DWORD *pdwSizeOfConfigDataOut);
         
         END_INTERFACE
     } IEAPProviderConfig2Vtbl;
@@ -1161,11 +1165,11 @@ EXTERN_C const IID IID_IEAPProviderConfig3;
         virtual HRESULT STDMETHODCALLTYPE ServerInvokeCertificateConfigUI( 
             DWORD dwEapTypeId,
             ULONG_PTR uConnectionParam,
-            HWND hWnd,
-            const BYTE *pConfigDataIn,
+            __RPC__in HWND hWnd,
+            __RPC__in const BYTE *pConfigDataIn,
             DWORD dwSizeOfConfigDataIn,
-            BYTE **ppConfigDataOut,
-            DWORD *pdwSizeOfConfigDataOut,
+            __RPC__deref_in_opt BYTE **ppConfigDataOut,
+            __RPC__in DWORD *pdwSizeOfConfigDataOut,
             ULONG_PTR uReserved) = 0;
         
     };
@@ -1179,7 +1183,7 @@ EXTERN_C const IID IID_IEAPProviderConfig3;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IEAPProviderConfig3 * This,
+            __RPC__in IEAPProviderConfig3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1187,15 +1191,15 @@ EXTERN_C const IID IID_IEAPProviderConfig3;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IEAPProviderConfig3 * This);
+            __RPC__in IEAPProviderConfig3 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IEAPProviderConfig3 * This);
+            __RPC__in IEAPProviderConfig3 * This);
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IEAPProviderConfig3 * This,
+            __RPC__in IEAPProviderConfig3 * This,
             /* [annotation][string][in] */ 
             _In_  LPCOLESTR pszMachineName,
             /* [annotation][in] */ 
@@ -1205,7 +1209,7 @@ EXTERN_C const IID IID_IEAPProviderConfig3;
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig, Uninitialize)
         HRESULT ( STDMETHODCALLTYPE *Uninitialize )( 
-            IEAPProviderConfig3 * This,
+            __RPC__in IEAPProviderConfig3 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwEapTypeId,
             /* [annotation][in] */ 
@@ -1213,7 +1217,7 @@ EXTERN_C const IID IID_IEAPProviderConfig3;
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig, ServerInvokeConfigUI)
         HRESULT ( STDMETHODCALLTYPE *ServerInvokeConfigUI )( 
-            IEAPProviderConfig3 * This,
+            __RPC__in IEAPProviderConfig3 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwEapTypeId,
             /* [annotation][in] */ 
@@ -1227,7 +1231,7 @@ EXTERN_C const IID IID_IEAPProviderConfig3;
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig, RouterInvokeConfigUI)
         HRESULT ( STDMETHODCALLTYPE *RouterInvokeConfigUI )( 
-            IEAPProviderConfig3 * This,
+            __RPC__in IEAPProviderConfig3 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwEapTypeId,
             /* [annotation][in] */ 
@@ -1247,7 +1251,7 @@ EXTERN_C const IID IID_IEAPProviderConfig3;
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig, RouterInvokeCredentialsUI)
         HRESULT ( STDMETHODCALLTYPE *RouterInvokeCredentialsUI )( 
-            IEAPProviderConfig3 * This,
+            __RPC__in IEAPProviderConfig3 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwEapTypeId,
             /* [annotation][in] */ 
@@ -1271,32 +1275,32 @@ EXTERN_C const IID IID_IEAPProviderConfig3;
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig2, ServerInvokeConfigUI2)
         HRESULT ( STDMETHODCALLTYPE *ServerInvokeConfigUI2 )( 
-            IEAPProviderConfig3 * This,
+            __RPC__in IEAPProviderConfig3 * This,
             DWORD dwEapTypeId,
             ULONG_PTR uConnectionParam,
-            HWND hWnd,
-            const BYTE *pConfigDataIn,
+            __RPC__in HWND hWnd,
+            __RPC__in const BYTE *pConfigDataIn,
             DWORD dwSizeOfConfigDataIn,
-            BYTE **ppConfigDataOut,
-            DWORD *pdwSizeOfConfigDataOut);
+            __RPC__deref_in_opt BYTE **ppConfigDataOut,
+            __RPC__in DWORD *pdwSizeOfConfigDataOut);
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig2, GetGlobalConfig)
         HRESULT ( STDMETHODCALLTYPE *GetGlobalConfig )( 
-            IEAPProviderConfig3 * This,
+            __RPC__in IEAPProviderConfig3 * This,
             DWORD dwEapTypeId,
-            BYTE **ppConfigDataOut,
-            DWORD *pdwSizeOfConfigDataOut);
+            __RPC__deref_in_opt BYTE **ppConfigDataOut,
+            __RPC__in DWORD *pdwSizeOfConfigDataOut);
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig3, ServerInvokeCertificateConfigUI)
         HRESULT ( STDMETHODCALLTYPE *ServerInvokeCertificateConfigUI )( 
-            IEAPProviderConfig3 * This,
+            __RPC__in IEAPProviderConfig3 * This,
             DWORD dwEapTypeId,
             ULONG_PTR uConnectionParam,
-            HWND hWnd,
-            const BYTE *pConfigDataIn,
+            __RPC__in HWND hWnd,
+            __RPC__in const BYTE *pConfigDataIn,
             DWORD dwSizeOfConfigDataIn,
-            BYTE **ppConfigDataOut,
-            DWORD *pdwSizeOfConfigDataOut,
+            __RPC__deref_in_opt BYTE **ppConfigDataOut,
+            __RPC__in DWORD *pdwSizeOfConfigDataOut,
             ULONG_PTR uReserved);
         
         END_INTERFACE

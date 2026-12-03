@@ -1,9 +1,24 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmdeviceapi.idl b/generation/WinSDK/RecompiledIdlHeaders/um/mmdeviceapi.idl
-index d6f91bdc..c2c6f1d6 100644
+index d6f91bdc..5225ea60 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/mmdeviceapi.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/mmdeviceapi.idl
-@@ -345,7 +345,7 @@ interface IMMDevice : IUnknown
+@@ -1,3 +1,14 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IActivateAudioInterfaceAsyncOperation;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IActivateAudioInterfaceCompletionHandler;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMMDevice;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMMDeviceCollection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMMDeviceEnumerator;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMMEndpoint;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMMNotificationClient;")
++cpp_quote("#endif")
++
+ //**@@@*@@@****************************************************
+ //
+ // Copyright (C) Microsoft Corporation. All rights reserved.
+@@ -345,7 +356,7 @@ interface IMMDevice : IUnknown
      //              See documentation for the activated interface for more information.
      //
      [id(1), helpstring("method Activate")] 
@@ -12,3 +27,11 @@ index d6f91bdc..c2c6f1d6 100644
  
      //-------------------------------------------------------------------------
      // Description:
+@@ -663,6 +674,7 @@ cpp_quote("// * a COM interface identifier")
+ cpp_quote("// * activation parameters specific to the interface being activated")
+ cpp_quote("// and asynchronously returns a pointer to the specified interface")
+ cpp_quote("// ----------------------------------------------------------------------")
++cpp_quote("_Win32_SupportedOS_Windows8_")
+ cpp_quote("STDAPI ActivateAudioInterfaceAsync(")
+ cpp_quote("    _In_ LPCWSTR deviceInterfacePath,")
+ cpp_quote("    _In_ REFIID riid,")

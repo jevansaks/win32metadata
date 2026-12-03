@@ -87,6 +87,11 @@ extern "C"{
 /* [local] */ 
 
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_10240_ IDXGIOutput4;
+struct _Win32_SupportedOS_10240_ IDXGISwapChain3;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region App Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_GAMES)

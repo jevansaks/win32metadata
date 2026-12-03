@@ -66,6 +66,10 @@ extern "C"{
 /* interface __MIDL_itf_icontentprefetchertasktrigger_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows81_ IContentPrefetcherTaskTrigger;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -152,7 +156,7 @@ EXTERN_C const IID IID_IContentPrefetcherTaskTrigger;
         /* [annotation][local] */ 
         _On_failure_(_Post_satisfies_(*isRegistered == false))
         HRESULT ( STDMETHODCALLTYPE *IsRegisteredForContentPrefetch )( 
-            IContentPrefetcherTaskTrigger * This,
+            __RPC__in IContentPrefetcherTaskTrigger * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR packageFullName,
             /* [annotation][out] */ 

@@ -1,3 +1,12 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IDiskQuotaControl;
+struct _Win32_SupportedOS_WindowsXP_ IDiskQuotaEvents;
+struct _Win32_SupportedOS_WindowsXP_ IDiskQuotaUser;
+struct _Win32_SupportedOS_WindowsXP_ IDiskQuotaUserBatch;
+struct _Win32_SupportedOS_WindowsXP_ IEnumDiskQuotaUsers;
+#endif
+
 /**************************************************************************
 *                                                                         *
 *   dskquota.h --  public header for Windows 2000 disk quota interfaces.  *

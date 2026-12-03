@@ -65,6 +65,10 @@ extern "C"{
 /* interface __MIDL_itf_holographicspaceinterop_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_15063_ IHolographicSpaceInterop;
+#endif
 #include <winapifamily.h>
 #if (NTDDI_VERSION >= NTDDI_WIN10_RS2)
 #pragma region Desktop Family
@@ -95,7 +99,7 @@ EXTERN_C const IID IID_IHolographicSpaceInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **holographicSpace) = 0;
+            _COM_Outptr_  void **holographicSpace) = 0;
         
     };
     
@@ -146,7 +150,7 @@ EXTERN_C const IID IID_IHolographicSpaceInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **holographicSpace);
+            _COM_Outptr_  void **holographicSpace);
         
         END_INTERFACE
     } IHolographicSpaceInteropVtbl;

@@ -74,6 +74,10 @@ extern "C"{
 /* interface __MIDL_itf_filtereg_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ ILoadFilter;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -108,57 +112,57 @@ EXTERN_C const IID IID_ILoadFilter;
     public:
         virtual HRESULT STDMETHODCALLTYPE LoadIFilter( 
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwcsPath,
+            _In_opt_  LPCWSTR pwcsPath,
             /* [annotation][unique][in] */ 
-            _In_  FILTERED_DATA_SOURCES *pFilteredSources,
+            _In_opt_  FILTERED_DATA_SOURCES *pFilteredSources,
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *pUnkOuter,
+            _In_opt_  IUnknown *pUnkOuter,
             /* [annotation][in] */ 
             _In_  BOOL fUseDefault,
             /* [annotation][unique][out][in] */ 
-            _Inout_  CLSID *pFilterClsid,
+            _Inout_opt_  CLSID *pFilterClsid,
             /* [annotation][unique][out][in] */ 
-            _Inout_  int *SearchDecSize,
+            _Inout_opt_  int *SearchDecSize,
             /* [annotation][length_is][length_is][size_is][size_is][unique][out][in] */ 
-            _Inout_updates_to_(*SearchDecSize + 1,*SearchDecSize + 1)  WCHAR **pwcsSearchDesc,
+            _Inout_updates_to_opt_(*SearchDecSize + 1,*SearchDecSize + 1)  WCHAR **pwcsSearchDesc,
             /* [annotation][unique][out][in] */ 
-            _Inout_  IFilter **ppIFilt) = 0;
+            _Inout_opt_  IFilter **ppIFilt) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE LoadIFilterFromStorage( 
             /* [annotation][in] */ 
             _In_  IStorage *pStg,
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *pUnkOuter,
+            _In_opt_  IUnknown *pUnkOuter,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwcsOverride,
+            _In_opt_  LPCWSTR pwcsOverride,
             /* [annotation][in] */ 
             _In_  BOOL fUseDefault,
             /* [annotation][unique][out][in] */ 
-            _Inout_  CLSID *pFilterClsid,
+            _Inout_opt_  CLSID *pFilterClsid,
             /* [annotation][unique][out][in] */ 
-            _Inout_  int *SearchDecSize,
+            _Inout_opt_  int *SearchDecSize,
             /* [annotation][length_is][length_is][size_is][size_is][unique][out][in] */ 
-            _Inout_updates_to_(*SearchDecSize + 1,*SearchDecSize + 1)  WCHAR **pwcsSearchDesc,
+            _Inout_updates_to_opt_(*SearchDecSize + 1,*SearchDecSize + 1)  WCHAR **pwcsSearchDesc,
             /* [annotation][unique][out][in] */ 
-            _Inout_  IFilter **ppIFilt) = 0;
+            _Inout_opt_  IFilter **ppIFilt) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE LoadIFilterFromStream( 
             /* [annotation][in] */ 
             _In_  IStream *pStm,
             /* [annotation][unique][in] */ 
-            _In_  FILTERED_DATA_SOURCES *pFilteredSources,
+            _In_opt_  FILTERED_DATA_SOURCES *pFilteredSources,
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *pUnkOuter,
+            _In_opt_  IUnknown *pUnkOuter,
             /* [annotation][in] */ 
             _In_  BOOL fUseDefault,
             /* [annotation][unique][out][in] */ 
-            _Inout_  CLSID *pFilterClsid,
+            _Inout_opt_  CLSID *pFilterClsid,
             /* [annotation][unique][out][in] */ 
-            _Inout_  int *SearchDecSize,
+            _Inout_opt_  int *SearchDecSize,
             /* [annotation][length_is][length_is][size_is][size_is][unique][out][in] */ 
-            _Inout_updates_to_(*SearchDecSize + 1,*SearchDecSize + 1)  WCHAR **pwcsSearchDesc,
+            _Inout_updates_to_opt_(*SearchDecSize + 1,*SearchDecSize + 1)  WCHAR **pwcsSearchDesc,
             /* [annotation][unique][out][in] */ 
-            _Inout_  IFilter **ppIFilt) = 0;
+            _Inout_opt_  IFilter **ppIFilt) = 0;
         
     };
     
@@ -189,21 +193,21 @@ EXTERN_C const IID IID_ILoadFilter;
         HRESULT ( STDMETHODCALLTYPE *LoadIFilter )( 
             __RPC__in ILoadFilter * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwcsPath,
+            _In_opt_  LPCWSTR pwcsPath,
             /* [annotation][unique][in] */ 
-            _In_  FILTERED_DATA_SOURCES *pFilteredSources,
+            _In_opt_  FILTERED_DATA_SOURCES *pFilteredSources,
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *pUnkOuter,
+            _In_opt_  IUnknown *pUnkOuter,
             /* [annotation][in] */ 
             _In_  BOOL fUseDefault,
             /* [annotation][unique][out][in] */ 
-            _Inout_  CLSID *pFilterClsid,
+            _Inout_opt_  CLSID *pFilterClsid,
             /* [annotation][unique][out][in] */ 
-            _Inout_  int *SearchDecSize,
+            _Inout_opt_  int *SearchDecSize,
             /* [annotation][length_is][length_is][size_is][size_is][unique][out][in] */ 
-            _Inout_updates_to_(*SearchDecSize + 1,*SearchDecSize + 1)  WCHAR **pwcsSearchDesc,
+            _Inout_updates_to_opt_(*SearchDecSize + 1,*SearchDecSize + 1)  WCHAR **pwcsSearchDesc,
             /* [annotation][unique][out][in] */ 
-            _Inout_  IFilter **ppIFilt);
+            _Inout_opt_  IFilter **ppIFilt);
         
         DECLSPEC_XFGVIRT(ILoadFilter, LoadIFilterFromStorage)
         HRESULT ( STDMETHODCALLTYPE *LoadIFilterFromStorage )( 
@@ -211,19 +215,19 @@ EXTERN_C const IID IID_ILoadFilter;
             /* [annotation][in] */ 
             _In_  IStorage *pStg,
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *pUnkOuter,
+            _In_opt_  IUnknown *pUnkOuter,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwcsOverride,
+            _In_opt_  LPCWSTR pwcsOverride,
             /* [annotation][in] */ 
             _In_  BOOL fUseDefault,
             /* [annotation][unique][out][in] */ 
-            _Inout_  CLSID *pFilterClsid,
+            _Inout_opt_  CLSID *pFilterClsid,
             /* [annotation][unique][out][in] */ 
-            _Inout_  int *SearchDecSize,
+            _Inout_opt_  int *SearchDecSize,
             /* [annotation][length_is][length_is][size_is][size_is][unique][out][in] */ 
-            _Inout_updates_to_(*SearchDecSize + 1,*SearchDecSize + 1)  WCHAR **pwcsSearchDesc,
+            _Inout_updates_to_opt_(*SearchDecSize + 1,*SearchDecSize + 1)  WCHAR **pwcsSearchDesc,
             /* [annotation][unique][out][in] */ 
-            _Inout_  IFilter **ppIFilt);
+            _Inout_opt_  IFilter **ppIFilt);
         
         DECLSPEC_XFGVIRT(ILoadFilter, LoadIFilterFromStream)
         HRESULT ( STDMETHODCALLTYPE *LoadIFilterFromStream )( 
@@ -231,19 +235,19 @@ EXTERN_C const IID IID_ILoadFilter;
             /* [annotation][in] */ 
             _In_  IStream *pStm,
             /* [annotation][unique][in] */ 
-            _In_  FILTERED_DATA_SOURCES *pFilteredSources,
+            _In_opt_  FILTERED_DATA_SOURCES *pFilteredSources,
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *pUnkOuter,
+            _In_opt_  IUnknown *pUnkOuter,
             /* [annotation][in] */ 
             _In_  BOOL fUseDefault,
             /* [annotation][unique][out][in] */ 
-            _Inout_  CLSID *pFilterClsid,
+            _Inout_opt_  CLSID *pFilterClsid,
             /* [annotation][unique][out][in] */ 
-            _Inout_  int *SearchDecSize,
+            _Inout_opt_  int *SearchDecSize,
             /* [annotation][length_is][length_is][size_is][size_is][unique][out][in] */ 
-            _Inout_updates_to_(*SearchDecSize + 1,*SearchDecSize + 1)  WCHAR **pwcsSearchDesc,
+            _Inout_updates_to_opt_(*SearchDecSize + 1,*SearchDecSize + 1)  WCHAR **pwcsSearchDesc,
             /* [annotation][unique][out][in] */ 
-            _Inout_  IFilter **ppIFilt);
+            _Inout_opt_  IFilter **ppIFilt);
         
         END_INTERFACE
     } ILoadFilterVtbl;
@@ -305,7 +309,7 @@ EXTERN_C const IID IID_ILoadFilterWithPrivateComActivation;
     public:
         virtual HRESULT STDMETHODCALLTYPE LoadIFilterWithPrivateComActivation( 
             /* [annotation][unique][in] */ 
-            _In_  FILTERED_DATA_SOURCES *filteredSources,
+            _In_opt_  FILTERED_DATA_SOURCES *filteredSources,
             /* [annotation][in] */ 
             _In_  BOOL useDefault,
             /* [annotation][out] */ 
@@ -313,7 +317,7 @@ EXTERN_C const IID IID_ILoadFilterWithPrivateComActivation;
             /* [annotation][out] */ 
             _Out_  BOOL *isFilterPrivateComActivated,
             /* [annotation][unique][out][in] */ 
-            _Inout_  IFilter **filterObj) = 0;
+            _Inout_opt_  IFilter **filterObj) = 0;
         
     };
     
@@ -344,21 +348,21 @@ EXTERN_C const IID IID_ILoadFilterWithPrivateComActivation;
         HRESULT ( STDMETHODCALLTYPE *LoadIFilter )( 
             __RPC__in ILoadFilterWithPrivateComActivation * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwcsPath,
+            _In_opt_  LPCWSTR pwcsPath,
             /* [annotation][unique][in] */ 
-            _In_  FILTERED_DATA_SOURCES *pFilteredSources,
+            _In_opt_  FILTERED_DATA_SOURCES *pFilteredSources,
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *pUnkOuter,
+            _In_opt_  IUnknown *pUnkOuter,
             /* [annotation][in] */ 
             _In_  BOOL fUseDefault,
             /* [annotation][unique][out][in] */ 
-            _Inout_  CLSID *pFilterClsid,
+            _Inout_opt_  CLSID *pFilterClsid,
             /* [annotation][unique][out][in] */ 
-            _Inout_  int *SearchDecSize,
+            _Inout_opt_  int *SearchDecSize,
             /* [annotation][length_is][length_is][size_is][size_is][unique][out][in] */ 
-            _Inout_updates_to_(*SearchDecSize + 1,*SearchDecSize + 1)  WCHAR **pwcsSearchDesc,
+            _Inout_updates_to_opt_(*SearchDecSize + 1,*SearchDecSize + 1)  WCHAR **pwcsSearchDesc,
             /* [annotation][unique][out][in] */ 
-            _Inout_  IFilter **ppIFilt);
+            _Inout_opt_  IFilter **ppIFilt);
         
         DECLSPEC_XFGVIRT(ILoadFilter, LoadIFilterFromStorage)
         HRESULT ( STDMETHODCALLTYPE *LoadIFilterFromStorage )( 
@@ -366,19 +370,19 @@ EXTERN_C const IID IID_ILoadFilterWithPrivateComActivation;
             /* [annotation][in] */ 
             _In_  IStorage *pStg,
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *pUnkOuter,
+            _In_opt_  IUnknown *pUnkOuter,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwcsOverride,
+            _In_opt_  LPCWSTR pwcsOverride,
             /* [annotation][in] */ 
             _In_  BOOL fUseDefault,
             /* [annotation][unique][out][in] */ 
-            _Inout_  CLSID *pFilterClsid,
+            _Inout_opt_  CLSID *pFilterClsid,
             /* [annotation][unique][out][in] */ 
-            _Inout_  int *SearchDecSize,
+            _Inout_opt_  int *SearchDecSize,
             /* [annotation][length_is][length_is][size_is][size_is][unique][out][in] */ 
-            _Inout_updates_to_(*SearchDecSize + 1,*SearchDecSize + 1)  WCHAR **pwcsSearchDesc,
+            _Inout_updates_to_opt_(*SearchDecSize + 1,*SearchDecSize + 1)  WCHAR **pwcsSearchDesc,
             /* [annotation][unique][out][in] */ 
-            _Inout_  IFilter **ppIFilt);
+            _Inout_opt_  IFilter **ppIFilt);
         
         DECLSPEC_XFGVIRT(ILoadFilter, LoadIFilterFromStream)
         HRESULT ( STDMETHODCALLTYPE *LoadIFilterFromStream )( 
@@ -386,25 +390,25 @@ EXTERN_C const IID IID_ILoadFilterWithPrivateComActivation;
             /* [annotation][in] */ 
             _In_  IStream *pStm,
             /* [annotation][unique][in] */ 
-            _In_  FILTERED_DATA_SOURCES *pFilteredSources,
+            _In_opt_  FILTERED_DATA_SOURCES *pFilteredSources,
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *pUnkOuter,
+            _In_opt_  IUnknown *pUnkOuter,
             /* [annotation][in] */ 
             _In_  BOOL fUseDefault,
             /* [annotation][unique][out][in] */ 
-            _Inout_  CLSID *pFilterClsid,
+            _Inout_opt_  CLSID *pFilterClsid,
             /* [annotation][unique][out][in] */ 
-            _Inout_  int *SearchDecSize,
+            _Inout_opt_  int *SearchDecSize,
             /* [annotation][length_is][length_is][size_is][size_is][unique][out][in] */ 
-            _Inout_updates_to_(*SearchDecSize + 1,*SearchDecSize + 1)  WCHAR **pwcsSearchDesc,
+            _Inout_updates_to_opt_(*SearchDecSize + 1,*SearchDecSize + 1)  WCHAR **pwcsSearchDesc,
             /* [annotation][unique][out][in] */ 
-            _Inout_  IFilter **ppIFilt);
+            _Inout_opt_  IFilter **ppIFilt);
         
         DECLSPEC_XFGVIRT(ILoadFilterWithPrivateComActivation, LoadIFilterWithPrivateComActivation)
         HRESULT ( STDMETHODCALLTYPE *LoadIFilterWithPrivateComActivation )( 
             __RPC__in ILoadFilterWithPrivateComActivation * This,
             /* [annotation][unique][in] */ 
-            _In_  FILTERED_DATA_SOURCES *filteredSources,
+            _In_opt_  FILTERED_DATA_SOURCES *filteredSources,
             /* [annotation][in] */ 
             _In_  BOOL useDefault,
             /* [annotation][out] */ 
@@ -412,7 +416,7 @@ EXTERN_C const IID IID_ILoadFilterWithPrivateComActivation;
             /* [annotation][out] */ 
             _Out_  BOOL *isFilterPrivateComActivated,
             /* [annotation][unique][out][in] */ 
-            _Inout_  IFilter **filterObj);
+            _Inout_opt_  IFilter **filterObj);
         
         END_INTERFACE
     } ILoadFilterWithPrivateComActivationVtbl;

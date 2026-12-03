@@ -88,6 +88,13 @@ extern "C"{
 /* [local] */ 
 
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IEnumSTATPROPSETSTG;
+struct _Win32_SupportedOS_Windows2000_ IEnumSTATPROPSTG;
+struct _Win32_SupportedOS_Windows2000_ IPropertySetStorage;
+struct _Win32_SupportedOS_Windows2000_ IPropertyStorage;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 //+-------------------------------------------------------------------------
 //

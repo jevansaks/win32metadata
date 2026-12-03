@@ -1,0 +1,18 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/RestrictedErrorInfo.idl b/generation/WinSDK/RecompiledIdlHeaders/um/RestrictedErrorInfo.idl
+index e2a424b5..854dbf32 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/RestrictedErrorInfo.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/RestrictedErrorInfo.idl
+@@ -1,3 +1,12 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ ILanguageExceptionErrorInfo;")
++cpp_quote("struct _Win32_SupportedOS_15063_ ILanguageExceptionErrorInfo2;")
++cpp_quote("struct _Win32_SupportedOS_15063_ ILanguageExceptionStackBackTrace;")
++cpp_quote("struct _Win32_SupportedOS_15063_ ILanguageExceptionTransform;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IRestrictedErrorInfo;")
++cpp_quote("#endif")
++
+ cpp_quote("#include <winapifamily.h>")
+ 
+ #pragma region Desktop Family

@@ -1,0 +1,22 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fsrmquota.idl b/generation/WinSDK/RecompiledIdlHeaders/um/fsrmquota.idl
+index 93bb65eb..50eb35fb 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/fsrmquota.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/fsrmquota.idl
+@@ -1,3 +1,16 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmAutoApplyQuota;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmQuota;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmQuotaBase;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmQuotaManager;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmQuotaManagerEx;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmQuotaObject;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmQuotaTemplate;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmQuotaTemplateImported;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmQuotaTemplateManager;")
++cpp_quote("#endif")
++
+ //////////////////////////////////////
+ //        Imports
+ //

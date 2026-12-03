@@ -1,0 +1,16 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/relogger.idl b/generation/WinSDK/RecompiledIdlHeaders/um/relogger.idl
+index 9e0a0d65..91130fd7 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/relogger.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/relogger.idl
+@@ -1,3 +1,10 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ITraceEvent;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ITraceEventCallback;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ITraceRelogger;")
++cpp_quote("#endif")
++
+ //
+ //  Copyright (c) Microsoft Corporation.  All rights reserved.
+ //

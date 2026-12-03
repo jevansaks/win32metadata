@@ -1,4 +1,26 @@
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IACList;
+struct _Win32_SupportedOS_Windows2000_ IACList2;
+struct _Win32_SupportedOS_Windows2000_ IDockingWindowSite;
+struct _Win32_SupportedOS_WindowsXP_ IExtractIconA;
+struct _Win32_SupportedOS_WindowsXP_ IExtractIconW;
+struct _Win32_SupportedOS_WindowsXP_ INamedPropertyBag;
+struct _Win32_SupportedOS_Windows2000_ IObjMgr;
+struct _Win32_SupportedOS_Windows2000_ IProgressDialog;
+struct _Win32_SupportedOS_Windows2000_ IQueryInfo;
+struct _Win32_SupportedOS_WindowsXP_ ISearchContext;
+struct _Win32_SupportedOS_Windows2000_ IShellChangeNotify;
+struct _Win32_SupportedOS_Windows2000_ IShellDetails;
+struct _Win32_SupportedOS_WindowsXP_ IShellFolderView;
+struct _Win32_SupportedOS_Windows2000_ IShellFolderViewCB;
+struct _Win32_SupportedOS_Windows2000_ IShellIconOverlay;
+struct _Win32_SupportedOS_WindowsXP_ IShellIconOverlayManager;
+struct _Win32_SupportedOS_Windows2000_ IURLSearchHook;
+struct _Win32_SupportedOS_WindowsXP_ IURLSearchHook2;
+#endif
+
+#include <win32metadata_annotations.h>
 /*===========================================================================
 
 Copyright (c) Microsoft Corporation. All rights reserved.

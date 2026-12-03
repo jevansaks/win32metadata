@@ -58,6 +58,7 @@ STDAPI IEDisassociateThreadWithTab(_In_ DWORD dwTabThreadID,
 // TRUE- InPrivate Browsing is enabled.
 // FALSE - InPrivate Browsing is not enabled.
 //
+_Win32_ImportLibrary_("Ieframe.dll")
 BOOL IEIsInPrivateBrowsing();
 
 // This method returns Internet Explorer's InPrivate Blocking status.
@@ -66,6 +67,7 @@ BOOL IEIsInPrivateBrowsing();
 // TRUE- InPrivate Blocking is enabled.
 // FALSE - InPrivate Blocking is not enabled.
 //
+_Win32_ImportLibrary_("Ieframe.dll")
 BOOL IEInPrivateFilteringEnabled();
 
 // This method returns Internet Explorer's Tracking Protection status.
@@ -74,6 +76,7 @@ BOOL IEInPrivateFilteringEnabled();
 // TRUE- Tracking Protection is enabled.
 // FALSE - Tracking Protection is not enabled.
 //
+_Win32_ImportLibrary_("Ieframe.dll")
 BOOL IETrackingProtectionEnabled();
 
 

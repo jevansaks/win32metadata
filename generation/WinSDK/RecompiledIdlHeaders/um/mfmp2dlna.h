@@ -65,6 +65,10 @@ extern "C"{
 /* interface __MIDL_itf_mfmp2dlna_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IMFDLNASinkInit;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -90,7 +94,7 @@ EXTERN_C const IID IID_IMFDLNASinkInit;
     {
     public:
         virtual HRESULT STDMETHODCALLTYPE Initialize( 
-            IMFByteStream *pByteStream,
+            __RPC__in_opt IMFByteStream *pByteStream,
             BOOL fPal) = 0;
         
     };
@@ -104,7 +108,7 @@ EXTERN_C const IID IID_IMFDLNASinkInit;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IMFDLNASinkInit * This,
+            __RPC__in IMFDLNASinkInit * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -112,16 +116,16 @@ EXTERN_C const IID IID_IMFDLNASinkInit;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IMFDLNASinkInit * This);
+            __RPC__in IMFDLNASinkInit * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IMFDLNASinkInit * This);
+            __RPC__in IMFDLNASinkInit * This);
         
         DECLSPEC_XFGVIRT(IMFDLNASinkInit, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IMFDLNASinkInit * This,
-            IMFByteStream *pByteStream,
+            __RPC__in IMFDLNASinkInit * This,
+            __RPC__in_opt IMFByteStream *pByteStream,
             BOOL fPal);
         
         END_INTERFACE

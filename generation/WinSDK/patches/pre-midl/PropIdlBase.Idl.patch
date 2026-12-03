@@ -1,14 +1,23 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/PropIdlBase.Idl b/generation/WinSDK/RecompiledIdlHeaders/um/PropIdlBase.Idl
+index 50fa257d..cc143742 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/PropIdlBase.Idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/PropIdlBase.Idl
-@@ -1,3 +1,5 @@
+@@ -1,3 +1,13 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumSTATPROPSETSTG;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumSTATPROPSTG;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPropertySetStorage;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPropertyStorage;")
++cpp_quote("#endif")
++
 +cpp_quote("#include <win32metadata_annotations.h>")
 +#include <win32metadata_annotations.h>
  cpp_quote("#include <winapifamily.h>")
  
  //+---------------------------------------------------------------------------
-@@ -574,6 +576,8 @@
+@@ -574,6 +584,8 @@ interface IEnumSTATPROPSTG : IUnknown
          [out]   IEnumSTATPROPSTG **     ppenum
          );
  }
@@ -17,7 +26,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/PropIdlBase.Idl b/generat
  
  
  [
-@@ -614,6 +618,8 @@
+@@ -614,6 +626,8 @@ interface IEnumSTATPROPSETSTG : IUnknown
          [out]   IEnumSTATPROPSETSTG **  ppenum
          );
  }

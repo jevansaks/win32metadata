@@ -66,6 +66,10 @@ extern "C"{
 /* interface __MIDL_itf_ctxtcall_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IContextCallback;
+#endif
 //+-----------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -90,8 +94,8 @@ extern RPC_IF_HANDLE __MIDL_itf_ctxtcall_0000_0000_v0_0_s_ifspec;
 /* interface IContextCallback */
 /* [unique][uuid][object][local] */ 
 
-typedef /* [ref] */ HRESULT ( __stdcall *PFNCONTEXTCALL )( 
-    ComCallData *pParam);
+typedef /* [ref] */  __RPC_ref_pointer HRESULT ( __stdcall *PFNCONTEXTCALL )( 
+    __RPC__in ComCallData *pParam);
 
 
 EXTERN_C const IID IID_IContextCallback;
@@ -125,7 +129,7 @@ EXTERN_C const IID IID_IContextCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IContextCallback * This,
+            __RPC__in IContextCallback * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -133,15 +137,15 @@ EXTERN_C const IID IID_IContextCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IContextCallback * This);
+            __RPC__in IContextCallback * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IContextCallback * This);
+            __RPC__in IContextCallback * This);
         
         DECLSPEC_XFGVIRT(IContextCallback, ContextCallback)
         HRESULT ( STDMETHODCALLTYPE *ContextCallback )( 
-            IContextCallback * This,
+            __RPC__in IContextCallback * This,
             /* [annotation][in] */ 
             _In_  PFNCONTEXTCALL pfnCallback,
             /* [annotation][in] */ 

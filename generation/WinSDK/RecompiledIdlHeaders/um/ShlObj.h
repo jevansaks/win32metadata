@@ -1,4 +1,18 @@
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IActiveDesktopP;
+struct _Win32_SupportedOS_Windows2000_ IADesktopP2;
+struct _Win32_SupportedOS_Windows2000_ IColumnProvider;
+struct _Win32_SupportedOS_Windows2000_ ICurrentWorkingDirectory;
+struct _Win32_SupportedOS_Windows2000_ IDockingWindowFrame;
+struct _Win32_SupportedOS_Windows2000_ IDocViewSite;
+struct _Win32_SupportedOS_WindowsXP_ INewShortcutHookA;
+struct _Win32_SupportedOS_WindowsXP_ INewShortcutHookW;
+struct _Win32_SupportedOS_WindowsXP_ IShellFolderBand;
+struct _Win32_SupportedOS_WindowsXP_ IThumbnailCapture;
+#endif
+
+#include <win32metadata_annotations.h>
 /*===========================================================================
 
 Copyright (c) Microsoft Corporation. All rights reserved.

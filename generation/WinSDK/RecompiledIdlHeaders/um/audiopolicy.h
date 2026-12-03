@@ -119,6 +119,17 @@ extern "C"{
 /* [local] */ 
 
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IAudioSessionControl;
+struct _Win32_SupportedOS_Windows7_ IAudioSessionControl2;
+struct _Win32_SupportedOS_Windows7_ IAudioSessionEnumerator;
+struct _Win32_SupportedOS_WindowsVista_ IAudioSessionEvents;
+struct _Win32_SupportedOS_WindowsVista_ IAudioSessionManager;
+struct _Win32_SupportedOS_Windows7_ IAudioSessionManager2;
+struct _Win32_SupportedOS_Windows7_ IAudioSessionNotification;
+struct _Win32_SupportedOS_Windows7_ IAudioVolumeDuckNotification;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Application and Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_GAMES)

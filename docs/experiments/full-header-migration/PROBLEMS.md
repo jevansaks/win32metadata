@@ -12,6 +12,34 @@ RECOVERY.md. A rejected trial is not migrated coverage.
 
 ## Current source-owner batches: classify the residue before proposing readers
 
+The interface/supplemental continuation transfers another 2,751 availability
+and 82 library rows, plus two separately counted ineffective-library cleanups.
+The exact [new row inventory](source-owner-interface-retirements.csv) leaves
+6 LastError, 3,515 availability and 175 manual-library rows.
+Availability transport is already supported for the 224 selected native
+IDL owners and 11 nongenerated GUID-bearing interface-macro owners.
+The generic IRangeException selector remains because only its MsHTML
+identity has an admitted source owner; WindowsSync is not silently dropped.
+Always-generated headers without authoritative admitted IDL and the four
+conditional MSXML6 namespace cases remain distinct ownership questions.
+
+Regenerating the real interface owners also exposes pre-existing native SAL
+drift in 157 headers. Explicit native `unique`, size/range and retval
+semantics, and inherited existing enum associations, are not new vocabulary
+gaps. They can legitimately change emitted attributes. The raw declaration
+review and native source evidence do not replace the ordinary unmasked
+WinMD comparison; exact final changes must be accounted there.
+
+Manual-module residue is now confined to 145 p2p, 27 CLR and three OPMXbox
+compatibility rows. The generated default library scanner is unchanged.
+ProcessPrng's ineffective scraper override was removed, not its manual C#
+API or its existing module binding. The dead `symsrv` selector was cleanup,
+not a fabricated native export. Ordinary availability work remains; the
+18 proven exported-name/C++-overload cases below are real reader boundaries,
+not a classification of every untouched row.
+
+### Previous direct-owner checkpoint
+
 The direct-owner checkpoint transfers 128 LastError, 1,617 function-availability
 and 46 manual-library rows. It separately removes 10 ineffective LastError and
 53 ineffective library selectors. Exact rows and owners are in

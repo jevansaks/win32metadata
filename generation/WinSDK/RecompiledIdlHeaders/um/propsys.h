@@ -274,6 +274,32 @@ extern "C"{
 /* [local] */ 
 
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ ICreateObject;
+struct _Win32_SupportedOS_WindowsVista_ IDelayedPropertyStoreFactory;
+struct _Win32_SupportedOS_WindowsVista_ IInitializeWithFile;
+struct _Win32_SupportedOS_WindowsVista_ IInitializeWithStream;
+struct _Win32_SupportedOS_WindowsVista_ INamedPropertyStore;
+struct _Win32_SupportedOS_WindowsVista_ IObjectWithPropertyKey;
+struct _Win32_SupportedOS_WindowsVista_ IPersistSerializedPropStorage;
+struct _Win32_SupportedOS_Windows7_ IPersistSerializedPropStorage2;
+struct _Win32_SupportedOS_WindowsVista_ IPropertyChange;
+struct _Win32_SupportedOS_WindowsVista_ IPropertyChangeArray;
+struct _Win32_SupportedOS_WindowsVista_ IPropertyDescription;
+struct _Win32_SupportedOS_Windows7_ IPropertyDescription2;
+struct _Win32_SupportedOS_WindowsVista_ IPropertyDescriptionAliasInfo;
+struct _Win32_SupportedOS_WindowsVista_ IPropertyDescriptionList;
+struct _Win32_SupportedOS_Windows7_ IPropertyDescriptionRelatedPropertyInfo;
+struct _Win32_SupportedOS_WindowsVista_ IPropertyDescriptionSearchInfo;
+struct _Win32_SupportedOS_WindowsVista_ IPropertyEnumType;
+struct _Win32_SupportedOS_Windows7_ IPropertyEnumType2;
+struct _Win32_SupportedOS_WindowsVista_ IPropertyEnumTypeList;
+struct _Win32_SupportedOS_WindowsVista_ IPropertyStoreCache;
+struct _Win32_SupportedOS_WindowsVista_ IPropertyStoreCapabilities;
+struct _Win32_SupportedOS_WindowsVista_ IPropertyStoreFactory;
+struct _Win32_SupportedOS_WindowsXP_ IPropertySystem;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #ifndef PSSTDAPI
 #if defined(_PROPSYS_)

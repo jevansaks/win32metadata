@@ -1,3 +1,26 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ DFileSystemImageEvents;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ DFileSystemImageImportEvents;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IBootOptions;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumFsiItems;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumProgressItems;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFileSystemImage;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFileSystemImage2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFileSystemImage3;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFileSystemImageResult;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IFileSystemImageResult2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFsiDirectoryItem;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFsiDirectoryItem2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFsiFileItem;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFsiFileItem2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFsiItem;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFsiNamedStreams;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IIsoImageManager;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IProgressItem;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IProgressItems;")
+cpp_quote("#endif")
+
 // FileSystemImaging.idl : IDL source for the FileSystemImaging family of interfaces
 //
 

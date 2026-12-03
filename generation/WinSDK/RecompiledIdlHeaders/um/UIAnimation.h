@@ -361,6 +361,39 @@ extern "C"{
 /* interface __MIDL_itf_uianimation_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IUIAnimationInterpolator;
+struct _Win32_SupportedOS_Windows8_ IUIAnimationInterpolator2;
+struct _Win32_SupportedOS_Windows8_ IUIAnimationLoopIterationChangeHandler2;
+struct _Win32_SupportedOS_Windows7_ IUIAnimationManager;
+struct _Win32_SupportedOS_Windows8_ IUIAnimationManager2;
+struct _Win32_SupportedOS_Windows7_ IUIAnimationManagerEventHandler;
+struct _Win32_SupportedOS_Windows8_ IUIAnimationManagerEventHandler2;
+struct _Win32_SupportedOS_Windows8_ IUIAnimationPrimitiveInterpolation;
+struct _Win32_SupportedOS_Windows7_ IUIAnimationPriorityComparison;
+struct _Win32_SupportedOS_Windows8_ IUIAnimationPriorityComparison2;
+struct _Win32_SupportedOS_Windows7_ IUIAnimationStoryboard;
+struct _Win32_SupportedOS_Windows7_ IUIAnimationStoryboardEventHandler;
+struct _Win32_SupportedOS_Windows8_ IUIAnimationStoryboardEventHandler2;
+struct _Win32_SupportedOS_Windows7_ IUIAnimationTimer;
+struct _Win32_SupportedOS_Windows7_ IUIAnimationTimerClientEventHandler;
+struct _Win32_SupportedOS_Windows7_ IUIAnimationTimerEventHandler;
+struct _Win32_SupportedOS_Windows7_ IUIAnimationTimerUpdateHandler;
+struct _Win32_SupportedOS_Windows7_ IUIAnimationTransition;
+struct _Win32_SupportedOS_Windows8_ IUIAnimationTransition2;
+struct _Win32_SupportedOS_Windows7_ IUIAnimationTransitionFactory;
+struct _Win32_SupportedOS_Windows8_ IUIAnimationTransitionFactory2;
+struct _Win32_SupportedOS_Windows7_ IUIAnimationTransitionLibrary;
+struct _Win32_SupportedOS_Windows8_ IUIAnimationTransitionLibrary2;
+struct _Win32_SupportedOS_Windows7_ IUIAnimationVariable;
+struct _Win32_SupportedOS_Windows8_ IUIAnimationVariable2;
+struct _Win32_SupportedOS_Windows7_ IUIAnimationVariableChangeHandler;
+struct _Win32_SupportedOS_Windows8_ IUIAnimationVariableChangeHandler2;
+struct _Win32_SupportedOS_Windows8_ IUIAnimationVariableCurveChangeHandler2;
+struct _Win32_SupportedOS_Windows7_ IUIAnimationVariableIntegerChangeHandler;
+struct _Win32_SupportedOS_Windows8_ IUIAnimationVariableIntegerChangeHandler2;
+#endif
 //--------------------------------------------------------------------------
 //
 //  UIAnimation.h
@@ -591,7 +624,7 @@ EXTERN_C const IID IID_IUIAnimationManager;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationManager * This,
+            __RPC__in IUIAnimationManager * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -599,17 +632,17 @@ EXTERN_C const IID IID_IUIAnimationManager;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationManager * This);
+            __RPC__in IUIAnimationManager * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationManager * This);
+            __RPC__in IUIAnimationManager * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationManager, CreateAnimationVariable)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateAnimationVariable )( 
-            IUIAnimationManager * This,
+            __RPC__in IUIAnimationManager * This,
             /* [annotation][in] */ 
             _In_  DOUBLE initialValue,
             /* [annotation][retval][out] */ 
@@ -619,7 +652,7 @@ EXTERN_C const IID IID_IUIAnimationManager;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *ScheduleTransition )( 
-            IUIAnimationManager * This,
+            __RPC__in IUIAnimationManager * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationVariable *variable,
             /* [annotation][in] */ 
@@ -631,7 +664,7 @@ EXTERN_C const IID IID_IUIAnimationManager;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateStoryboard )( 
-            IUIAnimationManager * This,
+            __RPC__in IUIAnimationManager * This,
             /* [annotation][retval][out] */ 
             _Outptr_  IUIAnimationStoryboard **storyboard);
         
@@ -639,7 +672,7 @@ EXTERN_C const IID IID_IUIAnimationManager;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *FinishAllStoryboards )( 
-            IUIAnimationManager * This,
+            __RPC__in IUIAnimationManager * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS completionDeadline);
         
@@ -647,13 +680,13 @@ EXTERN_C const IID IID_IUIAnimationManager;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *AbandonAllStoryboards )( 
-            IUIAnimationManager * This);
+            __RPC__in IUIAnimationManager * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationManager, Update)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *Update )( 
-            IUIAnimationManager * This,
+            __RPC__in IUIAnimationManager * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS timeNow,
             /* [annotation][defaultvalue][out] */ 
@@ -663,7 +696,7 @@ EXTERN_C const IID IID_IUIAnimationManager;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetVariableFromTag )( 
-            IUIAnimationManager * This,
+            __RPC__in IUIAnimationManager * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *object,
             /* [annotation][in] */ 
@@ -675,7 +708,7 @@ EXTERN_C const IID IID_IUIAnimationManager;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetStoryboardFromTag )( 
-            IUIAnimationManager * This,
+            __RPC__in IUIAnimationManager * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *object,
             /* [annotation][in] */ 
@@ -687,7 +720,7 @@ EXTERN_C const IID IID_IUIAnimationManager;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetStatus )( 
-            IUIAnimationManager * This,
+            __RPC__in IUIAnimationManager * This,
             /* [annotation][retval][out] */ 
             _Out_  UI_ANIMATION_MANAGER_STATUS *status);
         
@@ -695,7 +728,7 @@ EXTERN_C const IID IID_IUIAnimationManager;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetAnimationMode )( 
-            IUIAnimationManager * This,
+            __RPC__in IUIAnimationManager * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_MODE mode);
         
@@ -703,19 +736,19 @@ EXTERN_C const IID IID_IUIAnimationManager;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *Pause )( 
-            IUIAnimationManager * This);
+            __RPC__in IUIAnimationManager * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationManager, Resume)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *Resume )( 
-            IUIAnimationManager * This);
+            __RPC__in IUIAnimationManager * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationManager, SetManagerEventHandler)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetManagerEventHandler )( 
-            IUIAnimationManager * This,
+            __RPC__in IUIAnimationManager * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationManagerEventHandler *handler);
         
@@ -723,7 +756,7 @@ EXTERN_C const IID IID_IUIAnimationManager;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetCancelPriorityComparison )( 
-            IUIAnimationManager * This,
+            __RPC__in IUIAnimationManager * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationPriorityComparison *comparison);
         
@@ -731,7 +764,7 @@ EXTERN_C const IID IID_IUIAnimationManager;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetTrimPriorityComparison )( 
-            IUIAnimationManager * This,
+            __RPC__in IUIAnimationManager * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationPriorityComparison *comparison);
         
@@ -739,7 +772,7 @@ EXTERN_C const IID IID_IUIAnimationManager;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetCompressPriorityComparison )( 
-            IUIAnimationManager * This,
+            __RPC__in IUIAnimationManager * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationPriorityComparison *comparison);
         
@@ -747,7 +780,7 @@ EXTERN_C const IID IID_IUIAnimationManager;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetConcludePriorityComparison )( 
-            IUIAnimationManager * This,
+            __RPC__in IUIAnimationManager * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationPriorityComparison *comparison);
         
@@ -755,7 +788,7 @@ EXTERN_C const IID IID_IUIAnimationManager;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetDefaultLongestAcceptableDelay )( 
-            IUIAnimationManager * This,
+            __RPC__in IUIAnimationManager * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS delay);
         
@@ -763,7 +796,7 @@ EXTERN_C const IID IID_IUIAnimationManager;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *Shutdown )( 
-            IUIAnimationManager * This);
+            __RPC__in IUIAnimationManager * This);
         
         END_INTERFACE
     } IUIAnimationManagerVtbl;
@@ -986,7 +1019,7 @@ EXTERN_C const IID IID_IUIAnimationVariable;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationVariable * This,
+            __RPC__in IUIAnimationVariable * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -994,17 +1027,17 @@ EXTERN_C const IID IID_IUIAnimationVariable;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationVariable * This);
+            __RPC__in IUIAnimationVariable * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationVariable * This);
+            __RPC__in IUIAnimationVariable * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationVariable, GetValue)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetValue )( 
-            IUIAnimationVariable * This,
+            __RPC__in IUIAnimationVariable * This,
             /* [annotation][retval][out] */ 
             _Out_  DOUBLE *value);
         
@@ -1012,7 +1045,7 @@ EXTERN_C const IID IID_IUIAnimationVariable;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetFinalValue )( 
-            IUIAnimationVariable * This,
+            __RPC__in IUIAnimationVariable * This,
             /* [annotation][retval][out] */ 
             _Out_  DOUBLE *finalValue);
         
@@ -1020,7 +1053,7 @@ EXTERN_C const IID IID_IUIAnimationVariable;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetPreviousValue )( 
-            IUIAnimationVariable * This,
+            __RPC__in IUIAnimationVariable * This,
             /* [annotation][retval][out] */ 
             _Out_  DOUBLE *previousValue);
         
@@ -1028,7 +1061,7 @@ EXTERN_C const IID IID_IUIAnimationVariable;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetIntegerValue )( 
-            IUIAnimationVariable * This,
+            __RPC__in IUIAnimationVariable * This,
             /* [annotation][retval][out] */ 
             _Out_  INT32 *value);
         
@@ -1036,7 +1069,7 @@ EXTERN_C const IID IID_IUIAnimationVariable;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetFinalIntegerValue )( 
-            IUIAnimationVariable * This,
+            __RPC__in IUIAnimationVariable * This,
             /* [annotation][retval][out] */ 
             _Out_  INT32 *finalValue);
         
@@ -1044,7 +1077,7 @@ EXTERN_C const IID IID_IUIAnimationVariable;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetPreviousIntegerValue )( 
-            IUIAnimationVariable * This,
+            __RPC__in IUIAnimationVariable * This,
             /* [annotation][retval][out] */ 
             _Out_  INT32 *previousValue);
         
@@ -1052,7 +1085,7 @@ EXTERN_C const IID IID_IUIAnimationVariable;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetCurrentStoryboard )( 
-            IUIAnimationVariable * This,
+            __RPC__in IUIAnimationVariable * This,
             /* [annotation][retval][out] */ 
             _Outptr_  IUIAnimationStoryboard **storyboard);
         
@@ -1060,7 +1093,7 @@ EXTERN_C const IID IID_IUIAnimationVariable;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetLowerBound )( 
-            IUIAnimationVariable * This,
+            __RPC__in IUIAnimationVariable * This,
             /* [annotation][in] */ 
             _In_  DOUBLE bound);
         
@@ -1068,7 +1101,7 @@ EXTERN_C const IID IID_IUIAnimationVariable;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetUpperBound )( 
-            IUIAnimationVariable * This,
+            __RPC__in IUIAnimationVariable * This,
             /* [annotation][in] */ 
             _In_  DOUBLE bound);
         
@@ -1076,7 +1109,7 @@ EXTERN_C const IID IID_IUIAnimationVariable;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetRoundingMode )( 
-            IUIAnimationVariable * This,
+            __RPC__in IUIAnimationVariable * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_ROUNDING_MODE mode);
         
@@ -1084,7 +1117,7 @@ EXTERN_C const IID IID_IUIAnimationVariable;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetTag )( 
-            IUIAnimationVariable * This,
+            __RPC__in IUIAnimationVariable * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *object,
             /* [annotation][in] */ 
@@ -1094,7 +1127,7 @@ EXTERN_C const IID IID_IUIAnimationVariable;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IUIAnimationVariable * This,
+            __RPC__in IUIAnimationVariable * This,
             /* [annotation][out] */ 
             _Outptr_opt_  IUnknown **object,
             /* [annotation][out] */ 
@@ -1104,7 +1137,7 @@ EXTERN_C const IID IID_IUIAnimationVariable;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetVariableChangeHandler )( 
-            IUIAnimationVariable * This,
+            __RPC__in IUIAnimationVariable * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationVariableChangeHandler *handler);
         
@@ -1112,7 +1145,7 @@ EXTERN_C const IID IID_IUIAnimationVariable;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetVariableIntegerChangeHandler )( 
-            IUIAnimationVariable * This,
+            __RPC__in IUIAnimationVariable * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationVariableIntegerChangeHandler *handler);
         
@@ -1388,7 +1421,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationStoryboard * This,
+            __RPC__in IUIAnimationStoryboard * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1396,17 +1429,17 @@ EXTERN_C const IID IID_IUIAnimationStoryboard;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationStoryboard * This);
+            __RPC__in IUIAnimationStoryboard * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationStoryboard * This);
+            __RPC__in IUIAnimationStoryboard * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationStoryboard, AddTransition)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *AddTransition )( 
-            IUIAnimationStoryboard * This,
+            __RPC__in IUIAnimationStoryboard * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationVariable *variable,
             /* [annotation][in] */ 
@@ -1416,7 +1449,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *AddKeyframeAtOffset )( 
-            IUIAnimationStoryboard * This,
+            __RPC__in IUIAnimationStoryboard * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_KEYFRAME existingKeyframe,
             /* [annotation][in] */ 
@@ -1428,7 +1461,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *AddKeyframeAfterTransition )( 
-            IUIAnimationStoryboard * This,
+            __RPC__in IUIAnimationStoryboard * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationTransition *transition,
             /* [annotation][retval][out] */ 
@@ -1438,7 +1471,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *AddTransitionAtKeyframe )( 
-            IUIAnimationStoryboard * This,
+            __RPC__in IUIAnimationStoryboard * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationVariable *variable,
             /* [annotation][in] */ 
@@ -1450,7 +1483,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *AddTransitionBetweenKeyframes )( 
-            IUIAnimationStoryboard * This,
+            __RPC__in IUIAnimationStoryboard * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationVariable *variable,
             /* [annotation][in] */ 
@@ -1464,7 +1497,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *RepeatBetweenKeyframes )( 
-            IUIAnimationStoryboard * This,
+            __RPC__in IUIAnimationStoryboard * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_KEYFRAME startKeyframe,
             /* [annotation][in] */ 
@@ -1476,7 +1509,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *HoldVariable )( 
-            IUIAnimationStoryboard * This,
+            __RPC__in IUIAnimationStoryboard * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationVariable *variable);
         
@@ -1484,7 +1517,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetLongestAcceptableDelay )( 
-            IUIAnimationStoryboard * This,
+            __RPC__in IUIAnimationStoryboard * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS delay);
         
@@ -1492,7 +1525,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *Schedule )( 
-            IUIAnimationStoryboard * This,
+            __RPC__in IUIAnimationStoryboard * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS timeNow,
             /* [annotation][defaultvalue][out] */ 
@@ -1502,13 +1535,13 @@ EXTERN_C const IID IID_IUIAnimationStoryboard;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *Conclude )( 
-            IUIAnimationStoryboard * This);
+            __RPC__in IUIAnimationStoryboard * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationStoryboard, Finish)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *Finish )( 
-            IUIAnimationStoryboard * This,
+            __RPC__in IUIAnimationStoryboard * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS completionDeadline);
         
@@ -1516,13 +1549,13 @@ EXTERN_C const IID IID_IUIAnimationStoryboard;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *Abandon )( 
-            IUIAnimationStoryboard * This);
+            __RPC__in IUIAnimationStoryboard * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationStoryboard, SetTag)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetTag )( 
-            IUIAnimationStoryboard * This,
+            __RPC__in IUIAnimationStoryboard * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *object,
             /* [annotation][in] */ 
@@ -1532,7 +1565,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IUIAnimationStoryboard * This,
+            __RPC__in IUIAnimationStoryboard * This,
             /* [annotation][out] */ 
             _Outptr_opt_  IUnknown **object,
             /* [annotation][out] */ 
@@ -1542,7 +1575,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetStatus )( 
-            IUIAnimationStoryboard * This,
+            __RPC__in IUIAnimationStoryboard * This,
             /* [annotation][retval][out] */ 
             _Out_  UI_ANIMATION_STORYBOARD_STATUS *status);
         
@@ -1550,7 +1583,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetElapsedTime )( 
-            IUIAnimationStoryboard * This,
+            __RPC__in IUIAnimationStoryboard * This,
             /* [annotation][out] */ 
             _Out_  UI_ANIMATION_SECONDS *elapsedTime);
         
@@ -1558,7 +1591,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetStoryboardEventHandler )( 
-            IUIAnimationStoryboard * This,
+            __RPC__in IUIAnimationStoryboard * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationStoryboardEventHandler *handler);
         
@@ -1695,7 +1728,7 @@ EXTERN_C const IID IID_IUIAnimationTransition;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationTransition * This,
+            __RPC__in IUIAnimationTransition * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1703,17 +1736,17 @@ EXTERN_C const IID IID_IUIAnimationTransition;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationTransition * This);
+            __RPC__in IUIAnimationTransition * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationTransition * This);
+            __RPC__in IUIAnimationTransition * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationTransition, SetInitialValue)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetInitialValue )( 
-            IUIAnimationTransition * This,
+            __RPC__in IUIAnimationTransition * This,
             /* [annotation][in] */ 
             _In_  DOUBLE value);
         
@@ -1721,7 +1754,7 @@ EXTERN_C const IID IID_IUIAnimationTransition;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetInitialVelocity )( 
-            IUIAnimationTransition * This,
+            __RPC__in IUIAnimationTransition * This,
             /* [annotation][in] */ 
             _In_  DOUBLE velocity);
         
@@ -1729,13 +1762,13 @@ EXTERN_C const IID IID_IUIAnimationTransition;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *IsDurationKnown )( 
-            IUIAnimationTransition * This);
+            __RPC__in IUIAnimationTransition * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationTransition, GetDuration)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetDuration )( 
-            IUIAnimationTransition * This,
+            __RPC__in IUIAnimationTransition * This,
             /* [annotation][retval][out] */ 
             _Out_  UI_ANIMATION_SECONDS *duration);
         
@@ -1819,7 +1852,7 @@ EXTERN_C const IID IID_IUIAnimationManagerEventHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationManagerEventHandler * This,
+            __RPC__in IUIAnimationManagerEventHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1827,17 +1860,17 @@ EXTERN_C const IID IID_IUIAnimationManagerEventHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationManagerEventHandler * This);
+            __RPC__in IUIAnimationManagerEventHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationManagerEventHandler * This);
+            __RPC__in IUIAnimationManagerEventHandler * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationManagerEventHandler, OnManagerStatusChanged)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *OnManagerStatusChanged )( 
-            IUIAnimationManagerEventHandler * This,
+            __RPC__in IUIAnimationManagerEventHandler * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_MANAGER_STATUS newStatus,
             /* [annotation][in] */ 
@@ -1918,7 +1951,7 @@ EXTERN_C const IID IID_IUIAnimationVariableChangeHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationVariableChangeHandler * This,
+            __RPC__in IUIAnimationVariableChangeHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1926,17 +1959,17 @@ EXTERN_C const IID IID_IUIAnimationVariableChangeHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationVariableChangeHandler * This);
+            __RPC__in IUIAnimationVariableChangeHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationVariableChangeHandler * This);
+            __RPC__in IUIAnimationVariableChangeHandler * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationVariableChangeHandler, OnValueChanged)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *OnValueChanged )( 
-            IUIAnimationVariableChangeHandler * This,
+            __RPC__in IUIAnimationVariableChangeHandler * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationStoryboard *storyboard,
             /* [annotation][in] */ 
@@ -2021,7 +2054,7 @@ EXTERN_C const IID IID_IUIAnimationVariableIntegerChangeHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationVariableIntegerChangeHandler * This,
+            __RPC__in IUIAnimationVariableIntegerChangeHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2029,17 +2062,17 @@ EXTERN_C const IID IID_IUIAnimationVariableIntegerChangeHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationVariableIntegerChangeHandler * This);
+            __RPC__in IUIAnimationVariableIntegerChangeHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationVariableIntegerChangeHandler * This);
+            __RPC__in IUIAnimationVariableIntegerChangeHandler * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationVariableIntegerChangeHandler, OnIntegerValueChanged)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *OnIntegerValueChanged )( 
-            IUIAnimationVariableIntegerChangeHandler * This,
+            __RPC__in IUIAnimationVariableIntegerChangeHandler * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationStoryboard *storyboard,
             /* [annotation][in] */ 
@@ -2128,7 +2161,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboardEventHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationStoryboardEventHandler * This,
+            __RPC__in IUIAnimationStoryboardEventHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2136,17 +2169,17 @@ EXTERN_C const IID IID_IUIAnimationStoryboardEventHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationStoryboardEventHandler * This);
+            __RPC__in IUIAnimationStoryboardEventHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationStoryboardEventHandler * This);
+            __RPC__in IUIAnimationStoryboardEventHandler * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationStoryboardEventHandler, OnStoryboardStatusChanged)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *OnStoryboardStatusChanged )( 
-            IUIAnimationStoryboardEventHandler * This,
+            __RPC__in IUIAnimationStoryboardEventHandler * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationStoryboard *storyboard,
             /* [annotation][in] */ 
@@ -2158,7 +2191,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboardEventHandler;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *OnStoryboardUpdated )( 
-            IUIAnimationStoryboardEventHandler * This,
+            __RPC__in IUIAnimationStoryboardEventHandler * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationStoryboard *storyboard);
         
@@ -2253,7 +2286,7 @@ EXTERN_C const IID IID_IUIAnimationPriorityComparison;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationPriorityComparison * This,
+            __RPC__in IUIAnimationPriorityComparison * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2261,17 +2294,17 @@ EXTERN_C const IID IID_IUIAnimationPriorityComparison;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationPriorityComparison * This);
+            __RPC__in IUIAnimationPriorityComparison * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationPriorityComparison * This);
+            __RPC__in IUIAnimationPriorityComparison * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationPriorityComparison, HasPriority)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *HasPriority )( 
-            IUIAnimationPriorityComparison * This,
+            __RPC__in IUIAnimationPriorityComparison * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationStoryboard *scheduledStoryboard,
             /* [annotation][in] */ 
@@ -2487,7 +2520,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationTransitionLibrary * This,
+            __RPC__in IUIAnimationTransitionLibrary * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2495,17 +2528,17 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationTransitionLibrary * This);
+            __RPC__in IUIAnimationTransitionLibrary * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationTransitionLibrary * This);
+            __RPC__in IUIAnimationTransitionLibrary * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationTransitionLibrary, CreateInstantaneousTransition)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateInstantaneousTransition )( 
-            IUIAnimationTransitionLibrary * This,
+            __RPC__in IUIAnimationTransitionLibrary * This,
             /* [annotation][in] */ 
             _In_  DOUBLE finalValue,
             /* [annotation][retval][out] */ 
@@ -2515,7 +2548,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateConstantTransition )( 
-            IUIAnimationTransitionLibrary * This,
+            __RPC__in IUIAnimationTransitionLibrary * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration,
             /* [annotation][retval][out] */ 
@@ -2525,7 +2558,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateDiscreteTransition )( 
-            IUIAnimationTransitionLibrary * This,
+            __RPC__in IUIAnimationTransitionLibrary * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS delay,
             /* [annotation][in] */ 
@@ -2539,7 +2572,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateLinearTransition )( 
-            IUIAnimationTransitionLibrary * This,
+            __RPC__in IUIAnimationTransitionLibrary * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration,
             /* [annotation][in] */ 
@@ -2551,7 +2584,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateLinearTransitionFromSpeed )( 
-            IUIAnimationTransitionLibrary * This,
+            __RPC__in IUIAnimationTransitionLibrary * This,
             /* [annotation][in] */ 
             _In_  DOUBLE speed,
             /* [annotation][in] */ 
@@ -2563,7 +2596,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateSinusoidalTransitionFromVelocity )( 
-            IUIAnimationTransitionLibrary * This,
+            __RPC__in IUIAnimationTransitionLibrary * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration,
             /* [annotation][in] */ 
@@ -2575,7 +2608,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateSinusoidalTransitionFromRange )( 
-            IUIAnimationTransitionLibrary * This,
+            __RPC__in IUIAnimationTransitionLibrary * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration,
             /* [annotation][in] */ 
@@ -2593,7 +2626,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateAccelerateDecelerateTransition )( 
-            IUIAnimationTransitionLibrary * This,
+            __RPC__in IUIAnimationTransitionLibrary * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration,
             /* [annotation][in] */ 
@@ -2609,7 +2642,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateReversalTransition )( 
-            IUIAnimationTransitionLibrary * This,
+            __RPC__in IUIAnimationTransitionLibrary * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration,
             /* [annotation][retval][out] */ 
@@ -2619,7 +2652,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateCubicTransition )( 
-            IUIAnimationTransitionLibrary * This,
+            __RPC__in IUIAnimationTransitionLibrary * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration,
             /* [annotation][in] */ 
@@ -2633,7 +2666,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateSmoothStopTransition )( 
-            IUIAnimationTransitionLibrary * This,
+            __RPC__in IUIAnimationTransitionLibrary * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS maximumDuration,
             /* [annotation][in] */ 
@@ -2645,7 +2678,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateParabolicTransitionFromAcceleration )( 
-            IUIAnimationTransitionLibrary * This,
+            __RPC__in IUIAnimationTransitionLibrary * This,
             /* [annotation][in] */ 
             _In_  DOUBLE finalValue,
             /* [annotation][in] */ 
@@ -2822,7 +2855,7 @@ EXTERN_C const IID IID_IUIAnimationInterpolator;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationInterpolator * This,
+            __RPC__in IUIAnimationInterpolator * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2830,17 +2863,17 @@ EXTERN_C const IID IID_IUIAnimationInterpolator;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationInterpolator * This);
+            __RPC__in IUIAnimationInterpolator * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationInterpolator * This);
+            __RPC__in IUIAnimationInterpolator * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationInterpolator, SetInitialValueAndVelocity)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetInitialValueAndVelocity )( 
-            IUIAnimationInterpolator * This,
+            __RPC__in IUIAnimationInterpolator * This,
             /* [annotation][in] */ 
             _In_  DOUBLE initialValue,
             /* [annotation][in] */ 
@@ -2850,7 +2883,7 @@ EXTERN_C const IID IID_IUIAnimationInterpolator;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetDuration )( 
-            IUIAnimationInterpolator * This,
+            __RPC__in IUIAnimationInterpolator * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration);
         
@@ -2858,7 +2891,7 @@ EXTERN_C const IID IID_IUIAnimationInterpolator;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetDuration )( 
-            IUIAnimationInterpolator * This,
+            __RPC__in IUIAnimationInterpolator * This,
             /* [annotation][retval][out] */ 
             _Out_  UI_ANIMATION_SECONDS *duration);
         
@@ -2866,7 +2899,7 @@ EXTERN_C const IID IID_IUIAnimationInterpolator;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetFinalValue )( 
-            IUIAnimationInterpolator * This,
+            __RPC__in IUIAnimationInterpolator * This,
             /* [annotation][retval][out] */ 
             _Out_  DOUBLE *value);
         
@@ -2874,7 +2907,7 @@ EXTERN_C const IID IID_IUIAnimationInterpolator;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *InterpolateValue )( 
-            IUIAnimationInterpolator * This,
+            __RPC__in IUIAnimationInterpolator * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS offset,
             /* [annotation][retval][out] */ 
@@ -2884,7 +2917,7 @@ EXTERN_C const IID IID_IUIAnimationInterpolator;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *InterpolateVelocity )( 
-            IUIAnimationInterpolator * This,
+            __RPC__in IUIAnimationInterpolator * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS offset,
             /* [annotation][retval][out] */ 
@@ -2894,7 +2927,7 @@ EXTERN_C const IID IID_IUIAnimationInterpolator;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetDependencies )( 
-            IUIAnimationInterpolator * This,
+            __RPC__in IUIAnimationInterpolator * This,
             /* [annotation][out] */ 
             _Out_  UI_ANIMATION_DEPENDENCIES *initialValueDependencies,
             /* [annotation][out] */ 
@@ -2991,7 +3024,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionFactory;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationTransitionFactory * This,
+            __RPC__in IUIAnimationTransitionFactory * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2999,17 +3032,17 @@ EXTERN_C const IID IID_IUIAnimationTransitionFactory;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationTransitionFactory * This);
+            __RPC__in IUIAnimationTransitionFactory * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationTransitionFactory * This);
+            __RPC__in IUIAnimationTransitionFactory * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationTransitionFactory, CreateTransition)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateTransition )( 
-            IUIAnimationTransitionFactory * This,
+            __RPC__in IUIAnimationTransitionFactory * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationInterpolator *interpolator,
             /* [annotation][retval][out] */ 
@@ -3131,7 +3164,7 @@ EXTERN_C const IID IID_IUIAnimationTimer;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationTimer * This,
+            __RPC__in IUIAnimationTimer * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3139,17 +3172,17 @@ EXTERN_C const IID IID_IUIAnimationTimer;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationTimer * This);
+            __RPC__in IUIAnimationTimer * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationTimer * This);
+            __RPC__in IUIAnimationTimer * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationTimer, SetTimerUpdateHandler)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetTimerUpdateHandler )( 
-            IUIAnimationTimer * This,
+            __RPC__in IUIAnimationTimer * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationTimerUpdateHandler *updateHandler,
             /* [annotation][in] */ 
@@ -3159,7 +3192,7 @@ EXTERN_C const IID IID_IUIAnimationTimer;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetTimerEventHandler )( 
-            IUIAnimationTimer * This,
+            __RPC__in IUIAnimationTimer * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationTimerEventHandler *handler);
         
@@ -3167,25 +3200,25 @@ EXTERN_C const IID IID_IUIAnimationTimer;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *Enable )( 
-            IUIAnimationTimer * This);
+            __RPC__in IUIAnimationTimer * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationTimer, Disable)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *Disable )( 
-            IUIAnimationTimer * This);
+            __RPC__in IUIAnimationTimer * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationTimer, IsEnabled)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *IsEnabled )( 
-            IUIAnimationTimer * This);
+            __RPC__in IUIAnimationTimer * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationTimer, GetTime)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetTime )( 
-            IUIAnimationTimer * This,
+            __RPC__in IUIAnimationTimer * This,
             /* [annotation][out] */ 
             _Out_  UI_ANIMATION_SECONDS *seconds);
         
@@ -3193,7 +3226,7 @@ EXTERN_C const IID IID_IUIAnimationTimer;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetFrameRateThreshold )( 
-            IUIAnimationTimer * This,
+            __RPC__in IUIAnimationTimer * This,
             /* [annotation][in] */ 
             _In_  UINT32 framesPerSecond);
         
@@ -3296,7 +3329,7 @@ EXTERN_C const IID IID_IUIAnimationTimerUpdateHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationTimerUpdateHandler * This,
+            __RPC__in IUIAnimationTimerUpdateHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3304,17 +3337,17 @@ EXTERN_C const IID IID_IUIAnimationTimerUpdateHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationTimerUpdateHandler * This);
+            __RPC__in IUIAnimationTimerUpdateHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationTimerUpdateHandler * This);
+            __RPC__in IUIAnimationTimerUpdateHandler * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationTimerUpdateHandler, OnUpdate)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *OnUpdate )( 
-            IUIAnimationTimerUpdateHandler * This,
+            __RPC__in IUIAnimationTimerUpdateHandler * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS timeNow,
             /* [annotation][retval][out] */ 
@@ -3324,7 +3357,7 @@ EXTERN_C const IID IID_IUIAnimationTimerUpdateHandler;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetTimerClientEventHandler )( 
-            IUIAnimationTimerUpdateHandler * This,
+            __RPC__in IUIAnimationTimerUpdateHandler * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationTimerClientEventHandler *handler);
         
@@ -3332,7 +3365,7 @@ EXTERN_C const IID IID_IUIAnimationTimerUpdateHandler;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *ClearTimerClientEventHandler )( 
-            IUIAnimationTimerUpdateHandler * This);
+            __RPC__in IUIAnimationTimerUpdateHandler * This);
         
         END_INTERFACE
     } IUIAnimationTimerUpdateHandlerVtbl;
@@ -3426,7 +3459,7 @@ EXTERN_C const IID IID_IUIAnimationTimerClientEventHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationTimerClientEventHandler * This,
+            __RPC__in IUIAnimationTimerClientEventHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3434,17 +3467,17 @@ EXTERN_C const IID IID_IUIAnimationTimerClientEventHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationTimerClientEventHandler * This);
+            __RPC__in IUIAnimationTimerClientEventHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationTimerClientEventHandler * This);
+            __RPC__in IUIAnimationTimerClientEventHandler * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationTimerClientEventHandler, OnTimerClientStatusChanged)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *OnTimerClientStatusChanged )( 
-            IUIAnimationTimerClientEventHandler * This,
+            __RPC__in IUIAnimationTimerClientEventHandler * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_TIMER_CLIENT_STATUS newStatus,
             /* [annotation][in] */ 
@@ -3527,7 +3560,7 @@ EXTERN_C const IID IID_IUIAnimationTimerEventHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationTimerEventHandler * This,
+            __RPC__in IUIAnimationTimerEventHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3535,29 +3568,29 @@ EXTERN_C const IID IID_IUIAnimationTimerEventHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationTimerEventHandler * This);
+            __RPC__in IUIAnimationTimerEventHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationTimerEventHandler * This);
+            __RPC__in IUIAnimationTimerEventHandler * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationTimerEventHandler, OnPreUpdate)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *OnPreUpdate )( 
-            IUIAnimationTimerEventHandler * This);
+            __RPC__in IUIAnimationTimerEventHandler * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationTimerEventHandler, OnPostUpdate)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *OnPostUpdate )( 
-            IUIAnimationTimerEventHandler * This);
+            __RPC__in IUIAnimationTimerEventHandler * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationTimerEventHandler, OnRenderingTooSlow)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *OnRenderingTooSlow )( 
-            IUIAnimationTimerEventHandler * This,
+            __RPC__in IUIAnimationTimerEventHandler * This,
             /* [annotation][in] */ 
             _In_  UINT32 framesPerSecond);
         
@@ -3780,7 +3813,7 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationManager2 * This,
+            __RPC__in IUIAnimationManager2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3788,17 +3821,17 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationManager2 * This);
+            __RPC__in IUIAnimationManager2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationManager2 * This);
+            __RPC__in IUIAnimationManager2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationManager2, CreateAnimationVectorVariable)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateAnimationVectorVariable )( 
-            IUIAnimationManager2 * This,
+            __RPC__in IUIAnimationManager2 * This,
             /* [annotation][in] */ 
             _In_reads_(cDimension)  const DOUBLE *initialValue,
             /* [annotation][in] */ 
@@ -3810,7 +3843,7 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateAnimationVariable )( 
-            IUIAnimationManager2 * This,
+            __RPC__in IUIAnimationManager2 * This,
             /* [annotation][in] */ 
             _In_  DOUBLE initialValue,
             /* [annotation][retval][out] */ 
@@ -3820,7 +3853,7 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *ScheduleTransition )( 
-            IUIAnimationManager2 * This,
+            __RPC__in IUIAnimationManager2 * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationVariable2 *variable,
             /* [annotation][in] */ 
@@ -3832,7 +3865,7 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateStoryboard )( 
-            IUIAnimationManager2 * This,
+            __RPC__in IUIAnimationManager2 * This,
             /* [annotation][retval][out] */ 
             _Outptr_  IUIAnimationStoryboard2 **storyboard);
         
@@ -3840,7 +3873,7 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *FinishAllStoryboards )( 
-            IUIAnimationManager2 * This,
+            __RPC__in IUIAnimationManager2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS completionDeadline);
         
@@ -3848,13 +3881,13 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *AbandonAllStoryboards )( 
-            IUIAnimationManager2 * This);
+            __RPC__in IUIAnimationManager2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationManager2, Update)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *Update )( 
-            IUIAnimationManager2 * This,
+            __RPC__in IUIAnimationManager2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS timeNow,
             /* [annotation][defaultvalue][out] */ 
@@ -3864,7 +3897,7 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetVariableFromTag )( 
-            IUIAnimationManager2 * This,
+            __RPC__in IUIAnimationManager2 * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *object,
             /* [annotation][in] */ 
@@ -3876,7 +3909,7 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetStoryboardFromTag )( 
-            IUIAnimationManager2 * This,
+            __RPC__in IUIAnimationManager2 * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *object,
             /* [annotation][in] */ 
@@ -3888,7 +3921,7 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *EstimateNextEventTime )( 
-            IUIAnimationManager2 * This,
+            __RPC__in IUIAnimationManager2 * This,
             /* [annotation][retval][out] */ 
             _Out_  UI_ANIMATION_SECONDS *seconds);
         
@@ -3896,7 +3929,7 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetStatus )( 
-            IUIAnimationManager2 * This,
+            __RPC__in IUIAnimationManager2 * This,
             /* [annotation][retval][out] */ 
             _Out_  UI_ANIMATION_MANAGER_STATUS *status);
         
@@ -3904,7 +3937,7 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetAnimationMode )( 
-            IUIAnimationManager2 * This,
+            __RPC__in IUIAnimationManager2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_MODE mode);
         
@@ -3912,19 +3945,19 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *Pause )( 
-            IUIAnimationManager2 * This);
+            __RPC__in IUIAnimationManager2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationManager2, Resume)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *Resume )( 
-            IUIAnimationManager2 * This);
+            __RPC__in IUIAnimationManager2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationManager2, SetManagerEventHandler)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetManagerEventHandler )( 
-            IUIAnimationManager2 * This,
+            __RPC__in IUIAnimationManager2 * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationManagerEventHandler2 *handler,
             /* [annotation][defaultvalue][in] */ 
@@ -3934,7 +3967,7 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetCancelPriorityComparison )( 
-            IUIAnimationManager2 * This,
+            __RPC__in IUIAnimationManager2 * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationPriorityComparison2 *comparison);
         
@@ -3942,7 +3975,7 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetTrimPriorityComparison )( 
-            IUIAnimationManager2 * This,
+            __RPC__in IUIAnimationManager2 * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationPriorityComparison2 *comparison);
         
@@ -3950,7 +3983,7 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetCompressPriorityComparison )( 
-            IUIAnimationManager2 * This,
+            __RPC__in IUIAnimationManager2 * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationPriorityComparison2 *comparison);
         
@@ -3958,7 +3991,7 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetConcludePriorityComparison )( 
-            IUIAnimationManager2 * This,
+            __RPC__in IUIAnimationManager2 * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationPriorityComparison2 *comparison);
         
@@ -3966,7 +3999,7 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetDefaultLongestAcceptableDelay )( 
-            IUIAnimationManager2 * This,
+            __RPC__in IUIAnimationManager2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS delay);
         
@@ -3974,7 +4007,7 @@ EXTERN_C const IID IID_IUIAnimationManager2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *Shutdown )( 
-            IUIAnimationManager2 * This);
+            __RPC__in IUIAnimationManager2 * This);
         
         END_INTERFACE
     } IUIAnimationManager2Vtbl;
@@ -4281,7 +4314,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4289,17 +4322,17 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationVariable2 * This);
+            __RPC__in IUIAnimationVariable2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationVariable2 * This);
+            __RPC__in IUIAnimationVariable2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationVariable2, GetDimension)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetDimension )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][retval][out] */ 
             _Out_  UINT *dimension);
         
@@ -4307,7 +4340,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetValue )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][retval][out] */ 
             _Out_  DOUBLE *value);
         
@@ -4315,7 +4348,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetVectorValue )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][out] */ 
             _Out_writes_(cDimension)  DOUBLE *value,
             /* [annotation][in] */ 
@@ -4325,7 +4358,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetCurve )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][in] */ 
             _In_  IDCompositionAnimation *animation);
         
@@ -4333,7 +4366,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetVectorCurve )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][in] */ 
             _In_reads_(cDimension)  IDCompositionAnimation **animation,
             /* [annotation][in] */ 
@@ -4343,7 +4376,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetFinalValue )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][retval][out] */ 
             _Out_  DOUBLE *finalValue);
         
@@ -4351,7 +4384,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetFinalVectorValue )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][out] */ 
             _Out_writes_(cDimension)  DOUBLE *finalValue,
             /* [annotation][in] */ 
@@ -4361,7 +4394,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetPreviousValue )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][retval][out] */ 
             _Out_  DOUBLE *previousValue);
         
@@ -4369,7 +4402,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetPreviousVectorValue )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][out] */ 
             _Out_writes_(cDimension)  DOUBLE *previousValue,
             /* [annotation][in] */ 
@@ -4379,7 +4412,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetIntegerValue )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][retval][out] */ 
             _Out_  INT32 *value);
         
@@ -4387,7 +4420,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetIntegerVectorValue )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][out] */ 
             _Out_writes_(cDimension)  INT32 *value,
             /* [annotation][in] */ 
@@ -4397,7 +4430,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetFinalIntegerValue )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][retval][out] */ 
             _Out_  INT32 *finalValue);
         
@@ -4405,7 +4438,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetFinalIntegerVectorValue )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][out] */ 
             _Out_writes_(cDimension)  INT32 *finalValue,
             /* [annotation][in] */ 
@@ -4415,7 +4448,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetPreviousIntegerValue )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][retval][out] */ 
             _Out_  INT32 *previousValue);
         
@@ -4423,7 +4456,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetPreviousIntegerVectorValue )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][out] */ 
             _Out_writes_(cDimension)  INT32 *previousValue,
             /* [annotation][in] */ 
@@ -4433,7 +4466,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetCurrentStoryboard )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][retval][out] */ 
             _Outptr_  IUIAnimationStoryboard2 **storyboard);
         
@@ -4441,7 +4474,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetLowerBound )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][in] */ 
             _In_  DOUBLE bound);
         
@@ -4449,7 +4482,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetLowerBoundVector )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][out] */ 
             _In_reads_(cDimension)  const DOUBLE *bound,
             /* [annotation][in] */ 
@@ -4459,7 +4492,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetUpperBound )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][in] */ 
             _In_  DOUBLE bound);
         
@@ -4467,7 +4500,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetUpperBoundVector )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][out] */ 
             _In_reads_(cDimension)  const DOUBLE *bound,
             /* [annotation][in] */ 
@@ -4477,7 +4510,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetRoundingMode )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_ROUNDING_MODE mode);
         
@@ -4485,7 +4518,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetTag )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *object,
             /* [annotation][in] */ 
@@ -4495,7 +4528,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][out] */ 
             _Outptr_opt_  IUnknown **object,
             /* [annotation][out] */ 
@@ -4505,7 +4538,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetVariableChangeHandler )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationVariableChangeHandler2 *handler,
             /* [annotation][defaultvalue][in] */ 
@@ -4515,7 +4548,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetVariableIntegerChangeHandler )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationVariableIntegerChangeHandler2 *handler,
             /* [annotation][defaultvalue][in] */ 
@@ -4525,7 +4558,7 @@ EXTERN_C const IID IID_IUIAnimationVariable2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetVariableCurveChangeHandler )( 
-            IUIAnimationVariable2 * This,
+            __RPC__in IUIAnimationVariable2 * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationVariableCurveChangeHandler2 *handler);
         
@@ -4721,7 +4754,7 @@ EXTERN_C const IID IID_IUIAnimationTransition2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationTransition2 * This,
+            __RPC__in IUIAnimationTransition2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4729,17 +4762,17 @@ EXTERN_C const IID IID_IUIAnimationTransition2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationTransition2 * This);
+            __RPC__in IUIAnimationTransition2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationTransition2 * This);
+            __RPC__in IUIAnimationTransition2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationTransition2, GetDimension)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetDimension )( 
-            IUIAnimationTransition2 * This,
+            __RPC__in IUIAnimationTransition2 * This,
             /* [annotation][retval][out] */ 
             _Out_  UINT *dimension);
         
@@ -4747,7 +4780,7 @@ EXTERN_C const IID IID_IUIAnimationTransition2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetInitialValue )( 
-            IUIAnimationTransition2 * This,
+            __RPC__in IUIAnimationTransition2 * This,
             /* [annotation][in] */ 
             _In_  DOUBLE value);
         
@@ -4755,7 +4788,7 @@ EXTERN_C const IID IID_IUIAnimationTransition2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetInitialVectorValue )( 
-            IUIAnimationTransition2 * This,
+            __RPC__in IUIAnimationTransition2 * This,
             /* [annotation][in] */ 
             _In_reads_(cDimension)  const DOUBLE *value,
             /* [annotation][in] */ 
@@ -4765,7 +4798,7 @@ EXTERN_C const IID IID_IUIAnimationTransition2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetInitialVelocity )( 
-            IUIAnimationTransition2 * This,
+            __RPC__in IUIAnimationTransition2 * This,
             /* [annotation][in] */ 
             _In_  DOUBLE velocity);
         
@@ -4773,7 +4806,7 @@ EXTERN_C const IID IID_IUIAnimationTransition2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetInitialVectorVelocity )( 
-            IUIAnimationTransition2 * This,
+            __RPC__in IUIAnimationTransition2 * This,
             /* [annotation][in] */ 
             _In_reads_(cDimension)  const DOUBLE *velocity,
             /* [annotation][in] */ 
@@ -4783,13 +4816,13 @@ EXTERN_C const IID IID_IUIAnimationTransition2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *IsDurationKnown )( 
-            IUIAnimationTransition2 * This);
+            __RPC__in IUIAnimationTransition2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationTransition2, GetDuration)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetDuration )( 
-            IUIAnimationTransition2 * This,
+            __RPC__in IUIAnimationTransition2 * This,
             /* [annotation][retval][out] */ 
             _Out_  UI_ANIMATION_SECONDS *duration);
         
@@ -4882,7 +4915,7 @@ EXTERN_C const IID IID_IUIAnimationManagerEventHandler2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationManagerEventHandler2 * This,
+            __RPC__in IUIAnimationManagerEventHandler2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4890,17 +4923,17 @@ EXTERN_C const IID IID_IUIAnimationManagerEventHandler2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationManagerEventHandler2 * This);
+            __RPC__in IUIAnimationManagerEventHandler2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationManagerEventHandler2 * This);
+            __RPC__in IUIAnimationManagerEventHandler2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationManagerEventHandler2, OnManagerStatusChanged)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *OnManagerStatusChanged )( 
-            IUIAnimationManagerEventHandler2 * This,
+            __RPC__in IUIAnimationManagerEventHandler2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_MANAGER_STATUS newStatus,
             /* [annotation][in] */ 
@@ -4983,7 +5016,7 @@ EXTERN_C const IID IID_IUIAnimationVariableChangeHandler2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationVariableChangeHandler2 * This,
+            __RPC__in IUIAnimationVariableChangeHandler2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4991,17 +5024,17 @@ EXTERN_C const IID IID_IUIAnimationVariableChangeHandler2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationVariableChangeHandler2 * This);
+            __RPC__in IUIAnimationVariableChangeHandler2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationVariableChangeHandler2 * This);
+            __RPC__in IUIAnimationVariableChangeHandler2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationVariableChangeHandler2, OnValueChanged)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *OnValueChanged )( 
-            IUIAnimationVariableChangeHandler2 * This,
+            __RPC__in IUIAnimationVariableChangeHandler2 * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationStoryboard2 *storyboard,
             /* [annotation][in] */ 
@@ -5090,7 +5123,7 @@ EXTERN_C const IID IID_IUIAnimationVariableIntegerChangeHandler2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationVariableIntegerChangeHandler2 * This,
+            __RPC__in IUIAnimationVariableIntegerChangeHandler2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5098,17 +5131,17 @@ EXTERN_C const IID IID_IUIAnimationVariableIntegerChangeHandler2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationVariableIntegerChangeHandler2 * This);
+            __RPC__in IUIAnimationVariableIntegerChangeHandler2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationVariableIntegerChangeHandler2 * This);
+            __RPC__in IUIAnimationVariableIntegerChangeHandler2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationVariableIntegerChangeHandler2, OnIntegerValueChanged)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *OnIntegerValueChanged )( 
-            IUIAnimationVariableIntegerChangeHandler2 * This,
+            __RPC__in IUIAnimationVariableIntegerChangeHandler2 * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationStoryboard2 *storyboard,
             /* [annotation][in] */ 
@@ -5189,7 +5222,7 @@ EXTERN_C const IID IID_IUIAnimationVariableCurveChangeHandler2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationVariableCurveChangeHandler2 * This,
+            __RPC__in IUIAnimationVariableCurveChangeHandler2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5197,17 +5230,17 @@ EXTERN_C const IID IID_IUIAnimationVariableCurveChangeHandler2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationVariableCurveChangeHandler2 * This);
+            __RPC__in IUIAnimationVariableCurveChangeHandler2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationVariableCurveChangeHandler2 * This);
+            __RPC__in IUIAnimationVariableCurveChangeHandler2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationVariableCurveChangeHandler2, OnCurveChanged)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *OnCurveChanged )( 
-            IUIAnimationVariableCurveChangeHandler2 * This,
+            __RPC__in IUIAnimationVariableCurveChangeHandler2 * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationVariable2 *variable);
         
@@ -5290,7 +5323,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboardEventHandler2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationStoryboardEventHandler2 * This,
+            __RPC__in IUIAnimationStoryboardEventHandler2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5298,17 +5331,17 @@ EXTERN_C const IID IID_IUIAnimationStoryboardEventHandler2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationStoryboardEventHandler2 * This);
+            __RPC__in IUIAnimationStoryboardEventHandler2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationStoryboardEventHandler2 * This);
+            __RPC__in IUIAnimationStoryboardEventHandler2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationStoryboardEventHandler2, OnStoryboardStatusChanged)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *OnStoryboardStatusChanged )( 
-            IUIAnimationStoryboardEventHandler2 * This,
+            __RPC__in IUIAnimationStoryboardEventHandler2 * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationStoryboard2 *storyboard,
             /* [annotation][in] */ 
@@ -5320,7 +5353,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboardEventHandler2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *OnStoryboardUpdated )( 
-            IUIAnimationStoryboardEventHandler2 * This,
+            __RPC__in IUIAnimationStoryboardEventHandler2 * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationStoryboard2 *storyboard);
         
@@ -5412,7 +5445,7 @@ EXTERN_C const IID IID_IUIAnimationLoopIterationChangeHandler2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationLoopIterationChangeHandler2 * This,
+            __RPC__in IUIAnimationLoopIterationChangeHandler2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5420,17 +5453,17 @@ EXTERN_C const IID IID_IUIAnimationLoopIterationChangeHandler2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationLoopIterationChangeHandler2 * This);
+            __RPC__in IUIAnimationLoopIterationChangeHandler2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationLoopIterationChangeHandler2 * This);
+            __RPC__in IUIAnimationLoopIterationChangeHandler2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationLoopIterationChangeHandler2, OnLoopIterationChanged)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *OnLoopIterationChanged )( 
-            IUIAnimationLoopIterationChangeHandler2 * This,
+            __RPC__in IUIAnimationLoopIterationChangeHandler2 * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationStoryboard2 *storyboard,
             /* [annotation][in] */ 
@@ -5513,7 +5546,7 @@ EXTERN_C const IID IID_IUIAnimationPriorityComparison2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationPriorityComparison2 * This,
+            __RPC__in IUIAnimationPriorityComparison2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5521,17 +5554,17 @@ EXTERN_C const IID IID_IUIAnimationPriorityComparison2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationPriorityComparison2 * This);
+            __RPC__in IUIAnimationPriorityComparison2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationPriorityComparison2 * This);
+            __RPC__in IUIAnimationPriorityComparison2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationPriorityComparison2, HasPriority)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *HasPriority )( 
-            IUIAnimationPriorityComparison2 * This,
+            __RPC__in IUIAnimationPriorityComparison2 * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationStoryboard2 *scheduledStoryboard,
             /* [annotation][in] */ 
@@ -5832,7 +5865,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5840,17 +5873,17 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationTransitionLibrary2 * This);
+            __RPC__in IUIAnimationTransitionLibrary2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationTransitionLibrary2 * This);
+            __RPC__in IUIAnimationTransitionLibrary2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationTransitionLibrary2, CreateInstantaneousTransition)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateInstantaneousTransition )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  DOUBLE finalValue,
             /* [annotation][retval][out] */ 
@@ -5860,7 +5893,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateInstantaneousVectorTransition )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_reads_(cDimension)  const DOUBLE *finalValue,
             /* [annotation][in] */ 
@@ -5872,7 +5905,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateConstantTransition )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration,
             /* [annotation][retval][out] */ 
@@ -5882,7 +5915,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateDiscreteTransition )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS delay,
             /* [annotation][in] */ 
@@ -5896,7 +5929,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateDiscreteVectorTransition )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS delay,
             /* [annotation][in] */ 
@@ -5912,7 +5945,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateLinearTransition )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration,
             /* [annotation][in] */ 
@@ -5924,7 +5957,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateLinearVectorTransition )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration,
             /* [annotation][in] */ 
@@ -5938,7 +5971,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateLinearTransitionFromSpeed )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  DOUBLE speed,
             /* [annotation][in] */ 
@@ -5950,7 +5983,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateLinearVectorTransitionFromSpeed )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  DOUBLE speed,
             /* [annotation][in] */ 
@@ -5964,7 +5997,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateSinusoidalTransitionFromVelocity )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration,
             /* [annotation][in] */ 
@@ -5976,7 +6009,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateSinusoidalTransitionFromRange )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration,
             /* [annotation][in] */ 
@@ -5994,7 +6027,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateAccelerateDecelerateTransition )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration,
             /* [annotation][in] */ 
@@ -6010,7 +6043,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateReversalTransition )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration,
             /* [annotation][retval][out] */ 
@@ -6020,7 +6053,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateCubicTransition )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration,
             /* [annotation][in] */ 
@@ -6034,7 +6067,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateCubicVectorTransition )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration,
             /* [annotation][in] */ 
@@ -6050,7 +6083,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateSmoothStopTransition )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS maximumDuration,
             /* [annotation][in] */ 
@@ -6062,7 +6095,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateParabolicTransitionFromAcceleration )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  DOUBLE finalValue,
             /* [annotation][in] */ 
@@ -6076,7 +6109,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateCubicBezierLinearTransition )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration,
             /* [annotation][in] */ 
@@ -6096,7 +6129,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionLibrary2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateCubicBezierLinearVectorTransition )( 
-            IUIAnimationTransitionLibrary2 * This,
+            __RPC__in IUIAnimationTransitionLibrary2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration,
             /* [annotation][in] */ 
@@ -6261,7 +6294,7 @@ EXTERN_C const IID IID_IUIAnimationPrimitiveInterpolation;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationPrimitiveInterpolation * This,
+            __RPC__in IUIAnimationPrimitiveInterpolation * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6269,17 +6302,17 @@ EXTERN_C const IID IID_IUIAnimationPrimitiveInterpolation;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationPrimitiveInterpolation * This);
+            __RPC__in IUIAnimationPrimitiveInterpolation * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationPrimitiveInterpolation * This);
+            __RPC__in IUIAnimationPrimitiveInterpolation * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationPrimitiveInterpolation, AddCubic)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *AddCubic )( 
-            IUIAnimationPrimitiveInterpolation * This,
+            __RPC__in IUIAnimationPrimitiveInterpolation * This,
             /* [annotation][in] */ 
             _In_  UINT dimension,
             /* [annotation][in] */ 
@@ -6295,7 +6328,7 @@ EXTERN_C const IID IID_IUIAnimationPrimitiveInterpolation;
         
         DECLSPEC_XFGVIRT(IUIAnimationPrimitiveInterpolation, AddSinusoidal)
         HRESULT ( STDMETHODCALLTYPE *AddSinusoidal )( 
-            IUIAnimationPrimitiveInterpolation * This,
+            __RPC__in IUIAnimationPrimitiveInterpolation * This,
             /* [annotation][in] */ 
             _In_  UINT dimension,
             /* [annotation][in] */ 
@@ -6449,7 +6482,7 @@ EXTERN_C const IID IID_IUIAnimationInterpolator2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationInterpolator2 * This,
+            __RPC__in IUIAnimationInterpolator2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6457,17 +6490,17 @@ EXTERN_C const IID IID_IUIAnimationInterpolator2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationInterpolator2 * This);
+            __RPC__in IUIAnimationInterpolator2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationInterpolator2 * This);
+            __RPC__in IUIAnimationInterpolator2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationInterpolator2, GetDimension)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetDimension )( 
-            IUIAnimationInterpolator2 * This,
+            __RPC__in IUIAnimationInterpolator2 * This,
             /* [annotation][retval][out] */ 
             _Out_  UINT *dimension);
         
@@ -6475,7 +6508,7 @@ EXTERN_C const IID IID_IUIAnimationInterpolator2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetInitialValueAndVelocity )( 
-            IUIAnimationInterpolator2 * This,
+            __RPC__in IUIAnimationInterpolator2 * This,
             /* [annotation][in] */ 
             _In_reads_(cDimension)  DOUBLE *initialValue,
             /* [annotation][in] */ 
@@ -6487,7 +6520,7 @@ EXTERN_C const IID IID_IUIAnimationInterpolator2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetDuration )( 
-            IUIAnimationInterpolator2 * This,
+            __RPC__in IUIAnimationInterpolator2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS duration);
         
@@ -6495,7 +6528,7 @@ EXTERN_C const IID IID_IUIAnimationInterpolator2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetDuration )( 
-            IUIAnimationInterpolator2 * This,
+            __RPC__in IUIAnimationInterpolator2 * This,
             /* [annotation][retval][out] */ 
             _Out_  UI_ANIMATION_SECONDS *duration);
         
@@ -6503,7 +6536,7 @@ EXTERN_C const IID IID_IUIAnimationInterpolator2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetFinalValue )( 
-            IUIAnimationInterpolator2 * This,
+            __RPC__in IUIAnimationInterpolator2 * This,
             /* [annotation][out] */ 
             _Out_writes_(cDimension)  DOUBLE *value,
             /* [annotation][in] */ 
@@ -6513,7 +6546,7 @@ EXTERN_C const IID IID_IUIAnimationInterpolator2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *InterpolateValue )( 
-            IUIAnimationInterpolator2 * This,
+            __RPC__in IUIAnimationInterpolator2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS offset,
             /* [annotation][out] */ 
@@ -6525,7 +6558,7 @@ EXTERN_C const IID IID_IUIAnimationInterpolator2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *InterpolateVelocity )( 
-            IUIAnimationInterpolator2 * This,
+            __RPC__in IUIAnimationInterpolator2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS offset,
             /* [annotation][out] */ 
@@ -6537,7 +6570,7 @@ EXTERN_C const IID IID_IUIAnimationInterpolator2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetPrimitiveInterpolation )( 
-            IUIAnimationInterpolator2 * This,
+            __RPC__in IUIAnimationInterpolator2 * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationPrimitiveInterpolation *interpolation,
             /* [annotation][in] */ 
@@ -6547,7 +6580,7 @@ EXTERN_C const IID IID_IUIAnimationInterpolator2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetDependencies )( 
-            IUIAnimationInterpolator2 * This,
+            __RPC__in IUIAnimationInterpolator2 * This,
             /* [annotation][out] */ 
             _Out_  UI_ANIMATION_DEPENDENCIES *initialValueDependencies,
             /* [annotation][out] */ 
@@ -6650,7 +6683,7 @@ EXTERN_C const IID IID_IUIAnimationTransitionFactory2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationTransitionFactory2 * This,
+            __RPC__in IUIAnimationTransitionFactory2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6658,17 +6691,17 @@ EXTERN_C const IID IID_IUIAnimationTransitionFactory2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationTransitionFactory2 * This);
+            __RPC__in IUIAnimationTransitionFactory2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationTransitionFactory2 * This);
+            __RPC__in IUIAnimationTransitionFactory2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationTransitionFactory2, CreateTransition)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *CreateTransition )( 
-            IUIAnimationTransitionFactory2 * This,
+            __RPC__in IUIAnimationTransitionFactory2 * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationInterpolator2 *interpolator,
             /* [annotation][retval][out] */ 
@@ -6881,7 +6914,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IUIAnimationStoryboard2 * This,
+            __RPC__in IUIAnimationStoryboard2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6889,17 +6922,17 @@ EXTERN_C const IID IID_IUIAnimationStoryboard2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IUIAnimationStoryboard2 * This);
+            __RPC__in IUIAnimationStoryboard2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IUIAnimationStoryboard2 * This);
+            __RPC__in IUIAnimationStoryboard2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationStoryboard2, AddTransition)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *AddTransition )( 
-            IUIAnimationStoryboard2 * This,
+            __RPC__in IUIAnimationStoryboard2 * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationVariable2 *variable,
             /* [annotation][in] */ 
@@ -6909,7 +6942,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *AddKeyframeAtOffset )( 
-            IUIAnimationStoryboard2 * This,
+            __RPC__in IUIAnimationStoryboard2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_KEYFRAME existingKeyframe,
             /* [annotation][in] */ 
@@ -6921,7 +6954,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *AddKeyframeAfterTransition )( 
-            IUIAnimationStoryboard2 * This,
+            __RPC__in IUIAnimationStoryboard2 * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationTransition2 *transition,
             /* [annotation][retval][out] */ 
@@ -6931,7 +6964,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *AddTransitionAtKeyframe )( 
-            IUIAnimationStoryboard2 * This,
+            __RPC__in IUIAnimationStoryboard2 * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationVariable2 *variable,
             /* [annotation][in] */ 
@@ -6943,7 +6976,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *AddTransitionBetweenKeyframes )( 
-            IUIAnimationStoryboard2 * This,
+            __RPC__in IUIAnimationStoryboard2 * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationVariable2 *variable,
             /* [annotation][in] */ 
@@ -6957,7 +6990,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *RepeatBetweenKeyframes )( 
-            IUIAnimationStoryboard2 * This,
+            __RPC__in IUIAnimationStoryboard2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_KEYFRAME startKeyframe,
             /* [annotation][in] */ 
@@ -6977,7 +7010,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *HoldVariable )( 
-            IUIAnimationStoryboard2 * This,
+            __RPC__in IUIAnimationStoryboard2 * This,
             /* [annotation][in] */ 
             _In_  IUIAnimationVariable2 *variable);
         
@@ -6985,7 +7018,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetLongestAcceptableDelay )( 
-            IUIAnimationStoryboard2 * This,
+            __RPC__in IUIAnimationStoryboard2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS delay);
         
@@ -6993,7 +7026,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetSkipDuration )( 
-            IUIAnimationStoryboard2 * This,
+            __RPC__in IUIAnimationStoryboard2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS secondsDuration);
         
@@ -7001,7 +7034,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *Schedule )( 
-            IUIAnimationStoryboard2 * This,
+            __RPC__in IUIAnimationStoryboard2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS timeNow,
             /* [annotation][defaultvalue][out] */ 
@@ -7011,13 +7044,13 @@ EXTERN_C const IID IID_IUIAnimationStoryboard2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *Conclude )( 
-            IUIAnimationStoryboard2 * This);
+            __RPC__in IUIAnimationStoryboard2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationStoryboard2, Finish)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *Finish )( 
-            IUIAnimationStoryboard2 * This,
+            __RPC__in IUIAnimationStoryboard2 * This,
             /* [annotation][in] */ 
             _In_  UI_ANIMATION_SECONDS completionDeadline);
         
@@ -7025,13 +7058,13 @@ EXTERN_C const IID IID_IUIAnimationStoryboard2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *Abandon )( 
-            IUIAnimationStoryboard2 * This);
+            __RPC__in IUIAnimationStoryboard2 * This);
         
         DECLSPEC_XFGVIRT(IUIAnimationStoryboard2, SetTag)
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetTag )( 
-            IUIAnimationStoryboard2 * This,
+            __RPC__in IUIAnimationStoryboard2 * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *object,
             /* [annotation][in] */ 
@@ -7041,7 +7074,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IUIAnimationStoryboard2 * This,
+            __RPC__in IUIAnimationStoryboard2 * This,
             /* [annotation][out] */ 
             _Outptr_opt_  IUnknown **object,
             /* [annotation][out] */ 
@@ -7051,7 +7084,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetStatus )( 
-            IUIAnimationStoryboard2 * This,
+            __RPC__in IUIAnimationStoryboard2 * This,
             /* [annotation][retval][out] */ 
             _Out_  UI_ANIMATION_STORYBOARD_STATUS *status);
         
@@ -7059,7 +7092,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *GetElapsedTime )( 
-            IUIAnimationStoryboard2 * This,
+            __RPC__in IUIAnimationStoryboard2 * This,
             /* [annotation][out] */ 
             _Out_  UI_ANIMATION_SECONDS *elapsedTime);
         
@@ -7067,7 +7100,7 @@ EXTERN_C const IID IID_IUIAnimationStoryboard2;
         /* [annotation] */ 
         _Check_return_
         HRESULT ( STDMETHODCALLTYPE *SetStoryboardEventHandler )( 
-            IUIAnimationStoryboard2 * This,
+            __RPC__in IUIAnimationStoryboard2 * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUIAnimationStoryboardEventHandler2 *handler,
             /* [annotation][defaultvalue][in] */ 

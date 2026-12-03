@@ -87,6 +87,13 @@ extern "C"{
 /* interface __MIDL_itf_endpointvolume_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IAudioEndpointVolume;
+struct _Win32_SupportedOS_WindowsVista_ IAudioEndpointVolumeCallback;
+struct _Win32_SupportedOS_Windows7_ IAudioEndpointVolumeEx;
+struct _Win32_SupportedOS_WindowsVista_ IAudioMeterInformation;
+#endif
 #include <winapifamily.h>
 #pragma region Application Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP)
@@ -125,7 +132,7 @@ EXTERN_C const IID IID_IAudioEndpointVolumeCallback;
     {
     public:
         virtual HRESULT STDMETHODCALLTYPE OnNotify( 
-            PAUDIO_VOLUME_NOTIFICATION_DATA pNotify) = 0;
+            __RPC__in PAUDIO_VOLUME_NOTIFICATION_DATA pNotify) = 0;
         
     };
     
@@ -138,7 +145,7 @@ EXTERN_C const IID IID_IAudioEndpointVolumeCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IAudioEndpointVolumeCallback * This,
+            __RPC__in IAudioEndpointVolumeCallback * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -146,16 +153,16 @@ EXTERN_C const IID IID_IAudioEndpointVolumeCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IAudioEndpointVolumeCallback * This);
+            __RPC__in IAudioEndpointVolumeCallback * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IAudioEndpointVolumeCallback * This);
+            __RPC__in IAudioEndpointVolumeCallback * This);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolumeCallback, OnNotify)
         HRESULT ( STDMETHODCALLTYPE *OnNotify )( 
-            IAudioEndpointVolumeCallback * This,
-            PAUDIO_VOLUME_NOTIFICATION_DATA pNotify);
+            __RPC__in IAudioEndpointVolumeCallback * This,
+            __RPC__in PAUDIO_VOLUME_NOTIFICATION_DATA pNotify);
         
         END_INTERFACE
     } IAudioEndpointVolumeCallbackVtbl;
@@ -224,12 +231,14 @@ EXTERN_C const IID IID_IAudioEndpointVolume;
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetMasterVolumeLevel( 
             /* [annotation][in] */ 
             _In_  float fLevelDB,
-            /* [unique][in] */ LPCGUID pguidEventContext) = 0;
+            /* [annotation][unique][in] */ 
+            _In_opt_  LPCGUID pguidEventContext) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetMasterVolumeLevelScalar( 
             /* [annotation][in] */ 
             _In_  float fLevel,
-            /* [unique][in] */ LPCGUID pguidEventContext) = 0;
+            /* [annotation][unique][in] */ 
+            _In_opt_  LPCGUID pguidEventContext) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetMasterVolumeLevel( 
             /* [annotation][out] */ 
@@ -243,13 +252,15 @@ EXTERN_C const IID IID_IAudioEndpointVolume;
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             float fLevelDB,
-            /* [unique][in] */ LPCGUID pguidEventContext) = 0;
+            /* [annotation][unique][in] */ 
+            _In_opt_  LPCGUID pguidEventContext) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetChannelVolumeLevelScalar( 
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             float fLevel,
-            /* [unique][in] */ LPCGUID pguidEventContext) = 0;
+            /* [annotation][unique][in] */ 
+            _In_opt_  LPCGUID pguidEventContext) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetChannelVolumeLevel( 
             /* [annotation][in] */ 
@@ -266,7 +277,8 @@ EXTERN_C const IID IID_IAudioEndpointVolume;
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetMute( 
             /* [annotation][in] */ 
             _In_  BOOL bMute,
-            /* [unique][in] */ LPCGUID pguidEventContext) = 0;
+            /* [annotation][unique][in] */ 
+            _In_opt_  LPCGUID pguidEventContext) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetMute( 
             /* [annotation][out] */ 
@@ -280,11 +292,11 @@ EXTERN_C const IID IID_IAudioEndpointVolume;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE VolumeStepUp( 
             /* [annotation][unique][in] */ 
-            _In_  LPCGUID pguidEventContext) = 0;
+            _In_opt_  LPCGUID pguidEventContext) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE VolumeStepDown( 
             /* [annotation][unique][in] */ 
-            _In_  LPCGUID pguidEventContext) = 0;
+            _In_opt_  LPCGUID pguidEventContext) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE QueryHardwareSupport( 
             /* [annotation][out] */ 
@@ -309,7 +321,7 @@ EXTERN_C const IID IID_IAudioEndpointVolume;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -317,75 +329,79 @@ EXTERN_C const IID IID_IAudioEndpointVolume;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IAudioEndpointVolume * This);
+            __RPC__in IAudioEndpointVolume * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IAudioEndpointVolume * This);
+            __RPC__in IAudioEndpointVolume * This);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, RegisterControlChangeNotify)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *RegisterControlChangeNotify )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][in] */ 
             _In_  IAudioEndpointVolumeCallback *pNotify);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, UnregisterControlChangeNotify)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *UnregisterControlChangeNotify )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][in] */ 
             _In_  IAudioEndpointVolumeCallback *pNotify);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetChannelCount)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetChannelCount )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][out] */ 
             _Out_  UINT *pnChannelCount);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, SetMasterVolumeLevel)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetMasterVolumeLevel )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][in] */ 
             _In_  float fLevelDB,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_opt_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, SetMasterVolumeLevelScalar)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetMasterVolumeLevelScalar )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][in] */ 
             _In_  float fLevel,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_opt_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetMasterVolumeLevel)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetMasterVolumeLevel )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][out] */ 
             _Out_  float *pfLevelDB);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetMasterVolumeLevelScalar)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetMasterVolumeLevelScalar )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][out] */ 
             _Out_  float *pfLevel);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, SetChannelVolumeLevel)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetChannelVolumeLevel )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             float fLevelDB,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_opt_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, SetChannelVolumeLevelScalar)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetChannelVolumeLevelScalar )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             float fLevel,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_opt_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetChannelVolumeLevel)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetChannelVolumeLevel )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][out] */ 
@@ -393,7 +409,7 @@ EXTERN_C const IID IID_IAudioEndpointVolume;
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetChannelVolumeLevelScalar)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetChannelVolumeLevelScalar )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][out] */ 
@@ -401,20 +417,21 @@ EXTERN_C const IID IID_IAudioEndpointVolume;
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, SetMute)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetMute )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][in] */ 
             _In_  BOOL bMute,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_opt_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetMute)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetMute )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbMute);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetVolumeStepInfo)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetVolumeStepInfo )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][out] */ 
             _Out_  UINT *pnStep,
             /* [annotation][out] */ 
@@ -422,25 +439,25 @@ EXTERN_C const IID IID_IAudioEndpointVolume;
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, VolumeStepUp)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *VolumeStepUp )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCGUID pguidEventContext);
+            _In_opt_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, VolumeStepDown)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *VolumeStepDown )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCGUID pguidEventContext);
+            _In_opt_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, QueryHardwareSupport)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *QueryHardwareSupport )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwHardwareSupportMask);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetVolumeRange)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetVolumeRange )( 
-            IAudioEndpointVolume * This,
+            __RPC__in IAudioEndpointVolume * This,
             /* [annotation][out] */ 
             _Out_  float *pflVolumeMindB,
             /* [annotation][out] */ 
@@ -564,7 +581,8 @@ EXTERN_C const IID IID_IAudioEndpointVolumeEx;
     {
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetVolumeRangeChannel( 
-            /* [in] */ UINT iChannel,
+            /* [annotation][in] */ 
+            _In_  UINT iChannel,
             /* [annotation][out] */ 
             _Out_  float *pflVolumeMindB,
             /* [annotation][out] */ 
@@ -583,7 +601,7 @@ EXTERN_C const IID IID_IAudioEndpointVolumeEx;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -591,75 +609,79 @@ EXTERN_C const IID IID_IAudioEndpointVolumeEx;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IAudioEndpointVolumeEx * This);
+            __RPC__in IAudioEndpointVolumeEx * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IAudioEndpointVolumeEx * This);
+            __RPC__in IAudioEndpointVolumeEx * This);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, RegisterControlChangeNotify)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *RegisterControlChangeNotify )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][in] */ 
             _In_  IAudioEndpointVolumeCallback *pNotify);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, UnregisterControlChangeNotify)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *UnregisterControlChangeNotify )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][in] */ 
             _In_  IAudioEndpointVolumeCallback *pNotify);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetChannelCount)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetChannelCount )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][out] */ 
             _Out_  UINT *pnChannelCount);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, SetMasterVolumeLevel)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetMasterVolumeLevel )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][in] */ 
             _In_  float fLevelDB,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_opt_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, SetMasterVolumeLevelScalar)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetMasterVolumeLevelScalar )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][in] */ 
             _In_  float fLevel,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_opt_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetMasterVolumeLevel)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetMasterVolumeLevel )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][out] */ 
             _Out_  float *pfLevelDB);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetMasterVolumeLevelScalar)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetMasterVolumeLevelScalar )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][out] */ 
             _Out_  float *pfLevel);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, SetChannelVolumeLevel)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetChannelVolumeLevel )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             float fLevelDB,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_opt_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, SetChannelVolumeLevelScalar)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetChannelVolumeLevelScalar )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             float fLevel,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_opt_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetChannelVolumeLevel)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetChannelVolumeLevel )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][out] */ 
@@ -667,7 +689,7 @@ EXTERN_C const IID IID_IAudioEndpointVolumeEx;
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetChannelVolumeLevelScalar)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetChannelVolumeLevelScalar )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][in] */ 
             _In_  UINT nChannel,
             /* [annotation][out] */ 
@@ -675,20 +697,21 @@ EXTERN_C const IID IID_IAudioEndpointVolumeEx;
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, SetMute)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetMute )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][in] */ 
             _In_  BOOL bMute,
-            /* [unique][in] */ LPCGUID pguidEventContext);
+            /* [annotation][unique][in] */ 
+            _In_opt_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetMute)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetMute )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbMute);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetVolumeStepInfo)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetVolumeStepInfo )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][out] */ 
             _Out_  UINT *pnStep,
             /* [annotation][out] */ 
@@ -696,25 +719,25 @@ EXTERN_C const IID IID_IAudioEndpointVolumeEx;
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, VolumeStepUp)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *VolumeStepUp )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCGUID pguidEventContext);
+            _In_opt_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, VolumeStepDown)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *VolumeStepDown )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCGUID pguidEventContext);
+            _In_opt_  LPCGUID pguidEventContext);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, QueryHardwareSupport)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *QueryHardwareSupport )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwHardwareSupportMask);
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolume, GetVolumeRange)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetVolumeRange )( 
-            IAudioEndpointVolumeEx * This,
+            __RPC__in IAudioEndpointVolumeEx * This,
             /* [annotation][out] */ 
             _Out_  float *pflVolumeMindB,
             /* [annotation][out] */ 
@@ -724,8 +747,9 @@ EXTERN_C const IID IID_IAudioEndpointVolumeEx;
         
         DECLSPEC_XFGVIRT(IAudioEndpointVolumeEx, GetVolumeRangeChannel)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetVolumeRangeChannel )( 
-            IAudioEndpointVolumeEx * This,
-            /* [in] */ UINT iChannel,
+            __RPC__in IAudioEndpointVolumeEx * This,
+            /* [annotation][in] */ 
+            _In_  UINT iChannel,
             /* [annotation][out] */ 
             _Out_  float *pflVolumeMindB,
             /* [annotation][out] */ 
@@ -881,7 +905,7 @@ EXTERN_C const IID IID_IAudioMeterInformation;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IAudioMeterInformation * This,
+            __RPC__in IAudioMeterInformation * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -889,27 +913,27 @@ EXTERN_C const IID IID_IAudioMeterInformation;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IAudioMeterInformation * This);
+            __RPC__in IAudioMeterInformation * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IAudioMeterInformation * This);
+            __RPC__in IAudioMeterInformation * This);
         
         DECLSPEC_XFGVIRT(IAudioMeterInformation, GetPeakValue)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetPeakValue )( 
-            IAudioMeterInformation * This,
+            __RPC__in IAudioMeterInformation * This,
             /* [annotation][out] */ 
             _Out_  float *pfPeak);
         
         DECLSPEC_XFGVIRT(IAudioMeterInformation, GetMeteringChannelCount)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetMeteringChannelCount )( 
-            IAudioMeterInformation * This,
+            __RPC__in IAudioMeterInformation * This,
             /* [annotation][out] */ 
             _Out_  UINT *pnChannelCount);
         
         DECLSPEC_XFGVIRT(IAudioMeterInformation, GetChannelsPeakValues)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetChannelsPeakValues )( 
-            IAudioMeterInformation * This,
+            __RPC__in IAudioMeterInformation * This,
             /* [annotation][in] */ 
             _In_  UINT32 u32ChannelCount,
             /* [annotation][size_is][out] */ 
@@ -917,7 +941,7 @@ EXTERN_C const IID IID_IAudioMeterInformation;
         
         DECLSPEC_XFGVIRT(IAudioMeterInformation, QueryHardwareSupport)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *QueryHardwareSupport )( 
-            IAudioMeterInformation * This,
+            __RPC__in IAudioMeterInformation * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwHardwareSupportMask);
         

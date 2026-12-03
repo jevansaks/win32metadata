@@ -243,6 +243,11 @@ extern "C"{
 /* interface __MIDL_itf_mmcobj_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ ISnapinProperties;
+struct _Win32_SupportedOS_WindowsVista_ ISnapinPropertiesCallback;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -685,7 +690,7 @@ EXTERN_C const IID IID__Application;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Document( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPDOCUMENT Document) = 0;
+            _Out_  PPDOCUMENT Document) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Load( 
             /* [annotation][in] */ 
@@ -693,11 +698,11 @@ EXTERN_C const IID IID__Application;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Frame( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPFRAME Frame) = 0;
+            _Out_  PPFRAME Frame) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Visible( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBOOL Visible) = 0;
+            _Out_  PBOOL Visible) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Show( void) = 0;
         
@@ -705,7 +710,7 @@ EXTERN_C const IID IID__Application;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_UserControl( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBOOL UserControl) = 0;
+            _Out_  PBOOL UserControl) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_UserControl( 
             /* [annotation][in] */ 
@@ -713,11 +718,11 @@ EXTERN_C const IID IID__Application;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_VersionMajor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG VersionMajor) = 0;
+            _Out_  PLONG VersionMajor) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_VersionMinor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG VersionMinor) = 0;
+            _Out_  PLONG VersionMinor) = 0;
         
     };
     
@@ -775,7 +780,7 @@ EXTERN_C const IID IID__Application;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            _Application * This,
+            __RPC__in _Application * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -805,7 +810,7 @@ EXTERN_C const IID IID__Application;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Document )( 
             __RPC__in _Application * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPDOCUMENT Document);
+            _Out_  PPDOCUMENT Document);
         
         DECLSPEC_XFGVIRT(_Application, Load)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Load )( 
@@ -817,13 +822,13 @@ EXTERN_C const IID IID__Application;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Frame )( 
             __RPC__in _Application * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPFRAME Frame);
+            _Out_  PPFRAME Frame);
         
         DECLSPEC_XFGVIRT(_Application, get_Visible)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Visible )( 
             __RPC__in _Application * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBOOL Visible);
+            _Out_  PBOOL Visible);
         
         DECLSPEC_XFGVIRT(_Application, Show)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Show )( 
@@ -837,7 +842,7 @@ EXTERN_C const IID IID__Application;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_UserControl )( 
             __RPC__in _Application * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBOOL UserControl);
+            _Out_  PBOOL UserControl);
         
         DECLSPEC_XFGVIRT(_Application, put_UserControl)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_UserControl )( 
@@ -849,13 +854,13 @@ EXTERN_C const IID IID__Application;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_VersionMajor )( 
             __RPC__in _Application * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG VersionMajor);
+            _Out_  PLONG VersionMajor);
         
         DECLSPEC_XFGVIRT(_Application, get_VersionMinor)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_VersionMinor )( 
             __RPC__in _Application * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG VersionMinor);
+            _Out_  PLONG VersionMinor);
         
         END_INTERFACE
     } _ApplicationVtbl;
@@ -1067,7 +1072,7 @@ EXTERN_C const IID IID__AppEvents;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            _AppEvents * This,
+            __RPC__in _AppEvents * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1317,7 +1322,7 @@ EXTERN_C const IID DIID_AppEvents;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            AppEvents * This,
+            __RPC__in AppEvents * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1464,7 +1469,7 @@ EXTERN_C const IID IID__EventConnector;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            _EventConnector * This,
+            __RPC__in _EventConnector * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1576,7 +1581,7 @@ EXTERN_C const IID IID_Frame;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Top( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PINT Top) = 0;
+            _Out_  PINT Top) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Top( 
             /* [annotation][in] */ 
@@ -1584,7 +1589,7 @@ EXTERN_C const IID IID_Frame;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Bottom( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PINT Bottom) = 0;
+            _Out_  PINT Bottom) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Bottom( 
             /* [annotation][in] */ 
@@ -1592,7 +1597,7 @@ EXTERN_C const IID IID_Frame;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Left( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PINT Left) = 0;
+            _Out_  PINT Left) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Left( 
             /* [annotation][in] */ 
@@ -1600,7 +1605,7 @@ EXTERN_C const IID IID_Frame;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Right( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PINT Right) = 0;
+            _Out_  PINT Right) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Right( 
             /* [annotation][in] */ 
@@ -1662,7 +1667,7 @@ EXTERN_C const IID IID_Frame;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            Frame * This,
+            __RPC__in Frame * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1696,7 +1701,7 @@ EXTERN_C const IID IID_Frame;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Top )( 
             __RPC__in Frame * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PINT Top);
+            _Out_  PINT Top);
         
         DECLSPEC_XFGVIRT(Frame, put_Top)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Top )( 
@@ -1708,7 +1713,7 @@ EXTERN_C const IID IID_Frame;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Bottom )( 
             __RPC__in Frame * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PINT Bottom);
+            _Out_  PINT Bottom);
         
         DECLSPEC_XFGVIRT(Frame, put_Bottom)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Bottom )( 
@@ -1720,7 +1725,7 @@ EXTERN_C const IID IID_Frame;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Left )( 
             __RPC__in Frame * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PINT Left);
+            _Out_  PINT Left);
         
         DECLSPEC_XFGVIRT(Frame, put_Left)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Left )( 
@@ -1732,7 +1737,7 @@ EXTERN_C const IID IID_Frame;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Right )( 
             __RPC__in Frame * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PINT Right);
+            _Out_  PINT Right);
         
         DECLSPEC_XFGVIRT(Frame, put_Right)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Right )( 
@@ -1837,25 +1842,25 @@ EXTERN_C const IID IID_Node;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Name) = 0;
+            _Out_  PBSTR Name) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Property( 
             /* [annotation][in] */ 
             _In_  BSTR PropertyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR PropertyValue) = 0;
+            _Out_  PBSTR PropertyValue) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Bookmark( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Bookmark) = 0;
+            _Out_  PBSTR Bookmark) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE IsScopeNode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBOOL IsScopeNode) = 0;
+            _Out_  PBOOL IsScopeNode) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Nodetype( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Nodetype) = 0;
+            _Out_  PBSTR Nodetype) = 0;
         
     };
     
@@ -1913,7 +1918,7 @@ EXTERN_C const IID IID_Node;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            Node * This,
+            __RPC__in Node * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1935,7 +1940,7 @@ EXTERN_C const IID IID_Node;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in Node * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Name);
+            _Out_  PBSTR Name);
         
         DECLSPEC_XFGVIRT(Node, get_Property)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Property )( 
@@ -1943,25 +1948,25 @@ EXTERN_C const IID IID_Node;
             /* [annotation][in] */ 
             _In_  BSTR PropertyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR PropertyValue);
+            _Out_  PBSTR PropertyValue);
         
         DECLSPEC_XFGVIRT(Node, get_Bookmark)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Bookmark )( 
             __RPC__in Node * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Bookmark);
+            _Out_  PBSTR Bookmark);
         
         DECLSPEC_XFGVIRT(Node, IsScopeNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsScopeNode )( 
             __RPC__in Node * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBOOL IsScopeNode);
+            _Out_  PBOOL IsScopeNode);
         
         DECLSPEC_XFGVIRT(Node, get_Nodetype)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Nodetype )( 
             __RPC__in Node * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Nodetype);
+            _Out_  PBSTR Nodetype);
         
         END_INTERFACE
     } NodeVtbl;
@@ -2044,23 +2049,23 @@ EXTERN_C const IID IID_ScopeNamespace;
             /* [annotation][in] */ 
             _In_  PNODE Node,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPNODE Parent) = 0;
+            _Out_  PPNODE Parent) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetChild( 
             /* [annotation][in] */ 
             _In_  PNODE Node,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPNODE Child) = 0;
+            _Out_  PPNODE Child) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetNext( 
             /* [annotation][in] */ 
             _In_  PNODE Node,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPNODE Next) = 0;
+            _Out_  PPNODE Next) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetRoot( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPNODE Root) = 0;
+            _Out_  PPNODE Root) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Expand( 
             /* [annotation][in] */ 
@@ -2122,7 +2127,7 @@ EXTERN_C const IID IID_ScopeNamespace;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ScopeNamespace * This,
+            __RPC__in ScopeNamespace * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2146,7 +2151,7 @@ EXTERN_C const IID IID_ScopeNamespace;
             /* [annotation][in] */ 
             _In_  PNODE Node,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPNODE Parent);
+            _Out_  PPNODE Parent);
         
         DECLSPEC_XFGVIRT(ScopeNamespace, GetChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetChild )( 
@@ -2154,7 +2159,7 @@ EXTERN_C const IID IID_ScopeNamespace;
             /* [annotation][in] */ 
             _In_  PNODE Node,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPNODE Child);
+            _Out_  PPNODE Child);
         
         DECLSPEC_XFGVIRT(ScopeNamespace, GetNext)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetNext )( 
@@ -2162,13 +2167,13 @@ EXTERN_C const IID IID_ScopeNamespace;
             /* [annotation][in] */ 
             _In_  PNODE Node,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPNODE Next);
+            _Out_  PPNODE Next);
         
         DECLSPEC_XFGVIRT(ScopeNamespace, GetRoot)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetRoot )( 
             __RPC__in ScopeNamespace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPNODE Root);
+            _Out_  PPNODE Root);
         
         DECLSPEC_XFGVIRT(ScopeNamespace, Expand)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Expand )( 
@@ -2265,19 +2270,19 @@ EXTERN_C const IID IID_Document;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Views( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPVIEWS Views) = 0;
+            _Out_  PPVIEWS Views) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_SnapIns( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPSNAPINS SnapIns) = 0;
+            _Out_  PPSNAPINS SnapIns) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ActiveView( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPVIEW View) = 0;
+            _Out_  PPVIEW View) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Name) = 0;
+            _Out_  PBSTR Name) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -2285,15 +2290,15 @@ EXTERN_C const IID IID_Document;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Location( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Location) = 0;
+            _Out_  PBSTR Location) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_IsSaved( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBOOL IsSaved) = 0;
+            _Out_  PBOOL IsSaved) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Mode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PDOCUMENTMODE Mode) = 0;
+            _Out_  PDOCUMENTMODE Mode) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Mode( 
             /* [annotation][in] */ 
@@ -2301,19 +2306,19 @@ EXTERN_C const IID IID_Document;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RootNode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPNODE Node) = 0;
+            _Out_  PPNODE Node) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ScopeNamespace( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPSCOPENAMESPACE ScopeNamespace) = 0;
+            _Out_  PPSCOPENAMESPACE ScopeNamespace) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPPROPERTIES Properties) = 0;
+            _Out_  PPPROPERTIES Properties) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Application( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPAPPLICATION Application) = 0;
+            _Out_  PPAPPLICATION Application) = 0;
         
     };
     
@@ -2371,7 +2376,7 @@ EXTERN_C const IID IID_Document;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            Document * This,
+            __RPC__in Document * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2409,25 +2414,25 @@ EXTERN_C const IID IID_Document;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Views )( 
             __RPC__in Document * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPVIEWS Views);
+            _Out_  PPVIEWS Views);
         
         DECLSPEC_XFGVIRT(Document, get_SnapIns)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SnapIns )( 
             __RPC__in Document * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPSNAPINS SnapIns);
+            _Out_  PPSNAPINS SnapIns);
         
         DECLSPEC_XFGVIRT(Document, get_ActiveView)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ActiveView )( 
             __RPC__in Document * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPVIEW View);
+            _Out_  PPVIEW View);
         
         DECLSPEC_XFGVIRT(Document, get_Name)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in Document * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Name);
+            _Out_  PBSTR Name);
         
         DECLSPEC_XFGVIRT(Document, put_Name)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -2439,19 +2444,19 @@ EXTERN_C const IID IID_Document;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Location )( 
             __RPC__in Document * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Location);
+            _Out_  PBSTR Location);
         
         DECLSPEC_XFGVIRT(Document, get_IsSaved)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_IsSaved )( 
             __RPC__in Document * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBOOL IsSaved);
+            _Out_  PBOOL IsSaved);
         
         DECLSPEC_XFGVIRT(Document, get_Mode)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Mode )( 
             __RPC__in Document * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PDOCUMENTMODE Mode);
+            _Out_  PDOCUMENTMODE Mode);
         
         DECLSPEC_XFGVIRT(Document, put_Mode)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Mode )( 
@@ -2463,25 +2468,25 @@ EXTERN_C const IID IID_Document;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RootNode )( 
             __RPC__in Document * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPNODE Node);
+            _Out_  PPNODE Node);
         
         DECLSPEC_XFGVIRT(Document, get_ScopeNamespace)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ScopeNamespace )( 
             __RPC__in Document * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPSCOPENAMESPACE ScopeNamespace);
+            _Out_  PPSCOPENAMESPACE ScopeNamespace);
         
         DECLSPEC_XFGVIRT(Document, CreateProperties)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateProperties )( 
             __RPC__in Document * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPPROPERTIES Properties);
+            _Out_  PPPROPERTIES Properties);
         
         DECLSPEC_XFGVIRT(Document, get_Application)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Application )( 
             __RPC__in Document * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPAPPLICATION Application);
+            _Out_  PPAPPLICATION Application);
         
         END_INTERFACE
     } DocumentVtbl;
@@ -2595,27 +2600,27 @@ EXTERN_C const IID IID_SnapIn;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Name) = 0;
+            _Out_  PBSTR Name) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Vendor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Vendor) = 0;
+            _Out_  PBSTR Vendor) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Version( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Version) = 0;
+            _Out_  PBSTR Version) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Extensions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPEXTENSIONS Extensions) = 0;
+            _Out_  PPEXTENSIONS Extensions) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_SnapinCLSID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR SnapinCLSID) = 0;
+            _Out_  PBSTR SnapinCLSID) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Properties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPPROPERTIES Properties) = 0;
+            _Out_  PPPROPERTIES Properties) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnableAllExtensions( 
             /* [annotation][in] */ 
@@ -2677,7 +2682,7 @@ EXTERN_C const IID IID_SnapIn;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            SnapIn * This,
+            __RPC__in SnapIn * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2699,37 +2704,37 @@ EXTERN_C const IID IID_SnapIn;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in SnapIn * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Name);
+            _Out_  PBSTR Name);
         
         DECLSPEC_XFGVIRT(SnapIn, get_Vendor)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Vendor )( 
             __RPC__in SnapIn * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Vendor);
+            _Out_  PBSTR Vendor);
         
         DECLSPEC_XFGVIRT(SnapIn, get_Version)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Version )( 
             __RPC__in SnapIn * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Version);
+            _Out_  PBSTR Version);
         
         DECLSPEC_XFGVIRT(SnapIn, get_Extensions)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Extensions )( 
             __RPC__in SnapIn * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPEXTENSIONS Extensions);
+            _Out_  PPEXTENSIONS Extensions);
         
         DECLSPEC_XFGVIRT(SnapIn, get_SnapinCLSID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SnapinCLSID )( 
             __RPC__in SnapIn * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR SnapinCLSID);
+            _Out_  PBSTR SnapinCLSID);
         
         DECLSPEC_XFGVIRT(SnapIn, get_Properties)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Properties )( 
             __RPC__in SnapIn * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPPROPERTIES Properties);
+            _Out_  PPPROPERTIES Properties);
         
         DECLSPEC_XFGVIRT(SnapIn, EnableAllExtensions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnableAllExtensions )( 
@@ -2822,17 +2827,17 @@ EXTERN_C const IID IID_SnapIns;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Item( 
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPSNAPIN SnapIn) = 0;
+            _Out_  PPSNAPIN SnapIn) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG Count) = 0;
+            _Out_  PLONG Count) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -2840,7 +2845,7 @@ EXTERN_C const IID IID_SnapIns;
             /* [optional][in] */ VARIANT ParentSnapin,
             /* [optional][in] */ VARIANT Properties,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPSNAPIN SnapIn) = 0;
+            _Out_  PPSNAPIN SnapIn) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Remove( 
             /* [annotation][in] */ 
@@ -2902,7 +2907,7 @@ EXTERN_C const IID IID_SnapIns;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            SnapIns * This,
+            __RPC__in SnapIns * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2924,7 +2929,7 @@ EXTERN_C const IID IID_SnapIns;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in SnapIns * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(SnapIns, Item)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Item )( 
@@ -2932,13 +2937,13 @@ EXTERN_C const IID IID_SnapIns;
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPSNAPIN SnapIn);
+            _Out_  PPSNAPIN SnapIn);
         
         DECLSPEC_XFGVIRT(SnapIns, get_Count)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in SnapIns * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG Count);
+            _Out_  PLONG Count);
         
         DECLSPEC_XFGVIRT(SnapIns, Add)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -2948,7 +2953,7 @@ EXTERN_C const IID IID_SnapIns;
             /* [optional][in] */ VARIANT ParentSnapin,
             /* [optional][in] */ VARIANT Properties,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPSNAPIN SnapIn);
+            _Out_  PPSNAPIN SnapIn);
         
         DECLSPEC_XFGVIRT(SnapIns, Remove)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Remove )( 
@@ -3035,23 +3040,23 @@ EXTERN_C const IID IID_Extension;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Name) = 0;
+            _Out_  PBSTR Name) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Vendor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Vendor) = 0;
+            _Out_  PBSTR Vendor) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Version( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Version) = 0;
+            _Out_  PBSTR Version) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Extensions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPEXTENSIONS Extensions) = 0;
+            _Out_  PPEXTENSIONS Extensions) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_SnapinCLSID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR SnapinCLSID) = 0;
+            _Out_  PBSTR SnapinCLSID) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnableAllExtensions( 
             /* [annotation][in] */ 
@@ -3117,7 +3122,7 @@ EXTERN_C const IID IID_Extension;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            Extension * This,
+            __RPC__in Extension * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3139,31 +3144,31 @@ EXTERN_C const IID IID_Extension;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in Extension * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Name);
+            _Out_  PBSTR Name);
         
         DECLSPEC_XFGVIRT(Extension, get_Vendor)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Vendor )( 
             __RPC__in Extension * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Vendor);
+            _Out_  PBSTR Vendor);
         
         DECLSPEC_XFGVIRT(Extension, get_Version)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Version )( 
             __RPC__in Extension * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Version);
+            _Out_  PBSTR Version);
         
         DECLSPEC_XFGVIRT(Extension, get_Extensions)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Extensions )( 
             __RPC__in Extension * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPEXTENSIONS Extensions);
+            _Out_  PPEXTENSIONS Extensions);
         
         DECLSPEC_XFGVIRT(Extension, get_SnapinCLSID)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SnapinCLSID )( 
             __RPC__in Extension * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR SnapinCLSID);
+            _Out_  PBSTR SnapinCLSID);
         
         DECLSPEC_XFGVIRT(Extension, EnableAllExtensions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnableAllExtensions )( 
@@ -3262,17 +3267,17 @@ EXTERN_C const IID IID_Extensions;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Item( 
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPEXTENSION Extension) = 0;
+            _Out_  PPEXTENSION Extension) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG Count) = 0;
+            _Out_  PLONG Count) = 0;
         
     };
     
@@ -3330,7 +3335,7 @@ EXTERN_C const IID IID_Extensions;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            Extensions * This,
+            __RPC__in Extensions * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3352,7 +3357,7 @@ EXTERN_C const IID IID_Extensions;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in Extensions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(Extensions, Item)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Item )( 
@@ -3360,13 +3365,13 @@ EXTERN_C const IID IID_Extensions;
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPEXTENSION Extension);
+            _Out_  PPEXTENSION Extension);
         
         DECLSPEC_XFGVIRT(Extensions, get_Count)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in Extensions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG Count);
+            _Out_  PLONG Count);
         
         END_INTERFACE
     } ExtensionsVtbl;
@@ -3443,15 +3448,15 @@ EXTERN_C const IID IID_Columns;
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPCOLUMN Column) = 0;
+            _Out_  PPCOLUMN Column) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG Count) = 0;
+            _Out_  PLONG Count) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
     };
     
@@ -3509,7 +3514,7 @@ EXTERN_C const IID IID_Columns;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            Columns * This,
+            __RPC__in Columns * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3533,19 +3538,19 @@ EXTERN_C const IID IID_Columns;
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPCOLUMN Column);
+            _Out_  PPCOLUMN Column);
         
         DECLSPEC_XFGVIRT(Columns, get_Count)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in Columns * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG Count);
+            _Out_  PLONG Count);
         
         DECLSPEC_XFGVIRT(Columns, get__NewEnum)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in Columns * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         END_INTERFACE
     } ColumnsVtbl;
@@ -3629,11 +3634,11 @@ EXTERN_C const IID IID_Column;
     public:
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name) = 0;
+            _Out_  BSTR *Name) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Width( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG Width) = 0;
+            _Out_  PLONG Width) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Width( 
             /* [annotation][in] */ 
@@ -3641,7 +3646,7 @@ EXTERN_C const IID IID_Column;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DisplayPosition( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG DisplayPosition) = 0;
+            _Out_  PLONG DisplayPosition) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_DisplayPosition( 
             /* [annotation][in] */ 
@@ -3649,7 +3654,7 @@ EXTERN_C const IID IID_Column;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Hidden( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBOOL Hidden) = 0;
+            _Out_  PBOOL Hidden) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Hidden( 
             /* [annotation][in] */ 
@@ -3661,7 +3666,7 @@ EXTERN_C const IID IID_Column;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE IsSortColumn( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBOOL IsSortColumn) = 0;
+            _Out_  PBOOL IsSortColumn) = 0;
         
     };
     
@@ -3719,7 +3724,7 @@ EXTERN_C const IID IID_Column;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            Column * This,
+            __RPC__in Column * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3741,13 +3746,13 @@ EXTERN_C const IID IID_Column;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Name )( 
             __RPC__in Column * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(Column, get_Width)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Width )( 
             __RPC__in Column * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG Width);
+            _Out_  PLONG Width);
         
         DECLSPEC_XFGVIRT(Column, put_Width)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Width )( 
@@ -3759,7 +3764,7 @@ EXTERN_C const IID IID_Column;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayPosition )( 
             __RPC__in Column * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG DisplayPosition);
+            _Out_  PLONG DisplayPosition);
         
         DECLSPEC_XFGVIRT(Column, put_DisplayPosition)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_DisplayPosition )( 
@@ -3771,7 +3776,7 @@ EXTERN_C const IID IID_Column;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Hidden )( 
             __RPC__in Column * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBOOL Hidden);
+            _Out_  PBOOL Hidden);
         
         DECLSPEC_XFGVIRT(Column, put_Hidden)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Hidden )( 
@@ -3789,7 +3794,7 @@ EXTERN_C const IID IID_Column;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsSortColumn )( 
             __RPC__in Column * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBOOL IsSortColumn);
+            _Out_  PBOOL IsSortColumn);
         
         END_INTERFACE
     } ColumnVtbl;
@@ -3884,11 +3889,11 @@ EXTERN_C const IID IID_Views;
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPVIEW View) = 0;
+            _Out_  PPVIEW View) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG Count) = 0;
+            _Out_  PLONG Count) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -3898,7 +3903,7 @@ EXTERN_C const IID IID_Views;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
     };
     
@@ -3956,7 +3961,7 @@ EXTERN_C const IID IID_Views;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            Views * This,
+            __RPC__in Views * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3980,13 +3985,13 @@ EXTERN_C const IID IID_Views;
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPVIEW View);
+            _Out_  PPVIEW View);
         
         DECLSPEC_XFGVIRT(Views, get_Count)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in Views * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG Count);
+            _Out_  PLONG Count);
         
         DECLSPEC_XFGVIRT(Views, Add)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -4000,7 +4005,7 @@ EXTERN_C const IID IID_Views;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in Views * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         END_INTERFACE
     } ViewsVtbl;
@@ -4078,7 +4083,7 @@ EXTERN_C const IID IID_View;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ActiveScopeNode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPNODE Node) = 0;
+            _Out_  PPNODE Node) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_ActiveScopeNode( 
             /* [annotation][in] */ 
@@ -4086,30 +4091,30 @@ EXTERN_C const IID IID_View;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Selection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPNODES Nodes) = 0;
+            _Out_  PPNODES Nodes) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ListItems( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPNODES Nodes) = 0;
+            _Out_  PPNODES Nodes) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SnapinScopeObject( 
             /* [optional][in] */ VARIANT ScopeNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPDISPATCH ScopeNodeObject) = 0;
+            _Out_  PPDISPATCH ScopeNodeObject) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SnapinSelectionObject( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPDISPATCH SelectionObject) = 0;
+            _Out_  PPDISPATCH SelectionObject) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Is( 
             /* [annotation][in] */ 
             _In_  PVIEW View,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *TheSame) = 0;
+            _Out_  VARIANT_BOOL *TheSame) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Document( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPDOCUMENT Document) = 0;
+            _Out_  PPDOCUMENT Document) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SelectAll( void) = 0;
         
@@ -4125,7 +4130,7 @@ EXTERN_C const IID IID_View;
             /* [annotation][in] */ 
             _In_  PNODE Node,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBOOL IsSelected) = 0;
+            _Out_  PBOOL IsSelected) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DisplayScopeNodePropertySheet( 
             /* [optional][in] */ VARIANT ScopeNode) = 0;
@@ -4154,11 +4159,11 @@ EXTERN_C const IID IID_View;
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ScopeNodeContextMenu( 
             /* [optional][in] */ VARIANT ScopeNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPCONTEXTMENU ContextMenu) = 0;
+            _Out_  PPCONTEXTMENU ContextMenu) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_SelectionContextMenu( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPCONTEXTMENU ContextMenu) = 0;
+            _Out_  PPCONTEXTMENU ContextMenu) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE RefreshScopeNode( 
             /* [optional][in] */ VARIANT ScopeNode) = 0;
@@ -4186,13 +4191,13 @@ EXTERN_C const IID IID_View;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Frame( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPFRAME Frame) = 0;
+            _Out_  PPFRAME Frame) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Close( void) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ScopeTreeVisible( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBOOL Visible) = 0;
+            _Out_  PBOOL Visible) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_ScopeTreeVisible( 
             /* [annotation][in] */ 
@@ -4208,7 +4213,7 @@ EXTERN_C const IID IID_View;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Memento( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Memento) = 0;
+            _Out_  PBSTR Memento) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ViewMemento( 
             /* [annotation][in] */ 
@@ -4216,7 +4221,7 @@ EXTERN_C const IID IID_View;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Columns( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPCOLUMNS Columns) = 0;
+            _Out_  PPCOLUMNS Columns) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_CellContents( 
             /* [annotation][in] */ 
@@ -4224,7 +4229,7 @@ EXTERN_C const IID IID_View;
             /* [annotation][in] */ 
             _In_  long Column,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR CellContents) = 0;
+            _Out_  PBSTR CellContents) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ExportList( 
             /* [annotation][in] */ 
@@ -4234,7 +4239,7 @@ EXTERN_C const IID IID_View;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ListViewMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLISTVIEWMODE Mode) = 0;
+            _Out_  PLISTVIEWMODE Mode) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_ListViewMode( 
             /* [annotation][in] */ 
@@ -4242,7 +4247,7 @@ EXTERN_C const IID IID_View;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ControlObject( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPDISPATCH Control) = 0;
+            _Out_  PPDISPATCH Control) = 0;
         
     };
     
@@ -4300,7 +4305,7 @@ EXTERN_C const IID IID_View;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            View * This,
+            __RPC__in View * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -4322,7 +4327,7 @@ EXTERN_C const IID IID_View;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ActiveScopeNode )( 
             __RPC__in View * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPNODE Node);
+            _Out_  PPNODE Node);
         
         DECLSPEC_XFGVIRT(View, put_ActiveScopeNode)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ActiveScopeNode )( 
@@ -4334,26 +4339,26 @@ EXTERN_C const IID IID_View;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Selection )( 
             __RPC__in View * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPNODES Nodes);
+            _Out_  PPNODES Nodes);
         
         DECLSPEC_XFGVIRT(View, get_ListItems)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ListItems )( 
             __RPC__in View * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPNODES Nodes);
+            _Out_  PPNODES Nodes);
         
         DECLSPEC_XFGVIRT(View, SnapinScopeObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SnapinScopeObject )( 
             __RPC__in View * This,
             /* [optional][in] */ VARIANT ScopeNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPDISPATCH ScopeNodeObject);
+            _Out_  PPDISPATCH ScopeNodeObject);
         
         DECLSPEC_XFGVIRT(View, SnapinSelectionObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SnapinSelectionObject )( 
             __RPC__in View * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPDISPATCH SelectionObject);
+            _Out_  PPDISPATCH SelectionObject);
         
         DECLSPEC_XFGVIRT(View, Is)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Is )( 
@@ -4361,13 +4366,13 @@ EXTERN_C const IID IID_View;
             /* [annotation][in] */ 
             _In_  PVIEW View,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *TheSame);
+            _Out_  VARIANT_BOOL *TheSame);
         
         DECLSPEC_XFGVIRT(View, get_Document)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Document )( 
             __RPC__in View * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPDOCUMENT Document);
+            _Out_  PPDOCUMENT Document);
         
         DECLSPEC_XFGVIRT(View, SelectAll)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SelectAll )( 
@@ -4391,7 +4396,7 @@ EXTERN_C const IID IID_View;
             /* [annotation][in] */ 
             _In_  PNODE Node,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBOOL IsSelected);
+            _Out_  PBOOL IsSelected);
         
         DECLSPEC_XFGVIRT(View, DisplayScopeNodePropertySheet)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DisplayScopeNodePropertySheet )( 
@@ -4438,13 +4443,13 @@ EXTERN_C const IID IID_View;
             __RPC__in View * This,
             /* [optional][in] */ VARIANT ScopeNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPCONTEXTMENU ContextMenu);
+            _Out_  PPCONTEXTMENU ContextMenu);
         
         DECLSPEC_XFGVIRT(View, get_SelectionContextMenu)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_SelectionContextMenu )( 
             __RPC__in View * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPCONTEXTMENU ContextMenu);
+            _Out_  PPCONTEXTMENU ContextMenu);
         
         DECLSPEC_XFGVIRT(View, RefreshScopeNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *RefreshScopeNode )( 
@@ -4484,7 +4489,7 @@ EXTERN_C const IID IID_View;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Frame )( 
             __RPC__in View * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPFRAME Frame);
+            _Out_  PPFRAME Frame);
         
         DECLSPEC_XFGVIRT(View, Close)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Close )( 
@@ -4494,7 +4499,7 @@ EXTERN_C const IID IID_View;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ScopeTreeVisible )( 
             __RPC__in View * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBOOL Visible);
+            _Out_  PBOOL Visible);
         
         DECLSPEC_XFGVIRT(View, put_ScopeTreeVisible)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ScopeTreeVisible )( 
@@ -4520,7 +4525,7 @@ EXTERN_C const IID IID_View;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Memento )( 
             __RPC__in View * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Memento);
+            _Out_  PBSTR Memento);
         
         DECLSPEC_XFGVIRT(View, ViewMemento)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ViewMemento )( 
@@ -4532,7 +4537,7 @@ EXTERN_C const IID IID_View;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Columns )( 
             __RPC__in View * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPCOLUMNS Columns);
+            _Out_  PPCOLUMNS Columns);
         
         DECLSPEC_XFGVIRT(View, get_CellContents)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_CellContents )( 
@@ -4542,7 +4547,7 @@ EXTERN_C const IID IID_View;
             /* [annotation][in] */ 
             _In_  long Column,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR CellContents);
+            _Out_  PBSTR CellContents);
         
         DECLSPEC_XFGVIRT(View, ExportList)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExportList )( 
@@ -4556,7 +4561,7 @@ EXTERN_C const IID IID_View;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ListViewMode )( 
             __RPC__in View * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLISTVIEWMODE Mode);
+            _Out_  PLISTVIEWMODE Mode);
         
         DECLSPEC_XFGVIRT(View, put_ListViewMode)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ListViewMode )( 
@@ -4568,7 +4573,7 @@ EXTERN_C const IID IID_View;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ControlObject )( 
             __RPC__in View * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPDISPATCH Control);
+            _Out_  PPDISPATCH Control);
         
         END_INTERFACE
     } ViewVtbl;
@@ -4760,17 +4765,17 @@ EXTERN_C const IID IID_Nodes;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Item( 
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPNODE Node) = 0;
+            _Out_  PPNODE Node) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG Count) = 0;
+            _Out_  PLONG Count) = 0;
         
     };
     
@@ -4828,7 +4833,7 @@ EXTERN_C const IID IID_Nodes;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            Nodes * This,
+            __RPC__in Nodes * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -4850,7 +4855,7 @@ EXTERN_C const IID IID_Nodes;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in Nodes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(Nodes, Item)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Item )( 
@@ -4858,13 +4863,13 @@ EXTERN_C const IID IID_Nodes;
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPNODE Node);
+            _Out_  PPNODE Node);
         
         DECLSPEC_XFGVIRT(Nodes, get_Count)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in Nodes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG Count);
+            _Out_  PLONG Count);
         
         END_INTERFACE
     } NodesVtbl;
@@ -4939,17 +4944,17 @@ EXTERN_C const IID IID_ContextMenu;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT IndexOrPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPMENUITEM MenuItem) = 0;
+            _Out_  PPMENUITEM MenuItem) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG Count) = 0;
+            _Out_  PLONG Count) = 0;
         
     };
     
@@ -5007,7 +5012,7 @@ EXTERN_C const IID IID_ContextMenu;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ContextMenu * This,
+            __RPC__in ContextMenu * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5029,7 +5034,7 @@ EXTERN_C const IID IID_ContextMenu;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ContextMenu * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(ContextMenu, get_Item)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -5037,13 +5042,13 @@ EXTERN_C const IID IID_ContextMenu;
             /* [annotation][in] */ 
             _In_  VARIANT IndexOrPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPMENUITEM MenuItem);
+            _Out_  PPMENUITEM MenuItem);
         
         DECLSPEC_XFGVIRT(ContextMenu, get_Count)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ContextMenu * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG Count);
+            _Out_  PLONG Count);
         
         END_INTERFACE
     } ContextMenuVtbl;
@@ -5118,25 +5123,25 @@ EXTERN_C const IID IID_MenuItem;
     public:
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_DisplayName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR DisplayName) = 0;
+            _Out_  PBSTR DisplayName) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_LanguageIndependentName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR LanguageIndependentName) = 0;
+            _Out_  PBSTR LanguageIndependentName) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Path( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Path) = 0;
+            _Out_  PBSTR Path) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_LanguageIndependentPath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR LanguageIndependentPath) = 0;
+            _Out_  PBSTR LanguageIndependentPath) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Execute( void) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Enabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBOOL Enabled) = 0;
+            _Out_  PBOOL Enabled) = 0;
         
     };
     
@@ -5194,7 +5199,7 @@ EXTERN_C const IID IID_MenuItem;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            MenuItem * This,
+            __RPC__in MenuItem * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5216,25 +5221,25 @@ EXTERN_C const IID IID_MenuItem;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_DisplayName )( 
             __RPC__in MenuItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR DisplayName);
+            _Out_  PBSTR DisplayName);
         
         DECLSPEC_XFGVIRT(MenuItem, get_LanguageIndependentName)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LanguageIndependentName )( 
             __RPC__in MenuItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR LanguageIndependentName);
+            _Out_  PBSTR LanguageIndependentName);
         
         DECLSPEC_XFGVIRT(MenuItem, get_Path)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Path )( 
             __RPC__in MenuItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Path);
+            _Out_  PBSTR Path);
         
         DECLSPEC_XFGVIRT(MenuItem, get_LanguageIndependentPath)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LanguageIndependentPath )( 
             __RPC__in MenuItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR LanguageIndependentPath);
+            _Out_  PBSTR LanguageIndependentPath);
         
         DECLSPEC_XFGVIRT(MenuItem, Execute)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Execute )( 
@@ -5244,7 +5249,7 @@ EXTERN_C const IID IID_MenuItem;
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Enabled )( 
             __RPC__in MenuItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBOOL Enabled);
+            _Out_  PBOOL Enabled);
         
         END_INTERFACE
     } MenuItemVtbl;
@@ -5328,17 +5333,17 @@ EXTERN_C const IID IID_Properties;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval) = 0;
+            _Out_  IUnknown **retval) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Item( 
             /* [annotation][in] */ 
             _In_  BSTR Name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPPROPERTY Property) = 0;
+            _Out_  PPPROPERTY Property) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG Count) = 0;
+            _Out_  PLONG Count) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Remove( 
             /* [annotation][in] */ 
@@ -5400,7 +5405,7 @@ EXTERN_C const IID IID_Properties;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            Properties * This,
+            __RPC__in Properties * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5422,7 +5427,7 @@ EXTERN_C const IID IID_Properties;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in Properties * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **retval);
+            _Out_  IUnknown **retval);
         
         DECLSPEC_XFGVIRT(Properties, Item)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Item )( 
@@ -5430,13 +5435,13 @@ EXTERN_C const IID IID_Properties;
             /* [annotation][in] */ 
             _In_  BSTR Name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PPPROPERTY Property);
+            _Out_  PPPROPERTY Property);
         
         DECLSPEC_XFGVIRT(Properties, get_Count)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in Properties * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PLONG Count);
+            _Out_  PLONG Count);
         
         DECLSPEC_XFGVIRT(Properties, Remove)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Remove )( 
@@ -5520,7 +5525,7 @@ EXTERN_C const IID IID_Property;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Value( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PVARIANT Value) = 0;
+            _Out_  PVARIANT Value) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Value( 
             /* [annotation][in] */ 
@@ -5528,7 +5533,7 @@ EXTERN_C const IID IID_Property;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Name) = 0;
+            _Out_  PBSTR Name) = 0;
         
     };
     
@@ -5586,7 +5591,7 @@ EXTERN_C const IID IID_Property;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            Property * This,
+            __RPC__in Property * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5608,7 +5613,7 @@ EXTERN_C const IID IID_Property;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Value )( 
             __RPC__in Property * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PVARIANT Value);
+            _Out_  PVARIANT Value);
         
         DECLSPEC_XFGVIRT(Property, put_Value)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Value )( 
@@ -5620,7 +5625,7 @@ EXTERN_C const IID IID_Property;
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in Property * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  PBSTR Name);
+            _Out_  PBSTR Name);
         
         END_INTERFACE
     } PropertyVtbl;

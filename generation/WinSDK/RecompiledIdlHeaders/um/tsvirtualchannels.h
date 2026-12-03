@@ -143,6 +143,19 @@ extern "C"{
 /* interface __MIDL_itf_tsvirtualchannels_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IWTSBitmapRenderer;
+struct _Win32_SupportedOS_Windows8_ IWTSBitmapRendererCallback;
+struct _Win32_SupportedOS_Windows8_ IWTSBitmapRenderService;
+struct _Win32_SupportedOS_WindowsVista_ IWTSListener;
+struct _Win32_SupportedOS_WindowsVista_ IWTSListenerCallback;
+struct _Win32_SupportedOS_WindowsVista_ IWTSPlugin;
+struct _Win32_SupportedOS_Windows8_ IWTSPluginServiceProvider;
+struct _Win32_SupportedOS_WindowsVista_ IWTSVirtualChannel;
+struct _Win32_SupportedOS_WindowsVista_ IWTSVirtualChannelCallback;
+struct _Win32_SupportedOS_WindowsVista_ IWTSVirtualChannelManager;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -1405,11 +1418,11 @@ EXTERN_C const IID IID_IWTSWindowInfoService;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetRdpClientProcessId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned long *processId) = 0;
+            _Out_  unsigned long *processId) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetRdpSessionType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RdpSessionType *sessionType) = 0;
+            _Out_  RdpSessionType *sessionType) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SubscribeWindowChanged( 
             /* [annotation][in] */ 
@@ -1460,13 +1473,13 @@ EXTERN_C const IID IID_IWTSWindowInfoService;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetRdpClientProcessId )( 
             __RPC__in IWTSWindowInfoService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  unsigned long *processId);
+            _Out_  unsigned long *processId);
         
         DECLSPEC_XFGVIRT(IWTSWindowInfoService, GetRdpSessionType)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetRdpSessionType )( 
             __RPC__in IWTSWindowInfoService * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RdpSessionType *sessionType);
+            _Out_  RdpSessionType *sessionType);
         
         DECLSPEC_XFGVIRT(IWTSWindowInfoService, SubscribeWindowChanged)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SubscribeWindowChanged )( 

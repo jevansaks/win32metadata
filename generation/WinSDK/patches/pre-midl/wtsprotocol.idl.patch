@@ -1,0 +1,32 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wtsprotocol.idl b/generation/WinSDK/RecompiledIdlHeaders/um/wtsprotocol.idl
+index 53bca8b2..bb9c8e80 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/wtsprotocol.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/wtsprotocol.idl
+@@ -1,3 +1,26 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Server2012_ IWRdsProtocolConnection;")
++cpp_quote("struct _Win32_SupportedOS_Server2012_ IWRdsProtocolConnectionCallback;")
++cpp_quote("struct _Win32_SupportedOS_Server2012_ IWRdsProtocolLicenseConnection;")
++cpp_quote("struct _Win32_SupportedOS_Server2012_ IWRdsProtocolListener;")
++cpp_quote("struct _Win32_SupportedOS_Server2012_ IWRdsProtocolListenerCallback;")
++cpp_quote("struct _Win32_SupportedOS_Server2012_ IWRdsProtocolLogonErrorRedirector;")
++cpp_quote("struct _Win32_SupportedOS_Server2012_ IWRdsProtocolManager;")
++cpp_quote("struct _Win32_SupportedOS_Server2012_ IWRdsProtocolSettings;")
++cpp_quote("struct _Win32_SupportedOS_Server2012_ IWRdsProtocolShadowCallback;")
++cpp_quote("struct _Win32_SupportedOS_Server2012_ IWRdsProtocolShadowConnection;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IWTSProtocolConnection;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IWTSProtocolConnectionCallback;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IWTSProtocolLicenseConnection;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IWTSProtocolListener;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IWTSProtocolListenerCallback;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IWTSProtocolLogonErrorRedirector;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IWTSProtocolManager;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IWTSProtocolShadowCallback;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ IWTSProtocolShadowConnection;")
++cpp_quote("#endif")
++
+ cpp_quote("#include <winapifamily.h>")
+ 
+ #pragma region Desktop Family

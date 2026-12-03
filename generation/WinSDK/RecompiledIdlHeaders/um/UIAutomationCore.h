@@ -483,6 +483,61 @@ extern "C"{
 /* interface __MIDL_itf_uiautomationcore_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IAccessibleEx;
+struct _Win32_SupportedOS_Windows8_ IAccessibleHostingElementProviders;
+struct _Win32_SupportedOS_Windows8_ IAnnotationProvider;
+struct _Win32_SupportedOS_WindowsXP_ IDockProvider;
+struct _Win32_SupportedOS_Windows8_ IDragProvider;
+struct _Win32_SupportedOS_Windows8_ IDropTargetProvider;
+struct _Win32_SupportedOS_WindowsXP_ IExpandCollapseProvider;
+struct _Win32_SupportedOS_WindowsXP_ IGridItemProvider;
+struct _Win32_SupportedOS_WindowsXP_ IGridProvider;
+struct _Win32_SupportedOS_WindowsXP_ IInvokeProvider;
+struct _Win32_SupportedOS_Windows7_ IItemContainerProvider;
+struct _Win32_SupportedOS_Windows7_ ILegacyIAccessibleProvider;
+struct _Win32_SupportedOS_WindowsXP_ IMultipleViewProvider;
+struct _Win32_SupportedOS_Windows8_ IObjectModelProvider;
+struct _Win32_SupportedOS_Windows7_ IProxyProviderWinEventHandler;
+struct _Win32_SupportedOS_Windows7_ IProxyProviderWinEventSink;
+struct _Win32_SupportedOS_WindowsXP_ IRangeValueProvider;
+struct _Win32_SupportedOS_WindowsXP_ IRawElementProviderAdviseEvents;
+struct _Win32_SupportedOS_WindowsXP_ IRawElementProviderFragment;
+struct _Win32_SupportedOS_WindowsXP_ IRawElementProviderFragmentRoot;
+struct _Win32_SupportedOS_Windows8_ IRawElementProviderHostingAccessibles;
+struct _Win32_SupportedOS_WindowsXP_ IRawElementProviderHwndOverride;
+struct _Win32_SupportedOS_WindowsXP_ IRawElementProviderSimple;
+struct _Win32_SupportedOS_Windows81_ IRawElementProviderSimple2;
+struct _Win32_SupportedOS_15063_ IRawElementProviderSimple3;
+struct _Win32_SupportedOS_Windows8_ IRawElementProviderWindowlessSite;
+struct _Win32_SupportedOS_WindowsXP_ IScrollItemProvider;
+struct _Win32_SupportedOS_WindowsXP_ IScrollProvider;
+struct _Win32_SupportedOS_WindowsXP_ ISelectionItemProvider;
+struct _Win32_SupportedOS_WindowsXP_ ISelectionProvider;
+struct _Win32_SupportedOS_16299_ ISelectionProvider2;
+struct _Win32_SupportedOS_Windows8_ ISpreadsheetItemProvider;
+struct _Win32_SupportedOS_Windows8_ ISpreadsheetProvider;
+struct _Win32_SupportedOS_Windows8_ IStylesProvider;
+struct _Win32_SupportedOS_Windows7_ ISynchronizedInputProvider;
+struct _Win32_SupportedOS_WindowsXP_ ITableItemProvider;
+struct _Win32_SupportedOS_WindowsXP_ ITableProvider;
+struct _Win32_SupportedOS_Windows8_ ITextChildProvider;
+struct _Win32_SupportedOS_Windows81_ ITextEditProvider;
+struct _Win32_SupportedOS_WindowsXP_ ITextProvider;
+struct _Win32_SupportedOS_Windows8_ ITextProvider2;
+struct _Win32_SupportedOS_WindowsXP_ ITextRangeProvider;
+struct _Win32_SupportedOS_Windows81_ ITextRangeProvider2;
+struct _Win32_SupportedOS_WindowsXP_ IToggleProvider;
+struct _Win32_SupportedOS_WindowsXP_ ITransformProvider;
+struct _Win32_SupportedOS_Windows8_ ITransformProvider2;
+struct _Win32_SupportedOS_Windows7_ IUIAutomationPatternHandler;
+struct _Win32_SupportedOS_Windows7_ IUIAutomationPatternInstance;
+struct _Win32_SupportedOS_Windows7_ IUIAutomationRegistrar;
+struct _Win32_SupportedOS_WindowsXP_ IValueProvider;
+struct _Win32_SupportedOS_Windows7_ IVirtualizedItemProvider;
+struct _Win32_SupportedOS_WindowsXP_ IWindowProvider;
+#endif
 // -------------------------------------------------------------
 // UIAutomationCore.H
 //
@@ -974,23 +1029,23 @@ EXTERN_C const IID IID_IRawElementProviderSimple;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ProviderOptions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum ProviderOptions *pRetVal) = 0;
+            _Out_  enum ProviderOptions *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPatternProvider( 
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pRetVal) = 0;
+            _Out_  IUnknown **pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPropertyValue( 
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pRetVal) = 0;
+            _Out_  VARIANT *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_HostRawElementProvider( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal) = 0;
+            _Out_  IRawElementProviderSimple **pRetVal) = 0;
         
     };
     
@@ -1021,7 +1076,7 @@ EXTERN_C const IID IID_IRawElementProviderSimple;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProviderOptions )( 
             __RPC__in IRawElementProviderSimple * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum ProviderOptions *pRetVal);
+            _Out_  enum ProviderOptions *pRetVal);
         
         DECLSPEC_XFGVIRT(IRawElementProviderSimple, GetPatternProvider)
         HRESULT ( STDMETHODCALLTYPE *GetPatternProvider )( 
@@ -1029,7 +1084,7 @@ EXTERN_C const IID IID_IRawElementProviderSimple;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pRetVal);
+            _Out_  IUnknown **pRetVal);
         
         DECLSPEC_XFGVIRT(IRawElementProviderSimple, GetPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyValue )( 
@@ -1037,13 +1092,13 @@ EXTERN_C const IID IID_IRawElementProviderSimple;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pRetVal);
+            _Out_  VARIANT *pRetVal);
         
         DECLSPEC_XFGVIRT(IRawElementProviderSimple, get_HostRawElementProvider)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_HostRawElementProvider )( 
             __RPC__in IRawElementProviderSimple * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal);
+            _Out_  IRawElementProviderSimple **pRetVal);
         
         END_INTERFACE
     } IRawElementProviderSimpleVtbl;
@@ -1110,7 +1165,7 @@ EXTERN_C const IID IID_IAccessibleEx;
             /* [annotation][in] */ 
             _In_  long idChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAccessibleEx **pRetVal) = 0;
+            _Out_  IAccessibleEx **pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetIAccessiblePair( 
             /* [annotation][out] */ 
@@ -1120,7 +1175,7 @@ EXTERN_C const IID IID_IAccessibleEx;
         
         virtual HRESULT STDMETHODCALLTYPE GetRuntimeId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ConvertReturnedElement( 
             /* [annotation][in] */ 
@@ -1159,7 +1214,7 @@ EXTERN_C const IID IID_IAccessibleEx;
             /* [annotation][in] */ 
             _In_  long idChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAccessibleEx **pRetVal);
+            _Out_  IAccessibleEx **pRetVal);
         
         DECLSPEC_XFGVIRT(IAccessibleEx, GetIAccessiblePair)
         HRESULT ( STDMETHODCALLTYPE *GetIAccessiblePair )( 
@@ -1173,7 +1228,7 @@ EXTERN_C const IID IID_IAccessibleEx;
         HRESULT ( STDMETHODCALLTYPE *GetRuntimeId )( 
             __RPC__in IAccessibleEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(IAccessibleEx, ConvertReturnedElement)
         HRESULT ( STDMETHODCALLTYPE *ConvertReturnedElement )( 
@@ -1275,7 +1330,7 @@ EXTERN_C const IID IID_IRawElementProviderSimple2;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProviderOptions )( 
             __RPC__in IRawElementProviderSimple2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum ProviderOptions *pRetVal);
+            _Out_  enum ProviderOptions *pRetVal);
         
         DECLSPEC_XFGVIRT(IRawElementProviderSimple, GetPatternProvider)
         HRESULT ( STDMETHODCALLTYPE *GetPatternProvider )( 
@@ -1283,7 +1338,7 @@ EXTERN_C const IID IID_IRawElementProviderSimple2;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pRetVal);
+            _Out_  IUnknown **pRetVal);
         
         DECLSPEC_XFGVIRT(IRawElementProviderSimple, GetPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyValue )( 
@@ -1291,13 +1346,13 @@ EXTERN_C const IID IID_IRawElementProviderSimple2;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pRetVal);
+            _Out_  VARIANT *pRetVal);
         
         DECLSPEC_XFGVIRT(IRawElementProviderSimple, get_HostRawElementProvider)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_HostRawElementProvider )( 
             __RPC__in IRawElementProviderSimple2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal);
+            _Out_  IRawElementProviderSimple **pRetVal);
         
         DECLSPEC_XFGVIRT(IRawElementProviderSimple2, ShowContextMenu)
         HRESULT ( STDMETHODCALLTYPE *ShowContextMenu )( 
@@ -1374,7 +1429,7 @@ EXTERN_C const IID IID_IRawElementProviderSimple3;
             /* [annotation][in] */ 
             _In_  METADATAID metadataId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *returnVal) = 0;
+            _Out_  VARIANT *returnVal) = 0;
         
     };
     
@@ -1405,7 +1460,7 @@ EXTERN_C const IID IID_IRawElementProviderSimple3;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProviderOptions )( 
             __RPC__in IRawElementProviderSimple3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum ProviderOptions *pRetVal);
+            _Out_  enum ProviderOptions *pRetVal);
         
         DECLSPEC_XFGVIRT(IRawElementProviderSimple, GetPatternProvider)
         HRESULT ( STDMETHODCALLTYPE *GetPatternProvider )( 
@@ -1413,7 +1468,7 @@ EXTERN_C const IID IID_IRawElementProviderSimple3;
             /* [annotation][in] */ 
             _In_  PATTERNID patternId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **pRetVal);
+            _Out_  IUnknown **pRetVal);
         
         DECLSPEC_XFGVIRT(IRawElementProviderSimple, GetPropertyValue)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyValue )( 
@@ -1421,13 +1476,13 @@ EXTERN_C const IID IID_IRawElementProviderSimple3;
             /* [annotation][in] */ 
             _In_  PROPERTYID propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pRetVal);
+            _Out_  VARIANT *pRetVal);
         
         DECLSPEC_XFGVIRT(IRawElementProviderSimple, get_HostRawElementProvider)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_HostRawElementProvider )( 
             __RPC__in IRawElementProviderSimple3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal);
+            _Out_  IRawElementProviderSimple **pRetVal);
         
         DECLSPEC_XFGVIRT(IRawElementProviderSimple2, ShowContextMenu)
         HRESULT ( STDMETHODCALLTYPE *ShowContextMenu )( 
@@ -1441,7 +1496,7 @@ EXTERN_C const IID IID_IRawElementProviderSimple3;
             /* [annotation][in] */ 
             _In_  METADATAID metadataId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *returnVal);
+            _Out_  VARIANT *returnVal);
         
         END_INTERFACE
     } IRawElementProviderSimple3Vtbl;
@@ -1518,11 +1573,11 @@ EXTERN_C const IID IID_IRawElementProviderFragmentRoot;
             /* [annotation][in] */ 
             _In_  double y,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderFragment **pRetVal) = 0;
+            _Out_  IRawElementProviderFragment **pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFocus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderFragment **pRetVal) = 0;
+            _Out_  IRawElementProviderFragment **pRetVal) = 0;
         
     };
     
@@ -1557,13 +1612,13 @@ EXTERN_C const IID IID_IRawElementProviderFragmentRoot;
             /* [annotation][in] */ 
             _In_  double y,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderFragment **pRetVal);
+            _Out_  IRawElementProviderFragment **pRetVal);
         
         DECLSPEC_XFGVIRT(IRawElementProviderFragmentRoot, GetFocus)
         HRESULT ( STDMETHODCALLTYPE *GetFocus )( 
             __RPC__in IRawElementProviderFragmentRoot * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderFragment **pRetVal);
+            _Out_  IRawElementProviderFragment **pRetVal);
         
         END_INTERFACE
     } IRawElementProviderFragmentRootVtbl;
@@ -1624,25 +1679,25 @@ EXTERN_C const IID IID_IRawElementProviderFragment;
             /* [annotation][in] */ 
             _In_  enum NavigateDirection direction,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderFragment **pRetVal) = 0;
+            _Out_  IRawElementProviderFragment **pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetRuntimeId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE get_BoundingRectangle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  struct UiaRect *pRetVal) = 0;
+            _Out_  struct UiaRect *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetEmbeddedFragmentRoots( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetFocus( void) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_FragmentRoot( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderFragmentRoot **pRetVal) = 0;
+            _Out_  IRawElementProviderFragmentRoot **pRetVal) = 0;
         
     };
     
@@ -1675,25 +1730,25 @@ EXTERN_C const IID IID_IRawElementProviderFragment;
             /* [annotation][in] */ 
             _In_  enum NavigateDirection direction,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderFragment **pRetVal);
+            _Out_  IRawElementProviderFragment **pRetVal);
         
         DECLSPEC_XFGVIRT(IRawElementProviderFragment, GetRuntimeId)
         HRESULT ( STDMETHODCALLTYPE *GetRuntimeId )( 
             __RPC__in IRawElementProviderFragment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(IRawElementProviderFragment, get_BoundingRectangle)
         HRESULT ( STDMETHODCALLTYPE *get_BoundingRectangle )( 
             __RPC__in IRawElementProviderFragment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  struct UiaRect *pRetVal);
+            _Out_  struct UiaRect *pRetVal);
         
         DECLSPEC_XFGVIRT(IRawElementProviderFragment, GetEmbeddedFragmentRoots)
         HRESULT ( STDMETHODCALLTYPE *GetEmbeddedFragmentRoots )( 
             __RPC__in IRawElementProviderFragment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(IRawElementProviderFragment, SetFocus)
         HRESULT ( STDMETHODCALLTYPE *SetFocus )( 
@@ -1703,7 +1758,7 @@ EXTERN_C const IID IID_IRawElementProviderFragment;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_FragmentRoot )( 
             __RPC__in IRawElementProviderFragment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderFragmentRoot **pRetVal);
+            _Out_  IRawElementProviderFragmentRoot **pRetVal);
         
         END_INTERFACE
     } IRawElementProviderFragmentVtbl;
@@ -1884,7 +1939,7 @@ EXTERN_C const IID IID_IRawElementProviderHwndOverride;
             /* [annotation][in] */ 
             _In_  HWND hwnd,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal) = 0;
+            _Out_  IRawElementProviderSimple **pRetVal) = 0;
         
     };
     
@@ -1917,7 +1972,7 @@ EXTERN_C const IID IID_IRawElementProviderHwndOverride;
             /* [annotation][in] */ 
             _In_  HWND hwnd,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal);
+            _Out_  IRawElementProviderSimple **pRetVal);
         
         END_INTERFACE
     } IRawElementProviderHwndOverrideVtbl;
@@ -2211,11 +2266,11 @@ EXTERN_C const IID IID_IRawElementProviderWindowlessSite;
             /* [annotation][in] */ 
             _In_  enum NavigateDirection direction,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderFragment **ppParent) = 0;
+            _Out_  IRawElementProviderFragment **ppParent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetRuntimeIdPrefix( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
     };
     
@@ -2248,13 +2303,13 @@ EXTERN_C const IID IID_IRawElementProviderWindowlessSite;
             /* [annotation][in] */ 
             _In_  enum NavigateDirection direction,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderFragment **ppParent);
+            _Out_  IRawElementProviderFragment **ppParent);
         
         DECLSPEC_XFGVIRT(IRawElementProviderWindowlessSite, GetRuntimeIdPrefix)
         HRESULT ( STDMETHODCALLTYPE *GetRuntimeIdPrefix )( 
             __RPC__in IRawElementProviderWindowlessSite * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         END_INTERFACE
     } IRawElementProviderWindowlessSiteVtbl;
@@ -2313,7 +2368,7 @@ EXTERN_C const IID IID_IAccessibleHostingElementProviders;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetEmbeddedFragmentRoots( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetObjectIdForProvider( 
             /* [annotation][in] */ 
@@ -2350,7 +2405,7 @@ EXTERN_C const IID IID_IAccessibleHostingElementProviders;
         HRESULT ( STDMETHODCALLTYPE *GetEmbeddedFragmentRoots )( 
             __RPC__in IAccessibleHostingElementProviders * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(IAccessibleHostingElementProviders, GetObjectIdForProvider)
         HRESULT ( STDMETHODCALLTYPE *GetObjectIdForProvider )( 
@@ -2417,7 +2472,7 @@ EXTERN_C const IID IID_IRawElementProviderHostingAccessibles;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetEmbeddedAccessibles( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
     };
     
@@ -2448,7 +2503,7 @@ EXTERN_C const IID IID_IRawElementProviderHostingAccessibles;
         HRESULT ( STDMETHODCALLTYPE *GetEmbeddedAccessibles )( 
             __RPC__in IRawElementProviderHostingAccessibles * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         END_INTERFACE
     } IRawElementProviderHostingAccessiblesVtbl;
@@ -2508,7 +2563,7 @@ EXTERN_C const IID IID_IDockProvider;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_DockPosition( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum DockPosition *pRetVal) = 0;
+            _Out_  enum DockPosition *pRetVal) = 0;
         
     };
     
@@ -2545,7 +2600,7 @@ EXTERN_C const IID IID_IDockProvider;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DockPosition )( 
             __RPC__in IDockProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum DockPosition *pRetVal);
+            _Out_  enum DockPosition *pRetVal);
         
         END_INTERFACE
     } IDockProviderVtbl;
@@ -2608,7 +2663,7 @@ EXTERN_C const IID IID_IExpandCollapseProvider;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ExpandCollapseState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum ExpandCollapseState *pRetVal) = 0;
+            _Out_  enum ExpandCollapseState *pRetVal) = 0;
         
     };
     
@@ -2647,7 +2702,7 @@ EXTERN_C const IID IID_IExpandCollapseProvider;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ExpandCollapseState )( 
             __RPC__in IExpandCollapseProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum ExpandCollapseState *pRetVal);
+            _Out_  enum ExpandCollapseState *pRetVal);
         
         END_INTERFACE
     } IExpandCollapseProviderVtbl;
@@ -2713,15 +2768,15 @@ EXTERN_C const IID IID_IGridProvider;
             /* [annotation][in] */ 
             _In_  int column,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal) = 0;
+            _Out_  IRawElementProviderSimple **pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_RowCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal) = 0;
+            _Out_  int *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ColumnCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal) = 0;
+            _Out_  int *pRetVal) = 0;
         
     };
     
@@ -2756,19 +2811,19 @@ EXTERN_C const IID IID_IGridProvider;
             /* [annotation][in] */ 
             _In_  int column,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal);
+            _Out_  IRawElementProviderSimple **pRetVal);
         
         DECLSPEC_XFGVIRT(IGridProvider, get_RowCount)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RowCount )( 
             __RPC__in IGridProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal);
+            _Out_  int *pRetVal);
         
         DECLSPEC_XFGVIRT(IGridProvider, get_ColumnCount)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ColumnCount )( 
             __RPC__in IGridProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal);
+            _Out_  int *pRetVal);
         
         END_INTERFACE
     } IGridProviderVtbl;
@@ -2830,23 +2885,23 @@ EXTERN_C const IID IID_IGridItemProvider;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Row( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal) = 0;
+            _Out_  int *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Column( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal) = 0;
+            _Out_  int *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_RowSpan( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal) = 0;
+            _Out_  int *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ColumnSpan( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal) = 0;
+            _Out_  int *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ContainingGrid( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal) = 0;
+            _Out_  IRawElementProviderSimple **pRetVal) = 0;
         
     };
     
@@ -2877,31 +2932,31 @@ EXTERN_C const IID IID_IGridItemProvider;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Row )( 
             __RPC__in IGridItemProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal);
+            _Out_  int *pRetVal);
         
         DECLSPEC_XFGVIRT(IGridItemProvider, get_Column)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Column )( 
             __RPC__in IGridItemProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal);
+            _Out_  int *pRetVal);
         
         DECLSPEC_XFGVIRT(IGridItemProvider, get_RowSpan)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RowSpan )( 
             __RPC__in IGridItemProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal);
+            _Out_  int *pRetVal);
         
         DECLSPEC_XFGVIRT(IGridItemProvider, get_ColumnSpan)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ColumnSpan )( 
             __RPC__in IGridItemProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal);
+            _Out_  int *pRetVal);
         
         DECLSPEC_XFGVIRT(IGridItemProvider, get_ContainingGrid)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContainingGrid )( 
             __RPC__in IGridItemProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal);
+            _Out_  IRawElementProviderSimple **pRetVal);
         
         END_INTERFACE
     } IGridItemProviderVtbl;
@@ -3054,7 +3109,7 @@ EXTERN_C const IID IID_IMultipleViewProvider;
             /* [annotation][in] */ 
             _In_  int viewId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pRetVal) = 0;
+            _Out_  BSTR *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetCurrentView( 
             /* [annotation][in] */ 
@@ -3062,11 +3117,11 @@ EXTERN_C const IID IID_IMultipleViewProvider;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentView( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal) = 0;
+            _Out_  int *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSupportedViews( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
     };
     
@@ -3099,7 +3154,7 @@ EXTERN_C const IID IID_IMultipleViewProvider;
             /* [annotation][in] */ 
             _In_  int viewId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pRetVal);
+            _Out_  BSTR *pRetVal);
         
         DECLSPEC_XFGVIRT(IMultipleViewProvider, SetCurrentView)
         HRESULT ( STDMETHODCALLTYPE *SetCurrentView )( 
@@ -3111,13 +3166,13 @@ EXTERN_C const IID IID_IMultipleViewProvider;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentView )( 
             __RPC__in IMultipleViewProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal);
+            _Out_  int *pRetVal);
         
         DECLSPEC_XFGVIRT(IMultipleViewProvider, GetSupportedViews)
         HRESULT ( STDMETHODCALLTYPE *GetSupportedViews )( 
             __RPC__in IMultipleViewProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         END_INTERFACE
     } IMultipleViewProviderVtbl;
@@ -3186,27 +3241,27 @@ EXTERN_C const IID IID_IRangeValueProvider;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Value( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal) = 0;
+            _Out_  double *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsReadOnly( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal) = 0;
+            _Out_  BOOL *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Maximum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal) = 0;
+            _Out_  double *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Minimum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal) = 0;
+            _Out_  double *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_LargeChange( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal) = 0;
+            _Out_  double *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_SmallChange( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal) = 0;
+            _Out_  double *pRetVal) = 0;
         
     };
     
@@ -3243,37 +3298,37 @@ EXTERN_C const IID IID_IRangeValueProvider;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Value )( 
             __RPC__in IRangeValueProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal);
+            _Out_  double *pRetVal);
         
         DECLSPEC_XFGVIRT(IRangeValueProvider, get_IsReadOnly)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsReadOnly )( 
             __RPC__in IRangeValueProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(IRangeValueProvider, get_Maximum)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Maximum )( 
             __RPC__in IRangeValueProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal);
+            _Out_  double *pRetVal);
         
         DECLSPEC_XFGVIRT(IRangeValueProvider, get_Minimum)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Minimum )( 
             __RPC__in IRangeValueProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal);
+            _Out_  double *pRetVal);
         
         DECLSPEC_XFGVIRT(IRangeValueProvider, get_LargeChange)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_LargeChange )( 
             __RPC__in IRangeValueProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal);
+            _Out_  double *pRetVal);
         
         DECLSPEC_XFGVIRT(IRangeValueProvider, get_SmallChange)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_SmallChange )( 
             __RPC__in IRangeValueProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal);
+            _Out_  double *pRetVal);
         
         END_INTERFACE
     } IRangeValueProviderVtbl;
@@ -3430,15 +3485,15 @@ EXTERN_C const IID IID_ISelectionProvider;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetSelection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CanSelectMultiple( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal) = 0;
+            _Out_  BOOL *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsSelectionRequired( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal) = 0;
+            _Out_  BOOL *pRetVal) = 0;
         
     };
     
@@ -3469,19 +3524,19 @@ EXTERN_C const IID IID_ISelectionProvider;
         HRESULT ( STDMETHODCALLTYPE *GetSelection )( 
             __RPC__in ISelectionProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(ISelectionProvider, get_CanSelectMultiple)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CanSelectMultiple )( 
             __RPC__in ISelectionProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(ISelectionProvider, get_IsSelectionRequired)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsSelectionRequired )( 
             __RPC__in ISelectionProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         END_INTERFACE
     } ISelectionProviderVtbl;
@@ -3543,19 +3598,19 @@ EXTERN_C const IID IID_ISelectionProvider2;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_FirstSelectedItem( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **retVal) = 0;
+            _Out_  IRawElementProviderSimple **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_LastSelectedItem( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **retVal) = 0;
+            _Out_  IRawElementProviderSimple **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CurrentSelectedItem( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **retVal) = 0;
+            _Out_  IRawElementProviderSimple **retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ItemCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
     };
     
@@ -3586,43 +3641,43 @@ EXTERN_C const IID IID_ISelectionProvider2;
         HRESULT ( STDMETHODCALLTYPE *GetSelection )( 
             __RPC__in ISelectionProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(ISelectionProvider, get_CanSelectMultiple)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CanSelectMultiple )( 
             __RPC__in ISelectionProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(ISelectionProvider, get_IsSelectionRequired)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsSelectionRequired )( 
             __RPC__in ISelectionProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(ISelectionProvider2, get_FirstSelectedItem)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_FirstSelectedItem )( 
             __RPC__in ISelectionProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **retVal);
+            _Out_  IRawElementProviderSimple **retVal);
         
         DECLSPEC_XFGVIRT(ISelectionProvider2, get_LastSelectedItem)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_LastSelectedItem )( 
             __RPC__in ISelectionProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **retVal);
+            _Out_  IRawElementProviderSimple **retVal);
         
         DECLSPEC_XFGVIRT(ISelectionProvider2, get_CurrentSelectedItem)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CurrentSelectedItem )( 
             __RPC__in ISelectionProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **retVal);
+            _Out_  IRawElementProviderSimple **retVal);
         
         DECLSPEC_XFGVIRT(ISelectionProvider2, get_ItemCount)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ItemCount )( 
             __RPC__in ISelectionProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         END_INTERFACE
     } ISelectionProvider2Vtbl;
@@ -3709,27 +3764,27 @@ EXTERN_C const IID IID_IScrollProvider;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_HorizontalScrollPercent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal) = 0;
+            _Out_  double *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_VerticalScrollPercent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal) = 0;
+            _Out_  double *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_HorizontalViewSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal) = 0;
+            _Out_  double *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_VerticalViewSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal) = 0;
+            _Out_  double *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_HorizontallyScrollable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal) = 0;
+            _Out_  BOOL *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_VerticallyScrollable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal) = 0;
+            _Out_  BOOL *pRetVal) = 0;
         
     };
     
@@ -3776,37 +3831,37 @@ EXTERN_C const IID IID_IScrollProvider;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_HorizontalScrollPercent )( 
             __RPC__in IScrollProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal);
+            _Out_  double *pRetVal);
         
         DECLSPEC_XFGVIRT(IScrollProvider, get_VerticalScrollPercent)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_VerticalScrollPercent )( 
             __RPC__in IScrollProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal);
+            _Out_  double *pRetVal);
         
         DECLSPEC_XFGVIRT(IScrollProvider, get_HorizontalViewSize)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_HorizontalViewSize )( 
             __RPC__in IScrollProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal);
+            _Out_  double *pRetVal);
         
         DECLSPEC_XFGVIRT(IScrollProvider, get_VerticalViewSize)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_VerticalViewSize )( 
             __RPC__in IScrollProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal);
+            _Out_  double *pRetVal);
         
         DECLSPEC_XFGVIRT(IScrollProvider, get_HorizontallyScrollable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_HorizontallyScrollable )( 
             __RPC__in IScrollProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(IScrollProvider, get_VerticallyScrollable)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_VerticallyScrollable )( 
             __RPC__in IScrollProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         END_INTERFACE
     } IScrollProviderVtbl;
@@ -3889,11 +3944,11 @@ EXTERN_C const IID IID_ISelectionItemProvider;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsSelected( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal) = 0;
+            _Out_  BOOL *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_SelectionContainer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal) = 0;
+            _Out_  IRawElementProviderSimple **pRetVal) = 0;
         
     };
     
@@ -3936,13 +3991,13 @@ EXTERN_C const IID IID_ISelectionItemProvider;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsSelected )( 
             __RPC__in ISelectionItemProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(ISelectionItemProvider, get_SelectionContainer)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_SelectionContainer )( 
             __RPC__in ISelectionItemProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal);
+            _Out_  IRawElementProviderSimple **pRetVal);
         
         END_INTERFACE
     } ISelectionItemProviderVtbl;
@@ -4106,15 +4161,15 @@ EXTERN_C const IID IID_ITableProvider;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetRowHeaders( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetColumnHeaders( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_RowOrColumnMajor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum RowOrColumnMajor *pRetVal) = 0;
+            _Out_  enum RowOrColumnMajor *pRetVal) = 0;
         
     };
     
@@ -4145,19 +4200,19 @@ EXTERN_C const IID IID_ITableProvider;
         HRESULT ( STDMETHODCALLTYPE *GetRowHeaders )( 
             __RPC__in ITableProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(ITableProvider, GetColumnHeaders)
         HRESULT ( STDMETHODCALLTYPE *GetColumnHeaders )( 
             __RPC__in ITableProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(ITableProvider, get_RowOrColumnMajor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_RowOrColumnMajor )( 
             __RPC__in ITableProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum RowOrColumnMajor *pRetVal);
+            _Out_  enum RowOrColumnMajor *pRetVal);
         
         END_INTERFACE
     } ITableProviderVtbl;
@@ -4219,11 +4274,11 @@ EXTERN_C const IID IID_ITableItemProvider;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetRowHeaderItems( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetColumnHeaderItems( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
     };
     
@@ -4254,13 +4309,13 @@ EXTERN_C const IID IID_ITableItemProvider;
         HRESULT ( STDMETHODCALLTYPE *GetRowHeaderItems )( 
             __RPC__in ITableItemProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(ITableItemProvider, GetColumnHeaderItems)
         HRESULT ( STDMETHODCALLTYPE *GetColumnHeaderItems )( 
             __RPC__in ITableItemProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         END_INTERFACE
     } ITableItemProviderVtbl;
@@ -4321,7 +4376,7 @@ EXTERN_C const IID IID_IToggleProvider;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ToggleState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum ToggleState *pRetVal) = 0;
+            _Out_  enum ToggleState *pRetVal) = 0;
         
     };
     
@@ -4356,7 +4411,7 @@ EXTERN_C const IID IID_IToggleProvider;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ToggleState )( 
             __RPC__in IToggleProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum ToggleState *pRetVal);
+            _Out_  enum ToggleState *pRetVal);
         
         END_INTERFACE
     } IToggleProviderVtbl;
@@ -4431,15 +4486,15 @@ EXTERN_C const IID IID_ITransformProvider;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CanMove( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal) = 0;
+            _Out_  BOOL *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CanResize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal) = 0;
+            _Out_  BOOL *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CanRotate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal) = 0;
+            _Out_  BOOL *pRetVal) = 0;
         
     };
     
@@ -4492,19 +4547,19 @@ EXTERN_C const IID IID_ITransformProvider;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CanMove )( 
             __RPC__in ITransformProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(ITransformProvider, get_CanResize)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CanResize )( 
             __RPC__in ITransformProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(ITransformProvider, get_CanRotate)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CanRotate )( 
             __RPC__in ITransformProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         END_INTERFACE
     } ITransformProviderVtbl;
@@ -4579,11 +4634,11 @@ EXTERN_C const IID IID_IValueProvider;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Value( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pRetVal) = 0;
+            _Out_  BSTR *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsReadOnly( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal) = 0;
+            _Out_  BOOL *pRetVal) = 0;
         
     };
     
@@ -4620,13 +4675,13 @@ EXTERN_C const IID IID_IValueProvider;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Value )( 
             __RPC__in IValueProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pRetVal);
+            _Out_  BSTR *pRetVal);
         
         DECLSPEC_XFGVIRT(IValueProvider, get_IsReadOnly)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsReadOnly )( 
             __RPC__in IValueProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         END_INTERFACE
     } IValueProviderVtbl;
@@ -4696,31 +4751,31 @@ EXTERN_C const IID IID_IWindowProvider;
             /* [annotation][in] */ 
             _In_  int milliseconds,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal) = 0;
+            _Out_  BOOL *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CanMaximize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal) = 0;
+            _Out_  BOOL *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CanMinimize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal) = 0;
+            _Out_  BOOL *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsModal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal) = 0;
+            _Out_  BOOL *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_WindowVisualState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum WindowVisualState *pRetVal) = 0;
+            _Out_  enum WindowVisualState *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_WindowInteractionState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum WindowInteractionState *pRetVal) = 0;
+            _Out_  enum WindowInteractionState *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsTopmost( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal) = 0;
+            _Out_  BOOL *pRetVal) = 0;
         
     };
     
@@ -4763,43 +4818,43 @@ EXTERN_C const IID IID_IWindowProvider;
             /* [annotation][in] */ 
             _In_  int milliseconds,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(IWindowProvider, get_CanMaximize)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CanMaximize )( 
             __RPC__in IWindowProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(IWindowProvider, get_CanMinimize)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CanMinimize )( 
             __RPC__in IWindowProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(IWindowProvider, get_IsModal)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsModal )( 
             __RPC__in IWindowProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(IWindowProvider, get_WindowVisualState)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_WindowVisualState )( 
             __RPC__in IWindowProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum WindowVisualState *pRetVal);
+            _Out_  enum WindowVisualState *pRetVal);
         
         DECLSPEC_XFGVIRT(IWindowProvider, get_WindowInteractionState)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_WindowInteractionState )( 
             __RPC__in IWindowProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum WindowInteractionState *pRetVal);
+            _Out_  enum WindowInteractionState *pRetVal);
         
         DECLSPEC_XFGVIRT(IWindowProvider, get_IsTopmost)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsTopmost )( 
             __RPC__in IWindowProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         END_INTERFACE
     } IWindowProviderVtbl;
@@ -4887,47 +4942,47 @@ EXTERN_C const IID IID_ILegacyIAccessibleProvider;
         
         virtual HRESULT STDMETHODCALLTYPE GetIAccessible( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAccessible **ppAccessible) = 0;
+            _Out_  IAccessible **ppAccessible) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ChildId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal) = 0;
+            _Out_  int *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszName) = 0;
+            _Out_  BSTR *pszName) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Value( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszValue) = 0;
+            _Out_  BSTR *pszValue) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszDescription) = 0;
+            _Out_  BSTR *pszDescription) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Role( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwRole) = 0;
+            _Out_  DWORD *pdwRole) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwState) = 0;
+            _Out_  DWORD *pdwState) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Help( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszHelp) = 0;
+            _Out_  BSTR *pszHelp) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_KeyboardShortcut( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszKeyboardShortcut) = 0;
+            _Out_  BSTR *pszKeyboardShortcut) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSelection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pvarSelectedChildren) = 0;
+            _Out_  SAFEARRAY * *pvarSelectedChildren) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_DefaultAction( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszDefaultAction) = 0;
+            _Out_  BSTR *pszDefaultAction) = 0;
         
     };
     
@@ -4972,67 +5027,67 @@ EXTERN_C const IID IID_ILegacyIAccessibleProvider;
         HRESULT ( STDMETHODCALLTYPE *GetIAccessible )( 
             __RPC__in ILegacyIAccessibleProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAccessible **ppAccessible);
+            _Out_  IAccessible **ppAccessible);
         
         DECLSPEC_XFGVIRT(ILegacyIAccessibleProvider, get_ChildId)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ChildId )( 
             __RPC__in ILegacyIAccessibleProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal);
+            _Out_  int *pRetVal);
         
         DECLSPEC_XFGVIRT(ILegacyIAccessibleProvider, get_Name)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in ILegacyIAccessibleProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszName);
+            _Out_  BSTR *pszName);
         
         DECLSPEC_XFGVIRT(ILegacyIAccessibleProvider, get_Value)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Value )( 
             __RPC__in ILegacyIAccessibleProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszValue);
+            _Out_  BSTR *pszValue);
         
         DECLSPEC_XFGVIRT(ILegacyIAccessibleProvider, get_Description)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in ILegacyIAccessibleProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszDescription);
+            _Out_  BSTR *pszDescription);
         
         DECLSPEC_XFGVIRT(ILegacyIAccessibleProvider, get_Role)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Role )( 
             __RPC__in ILegacyIAccessibleProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwRole);
+            _Out_  DWORD *pdwRole);
         
         DECLSPEC_XFGVIRT(ILegacyIAccessibleProvider, get_State)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in ILegacyIAccessibleProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwState);
+            _Out_  DWORD *pdwState);
         
         DECLSPEC_XFGVIRT(ILegacyIAccessibleProvider, get_Help)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Help )( 
             __RPC__in ILegacyIAccessibleProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszHelp);
+            _Out_  BSTR *pszHelp);
         
         DECLSPEC_XFGVIRT(ILegacyIAccessibleProvider, get_KeyboardShortcut)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_KeyboardShortcut )( 
             __RPC__in ILegacyIAccessibleProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszKeyboardShortcut);
+            _Out_  BSTR *pszKeyboardShortcut);
         
         DECLSPEC_XFGVIRT(ILegacyIAccessibleProvider, GetSelection)
         HRESULT ( STDMETHODCALLTYPE *GetSelection )( 
             __RPC__in ILegacyIAccessibleProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pvarSelectedChildren);
+            _Out_  SAFEARRAY * *pvarSelectedChildren);
         
         DECLSPEC_XFGVIRT(ILegacyIAccessibleProvider, get_DefaultAction)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultAction )( 
             __RPC__in ILegacyIAccessibleProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pszDefaultAction);
+            _Out_  BSTR *pszDefaultAction);
         
         END_INTERFACE
     } ILegacyIAccessibleProviderVtbl;
@@ -5133,7 +5188,7 @@ EXTERN_C const IID IID_IItemContainerProvider;
             /* [annotation][in] */ 
             _In_  VARIANT value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pFound) = 0;
+            _Out_  IRawElementProviderSimple **pFound) = 0;
         
     };
     
@@ -5170,7 +5225,7 @@ EXTERN_C const IID IID_IItemContainerProvider;
             /* [annotation][in] */ 
             _In_  VARIANT value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pFound);
+            _Out_  IRawElementProviderSimple **pFound);
         
         END_INTERFACE
     } IItemContainerProviderVtbl;
@@ -5309,7 +5364,7 @@ EXTERN_C const IID IID_IObjectModelProvider;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetUnderlyingObjectModel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnknown) = 0;
+            _Out_  IUnknown **ppUnknown) = 0;
         
     };
     
@@ -5340,7 +5395,7 @@ EXTERN_C const IID IID_IObjectModelProvider;
         HRESULT ( STDMETHODCALLTYPE *GetUnderlyingObjectModel )( 
             __RPC__in IObjectModelProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnknown);
+            _Out_  IUnknown **ppUnknown);
         
         END_INTERFACE
     } IObjectModelProviderVtbl;
@@ -5396,23 +5451,23 @@ EXTERN_C const IID IID_IAnnotationProvider;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_AnnotationTypeId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_AnnotationTypeName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Author( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_DateTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Target( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **retVal) = 0;
+            _Out_  IRawElementProviderSimple **retVal) = 0;
         
     };
     
@@ -5443,31 +5498,31 @@ EXTERN_C const IID IID_IAnnotationProvider;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AnnotationTypeId )( 
             __RPC__in IAnnotationProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IAnnotationProvider, get_AnnotationTypeName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_AnnotationTypeName )( 
             __RPC__in IAnnotationProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IAnnotationProvider, get_Author)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Author )( 
             __RPC__in IAnnotationProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IAnnotationProvider, get_DateTime)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DateTime )( 
             __RPC__in IAnnotationProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IAnnotationProvider, get_Target)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Target )( 
             __RPC__in IAnnotationProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **retVal);
+            _Out_  IRawElementProviderSimple **retVal);
         
         END_INTERFACE
     } IAnnotationProviderVtbl;
@@ -5535,31 +5590,31 @@ EXTERN_C const IID IID_IStylesProvider;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_StyleId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_StyleName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_FillColor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_FillPatternStyle( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Shape( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_FillPatternColor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal) = 0;
+            _Out_  int *retVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ExtendedProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal) = 0;
+            _Out_  BSTR *retVal) = 0;
         
     };
     
@@ -5590,43 +5645,43 @@ EXTERN_C const IID IID_IStylesProvider;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_StyleId )( 
             __RPC__in IStylesProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IStylesProvider, get_StyleName)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_StyleName )( 
             __RPC__in IStylesProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IStylesProvider, get_FillColor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_FillColor )( 
             __RPC__in IStylesProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IStylesProvider, get_FillPatternStyle)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_FillPatternStyle )( 
             __RPC__in IStylesProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IStylesProvider, get_Shape)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Shape )( 
             __RPC__in IStylesProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         DECLSPEC_XFGVIRT(IStylesProvider, get_FillPatternColor)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_FillPatternColor )( 
             __RPC__in IStylesProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *retVal);
+            _Out_  int *retVal);
         
         DECLSPEC_XFGVIRT(IStylesProvider, get_ExtendedProperties)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ExtendedProperties )( 
             __RPC__in IStylesProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *retVal);
+            _Out_  BSTR *retVal);
         
         END_INTERFACE
     } IStylesProviderVtbl;
@@ -5702,7 +5757,7 @@ EXTERN_C const IID IID_ISpreadsheetProvider;
             /* [annotation][in] */ 
             _In_  LPCWSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal) = 0;
+            _Out_  IRawElementProviderSimple **pRetVal) = 0;
         
     };
     
@@ -5735,7 +5790,7 @@ EXTERN_C const IID IID_ISpreadsheetProvider;
             /* [annotation][in] */ 
             _In_  LPCWSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal);
+            _Out_  IRawElementProviderSimple **pRetVal);
         
         END_INTERFACE
     } ISpreadsheetProviderVtbl;
@@ -5791,15 +5846,15 @@ EXTERN_C const IID IID_ISpreadsheetItemProvider;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_Formula( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pRetVal) = 0;
+            _Out_  BSTR *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAnnotationObjects( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAnnotationTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
     };
     
@@ -5830,19 +5885,19 @@ EXTERN_C const IID IID_ISpreadsheetItemProvider;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_Formula )( 
             __RPC__in ISpreadsheetItemProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pRetVal);
+            _Out_  BSTR *pRetVal);
         
         DECLSPEC_XFGVIRT(ISpreadsheetItemProvider, GetAnnotationObjects)
         HRESULT ( STDMETHODCALLTYPE *GetAnnotationObjects )( 
             __RPC__in ISpreadsheetItemProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(ISpreadsheetItemProvider, GetAnnotationTypes)
         HRESULT ( STDMETHODCALLTYPE *GetAnnotationTypes )( 
             __RPC__in ISpreadsheetItemProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         END_INTERFACE
     } ISpreadsheetItemProviderVtbl;
@@ -5908,19 +5963,19 @@ EXTERN_C const IID IID_ITransformProvider2;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_CanZoom( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal) = 0;
+            _Out_  BOOL *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ZoomLevel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal) = 0;
+            _Out_  double *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ZoomMinimum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal) = 0;
+            _Out_  double *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_ZoomMaximum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal) = 0;
+            _Out_  double *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ZoomByUnit( 
             /* [annotation][in] */ 
@@ -5977,19 +6032,19 @@ EXTERN_C const IID IID_ITransformProvider2;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CanMove )( 
             __RPC__in ITransformProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(ITransformProvider, get_CanResize)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CanResize )( 
             __RPC__in ITransformProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(ITransformProvider, get_CanRotate)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CanRotate )( 
             __RPC__in ITransformProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(ITransformProvider2, Zoom)
         HRESULT ( STDMETHODCALLTYPE *Zoom )( 
@@ -6001,25 +6056,25 @@ EXTERN_C const IID IID_ITransformProvider2;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_CanZoom )( 
             __RPC__in ITransformProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(ITransformProvider2, get_ZoomLevel)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ZoomLevel )( 
             __RPC__in ITransformProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal);
+            _Out_  double *pRetVal);
         
         DECLSPEC_XFGVIRT(ITransformProvider2, get_ZoomMinimum)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ZoomMinimum )( 
             __RPC__in ITransformProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal);
+            _Out_  double *pRetVal);
         
         DECLSPEC_XFGVIRT(ITransformProvider2, get_ZoomMaximum)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_ZoomMaximum )( 
             __RPC__in ITransformProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  double *pRetVal);
+            _Out_  double *pRetVal);
         
         DECLSPEC_XFGVIRT(ITransformProvider2, ZoomByUnit)
         HRESULT ( STDMETHODCALLTYPE *ZoomByUnit )( 
@@ -6115,19 +6170,19 @@ EXTERN_C const IID IID_IDragProvider;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_IsGrabbed( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal) = 0;
+            _Out_  BOOL *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_DropEffect( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pRetVal) = 0;
+            _Out_  BSTR *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_DropEffects( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetGrabbedItems( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
     };
     
@@ -6158,25 +6213,25 @@ EXTERN_C const IID IID_IDragProvider;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_IsGrabbed )( 
             __RPC__in IDragProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(IDragProvider, get_DropEffect)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DropEffect )( 
             __RPC__in IDragProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pRetVal);
+            _Out_  BSTR *pRetVal);
         
         DECLSPEC_XFGVIRT(IDragProvider, get_DropEffects)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DropEffects )( 
             __RPC__in IDragProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(IDragProvider, GetGrabbedItems)
         HRESULT ( STDMETHODCALLTYPE *GetGrabbedItems )( 
             __RPC__in IDragProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         END_INTERFACE
     } IDragProviderVtbl;
@@ -6241,11 +6296,11 @@ EXTERN_C const IID IID_IDropTargetProvider;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_DropTargetEffect( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pRetVal) = 0;
+            _Out_  BSTR *pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_DropTargetEffects( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
     };
     
@@ -6276,13 +6331,13 @@ EXTERN_C const IID IID_IDropTargetProvider;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DropTargetEffect )( 
             __RPC__in IDropTargetProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pRetVal);
+            _Out_  BSTR *pRetVal);
         
         DECLSPEC_XFGVIRT(IDropTargetProvider, get_DropTargetEffects)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DropTargetEffects )( 
             __RPC__in IDropTargetProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         END_INTERFACE
     } IDropTargetProviderVtbl;
@@ -6341,13 +6396,13 @@ EXTERN_C const IID IID_ITextRangeProvider;
     public:
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal) = 0;
+            _Out_  ITextRangeProvider **pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Compare( 
             /* [annotation][in] */ 
             _In_  ITextRangeProvider *range,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal) = 0;
+            _Out_  BOOL *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CompareEndpoints( 
             /* [annotation][in] */ 
@@ -6357,7 +6412,7 @@ EXTERN_C const IID IID_ITextRangeProvider;
             /* [annotation][in] */ 
             _In_  enum TextPatternRangeEndpoint targetEndpoint,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal) = 0;
+            _Out_  int *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ExpandToEnclosingUnit( 
             /* [annotation][in] */ 
@@ -6371,7 +6426,7 @@ EXTERN_C const IID IID_ITextRangeProvider;
             /* [annotation][in] */ 
             _In_  BOOL backward,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal) = 0;
+            _Out_  ITextRangeProvider **pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE FindText( 
             /* [annotation][in] */ 
@@ -6381,27 +6436,27 @@ EXTERN_C const IID IID_ITextRangeProvider;
             /* [annotation][in] */ 
             _In_  BOOL ignoreCase,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal) = 0;
+            _Out_  ITextRangeProvider **pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAttributeValue( 
             /* [annotation][in] */ 
             _In_  TEXTATTRIBUTEID attributeId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pRetVal) = 0;
+            _Out_  VARIANT *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetBoundingRectangles( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetEnclosingElement( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal) = 0;
+            _Out_  IRawElementProviderSimple **pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetText( 
             /* [annotation][in] */ 
             _In_  int maxLength,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pRetVal) = 0;
+            _Out_  BSTR *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Move( 
             /* [annotation][in] */ 
@@ -6409,7 +6464,7 @@ EXTERN_C const IID IID_ITextRangeProvider;
             /* [annotation][in] */ 
             _In_  int count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal) = 0;
+            _Out_  int *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveEndpointByUnit( 
             /* [annotation][in] */ 
@@ -6419,7 +6474,7 @@ EXTERN_C const IID IID_ITextRangeProvider;
             /* [annotation][in] */ 
             _In_  int count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal) = 0;
+            _Out_  int *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveEndpointByRange( 
             /* [annotation][in] */ 
@@ -6441,7 +6496,7 @@ EXTERN_C const IID IID_ITextRangeProvider;
         
         virtual HRESULT STDMETHODCALLTYPE GetChildren( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
     };
     
@@ -6472,7 +6527,7 @@ EXTERN_C const IID IID_ITextRangeProvider;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in ITextRangeProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, Compare)
         HRESULT ( STDMETHODCALLTYPE *Compare )( 
@@ -6480,7 +6535,7 @@ EXTERN_C const IID IID_ITextRangeProvider;
             /* [annotation][in] */ 
             _In_  ITextRangeProvider *range,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, CompareEndpoints)
         HRESULT ( STDMETHODCALLTYPE *CompareEndpoints )( 
@@ -6492,7 +6547,7 @@ EXTERN_C const IID IID_ITextRangeProvider;
             /* [annotation][in] */ 
             _In_  enum TextPatternRangeEndpoint targetEndpoint,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal);
+            _Out_  int *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, ExpandToEnclosingUnit)
         HRESULT ( STDMETHODCALLTYPE *ExpandToEnclosingUnit )( 
@@ -6510,7 +6565,7 @@ EXTERN_C const IID IID_ITextRangeProvider;
             /* [annotation][in] */ 
             _In_  BOOL backward,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, FindText)
         HRESULT ( STDMETHODCALLTYPE *FindText )( 
@@ -6522,7 +6577,7 @@ EXTERN_C const IID IID_ITextRangeProvider;
             /* [annotation][in] */ 
             _In_  BOOL ignoreCase,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, GetAttributeValue)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeValue )( 
@@ -6530,19 +6585,19 @@ EXTERN_C const IID IID_ITextRangeProvider;
             /* [annotation][in] */ 
             _In_  TEXTATTRIBUTEID attributeId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pRetVal);
+            _Out_  VARIANT *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, GetBoundingRectangles)
         HRESULT ( STDMETHODCALLTYPE *GetBoundingRectangles )( 
             __RPC__in ITextRangeProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, GetEnclosingElement)
         HRESULT ( STDMETHODCALLTYPE *GetEnclosingElement )( 
             __RPC__in ITextRangeProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal);
+            _Out_  IRawElementProviderSimple **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, GetText)
         HRESULT ( STDMETHODCALLTYPE *GetText )( 
@@ -6550,7 +6605,7 @@ EXTERN_C const IID IID_ITextRangeProvider;
             /* [annotation][in] */ 
             _In_  int maxLength,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pRetVal);
+            _Out_  BSTR *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, Move)
         HRESULT ( STDMETHODCALLTYPE *Move )( 
@@ -6560,7 +6615,7 @@ EXTERN_C const IID IID_ITextRangeProvider;
             /* [annotation][in] */ 
             _In_  int count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal);
+            _Out_  int *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, MoveEndpointByUnit)
         HRESULT ( STDMETHODCALLTYPE *MoveEndpointByUnit )( 
@@ -6572,7 +6627,7 @@ EXTERN_C const IID IID_ITextRangeProvider;
             /* [annotation][in] */ 
             _In_  int count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal);
+            _Out_  int *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, MoveEndpointByRange)
         HRESULT ( STDMETHODCALLTYPE *MoveEndpointByRange )( 
@@ -6606,7 +6661,7 @@ EXTERN_C const IID IID_ITextRangeProvider;
         HRESULT ( STDMETHODCALLTYPE *GetChildren )( 
             __RPC__in ITextRangeProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         END_INTERFACE
     } ITextRangeProviderVtbl;
@@ -6713,31 +6768,31 @@ EXTERN_C const IID IID_ITextProvider;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetSelection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetVisibleRanges( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal) = 0;
+            _Out_  SAFEARRAY * *pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RangeFromChild( 
             /* [annotation][in] */ 
             _In_  IRawElementProviderSimple *childElement,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal) = 0;
+            _Out_  ITextRangeProvider **pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RangeFromPoint( 
             /* [annotation][in] */ 
             _In_  struct UiaPoint point,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal) = 0;
+            _Out_  ITextRangeProvider **pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_DocumentRange( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal) = 0;
+            _Out_  ITextRangeProvider **pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_SupportedTextSelection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum SupportedTextSelection *pRetVal) = 0;
+            _Out_  enum SupportedTextSelection *pRetVal) = 0;
         
     };
     
@@ -6768,13 +6823,13 @@ EXTERN_C const IID IID_ITextProvider;
         HRESULT ( STDMETHODCALLTYPE *GetSelection )( 
             __RPC__in ITextProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextProvider, GetVisibleRanges)
         HRESULT ( STDMETHODCALLTYPE *GetVisibleRanges )( 
             __RPC__in ITextProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextProvider, RangeFromChild)
         HRESULT ( STDMETHODCALLTYPE *RangeFromChild )( 
@@ -6782,7 +6837,7 @@ EXTERN_C const IID IID_ITextProvider;
             /* [annotation][in] */ 
             _In_  IRawElementProviderSimple *childElement,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextProvider, RangeFromPoint)
         HRESULT ( STDMETHODCALLTYPE *RangeFromPoint )( 
@@ -6790,19 +6845,19 @@ EXTERN_C const IID IID_ITextProvider;
             /* [annotation][in] */ 
             _In_  struct UiaPoint point,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextProvider, get_DocumentRange)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DocumentRange )( 
             __RPC__in ITextProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextProvider, get_SupportedTextSelection)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_SupportedTextSelection )( 
             __RPC__in ITextProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum SupportedTextSelection *pRetVal);
+            _Out_  enum SupportedTextSelection *pRetVal);
         
         END_INTERFACE
     } ITextProviderVtbl;
@@ -6875,13 +6930,13 @@ EXTERN_C const IID IID_ITextProvider2;
             /* [annotation][in] */ 
             _In_  IRawElementProviderSimple *annotationElement,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal) = 0;
+            _Out_  ITextRangeProvider **pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCaretRange( 
             /* [annotation][out] */ 
             _Out_  BOOL *isActive,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal) = 0;
+            _Out_  ITextRangeProvider **pRetVal) = 0;
         
     };
     
@@ -6912,13 +6967,13 @@ EXTERN_C const IID IID_ITextProvider2;
         HRESULT ( STDMETHODCALLTYPE *GetSelection )( 
             __RPC__in ITextProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextProvider, GetVisibleRanges)
         HRESULT ( STDMETHODCALLTYPE *GetVisibleRanges )( 
             __RPC__in ITextProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextProvider, RangeFromChild)
         HRESULT ( STDMETHODCALLTYPE *RangeFromChild )( 
@@ -6926,7 +6981,7 @@ EXTERN_C const IID IID_ITextProvider2;
             /* [annotation][in] */ 
             _In_  IRawElementProviderSimple *childElement,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextProvider, RangeFromPoint)
         HRESULT ( STDMETHODCALLTYPE *RangeFromPoint )( 
@@ -6934,19 +6989,19 @@ EXTERN_C const IID IID_ITextProvider2;
             /* [annotation][in] */ 
             _In_  struct UiaPoint point,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextProvider, get_DocumentRange)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DocumentRange )( 
             __RPC__in ITextProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextProvider, get_SupportedTextSelection)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_SupportedTextSelection )( 
             __RPC__in ITextProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum SupportedTextSelection *pRetVal);
+            _Out_  enum SupportedTextSelection *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextProvider2, RangeFromAnnotation)
         HRESULT ( STDMETHODCALLTYPE *RangeFromAnnotation )( 
@@ -6954,7 +7009,7 @@ EXTERN_C const IID IID_ITextProvider2;
             /* [annotation][in] */ 
             _In_  IRawElementProviderSimple *annotationElement,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextProvider2, GetCaretRange)
         HRESULT ( STDMETHODCALLTYPE *GetCaretRange )( 
@@ -6962,7 +7017,7 @@ EXTERN_C const IID IID_ITextProvider2;
             /* [annotation][out] */ 
             _Out_  BOOL *isActive,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         END_INTERFACE
     } ITextProvider2Vtbl;
@@ -7040,11 +7095,11 @@ EXTERN_C const IID IID_ITextEditProvider;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetActiveComposition( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal) = 0;
+            _Out_  ITextRangeProvider **pRetVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetConversionTarget( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal) = 0;
+            _Out_  ITextRangeProvider **pRetVal) = 0;
         
     };
     
@@ -7075,13 +7130,13 @@ EXTERN_C const IID IID_ITextEditProvider;
         HRESULT ( STDMETHODCALLTYPE *GetSelection )( 
             __RPC__in ITextEditProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextProvider, GetVisibleRanges)
         HRESULT ( STDMETHODCALLTYPE *GetVisibleRanges )( 
             __RPC__in ITextEditProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextProvider, RangeFromChild)
         HRESULT ( STDMETHODCALLTYPE *RangeFromChild )( 
@@ -7089,7 +7144,7 @@ EXTERN_C const IID IID_ITextEditProvider;
             /* [annotation][in] */ 
             _In_  IRawElementProviderSimple *childElement,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextProvider, RangeFromPoint)
         HRESULT ( STDMETHODCALLTYPE *RangeFromPoint )( 
@@ -7097,31 +7152,31 @@ EXTERN_C const IID IID_ITextEditProvider;
             /* [annotation][in] */ 
             _In_  struct UiaPoint point,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextProvider, get_DocumentRange)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_DocumentRange )( 
             __RPC__in ITextEditProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextProvider, get_SupportedTextSelection)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_SupportedTextSelection )( 
             __RPC__in ITextEditProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  enum SupportedTextSelection *pRetVal);
+            _Out_  enum SupportedTextSelection *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextEditProvider, GetActiveComposition)
         HRESULT ( STDMETHODCALLTYPE *GetActiveComposition )( 
             __RPC__in ITextEditProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextEditProvider, GetConversionTarget)
         HRESULT ( STDMETHODCALLTYPE *GetConversionTarget )( 
             __RPC__in ITextEditProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         END_INTERFACE
     } ITextEditProviderVtbl;
@@ -7228,7 +7283,7 @@ EXTERN_C const IID IID_ITextRangeProvider2;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in ITextRangeProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, Compare)
         HRESULT ( STDMETHODCALLTYPE *Compare )( 
@@ -7236,7 +7291,7 @@ EXTERN_C const IID IID_ITextRangeProvider2;
             /* [annotation][in] */ 
             _In_  ITextRangeProvider *range,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pRetVal);
+            _Out_  BOOL *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, CompareEndpoints)
         HRESULT ( STDMETHODCALLTYPE *CompareEndpoints )( 
@@ -7248,7 +7303,7 @@ EXTERN_C const IID IID_ITextRangeProvider2;
             /* [annotation][in] */ 
             _In_  enum TextPatternRangeEndpoint targetEndpoint,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal);
+            _Out_  int *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, ExpandToEnclosingUnit)
         HRESULT ( STDMETHODCALLTYPE *ExpandToEnclosingUnit )( 
@@ -7266,7 +7321,7 @@ EXTERN_C const IID IID_ITextRangeProvider2;
             /* [annotation][in] */ 
             _In_  BOOL backward,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, FindText)
         HRESULT ( STDMETHODCALLTYPE *FindText )( 
@@ -7278,7 +7333,7 @@ EXTERN_C const IID IID_ITextRangeProvider2;
             /* [annotation][in] */ 
             _In_  BOOL ignoreCase,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, GetAttributeValue)
         HRESULT ( STDMETHODCALLTYPE *GetAttributeValue )( 
@@ -7286,19 +7341,19 @@ EXTERN_C const IID IID_ITextRangeProvider2;
             /* [annotation][in] */ 
             _In_  TEXTATTRIBUTEID attributeId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pRetVal);
+            _Out_  VARIANT *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, GetBoundingRectangles)
         HRESULT ( STDMETHODCALLTYPE *GetBoundingRectangles )( 
             __RPC__in ITextRangeProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, GetEnclosingElement)
         HRESULT ( STDMETHODCALLTYPE *GetEnclosingElement )( 
             __RPC__in ITextRangeProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal);
+            _Out_  IRawElementProviderSimple **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, GetText)
         HRESULT ( STDMETHODCALLTYPE *GetText )( 
@@ -7306,7 +7361,7 @@ EXTERN_C const IID IID_ITextRangeProvider2;
             /* [annotation][in] */ 
             _In_  int maxLength,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pRetVal);
+            _Out_  BSTR *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, Move)
         HRESULT ( STDMETHODCALLTYPE *Move )( 
@@ -7316,7 +7371,7 @@ EXTERN_C const IID IID_ITextRangeProvider2;
             /* [annotation][in] */ 
             _In_  int count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal);
+            _Out_  int *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, MoveEndpointByUnit)
         HRESULT ( STDMETHODCALLTYPE *MoveEndpointByUnit )( 
@@ -7328,7 +7383,7 @@ EXTERN_C const IID IID_ITextRangeProvider2;
             /* [annotation][in] */ 
             _In_  int count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pRetVal);
+            _Out_  int *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider, MoveEndpointByRange)
         HRESULT ( STDMETHODCALLTYPE *MoveEndpointByRange )( 
@@ -7362,7 +7417,7 @@ EXTERN_C const IID IID_ITextRangeProvider2;
         HRESULT ( STDMETHODCALLTYPE *GetChildren )( 
             __RPC__in ITextRangeProvider2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pRetVal);
+            _Out_  SAFEARRAY * *pRetVal);
         
         DECLSPEC_XFGVIRT(ITextRangeProvider2, ShowContextMenu)
         HRESULT ( STDMETHODCALLTYPE *ShowContextMenu )( 
@@ -7477,11 +7532,11 @@ EXTERN_C const IID IID_ITextChildProvider;
     public:
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_TextContainer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal) = 0;
+            _Out_  IRawElementProviderSimple **pRetVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_TextRange( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal) = 0;
+            _Out_  ITextRangeProvider **pRetVal) = 0;
         
     };
     
@@ -7512,13 +7567,13 @@ EXTERN_C const IID IID_ITextChildProvider;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_TextContainer )( 
             __RPC__in ITextChildProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal);
+            _Out_  IRawElementProviderSimple **pRetVal);
         
         DECLSPEC_XFGVIRT(ITextChildProvider, get_TextRange)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_TextRange )( 
             __RPC__in ITextChildProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITextRangeProvider **pRetVal);
+            _Out_  ITextRangeProvider **pRetVal);
         
         END_INTERFACE
     } ITextChildProviderVtbl;
@@ -7579,7 +7634,7 @@ EXTERN_C const IID IID_ICustomNavigationProvider;
             /* [annotation][in] */ 
             _In_  enum NavigateDirection direction,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal) = 0;
+            _Out_  IRawElementProviderSimple **pRetVal) = 0;
         
     };
     
@@ -7612,7 +7667,7 @@ EXTERN_C const IID IID_ICustomNavigationProvider;
             /* [annotation][in] */ 
             _In_  enum NavigateDirection direction,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IRawElementProviderSimple **pRetVal);
+            _Out_  IRawElementProviderSimple **pRetVal);
         
         END_INTERFACE
     } ICustomNavigationProviderVtbl;
@@ -7711,7 +7766,7 @@ EXTERN_C const IID IID_IUIAutomationPatternInstance;
         
         DECLSPEC_XFGVIRT(IUIAutomationPatternInstance, GetProperty)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetProperty )( 
-            IUIAutomationPatternInstance * This,
+            __RPC__in IUIAutomationPatternInstance * This,
             /* [annotation][in] */ 
             _In_  UINT index,
             /* [annotation][in] */ 
@@ -7723,7 +7778,7 @@ EXTERN_C const IID IID_IUIAutomationPatternInstance;
         
         DECLSPEC_XFGVIRT(IUIAutomationPatternInstance, CallMethod)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *CallMethod )( 
-            IUIAutomationPatternInstance * This,
+            __RPC__in IUIAutomationPatternInstance * This,
             /* [annotation][in] */ 
             _In_  UINT index,
             /* [annotation][in] */ 
@@ -7837,7 +7892,7 @@ EXTERN_C const IID IID_IUIAutomationPatternHandler;
         
         DECLSPEC_XFGVIRT(IUIAutomationPatternHandler, Dispatch)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Dispatch )( 
-            IUIAutomationPatternHandler * This,
+            __RPC__in IUIAutomationPatternHandler * This,
             /* [annotation][in] */ 
             _In_  IUnknown *pTarget,
             /* [annotation][in] */ 
@@ -8271,7 +8326,7 @@ EXTERN_C const IID IID_IUIAutomationClientInfoSource;
         
         virtual HRESULT STDMETHODCALLTYPE GetConnectedClients( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *clients) = 0;
+            _Out_  SAFEARRAY * *clients) = 0;
         
     };
     
@@ -8316,7 +8371,7 @@ EXTERN_C const IID IID_IUIAutomationClientInfoSource;
         HRESULT ( STDMETHODCALLTYPE *GetConnectedClients )( 
             __RPC__in IUIAutomationClientInfoSource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *clients);
+            _Out_  SAFEARRAY * *clients);
         
         END_INTERFACE
     } IUIAutomationClientInfoSourceVtbl;

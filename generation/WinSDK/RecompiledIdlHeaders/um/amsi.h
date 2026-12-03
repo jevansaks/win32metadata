@@ -101,6 +101,12 @@ extern "C"{
 /* interface __MIDL_itf_amsi_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_10240_ IAmsiStream;
+struct _Win32_SupportedOS_10240_ IAntimalware;
+struct _Win32_SupportedOS_10240_ IAntimalwareProvider;
+#endif
 #include <winapifamily.h>
 #include <win32metadata_annotations.h>
 
@@ -964,25 +970,31 @@ DECLARE_HANDLE(HAMSICONTEXT);
 DECLARE_HANDLE(HAMSISESSION);
 
 #if defined(WIN32METADATA) && defined(__clang__)
+_Win32_SupportedOS_10240_
 STDAPI_(VOID) AmsiUninitialize(
     _In_  HAMSICONTEXT amsiContext);
 #endif
 
+_Win32_SupportedOS_10240_
 STDAPI AmsiInitialize(
     _In_  LPCWSTR appName,
     _Outptr_ _Win32_RAIIFree_(AmsiUninitialize) HAMSICONTEXT* amsiContext);
 
+_Win32_SupportedOS_10240_
 STDAPI_(VOID) AmsiUninitialize(
     _In_  HAMSICONTEXT amsiContext);
 
+_Win32_SupportedOS_10240_
 STDAPI AmsiOpenSession(
     _In_  HAMSICONTEXT amsiContext,
     _Out_ HAMSISESSION* amsiSession);
 
+_Win32_SupportedOS_10240_
 STDAPI_(VOID) AmsiCloseSession(
     _In_  HAMSICONTEXT amsiContext,
     _In_  HAMSISESSION amsiSession);
 
+_Win32_SupportedOS_10240_
 STDAPI AmsiScanBuffer(
     _In_  HAMSICONTEXT amsiContext,
     _In_reads_bytes_(length) PVOID buffer,
@@ -998,6 +1010,7 @@ STDAPI AmsiNotifyOperation(
     _In_opt_  LPCWSTR contentName,
     _Out_ AMSI_RESULT* result);
 
+_Win32_SupportedOS_10240_
 STDAPI AmsiScanString(
     _In_  HAMSICONTEXT amsiContext,
     _In_  LPCWSTR string,

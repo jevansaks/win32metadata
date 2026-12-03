@@ -325,6 +325,7 @@ STDAPI IERegSetValueEx(
 //  Synopsis:   wrapper to CreateFile
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 HANDLE IECreateFile(
   _In_ LPCWSTR lpFileName,
   DWORD dwDesiredAccess,
@@ -342,6 +343,7 @@ HANDLE IECreateFile(
 //  Synopsis:   wrapper to DeleteFile
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 BOOL IEDeleteFile(
   _In_ LPCWSTR lpFileName
 );
@@ -353,6 +355,7 @@ BOOL IEDeleteFile(
 //  Synopsis:   wrapper to RemoveDirectory
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 BOOL IERemoveDirectory(
   _In_ LPCWSTR lpPathName
 );
@@ -364,6 +367,7 @@ BOOL IERemoveDirectory(
 //  Synopsis:   wrapper to MoveFileEx
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 BOOL IEMoveFileEx(
   _In_ LPCWSTR lpExistingFileName,
   _In_ LPCWSTR lpNewFileName,
@@ -377,6 +381,7 @@ BOOL IEMoveFileEx(
 //  Synopsis:   wrapper to CreateDirectory
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 BOOL IECreateDirectory(
   _In_ LPCWSTR lpPathName,
   _In_ LPSECURITY_ATTRIBUTES lpSecurityAttributes
@@ -389,6 +394,7 @@ BOOL IECreateDirectory(
 //  Synopsis:   wrapper to GetFileAttributesEx
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 BOOL IEGetFileAttributesEx(
   _In_ LPCWSTR lpFileName,
   GET_FILEEX_INFO_LEVELS fInfoLevelId,
@@ -402,6 +408,7 @@ BOOL IEGetFileAttributesEx(
 //  Synopsis:   wrapper to FindFirstFile
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 HANDLE IEFindFirstFile(
   _In_ LPCWSTR lpFileName,
   _In_ LPWIN32_FIND_DATA lpFindFileData

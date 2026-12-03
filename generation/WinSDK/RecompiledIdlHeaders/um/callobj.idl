@@ -1,3 +1,13 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallFrame;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallFrameEvents;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallFrameWalker;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallIndirect;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallInterceptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallUnmarshal;")
+cpp_quote("#endif")
+
 /* 
 
    CallObjects: A  Suite of Interfaces for Manipulating CallFrames as Objects

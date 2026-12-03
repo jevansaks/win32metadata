@@ -1,0 +1,14 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/msvidctl.idl b/generation/WinSDK/RecompiledIdlHeaders/um/msvidctl.idl
+index 283d9eac..3eb66178 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/msvidctl.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/msvidctl.idl
+@@ -1,3 +1,8 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidCtl;")
++cpp_quote("#endif")
++
+ // MSVidCtl.idl : IDL source for MSVidCtl.dll
+ //
+ 

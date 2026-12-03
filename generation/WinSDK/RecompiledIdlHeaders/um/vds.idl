@@ -1,3 +1,24 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsDiskPartitionMF;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IVdsDiskPartitionMF2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsHbaPort;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsIscsiInitiatorAdapter;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsIscsiInitiatorPortal;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsIscsiPortalLocal;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsService;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsServiceHba;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsServiceIscsi;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsServiceLoader;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsServiceSAN;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsServiceUninstallDisk;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsSubSystemImportTarget;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsVolumeMF;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsVolumeMF2;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IVdsVolumeMF3;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsVolumeShrink;")
+cpp_quote("#endif")
+
 //+---------------------------------------------------------------------------
 //
 //    Microsoft Windows

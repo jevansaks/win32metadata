@@ -197,6 +197,29 @@ extern "C"{
 /* [local] */ 
 
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffect;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectConnections;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectConnectionsInfo;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectConnector;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectConnectorInfo;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectEvents;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectFactory;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectGroup;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectGroupImpl;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectImpl;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectInputConnector;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectInteriorInputConnector;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectInteriorOutputConnector;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectOutputConnector;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectOutputConnectorImpl;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectPrimitive;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectPrimitiveImpl;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectRenderContext;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectRenderContextImpl;
+struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffects;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)

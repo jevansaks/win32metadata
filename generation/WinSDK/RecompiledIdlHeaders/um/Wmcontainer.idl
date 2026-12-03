@@ -1,3 +1,17 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFASFContentInfo;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFASFIndexer;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFASFMultiplexer;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFASFMutualExclusion;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFASFProfile;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFASFSplitter;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFASFStreamConfig;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFASFStreamPrioritization;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFASFStreamSelector;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IMFDRMNetHelper;")
+cpp_quote("#endif")
+
 //*@@@+++@@@@******************************************************************
 //
 // Microsoft Windows Media Foundation
@@ -72,6 +86,7 @@ interface IMFASFContentInfo : IUnknown
         [out]     IPropertyStore **ppIStore);
 };
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("STDAPI MFCreateASFContentInfo( ")
 cpp_quote("        /* out */     IMFASFContentInfo     **ppIContentInfo);")
 
@@ -445,6 +460,7 @@ interface IMFASFIndexer : IUnknown
 
 };
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("STDAPI MFCreateASFIndexer( ")
 cpp_quote("        /* out */     IMFASFIndexer         **ppIIndexer);")
 
@@ -455,6 +471,7 @@ cpp_quote("        /* out */     IMFASFIndexer         **ppIIndexer);")
 // For write-mode indexing, the Indexer will automatically use default
 // IMFByteStreams, unless overridden by the user with custom byte streams.
 //
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("STDAPI MFCreateASFIndexerByteStream( ")
 cpp_quote("        /* in */      IMFByteStream         *pIContentByteStream,")
 cpp_quote("        /* in */      QWORD                  cbIndexStartOffset,")
@@ -517,6 +534,7 @@ interface IMFASFSplitter : IUnknown
 
 };
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("STDAPI MFCreateASFSplitter( ")
 cpp_quote("        /* out */     IMFASFSplitter        **ppISplitter);")
 

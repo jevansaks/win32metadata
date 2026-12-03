@@ -1,9 +1,44 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Mfobjects.idl b/generation/WinSDK/RecompiledIdlHeaders/um/Mfobjects.idl
-index 0f09fac8..4924383f 100644
+index 0f09fac8..d071a738 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/Mfobjects.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/Mfobjects.idl
-@@ -1510,7 +1510,7 @@ interface IMFDXGIBuffer :  IUnknown
+@@ -1,3 +1,34 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMF2DBuffer;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMF2DBuffer2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFActivate;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFAsyncCallback;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFAsyncCallbackLogging;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFAsyncResult;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFAttributes;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFAudioMediaType;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFByteStream;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFByteStreamProxyClassFactory;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFCollection;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFDXGIBuffer;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFDXGIDeviceManager;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFMediaBuffer;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFMediaEvent;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFMediaEventGenerator;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFMediaEventQueue;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFMediaType;")
++cpp_quote("struct _Win32_SupportedOS_15063_ IMFMuxStreamAttributesManager;")
++cpp_quote("struct _Win32_SupportedOS_15063_ IMFMuxStreamMediaTypeManager;")
++cpp_quote("struct _Win32_SupportedOS_15063_ IMFMuxStreamSampleManager;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMFPluginControl;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFPluginControl2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFRemoteAsyncCallback;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFSample;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFSampleOutputStream;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFVideoMediaType;")
++cpp_quote("#endif")
++
+ cpp_quote("#include <winapifamily.h>")
+ 
+ //*@@@+++@@@@******************************************************************
+@@ -1510,7 +1541,7 @@ interface IMFDXGIBuffer :  IUnknown
  {
      HRESULT GetResource(
          [in, annotation("_In_")] REFIID riid,
@@ -12,7 +47,7 @@ index 0f09fac8..4924383f 100644
          );
      HRESULT GetSubresourceIndex(
          [out, annotation("_Out_")] UINT*     puSubresource
-@@ -1519,7 +1519,7 @@ interface IMFDXGIBuffer :  IUnknown
+@@ -1519,7 +1550,7 @@ interface IMFDXGIBuffer :  IUnknown
      HRESULT GetUnknown(
          [in, annotation("_In_")] REFIID guid,
          [in, annotation("_In_")] REFIID riid,
@@ -21,7 +56,7 @@ index 0f09fac8..4924383f 100644
          );
      HRESULT SetUnknown( 
          [in, annotation("_In_")] REFIID guid,
-@@ -4600,7 +4600,7 @@ interface IMFDXGIDeviceManager : IUnknown
+@@ -4600,7 +4631,7 @@ interface IMFDXGIDeviceManager : IUnknown
      HRESULT GetVideoService(
        [annotation("_In_")]   HANDLE hDevice,
        [annotation("_In_")]   REFIID riid,
