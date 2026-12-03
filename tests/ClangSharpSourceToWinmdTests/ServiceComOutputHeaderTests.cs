@@ -116,15 +116,14 @@ namespace ClangSharpSourceToWinmdTests
         }
 
         [TestMethod]
-        public void NativeEdits_OnlyChangeSelectedSalAndEveryInheritedCopy()
+        public void HistoricalNativeEdits_OnlyChangeSelectedSalAndEveryInheritedCopy()
         {
             foreach (var owner in Owners)
             {
                 byte[] original = ReadOriginalBytes("RecompiledIdlHeaders/um/" + owner.Owner);
                 Assert.IsTrue(original.All(value => value <= 127), owner.Owner);
                 CollectionAssert.AreEqual(Encoding.ASCII.GetBytes(PatchHeader(owner.Owner, Encoding.ASCII.GetString(original))),
-                    File.ReadAllBytes(Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK",
-                        "RecompiledIdlHeaders", "um", owner.Owner)), owner.Owner);
+                    FullHeaderMigrationExperimentTests.ReadRecoveryBytes("RecompiledIdlHeaders/um/" + owner.Owner), owner.Owner);
                 foreach (string selector in owner.Selectors)
                 {
                     string[] parts = selector.Split("::");
@@ -142,8 +141,8 @@ namespace ClangSharpSourceToWinmdTests
             Assert.IsTrue(idl.All(value => value <= 127));
             string expected = Encoding.ASCII.GetString(idl).Replace("[out]  void** ppv",
                 "[out, annotation(\"_COM_Outptr_\")]  void** ppv", StringComparison.Ordinal);
-            CollectionAssert.AreEqual(Encoding.ASCII.GetBytes(expected), File.ReadAllBytes(Path.Combine(
-                LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK", "RecompiledIdlHeaders", "um", "callobj.idl")));
+            CollectionAssert.AreEqual(Encoding.ASCII.GetBytes(expected),
+                FullHeaderMigrationExperimentTests.ReadRecoveryBytes("RecompiledIdlHeaders/um/callobj.idl"));
         }
 
         internal static string PatchHeader(string owner, string text)

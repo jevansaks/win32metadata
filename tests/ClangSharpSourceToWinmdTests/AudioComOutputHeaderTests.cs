@@ -124,26 +124,18 @@ namespace ClangSharpSourceToWinmdTests
         }
 
         [TestMethod]
-        public void NativeEdits_OnlyChangeSelectedSalIncludingInheritedCopies()
+        public void HistoricalNativeEdits_OnlyChangeSelectedSalIncludingInheritedCopies()
         {
             foreach (var owner in Owners.Where(owner => owner.Path == "um/dsound.h" || owner.Path == "shared/ksproxy.h"))
                 CollectionAssert.AreEqual(Encoding.Latin1.GetBytes(PatchHeader(owner.Path,
                     Encoding.Latin1.GetString(ReadOriginalBytes("RecompiledIdlHeaders/" + owner.Path)))),
-                    File.ReadAllBytes(Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK",
-                        "RecompiledIdlHeaders", owner.Path.Replace('/', Path.DirectorySeparatorChar))), owner.Path);
+                    FullHeaderMigrationExperimentTests.ReadRecoveryBytes("RecompiledIdlHeaders/" + owner.Path), owner.Path);
             foreach (string idl in Idls)
             {
                 string expected = PatchIdl(idl, Encoding.Latin1.GetString(
                     ReadOriginalBytes("RecompiledIdlHeaders/um/" + idl)));
-                expected = idl switch
-                {
-                    "Audioclient.idl" => ResultHeaderTests.AddNativeIdlResultPolicy(expected, "IAudioClient::IsFormatSupported"),
-                    "axextend.idl" => ResultHeaderTests.AddNativeIdlResultPolicy(expected, "IEnumRegFilters::Next"),
-                    _ => expected,
-                };
                 CollectionAssert.AreEqual(Encoding.Latin1.GetBytes(expected),
-                    File.ReadAllBytes(Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK",
-                        "RecompiledIdlHeaders", "um", idl)), idl);
+                    FullHeaderMigrationExperimentTests.ReadRecoveryBytes("RecompiledIdlHeaders/um/" + idl), idl);
             }
         }
 

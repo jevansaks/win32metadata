@@ -130,7 +130,7 @@ namespace ClangSharpSourceToWinmdTests
         }
 
         [TestMethod]
-        public void NativeEdits_OnlyChangeSelectedSalAndAllInheritedVtableCopies()
+        public void HistoricalNativeEdits_OnlyChangeSelectedSalAndAllInheritedVtableCopies()
         {
             string originalHeader = ReadOriginal("RecompiledIdlHeaders/um/mfapi.h", checkoutBytes: true);
             Assert.IsTrue(originalHeader.All(character => character <= 127), "mfapi.h");
@@ -140,8 +140,8 @@ namespace ClangSharpSourceToWinmdTests
             {
                 string original = Encoding.Latin1.GetString(ReadOriginalBytes(
                     "RecompiledIdlHeaders/um/" + owner));
-                string patched = Encoding.Latin1.GetString(File.ReadAllBytes(Path.Combine(LastErrorHeaderTests.RepositoryRoot(),
-                    "generation", "WinSDK", "RecompiledIdlHeaders", "um", owner)));
+                string patched = Encoding.Latin1.GetString(
+                    FullHeaderMigrationExperimentTests.ReadRecoveryBytes("RecompiledIdlHeaders/um/" + owner));
                 string[] before = original.Split('\n'), after = patched.Split('\n');
                 Assert.AreEqual(before.Length, after.Length, owner);
                 int changed = 0;

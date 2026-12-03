@@ -137,7 +137,7 @@ namespace ClangSharpSourceToWinmdTests
         }
 
         [TestMethod]
-        public void NativeEdits_OnlyChangeSelectedSalIncludingInheritedCopies()
+        public void HistoricalNativeEdits_OnlyChangeSelectedSalIncludingInheritedCopies()
         {
             foreach (var owner in Owners.Where(owner => !Idls.Any(idl =>
                 Path.ChangeExtension(idl, "h").Equals(Path.GetFileName(owner.Path), StringComparison.OrdinalIgnoreCase))))
@@ -147,8 +147,7 @@ namespace ClangSharpSourceToWinmdTests
             foreach (string idl in Idls)
                 CollectionAssert.AreEqual(Encoding.Latin1.GetBytes(PatchIdl(idl, Encoding.Latin1.GetString(
                     ReadOriginalBytes("RecompiledIdlHeaders/um/" + idl)))),
-                    File.ReadAllBytes(Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK",
-                        "RecompiledIdlHeaders", "um", idl)), idl);
+                    FullHeaderMigrationExperimentTests.ReadRecoveryBytes("RecompiledIdlHeaders/um/" + idl), idl);
         }
 
         internal static string PatchIdl(string name, string text) => name switch

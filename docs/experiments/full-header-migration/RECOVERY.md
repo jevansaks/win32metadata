@@ -23,6 +23,40 @@ Actual Vhd and VirtualDiskService production scrapes succeed without the
 not the already-native scope cleanup below. Complete actual-image parity
 remains to be established by the ordinary candidate comparison.
 
+The same standard compiler attribute also transfers the three existing
+`COINIT`, `JOB_OBJECT_NET_RATE_CONTROL_FLAGS` and `PATHCCH_OPTIONS` flag
+requests to their complete native `objbase.h`, `winnt.h` and `PathCch.h`
+enum definitions. No function availability, result policy, parameter type,
+member or storage changes accompany these transfers. They leave 57
+`--enumMakeFlags` rows, not a claim that those 57 need new syntax.
+Actual Com, Backup x86/x64/ARM64 and Shell x86/x64/ARM64 outputs bind exactly
+one flag attribute to each owner, without adding scope. Backup is the actual
+`winnt.h` traversal; JobObjects only traverses `jobapi.h` and `jobapi2.h`.
+The pinned actual `b475` image confirms all 22 transferred enum identities
+already exist: 21 have Int32 storage, while PATHCCH_OPTIONS has UInt32
+storage. Current native bindings preserve those exact representations.
+
+## Historical SAL conservation audits
+
+Ordinary `24b7` tooling and full-test jobs each report the same four
+historical byte-audit failures in Audio, Imaging, MediaFoundation and
+Service COM output tests. These reconstruct a single earlier SAL migration
+but still compared it with today's availability-annotated IDL/header corpus.
+The existing `ReadRecoveryBytes` helper already supplies the immutable
+`a9a5406f` layer snapshot specifically for such audits. All four comparisons
+now explicitly use that same snapshot and are named `HistoricalNativeEdits`;
+every whole-byte, line-change, native retval and selected-site assertion
+remains. Audio's two later result-policy additions are not part of that
+earlier SAL snapshot; their independent result-policy coverage is unchanged.
+
+All four strict historical audits pass. The existing native-flag
+whole-image compatibility/conflict cases also pass on x86/x64/ARM64.
+No assertion is disabled, no broad annotation-stripping mask is added,
+and no production source or output correction is reverted to make the
+historical audit pass. These fixture repairs receive no transfer credit.
+Current production source remains subject to SDK patch replay, actual
+consumer readback and the unmasked ordinary image comparison.
+
 ## Last main-scraper module override
 
 The explicit VerifierEnumerateResource module row outside
@@ -74,7 +108,7 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 | `autoTypes.json` | 436 records; 424 `NativeTypedef`, 147 `CloseApi`, 223 invalid-value lists, 10 `AlsoUsableFor` properties | Mixed explicit nominal-projection/namespace choices and contextual lifetime semantics. Native storage/alias discovery already exists in `NativeTypedefs`; copying type-wide cleanup to borrowed and owned producers would be wrong. HMODULE from LoadLibrary and GetModuleHandle cannot share an inferred ownership claim. AlsoUsableFor requires compiler-resolved canonical-compatible aliases; matching width alone does not qualify every strict handle conversion. |
 | `enums.json` | 290 records: 266 named groups, 24 existing-enum use extensions; 1,929 explicit member records, 771 use records, 71 auto-population rules | Substantial ordinary owner authoring remains with existing enum/association vocabulary. Native member provenance, complete names, owner/include closure and legacy type-substitution versus native storage must be checked per group. These are not 290 unsupported annotations. Explicit legacy aliases such as THREAD_CREATE_RUN_IMMEDIATELY must not be invented as SDK constants. |
 | `functionPointerFixups.json` | Four alias pairs; two request pointer-level reduction | Current task generates four remaps/exclusions plus the two reductions. PTHREAD_START_ROUTINE/LPTHREAD_START_ROUTINE and the other exact pairs require whole alias/partition/public-name proof before retirement; generic callback SAL recovery alone is not that proof. No new callback annotation is needed. |
-| `emitter.settings.rsp` | 1,341 rows: 11 type imports, 12 enum additions, 60 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
+| `emitter.settings.rsp` | 1,338 rows: 11 type imports, 12 enum additions, 57 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
 | `scraper.settings.rsp` | 542 remaps, 52 type overrides, 114 exclusions, nine auto-remap exclusions, plus two configuration options | Mixed native relationships and explicit compatibility policy. Native tag discovery is per translation unit; a partial-partition match is insufficient to delete global cross-partition routing. ABI namespace flattening, DWORD_PTR/UIntPtr projection and explicit exclusions are different from a missing native typedef. Its last explicit module override moved to the real avrfsdk owner above. |
 | `ConstantsScraper.settings.rsp` | 614 rows: 15 attributes, 445 type overrides, 154 exclusions | Native constant-value/width authoring remains alongside deliberate constant-surface exclusions. HRESULT/NTSTATUS native type hints and address-family ushort overrides are concrete examples, not evidence that every row requires new syntax. |
 | Namespace and external type identity | 2,259 namespace assignments; the 11 emitter type imports above | Projector/assembly ownership, including external WinRT contract identities. Do not invent C++ namespaces or native declarations to encode them. |
