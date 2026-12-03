@@ -280,6 +280,8 @@ SetThreadPriority(
     _In_ int nPriority
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 BOOL
 WINAPI
@@ -628,6 +630,8 @@ SetPriorityClass(
     _In_ DWORD dwPriorityClass
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 DWORD
 WINAPI
@@ -808,6 +812,8 @@ SetProcessDynamicEnforcedCetCompatibleRanges(
 
 #define PROCESS_AFFINITY_ENABLE_AUTO_UPDATE 0x00000001UL
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 WINBASEAPI
 BOOL
 WINAPI
@@ -816,6 +822,8 @@ SetProcessAffinityUpdateMode(
     _In_ DWORD dwFlags
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 WINBASEAPI
 BOOL
 WINAPI

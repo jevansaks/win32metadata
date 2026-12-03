@@ -111,6 +111,7 @@ _Win32_SupportedOS_WindowsVista_
     // Supplicant up on receiving user inputs from Single Sign On UI, calls this API to obtain
     // credential blob that could used start authentication
     // API Returns non zero return code up on error.
+    _Win32_SupportedOS_WindowsVista_
     DWORD WINAPI EapHostPeerQueryUserBlobFromCredentialInputFields(
         // handle to the impersonation token that is used while single sign on.
         _In_ HANDLE hUserImpersonationToken,

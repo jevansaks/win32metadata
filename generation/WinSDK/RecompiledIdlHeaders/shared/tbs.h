@@ -144,6 +144,7 @@ Tbsi_Physical_Presence_Command(
 
 #if (NTDDI_VERSION >= NTDDI_VISTASP1)
 
+_Win32_SupportedOS_WindowsVista_
 _Success_(return == TBS_SUCCESS)
 TBS_RESULT WINAPI
 Tbsi_Get_TCG_Log(

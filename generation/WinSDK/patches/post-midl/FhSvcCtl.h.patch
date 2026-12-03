@@ -1,0 +1,61 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/FhSvcCtl.h b/generation/WinSDK/RecompiledIdlHeaders/um/FhSvcCtl.h
+index 3d015885..3f861a32 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/FhSvcCtl.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/FhSvcCtl.h
+@@ -49,6 +49,7 @@ typedef enum {
+ 
+ DECLARE_HANDLE (FH_SERVICE_PIPE_HANDLE);
+ 
++_Win32_SupportedOS_Windows8_
+ __declspec(deprecated("FhServiceOpenPipe is deprecated and might not work on all platforms. For more info, see MSDN."))
+ HRESULT
+ WINAPI
+@@ -57,6 +58,7 @@ FhServiceOpenPipe(
+     _Out_ FH_SERVICE_PIPE_HANDLE *Pipe
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ __declspec(deprecated("FhServiceClosePipe is deprecated and might not work on all platforms. For more info, see MSDN."))
+ HRESULT
+ WINAPI
+@@ -64,6 +66,7 @@ FhServiceClosePipe(
+     _In_ FH_SERVICE_PIPE_HANDLE Pipe
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ __declspec(deprecated("FhServiceStartBackup is deprecated and might not work on all platforms. For more info, see MSDN."))
+ HRESULT
+ WINAPI
+@@ -72,6 +75,7 @@ FhServiceStartBackup(
+     _In_ BOOL LowPriorityIo
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ __declspec(deprecated("FhServiceStopBackup is deprecated and might not work on all platforms. For more info, see MSDN."))
+ HRESULT
+ WINAPI
+@@ -80,6 +84,7 @@ FhServiceStopBackup(
+     _In_ BOOL StopTracking
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ __declspec(deprecated("FhServiceReloadConfiguration is deprecated and might not work on all platforms. For more info, see MSDN."))
+ HRESULT
+ WINAPI
+@@ -87,6 +92,7 @@ FhServiceReloadConfiguration(
+     _In_ FH_SERVICE_PIPE_HANDLE Pipe
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ __declspec(deprecated("FhServiceBlockBackup is deprecated and might not work on all platforms. For more info, see MSDN."))
+ HRESULT
+ WINAPI
+@@ -94,6 +100,7 @@ FhServiceBlockBackup(
+     _In_ FH_SERVICE_PIPE_HANDLE Pipe
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ __declspec(deprecated("FhServiceUnblockBackup is deprecated and might not work on all platforms. For more info, see MSDN."))
+ HRESULT
+ WINAPI

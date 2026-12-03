@@ -1,0 +1,28 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/prnasntp.h b/generation/WinSDK/RecompiledIdlHeaders/um/prnasntp.h
+index 27bbc74c..4406aa4a 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/prnasntp.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/prnasntp.h
+@@ -481,12 +481,14 @@ RouterRegisterForPrintAsyncNotifications(
+ 
+ 
+ 
++_Win32_ImportLibrary_("SPOOLSS.dll")
+ HRESULT
+ WINAPI
+ RouterUnregisterForPrintAsyncNotifications(
+     _In_ HANDLE  hNotify
+     );
+ 
++_Win32_ImportLibrary_("SPOOLSS.dll")
+ HRESULT
+ WINAPI
+ RouterCreatePrintAsyncNotificationChannel(
+@@ -498,6 +500,7 @@ RouterCreatePrintAsyncNotificationChannel(
+     _Outptr_ IPrintAsyncNotifyChannel            **ppIAsynchNotification
+     );
+ 
++_Win32_ImportLibrary_("SPOOLSS.dll")
+ HRESULT
+ WINAPI
+ RouterGetPrintClassObject(

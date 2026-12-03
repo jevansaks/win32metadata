@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Ole2.h b/generation/WinSDK/RecompiledIdlHeaders/um/Ole2.h
+index e899e193..a148e498 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/Ole2.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/Ole2.h
 @@ -1,3 +1,4 @@
@@ -7,9 +8,21 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Ole2.h b/generation/WinSD
  #include <winapifamily.h>
  
  
-@@ -102,132 +103,159 @@ WINOLEAPI ReadFmtUserTypeStg (IN LPSTORAGE pstg, OUT CLIPFORMAT FAR* pcf, _Outpt
+@@ -94,140 +95,178 @@ WINOLEAPI CreateDataAdviseHolder(_Outptr_ LPDATAADVISEHOLDER FAR* ppDAHolder);
  
+ WINOLEAPI_(DWORD) OleBuildVersion( VOID );
+ 
++_Win32_SupportedOS_Windows2000_
+ _Check_return_ WINOLEAPI WriteFmtUserTypeStg (IN LPSTORAGE pstg, IN CLIPFORMAT cf, _In_z_ LPOLESTR lpszUserType);
++_Win32_SupportedOS_Windows2000_
+ WINOLEAPI ReadFmtUserTypeStg (IN LPSTORAGE pstg, OUT CLIPFORMAT FAR* pcf, _Outptr_opt_result_z_ LPOLESTR FAR* lplpszUserType);
+ 
+ 
+ /* init/term */
+ 
++_Win32_SupportedOS_Windows2000_
  _Check_return_ WINOLEAPI OleInitialize(IN LPVOID pvReserved);
++_Win32_SupportedOS_Windows2000_
  WINOLEAPI_(void) OleUninitialize(void);
 +_Win32_SupportedOS_Windows2000_
  
@@ -25,10 +38,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Ole2.h b/generation/WinSD
  /* Object creation APIs */
  
 -WINOLEAPI  OleCreate(IN REFCLSID rclsid, IN REFIID riid, IN DWORD renderopt,
++_Win32_SupportedOS_Windows2000_
 +WINOLEAPI  OleCreate(IN REFCLSID rclsid, IN REFIID riid, _Win32_AssociatedEnum_(OLERENDER) IN DWORD renderopt,
                  IN LPFORMATETC pFormatEtc, IN LPOLECLIENTSITE pClientSite,
                  IN LPSTORAGE pStg, OUT LPVOID FAR* ppvObj);
  
++_Win32_SupportedOS_Windows2000_
  _Check_return_
  WINOLEAPI  OleCreateEx(IN REFCLSID rclsid, IN REFIID riid, IN DWORD dwFlags,
 -                IN DWORD renderopt, IN ULONG cFormats, IN DWORD* rgAdvf,
@@ -105,6 +120,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Ole2.h b/generation/WinSD
              OUT DWORD FAR* rgdwConnection, IN LPOLECLIENTSITE pClientSite,
              IN LPSTORAGE pStg, OUT LPVOID FAR* ppvObj);
  
++_Win32_SupportedOS_Windows2000_
  WINOLEAPI  OleCreateFromFile(IN REFCLSID rclsid, IN LPCOLESTR lpszFileName, IN REFIID riid,
 -            IN DWORD renderopt, IN LPFORMATETC lpFormatEtc,
 +            _Win32_AssociatedEnum_(OLERENDER) IN DWORD renderopt, IN LPFORMATETC lpFormatEtc,
@@ -127,10 +143,13 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Ole2.h b/generation/WinSD
  WINOLEAPI  OleSave(_In_ LPPERSISTSTORAGE pPS, _In_ LPSTORAGE pStg, _In_ BOOL fSameAsLoad);
  
 -WINOLEAPI  OleLoadFromStream( IN LPSTREAM pStm, IN REFIID iidInterface, OUT LPVOID FAR* ppvObj);
++_Win32_SupportedOS_Windows2000_
 +WINOLEAPI  OleLoadFromStream( IN LPSTREAM pStm, IN REFIID iidInterface, _COM_Outptr_ LPVOID FAR* ppvObj);
++_Win32_SupportedOS_Windows2000_
  WINOLEAPI  OleSaveToStream( IN LPPERSISTSTREAM pPStm, IN LPSTREAM pStm );
  
  
++_Win32_SupportedOS_Windows2000_
  WINOLEAPI  OleSetContainedObject(IN LPUNKNOWN pUnknown, IN BOOL fContained);
 +_Win32_SupportedOS_Windows2000_
  WINOLEAPI  OleNoteObjectVisible(IN LPUNKNOWN pUnknown, IN BOOL fVisible);
@@ -142,6 +161,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Ole2.h b/generation/WinSD
  WINOLEAPI  RegisterDragDrop(IN HWND hwnd, IN LPDROPTARGET pDropTarget);
 +_Win32_SupportedOS_Windows2000_
  WINOLEAPI  RevokeDragDrop(IN HWND hwnd);
++_Win32_SupportedOS_Windows2000_
 +_Win32_PreserveResult_
  WINOLEAPI  DoDragDrop(IN LPDATAOBJECT pDataObj, IN LPDROPSOURCE pDropSource,
              IN DWORD dwOKEffects, OUT LPDWORD pdwEffect);
@@ -181,20 +201,25 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Ole2.h b/generation/WinSD
  
  WINOLEAPI              OleTranslateAccelerator (IN LPOLEINPLACEFRAME lpFrame,
                              IN LPOLEINPLACEFRAMEINFO lpFrameInfo, IN LPMSG lpmsg);
-@@ -235,8 +263,8 @@ WINOLEAPI              OleTranslateAccelerator (IN LPOLEINPLACEFRAME lpFrame,
+@@ -235,37 +274,51 @@ WINOLEAPI              OleTranslateAccelerator (IN LPOLEINPLACEFRAME lpFrame,
  
  /* Helper APIs */
  
 -WINOLEAPI_(HANDLE) OleDuplicateData (IN HANDLE hSrc, IN CLIPFORMAT cfFormat,
 -                        IN UINT uiFlags);
++_Win32_SupportedOS_Windows2000_
 +WINOLEAPI_(HANDLE) OleDuplicateData (IN HANDLE hSrc, _Win32_AssociatedEnum_(CLIPBOARD_FORMAT) IN CLIPFORMAT cfFormat,
 +                        _Win32_AssociatedEnum_(GLOBAL_ALLOC_FLAGS) IN UINT uiFlags);
  
  
  
-@@ -245,27 +273,37 @@ WINOLEAPI          OleDraw (IN LPUNKNOWN pUnknown, IN DWORD dwAspect, IN HDC hdc
++_Win32_SupportedOS_Windows2000_
+ WINOLEAPI          OleDraw (IN LPUNKNOWN pUnknown, IN DWORD dwAspect, IN HDC hdcDraw,
+                     IN LPCRECT lprcBounds);
  
++_Win32_SupportedOS_Windows2000_
  _Check_return_ WINOLEAPI          OleRun(IN LPUNKNOWN pUnknown);
++_Win32_SupportedOS_Windows2000_
  WINOLEAPI_(BOOL)   OleIsRunning(IN LPOLEOBJECT pObject);
 +_Win32_SupportedOS_Windows2000_
  WINOLEAPI          OleLockRunning(IN LPUNKNOWN pUnknown, IN BOOL fLock, IN BOOL fLastUnlockCloses);
@@ -233,11 +258,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Ole2.h b/generation/WinSD
  
  WINOLEAPI_(HGLOBAL) OleMetafilePictFromIconAndLabel(IN HICON hIcon, _In_ LPOLESTR lpszLabel,
                                          _In_ LPOLESTR lpszSourceFile, IN UINT iIconIndex);
-@@ -274,14 +312,17 @@ WINOLEAPI_(HGLOBAL) OleMetafilePictFromIconAndLabel(IN HICON hIcon, _In_ LPOLEST
+@@ -274,14 +327,18 @@ WINOLEAPI_(HGLOBAL) OleMetafilePictFromIconAndLabel(IN HICON hIcon, _In_ LPOLEST
  
  /* Registration Database Helper APIs */
  
 -_Check_return_ WINOLEAPI                  OleRegGetUserType (IN REFCLSID clsid, IN DWORD dwFormOfType,
++_Win32_SupportedOS_Windows2000_
 +_Check_return_ WINOLEAPI                  OleRegGetUserType (IN REFCLSID clsid, _Win32_AssociatedEnum_(USERCLASSTYPE) IN DWORD dwFormOfType,
                                          _Outptr_ LPOLESTR FAR* pszUserType);
 +_Win32_SupportedOS_Windows2000_
@@ -252,7 +278,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Ole2.h b/generation/WinSD
  
  WINOLEAPI OleRegEnumVerbs (IN REFCLSID clsid, _Outptr_ LPENUMOLEVERB FAR* ppenum);
  
-@@ -312,6 +353,7 @@ typedef HRESULT(STDAPICALLTYPE *OLESTREAMQUERYCONVERTOLELINKCALLBACK)
+@@ -312,6 +369,7 @@ typedef HRESULT(STDAPICALLTYPE *OLESTREAMQUERYCONVERTOLELINKCALLBACK)
      _In_opt_ LPOLESTR   szUNCName,
      _In_opt_ ULONG      linkUpdatingOption,
      _In_opt_ PVOID      pvContext);
@@ -260,7 +286,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Ole2.h b/generation/WinSD
  
  WINOLEAPI OleConvertOLESTREAMToIStorage
      (IN LPOLESTREAM                lpolestream,
-@@ -325,19 +367,25 @@ WINOLEAPI OleConvertOLESTREAMToIStorage2
+@@ -325,19 +383,25 @@ WINOLEAPI OleConvertOLESTREAMToIStorage2
      _In_opt_ DWORD                      opt,
      _In_opt_ PVOID                      pvCallbackContext,
      _In_opt_ OLESTREAMQUERYCONVERTOLELINKCALLBACK pQueryConvertOLELinkCallback);
@@ -286,7 +312,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Ole2.h b/generation/WinSD
  
  
  WINOLEAPI OleConvertIStorageToOLESTREAMEx
-@@ -349,6 +397,7 @@ WINOLEAPI OleConvertIStorageToOLESTREAMEx
+@@ -349,6 +413,7 @@ WINOLEAPI OleConvertIStorageToOLESTREAMEx
       IN DWORD              dwSize,     //      size in bytes
       IN LPSTGMEDIUM        pmedium,    //      bits
       OUT LPOLESTREAM        polestm);
@@ -294,7 +320,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Ole2.h b/generation/WinSD
  
  WINOLEAPI OleConvertOLESTREAMToIStorageEx
      (IN LPOLESTREAM        polestm,
-@@ -387,3 +436,7 @@ WINOLEAPI OleConvertOLESTREAMToIStorageEx2
+@@ -387,3 +452,7 @@ WINOLEAPI OleConvertOLESTREAMToIStorageEx2
  #pragma warning(pop)
  #endif
  

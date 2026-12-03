@@ -1331,6 +1331,7 @@ NCryptFinalizeKey(
 
 
 
+_Win32_SupportedOS_WindowsVista_
 _Check_return_
 SECURITY_STATUS
 WINAPI
@@ -1346,6 +1347,7 @@ NCryptEncrypt(
 
 
 
+_Win32_SupportedOS_WindowsVista_
 _Check_return_
 SECURITY_STATUS
 WINAPI
@@ -1487,6 +1489,7 @@ NCryptImportKey(
 
 
 
+_Win32_SupportedOS_WindowsVista_
 _Check_return_
 SECURITY_STATUS
 WINAPI
@@ -1502,6 +1505,7 @@ NCryptExportKey(
 
 
 
+_Win32_SupportedOS_WindowsVista_
 _Check_return_
 SECURITY_STATUS
 WINAPI
@@ -1517,6 +1521,7 @@ NCryptSignHash(
 
 
 
+_Win32_SupportedOS_WindowsVista_
 _Check_return_
 SECURITY_STATUS
 WINAPI
@@ -1531,6 +1536,7 @@ NCryptVerifySignature(
 
 
 
+_Win32_SupportedOS_WindowsVista_
 SECURITY_STATUS
 WINAPI
 NCryptDeleteKey(
@@ -1597,6 +1603,7 @@ NCryptSecretAgreement(
 
 
 
+_Win32_SupportedOS_WindowsVista_
 _Check_return_
 SECURITY_STATUS
 WINAPI

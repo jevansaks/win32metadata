@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h
+index d8f1341b..31f31fdb 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h
 @@ -1,3 +1,4 @@
@@ -7,15 +8,16 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  /********************************************************************************
  *                                                                               *
  * memoryapi.h -- ApiSet Contract for api-ms-win-core-memory-l1-1-0              *
-@@ -48,6 +49,7 @@ extern "C" {
+@@ -48,6 +49,8 @@ extern "C" {
  #pragma region Desktop Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_SetLastError_
  WINBASEAPI
  _Ret_maybenull_
  _Post_writable_byte_size_(dwSize)
-@@ -56,10 +58,11 @@ WINAPI
+@@ -56,10 +59,12 @@ WINAPI
  VirtualAlloc(
      _In_opt_ LPVOID lpAddress,
      _In_ SIZE_T dwSize,
@@ -25,11 +27,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
 +    _Win32_AssociatedEnum_(PAGE_PROTECTION_FLAGS) _In_ DWORD flProtect
      );
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_SetLastError_
  WINBASEAPI
  _Success_(return != FALSE)
  BOOL
-@@ -67,8 +70,8 @@ WINAPI
+@@ -67,8 +72,8 @@ WINAPI
  VirtualProtect(
      _In_ LPVOID lpAddress,
      _In_ SIZE_T dwSize,
@@ -40,7 +43,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
      );
  
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */
-@@ -76,6 +79,8 @@ VirtualProtect(
+@@ -76,6 +81,8 @@ VirtualProtect(
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -49,7 +52,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  _When_(((dwFreeType&(MEM_RELEASE|MEM_DECOMMIT)))==(MEM_RELEASE|MEM_DECOMMIT),
      __drv_reportError("Passing both MEM_RELEASE and MEM_DECOMMIT to VirtualFree is not allowed. This results in the failure of this call"))
-@@ -92,9 +97,10 @@ WINAPI
+@@ -92,9 +99,11 @@ WINAPI
  VirtualFree(
      _Pre_notnull_ _When_(dwFreeType == MEM_DECOMMIT,_Post_invalid_) _When_(dwFreeType == MEM_RELEASE,_Post_ptr_invalid_) LPVOID lpAddress,
      _In_ SIZE_T dwSize,
@@ -57,11 +60,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
 +    _Win32_AssociatedEnum_(VIRTUAL_FREE_TYPE) _In_ DWORD dwFreeType
      );
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_SetLastError_
  WINBASEAPI
  SIZE_T
  WINAPI
-@@ -103,6 +109,8 @@ VirtualQuery(
+@@ -103,6 +112,8 @@ VirtualQuery(
      _Out_writes_bytes_to_(dwLength,return) PMEMORY_BASIC_INFORMATION lpBuffer,
      _In_ SIZE_T dwLength
      );
@@ -70,7 +74,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -113,10 +121,11 @@ VirtualAllocEx(
+@@ -113,10 +124,12 @@ VirtualAllocEx(
      _In_ HANDLE hProcess,
      _In_opt_ LPVOID lpAddress,
      _In_ SIZE_T dwSize,
@@ -80,11 +84,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
 +    _Win32_AssociatedEnum_(PAGE_PROTECTION_FLAGS) _In_ DWORD flProtect
      );
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_SetLastError_
  WINBASEAPI
  _Success_(return != FALSE)
  BOOL
-@@ -125,8 +134,8 @@ VirtualProtectEx(
+@@ -125,8 +138,8 @@ VirtualProtectEx(
      _In_ HANDLE hProcess,
      _In_ LPVOID lpAddress,
      _In_ SIZE_T dwSize,
@@ -95,7 +100,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
      );
  
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */
-@@ -134,6 +143,8 @@ VirtualProtectEx(
+@@ -134,6 +147,8 @@ VirtualProtectEx(
  
  #pragma region Desktop Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -104,7 +109,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  SIZE_T
-@@ -144,6 +155,8 @@ VirtualQueryEx(
+@@ -144,6 +159,8 @@ VirtualQueryEx(
      _Out_writes_bytes_to_(dwLength,return) PMEMORY_BASIC_INFORMATION lpBuffer,
      _In_ SIZE_T dwLength
      );
@@ -113,7 +118,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -156,6 +169,8 @@ ReadProcessMemory(
+@@ -156,6 +173,8 @@ ReadProcessMemory(
      _In_ SIZE_T nSize,
      _Out_opt_ SIZE_T* lpNumberOfBytesRead
      );
@@ -122,7 +127,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -168,6 +183,8 @@ WriteProcessMemory(
+@@ -168,6 +187,8 @@ WriteProcessMemory(
      _In_ SIZE_T nSize,
      _Out_opt_ SIZE_T* lpNumberOfBytesWritten
      );
@@ -131,7 +136,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -176,7 +193,7 @@ WINAPI
+@@ -176,7 +197,7 @@ WINAPI
  CreateFileMappingW(
      _In_ HANDLE hFile,
      _In_opt_ LPSECURITY_ATTRIBUTES lpFileMappingAttributes,
@@ -140,7 +145,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
      _In_ DWORD dwMaximumSizeHigh,
      _In_ DWORD dwMaximumSizeLow,
      _In_opt_ LPCWSTR lpName
-@@ -185,6 +202,8 @@ CreateFileMappingW(
+@@ -185,6 +206,8 @@ CreateFileMappingW(
  #ifdef UNICODE
  #define CreateFileMapping  CreateFileMappingW
  #endif
@@ -149,7 +154,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -199,6 +218,8 @@ OpenFileMappingW(
+@@ -199,6 +222,8 @@ OpenFileMappingW(
  #ifdef UNICODE
  #define OpenFileMapping  OpenFileMappingW
  #endif
@@ -158,7 +163,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Ret_maybenull_  __out_data_source(FILE)
-@@ -206,11 +227,13 @@ LPVOID
+@@ -206,11 +231,13 @@ LPVOID
  WINAPI
  MapViewOfFile(
      _In_ HANDLE hFileMappingObject,
@@ -173,7 +178,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Ret_maybenull_  __out_data_source(FILE)
-@@ -218,7 +241,7 @@ LPVOID
+@@ -218,7 +245,7 @@ LPVOID
  WINAPI
  MapViewOfFileEx(
      _In_ HANDLE hFileMappingObject,
@@ -182,15 +187,16 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
      _In_ DWORD dwFileOffsetHigh,
      _In_ DWORD dwFileOffsetLow,
      _In_ SIZE_T dwNumberOfBytesToMap,
-@@ -231,6 +254,7 @@ MapViewOfFileEx(
+@@ -231,6 +258,8 @@ MapViewOfFileEx(
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_SetLastError_
  _When_(((dwFreeType&(MEM_RELEASE|MEM_DECOMMIT)))==(MEM_RELEASE|MEM_DECOMMIT),
      __drv_reportError("Passing both MEM_RELEASE and MEM_DECOMMIT to VirtualFree is not allowed. This results in the failure of this call"))
  
-@@ -250,7 +274,7 @@ VirtualFreeEx(
+@@ -250,7 +279,7 @@ VirtualFreeEx(
      _In_ HANDLE hProcess,
      _Pre_notnull_ _When_(dwFreeType == MEM_DECOMMIT,_Post_invalid_) _When_(dwFreeType == MEM_RELEASE,_Post_ptr_invalid_) LPVOID lpAddress,
      _In_ SIZE_T dwSize,
@@ -199,7 +205,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
      );
  
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */
-@@ -258,6 +282,8 @@ VirtualFreeEx(
+@@ -258,6 +287,8 @@ VirtualFreeEx(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -208,7 +214,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  BOOL
-@@ -272,6 +298,8 @@ FlushViewOfFile(
+@@ -272,6 +303,8 @@ FlushViewOfFile(
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -217,7 +223,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  BOOL
-@@ -285,6 +313,7 @@ UnmapViewOfFile(
+@@ -285,6 +318,7 @@ UnmapViewOfFile(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -225,7 +231,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  SIZE_T
-@@ -292,6 +321,8 @@ WINAPI
+@@ -292,6 +326,8 @@ WINAPI
  GetLargePageMinimum(
      VOID
      );
@@ -234,7 +240,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  BOOL
-@@ -301,6 +332,7 @@ GetProcessWorkingSetSize(
+@@ -301,6 +337,7 @@ GetProcessWorkingSetSize(
      _Out_ PSIZE_T lpMinimumWorkingSetSize,
      _Out_ PSIZE_T lpMaximumWorkingSetSize
      );
@@ -242,7 +248,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -312,6 +344,8 @@ GetProcessWorkingSetSizeEx(
+@@ -312,6 +349,8 @@ GetProcessWorkingSetSizeEx(
      _Out_ PSIZE_T lpMaximumWorkingSetSize,
      _Out_ PDWORD Flags
      );
@@ -251,7 +257,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  BOOL
-@@ -321,6 +355,8 @@ SetProcessWorkingSetSize(
+@@ -321,6 +360,8 @@ SetProcessWorkingSetSize(
      _In_ SIZE_T dwMinimumWorkingSetSize,
      _In_ SIZE_T dwMaximumWorkingSetSize
      );
@@ -260,7 +266,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  BOOL
-@@ -329,7 +365,7 @@ SetProcessWorkingSetSizeEx(
+@@ -329,7 +370,7 @@ SetProcessWorkingSetSizeEx(
      _In_ HANDLE hProcess,
      _In_ SIZE_T dwMinimumWorkingSetSize,
      _In_ SIZE_T dwMaximumWorkingSetSize,
@@ -269,7 +275,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
      );
  
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM) */
-@@ -337,6 +373,8 @@ SetProcessWorkingSetSizeEx(
+@@ -337,6 +378,8 @@ SetProcessWorkingSetSizeEx(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -278,7 +284,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  BOOL
-@@ -345,6 +383,8 @@ VirtualLock(
+@@ -345,6 +388,8 @@ VirtualLock(
      _In_ LPVOID lpAddress,
      _In_ SIZE_T dwSize
      );
@@ -287,7 +293,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  BOOL
-@@ -359,6 +399,7 @@ VirtualUnlock(
+@@ -359,6 +404,7 @@ VirtualUnlock(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -295,7 +301,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Success_(return == 0)
-@@ -372,6 +413,7 @@ GetWriteWatch(
+@@ -372,6 +418,7 @@ GetWriteWatch(
      _Inout_opt_ ULONG_PTR* lpdwCount,
      _Out_opt_ LPDWORD lpdwGranularity
      );
@@ -303,7 +309,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  UINT
-@@ -393,6 +435,8 @@ typedef enum _MEMORY_RESOURCE_NOTIFICATION_TYPE {
+@@ -393,6 +440,8 @@ typedef enum _MEMORY_RESOURCE_NOTIFICATION_TYPE {
      LowMemoryResourceNotification,
      HighMemoryResourceNotification
  } MEMORY_RESOURCE_NOTIFICATION_TYPE;
@@ -312,7 +318,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -401,6 +445,8 @@ WINAPI
+@@ -401,6 +450,8 @@ WINAPI
  CreateMemoryResourceNotification(
      _In_ MEMORY_RESOURCE_NOTIFICATION_TYPE NotificationType
      );
@@ -321,7 +327,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -426,6 +472,8 @@ QueryMemoryResourceNotification(
+@@ -426,6 +477,8 @@ QueryMemoryResourceNotification(
  #define FILE_CACHE_MAX_HARD_DISABLE     0x00000002
  #define FILE_CACHE_MIN_HARD_ENABLE      0x00000004
  #define FILE_CACHE_MIN_HARD_DISABLE     0x00000008
@@ -330,7 +336,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -436,6 +484,8 @@ GetSystemFileCacheSize(
+@@ -436,6 +489,8 @@ GetSystemFileCacheSize(
      _Out_ PSIZE_T lpMaximumFileCacheSize,
      _Out_ PDWORD lpFlags
      );
@@ -339,7 +345,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  BOOL
-@@ -455,6 +505,8 @@ SetSystemFileCacheSize(
+@@ -455,6 +510,8 @@ SetSystemFileCacheSize(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_VISTA)
@@ -348,7 +354,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -463,7 +515,7 @@ WINAPI
+@@ -463,7 +520,7 @@ WINAPI
  CreateFileMappingNumaW(
      _In_ HANDLE hFile,
      _In_opt_ LPSECURITY_ATTRIBUTES lpFileMappingAttributes,
@@ -357,7 +363,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
      _In_ DWORD dwMaximumSizeHigh,
      _In_ DWORD dwMaximumSizeLow,
      _In_opt_ LPCWSTR lpName,
-@@ -482,6 +534,8 @@ typedef struct _WIN32_MEMORY_RANGE_ENTRY {
+@@ -482,6 +539,8 @@ typedef struct _WIN32_MEMORY_RANGE_ENTRY {
      PVOID VirtualAddress;
      SIZE_T NumberOfBytes;
  } WIN32_MEMORY_RANGE_ENTRY, *PWIN32_MEMORY_RANGE_ENTRY;
@@ -366,7 +372,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  BOOL
-@@ -502,6 +556,8 @@ PrefetchVirtualMemory(
+@@ -502,6 +561,8 @@ PrefetchVirtualMemory(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WIN8)
@@ -375,7 +381,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -510,10 +566,12 @@ WINAPI
+@@ -510,10 +571,12 @@ WINAPI
  CreateFileMappingFromApp(
      _In_ HANDLE hFile,
      _In_opt_ PSECURITY_ATTRIBUTES SecurityAttributes,
@@ -389,7 +395,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Ret_maybenull_  __out_data_source(FILE)
-@@ -521,10 +579,12 @@ PVOID
+@@ -521,10 +584,12 @@ PVOID
  WINAPI
  MapViewOfFileFromApp(
      _In_ HANDLE hFileMappingObject,
@@ -403,7 +409,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  BOOL
-@@ -543,6 +603,8 @@ UnmapViewOfFileEx(
+@@ -543,6 +608,8 @@ UnmapViewOfFileEx(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WINXP)
@@ -412,7 +418,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -553,6 +615,8 @@ AllocateUserPhysicalPages(
+@@ -553,6 +620,8 @@ AllocateUserPhysicalPages(
      _Inout_ PULONG_PTR NumberOfPages,
      _Out_writes_to_(*NumberOfPages,*NumberOfPages) PULONG_PTR PageArray
      );
@@ -421,7 +427,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -563,6 +627,8 @@ FreeUserPhysicalPages(
+@@ -563,6 +632,8 @@ FreeUserPhysicalPages(
      _Inout_ PULONG_PTR NumberOfPages,
      _In_reads_(*NumberOfPages) PULONG_PTR PageArray
      );
@@ -430,7 +436,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -577,6 +643,8 @@ MapUserPhysicalPages(
+@@ -577,6 +648,8 @@ MapUserPhysicalPages(
  #endif // (_WIN32_WINNT >= _WIN32_WINNT_WINXP)
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_VISTA)
@@ -439,7 +445,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -588,6 +656,8 @@ AllocateUserPhysicalPagesNuma(
+@@ -588,6 +661,8 @@ AllocateUserPhysicalPagesNuma(
      _Out_writes_to_(*NumberOfPages,*NumberOfPages) PULONG_PTR PageArray,
      _In_ DWORD nndPreferred
      );
@@ -448,7 +454,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Post_writable_byte_size_(dwSize)
-@@ -597,7 +667,7 @@ VirtualAllocExNuma(
+@@ -597,7 +672,7 @@ VirtualAllocExNuma(
      _In_ HANDLE hProcess,
      _In_opt_ LPVOID lpAddress,
      _In_ SIZE_T dwSize,
@@ -457,7 +463,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
      _In_ DWORD flProtect,
      _In_ DWORD nndPreferred
      );
-@@ -607,6 +677,8 @@ VirtualAllocExNuma(
+@@ -607,6 +682,8 @@ VirtualAllocExNuma(
  #if (_WIN32_WINNT >= _WIN32_WINNT_WIN8)
  
  #define MEHC_PATROL_SCRUBBER_PRESENT  0x1
@@ -466,7 +472,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -625,6 +697,7 @@ BAD_MEMORY_CALLBACK_ROUTINE(
+@@ -625,6 +702,7 @@ BAD_MEMORY_CALLBACK_ROUTINE(
      );
  
  typedef BAD_MEMORY_CALLBACK_ROUTINE *PBAD_MEMORY_CALLBACK_ROUTINE;
@@ -474,7 +480,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Success_(return != NULL)
-@@ -633,6 +706,8 @@ WINAPI
+@@ -633,6 +711,8 @@ WINAPI
  RegisterBadMemoryNotification(
      _In_ PBAD_MEMORY_CALLBACK_ROUTINE Callback
      );
@@ -483,7 +489,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -666,6 +741,7 @@ typedef enum OFFER_PRIORITY {
+@@ -666,6 +746,7 @@ typedef enum OFFER_PRIORITY {
      VmOfferPriorityBelowNormal,
      VmOfferPriorityNormal
  } OFFER_PRIORITY;
@@ -491,7 +497,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  DWORD
  WINAPI
-@@ -674,6 +750,7 @@ OfferVirtualMemory(
+@@ -674,6 +755,7 @@ OfferVirtualMemory(
      _In_ SIZE_T Size,
      _In_ OFFER_PRIORITY Priority
      );
@@ -499,7 +505,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  DWORD
  WINAPI
-@@ -681,6 +758,7 @@ ReclaimVirtualMemory(
+@@ -681,6 +763,7 @@ ReclaimVirtualMemory(
      _In_reads_(Size) void const* VirtualAddress,
      _In_ SIZE_T Size
      );
@@ -507,7 +513,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  DWORD
  WINAPI
-@@ -694,6 +772,8 @@ DiscardVirtualMemory(
+@@ -694,6 +777,8 @@ DiscardVirtualMemory(
  #endif /* (_WIN32_WINNT >= _WIN32_WINNT_WINBLUE) */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WIN10)
@@ -516,7 +522,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  BOOL
-@@ -718,6 +798,8 @@ SetProcessValidCallTargetsForMappedView(
+@@ -718,6 +803,8 @@ SetProcessValidCallTargetsForMappedView(
      _In_ HANDLE Section,
      _In_ ULONG64 ExpectedFileOffset
      );
@@ -525,7 +531,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -727,9 +809,11 @@ WINAPI
+@@ -727,9 +814,11 @@ WINAPI
  VirtualAllocFromApp(
      _In_opt_ PVOID BaseAddress,
      _In_ SIZE_T Size,
@@ -538,7 +544,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -741,6 +825,8 @@ VirtualProtectFromApp(
+@@ -741,6 +830,8 @@ VirtualProtectFromApp(
      _In_ ULONG NewProtection,
      _Out_ PULONG OldProtection
      );
@@ -547,7 +553,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -771,7 +857,7 @@ WINAPI
+@@ -771,7 +862,7 @@ WINAPI
  CreateFileMappingW(
      _In_     HANDLE hFile,
      _In_opt_ LPSECURITY_ATTRIBUTES lpFileMappingAttributes,
@@ -556,7 +562,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
      _In_     DWORD dwMaximumSizeHigh,
      _In_     DWORD dwMaximumSizeLow,
      _In_opt_ LPCWSTR lpName
-@@ -790,7 +876,7 @@ LPVOID
+@@ -790,7 +881,7 @@ LPVOID
  WINAPI
  MapViewOfFile(
      _In_ HANDLE hFileMappingObject,
@@ -565,7 +571,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
      _In_ DWORD dwFileOffsetHigh,
      _In_ DWORD dwFileOffsetLow,
      _In_ SIZE_T dwNumberOfBytesToMap
-@@ -813,8 +899,8 @@ WINAPI
+@@ -813,8 +904,8 @@ WINAPI
  VirtualAlloc(
      _In_opt_ LPVOID lpAddress,
      _In_     SIZE_T dwSize,
@@ -576,7 +582,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
      )
  {
      return VirtualAllocFromApp (lpAddress, dwSize, flAllocationType, flProtect);
-@@ -827,8 +913,8 @@ WINAPI
+@@ -827,8 +918,8 @@ WINAPI
  VirtualProtect(
      _In_  LPVOID lpAddress,
      _In_  SIZE_T dwSize,
@@ -587,7 +593,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
      )
  {
      return VirtualProtectFromApp (lpAddress, dwSize, flNewProtect, lpflOldProtect);
-@@ -894,6 +980,8 @@ typedef struct WIN32_MEMORY_REGION_INFORMATION {
+@@ -894,6 +985,8 @@ typedef struct WIN32_MEMORY_REGION_INFORMATION {
  #if _MSC_VER >= 1200
  #pragma warning(pop)
  #endif
@@ -596,7 +602,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -911,6 +999,8 @@ QueryVirtualMemoryInformation(
+@@ -911,6 +1004,8 @@ QueryVirtualMemoryInformation(
  #endif // (NTDDI_VERSION >= NTDDI_WIN10_RS1)
  
  #if (NTDDI_VERSION >= NTDDI_WIN10_RS2)
@@ -605,7 +611,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Ret_maybenull_  __out_data_source(FILE)
-@@ -961,6 +1051,8 @@ MapViewOfFile2(
+@@ -961,6 +1056,8 @@ MapViewOfFile2(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -614,7 +620,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  BOOL
-@@ -987,6 +1079,8 @@ VirtualUnlockEx(
+@@ -987,6 +1084,8 @@ VirtualUnlockEx(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -623,7 +629,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -997,11 +1091,13 @@ VirtualAlloc2(
+@@ -997,11 +1096,13 @@ VirtualAlloc2(
      _In_opt_ HANDLE Process,
      _In_opt_ PVOID BaseAddress,
      _In_ SIZE_T Size,
@@ -638,7 +644,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Ret_maybenull_  __out_data_source(FILE)
-@@ -1013,7 +1109,7 @@ MapViewOfFile3(
+@@ -1013,7 +1114,7 @@ MapViewOfFile3(
      _In_opt_ PVOID BaseAddress,
      _In_ ULONG64 Offset,
      _In_ SIZE_T ViewSize,
@@ -647,7 +653,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
      _In_ ULONG PageProtection,
      _Inout_updates_opt_(ParameterCount) MEM_EXTENDED_PARAMETER* ExtendedParameters,
      _In_ ULONG ParameterCount
-@@ -1024,6 +1120,8 @@ MapViewOfFile3(
+@@ -1024,6 +1125,8 @@ MapViewOfFile3(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -656,7 +662,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -1034,11 +1132,13 @@ VirtualAlloc2FromApp(
+@@ -1034,11 +1137,13 @@ VirtualAlloc2FromApp(
      _In_opt_ HANDLE Process,
      _In_opt_ PVOID BaseAddress,
      _In_ SIZE_T Size,
@@ -671,7 +677,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Ret_maybenull_  __out_data_source(FILE)
-@@ -1050,7 +1150,7 @@ MapViewOfFile3FromApp(
+@@ -1050,7 +1155,7 @@ MapViewOfFile3FromApp(
      _In_opt_ PVOID BaseAddress,
      _In_ ULONG64 Offset,
      _In_ SIZE_T ViewSize,
@@ -680,7 +686,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
      _In_ ULONG PageProtection,
      _Inout_updates_opt_(ParameterCount) MEM_EXTENDED_PARAMETER* ExtendedParameters,
      _In_ ULONG ParameterCount
-@@ -1065,6 +1165,7 @@ MapViewOfFile3FromApp(
+@@ -1065,6 +1170,7 @@ MapViewOfFile3FromApp(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -688,7 +694,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -1074,7 +1175,7 @@ CreateFileMapping2(
+@@ -1074,7 +1180,7 @@ CreateFileMapping2(
      _In_ HANDLE File,
      _In_opt_ SECURITY_ATTRIBUTES* SecurityAttributes,
      _In_ ULONG DesiredAccess,
@@ -697,7 +703,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/memoryapi.h b/generation/
      _In_ ULONG AllocationAttributes,
      _In_ ULONG64 MaximumSize,
      _In_opt_ PCWSTR Name,
-@@ -1264,3 +1365,8 @@ GetNumaNodeMemoryWriteBandwidth(
+@@ -1264,3 +1370,8 @@ GetNumaNodeMemoryWriteBandwidth(
  #endif
  
  #endif // _MEMORYAPI_H_

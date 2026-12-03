@@ -51,6 +51,7 @@ GetStdHandle(
     _In_ DWORD nStdHandle
     );
 
+_Win32_SetLastError_
 WINBASEAPI
 BOOL
 WINAPI
@@ -234,6 +235,7 @@ ExpandEnvironmentStringsW(
 #define ExpandEnvironmentStrings  ExpandEnvironmentStringsA
 #endif // !UNICODE
 
+_Win32_SetLastError_
 WINBASEAPI
 BOOL
 WINAPI
@@ -241,6 +243,7 @@ SetCurrentDirectoryA(
     _In_ LPCSTR lpPathName
     );
 
+_Win32_SetLastError_
 WINBASEAPI
 BOOL
 WINAPI
@@ -254,6 +257,7 @@ SetCurrentDirectoryW(
 #define SetCurrentDirectory  SetCurrentDirectoryA
 #endif // !UNICODE
 
+_Win32_SetLastError_
 WINBASEAPI
 _Success_(return != 0 && return < nBufferLength)
 DWORD
@@ -263,6 +267,7 @@ GetCurrentDirectoryA(
     _Out_writes_to_opt_(nBufferLength,return + 1) LPSTR lpBuffer
     );
 
+_Win32_SetLastError_
 WINBASEAPI
 _Success_(return != 0 && return < nBufferLength)
 DWORD

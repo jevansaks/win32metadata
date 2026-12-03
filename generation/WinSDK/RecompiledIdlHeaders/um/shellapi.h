@@ -102,6 +102,7 @@ _Win32_SupportedOS_WindowsXP_
 
 SHSTDAPI_(HINSTANCE) ShellExecuteA(_In_opt_ HWND hwnd, _In_opt_ LPCSTR lpOperation, _In_ LPCSTR lpFile, _In_opt_ LPCSTR lpParameters,
     _In_opt_ LPCSTR lpDirectory, _In_ INT nShowCmd);
+_Win32_SupportedOS_WindowsXP_
 SHSTDAPI_(HINSTANCE) ShellExecuteW(_In_opt_ HWND hwnd, _In_opt_ LPCWSTR lpOperation, _In_ LPCWSTR lpFile, _In_opt_ LPCWSTR lpParameters,
     _In_opt_ LPCWSTR lpDirectory, _In_ INT nShowCmd);
 #ifdef UNICODE
@@ -1056,6 +1057,7 @@ SHSTDAPI SHQueryUserNotificationState(_Out_ QUERY_USER_NOTIFICATION_STATE *pquns
 
 #if (NTDDI_VERSION >= NTDDI_WIN7)
 // This api retrieves an IPropertyStore that stores the window's properties.
+_Win32_SupportedOS_Windows7_
 SHSTDAPI SHGetPropertyStoreForWindow(_In_ HWND hwnd, _In_ REFIID riid, _COM_Outptr_ void** ppv);
 #endif
 
@@ -1234,7 +1236,9 @@ typedef struct _NOTIFYICONIDENTIFIER {
 } NOTIFYICONIDENTIFIER, *PNOTIFYICONIDENTIFIER;
 
 
+_Win32_SupportedOS_WindowsXP_
 SHSTDAPI_(BOOL) Shell_NotifyIconA(_Win32_AssociatedEnum_(NOTIFY_ICON_MESSAGE) DWORD dwMessage, _In_ PNOTIFYICONDATAA lpData);
+_Win32_SupportedOS_WindowsXP_
 SHSTDAPI_(BOOL) Shell_NotifyIconW(_Win32_AssociatedEnum_(NOTIFY_ICON_MESSAGE) DWORD dwMessage, _In_ PNOTIFYICONDATAW lpData);
 #ifdef UNICODE
 #define Shell_NotifyIcon  Shell_NotifyIconW
@@ -1322,8 +1326,10 @@ typedef SHFILEINFOA SHFILEINFO;
 #define SHGFI_OVERLAYINDEX      0x000000040     // Get the index of the overlay
                                                 // in the upper 8 bits of the iIcon
 
+_Win32_SupportedOS_WindowsXP_
 SHSTDAPI_(DWORD_PTR) SHGetFileInfoA(_In_ LPCSTR pszPath, DWORD dwFileAttributes, _Inout_updates_bytes_opt_(cbFileInfo) SHFILEINFOA *psfi,
     UINT cbFileInfo, UINT uFlags);
+_Win32_SupportedOS_WindowsXP_
 SHSTDAPI_(DWORD_PTR) SHGetFileInfoW(_In_ LPCWSTR pszPath, DWORD dwFileAttributes, _Inout_updates_bytes_opt_(cbFileInfo) SHFILEINFOW *psfi,
     UINT cbFileInfo, UINT uFlags);
 #ifdef UNICODE
@@ -1457,6 +1463,7 @@ typedef enum SHSTOCKICONID
 
 #define SIID_INVALID ((SHSTOCKICONID)-1)
 
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHGetStockIconInfo(SHSTOCKICONID siid, _Win32_AssociatedEnum_(SHGSI_FLAGS) UINT uFlags, _Inout_ SHSTOCKICONINFO *psii);
 
 #endif // (NTDDI_VERSION >= NTDDI_VISTA)
@@ -1651,6 +1658,8 @@ LWSTDAPIV_(int) ShellMessageBoxA(
     _In_ LPCSTR lpcText,
     _In_opt_ LPCSTR lpcTitle,
     _Win32_AssociatedEnum_(MESSAGEBOX_STYLE) _In_ UINT fuStyle, ...);
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 LWSTDAPIV_(int) ShellMessageBoxW(
     _In_opt_ HINSTANCE hAppInst,
     _In_opt_ HWND hWnd,
@@ -1712,6 +1721,7 @@ STDAPI_(BOOL)   SHTestTokenMembership(_In_opt_ HANDLE hToken, ULONG ulRID);
 #if         _WIN32_IE >= 0x0600
 
 #if (NTDDI_VERSION >= NTDDI_WINXP)
+_Win32_SupportedOS_WindowsXP_
 SHSTDAPI SHGetImageList(_In_ int iImageList, _In_ REFIID riid, _COM_Outptr_ void **ppvObj);
 #endif // (NTDDI_VERSION >= NTDDI_WINXP)
 

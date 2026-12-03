@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/LMShare.h b/generation/WinSDK/RecompiledIdlHeaders/um/LMShare.h
+index 231175f9..4e4e92d5 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/LMShare.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/LMShare.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/LMShare.h b/generation/Wi
  /*++ BUILD Version: 0001    // Increment this if a change has global effects
  
  Copyright (c) 1990-1999  Microsoft Corporation
-@@ -46,6 +47,7 @@
+@@ -46,6 +47,7 @@ extern "C" {
  #endif
  
  #include <lmcons.h>
@@ -15,7 +16,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/LMShare.h b/generation/Wi
  
  //
  // Function Prototypes - Share
-@@ -62,6 +64,7 @@
+@@ -62,6 +64,7 @@ NetShareAdd(
      LPBYTE buf,
      _Out_opt_ LPDWORD parm_err
      );
@@ -23,7 +24,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/LMShare.h b/generation/Wi
  
  _Check_return_
  _Success_( return == 0 || return == ERROR_MORE_DATA )
-@@ -98,6 +101,7 @@
+@@ -98,6 +101,7 @@ NetShareEnumSticky(
      _Out_ LPDWORD totalentries,
      _Inout_opt_ LPDWORD resume_handle
      );
@@ -31,7 +32,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/LMShare.h b/generation/Wi
  
  _Check_return_
  _Success_( return == 0 || return == ERROR_MORE_DATA )
-@@ -115,6 +119,7 @@
+@@ -115,6 +119,7 @@ NetShareGetInfo(
      _When_( level == 1005, _Outptr_result_bytebuffer_(sizeof(SHARE_INFO_1005)) )
      LPBYTE *bufptr
      );
@@ -39,7 +40,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/LMShare.h b/generation/Wi
  
  _Check_return_
  NET_API_STATUS NET_API_FUNCTION
-@@ -133,6 +138,7 @@
+@@ -133,6 +138,7 @@ NetShareSetInfo(
      LPBYTE  buf,
      _Out_opt_ LPDWORD parm_err
      );
@@ -47,7 +48,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/LMShare.h b/generation/Wi
  
  _Check_return_
  NET_API_STATUS NET_API_FUNCTION
-@@ -149,6 +155,7 @@
+@@ -149,6 +155,7 @@ NetShareDelSticky(
      _In_ LMSTR netname,
      _Reserved_ DWORD reserved
      );
@@ -55,7 +56,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/LMShare.h b/generation/Wi
  
  _Check_return_
  NET_API_STATUS NET_API_FUNCTION
-@@ -413,6 +420,7 @@
+@@ -158,6 +165,7 @@ NetShareCheck(
+     _Out_ LPDWORD type
+     );
+ 
++_Win32_SupportedOS_WindowsXP_
+ _Check_return_
+ NET_API_STATUS NET_API_FUNCTION
+ NetShareDelEx(
+@@ -413,6 +421,7 @@ typedef struct _SERVER_ALIAS_INFO_0 {
  
  #ifndef _LMSESSION_
  #define _LMSESSION_
@@ -63,7 +72,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/LMShare.h b/generation/Wi
  
  //
  // Function Prototypes Session
-@@ -436,6 +444,7 @@
+@@ -436,6 +445,7 @@ NetSessionEnum(
      _Out_ LPDWORD totalentries,
      _Inout_opt_ LPDWORD resume_handle
      );
@@ -71,7 +80,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/LMShare.h b/generation/Wi
  
  _Check_return_
  NET_API_STATUS NET_API_FUNCTION
-@@ -444,6 +453,7 @@
+@@ -444,6 +454,7 @@ NetSessionDel(
      _In_opt_ LMSTR UncClientName,
      _In_opt_ LMSTR username
      );
@@ -79,7 +88,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/LMShare.h b/generation/Wi
  
  _Check_return_
  _Success_( return == 0 )
-@@ -528,6 +538,7 @@
+@@ -528,6 +539,7 @@ typedef struct _SESSION_INFO_502 {
  #ifndef _LMCONNECTION_
  
  #define _LMCONNECTION_
@@ -87,7 +96,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/LMShare.h b/generation/Wi
  
  //
  // Function Prototypes - CONNECTION
-@@ -575,6 +586,7 @@
+@@ -575,6 +587,7 @@ typedef struct _CONNECTION_INFO_1 {
  
  #ifndef _LMFILE_
  #define _LMFILE_
@@ -95,7 +104,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/LMShare.h b/generation/Wi
  
  //
  // Function Prototypes - FILE
-@@ -586,6 +598,7 @@
+@@ -586,6 +599,7 @@ NetFileClose(
      _In_opt_ LMSTR servername,
      _In_ DWORD fileid
      );
@@ -103,7 +112,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/LMShare.h b/generation/Wi
  
  _Check_return_
  _Success_( return == 0 || return == ERROR_MORE_DATA )
-@@ -603,6 +616,7 @@
+@@ -603,6 +617,7 @@ NetFileEnum(
      _Out_ LPDWORD totalentries,
      _Inout_opt_ PDWORD_PTR resume_handle
      );
@@ -111,7 +120,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/LMShare.h b/generation/Wi
  
  _Check_return_
  _Success_( return == 0)
-@@ -657,3 +671,19 @@
+@@ -657,3 +672,19 @@ typedef struct _FILE_INFO_3 {
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM) */
  #pragma endregion
  

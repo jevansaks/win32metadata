@@ -22913,6 +22913,7 @@ typedef struct IMAGE_COR20_HEADER
 
 #if (NTDDI_VERSION > NTDDI_WINXP)
 
+_Win32_SupportedOS_WindowsXP_
 NTSYSAPI
 _Success_(return != 0)
 WORD  
@@ -22928,6 +22929,7 @@ RtlCaptureStackBackTrace(
 
 #if (NTDDI_VERSION > NTDDI_WIN2K)
 
+_Win32_SupportedOS_WindowsXP_
 NTSYSAPI
 VOID
 NTAPI
@@ -22988,6 +22990,7 @@ typedef struct _UNWIND_HISTORY_TABLE {
 #pragma region Application or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
+_Win32_SupportedOS_WindowsXP_
 NTSYSAPI
 VOID
 NTAPI
@@ -23042,6 +23045,7 @@ RtlInstallFunctionTableCallback(
 
 #if (NTDDI_VERSION >= NTDDI_WIN8)
 
+_Win32_SupportedOS_Windows8_
 NTSYSAPI
 DWORD   
 NTAPI
@@ -23054,6 +23058,7 @@ RtlAddGrowableFunctionTable(
     _In_ ULONG_PTR RangeEnd
     );
 
+_Win32_SupportedOS_Windows8_
 NTSYSAPI
 VOID
 NTAPI
@@ -23062,6 +23067,7 @@ RtlGrowFunctionTable(
     _In_ DWORD NewEntryCount
     );
 
+_Win32_SupportedOS_Windows8_
 NTSYSAPI
 VOID
 NTAPI
@@ -23202,6 +23208,7 @@ RtlInstallFunctionTableCallback(
 
 #if (NTDDI_VERSION >= NTDDI_WIN8)
 
+_Win32_SupportedOS_Windows8_
 NTSYSAPI
 DWORD   
 NTAPI
@@ -23214,6 +23221,7 @@ RtlAddGrowableFunctionTable(
     _In_ ULONG_PTR RangeEnd
     );
 
+_Win32_SupportedOS_Windows8_
 NTSYSAPI
 VOID
 NTAPI
@@ -23222,6 +23230,7 @@ RtlGrowFunctionTable(
     _In_ DWORD NewEntryCount
     );
 
+_Win32_SupportedOS_Windows8_
 NTSYSAPI
 VOID
 NTAPI
@@ -23350,6 +23359,7 @@ RtlInstallFunctionTableCallback(
 
 #if (NTDDI_VERSION >= NTDDI_WIN8)
 
+_Win32_SupportedOS_Windows8_
 NTSYSAPI
 DWORD   
 NTAPI
@@ -23362,6 +23372,7 @@ RtlAddGrowableFunctionTable(
     _In_ ULONG_PTR RangeEnd
     );
 
+_Win32_SupportedOS_Windows8_
 NTSYSAPI
 VOID
 NTAPI
@@ -23370,6 +23381,7 @@ RtlGrowFunctionTable(
     _In_ DWORD NewEntryCount
     );
 
+_Win32_SupportedOS_Windows8_
 NTSYSAPI
 VOID
 NTAPI
@@ -23657,6 +23669,7 @@ typedef union _SLIST_HEADER {
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsXP_
 NTSYSAPI
 VOID
 NTAPI
@@ -23664,6 +23677,7 @@ RtlInitializeSListHead (
     _Out_ PSLIST_HEADER ListHead
     );
 
+_Win32_SupportedOS_WindowsXP_
 _Must_inspect_result_
 NTSYSAPI
 PSLIST_ENTRY
@@ -23672,6 +23686,7 @@ RtlFirstEntrySList (
     _In_ const SLIST_HEADER *ListHead
     );
 
+_Win32_SupportedOS_WindowsXP_
 NTSYSAPI
 PSLIST_ENTRY
 NTAPI
@@ -23679,6 +23694,7 @@ RtlInterlockedPopEntrySList (
     _Inout_ PSLIST_HEADER ListHead
     );
 
+_Win32_SupportedOS_WindowsXP_
 NTSYSAPI
 PSLIST_ENTRY
 NTAPI
@@ -23697,6 +23713,7 @@ RtlInterlockedPushListSListEx (
     _In_ DWORD Count
     );
 
+_Win32_SupportedOS_WindowsXP_
 NTSYSAPI
 PSLIST_ENTRY
 NTAPI
@@ -23704,6 +23721,7 @@ RtlInterlockedFlushSList (
     _Inout_ PSLIST_HEADER ListHead
     );
 
+_Win32_SupportedOS_WindowsXP_
 NTSYSAPI
 WORD  
 NTAPI
@@ -24352,6 +24370,7 @@ typedef LPOSVERSIONINFOEXA LPOSVERSIONINFOEX;
 
 #if (NTDDI_VERSION >= NTDDI_WIN2K)
 
+_Win32_SupportedOS_Windows2000_
 NTSYSAPI
 ULONGLONG
 NTAPI

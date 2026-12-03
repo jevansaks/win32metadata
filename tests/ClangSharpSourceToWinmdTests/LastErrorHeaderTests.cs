@@ -101,6 +101,49 @@ namespace ClangSharpSourceToWinmdTests
         [DataRow("i686-pc-windows-msvc")]
         [DataRow("x86_64-pc-windows-msvc")]
         [DataRow("aarch64-pc-windows-msvc")]
+        public void NativeMacroAliasAndErrorSetter_PreserveTheirActualImportIdentities(string target)
+        {
+            string headers = Path.Combine(RepositoryRoot(), "generation", "WinSDK", "RecompiledIdlHeaders", "um");
+            string config = File.ReadAllText(Path.Combine(headers, "cfgmgr32.h"));
+            string error = File.ReadAllText(Path.Combine(headers, "errhandlingapi.h"));
+            string alias = Regex.Match(config,
+                @"_Win32_SetLastError_\r?\nDWORD\r?\nWINAPI\r?\nCM_WaitNoPendingInstallEvents\([^;]+\);").Value;
+            string setter = Regex.Match(error,
+                @"_Win32_SetLastError_\r?\n(?:_Win32_SupportedOS_\w+_\r?\n)?WINBASEAPI\r?\nVOID\r?\nWINAPI\r?\nSetLastError\([^;]+\);").Value;
+            Assert.AreNotEqual("", alias);
+            Assert.AreNotEqual("", setter);
+            string source = "#define WINBASEAPI\n#define WINAPI __stdcall\n#define VOID void\n" +
+                "typedef unsigned long DWORD;\n" +
+                "#define CM_WaitNoPendingInstallEvents CMP_WaitNoPendingInstallEvents\n" + alias + "\n" + setter;
+            using var fixture = new Fixture();
+            byte[]? expected = null;
+            foreach (bool native in new[] { false, true })
+            {
+                var result = fixture.Scrape(native ? source : source.Replace("_Win32_SetLastError_", ""),
+                    target, sal: true, extraSettings: native ? "" :
+                        "--with-setlasterror\nCMP_WaitNoPendingInstallEvents\nSetLastError");
+                Assert.AreEqual(0, result.ExitCode, result.Output);
+                string output = fixture.Emit();
+                using var pe = new PEReader(File.OpenRead(output));
+                var reader = pe.GetMetadataReader();
+                var methods = ImportedMethods(reader);
+                Assert.AreEqual(2, methods.Length);
+                foreach (var method in methods)
+                {
+                    string name = reader.GetString(method.Name);
+                    Assert.IsTrue(name == "CMP_WaitNoPendingInstallEvents" || name == "SetLastError");
+                    Assert.AreEqual(name, reader.GetString(method.GetImport().Name));
+                    Assert.IsTrue(method.GetImport().Attributes.HasFlag(MethodImportAttributes.SetLastError));
+                }
+                if (!native) expected = File.ReadAllBytes(output);
+                else CollectionAssert.AreEqual(expected!, File.ReadAllBytes(output));
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
         public void HeaderToWinmd_LegacyHeaderBothAndNeither(string target)
         {
             using var fixture = new Fixture();
@@ -489,6 +532,21 @@ int __stdcall Caller(void) {{ return Example(0, 3); }}
             reader.TypeDefinitions.Select(reader.GetTypeDefinition)
                 .Single(type => reader.GetString(type.Name) == "Apis")
                 .GetMethods().Select(reader.GetMethodDefinition).ToArray();
+
+        internal static string RetainedAvailabilitySettings(string revision, IEnumerable<string> names)
+        {
+            var original = Run("git", "-C", RepositoryRoot(), "show",
+                revision + ":generation/WinSDK/supportedOS.rsp");
+            Assert.AreEqual(0, original.ExitCode, original.Output);
+            var selectors = new HashSet<string>(names, StringComparer.Ordinal);
+            foreach (string name in names.Where(name => name.EndsWith("A", StringComparison.Ordinal) ||
+                name.EndsWith("W", StringComparison.Ordinal)))
+                selectors.Add(name.Substring(0, name.Length - 1));
+            string[] retained = original.Output.Replace("\r\n", "\n").Split('\n')
+                .Where(line => line.IndexOf('=') > 0 && selectors.Contains(line.Substring(0, line.IndexOf('='))))
+                .ToArray();
+            return retained.Length == 0 ? "" : "\n--with-attribute\n" + string.Join("\n", retained);
+        }
 
         internal static string RepositoryRoot()
         {

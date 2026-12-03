@@ -67,6 +67,7 @@ typedef enum {
     COMPRESS_INFORMATION_CLASS_BLOCK_SIZE,
     COMPRESS_INFORMATION_CLASS_LEVEL
 } COMPRESS_INFORMATION_CLASS;
+_Win32_SupportedOS_Windows8_
 _Win32_SetLastError_
 
 // Compression routines
@@ -79,6 +80,8 @@ CreateCompressor (
     _Out_ PCOMPRESSOR_HANDLE CompressorHandle
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows8_
 BOOL
 WINAPI
 SetCompressorInformation (
@@ -127,6 +130,7 @@ WINAPI
 CloseCompressor (
     _In_ COMPRESSOR_HANDLE CompressorHandle
     );
+_Win32_SupportedOS_Windows8_
 _Win32_SetLastError_
 
 // Decompression routines
@@ -139,6 +143,8 @@ CreateDecompressor (
     _Out_ PDECOMPRESSOR_HANDLE DecompressorHandle
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows8_
 BOOL
 WINAPI
 SetDecompressorInformation (

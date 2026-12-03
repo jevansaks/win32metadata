@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h
+index e62d6e9e..6f401a01 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  /********************************************************************************
  *                                                                               *
  * securitybaseapi.h -- ApiSet Contract for api-ms-win-security-base-l1          *
-@@ -29,6 +30,8 @@
+@@ -29,6 +30,8 @@ extern "C" {
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -16,7 +17,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -64,6 +67,8 @@
+@@ -64,6 +67,8 @@ AccessCheckAndAuditAlarmW(
  #ifdef UNICODE
  #define AccessCheckAndAuditAlarm  AccessCheckAndAuditAlarmW
  #endif
@@ -25,7 +26,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -81,6 +86,8 @@
+@@ -81,6 +86,8 @@ AccessCheckByType(
      _Out_ LPDWORD GrantedAccess,
      _Out_ LPBOOL AccessStatus
      );
@@ -34,7 +35,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -183,23 +190,27 @@
+@@ -183,23 +190,27 @@ AccessCheckByTypeResultListAndAuditAlarmByHandleW(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -64,7 +65,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
      _In_ DWORD AceFlags,
      _In_ DWORD AccessMask,
      _In_ PSID pSid
-@@ -210,47 +221,55 @@
+@@ -210,47 +221,55 @@ AddAccessAllowedAceEx(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -124,7 +125,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
      _In_ DWORD AceFlags,
      _In_ DWORD AccessMask,
      _In_opt_ GUID* ObjectTypeGuid,
-@@ -263,13 +282,15 @@
+@@ -263,13 +282,15 @@ AddAccessDeniedObjectAce(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -141,7 +142,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
      _In_ DWORD dwStartingAceIndex,
      _In_reads_bytes_(nAceListLength) LPVOID pAceList,
      _In_ DWORD nAceListLength
-@@ -280,38 +301,44 @@
+@@ -280,38 +301,44 @@ AddAce(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -189,7 +190,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
      _In_ DWORD AceFlags,
      _In_ DWORD AccessMask,
      _In_opt_ GUID* ObjectTypeGuid,
-@@ -328,13 +355,15 @@
+@@ -328,13 +355,15 @@ AddAuditAccessObjectAce(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
  
  #if (_WIN32_WINNT >= 0x0600)
@@ -206,7 +207,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
      _In_ DWORD AceFlags,
      _In_ DWORD MandatoryPolicy,
      _In_ PSID pLabelSid
-@@ -349,26 +378,30 @@
+@@ -349,26 +378,30 @@ AddMandatoryAce(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -239,7 +240,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
      _In_ DWORD AceFlags,
      _In_ DWORD AccessMask,
      _In_ PSID pSid
-@@ -381,6 +414,8 @@
+@@ -381,6 +414,8 @@ AddScopedPolicyIDAce(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -248,7 +249,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -399,6 +434,8 @@
+@@ -399,6 +434,8 @@ AdjustTokenGroups(
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -257,7 +258,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -417,6 +454,8 @@
+@@ -417,6 +454,8 @@ AdjustTokenPrivileges(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -266,7 +267,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -434,6 +473,8 @@
+@@ -434,6 +473,8 @@ AllocateAndInitializeSid(
      _In_ DWORD nSubAuthority7,
      _Outptr_ PSID* pSid
      );
@@ -275,7 +276,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -447,6 +488,7 @@
+@@ -447,6 +488,7 @@ AllocateLocallyUniqueId(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -283,7 +284,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -455,6 +497,7 @@
+@@ -455,6 +497,7 @@ AreAllAccessesGranted(
      _In_ DWORD GrantedAccess,
      _In_ DWORD DesiredAccess
      );
@@ -291,7 +292,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -469,6 +512,8 @@
+@@ -469,6 +512,8 @@ AreAnyAccessesGranted(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -300,7 +301,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -486,6 +531,8 @@
+@@ -486,6 +531,8 @@ CheckTokenMembership(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -309,7 +310,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -511,6 +558,8 @@
+@@ -511,6 +558,8 @@ GetAppContainerAce(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -318,7 +319,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -529,6 +578,8 @@
+@@ -529,6 +578,8 @@ CheckTokenMembershipEx(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -327,7 +328,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -547,6 +598,8 @@
+@@ -547,6 +598,8 @@ ConvertToAutoInheritPrivateObjectSecurity(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -336,7 +337,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -562,6 +615,8 @@
+@@ -562,6 +615,8 @@ CopySid(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -345,7 +346,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -574,6 +629,8 @@
+@@ -574,6 +629,8 @@ CreatePrivateObjectSecurity(
      _In_opt_ HANDLE Token,
      _In_ PGENERIC_MAPPING GenericMapping
      );
@@ -354,7 +355,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -584,10 +641,12 @@
+@@ -584,10 +641,12 @@ CreatePrivateObjectSecurityEx(
      _Outptr_ PSECURITY_DESCRIPTOR* NewDescriptor,
      _In_opt_ GUID* ObjectType,
      _In_ BOOL IsContainerObject,
@@ -368,7 +369,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -599,17 +658,19 @@
+@@ -599,17 +658,19 @@ CreatePrivateObjectSecurityWithMultipleInheritance(
      _In_reads_opt_(GuidCount) GUID** ObjectTypes,
      _In_ ULONG GuidCount,
      _In_ BOOL IsContainerObject,
@@ -390,7 +391,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
      _In_ DWORD DisableSidCount,
      _In_reads_opt_(DisableSidCount) PSID_AND_ATTRIBUTES SidsToDisable,
      _In_ DWORD DeletePrivilegeCount,
-@@ -626,6 +687,8 @@
+@@ -626,6 +687,8 @@ CreateRestrictedToken(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
  
  #if (_WIN32_WINNT >= 0x0501)
@@ -399,7 +400,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  _Success_(return != FALSE)
-@@ -637,6 +700,8 @@
+@@ -637,6 +700,8 @@ CreateWellKnownSid(
      _Out_writes_bytes_to_opt_(*cbSid,*cbSid) PSID pSid,
      _Inout_ DWORD* cbSid
      );
@@ -408,7 +409,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  _Success_(return != FALSE)
-@@ -649,6 +714,8 @@
+@@ -649,6 +714,8 @@ EqualDomainSid(
      );
  
  #endif //(_WIN32_WINNT >= 0x0501)
@@ -417,7 +418,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -663,6 +730,8 @@
+@@ -663,6 +730,8 @@ DeleteAce(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -426,7 +427,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -676,6 +745,8 @@
+@@ -676,6 +745,8 @@ DestroyPrivateObjectSecurity(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -435,7 +436,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -685,6 +756,8 @@
+@@ -685,6 +756,8 @@ DuplicateToken(
      _In_ SECURITY_IMPERSONATION_LEVEL ImpersonationLevel,
      _Outptr_ PHANDLE DuplicateTokenHandle
      );
@@ -444,7 +445,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -703,6 +776,8 @@
+@@ -703,6 +776,8 @@ DuplicateTokenEx(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -453,7 +454,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -711,6 +786,8 @@
+@@ -711,6 +786,8 @@ EqualPrefixSid(
      _In_ PSID pSid1,
      _In_ PSID pSid2
      );
@@ -462,7 +463,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -719,6 +796,8 @@
+@@ -719,6 +796,8 @@ EqualSid(
      _In_ PSID pSid1,
      _In_ PSID pSid2
      );
@@ -471,7 +472,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -733,6 +812,7 @@
+@@ -733,6 +812,7 @@ FindFirstFreeAce(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -479,7 +480,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  PVOID
-@@ -740,6 +820,8 @@
+@@ -740,6 +820,8 @@ WINAPI
  FreeSid(
      _In_ PSID pSid
      );
@@ -488,7 +489,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -749,6 +831,8 @@
+@@ -749,6 +831,8 @@ GetAce(
      _In_ DWORD dwAceIndex,
      _Outptr_ LPVOID* pAce
      );
@@ -497,7 +498,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -786,6 +870,8 @@
+@@ -766,6 +850,7 @@ GetAclInformation(
+ #pragma region Desktop Family or OneCore Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
+ 
++_Win32_SetLastError_
+ WINADVAPI
+ BOOL
+ WINAPI
+@@ -786,6 +871,8 @@ GetFileSecurityW(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -506,7 +515,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -797,6 +883,7 @@
+@@ -797,6 +884,7 @@ GetKernelObjectSecurity(
      _In_ DWORD nLength,
      _Out_ LPDWORD lpnLengthNeeded
      );
@@ -514,7 +523,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  _Post_satisfies_(return >= 8 && return <= SECURITY_MAX_SID_SIZE)
-@@ -812,6 +899,8 @@
+@@ -812,6 +900,8 @@ GetLengthSid(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -523,7 +532,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  _Success_(return != FALSE)
-@@ -830,6 +919,8 @@
+@@ -830,6 +920,8 @@ GetPrivateObjectSecurity(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -532,7 +541,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -839,6 +930,8 @@
+@@ -839,6 +931,8 @@ GetSecurityDescriptorControl(
      _Out_ PSECURITY_DESCRIPTOR_CONTROL pControl,
      _Out_ LPDWORD lpdwRevision
      );
@@ -541,7 +550,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -849,6 +942,8 @@
+@@ -849,6 +943,8 @@ GetSecurityDescriptorDacl(
      _Outptr_ PACL* pDacl,
      _Out_ LPBOOL lpbDaclDefaulted
      );
@@ -550,7 +559,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -858,6 +953,7 @@
+@@ -858,6 +954,7 @@ GetSecurityDescriptorGroup(
      _Outptr_ PSID* pGroup,
      _Out_ LPBOOL lpbGroupDefaulted
      );
@@ -558,7 +567,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  DWORD
-@@ -865,6 +961,8 @@
+@@ -865,6 +962,8 @@ WINAPI
  GetSecurityDescriptorLength(
      _In_ PSECURITY_DESCRIPTOR pSecurityDescriptor
      );
@@ -567,7 +576,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -874,6 +972,7 @@
+@@ -874,6 +973,7 @@ GetSecurityDescriptorOwner(
      _Outptr_ PSID* pOwner,
      _Out_ LPBOOL lpbOwnerDefaulted
      );
@@ -575,7 +584,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  DWORD
-@@ -882,6 +981,8 @@
+@@ -882,6 +982,8 @@ GetSecurityDescriptorRMControl(
      _In_ PSECURITY_DESCRIPTOR SecurityDescriptor,
      _Out_ PUCHAR RMControl
      );
@@ -584,7 +593,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -892,6 +993,8 @@
+@@ -892,6 +994,8 @@ GetSecurityDescriptorSacl(
      _Outptr_ PACL* pSacl,
      _Out_ LPBOOL lpbSaclDefaulted
      );
@@ -593,7 +602,14 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  PSID_IDENTIFIER_AUTHORITY
-@@ -906,6 +1009,8 @@
+@@ -900,12 +1004,15 @@ GetSidIdentifierAuthority(
+     _In_ PSID pSid
+     );
+ 
++_Win32_SupportedOS_WindowsXP_
+ WINADVAPI
+ DWORD
+ WINAPI
  GetSidLengthRequired(
      _In_ UCHAR nSubAuthorityCount
      );
@@ -602,7 +618,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  PDWORD
-@@ -914,6 +1019,8 @@
+@@ -914,6 +1021,8 @@ GetSidSubAuthority(
      _In_ PSID pSid,
      _In_ DWORD nSubAuthority
      );
@@ -611,7 +627,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  PUCHAR
-@@ -921,6 +1028,8 @@
+@@ -921,6 +1030,8 @@ WINAPI
  GetSidSubAuthorityCount(
      _In_ PSID pSid
      );
@@ -620,7 +636,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -928,12 +1037,14 @@
+@@ -928,12 +1039,14 @@ WINAPI
  GetTokenInformation(
      _In_ HANDLE TokenHandle,
      _In_ TOKEN_INFORMATION_CLASS TokenInformationClass,
@@ -636,7 +652,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  _Success_(return != FALSE)
-@@ -952,6 +1063,8 @@
+@@ -952,6 +1065,8 @@ GetWindowsAccountDomainSid(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -645,7 +661,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -959,6 +1072,8 @@
+@@ -959,6 +1074,8 @@ APIENTRY
  ImpersonateAnonymousToken(
      _In_ HANDLE ThreadHandle
      );
@@ -654,7 +670,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  _Must_inspect_result_
  WINADVAPI
-@@ -967,6 +1082,8 @@
+@@ -967,6 +1084,8 @@ WINAPI
  ImpersonateLoggedOnUser(
      _In_ HANDLE hToken
      );
@@ -663,7 +679,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  _Must_inspect_result_
  WINADVAPI
-@@ -981,6 +1098,8 @@
+@@ -981,6 +1100,8 @@ ImpersonateSelf(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -672,7 +688,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -988,7 +1107,7 @@
+@@ -988,9 +1109,11 @@ WINAPI
  InitializeAcl(
      _Out_writes_bytes_(nAclLength) PACL pAcl,
      _In_ DWORD nAclLength,
@@ -680,16 +696,21 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
 +    _Win32_AssociatedEnum_(ACE_REVISION) _In_ DWORD dwAclRevision
      );
  
++_Win32_SetLastError_
++_Win32_SupportedOS_WindowsXP_
  WINADVAPI
-@@ -998,6 +1117,7 @@
+ BOOL
+ WINAPI
+@@ -998,6 +1121,8 @@ InitializeSecurityDescriptor(
      _Out_ PSECURITY_DESCRIPTOR pSecurityDescriptor,
      _In_ DWORD dwRevision
      );
++_Win32_SupportedOS_WindowsXP_
 +_Win32_SetLastError_
  
  WINADVAPI
  BOOL
-@@ -1013,6 +1133,8 @@
+@@ -1013,6 +1138,8 @@ InitializeSid(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -698,7 +719,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -1026,6 +1148,7 @@
+@@ -1026,6 +1153,7 @@ IsTokenRestricted(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -706,7 +727,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -1033,6 +1156,7 @@
+@@ -1033,6 +1161,7 @@ WINAPI
  IsValidAcl(
      _In_ PACL pAcl
      );
@@ -714,7 +735,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -1040,6 +1164,7 @@
+@@ -1040,6 +1169,7 @@ WINAPI
  IsValidSecurityDescriptor(
      _In_ PSECURITY_DESCRIPTOR pSecurityDescriptor
      );
@@ -722,7 +743,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -1049,6 +1174,7 @@
+@@ -1049,6 +1179,7 @@ IsValidSid(
      );
  
  #if (_WIN32_WINNT >= 0x0501)
@@ -730,7 +751,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -1059,6 +1185,8 @@
+@@ -1059,6 +1190,8 @@ IsWellKnownSid(
      );
  
  #endif // (_WIN32_WINNT >= 0x0501)
@@ -739,7 +760,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  _Success_(return != FALSE)
-@@ -1077,6 +1205,8 @@
+@@ -1077,6 +1210,8 @@ MakeAbsoluteSD(
      _Out_writes_bytes_to_opt_(*lpdwPrimaryGroupSize,*lpdwPrimaryGroupSize) PSID pPrimaryGroup,
      _Inout_ LPDWORD lpdwPrimaryGroupSize
      );
@@ -748,7 +769,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  _Success_(return != FALSE)
-@@ -1093,6 +1223,7 @@
+@@ -1093,6 +1228,7 @@ MakeSelfRelativeSD(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -756,7 +777,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  VOID
-@@ -1165,6 +1296,8 @@
+@@ -1165,6 +1301,8 @@ ObjectPrivilegeAuditAlarmW(
  #ifdef UNICODE
  #define ObjectPrivilegeAuditAlarm  ObjectPrivilegeAuditAlarmW
  #endif
@@ -765,7 +786,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -1191,6 +1324,7 @@
+@@ -1191,6 +1329,7 @@ PrivilegedServiceAuditAlarmW(
  #endif
  
  #if (_WIN32_WINNT >= 0x0600)
@@ -773,7 +794,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  VOID
-@@ -1201,6 +1335,8 @@
+@@ -1201,6 +1340,8 @@ QuerySecurityAccessMask(
      );
  
  #endif // (_WIN32_WINNT >= 0x0600)
@@ -782,7 +803,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -1208,6 +1344,8 @@
+@@ -1208,6 +1349,8 @@ WINAPI
  RevertToSelf(
      VOID
      );
@@ -791,7 +812,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -1237,6 +1375,8 @@
+@@ -1237,6 +1380,8 @@ SetFileSecurityW(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -800,7 +821,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -1252,6 +1392,8 @@
+@@ -1252,6 +1397,8 @@ SetKernelObjectSecurity(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -809,7 +830,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -1263,6 +1405,8 @@
+@@ -1263,6 +1410,8 @@ SetPrivateObjectSecurity(
      _In_ PGENERIC_MAPPING GenericMapping,
      _In_opt_ HANDLE Token
      );
@@ -818,7 +839,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -1271,12 +1415,13 @@
+@@ -1271,12 +1420,13 @@ SetPrivateObjectSecurityEx(
      _In_ SECURITY_INFORMATION SecurityInformation,
      _In_ PSECURITY_DESCRIPTOR ModificationDescriptor,
      _Inout_ PSECURITY_DESCRIPTOR* ObjectsSecurityDescriptor,
@@ -833,7 +854,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  VOID
-@@ -1293,6 +1438,8 @@
+@@ -1293,6 +1443,8 @@ SetSecurityAccessMask(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -842,7 +863,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -1302,6 +1449,8 @@
+@@ -1302,6 +1454,8 @@ SetSecurityDescriptorControl(
      _In_ SECURITY_DESCRIPTOR_CONTROL ControlBitsOfInterest,
      _In_ SECURITY_DESCRIPTOR_CONTROL ControlBitsToSet
      );
@@ -851,7 +872,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -1312,6 +1461,8 @@
+@@ -1312,6 +1466,8 @@ SetSecurityDescriptorDacl(
      _In_opt_ PACL pDacl,
      _In_ BOOL bDaclDefaulted
      );
@@ -860,7 +881,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -1321,6 +1472,8 @@
+@@ -1321,6 +1477,8 @@ SetSecurityDescriptorGroup(
      _In_opt_ PSID pGroup,
      _In_ BOOL bGroupDefaulted
      );
@@ -869,7 +890,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -1330,6 +1483,7 @@
+@@ -1330,6 +1488,7 @@ SetSecurityDescriptorOwner(
      _In_opt_ PSID pOwner,
      _In_ BOOL bOwnerDefaulted
      );
@@ -877,7 +898,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  DWORD
-@@ -1338,6 +1492,8 @@
+@@ -1338,6 +1497,8 @@ SetSecurityDescriptorRMControl(
      _Inout_ PSECURITY_DESCRIPTOR SecurityDescriptor,
      _In_opt_ PUCHAR RMControl
      );
@@ -886,7 +907,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -1348,6 +1504,8 @@
+@@ -1348,6 +1509,8 @@ SetSecurityDescriptorSacl(
      _In_opt_ PACL pSacl,
      _In_ BOOL bSaclDefaulted
      );
@@ -895,7 +916,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  BOOL
-@@ -1402,6 +1560,7 @@
+@@ -1402,6 +1565,7 @@ GetCachedSigningLevel(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -903,7 +924,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/securitybaseapi.h b/gener
  
  WINADVAPI
  LONG
-@@ -1419,6 +1578,7 @@
+@@ -1419,6 +1583,7 @@ CveEventWrite(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)

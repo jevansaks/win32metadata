@@ -22,6 +22,7 @@ STDAPI DdqCreateSession(
     _In_ DdqAccessLevel accessLevel,
     _Out_ HDIAGNOSTIC_DATA_QUERY_SESSION* hSession);
 
+_Win32_SupportedOS_19041_
 STDAPI DdqCloseSession(
     _In_ HDIAGNOSTIC_DATA_QUERY_SESSION hSession);
 _Win32_SupportedOS_19041_
@@ -56,6 +57,7 @@ STDAPI DdqGetDiagnosticRecordLocaleTags(
     _In_ PCWSTR locale,
     _Out_ HDIAGNOSTIC_EVENT_TAG_DESCRIPTION* hTagDescription);
 
+_Win32_SupportedOS_19041_
 STDAPI DdqFreeDiagnosticRecordLocaleTags(
     _In_ HDIAGNOSTIC_EVENT_TAG_DESCRIPTION hTagDescription);
 _Win32_SupportedOS_19041_
@@ -76,6 +78,7 @@ STDAPI DdqGetDiagnosticRecordProducers(
     _In_ HDIAGNOSTIC_DATA_QUERY_SESSION hSession,
     _Out_ HDIAGNOSTIC_EVENT_PRODUCER_DESCRIPTION* hProducerDescription);
 
+_Win32_SupportedOS_19041_
 STDAPI DdqFreeDiagnosticRecordProducers(
     _In_ HDIAGNOSTIC_EVENT_PRODUCER_DESCRIPTION hProducerDescription);
 _Win32_SupportedOS_19041_
@@ -97,6 +100,7 @@ STDAPI DdqGetDiagnosticRecordProducerCategories(
     _In_ PCWSTR producerName,
     _Out_ HDIAGNOSTIC_EVENT_CATEGORY_DESCRIPTION* hCategoryDescription);
 
+_Win32_SupportedOS_19041_
 STDAPI DdqFreeDiagnosticRecordProducerCategories(
     _In_ HDIAGNOSTIC_EVENT_CATEGORY_DESCRIPTION hCategoryDescription);
 _Win32_SupportedOS_19041_
@@ -133,6 +137,7 @@ STDAPI DdqGetDiagnosticRecordPage(
     _In_ INT64 baseRowId,
     _Out_ HDIAGNOSTIC_RECORD* hRecord);
 
+_Win32_SupportedOS_19041_
 STDAPI DdqFreeDiagnosticRecordPage(
     _In_ HDIAGNOSTIC_RECORD hRecord);
 _Win32_SupportedOS_19041_
@@ -164,6 +169,7 @@ STDAPI DdqGetDiagnosticReport(
     _In_ UINT32 reportStoreType,
     _Out_ HDIAGNOSTIC_REPORT* hReport);
 
+_Win32_SupportedOS_19041_
 STDAPI DdqFreeDiagnosticReport(
     _In_ HDIAGNOSTIC_REPORT hReport);
 _Win32_SupportedOS_19041_

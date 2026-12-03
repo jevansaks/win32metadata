@@ -108,6 +108,7 @@ TryAcquireSRWLockShared(
 
 #if (_WIN32_WINNT < 0x0600)
 
+_Win32_SupportedOS_WindowsXP_
 _Maybe_raises_SEH_exception_
 WINBASEAPI
 VOID
@@ -118,6 +119,7 @@ InitializeCriticalSection(
 
 #else
 
+_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 VOID
 WINAPI
@@ -385,6 +387,7 @@ ReleaseMutex(
     _In_ HANDLE hMutex
     );
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_PreserveResult_
 _Win32_SetLastError_
 WINBASEAPI
@@ -404,6 +407,7 @@ SleepEx(
     _In_ BOOL bAlertable
     );
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_PreserveResult_
 _Win32_SetLastError_
 WINBASEAPI
@@ -415,6 +419,7 @@ WaitForSingleObjectEx(
     _In_ BOOL bAlertable
     );
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_PreserveResult_
 _Win32_SetLastError_
 WINBASEAPI
@@ -816,6 +821,7 @@ WakeByAddressAll(
 
 #ifndef MIDL_PASS
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_PreserveResult_
 _Win32_SetLastError_
 WINBASEAPI
@@ -836,6 +842,7 @@ SignalObjectAndWait(
 #pragma region Application or OneCore Family or Games Partition
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_PreserveResult_
 _Win32_SetLastError_
 WINBASEAPI

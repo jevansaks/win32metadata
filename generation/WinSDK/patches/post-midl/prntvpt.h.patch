@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/prntvpt.h b/generation/WinSDK/RecompiledIdlHeaders/um/prntvpt.h
+index 36840505..202cc6f7 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/prntvpt.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/prntvpt.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/prntvpt.h b/generation/Wi
  
  /*++
  
-@@ -75,6 +76,7 @@
+@@ -75,6 +76,7 @@ typedef enum
      kPTDocumentScope,
      kPTJobScope
  } EPrintTicketScope;
@@ -15,7 +16,14 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/prntvpt.h b/generation/Wi
  
  
  HRESULT WINAPI
-@@ -89,6 +91,7 @@
+@@ -83,12 +85,14 @@ PTQuerySchemaVersionSupport(
+             _Out_       DWORD       *pMaxVersion
+             );
+ 
++_Win32_SupportedOS_WindowsXP_
+ HRESULT WINAPI
+ PTOpenProvider( 
+             _In_        PCWSTR       pszPrinterName,
                          DWORD        dwVersion,
              _Out_       HPTPROVIDER *phProvider
              );
@@ -23,7 +31,18 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/prntvpt.h b/generation/Wi
  
  HRESULT WINAPI
  PTOpenProviderEx( 
-@@ -108,6 +111,7 @@
+@@ -99,15 +103,18 @@ PTOpenProviderEx(
+             _Out_ DWORD       *pUsedVersion
+             );
+ 
++_Win32_SupportedOS_WindowsXP_
+ HRESULT WINAPI
+ PTCloseProvider(
+             _In_  HPTPROVIDER hProvider
+             );
+ 
++_Win32_SupportedOS_WindowsXP_
+ HRESULT WINAPI
  PTReleaseMemory(
      _In_ PVOID pBuffer
      );
@@ -31,7 +50,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/prntvpt.h b/generation/Wi
      
  HRESULT WINAPI
  PTGetPrintCapabilities( 
-@@ -116,6 +120,7 @@
+@@ -116,6 +123,7 @@ PTGetPrintCapabilities(
              _Inout_         IStream            *pCapabilities,
              _Out_opt_       BSTR               *pbstrErrorMessage
              );
@@ -39,7 +58,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/prntvpt.h b/generation/Wi
  
  HRESULT WINAPI
  PTGetPrintDeviceCapabilities(
-@@ -124,6 +129,7 @@
+@@ -124,6 +132,7 @@ PTGetPrintDeviceCapabilities(
      _Inout_         IStream            *pDeviceCapabilities,
      _Out_opt_       BSTR               *pbstrErrorMessage
      );
@@ -47,7 +66,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/prntvpt.h b/generation/Wi
  
  HRESULT WINAPI
  PTGetPrintDeviceResources(
-@@ -133,6 +139,7 @@
+@@ -133,6 +142,7 @@ PTGetPrintDeviceResources(
      _Inout_         IStream            *pDeviceResources,
      _Out_opt_       BSTR               *pbstrErrorMessage
  );
@@ -55,7 +74,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/prntvpt.h b/generation/Wi
  
  HRESULT WINAPI
  PTMergeAndValidatePrintTicket(
-@@ -143,6 +150,7 @@
+@@ -143,6 +153,7 @@ PTMergeAndValidatePrintTicket(
              _Inout_         IStream           *pResultTicket, 
              _Out_opt_       BSTR              *pbstrErrorMessage 
              );
@@ -63,7 +82,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/prntvpt.h b/generation/Wi
  
  HRESULT WINAPI
  PTConvertPrintTicketToDevMode( 
-@@ -154,6 +162,7 @@
+@@ -154,6 +165,7 @@ PTConvertPrintTicketToDevMode(
              _Outptr_result_bytebuffer_(*pcbDevmode) OUT PDEVMODE *ppDevmode,
              _Out_opt_                BSTR                *pbstrErrorMessage 
              );

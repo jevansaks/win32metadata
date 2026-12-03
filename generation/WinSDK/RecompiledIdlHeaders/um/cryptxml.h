@@ -1409,6 +1409,7 @@ CryptXmlOpenToDecode(
     Otherwise, use CRYPT_XML_FLAG_ADD_OBJECT_CREATE_COPY flag to create in-memory copy.
 
 ****************************************************************************/
+_Win32_SupportedOS_Windows7_
 _Success_( return == 0 )
 HRESULT 
 WINAPI 

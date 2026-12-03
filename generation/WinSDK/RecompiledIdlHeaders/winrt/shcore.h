@@ -23,6 +23,7 @@ typedef enum
 _Win32_SupportedOS_Windows8_
 
 STDAPI CreateRandomAccessStreamOverStream(_In_ IStream *stream, _In_ BSOS_OPTIONS options, _In_ REFIID riid, _COM_Outptr_ void **ppv);
+_Win32_SupportedOS_Windows8_
 STDAPI CreateStreamOverRandomAccessStream(_In_ IUnknown *randomAccessStream, _In_ REFIID riid, _COM_Outptr_ void **ppv);
 
 #ifdef __cplusplus_winrt

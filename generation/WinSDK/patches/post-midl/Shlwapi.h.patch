@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h
+index 7181edc8..e739d8ce 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  
  /*****************************************************************************\
  *                                                                             *
-@@ -108,33 +109,55 @@
+@@ -108,33 +109,55 @@ extern "C" {
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
  
  #ifdef USE_STRICT_CONST
@@ -63,7 +64,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(PWSTR)    StrDupW(_In_ PCWSTR pszSrch);
  
  #if (NTDDI_VERSION >= NTDDI_VISTASP1)
-@@ -161,58 +184,100 @@
+@@ -161,58 +184,100 @@ enum tagSFBS_FLAGS
      SFBS_FLAGS_TRUNCATE_UNDISPLAYED_DECIMAL_DIGITS  = 0x0002,   // discard undisplayed digits
  };
  typedef int SFBS_FLAGS;
@@ -164,7 +165,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(PWSTR)    StrStrNIW(_In_ PCWSTR pszFirst, _In_ PCWSTR pszSrch, UINT cchMax);
  #endif // _WIN32_IE_IE60
  #endif
-@@ -220,58 +285,85 @@
+@@ -220,58 +285,85 @@ LWSTDAPI_(PWSTR)    StrStrNIW(_In_ PCWSTR pszFirst, _In_ PCWSTR pszSrch, UINT cc
  #define STIF_DEFAULT        0x00000000L
  #define STIF_SUPPORT_HEX    0x00000001L
  typedef int STIF_FLAGS;
@@ -250,7 +251,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI SHStrDupW(_In_ LPCWSTR psz, _Outptr_result_nullonfailure_ LPWSTR *ppwsz);
  #ifdef UNICODE
  #define SHStrDup  SHStrDupW
-@@ -304,9 +396,12 @@
+@@ -304,9 +396,12 @@ inline HRESULT SHLocalStrDupA(_In_ PCSTR psz, _Outptr_result_maybenull_ PSTR *pp
  #define SHLocalStrDup SHLocalStrDupA
  #endif
  #endif // __cplusplus
@@ -263,7 +264,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI StrRetToBSTR(_Inout_ STRRET *pstr, _In_opt_ PCUITEMID_CHILD pidl, _Outptr_ BSTR *pbstr);
  
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
-@@ -314,6 +409,7 @@
+@@ -314,6 +409,7 @@ LWSTDAPI StrRetToBSTR(_Inout_ STRRET *pstr, _In_opt_ PCUITEMID_CHILD pidl, _Outp
  
  #pragma region Desktop or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -271,7 +272,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  
  LWSTDAPI SHLoadIndirectString(_In_ PCWSTR pszSource, _Out_writes_(cchOutBuf) PWSTR pszOutBuf, _In_ UINT cchOutBuf, _Reserved_ void **ppvReserved);
  
-@@ -324,23 +420,29 @@
+@@ -324,23 +420,29 @@ LWSTDAPI SHLoadIndirectString(_In_ PCWSTR pszSource, _Out_writes_(cchOutBuf) PWS
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
  
  #if (_WIN32_IE >= _WIN32_IE_IE60SP2)
@@ -301,7 +302,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(int)  StrCmpICW(_In_ LPCWSTR pszStr1, _In_ LPCWSTR pszStr2);
  #ifdef UNICODE
  #define StrCmpIC  StrCmpICW
-@@ -418,9 +520,11 @@
+@@ -418,9 +520,11 @@ LWSTDAPI_(int)  StrCmpICW(_In_ LPCWSTR pszStr1, _In_ LPCWSTR pszStr2);
  #define wnsprintf               wnsprintfA
  #define StrIsIntlEqual          StrIsIntlEqualA
  #endif
@@ -313,7 +314,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  // StrCmp*C* - Compare strings using C runtime collation rules.
  LWSTDAPI_(int)  StrCmpNCW(_In_ LPCWSTR pszStr1, _In_ LPCWSTR pszStr2, int nChar);
  #ifdef UNICODE
-@@ -428,19 +532,23 @@
+@@ -428,19 +532,23 @@ LWSTDAPI_(int)  StrCmpNCW(_In_ LPCWSTR pszStr1, _In_ LPCWSTR pszStr2, int nChar)
  #else
  #define StrCmpNC  StrCmpNCA
  #endif // !UNICODE
@@ -337,7 +338,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(BOOL)     IntlStrEqWorkerW(BOOL fCaseSens, _In_reads_(nChar) LPCWSTR lpString1, _In_reads_(nChar) LPCWSTR lpString2, int nChar);
  
  #define IntlStrEqNA( s1, s2, nChar) IntlStrEqWorkerA( TRUE, s1, s2, nChar)
-@@ -518,46 +626,70 @@
+@@ -518,46 +626,70 @@ LWSTDAPI_(BOOL)     IntlStrEqWorkerW(BOOL fCaseSens, _In_reads_(nChar) LPCWSTR l
  
  #pragma region Desktop Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -408,7 +409,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(BOOL)     PathFileExistsW(_In_ LPCWSTR pszPath);
  #ifdef UNICODE
  #define PathFileExists  PathFileExistsW
-@@ -565,21 +697,27 @@
+@@ -565,21 +697,27 @@ LWSTDAPI_(BOOL)     PathFileExistsW(_In_ LPCWSTR pszPath);
  #define PathFileExists  PathFileExistsA
  #endif // !UNICODE
  #ifdef USE_STRICT_CONST
@@ -436,7 +437,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(LPCWSTR)  PathFindNextComponentW(_In_ LPCWSTR pszPath);
  #ifdef UNICODE
  #define PathFindNextComponent  PathFindNextComponentW
-@@ -587,21 +725,27 @@
+@@ -587,21 +725,27 @@ LWSTDAPI_(LPCWSTR)  PathFindNextComponentW(_In_ LPCWSTR pszPath);
  #define PathFindNextComponent  PathFindNextComponentA
  #endif // !UNICODE
  #else
@@ -464,7 +465,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(LPWSTR)  PathFindNextComponentW(_In_ LPCWSTR pszPath);
  #ifdef UNICODE
  #define PathFindNextComponent  PathFindNextComponentW
-@@ -609,9 +753,13 @@
+@@ -609,9 +753,13 @@ LWSTDAPI_(LPWSTR)  PathFindNextComponentW(_In_ LPCWSTR pszPath);
  #define PathFindNextComponent  PathFindNextComponentA
  #endif // !UNICODE
  #endif
@@ -478,7 +479,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(LPCWSTR) PathFindSuffixArrayW(_In_ LPCWSTR pszPath, _In_reads_(iArraySize) const LPCWSTR *apszSuffix, _In_ int iArraySize);
  #ifdef UNICODE
  #define PathFindSuffixArray  PathFindSuffixArrayW
-@@ -619,7 +767,9 @@
+@@ -619,7 +767,9 @@ LWSTDAPI_(LPCWSTR) PathFindSuffixArrayW(_In_ LPCWSTR pszPath, _In_reads_(iArrayS
  #define PathFindSuffixArray  PathFindSuffixArrayA
  #endif // !UNICODE
  #ifdef USE_STRICT_CONST
@@ -488,7 +489,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(LPCWSTR)  PathGetArgsW(_In_ LPCWSTR pszPath);
  #ifdef UNICODE
  #define PathGetArgs  PathGetArgsW
-@@ -627,7 +777,9 @@
+@@ -627,7 +777,9 @@ LWSTDAPI_(LPCWSTR)  PathGetArgsW(_In_ LPCWSTR pszPath);
  #define PathGetArgs  PathGetArgsA
  #endif // !UNICODE
  #else
@@ -498,7 +499,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(LPWSTR)  PathGetArgsW(_In_ LPCWSTR pszPath);
  #ifdef UNICODE
  #define PathGetArgs  PathGetArgsW
-@@ -635,14 +787,18 @@
+@@ -635,14 +787,18 @@ LWSTDAPI_(LPWSTR)  PathGetArgsW(_In_ LPCWSTR pszPath);
  #define PathGetArgs  PathGetArgsA
  #endif // !UNICODE
  #endif
@@ -517,7 +518,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(UINT)     PathGetCharTypeW(_In_ WCHAR ch);
  
  // Return flags for PathGetCharType
-@@ -651,103 +807,135 @@
+@@ -651,103 +807,135 @@ LWSTDAPI_(UINT)     PathGetCharTypeW(_In_ WCHAR ch);
  #define GCT_SHORTCHAR           0x0002
  #define GCT_WILD                0x0004
  #define GCT_SEPARATOR           0x0008
@@ -653,7 +654,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(BOOL)     PathMatchSpecW(_In_ LPCWSTR pszFile, _In_ LPCWSTR pszSpec);
  
  #if (_WIN32_IE >= _WIN32_IE_IE70)
-@@ -755,40 +943,66 @@
+@@ -755,40 +943,66 @@ LWSTDAPI_(BOOL)     PathMatchSpecW(_In_ LPCWSTR pszFile, _In_ LPCWSTR pszSpec);
  #define PMSF_NORMAL            0x00000000
  #define PMSF_MULTIPLE          0x00000001
  #define PMSF_DONT_STRIP_SPACES 0x00010000  // modifies either of the above
@@ -720,7 +721,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(LPCWSTR)  PathSkipRootW(_In_ LPCWSTR pszPath);
  #ifdef UNICODE
  #define PathSkipRoot  PathSkipRootW
-@@ -796,7 +1010,9 @@
+@@ -796,7 +1010,9 @@ LWSTDAPI_(LPCWSTR)  PathSkipRootW(_In_ LPCWSTR pszPath);
  #define PathSkipRoot  PathSkipRootA
  #endif // !UNICODE
  #else
@@ -730,7 +731,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(LPWSTR)  PathSkipRootW(_In_ LPCWSTR pszPath);
  #ifdef UNICODE
  #define PathSkipRoot  PathSkipRootW
-@@ -804,51 +1020,67 @@
+@@ -804,51 +1020,67 @@ LWSTDAPI_(LPWSTR)  PathSkipRootW(_In_ LPCWSTR pszPath);
  #define PathSkipRoot  PathSkipRootA
  #endif // !UNICODE
  #endif
@@ -798,7 +799,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(BOOL)     PathUnExpandEnvStringsW(_In_ LPCWSTR pszPath, _Out_writes_(cchBuf) LPWSTR pszBuf, _In_ UINT cchBuf);
  #ifdef UNICODE
  #define PathUnExpandEnvStrings  PathUnExpandEnvStringsW
-@@ -1012,42 +1244,73 @@
+@@ -1012,42 +1244,73 @@ typedef enum
  #define URL_APPLY_GUESSSCHEME           0x00000002
  #define URL_APPLY_GUESSFILE             0x00000004
  #define URL_APPLY_FORCEAPPLY            0x00000008
@@ -872,7 +873,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI                UrlFixupW(_In_ PCWSTR pcszUrl, _Out_writes_(cchMax) PWSTR pszTranslatedUrl, DWORD cchMax);
  
  #ifdef UNICODE
-@@ -1113,8 +1376,10 @@
+@@ -1113,8 +1376,10 @@ typedef PPARSEDURLW PPARSEDURL;
  typedef PARSEDURLA PARSEDURL;
  typedef PPARSEDURLA PPARSEDURL;
  #endif // UNICODE
@@ -883,7 +884,25 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI            ParseURLW(_In_ LPCWSTR pcszURL, _Inout_ PARSEDURLW * ppu);
  #ifdef UNICODE
  #define ParseURL  ParseURLW
-@@ -1156,6 +1421,7 @@
+@@ -1142,33 +1407,41 @@ LWSTDAPI            ParseURLW(_In_ LPCWSTR pcszURL, _Inout_ PARSEDURLW * ppu);
+ // SHDeleteEmptyKey mimics RegDeleteKey as it behaves on NT.
+ // SHDeleteKey mimics RegDeleteKey as it behaves on Win95.
+ 
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)  SHDeleteEmptyKeyA(_In_ HKEY hkey, _In_opt_ LPCSTR pszSubKey);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)  SHDeleteEmptyKeyW(_In_ HKEY hkey, _In_opt_ LPCWSTR pszSubKey);
+ #ifdef UNICODE
+ #define SHDeleteEmptyKey  SHDeleteEmptyKeyW
+ #else
+ #define SHDeleteEmptyKey  SHDeleteEmptyKeyA
+ #endif // !UNICODE
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)  SHDeleteKeyA(_In_ HKEY hkey, _In_opt_ LPCSTR pszSubKey);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)  SHDeleteKeyW(_In_ HKEY hkey, _In_opt_ LPCWSTR pszSubKey);
+ #ifdef UNICODE
+ #define SHDeleteKey  SHDeleteKeyW
  #else
  #define SHDeleteKey  SHDeleteKeyA
  #endif // !UNICODE
@@ -891,7 +910,31 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(HKEY)     SHRegDuplicateHKey(_In_ HKEY hkey);
  
  
-@@ -1188,8 +1454,10 @@
+ // These functions open the key, get/set/delete the value, then close
+ // the key.
+ 
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)    SHDeleteValueA(_In_ HKEY hkey, _In_opt_ LPCSTR pszSubKey, _In_ LPCSTR pszValue);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)    SHDeleteValueW(_In_ HKEY hkey, _In_opt_ LPCWSTR pszSubKey, _In_ LPCWSTR pszValue);
+ #ifdef UNICODE
+ #define SHDeleteValue  SHDeleteValueW
+ #else
+ #define SHDeleteValue  SHDeleteValueA
+ #endif // !UNICODE
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)    SHGetValueA(
+     _In_                       HKEY hkey,
+     _In_opt_                   LPCSTR  pszSubKey,
+@@ -1176,6 +1449,7 @@ LWSTDAPI_(LSTATUS)    SHGetValueA(
+     _Out_opt_                  DWORD    *pdwType,
+     _Out_writes_bytes_opt_(*pcbData) void     *pvData,
+     _Inout_opt_                DWORD    *pcbData);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)    SHGetValueW(
+     _In_                       HKEY hkey,
+     _In_opt_                   LPCWSTR  pszSubKey,
+@@ -1188,8 +1462,10 @@ LWSTDAPI_(LSTATUS)    SHGetValueW(
  #else
  #define SHGetValue  SHGetValueA
  #endif // !UNICODE
@@ -902,7 +945,23 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(LSTATUS)    SHSetValueW(_In_ HKEY hkey, _In_opt_ LPCWSTR pszSubKey, _In_opt_ LPCWSTR pszValue, _In_ DWORD dwType,
      _In_reads_bytes_opt_(cbData) LPCVOID pvData, _In_ DWORD cbData);
  #ifdef UNICODE
-@@ -1432,6 +1700,7 @@
+@@ -1414,9 +1690,11 @@ typedef int SRRF;
+ //
+ //      BOOL bExists = ERROR_SUCCESS == SHRegGetValue(hkey, NULL, TEXT("MyValue"), SRRF_RT_ANY, NULL, NULL, NULL)
+ 
++_Win32_SupportedOS_WindowsXP_
+ LWSTDAPI_(LSTATUS) SHRegGetValueA(_In_ HKEY hkey, _In_opt_ LPCSTR pszSubKey, _In_opt_ LPCSTR pszValue,
+     _In_ SRRF srrfFlags, _Out_opt_ DWORD *pdwType, _Out_writes_bytes_to_opt_(*pcbData,*pcbData) void *pvData,
+     _Inout_opt_ DWORD *pcbData);
++_Win32_SupportedOS_WindowsXP_
+ LWSTDAPI_(LSTATUS) SHRegGetValueW(_In_ HKEY hkey, _In_opt_ LPCWSTR pszSubKey, _In_opt_ LPCWSTR pszValue,
+     _In_ SRRF srrfFlags, _Out_opt_ DWORD *pdwType, _Out_writes_bytes_to_opt_(*pcbData,*pcbData) void *pvData,
+     _Inout_opt_ DWORD *pcbData);
+@@ -1429,9 +1707,11 @@ LWSTDAPI_(LSTATUS) SHRegGetValueW(_In_ HKEY hkey, _In_opt_ LPCWSTR pszSubKey, _I
+ LWSTDAPI_(LSTATUS) SHRegSetValue(_In_ HKEY    hkey, _In_opt_ LPCWSTR pszSubKey, _In_opt_ LPCWSTR pszValue, _In_ SRRF srrfFlags,
+     _In_ DWORD dwType, _In_reads_bytes_opt_(cbData) LPCVOID pvData, _In_opt_ DWORD cbData);
+ 
++_Win32_SupportedOS_WindowsVista_
  LWSTDAPI_(LSTATUS) SHRegGetValueFromHKCUHKLM(_In_ PCWSTR pwszKey, _In_opt_ PCWSTR pwszValue, _In_ SRRF srrfFlags,
                                          _Out_opt_ DWORD* pdwType, _Out_writes_bytes_to_opt_(*pcbData,*pcbData) void* pvData,
                                          _Inout_opt_ _When_(pvData != 0, _Pre_notnull_) DWORD * pcbData);
@@ -910,7 +969,147 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  STDAPI_(BOOL) SHRegGetBoolValueFromHKCUHKLM(_In_ PCWSTR pszKey, _In_opt_ PCWSTR pszValue, _In_ BOOL fDefault);
  #endif  // (_WIN32_IE >= 0x0602)
  
-@@ -1630,8 +1899,10 @@
+@@ -1442,6 +1722,7 @@ STDAPI_(BOOL) SHRegGetBoolValueFromHKCUHKLM(_In_ PCWSTR pszKey, _In_opt_ PCWSTR
+ // Additionally, if the data type is REG_EXPAND_SZ these functions will
+ // go ahead and expand out the string, and "massage" the returned *pdwType
+ // to be REG_SZ.
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS) SHQueryValueExA(
+     _In_                       HKEY      hkey,
+     _In_opt_                   LPCSTR  pszValue,
+@@ -1456,6 +1737,7 @@ LWSTDAPI_(LSTATUS) SHQueryValueExA(
+ // Additionally, if the data type is REG_EXPAND_SZ these functions will
+ // go ahead and expand out the string, and "massage" the returned *pdwType
+ // to be REG_SZ.
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS) SHQueryValueExW(
+     _In_                       HKEY      hkey,
+     _In_opt_                   LPCWSTR  pszValue,
+@@ -1471,26 +1753,38 @@ LWSTDAPI_(LSTATUS) SHQueryValueExW(
+ 
+ // Enumeration functions support.
+ 
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHEnumKeyExA(_In_ HKEY hkey, _In_ DWORD dwIndex, _Out_writes_(*pcchName) LPSTR pszName, _Inout_ LPDWORD pcchName);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHEnumKeyExW(_In_ HKEY hkey, _In_ DWORD dwIndex, _Out_writes_(*pcchName) LPWSTR pszName, _Inout_ LPDWORD pcchName);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHEnumValueA(_In_ HKEY hkey, _In_ DWORD dwIndex, _Out_writes_opt_(*pcchValueName) PSTR pszValueName,
+     _Inout_opt_ LPDWORD pcchValueName, _Out_opt_ LPDWORD pdwType, _Out_writes_bytes_to_opt_(*pcbData,*pcbData) void *pvData,
+     _Inout_opt_ LPDWORD pcbData);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHEnumValueW(_In_ HKEY hkey, _In_ DWORD dwIndex, _Out_writes_opt_(*pcchValueName) PWSTR pszValueName,
+     _Inout_opt_ LPDWORD pcchValueName, _Out_opt_ LPDWORD pdwType, _Out_writes_bytes_to_opt_(*pcbData,*pcbData) void *pvData,
+     _Inout_opt_ LPDWORD pcbData);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHQueryInfoKeyA(_In_ HKEY hkey, _Out_opt_ LPDWORD pcSubKeys, _Out_opt_ LPDWORD pcchMaxSubKeyLen, _Out_opt_ LPDWORD pcValues, _Out_opt_ LPDWORD pcchMaxValueNameLen);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHQueryInfoKeyW(_In_ HKEY hkey, _Out_opt_ LPDWORD pcSubKeys, _Out_opt_ LPDWORD pcchMaxSubKeyLen, _Out_opt_ LPDWORD pcValues, _Out_opt_ LPDWORD pcchMaxValueNameLen);
+ 
+ // recursive key copy
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHCopyKeyA(_In_ HKEY hkeySrc, _In_opt_ LPCSTR  pszSrcSubKey, _In_ HKEY hkeyDest, _Reserved_ DWORD fReserved);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHCopyKeyW(_In_ HKEY hkeySrc, _In_opt_ LPCWSTR pszSrcSubKey, _In_ HKEY hkeyDest, _Reserved_ DWORD fReserved);
+ 
+ // Getting and setting file system paths with environment variables
+ 
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)    SHRegGetPathA(_In_ HKEY hKey, _In_opt_ LPCSTR pcszSubKey, _In_opt_ LPCSTR pcszValue, _Out_writes_(MAX_PATH) LPSTR pszPath, _In_ DWORD dwFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)    SHRegGetPathW(_In_ HKEY hKey, _In_opt_ LPCWSTR pcszSubKey, _In_opt_ LPCWSTR pcszValue, _Out_writes_(MAX_PATH) LPWSTR pszPath, _In_ DWORD dwFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)    SHRegSetPathA(_In_ HKEY hKey, _In_opt_ LPCSTR pcszSubKey, _In_opt_ LPCSTR pcszValue, _In_ LPCSTR pcszPath, _In_ DWORD dwFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)    SHRegSetPathW(_In_ HKEY hKey, _In_opt_ LPCWSTR pcszSubKey, _In_opt_ LPCWSTR pcszValue, _In_ LPCWSTR pcszPath, _In_ DWORD dwFlags);
+ 
+ #ifdef UNICODE
+@@ -1540,10 +1834,15 @@ typedef enum
+ typedef HANDLE HUSKEY;  // HUSKEY is a Handle to a User Specific KEY.
+ typedef HUSKEY *PHUSKEY;
+ 
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegCreateUSKeyA(_In_ LPCSTR pszPath, _In_ REGSAM samDesired, _In_opt_ HUSKEY hRelativeUSKey, _Out_ PHUSKEY phNewUSKey, _In_ DWORD dwFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegCreateUSKeyW(_In_ LPCWSTR pwzPath, _In_ REGSAM samDesired, _In_opt_ HUSKEY hRelativeUSKey, _Out_ PHUSKEY phNewUSKey, _In_ DWORD dwFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegOpenUSKeyA(_In_ LPCSTR pszPath, _In_ REGSAM samDesired, _In_opt_ HUSKEY hRelativeUSKey, _Out_ PHUSKEY phNewUSKey, _In_ BOOL fIgnoreHKCU);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegOpenUSKeyW(_In_ LPCWSTR pwzPath, _In_ REGSAM samDesired, _In_opt_ HUSKEY hRelativeUSKey, _Out_ PHUSKEY phNewUSKey, _In_ BOOL fIgnoreHKCU);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegQueryUSValueA(
+     _In_                                      HUSKEY  hUSKey,
+     _In_opt_                                  LPCSTR  pszValue,
+@@ -1553,6 +1852,7 @@ LWSTDAPI_(LSTATUS)     SHRegQueryUSValueA(
+     _In_                                      BOOL    fIgnoreHKCU,
+     _In_reads_bytes_opt_(dwDefaultDataSize)        void *  pvDefaultData,
+     _In_opt_                                  DWORD   dwDefaultDataSize);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegQueryUSValueW(
+     _In_                                      HUSKEY  hUSKey,
+     _In_opt_                                  LPCWSTR  pszValue,
+@@ -1562,26 +1862,40 @@ LWSTDAPI_(LSTATUS)     SHRegQueryUSValueW(
+     _In_                                      BOOL    fIgnoreHKCU,
+     _In_reads_bytes_opt_(dwDefaultDataSize)        void *  pvDefaultData,
+     _In_opt_                                  DWORD   dwDefaultDataSize);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegWriteUSValueA(_In_ HUSKEY hUSKey, _In_ LPCSTR pszValue, _In_ DWORD dwType, _In_reads_bytes_(cbData) const void *pvData, _In_ DWORD cbData, _In_ DWORD dwFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegWriteUSValueW(_In_ HUSKEY hUSKey, _In_ LPCWSTR pwzValue, _In_ DWORD dwType, _In_reads_bytes_(cbData) const void *pvData, _In_ DWORD cbData, _In_ DWORD dwFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegDeleteUSValueA(_In_ HUSKEY hUSKey, _In_ LPCSTR pszValue, _In_ SHREGDEL_FLAGS delRegFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegDeleteUSValueW(_In_ HUSKEY hUSKey, _In_ LPCWSTR pwzValue, _In_ SHREGDEL_FLAGS delRegFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegDeleteEmptyUSKeyW(_In_ HUSKEY hUSKey, _In_ LPCWSTR pwzSubKey, _In_ SHREGDEL_FLAGS delRegFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegDeleteEmptyUSKeyA(_In_ HUSKEY hUSKey, _In_ LPCSTR pszSubKey, _In_ SHREGDEL_FLAGS delRegFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegEnumUSKeyA(_In_ HUSKEY hUSKey, _In_ DWORD dwIndex, _Out_writes_to_(*pcchName,*pcchName) LPSTR pszName, _Inout_ LPDWORD pcchName, _In_ SHREGENUM_FLAGS enumRegFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegEnumUSKeyW(_In_ HUSKEY hUSKey, _In_ DWORD dwIndex, _Out_writes_to_(*pcchName,*pcchName) LPWSTR pwzName, _Inout_ LPDWORD pcchName, _In_ SHREGENUM_FLAGS enumRegFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegEnumUSValueA(_In_ HUSKEY hUSkey, _In_ DWORD dwIndex,
+     _Out_writes_to_(*pcchValueName,*pcchValueName) LPSTR pszValueName, _Inout_ LPDWORD pcchValueName, _Out_opt_ LPDWORD pdwType,
+     _Out_writes_bytes_to_opt_(*pcbData, *pcbData) void *pvData, _Inout_opt_ LPDWORD pcbData, _In_ SHREGENUM_FLAGS enumRegFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegEnumUSValueW(_In_ HUSKEY hUSkey, _In_ DWORD dwIndex,
+     _Out_writes_to_(*pcchValueName,*pcchValueName) LPWSTR pszValueName, _Inout_ LPDWORD pcchValueName, _Out_opt_ LPDWORD pdwType,
+     _Out_writes_bytes_to_opt_(*pcbData, *pcbData) void *pvData, _Inout_opt_ LPDWORD pcbData, _In_ SHREGENUM_FLAGS enumRegFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegQueryInfoUSKeyA(_In_ HUSKEY hUSKey, _Out_opt_ LPDWORD pcSubKeys, _Out_opt_ LPDWORD pcchMaxSubKeyLen, _Out_opt_ LPDWORD pcValues, _Out_opt_ LPDWORD pcchMaxValueNameLen, _In_ SHREGENUM_FLAGS enumRegFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegQueryInfoUSKeyW(_In_ HUSKEY hUSKey, _Out_opt_ LPDWORD pcSubKeys, _Out_opt_ LPDWORD pcchMaxSubKeyLen, _Out_opt_ LPDWORD pcValues, _Out_opt_ LPDWORD pcchMaxValueNameLen, _In_ SHREGENUM_FLAGS enumRegFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegCloseUSKey(_In_ HUSKEY hUSKey);
+ 
+ 
+ // These calls are equal to an SHRegOpenUSKey, SHRegQueryUSValue, and then a SHRegCloseUSKey.
++_Win32_SupportedOS_Windows2000_
+ STDAPI_(LSTATUS) SHRegGetUSValueA(
+     _In_                                      LPCSTR  pszSubKey,
+     _In_opt_                                  LPCSTR  pszValue,
+@@ -1591,6 +1905,7 @@ STDAPI_(LSTATUS) SHRegGetUSValueA(
+     _In_                                      BOOL    fIgnoreHKCU,
+     _In_reads_bytes_opt_(dwDefaultDataSize)        void   *pvDefaultData,
+     _In_                                      DWORD   dwDefaultDataSize);
++_Win32_SupportedOS_Windows2000_
+ STDAPI_(LSTATUS) SHRegGetUSValueW(
+     _In_                                      LPCWSTR  pszSubKey,
+     _In_opt_                                  LPCWSTR  pszValue,
+@@ -1600,8 +1915,11 @@ STDAPI_(LSTATUS) SHRegGetUSValueW(
+     _In_                                      BOOL    fIgnoreHKCU,
+     _In_reads_bytes_opt_(dwDefaultDataSize)        void   *pvDefaultData,
+     _In_                                      DWORD   dwDefaultDataSize);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegSetUSValueA(_In_ LPCSTR pszSubKey, _In_ LPCSTR pszValue, _In_ DWORD dwType, _In_reads_bytes_opt_(cbData) const void *pvData, _In_opt_ DWORD cbData, _In_opt_ DWORD dwFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(LSTATUS)     SHRegSetUSValueW(_In_ LPCWSTR pwzSubKey, _In_ LPCWSTR pwzValue, _In_ DWORD dwType, _In_reads_bytes_opt_(cbData) const void *pvData, _In_opt_ DWORD cbData, _In_opt_ DWORD dwFlags);
++_Win32_SupportedOS_Windows2000_
+ LWSTDAPI_(int)         SHRegGetIntW(_In_ HKEY hk, _In_opt_ PCWSTR pwzKey, _In_ int iDefault);
+ 
+ #ifdef UNICODE
+@@ -1630,8 +1948,10 @@ LWSTDAPI_(int)         SHRegGetIntW(_In_ HKEY hk, _In_opt_ PCWSTR pwzKey, _In_ i
  #define SHRegGetUSValue         SHRegGetUSValueA
  #define SHRegSetUSValue         SHRegSetUSValueA
  #endif
@@ -921,7 +1120,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(BOOL) SHRegGetBoolUSValueW(_In_ LPCWSTR pszSubKey, _In_opt_ LPCWSTR pszValue, _In_ BOOL fIgnoreHKCU, _In_ BOOL fDefault);
  #ifdef UNICODE
  #define SHRegGetBoolUSValue  SHRegGetBoolUSValueW
-@@ -1790,37 +2061,48 @@
+@@ -1790,37 +2110,49 @@ DECLARE_INTERFACE_IID_( IQueryAssociations, IUnknown, "c46ca590-3c3f-11d2-bee6-0
      STDMETHOD (GetString)(THIS_ _In_ ASSOCF flags, _In_ ASSOCSTR str, _In_opt_ LPCWSTR pszExtra, _Out_writes_opt_(*pcchOut) LPWSTR pszOut, _Inout_ DWORD *pcchOut) PURE;
      STDMETHOD (GetKey)(THIS_ _In_ ASSOCF flags, _In_ ASSOCKEY key, _In_opt_ LPCWSTR pszExtra, _Out_ HKEY *phkeyOut) PURE;
      STDMETHOD (GetData)(THIS_ _In_ ASSOCF flags, _In_ ASSOCDATA data, _In_opt_ LPCWSTR pszExtra, _Out_writes_bytes_opt_(*pcbOut) void * pvOut, _Inout_opt_ DWORD *pcbOut) PURE;
@@ -933,6 +1132,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  // use CLSID_QueryAssociations for clsid, object implements IQueryAssociations
  // AssocCreateForClasses() is the more functional version of this API
 -LWSTDAPI AssocCreate(_In_ CLSID clsid, _In_ REFIID riid, _Outptr_ void **ppv);
++_Win32_SupportedOS_Windows2000_
 +LWSTDAPI AssocCreate(_In_ CLSID clsid, _In_ REFIID riid, _COM_Outptr_ void **ppv);
 +_Win32_SupportedOS_Windows8_
  
@@ -972,7 +1172,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI AssocQueryKeyW(_In_ ASSOCF flags, _In_ ASSOCKEY key, _In_ LPCWSTR pszAssoc, _In_opt_ LPCWSTR pszExtra, _Out_ HKEY *phkeyOut);
  #ifdef UNICODE
  #define AssocQueryKey  AssocQueryKeyW
-@@ -1829,6 +2111,7 @@
+@@ -1829,6 +2161,7 @@ LWSTDAPI AssocQueryKeyW(_In_ ASSOCF flags, _In_ ASSOCKEY key, _In_ LPCWSTR pszAs
  #endif // !UNICODE
  
  #if (_WIN32_IE >= 0x0601)
@@ -980,7 +1180,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  //  AssocIsDangerous() checks a file type to determine whether it is "Dangerous"
  //      this maps to the IE download dialog's forcing a prompt to open or save.
  //      dangerous file types should be handled more carefully than other file types.
-@@ -1848,6 +2131,7 @@
+@@ -1848,6 +2181,7 @@ LWSTDAPI_(BOOL) AssocIsDangerous(_In_ PCWSTR pszAssoc);
  #endif  // _WIN32_IE >= 0x0601
  
  #if (_WIN32_IE >= _WIN32_IE_IE60SP2)
@@ -988,7 +1188,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI AssocGetPerceivedType(_In_ PCWSTR pszExt, _Out_ PERCEIVED *ptype, _Out_ PERCEIVEDFLAG *pflag, _Outptr_opt_ PWSTR *ppszType);
  #endif
  
-@@ -1873,15 +2157,19 @@
+@@ -1873,15 +2207,19 @@ LWSTDAPI AssocGetPerceivedType(_In_ PCWSTR pszExt, _Out_ PERCEIVED *ptype, _Out_
  #define __IStream_FWD_DEFINED__
  typedef interface IStream IStream;
  #endif  /* __IStream_FWD_DEFINED__ */
@@ -1008,7 +1208,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(IStream *) SHOpenRegStream2W(_In_ HKEY hkey, _In_opt_ LPCWSTR pszSubkey, _In_opt_ LPCWSTR pszValue, _In_ DWORD grfMode);
  #ifdef UNICODE
  #define SHOpenRegStream2  SHOpenRegStream2W
-@@ -1891,8 +2179,10 @@
+@@ -1891,8 +2229,10 @@ LWSTDAPI_(IStream *) SHOpenRegStream2W(_In_ HKEY hkey, _In_opt_ LPCWSTR pszSubke
  // New code always wants new implementation...
  #undef SHOpenRegStream
  #define SHOpenRegStream SHOpenRegStream2
@@ -1019,7 +1219,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI SHCreateStreamOnFileW(_In_ LPCWSTR pszFile, _In_ DWORD grfMode, _Outptr_ IStream **ppstm);
  #ifdef UNICODE
  #define SHCreateStreamOnFile  SHCreateStreamOnFileW
-@@ -1902,10 +2192,12 @@
+@@ -1902,10 +2242,12 @@ LWSTDAPI SHCreateStreamOnFileW(_In_ LPCWSTR pszFile, _In_ DWORD grfMode, _Outptr
  
  
  #if (_WIN32_IE >= 0x0600)
@@ -1032,7 +1232,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  
  LWSTDAPI_(IStream *) SHCreateMemStream(_In_reads_bytes_opt_(cbInit) const BYTE *pInit, _In_ UINT cbInit);
  
-@@ -1933,7 +2225,9 @@
+@@ -1933,7 +2275,9 @@ LWSTDAPI_(IStream *) SHCreateMemStream(_In_reads_bytes_opt_(cbInit) const BYTE *
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP)
  
  #if (_WIN32_IE >= 0x0603)
@@ -1042,7 +1242,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI GetAcceptLanguagesW(_Out_writes_to_(*pcchLanguages, *pcchLanguages) LPWSTR pszLanguages, _Inout_ DWORD *pcchLanguages);
  #ifdef UNICODE
  #define GetAcceptLanguages  GetAcceptLanguagesW
-@@ -1971,18 +2265,24 @@
+@@ -1971,18 +2315,26 @@ LWSTDAPI GetAcceptLanguagesW(_Out_writes_to_(*pcchLanguages, *pcchLanguages) LPW
  #ifndef NO_ETW_TRACING
  #define SPMODE_EVENTTRACE 0x00008000 // Event Tracing for Windows Enabled
  #endif
@@ -1064,11 +1264,13 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
 +_Win32_SupportedOS_Windows2000_
      LWSTDAPI IUnknown_SetSite(_In_ IUnknown *punk, _In_opt_ IUnknown *punkSite);
 -    LWSTDAPI IUnknown_GetSite(_In_ IUnknown *punk, _In_ REFIID riid, _Outptr_ void **ppv);
++    _Win32_SupportedOS_Windows2000_
 +    LWSTDAPI IUnknown_GetSite(_In_ IUnknown *punk, _In_ REFIID riid, _COM_Outptr_ void **ppv);
++    _Win32_SupportedOS_Windows2000_
      LWSTDAPI IUnknown_QueryService(_In_opt_ IUnknown* punk, _In_ REFGUID guidService, _In_ REFIID riid, _COM_Outptr_ void ** ppvOut);
  
  
-@@ -1990,10 +2290,14 @@
+@@ -1990,10 +2342,14 @@ DWORD WINAPI StopWatchFlush(void);
  #undef IStream_Read
  #undef IStream_Write
  #endif
@@ -1083,7 +1285,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI IStream_Size(_In_ IStream *pstm, _Out_ ULARGE_INTEGER *pui);
  
  // ocidl.h
-@@ -2001,20 +2305,26 @@
+@@ -2001,20 +2357,26 @@ LWSTDAPI IStream_Size(_In_ IStream *pstm, _Out_ ULARGE_INTEGER *pui);
  #define __IConnectionPoint_FWD_DEFINED__
  typedef interface IConnectionPoint IConnectionPoint;
  #endif  /* __IConnectionPoint_FWD_DEFINED__ */
@@ -1110,16 +1312,17 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  
  LWSTDAPI IStream_Copy(_In_ IStream *pstmFrom, _In_ IStream *pstmTo, DWORD cb);
  
-@@ -2035,7 +2345,7 @@
+@@ -2035,7 +2397,8 @@ LWSTDAPI IStream_Copy(_In_ IStream *pstmFrom, _In_ IStream *pstmTo, DWORD cb);
  #define SHGVSPB_USERDEFAULTS        (SHGVSPB_PERUSER | SHGVSPB_ALLFOLDERS)
  #define SHGVSPB_GLOBALDEFAULTS      (SHGVSPB_ALLUSERS | SHGVSPB_ALLFOLDERS)
  
 -LWSTDAPI SHGetViewStatePropertyBag(_In_opt_ PCIDLIST_ABSOLUTE pidl, _In_opt_ PCWSTR pszBagName, DWORD dwFlags, _In_ REFIID riid, _Outptr_ void **ppv);
++_Win32_SupportedOS_WindowsXP_
 +LWSTDAPI SHGetViewStatePropertyBag(_In_opt_ PCIDLIST_ABSOLUTE pidl, _In_opt_ PCWSTR pszBagName, DWORD dwFlags, _In_ REFIID riid, _COM_Outptr_ void **ppv);
  #endif  // (_WIN32_IE >= 0x0600)
  
  // SHFormatDateTime flags
-@@ -2051,8 +2361,10 @@
+@@ -2051,8 +2414,10 @@ LWSTDAPI SHGetViewStatePropertyBag(_In_opt_ PCIDLIST_ABSOLUTE pidl, _In_opt_ PCW
  #define FDTF_LTRDATE            0x00000100      // Left To Right reading order
  #define FDTF_RTLDATE            0x00000200      // Right To Left reading order
  #define FDTF_NOAUTOREADINGORDER 0x00000400      // Don't detect reading order automatically. Useful if you will be converting to Ansi and don't want Unicode reading order characters
@@ -1130,7 +1333,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(int)  SHFormatDateTimeW(_In_ const FILETIME UNALIGNED * pft, _Inout_opt_ DWORD * pdwFlags, _Out_writes_(cchBuf) LPWSTR pszBuf, UINT cchBuf);
  #ifdef UNICODE
  #define SHFormatDateTime  SHFormatDateTimeW
-@@ -2065,13 +2377,17 @@
+@@ -2065,13 +2430,17 @@ LWSTDAPI_(int)  SHFormatDateTimeW(_In_ const FILETIME UNALIGNED * pft, _Inout_op
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -1148,7 +1351,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  _Success_(return > 0)
  LWSTDAPI_(int)  SHUnicodeToUnicode(_In_ PCWSTR pwzSrc, _Out_writes_(cwchBuf) PWSTR pwzDst, _In_ int cwchBuf);
  
-@@ -2093,19 +2409,23 @@
+@@ -2093,19 +2462,23 @@ LWSTDAPI_(int)  SHUnicodeToUnicode(_In_ PCWSTR pwzSrc, _Out_writes_(cwchBuf) PWS
  
  #pragma region Desktop Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -1172,7 +1375,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  // Prevents hang do to hung window on broadcast
  LWSTDAPI_(LRESULT) SHSendMessageBroadcastW(_In_ UINT uMsg, _In_ WPARAM wParam, _In_ LPARAM lParam);
  #ifdef UNICODE
-@@ -2113,8 +2433,10 @@
+@@ -2113,8 +2486,10 @@ LWSTDAPI_(LRESULT) SHSendMessageBroadcastW(_In_ UINT uMsg, _In_ WPARAM wParam, _
  #else
  #define SHSendMessageBroadcast  SHSendMessageBroadcastA
  #endif // !UNICODE
@@ -1183,16 +1386,17 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(WCHAR) SHStripMneumonicW(_Inout_ LPWSTR pszMenu);
  #ifdef UNICODE
  #define SHStripMneumonic  SHStripMneumonicW
-@@ -2165,7 +2487,7 @@
+@@ -2165,7 +2540,8 @@ LWSTDAPI_(WCHAR) SHStripMneumonicW(_Inout_ LPWSTR pszMenu);
  #define OS_MEDIACENTER              35          // eHome Freestyle Project
  #define OS_APPLIANCE                36          // Windows .NET Appliance Server
  
 -LWSTDAPI_(BOOL) IsOS(DWORD dwOS);
++_Win32_SupportedOS_Windows2000_
 +LWSTDAPI_(BOOL) IsOS(_Win32_AssociatedEnum_(OS) DWORD dwOS);
  
  #endif // NO_SHLWAPI_ISOS
  
-@@ -2241,8 +2563,11 @@
+@@ -2241,8 +2617,11 @@ typedef enum
  } SHGLOBALCOUNTER;
  
  #if (NTDDI_VERSION >= NTDDI_WIN7)
@@ -1204,7 +1408,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(long) SHGlobalCounterDecrement(const SHGLOBALCOUNTER id);
  #endif // (NTDDI_VERSION >= NTDDI_WIN7)
  
-@@ -2251,11 +2576,18 @@
+@@ -2251,11 +2630,18 @@ LWSTDAPI_(long) SHGlobalCounterDecrement(const SHGLOBALCOUNTER id);
  
  
  #if (_WIN32_IE >= 0x0603)
@@ -1223,7 +1427,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  
  
  LWSTDAPI_(UINT) WhichPlatform(void);
-@@ -2343,6 +2675,7 @@
+@@ -2343,6 +2729,7 @@ typedef const QITAB *LPCQITAB;
      { (IID*) &Ifoo, OFFSETOFCLASS(Iimpl, Cthis) }
  
  #define QITABENT(Cthis, Ifoo) QITABENTMULTI(Cthis, Ifoo, Ifoo)
@@ -1231,7 +1435,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  
  STDAPI QISearch(_Inout_ void* that, _In_ LPCQITAB pqit, _In_ REFIID riid, _COM_Outptr_ void **ppv);
  
-@@ -2375,10 +2708,13 @@
+@@ -2375,10 +2762,13 @@ STDAPI QISearch(_Inout_ void* that, _In_ LPCQITAB pqit, _In_ REFIID riid, _COM_O
  
  // Types for SHIsLowMemoryMachine
  #define ILMM_IE4    0       // 1997-era machine
@@ -1245,11 +1449,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  
  LWSTDAPI        SHGetInverseCMAP(_Out_writes_bytes_(cbMap) BYTE *pbMap, ULONG cbMap);
  
-@@ -2411,13 +2747,17 @@
+@@ -2411,13 +2801,18 @@ LWSTDAPI        SHGetInverseCMAP(_Out_writes_bytes_(cbMap) BYTE *pbMap, ULONG cb
  #define SHACF_AUTOAPPEND_FORCE_ON       0x40000000  // Ignore the registry default and force the feature on. (Also know as AutoComplete)
  #define SHACF_AUTOAPPEND_FORCE_OFF      0x80000000  // Ignore the registry default and force the feature off. (Also know as AutoComplete)
  
 -LWSTDAPI SHAutoComplete(_In_ HWND hwndEdit, DWORD dwFlags);
++_Win32_SupportedOS_Windows2000_
 +LWSTDAPI SHAutoComplete(_In_ HWND hwndEdit, _Win32_AssociatedEnum_(SHELL_AUTOCOMPLETE_FLAGS) DWORD dwFlags);
  
  #if (_WIN32_IE >= _WIN32_IE_IE60SP2)
@@ -1264,7 +1469,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  
  LWSTDAPI_(BOOL) SHSkipJunction(_In_opt_ IBindCtx* pbc, _In_ const CLSID *pclsid);
  
-@@ -2454,28 +2794,39 @@
+@@ -2454,28 +2849,39 @@ enum
  
  
  typedef DWORD SHCT_FLAGS;   // SHCreateThread flags values
@@ -1304,7 +1509,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  LWSTDAPI_(COLORREF) ColorAdjustLuma(COLORREF clrRGB, int n, BOOL fScale);
  
  
-@@ -2526,12 +2877,14 @@
+@@ -2526,12 +2932,14 @@ typedef struct _DLLVERSIONINFO2
  //
  
  typedef HRESULT (CALLBACK* DLLGETVERSIONPROC)(DLLVERSIONINFO *);
@@ -1319,7 +1524,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Shlwapi.h b/generation/Wi
  // Function to see if Internet Explorer Enhanced Security Configuration is active for the current user
  LWSTDAPI_(BOOL) IsInternetESCEnabled(void);
  #endif // (_WIN32_IE >= 0x0602)
-@@ -2723,3 +3076,8 @@
+@@ -2723,3 +3131,8 @@ __inline PWSTR PathSkipRootW(_In_ PWSTR pszPath)
  
  #endif  // _INC_SHLWAPI
  

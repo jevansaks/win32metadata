@@ -232,6 +232,8 @@ FindCloseChangeNotification(
     _In_ HANDLE hChangeHandle
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 _Win32_RAIIFree_(FindCloseChangeNotification)
 WINBASEAPI
 HANDLE
@@ -242,6 +244,8 @@ FindFirstChangeNotificationA(
     _Win32_AssociatedEnum_(FILE_NOTIFY_CHANGE) _In_ DWORD dwNotifyFilter
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 _Win32_RAIIFree_(FindCloseChangeNotification)
 WINBASEAPI
 HANDLE
@@ -264,6 +268,7 @@ FindFirstChangeNotificationW(
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_RAIIFree_(FindClose)
 _Win32_SetLastError_
 WINBASEAPI
@@ -274,6 +279,7 @@ FindFirstFileA(
     _Out_ LPWIN32_FIND_DATAA lpFindFileData
     );
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_RAIIFree_(FindClose)
 _Win32_SetLastError_
 WINBASEAPI
@@ -292,6 +298,7 @@ FindFirstFileW(
 
 #if (_WIN32_WINNT >= 0x0400)
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_RAIIFree_(FindClose)
 _Win32_SetLastError_
 WINBASEAPI
@@ -306,6 +313,7 @@ FindFirstFileExA(
     _In_ DWORD dwAdditionalFlags
     );
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_RAIIFree_(FindClose)
 _Win32_SetLastError_
 WINBASEAPI
@@ -339,6 +347,7 @@ _Win32_SetLastError_
 _Win32_SupportedOS_WindowsXP_
 WINBASEAPI BOOL WINAPI FindVolumeClose(_In_ HANDLE hFindVolume);
 #endif
+_Win32_SupportedOS_WindowsXP_
 _Win32_RAIIFree_(FindVolumeClose)
 _Win32_SetLastError_
 WINBASEAPI
@@ -766,6 +775,7 @@ GetFileSizeEx(
     _Out_ PLARGE_INTEGER lpFileSize
     );
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_AssociatedEnum_(FILE_TYPE)
 _Win32_SetLastError_
 WINBASEAPI
@@ -789,6 +799,7 @@ GetFinalPathNameByHandleA(
     _Win32_AssociatedEnum_(GETFINALPATHNAMEBYHANDLE_FLAGS) _In_ DWORD dwFlags
     );
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 WINBASEAPI
 DWORD
@@ -1188,6 +1199,7 @@ SetFileAttributesA(
     _In_ DWORD dwFileAttributes
     );
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_SetLastError_
 WINBASEAPI
 BOOL
@@ -1231,6 +1243,7 @@ SetFilePointer(
     _Win32_AssociatedEnum_(SET_FILE_POINTER_MOVE_METHOD) _In_ DWORD dwMoveMethod
     );
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_SetLastError_
 WINBASEAPI
 BOOL
@@ -1242,6 +1255,7 @@ SetFilePointerEx(
     _Win32_AssociatedEnum_(SET_FILE_POINTER_MOVE_METHOD) _In_ DWORD dwMoveMethod
     );
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_SetLastError_
 WINBASEAPI
 BOOL
@@ -1492,6 +1506,7 @@ typedef struct _WIN32_FIND_STREAM_DATA {
 
 } WIN32_FIND_STREAM_DATA, *PWIN32_FIND_STREAM_DATA;
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_RAIIFree_(FindClose)
 _Win32_SetLastError_
 WINBASEAPI
@@ -1558,6 +1573,7 @@ GetTempPathA(
 
 #if _WIN32_WINNT >= 0x0600
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_RAIIFree_(FindClose)
 _Win32_SetLastError_
 WINBASEAPI

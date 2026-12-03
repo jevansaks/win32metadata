@@ -2521,6 +2521,7 @@ typedef CLUSTER_NODE_STATE
     _In_ HNODE hNode
     );
 
+_Win32_SupportedOS_Server2008_
 _Success_(return == ERROR_SUCCESS)
 DWORD
 WINAPI

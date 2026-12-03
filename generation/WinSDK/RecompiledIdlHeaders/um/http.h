@@ -3331,6 +3331,7 @@ HttpReceiveHttpRequest(
     _Out_opt_ PULONG BytesReturned,
     _Inout_opt_ _Win32_Retained_ IN LPOVERLAPPED Overlapped OPTIONAL
     );
+_Win32_SupportedOS_WindowsVista_
 HTTPAPI_LINKAGE
 ULONG
 WINAPI
@@ -3459,6 +3460,7 @@ HttpWaitForDisconnectEx(
     _Reserved_ _In_opt_ IN ULONG Reserved OPTIONAL,
     _Inout_opt_ _Win32_Retained_ IN LPOVERLAPPED Overlapped OPTIONAL
     );
+_Win32_SupportedOS_WindowsVista_
 HTTPAPI_LINKAGE
 ULONG
 WINAPI
@@ -3467,6 +3469,7 @@ HttpCancelHttpRequest(
     IN HTTP_REQUEST_ID RequestId,
     _Inout_opt_ _Win32_Retained_ IN LPOVERLAPPED Overlapped OPTIONAL
     );
+_Win32_SupportedOS_WindowsVista_
 HTTPAPI_LINKAGE
 ULONG
 WINAPI
@@ -3519,6 +3522,7 @@ HttpFlushResponseCache(
     IN ULONG Flags,
     _Inout_opt_ _Win32_Retained_ IN LPOVERLAPPED Overlapped OPTIONAL
     );
+_Win32_SupportedOS_WindowsVista_
 HTTPAPI_LINKAGE
 ULONG
 WINAPI
@@ -3529,6 +3533,7 @@ HttpAddFragmentToCache(
     IN PHTTP_CACHE_POLICY CachePolicy,
     _Inout_opt_ _Win32_Retained_ IN LPOVERLAPPED Overlapped OPTIONAL
     );
+_Win32_SupportedOS_WindowsVista_
 HTTPAPI_LINKAGE
 ULONG
 WINAPI

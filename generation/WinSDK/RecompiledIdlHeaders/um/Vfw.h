@@ -583,6 +583,7 @@ ICGetInfo(
     _In_ DWORD cb
     );
 
+_Win32_SupportedOS_Windows2000_
 HIC
 VFWAPI
 ICOpen(
@@ -591,6 +592,7 @@ ICOpen(
     _In_ UINT wMode
     );
 
+_Win32_SupportedOS_Windows2000_
 HIC
 VFWAPI
 ICOpenFunction(
@@ -607,6 +609,7 @@ ICClose(
     _In_ HIC hic
     );
 
+_Win32_SupportedOS_Windows2000_
 LRESULT
 VFWAPI
 ICSendMessage(
@@ -1167,6 +1170,7 @@ helper routines for DrawDib and MCIAVI...
     ICLocate(fccType, fccHandler, lpbiIn, lpbiOut, ICMODE_DECOMPRESS)
 
 #define ICDrawOpen(fccType, fccHandler, lpbiIn) \
+    _Win32_SupportedOS_Windows2000_
     ICLocate(fccType, fccHandler, lpbiIn, NULL, ICMODE_DRAW)
 
 HIC
@@ -2384,12 +2388,18 @@ STDAPI AVIStreamInfoA (_In_ PAVISTREAM pavi, _Out_writes_bytes_(lSize) LPAVISTRE
 #define AVIStreamInfo	AVIStreamInfoA
 #endif
 
+_Win32_SupportedOS_Windows2000_
 STDAPI_(LONG) AVIStreamFindSample(_In_ PAVISTREAM pavi, _In_ LONG lPos, _In_ LONG lFlags);
+_Win32_SupportedOS_Windows2000_
 STDAPI AVIStreamReadFormat   (_In_ PAVISTREAM pavi, _In_ LONG lPos,_Out_writes_bytes_to_opt_(*lpcbFormat,*lpcbFormat) LPVOID lpFormat,_Inout_ LONG FAR *lpcbFormat);
+_Win32_SupportedOS_Windows2000_
 STDAPI AVIStreamSetFormat    (_In_ PAVISTREAM pavi, _In_ LONG lPos,_In_reads_bytes_(cbFormat) LPVOID lpFormat, _In_ LONG cbFormat);
+_Win32_SupportedOS_Windows2000_
 STDAPI AVIStreamReadData     (_In_ PAVISTREAM pavi, _In_ DWORD fcc, _Out_writes_bytes_to_opt_(*lpcb, *lpcb) LPVOID lp, _Inout_ LONG FAR *lpcb);
+_Win32_SupportedOS_Windows2000_
 STDAPI AVIStreamWriteData    (_In_ PAVISTREAM pavi, _In_ DWORD fcc, _In_reads_bytes_(cb) LPVOID lp, _In_ LONG cb);
 
+_Win32_SupportedOS_Windows2000_
 STDAPI AVIStreamRead         (_In_ PAVISTREAM pavi,
 			      _In_ LONG lStart,
 			      _In_ LONG lSamples,
@@ -2408,12 +2418,17 @@ STDAPI AVIStreamWrite        (_In_ PAVISTREAM pavi,
 
 // Right now, these just use AVIStreamInfo() to get information, then
 // return some of it.  Can they be more efficient?
+_Win32_SupportedOS_Windows2000_
 STDAPI_(LONG) AVIStreamStart        (_In_ PAVISTREAM pavi);
+_Win32_SupportedOS_Windows2000_
 STDAPI_(LONG) AVIStreamLength       (_In_ PAVISTREAM pavi);
+_Win32_SupportedOS_Windows2000_
 STDAPI_(LONG) AVIStreamTimeToSample (_In_ PAVISTREAM pavi, _In_ LONG lTime);
+_Win32_SupportedOS_Windows2000_
 STDAPI_(LONG) AVIStreamSampleToTime (_In_ PAVISTREAM pavi, _In_ LONG lSample);
 
 
+_Win32_SupportedOS_Windows2000_
 STDAPI AVIStreamBeginStreaming(_In_ PAVISTREAM pavi, _In_ LONG lStart, _In_ LONG lEnd, _In_ LONG lRate);
 _Win32_SupportedOS_Windows2000_
 STDAPI AVIStreamEndStreaming(_In_ PAVISTREAM pavi);

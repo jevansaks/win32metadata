@@ -1,6 +1,75 @@
 # Working-first recovery and sidecar reduction
 
-## Current memory-management continuation
+## Current direct-source-owner continuation
+
+The control is published `986ec0555991a9b1ce3a28393e8277bf18d4d3f1`,
+ordinary run [46591395691](https://github.com/jevansaks/win32metadata/actions/runs/46591395691).
+This continuation moves 1,809 existing-vocabulary facts through their actual
+native owners. The [row-level inventory](source-owner-direct-retirements.csv)
+records every retired selector, original row, annotation and owning input.
+
+| Input | Control | Header/IDL transfers | Separately counted ineffective cleanup | Residual |
+| --- | ---: | ---: | ---: | ---: |
+| `WithSetLastError.rsp` | 144 | 128 | 10 | 6 |
+| `supportedOS.rsp` | 7,883 | 1,635 | 0 | 6,248 |
+| `libMappingsManual.rsp` | 358 | 46 | 53 | 259 |
+
+The direct group conserves every pre-existing byte in 145 directly consumed
+shipped headers and updates their complete SDK-10.0.28000.2705 post-MIDL
+patches. OleAcc's four LastError and 17 function-availability facts instead
+belong to complete `cpp_quote` prototypes in `OleAcc.idl`; its authoritative
+pre-MIDL patch and actual generated header are updated together. Production
+`/sal /sal_local` regeneration uses all eight import/include IDL dependencies.
+After removing exactly the 21 new annotation lines, every original OleAcc
+header byte is identical. All 145 final direct patches replay byte-exactly
+through the production generated-header ownership checks.
+
+The error setter deliberately retains `_Win32_SetLastError_`: the P/Invoke
+flag caches the native error set by `SetLastError` into the managed error
+cache. It is not interchangeable with the non-capturing `GetLastError`.
+Generic directory selectors now annotate both real A/W declarations.
+`CM_WaitNoPendingInstallEvents` retains its native macro-renamed
+`CMP_WaitNoPendingInstallEvents` identity. Expected production corrections
+are six newly effective capture flags: BroadcastSystemMessageA, CMP's export,
+GetCurrentDirectoryA/W and SetCurrentDirectoryA/W. The actual hosted image
+must establish this delta; these are not an assumed empty comparison.
+EndTask is an authored native export without an imported method in the
+control image, not active-output migration coverage.
+
+The 10 removed LastError rows address macros, inline wrappers or interfaces
+without a corresponding imported method in the actual control. The 53 manual
+library rows have neither a control-image import nor a selector/A/W token in
+the tracked native header/IDL set. Both are ineffective-input cleanup,
+not header transfers. Generated library-scan results remain unchanged.
+
+Focused coverage passes 72 cases, including all affected historical
+whole-owner fixtures, actual alias/setter identity and the existing interface
+availability mechanism. The historical fixtures now explicitly retain their
+own frozen availability rows while comparing LastError changes; whole-image
+equality, exact getter-bit correction and all native/control assertions remain
+strict. Earlier failures and the corrected unquoted-library trial are retained
+as investigation evidence, not product-reader gaps or passing coverage.
+
+Most untouched availability is still ordinary owner work. A follow-up
+inventory identifies 2,595 effective rows in 225 current-SDK IDL owners,
+verified against actual interface GUIDs and the production MIDL-output catalog.
+It reuses the already-tested annotated forward-declaration pattern in
+ObjIdlbase.Idl, not a new type carrier. Namespaced WinRT lookalikes are excluded.
+Some absent-selected-SDK functions have existing authoritative AdditionalHeaders
+inputs; those must be distinguished from genuinely restored p2p/AllJoyn
+compatibility surfaces. None of these follow-up rows has transfer credit here.
+All JSON, enum, emitter, namespace, reader, helper, CI and timeout inputs remain
+unchanged in this checkpoint.
+
+The incremental OLD is the actual control `winmd` artifact 15463493202:
+WinMD `8F33A5C6815110D8E781E47DB6C40A4F51948E020CBA114F3269FD034E685977`,
+complete API `93793909FF04C8B475A979E66BB29CD7093DC53156D16C4FDD08754C2D544D29`.
+The separate cumulative comparison remains rooted at parent 4390a35a.
+Control timing was 76m09s overall, Tooling 26m37s, SDK preparation 14m07s,
+x86 scrape 27m27s and build/test/package 45m13s. It was already over an hour;
+new timings must distinguish inherited duration from a new regression.
+
+## Historical memory-management continuation
 
 The user resumed migration after ordinary run
 [46549046530](https://github.com/jevansaks/win32metadata/actions/runs/46549046530)

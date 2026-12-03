@@ -549,7 +549,9 @@ typedef struct _IMAGELISTDRAWPARAMS
 #define ILC_ORIGINALSIZE        0x00010000      // Imagelist should accept smaller than set images and apply OriginalSize based on image added
 #define ILC_HIGHQUALITYSCALE    0x00020000      // Imagelist should enable use of the high quality scaler.
 #endif
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI HIMAGELIST  WINAPI ImageList_Create(int cx, int cy, UINT flags, int cInitial, int cGrow);
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI BOOL        WINAPI ImageList_Destroy(_In_opt_ HIMAGELIST himl);
 _Win32_SupportedOS_WindowsVista_
 
@@ -603,6 +605,7 @@ WINCOMMCTRLAPI BOOL        WINAPI ImageList_SetOverlayImage(_In_ HIMAGELIST himl
 #define ILGT_ASYNC              0x00000001
 #endif
 
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI BOOL WINAPI ImageList_Draw(_In_ HIMAGELIST himl, _In_ int i, _In_ HDC hdcDst, _In_ int x, _In_ int y, _Win32_AssociatedEnum_(IMAGE_LIST_DRAW_STYLE) _In_ UINT fStyle);
 
 
@@ -617,12 +620,17 @@ WINCOMMCTRLAPI BOOL        WINAPI ImageList_Replace(_In_ HIMAGELIST himl, _In_ i
 _Win32_SupportedOS_WindowsVista_
 
 WINCOMMCTRLAPI int         WINAPI ImageList_AddMasked(_In_ HIMAGELIST himl, _In_ HBITMAP hbmImage, _In_ COLORREF crMask);
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI BOOL        WINAPI ImageList_DrawEx(_In_ HIMAGELIST himl, _In_ int i, _In_ HDC hdcDst, _In_ int x, _In_ int y, _In_ int dx, _In_ int dy, _In_ COLORREF rgbBk, _In_ COLORREF rgbFg, _Win32_AssociatedEnum_(IMAGE_LIST_DRAW_STYLE) _In_ UINT fStyle);
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI BOOL        WINAPI ImageList_DrawIndirect(_In_ IMAGELISTDRAWPARAMS* pimldp);
 _Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI BOOL        WINAPI ImageList_Remove(_In_ HIMAGELIST himl, _In_ int i);
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI HICON       WINAPI ImageList_GetIcon(_In_ HIMAGELIST himl, _In_ int i, _Win32_AssociatedEnum_(IMAGE_LIST_DRAW_STYLE) _In_ UINT flags);
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI HIMAGELIST  WINAPI ImageList_LoadImageA(HINSTANCE hi, LPCSTR lpbmp, int cx, int cGrow, COLORREF crMask, UINT uType, _Win32_AssociatedEnum_(IMAGE_FLAGS) UINT uFlags);
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI HIMAGELIST  WINAPI ImageList_LoadImageW(HINSTANCE hi, LPCWSTR lpbmp, int cx, int cGrow, COLORREF crMask, UINT uType, _Win32_AssociatedEnum_(IMAGE_FLAGS) UINT uFlags);
 
 #ifdef UNICODE
@@ -633,8 +641,10 @@ WINCOMMCTRLAPI HIMAGELIST  WINAPI ImageList_LoadImageW(HINSTANCE hi, LPCWSTR lpb
 
 #define ILCF_MOVE   (0x00000000)
 #define ILCF_SWAP   (0x00000001)
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI BOOL        WINAPI ImageList_Copy(_In_ HIMAGELIST himlDst, _In_ int iDst, _In_ HIMAGELIST himlSrc, _In_ int iSrc, _Win32_AssociatedEnum_(IMAGE_LIST_COPY_FLAGS) _In_ UINT uFlags);
 
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI BOOL        WINAPI ImageList_BeginDrag(_In_ HIMAGELIST himlTrack, _In_ int iTrack, _In_ int dxHotspot, _In_ int dyHotspot);
 _Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI void        WINAPI ImageList_EndDrag(void);
@@ -668,7 +678,9 @@ WINCOMMCTRLAPI BOOL        WINAPI ImageList_Write(_In_ HIMAGELIST himl, _In_ str
 #define ILP_DOWNLEVEL       1           // Write or reads the stream using downlevel sematics.
 
 
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI HRESULT WINAPI ImageList_ReadEx(_In_ DWORD dwFlags, _In_ struct IStream *pstm, _In_ REFIID riid, _COM_Outptr_ PVOID* ppv);
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI HRESULT WINAPI ImageList_WriteEx(_In_ HIMAGELIST himl, _Win32_AssociatedEnum_(IMAGE_LIST_WRITE_STREAM_FLAGS) _In_ DWORD dwFlags, _In_ struct IStream *pstm);
 #endif
 
@@ -699,6 +711,7 @@ WINCOMMCTRLAPI HIMAGELIST  WINAPI ImageList_Duplicate(_In_ HIMAGELIST himl);
 #endif
 
 #if (NTDDI_VERSION >= NTDDI_WINXP)
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI HRESULT WINAPI HIMAGELIST_QueryInterface(_In_ HIMAGELIST himl, _In_ REFIID riid, _COM_Outptr_ void **ppv);
 
 #ifdef __cplusplus
@@ -7915,14 +7928,19 @@ _TrackMouseEvent(
 _Win32_SupportedOS_WindowsVista_
 
 WINCOMMCTRLAPI BOOL WINAPI FlatSB_EnableScrollBar(HWND, int, UINT);
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI BOOL WINAPI FlatSB_ShowScrollBar(HWND, _Win32_AssociatedEnum_(SCROLLBAR_CONSTANTS) int code, BOOL);
 
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI BOOL WINAPI FlatSB_GetScrollRange(HWND, _Win32_AssociatedEnum_(SCROLLBAR_CONSTANTS) int code, LPINT, LPINT);
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI BOOL WINAPI FlatSB_GetScrollInfo(HWND, _Win32_AssociatedEnum_(SCROLLBAR_CONSTANTS) int code, LPSCROLLINFO);
 
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI int WINAPI FlatSB_GetScrollPos(HWND, _Win32_AssociatedEnum_(SCROLLBAR_CONSTANTS) int code);
 
 
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI BOOL WINAPI FlatSB_GetScrollProp(HWND, _Win32_AssociatedEnum_(WSB_PROP) int propIndex, LPINT);
 #ifdef _WIN64
 WINCOMMCTRLAPI BOOL WINAPI FlatSB_GetScrollPropPtr(HWND, _Win32_AssociatedEnum_(WSB_PROP) int propIndex, PINT_PTR);
@@ -7931,12 +7949,16 @@ WINCOMMCTRLAPI BOOL WINAPI FlatSB_GetScrollPropPtr(HWND, _Win32_AssociatedEnum_(
 #endif
 
 
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI int WINAPI FlatSB_SetScrollPos(HWND, _Win32_AssociatedEnum_(SCROLLBAR_CONSTANTS) int code, int pos, BOOL fRedraw);
 
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI int WINAPI FlatSB_SetScrollInfo(HWND, _Win32_AssociatedEnum_(SCROLLBAR_CONSTANTS) int code, LPSCROLLINFO psi, BOOL fRedraw);
 
 
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI int WINAPI FlatSB_SetScrollRange(HWND, _Win32_AssociatedEnum_(SCROLLBAR_CONSTANTS) int code, int min, int max, BOOL fRedraw);
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI BOOL WINAPI FlatSB_SetScrollProp(HWND, _Win32_AssociatedEnum_(WSB_PROP) UINT index, INT_PTR newValue, BOOL);
 #define FlatSB_SetScrollPropPtr FlatSB_SetScrollProp
 _Win32_SupportedOS_WindowsVista_
@@ -7981,7 +8003,9 @@ enum _LI_METRIC
    LIM_LARGE, // corresponds to SM_CXICON/SM_CYICON
 };
 
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI HRESULT WINAPI LoadIconMetric(HINSTANCE hinst, PCWSTR pszName, _Win32_AssociatedEnum_(_LI_METRIC) int lims, _Out_ HICON *phico);
+_Win32_SupportedOS_WindowsVista_
 WINCOMMCTRLAPI HRESULT WINAPI LoadIconWithScaleDown(HINSTANCE hinst, PCWSTR pszName, int cx, int cy, _Out_ HICON *phico);
 
 #endif // NTDDI_VISTA

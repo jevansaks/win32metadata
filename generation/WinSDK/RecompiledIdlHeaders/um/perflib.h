@@ -200,6 +200,7 @@ WINAPI
     IN ULONG  BufferSize
 );
 #if defined(WIN32METADATA) && defined(__clang__)
+_Win32_SupportedOS_WindowsVista_
 ULONG WINAPI
 PerfStopProvider(
     _In_ HANDLE ProviderHandle
@@ -246,6 +247,7 @@ PerfStartProvider(
     _Out_ PHANDLE Provider
     );
 
+_Win32_SupportedOS_WindowsVista_
 ULONG WINAPI
 PerfStopProvider(
     _In_ HANDLE ProviderHandle
@@ -840,6 +842,7 @@ PerfCloseQueryHandle(
     _In_ HANDLE hQuery
     );
 #endif
+_Win32_SupportedOS_14393_
 _Success_(return == ERROR_SUCCESS)
 ULONG
 WINAPI

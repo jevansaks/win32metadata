@@ -43,6 +43,7 @@ VOID
 
 #if (_WIN32_WINNT >= 0x0600)
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 WINBASEAPI
 _Must_inspect_result_
@@ -99,6 +100,7 @@ CloseThreadpool(
     _Inout_ PTP_POOL ptpp
     );
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 WINBASEAPI
 _Must_inspect_result_
@@ -200,6 +202,7 @@ TrySubmitThreadpoolCallback(
     _In_opt_ PTP_CALLBACK_ENVIRON pcbe
     );
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 WINBASEAPI
 _Must_inspect_result_
@@ -236,6 +239,7 @@ CloseThreadpoolWork(
     _Inout_ PTP_WORK pwk
     );
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 WINBASEAPI
 _Must_inspect_result_
@@ -283,6 +287,7 @@ CloseThreadpoolTimer(
     _Inout_ PTP_TIMER pti
     );
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 WINBASEAPI
 _Must_inspect_result_
@@ -321,6 +326,7 @@ CloseThreadpoolWait(
     _Inout_ PTP_WAIT pwa
     );
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 WINBASEAPI
 _Must_inspect_result_

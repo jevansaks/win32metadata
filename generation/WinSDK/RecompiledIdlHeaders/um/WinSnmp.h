@@ -282,15 +282,19 @@ _Win32_SupportedOS_Windows2000_
 SNMPAPI_STATUS SNMPAPI_CALL   SnmpGetTranslateMode
                               (_Win32_AssociatedEnum_(SNMP_API_TRANSLATE_MODE) OUT smiLPUINT32 nTranslateMode);
 
+_Win32_SupportedOS_Windows2000_
 SNMPAPI_STATUS SNMPAPI_CALL   SnmpSetTranslateMode
                               (_Win32_AssociatedEnum_(SNMP_API_TRANSLATE_MODE) IN smiUINT32 nTranslateMode);
 
+_Win32_SupportedOS_Windows2000_
 SNMPAPI_STATUS SNMPAPI_CALL   SnmpGetRetransmitMode
                               (_Win32_AssociatedEnum_(SNMP_STATUS) OUT smiLPUINT32 nRetransmitMode);
 
+_Win32_SupportedOS_Windows2000_
 SNMPAPI_STATUS SNMPAPI_CALL   SnmpSetRetransmitMode
                               (_Win32_AssociatedEnum_(SNMP_STATUS) IN smiUINT32 nRetransmitMode);
 
+_Win32_SupportedOS_Windows2000_
 SNMPAPI_STATUS SNMPAPI_CALL   SnmpGetTimeout
                               (IN HSNMP_ENTITY hEntity,
                               OUT smiLPTIMETICKS nPolicyTimeout,
@@ -326,6 +330,7 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpStartup
                               _Win32_AssociatedEnum_(SNMP_API_TRANSLATE_MODE) OUT smiLPUINT32 nTranslateMode,
                               _Win32_AssociatedEnum_(SNMP_STATUS) OUT smiLPUINT32 nRetransmitMode);
 
+_Win32_SupportedOS_Windows2000_
 SNMPAPI_STATUS SNMPAPI_CALL   SnmpCleanup
                               (void);
 _Win32_SupportedOS_Windows2000_

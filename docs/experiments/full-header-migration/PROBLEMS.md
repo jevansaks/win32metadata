@@ -10,7 +10,50 @@ historical repros and raw diagnostics are retained in [README.md](README.md)
 and [RECOVERY.md](RECOVERY.md); the current counts are at the top of
 RECOVERY.md. A rejected trial is not migrated coverage.
 
-## Current memory batch: remaining work is not synonymous with reader gaps
+## Current source-owner batches: classify the residue before proposing readers
+
+The direct-owner checkpoint transfers 128 LastError, 1,635 function-availability
+and 46 manual-library rows. It separately removes 10 ineffective LastError and
+53 ineffective library selectors. Exact rows and owners are in
+[source-owner-direct-retirements.csv](source-owner-direct-retirements.csv);
+the remaining inputs are 6 / 6,248 / 259 respectively.
+
+Existing vocabulary handles the selected owners. The remaining six LastError
+rows are AllJoyn compatibility exports, not six demonstrated annotation-reader
+failures. The retained library set includes restored p2p functions, private
+supplemental declarations and generated-header/IDL ownership cases. An existing
+AdditionalHeaders source is not equivalent to a missing owner, and an
+ineffective selector is not equivalent to an unsupported retained contract.
+Generated library scanning is still the default and is not a migration target.
+
+Availability on COM interfaces already has a working, tested native
+forward-declaration path. Matching actual GUIDs finds 2,595 effective rows in
+225 queued current-SDK IDL owners for subsequent source authoring. These are
+ordinary migration work, not a proposed carrier or broad reader gap. A minimal
+record probe that emitted no availability in either its legacy or native form
+was an invalid baseline, not evidence against that proven COM mechanism.
+Namespaced WinRT lookalikes and unresolved native identities remain separate.
+
+Historical whole-owner LastError fixtures initially lost parity because their
+frozen headers lacked the retained availability settings that current native
+headers now supply. Reintroducing those exact historical inputs in the
+fixtures preserves strict complete-image comparisons; it does not mask an API
+diff or restore production sidecars. Quoted ImportLibrary payload validation
+also caught malformed experimental authoring before ordinary CI.
+
+The native error setter's capture flag is intentional. Removing it merely
+because the function has no failure return would leave the managed
+last-P/Invoke-error cache stale. The generic-directory and CMP alias corrections
+instead follow real native declarations and documented error contracts; their
+newly effective flags must remain visible in the ordinary output comparison.
+
+No new handle lifetime, initialized-buffer-extent, field-relative projection,
+namespace or CLR compatibility policy is inferred from this transfer. The
+mechanism/policy categories below remain applicable; their older numerical
+counts describe their own historical checkpoint unless explicitly refreshed
+in the current inventory.
+
+## Historical memory batch: remaining work is not synonymous with reader gaps
 
 Six memory-management LastError rows now move to their actual imported
 declarations in memoryapi.h/heapapi.h, leaving 144 actual rows. Existing

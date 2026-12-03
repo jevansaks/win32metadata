@@ -1,0 +1,13 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/d2d1_2.h b/generation/WinSDK/RecompiledIdlHeaders/um/d2d1_2.h
+index 83a4827d..804e6b7a 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/d2d1_2.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/d2d1_2.h
+@@ -186,6 +186,7 @@ extern "C"
+ #endif
+ 
+ #if NTDDI_VERSION >= NTDDI_WINBLUE
++    _Win32_SupportedOS_Windows81_
+     FLOAT WINAPI 
+     D2D1ComputeMaximumScaleFactor(
+         _In_ CONST D2D1_MATRIX_3X2_F *matrix

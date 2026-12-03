@@ -1,8 +1,9 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h
+index 25d49f69..5fe296b5 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h
-@@ -19,6 +19,7 @@
+@@ -19,6 +19,7 @@ Revision History:
  #define _WINSPOOL_
  
  #include <winapifamily.h>
@@ -10,7 +11,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  
  #ifdef _WINUSER_
  #include <prsht.h>
-@@ -1248,28 +1249,30 @@
+@@ -1248,28 +1249,30 @@ typedef PRINTER_ENUM_VALUESA PRINTER_ENUM_VALUES;
  typedef PPRINTER_ENUM_VALUESA PPRINTER_ENUM_VALUES;
  typedef LPPRINTER_ENUM_VALUESA LPPRINTER_ENUM_VALUES;
  #endif // UNICODE
@@ -45,7 +46,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
                LPBYTE  pPrinterEnum,
                DWORD   cbBuf,
  _Out_         LPDWORD pcbNeeded,
-@@ -1312,6 +1315,7 @@
+@@ -1312,6 +1315,7 @@ _Out_         LPDWORD pcReturned
  
  #define SPOOL_FILE_PERSISTENT    0x00000001
  #define SPOOL_FILE_TEMPORARY     0x00000002
@@ -53,7 +54,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  
  HANDLE
  WINAPI
-@@ -1333,19 +1337,28 @@
+@@ -1333,19 +1337,28 @@ CloseSpoolFileHandle(
  _In_    HANDLE  hPrinter,
  _In_    HANDLE  hSpoolFile
  );
@@ -86,7 +87,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  _In_opt_    LPPRINTER_DEFAULTSW pDefault
  );
  #ifdef UNICODE
-@@ -1412,7 +1425,7 @@
+@@ -1412,7 +1425,7 @@ GetJobA(
  _In_  HANDLE   hPrinter,
        DWORD    JobId,
        DWORD    Level,
@@ -95,7 +96,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
        LPBYTE   pJob,
        DWORD    cbBuf,
  _Out_ LPDWORD  pcbNeeded
-@@ -1423,7 +1436,7 @@
+@@ -1423,7 +1436,7 @@ GetJobW(
  _In_  HANDLE   hPrinter,
        DWORD    JobId,
        DWORD    Level,
@@ -104,7 +105,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
        LPBYTE   pJob,
        DWORD    cbBuf,
  _Out_ LPDWORD  pcbNeeded
-@@ -1433,6 +1446,7 @@
+@@ -1433,6 +1446,7 @@ _Out_ LPDWORD  pcbNeeded
  #else
  #define GetJob  GetJobA
  #endif // !UNICODE
@@ -112,7 +113,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  
  BOOL
  WINAPI
-@@ -1441,12 +1455,13 @@
+@@ -1441,12 +1455,13 @@ _In_  HANDLE  hPrinter,
        DWORD   FirstJob,
        DWORD   NoJobs,
        DWORD   Level,
@@ -127,7 +128,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  BOOL
  WINAPI
  EnumJobsW(
-@@ -1454,7 +1469,7 @@
+@@ -1454,7 +1469,7 @@ _In_  HANDLE  hPrinter,
        DWORD   FirstJob,
        DWORD   NoJobs,
        DWORD   Level,
@@ -136,13 +137,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
        LPBYTE  pJob,
        DWORD   cbBuf,
  _Out_ LPDWORD pcbNeeded,
-@@ -1465,21 +1480,25 @@
+@@ -1465,21 +1480,25 @@ _Out_ LPDWORD pcReturned
  #else
  #define EnumJobs  EnumJobsA
  #endif // !UNICODE
--
 +_Win32_SetLastError_
-+
+ 
 +_Win32_RAIIFree_Handle_(ClosePrinter)
  HANDLE
  WINAPI
@@ -165,7 +165,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  _In_range_(1, 2)
              DWORD      Level,
  _When_(Level == 1, _In_reads_bytes_(sizeof(PRINTER_INFO_1)))
-@@ -1491,12 +1510,14 @@
+@@ -1491,12 +1510,14 @@ _When_(Level == 2, _In_reads_bytes_(sizeof(PRINTER_INFO_2)))
  #else
  #define AddPrinter  AddPrinterA
  #endif // !UNICODE
@@ -180,7 +180,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  
  BOOL
  WINAPI
-@@ -1517,6 +1538,7 @@
+@@ -1517,6 +1538,7 @@ SetPrinterA(
                       LPBYTE  pPrinter,
      _In_             DWORD   Command
      );
@@ -188,7 +188,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  BOOL
  WINAPI
  SetPrinterW(
-@@ -1541,23 +1563,25 @@
+@@ -1541,23 +1563,25 @@ SetPrinterW(
  #else
  #define SetPrinter  SetPrinterA
  #endif // !UNICODE
@@ -216,7 +216,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
        LPBYTE  pPrinter,
        DWORD   cbBuf,
  _Out_ LPDWORD pcbNeeded
-@@ -1567,18 +1591,20 @@
+@@ -1567,18 +1591,20 @@ _Out_ LPDWORD pcbNeeded
  #else
  #define GetPrinter  GetPrinterA
  #endif // !UNICODE
@@ -239,7 +239,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
              DWORD     Level,
  _In_        LPBYTE    pDriverInfo
  );
-@@ -1591,7 +1617,7 @@
+@@ -1591,7 +1617,7 @@ _In_        LPBYTE    pDriverInfo
  BOOL
  WINAPI
  AddPrinterDriverExA(
@@ -248,7 +248,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  _In_range_(2, 8) DWORD    Level,
  _When_(Level == 2, _In_reads_bytes_(sizeof(DRIVER_INFO_2)))
  _When_(Level == 3, _In_reads_bytes_(sizeof(DRIVER_INFO_3)))
-@@ -1604,7 +1630,7 @@
+@@ -1604,7 +1630,7 @@ _In_             DWORD    dwFileCopyFlags
  BOOL
  WINAPI
  AddPrinterDriverExW(
@@ -257,7 +257,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  _In_range_(2, 8) DWORD    Level,
  _When_(Level == 2, _In_reads_bytes_(sizeof(DRIVER_INFO_2)))
  _When_(Level == 3, _In_reads_bytes_(sizeof(DRIVER_INFO_3)))
-@@ -1619,26 +1645,28 @@
+@@ -1619,26 +1645,28 @@ _In_             DWORD    dwFileCopyFlags
  #else
  #define AddPrinterDriverEx  AddPrinterDriverExA
  #endif // !UNICODE
@@ -292,7 +292,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
              LPBYTE        pDriverInfo,
              DWORD          cbBuf,
  _Out_       LPDWORD        pcbNeeded,
-@@ -1654,9 +1682,9 @@
+@@ -1654,9 +1682,9 @@ BOOL
  WINAPI
  GetPrinterDriverA(
  _In_        HANDLE  hPrinter,
@@ -304,7 +304,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
              LPBYTE  pDriverInfo,
              DWORD   cbBuf,
  _Out_       LPDWORD pcbNeeded
-@@ -1665,9 +1693,9 @@
+@@ -1665,9 +1693,9 @@ BOOL
  WINAPI
  GetPrinterDriverW(
  _In_        HANDLE  hPrinter,
@@ -316,7 +316,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
              LPBYTE  pDriverInfo,
              DWORD   cbBuf,
  _Out_       LPDWORD pcbNeeded
-@@ -1681,8 +1709,8 @@
+@@ -1681,8 +1709,8 @@ _Out_       LPDWORD pcbNeeded
  BOOL
  WINAPI
  GetPrinterDriverDirectoryA(
@@ -327,7 +327,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
              DWORD     Level,
  _Out_writes_bytes_opt_(cbBuf)
              LPBYTE    pDriverDirectory,
-@@ -1692,8 +1720,8 @@
+@@ -1692,8 +1720,8 @@ _Out_       LPDWORD   pcbNeeded
  BOOL
  WINAPI
  GetPrinterDriverDirectoryW(
@@ -338,7 +338,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
              DWORD     Level,
  _Out_writes_bytes_opt_(cbBuf)
              LPBYTE    pDriverDirectory,
-@@ -1709,16 +1737,16 @@
+@@ -1709,16 +1737,16 @@ _Out_       LPDWORD   pcbNeeded
  BOOL
  WINAPI
  DeletePrinterDriverA(
@@ -361,7 +361,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  );
  #ifdef UNICODE
  #define DeletePrinterDriver  DeletePrinterDriverW
-@@ -1729,18 +1757,18 @@
+@@ -1729,18 +1757,18 @@ _In_        LPWSTR    pDriverName
  BOOL
  WINAPI
  DeletePrinterDriverExA(
@@ -386,7 +386,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
              DWORD      dwDeleteFlag,
              DWORD      dwVersionFlag
  );
-@@ -1755,18 +1783,18 @@
+@@ -1755,18 +1783,18 @@ _In_        LPWSTR    pDriverName,
  BOOL
  WINAPI
  AddPrintProcessorA(
@@ -413,7 +413,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  );
  #ifdef UNICODE
  #define AddPrintProcessor  AddPrintProcessorW
-@@ -1777,10 +1805,10 @@
+@@ -1777,10 +1805,10 @@ _In_       LPWSTR   pPrintProcessorName
  BOOL
  WINAPI
  EnumPrintProcessorsA(
@@ -427,7 +427,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
             LPBYTE    pPrintProcessorInfo,
             DWORD     cbBuf,
  _Out_      LPDWORD   pcbNeeded,
-@@ -1789,10 +1817,10 @@
+@@ -1789,10 +1817,10 @@ _Out_      LPDWORD   pcReturned
  BOOL
  WINAPI
  EnumPrintProcessorsW(
@@ -441,7 +441,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
             LPBYTE    pPrintProcessorInfo,
             DWORD     cbBuf,
  _Out_      LPDWORD   pcbNeeded,
-@@ -1809,8 +1837,8 @@
+@@ -1809,8 +1837,8 @@ _Out_      LPDWORD   pcReturned
  BOOL
  WINAPI
  GetPrintProcessorDirectoryA(
@@ -452,7 +452,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
             DWORD      Level,
  _Out_writes_bytes_opt_(cbBuf)
             LPBYTE     pPrintProcessorInfo,
-@@ -1820,8 +1848,8 @@
+@@ -1820,8 +1848,8 @@ _Out_      LPDWORD    pcbNeeded
  BOOL
  WINAPI
  GetPrintProcessorDirectoryW(
@@ -463,7 +463,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
             DWORD      Level,
  _Out_writes_bytes_opt_(cbBuf)
             LPBYTE     pPrintProcessorInfo,
-@@ -1838,10 +1866,10 @@
+@@ -1838,10 +1866,10 @@ _Success_(return != FALSE)
  BOOL
  WINAPI
  EnumPrintProcessorDatatypesA(
@@ -477,7 +477,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
              LPBYTE    pDatatypes,
              DWORD     cbBuf,
  _Out_       LPDWORD   pcbNeeded,
-@@ -1851,10 +1879,10 @@
+@@ -1851,10 +1879,10 @@ _Success_(return != FALSE)
  BOOL
  WINAPI
  EnumPrintProcessorDatatypesW(
@@ -491,7 +491,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
              LPBYTE    pDatatypes,
              DWORD     cbBuf,
  _Out_       LPDWORD   pcbNeeded,
-@@ -1869,16 +1897,16 @@
+@@ -1869,16 +1897,16 @@ _Out_       LPDWORD   pcReturned
  BOOL
  WINAPI
  DeletePrintProcessorA(
@@ -514,7 +514,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  );
  #ifdef UNICODE
  #define DeletePrintProcessor  DeletePrintProcessorW
-@@ -1971,7 +1999,7 @@
+@@ -1971,7 +1999,7 @@ WINAPI
  AddJobA(
  _In_    HANDLE  hPrinter,
          DWORD   Level,
@@ -523,7 +523,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
          LPBYTE  pData,
          DWORD   cbBuf,
  _Out_   LPDWORD pcbNeeded
-@@ -1981,7 +2009,7 @@
+@@ -1981,7 +2009,7 @@ WINAPI
  AddJobW(
  _In_    HANDLE  hPrinter,
          DWORD   Level,
@@ -532,7 +532,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
          LPBYTE  pData,
          DWORD   cbBuf,
  _Out_   LPDWORD pcbNeeded
-@@ -2077,7 +2105,7 @@
+@@ -2077,7 +2105,7 @@ DWORD
  WINAPI
  GetPrinterDataA(
  _In_         HANDLE   hPrinter,
@@ -541,7 +541,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  _Out_opt_    LPDWORD  pType,
  _Out_writes_bytes_opt_(nSize)
               LPBYTE   pData,
-@@ -2088,7 +2116,7 @@
+@@ -2088,7 +2116,7 @@ DWORD
  WINAPI
  GetPrinterDataW(
  _In_         HANDLE   hPrinter,
@@ -550,7 +550,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  _Out_opt_    LPDWORD  pType,
  _Out_writes_bytes_opt_(nSize)
               LPBYTE   pData,
-@@ -2174,7 +2202,7 @@
+@@ -2174,7 +2202,7 @@ WINAPI
  EnumPrinterDataExA(
  _In_    HANDLE    hPrinter,
  _In_    LPCSTR  pKeyName,
@@ -559,7 +559,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
          LPBYTE    pEnumValues,
          DWORD     cbEnumValues,
  _Out_   LPDWORD   pcbEnumValues,
-@@ -2185,7 +2213,7 @@
+@@ -2185,7 +2213,7 @@ WINAPI
  EnumPrinterDataExW(
  _In_    HANDLE    hPrinter,
  _In_    LPCWSTR  pKeyName,
@@ -568,7 +568,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
          LPBYTE    pEnumValues,
          DWORD     cbEnumValues,
  _Out_   LPDWORD   pcbEnumValues,
-@@ -2228,7 +2256,7 @@
+@@ -2228,7 +2256,7 @@ DWORD
  WINAPI
  SetPrinterDataA(
  _In_    HANDLE  hPrinter,
@@ -577,7 +577,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
          DWORD   Type,
  _In_reads_bytes_(cbData)
          LPBYTE  pData,
-@@ -2238,7 +2266,7 @@
+@@ -2238,7 +2266,7 @@ DWORD
  WINAPI
  SetPrinterDataW(
  _In_    HANDLE  hPrinter,
@@ -586,7 +586,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
          DWORD   Type,
  _In_reads_bytes_(cbData)
          LPBYTE  pData,
-@@ -2285,13 +2313,13 @@
+@@ -2285,13 +2313,13 @@ DWORD
  WINAPI
  DeletePrinterDataA(
  _In_    HANDLE  hPrinter,
@@ -602,7 +602,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  );
  #ifdef UNICODE
  #define DeletePrinterData  DeletePrinterDataW
-@@ -2562,6 +2590,13 @@
+@@ -2562,6 +2590,13 @@ _In_ HANDLE  hPrinter,
       DWORD   Flags
  );
  
@@ -616,33 +616,33 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  HANDLE
  WINAPI
  FindFirstPrinterChangeNotification(
-@@ -2585,12 +2620,6 @@
- WINAPI
- FreePrinterNotifyInfo(
+@@ -2587,12 +2622,6 @@ FreePrinterNotifyInfo(
  _In_   PPRINTER_NOTIFY_INFO pPrinterNotifyInfo
--    );
--
+     );
+ 
 -BOOL
 -WINAPI
 -FindClosePrinterChangeNotification(
 -_In_   HANDLE hChange
-     );
- 
+-    );
+-
  #define PRINTER_CHANGE_ADD_PRINTER              0x00000001
-@@ -2667,12 +2696,6 @@
+ #define PRINTER_CHANGE_SET_PRINTER              0x00000002
+ #define PRINTER_CHANGE_DELETE_PRINTER           0x00000004
+@@ -2665,12 +2694,6 @@ _In_   LPWSTR   pCaption,
+ #define PRINTER_ERROR_JAM           0x00000002
+ #define PRINTER_ERROR_OUTOFTONER    0x00000004
  
- BOOL
- WINAPI
+-BOOL
+-WINAPI
 -ClosePrinter(
 -_In_ HANDLE hPrinter
 -);
 -
--BOOL
--WINAPI
+ BOOL
+ WINAPI
  AddFormA(
- _In_             HANDLE hPrinter,
- _In_range_(1, 2) DWORD  Level,
-@@ -2699,13 +2722,13 @@
+@@ -2699,13 +2722,13 @@ BOOL
  WINAPI
  DeleteFormA(
  _In_    HANDLE    hPrinter,
@@ -658,7 +658,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  );
  #ifdef UNICODE
  #define DeleteForm  DeleteFormW
-@@ -2719,9 +2742,9 @@
+@@ -2719,9 +2742,9 @@ BOOL
  WINAPI
  GetFormA(
  _In_    HANDLE        hPrinter,
@@ -670,7 +670,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
          LPBYTE        pForm,
          DWORD         cbBuf,
  _Out_   LPDWORD       pcbNeeded
-@@ -2730,9 +2753,9 @@
+@@ -2730,9 +2753,9 @@ BOOL
  WINAPI
  GetFormW(
  _In_    HANDLE        hPrinter,
@@ -682,7 +682,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
          LPBYTE        pForm,
          DWORD         cbBuf,
  _Out_   LPDWORD       pcbNeeded
-@@ -2749,7 +2772,7 @@
+@@ -2749,7 +2772,7 @@ BOOL
  WINAPI
  SetFormA(
  _In_             HANDLE  hPrinter,
@@ -691,7 +691,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  _In_range_(1, 2) DWORD   Level,
  _When_(Level == 1, _In_reads_bytes_(sizeof(FORM_INFO_1A)))
  _When_(Level == 2, _In_reads_bytes_(sizeof(FORM_INFO_2A)))
-@@ -2759,7 +2782,7 @@
+@@ -2759,7 +2782,7 @@ BOOL
  WINAPI
  SetFormW(
  _In_             HANDLE  hPrinter,
@@ -700,7 +700,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  _In_range_(1, 2) DWORD   Level,
  _When_(Level == 1, _In_reads_bytes_(sizeof(FORM_INFO_1W)))
  _When_(Level == 2, _In_reads_bytes_(sizeof(FORM_INFO_2W)))
-@@ -2776,7 +2799,7 @@
+@@ -2776,7 +2799,7 @@ WINAPI
  EnumFormsA(
  _In_    HANDLE  hPrinter,
          DWORD   Level,
@@ -709,7 +709,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
          LPBYTE  pForm,
          DWORD   cbBuf,
  _Out_   LPDWORD pcbNeeded,
-@@ -2787,7 +2810,7 @@
+@@ -2787,7 +2810,7 @@ WINAPI
  EnumFormsW(
  _In_    HANDLE  hPrinter,
          DWORD   Level,
@@ -718,7 +718,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
          LPBYTE  pForm,
          DWORD   cbBuf,
  _Out_   LPDWORD pcbNeeded,
-@@ -2805,7 +2828,7 @@
+@@ -2805,7 +2828,7 @@ WINAPI
  EnumMonitorsA(
  _In_opt_    LPSTR   pName,
              DWORD       Level,
@@ -727,7 +727,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
              LPBYTE      pMonitor,
              DWORD       cbBuf,
  _Out_       LPDWORD    pcbNeeded,
-@@ -2816,7 +2839,7 @@
+@@ -2816,7 +2839,7 @@ WINAPI
  EnumMonitorsW(
  _In_opt_    LPWSTR   pName,
              DWORD       Level,
@@ -736,7 +736,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
              LPBYTE      pMonitor,
              DWORD       cbBuf,
  _Out_       LPDWORD    pcbNeeded,
-@@ -2827,21 +2850,23 @@
+@@ -2827,21 +2850,23 @@ _Out_       LPDWORD    pcReturned
  #else
  #define EnumMonitors  EnumMonitorsA
  #endif // !UNICODE
@@ -762,7 +762,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
              DWORD   Level,
  _In_reads_bytes_opt_(sizeof(MONITOR_INFO_2))
              LPBYTE  pMonitors
-@@ -2851,22 +2876,23 @@
+@@ -2851,22 +2876,24 @@ _In_reads_bytes_opt_(sizeof(MONITOR_INFO_2))
  #else
  #define AddMonitor  AddMonitorA
  #endif // !UNICODE
@@ -780,6 +780,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
 +_In_opt_    LPCSTR     pEnvironment,
 +_In_        LPCSTR     pMonitorName
  );
++_Win32_SetLastError_
  BOOL
  WINAPI
  DeleteMonitorW(
@@ -792,7 +793,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  );
  #ifdef UNICODE
  #define DeleteMonitor  DeleteMonitorW
-@@ -2881,7 +2907,7 @@
+@@ -2881,7 +2908,7 @@ WINAPI
  EnumPortsA(
  _In_opt_    LPSTR pName,
              DWORD   Level,
@@ -801,7 +802,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
              LPBYTE  pPort,
              DWORD   cbBuf,
  _Out_       LPDWORD pcbNeeded,
-@@ -2892,7 +2918,7 @@
+@@ -2892,7 +2919,7 @@ WINAPI
  EnumPortsW(
  _In_opt_    LPWSTR pName,
              DWORD   Level,
@@ -810,7 +811,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
              LPBYTE  pPort,
              DWORD   cbBuf,
  _Out_       LPDWORD pcbNeeded,
-@@ -2903,21 +2929,22 @@
+@@ -2903,21 +2930,23 @@ _Out_       LPDWORD pcReturned
  #else
  #define EnumPorts  EnumPortsA
  #endif // !UNICODE
@@ -826,6 +827,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
 -_In_        LPSTR   pMonitorName
 +_In_        LPCSTR   pMonitorName
  );
++_Win32_SetLastError_
  BOOL
  WINAPI
  AddPortW(
@@ -837,7 +839,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  );
  #ifdef UNICODE
  #define AddPort  AddPortW
-@@ -2930,36 +2957,37 @@
+@@ -2930,36 +2959,38 @@ _In_        LPWSTR   pMonitorName
  BOOL
  WINAPI
  ConfigurePortA(
@@ -872,6 +874,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
 -_In_        LPSTR pPortName
 +_In_        LPCSTR pPortName
  );
++_Win32_SetLastError_
  BOOL
  WINAPI
  DeletePortW(
@@ -883,7 +886,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  );
  #ifdef UNICODE
  #define DeletePort  DeletePortW
-@@ -3016,6 +3044,7 @@
+@@ -3016,6 +3047,7 @@ _In_opt_    LPCWSTR pszPrinter
  #else
  #define SetDefaultPrinter  SetDefaultPrinterA
  #endif // !UNICODE
@@ -891,7 +894,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  
  
  BOOL
-@@ -3027,6 +3056,7 @@
+@@ -3027,6 +3059,7 @@ _In_        LPSTR     pPortName,
  _In_reads_bytes_(sizeof(PORT_INFO_3))
              LPBYTE      pPortInfo
  );
@@ -899,7 +902,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  BOOL
  WINAPI
  SetPortW(
-@@ -3047,12 +3077,12 @@
+@@ -3047,12 +3080,12 @@ _In_reads_bytes_(sizeof(PORT_INFO_3))
  BOOL
  WINAPI
  AddPrinterConnectionA(
@@ -914,7 +917,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
  );
  #ifdef UNICODE
  #define AddPrinterConnection  AddPrinterConnectionW
-@@ -3440,20 +3470,22 @@
+@@ -3440,20 +3473,22 @@ typedef PRINTER_OPTIONSA PRINTER_OPTIONS;
  typedef PPRINTER_OPTIONSA PPRINTER_OPTIONS;
  typedef LPPRINTER_OPTIONSA LPPRINTER_OPTIONS;
  #endif // UNICODE
@@ -939,7 +942,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/W
      _In_opt_      PPRINTER_DEFAULTSW      pDefault,
      _In_opt_      PPRINTER_OPTIONSW       pOptions
      );
-@@ -3788,7 +3820,7 @@
+@@ -3788,7 +3823,7 @@ typedef PCORE_PRINTER_DRIVERA PCORE_PRINTER_DRIVER;
          _In_        HANDLE  hPrinter,
          _In_opt_    LPWSTR pEnvironment,
                      DWORD   Level,

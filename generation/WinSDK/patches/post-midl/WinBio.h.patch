@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h
+index ddd3af2d..e95cd817 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  /*++
  
  Copyright (c) 2007 Microsoft Corporation
-@@ -242,6 +243,7 @@
+@@ -242,6 +243,7 @@ VOID
  (CALLBACK *PWINBIO_ASYNC_COMPLETION_CALLBACK)(
      _In_ PWINBIO_ASYNC_RESULT AsyncResult
      );
@@ -15,7 +16,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  
  ///////////////////////////////////////////////////////////////////////////////
-@@ -255,6 +257,7 @@
+@@ -255,6 +257,7 @@ WinBioEnumServiceProviders(
      _Outptr_result_buffer_(*BspCount) WINBIO_BSP_SCHEMA **BspSchemaArray,
      _Out_ SIZE_T *BspCount
      );
@@ -23,7 +24,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  HRESULT WINAPI
  WinBioEnumBiometricUnits(
-@@ -262,6 +265,7 @@
+@@ -262,6 +265,7 @@ WinBioEnumBiometricUnits(
      _Outptr_result_buffer_(*UnitCount) WINBIO_UNIT_SCHEMA **UnitSchemaArray,
      _Out_ SIZE_T *UnitCount
      );
@@ -31,7 +32,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  HRESULT WINAPI
  WinBioEnumDatabases(
-@@ -269,6 +273,7 @@
+@@ -269,6 +273,7 @@ WinBioEnumDatabases(
      _Outptr_result_buffer_(*StorageCount) WINBIO_STORAGE_SCHEMA **StorageSchemaArray,
      _Out_ SIZE_T *StorageCount
      );
@@ -39,7 +40,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  ///////////////////////////////////////////////////////////////////////////////
  //
-@@ -285,35 +290,41 @@
+@@ -285,35 +290,41 @@ WinBioAsyncOpenFramework(
      _In_ BOOL AsynchronousOpen,
      _Out_opt_ WINBIO_FRAMEWORK_HANDLE *FrameworkHandle
      );
@@ -81,7 +82,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  ///////////////////////////////////////////////////////////////////////////////
  //
-@@ -323,13 +334,14 @@
+@@ -323,13 +334,14 @@ WinBioAsyncMonitorFrameworkChanges(
  HRESULT WINAPI
  WinBioOpenSession(
      _In_ WINBIO_BIOMETRIC_TYPE Factor,
@@ -97,7 +98,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  //
  // Asynchronous sessions...
-@@ -337,7 +349,7 @@
+@@ -337,7 +349,7 @@ WinBioOpenSession(
  HRESULT WINAPI
  WinBioAsyncOpenSession(
      _In_ WINBIO_BIOMETRIC_TYPE Factor,
@@ -106,7 +107,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
      _In_ WINBIO_SESSION_FLAGS Flags,
      _In_reads_opt_(UnitCount) WINBIO_UNIT_ID *UnitArray,
      _In_opt_ SIZE_T UnitCount,
-@@ -350,11 +362,13 @@
+@@ -350,11 +362,13 @@ WinBioAsyncOpenSession(
      _In_ BOOL AsynchronousOpen,
      _Out_opt_ WINBIO_SESSION_HANDLE *SessionHandle
      );
@@ -120,7 +121,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  
  ///////////////////////////////////////////////////////////////////////////////
-@@ -381,6 +395,7 @@
+@@ -381,6 +395,7 @@ VOID
      _In_ BOOLEAN Match,
      _In_ WINBIO_REJECT_DETAIL RejectDetail
      );
@@ -128,7 +129,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  HRESULT WINAPI
  WinBioVerifyWithCallback(
-@@ -390,6 +405,7 @@
+@@ -390,6 +405,7 @@ WinBioVerifyWithCallback(
      _In_ PWINBIO_VERIFY_CALLBACK VerifyCallback,
      _In_opt_ PVOID VerifyCallbackContext
      );
@@ -136,7 +137,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  HRESULT WINAPI
  WinBioIdentify(
-@@ -410,6 +426,7 @@
+@@ -410,6 +426,7 @@ VOID
      _In_ WINBIO_BIOMETRIC_SUBTYPE SubFactor,
      _In_ WINBIO_REJECT_DETAIL RejectDetail
      );
@@ -144,7 +145,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  HRESULT WINAPI
  WinBioIdentifyWithCallback(
-@@ -417,16 +434,19 @@
+@@ -417,16 +434,19 @@ WinBioIdentifyWithCallback(
      _In_ PWINBIO_IDENTIFY_CALLBACK IdentifyCallback,
      _In_opt_ PVOID IdentifyCallbackContext
      );
@@ -164,7 +165,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  
  ///////////////////////////////////////////////////////////////////////////////
-@@ -447,6 +467,7 @@
+@@ -447,6 +467,7 @@ VOID
      _In_ HRESULT OperationStatus,
      _In_ WINBIO_UNIT_ID UnitId
      );
@@ -172,7 +173,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  HRESULT WINAPI
  WinBioLocateSensorWithCallback(
-@@ -454,6 +475,7 @@
+@@ -454,6 +475,7 @@ WinBioLocateSensorWithCallback(
      _In_ PWINBIO_LOCATE_SENSOR_CALLBACK LocateCallback,
      _In_opt_ PVOID LocateCallbackContext
      );
@@ -180,7 +181,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  ///////////////////////////////////////////////////////////////////////////////
  //
-@@ -468,6 +490,7 @@
+@@ -468,6 +490,7 @@ WinBioEnrollBegin(
      );
  
  #if (NTDDI_VERSION >= NTDDI_WINTHRESHOLD)
@@ -188,7 +189,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  HRESULT WINAPI
  WinBioEnrollSelect(
-@@ -476,6 +499,7 @@
+@@ -476,6 +499,7 @@ WinBioEnrollSelect(
      );
  
  #endif // (NTDDI_VERSION >= NTDDI_WINTHRESHOLD)
@@ -196,7 +197,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  HRESULT WINAPI
  WinBioEnrollCapture(
-@@ -490,6 +514,7 @@
+@@ -490,6 +514,7 @@ VOID
      _In_ HRESULT OperationStatus,
      _In_ WINBIO_REJECT_DETAIL RejectDetail
      );
@@ -204,7 +205,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  HRESULT WINAPI
  WinBioEnrollCaptureWithCallback(
-@@ -497,6 +522,7 @@
+@@ -497,6 +522,7 @@ WinBioEnrollCaptureWithCallback(
      _In_ PWINBIO_ENROLL_CAPTURE_CALLBACK EnrollCallback,
      _In_opt_ PVOID EnrollCallbackContext
      );
@@ -212,7 +213,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  HRESULT WINAPI
  WinBioEnrollCommit(
-@@ -504,11 +530,13 @@
+@@ -504,11 +530,13 @@ WinBioEnrollCommit(
      _Out_opt_ WINBIO_IDENTITY *Identity,
      _Out_opt_ BOOLEAN *IsNewTemplate
      );
@@ -226,7 +227,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  HRESULT WINAPI
  WinBioEnumEnrollments(
-@@ -547,6 +575,7 @@
+@@ -547,6 +575,7 @@ VOID
      _In_ HRESULT OperationStatus,
      _In_ PWINBIO_EVENT Event
      );
@@ -234,7 +235,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  HRESULT WINAPI
  WinBioRegisterEventMonitor(
-@@ -555,6 +584,7 @@
+@@ -555,6 +584,7 @@ WinBioRegisterEventMonitor(
      _In_ PWINBIO_EVENT_CALLBACK EventCallback,
      _In_opt_ PVOID EventCallbackContext
      );
@@ -242,7 +243,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  HRESULT WINAPI
  WinBioUnregisterEventMonitor(
-@@ -562,6 +592,7 @@
+@@ -562,6 +592,7 @@ WinBioUnregisterEventMonitor(
      );
  
  #if (NTDDI_VERSION >= NTDDI_WINTHRESHOLD)
@@ -250,7 +251,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  HRESULT WINAPI
  WinBioMonitorPresence(
-@@ -570,6 +601,7 @@
+@@ -570,6 +601,7 @@ WinBioMonitorPresence(
      );
  
  #endif // (NTDDI_VERSION >= NTDDI_WINTHRESHOLD)
@@ -258,7 +259,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  
  ///////////////////////////////////////////////////////////////////////////////
-@@ -598,6 +630,7 @@
+@@ -598,6 +630,7 @@ VOID
      _In_ SIZE_T SampleSize,
      _In_ WINBIO_REJECT_DETAIL RejectDetail
      );
@@ -266,7 +267,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  HRESULT WINAPI
  WinBioCaptureSampleWithCallback(
-@@ -607,6 +640,7 @@
+@@ -607,6 +640,7 @@ WinBioCaptureSampleWithCallback(
      _In_ PWINBIO_CAPTURE_CALLBACK CaptureCallback,
      _In_opt_ PVOID CaptureCallbackContext
      );
@@ -274,7 +275,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  
  ///////////////////////////////////////////////////////////////////////////////
-@@ -621,6 +655,7 @@
+@@ -621,6 +655,7 @@ WinBioDeleteTemplate(
      _In_ WINBIO_IDENTITY *Identity,
      _In_ WINBIO_BIOMETRIC_SUBTYPE SubFactor
      );
@@ -282,7 +283,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  
  ///////////////////////////////////////////////////////////////////////////////
-@@ -633,18 +668,20 @@
+@@ -633,18 +668,20 @@ WinBioLockUnit(
      _In_ WINBIO_SESSION_HANDLE SessionHandle,
      _In_ WINBIO_UNIT_ID UnitId
      );
@@ -304,7 +305,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
      _In_ ULONG ControlCode,
      _In_reads_bytes_(SendBufferSize) PUCHAR SendBuffer,
      _In_ SIZE_T SendBufferSize,
-@@ -653,12 +690,13 @@
+@@ -653,12 +690,13 @@ WinBioControlUnit(
      _Out_range_(<=,ReceiveBufferSize) SIZE_T *ReceiveDataSize,
      _Out_opt_ ULONG *OperationStatus
      );
@@ -319,7 +320,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
      _In_ ULONG ControlCode,
      _In_reads_bytes_(SendBufferSize) PUCHAR SendBuffer,
      _In_ SIZE_T SendBufferSize,
-@@ -667,6 +705,7 @@
+@@ -667,6 +705,7 @@ WinBioControlUnitPrivileged(
      _Out_range_(<=,ReceiveBufferSize) SIZE_T *ReceiveDataSize,
      _Out_opt_ ULONG *OperationStatus
      );
@@ -327,7 +328,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  
  ///////////////////////////////////////////////////////////////////////////////
-@@ -685,6 +724,7 @@
+@@ -685,6 +724,7 @@ WinBioGetProperty(
      _Outptr_result_bytebuffer_maybenull_(*PropertyBufferSize) PVOID *PropertyBuffer,
      _Out_opt_ SIZE_T *PropertyBufferSize
      );
@@ -335,7 +336,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  HRESULT WINAPI
  WinBioSetProperty(
-@@ -697,6 +737,7 @@
+@@ -697,6 +737,7 @@ WinBioSetProperty(
      _In_reads_bytes_(PropertyBufferSize) PVOID PropertyBuffer,
      _In_ SIZE_T PropertyBufferSize
      );
@@ -343,7 +344,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  
  ///////////////////////////////////////////////////////////////////////////////
-@@ -708,6 +749,7 @@
+@@ -708,6 +749,7 @@ HRESULT WINAPI
  WinBioFree(
      _In_ PVOID Address
      );
@@ -351,7 +352,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  
  ///////////////////////////////////////////////////////////////////////////////
-@@ -722,23 +764,27 @@
+@@ -722,23 +764,27 @@ WinBioSetCredential(
      _In_ SIZE_T CredentialSize,
      _In_ WINBIO_CREDENTIAL_FORMAT Format
      );
@@ -379,7 +380,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  HRESULT WINAPI
  WinBioGetCredentialState(
-@@ -746,6 +792,7 @@
+@@ -746,6 +792,7 @@ WinBioGetCredentialState(
      _In_ WINBIO_CREDENTIAL_TYPE Type,
      _Out_ WINBIO_CREDENTIAL_STATE *CredentialState
      );
@@ -387,7 +388,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  HRESULT WINAPI
  WinBioLogonIdentifiedUser(
-@@ -753,6 +800,7 @@
+@@ -753,6 +800,7 @@ WinBioLogonIdentifiedUser(
      );
  
  #if (NTDDI_VERSION >= NTDDI_WINTHRESHOLD)
@@ -395,7 +396,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  ///////////////////////////////////////////////////////////////////////////////
  //
-@@ -767,6 +815,7 @@
+@@ -767,6 +815,7 @@ WinBioGetEnrolledFactors(
      );
  
  #endif // (NTDDI_VERSION >= NTDDI_WINTHRESHOLD)
@@ -403,7 +404,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  ///////////////////////////////////////////////////////////////////////////////
  //
-@@ -776,25 +825,26 @@
+@@ -776,25 +825,28 @@ WinBioGetEnrolledFactors(
  VOID WINAPI
  WinBioGetEnabledSetting(
      _Out_ BOOLEAN* Value,
@@ -411,6 +412,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
 +    _Out_ _Win32_AssociatedEnum_(WINBIO_SETTING_SOURCE) PWINBIO_SETTING_SOURCE_TYPE Source
      );
  
++_Win32_SupportedOS_Windows7_
  VOID WINAPI
  WinBioGetLogonSetting(
      _Out_ BOOLEAN* Value,
@@ -418,6 +420,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
 +    _Out_ _Win32_AssociatedEnum_(WINBIO_SETTING_SOURCE) PWINBIO_SETTING_SOURCE_TYPE Source
      );
  
++_Win32_SupportedOS_Windows7_
  VOID WINAPI
  WinBioGetDomainLogonSetting(
      _Out_ BOOLEAN* Value,
@@ -433,7 +436,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinBio.h b/generation/Win
  
  ///////////////////////////////////////////////////////////////////////////////
  //
-@@ -806,6 +856,7 @@
+@@ -806,6 +858,7 @@ HRESULT WINAPI
  WinBioAcquireFocus(
      void
      );

@@ -828,12 +828,14 @@ WinBioGetEnabledSetting(
     _Out_ _Win32_AssociatedEnum_(WINBIO_SETTING_SOURCE) PWINBIO_SETTING_SOURCE_TYPE Source
     );
 
+_Win32_SupportedOS_Windows7_
 VOID WINAPI
 WinBioGetLogonSetting(
     _Out_ BOOLEAN* Value,
     _Out_ _Win32_AssociatedEnum_(WINBIO_SETTING_SOURCE) PWINBIO_SETTING_SOURCE_TYPE Source
     );
 
+_Win32_SupportedOS_Windows7_
 VOID WINAPI
 WinBioGetDomainLogonSetting(
     _Out_ BOOLEAN* Value,

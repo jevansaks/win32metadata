@@ -1854,6 +1854,7 @@ typedef SC_NOTIFICATION_CALLBACK* PSC_NOTIFICATION_CALLBACK;
 typedef struct _SC_NOTIFICATION_REGISTRATION* PSC_NOTIFICATION_REGISTRATION;
 
 #if defined(WIN32METADATA) && defined(__clang__)
+_Win32_ImportLibrary_("SecHost.dll")
 WINADVAPI
 VOID
 WINAPI
@@ -1861,6 +1862,7 @@ UnsubscribeServiceChangeNotifications (
     _In_      PSC_NOTIFICATION_REGISTRATION pSubscription
     );
 #endif
+_Win32_ImportLibrary_("SecHost.dll")
 WINADVAPI
 DWORD
 WINAPI
@@ -1872,6 +1874,7 @@ SubscribeServiceChangeNotifications (
     _Out_     _Win32_RAIIFree_(UnsubscribeServiceChangeNotifications) PSC_NOTIFICATION_REGISTRATION* pSubscription
     );
 
+_Win32_ImportLibrary_("SecHost.dll")
 WINADVAPI
 VOID
 WINAPI

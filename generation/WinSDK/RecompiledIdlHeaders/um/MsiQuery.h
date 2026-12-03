@@ -475,6 +475,7 @@ UINT WINAPI MsiDatabaseGenerateTransformA(MSIHANDLE hDatabase,
 	LPCSTR   szTransformFile,   // name of generated transform file
 	int       iReserved1,         // reserved argument, not used
 	int       iReserved2);        // reserved argument, not used
+_Win32_SupportedOS_Windows8_
 UINT WINAPI MsiDatabaseGenerateTransformW(MSIHANDLE hDatabase,
 	MSIHANDLE hDatabaseReference, // base database to reference changes
 	LPCWSTR   szTransformFile,   // name of generated transform file

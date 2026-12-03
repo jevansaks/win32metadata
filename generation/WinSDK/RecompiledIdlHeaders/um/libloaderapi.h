@@ -367,6 +367,8 @@ LoadLibraryExA(
     _Win32_AssociatedEnum_(LOAD_LIBRARY_FLAGS) _In_ DWORD dwFlags
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 _Ret_maybenull_
 HMODULE
@@ -431,6 +433,8 @@ LoadResource(
     _In_ HRSRC hResInfo
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 int
 WINAPI
@@ -441,6 +445,8 @@ LoadStringA(
     _In_ int cchBufferMax
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 int
 WINAPI
@@ -684,6 +690,8 @@ EnumResourceNamesW(
     _In_ LONG_PTR lParam
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINBASEAPI
 BOOL
 WINAPI

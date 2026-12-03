@@ -55,6 +55,7 @@ typedef struct _IELAUNCHURLINFO {
 //              previous call to IEShowSaveFileDialog
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IESaveFile(                                   
     _In_ HANDLE    hState,                           
     _In_ LPCWSTR   lpwstrSourceFile                  
@@ -69,6 +70,7 @@ STDAPI IESaveFile(
 //              allocated for the previous call to IEShowSaveFileDialog
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IECancelSaveFile(
     _In_ HANDLE    hState
     );
@@ -85,6 +87,7 @@ STDAPI IECancelSaveFile(
 //              lppwstrDestinationFilePath 
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IEShowSaveFileDialog(                         
     _In_        HWND     hwnd,                       
     _In_        LPCWSTR  lpwstrInitialFileName,      
@@ -107,6 +110,7 @@ STDAPI IEShowSaveFileDialog(
 //              user context
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IEShowOpenFileDialog(
     __in                            HWND     hwnd,
     __inout_ecount(cchMaxFileName)  LPWSTR   lpwstrFileName,
@@ -131,6 +135,7 @@ STDAPI IEShowOpenFileDialog(
 //              the HKEY
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IEGetWriteableLowHKCU(                           
     _Out_ HKEY    *pHKey                             
     );                                               
@@ -148,6 +153,7 @@ STDAPI IEGetWriteableLowHKCU(
 //              lppwstrPath
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IEGetWriteableFolderPath(                     
     _In_        REFGUID clsidFolderID,               
     _Outptr_ LPWSTR   *lppwstrPath                
@@ -161,6 +167,7 @@ STDAPI IEGetWriteableFolderPath(
 //  Synopsis:   Determines if Internet Explorer is running in protected mode
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IEIsProtectedModeProcess(                     
     _Out_ BOOL     *pbResult                         
     );                                               
@@ -173,6 +180,7 @@ STDAPI IEIsProtectedModeProcess(
 //  Synopsis:   Determines if the URL runs in Protected Mode or not
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IEIsProtectedModeURL(                     
     _In_ LPCWSTR lpwstrUrl
     );
@@ -185,6 +193,7 @@ STDAPI IEIsProtectedModeURL(
 //              the URL
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IELaunchURL(                     
     _In_        LPCWSTR lpwstrUrl,
     _Inout_     PROCESS_INFORMATION *lpProcInfo,
@@ -199,6 +208,7 @@ STDAPI IELaunchURL(
 //              the registry
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IERefreshElevationPolicy();
 
 //+-------------------------------------------------------------------------
@@ -208,6 +218,7 @@ STDAPI IERefreshElevationPolicy();
 //  Synopsis:   Retrieves the cookie data from the Protected Mode Cookie store
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IEGetProtectedModeCookie(_In_ LPCWSTR lpszURL,
                                 _In_ LPCWSTR lpszCookieName,
                                 _Inout_updates_(*pcchCookieData) LPWSTR lpszCookieData,
@@ -221,6 +232,7 @@ STDAPI IEGetProtectedModeCookie(_In_ LPCWSTR lpszURL,
 //  Synopsis:   Set the cookie data in the Protected Mode Cookie store
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IESetProtectedModeCookie(_In_ LPCWSTR lpszURL,
                                 _In_ LPCWSTR lpszCookieName,
                                 _In_ LPCWSTR lpszCookieData,
@@ -234,6 +246,7 @@ STDAPI IESetProtectedModeCookie(_In_ LPCWSTR lpszURL,
 //              low process can write into this location during run time.
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IERegisterWritableRegistryKey(
     GUID guid,
     _In_ LPCWSTR lpSubkey,
@@ -248,6 +261,7 @@ STDAPI IERegisterWritableRegistryKey(
 //              low process can write into this location during run time.
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IERegisterWritableRegistryValue(
     GUID guid,
     _In_ LPCWSTR lpPath, 
@@ -265,6 +279,7 @@ STDAPI IERegisterWritableRegistryValue(
 //              low process can not write into this location
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IEUnregisterWritableRegistry(
     GUID guid
 );
@@ -276,6 +291,7 @@ STDAPI IEUnregisterWritableRegistry(
 //  Synopsis:   Call Broker to do RegCreateKeyEx on pre-registered locations
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IERegCreateKeyEx(
   _In_      LPCWSTR lpSubKey,
   _In_      DWORD Reserved,
@@ -293,6 +309,7 @@ STDAPI IERegCreateKeyEx(
 //  Synopsis:   Call Broker to do RegSetValueEx on pre-registered location
 //
 //--------------------------------------------------------------------------
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IERegSetValueEx(
   _In_ LPCWSTR lpSubKey,
   _In_ LPCWSTR lpValueName,

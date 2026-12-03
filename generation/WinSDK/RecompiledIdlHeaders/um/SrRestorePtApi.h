@@ -161,6 +161,7 @@ SRSetRestorePointInternal(
                   _Out_ PSTATEMGRSTATUS   pSMgrStatus,
                   _In_ BOOL           fForceSurrogate
                   );
+_Win32_ImportLibrary_("SrClient.dll")
 _Win32_SupportedOS_WindowsXP_
 
 DWORD __stdcall

@@ -906,6 +906,8 @@ extern BOOL WINAPI CryptCATAdminCalcHashFromFileHandle2(
 //
 
 #if (NTDDI_VERSION < NTDDI_WINBLUE)
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 extern HCATINFO WINAPI CryptCATAdminAddCatalog(
     _In_ HCATADMIN hCatAdmin,
     _In_ PWSTR pwszCatalogFile,
@@ -913,6 +915,8 @@ extern HCATINFO WINAPI CryptCATAdminAddCatalog(
     _Reserved_ DWORD dwFlags
     );
 #else
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 extern HCATINFO WINAPI CryptCATAdminAddCatalog(
     _In_ HCATADMIN hCatAdmin,
     _In_ PWSTR pwszCatalogFile,

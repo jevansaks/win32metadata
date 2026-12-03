@@ -1256,6 +1256,8 @@ GetUrlCacheConfigInfoA(
     _Reserved_ LPDWORD lpcbCacheConfigInfo,
     _In_ DWORD dwFieldControl
     );
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 BOOLAPI
 GetUrlCacheConfigInfoW(
     _Inout_ LPINTERNET_CACHE_CONFIG_INFOW lpCacheConfigInfo,
@@ -1767,6 +1769,7 @@ INTERNETAPI_(DWORD) InternetDialA(
     _Reserved_ DWORD    dwReserved
     );
 
+_Win32_SupportedOS_Windows2000_
 INTERNETAPI_(DWORD) InternetDialW(
     _In_ HWND     hwndParent,
     _In_opt_ LPWSTR   lpszConnectoid,
@@ -1798,6 +1801,7 @@ INTERNETAPI_(DWORD) InternetDial(
 #define INTERNET_DIAL_SHOW_OFFLINE     0x4000
 #define INTERNET_DIAL_UNATTENDED       0x8000
 
+_Win32_SupportedOS_Windows2000_
 INTERNETAPI_(DWORD) InternetHangUp(
     _In_   DWORD_PTR    dwConnection,
     _Reserved_ DWORD        dwReserved);

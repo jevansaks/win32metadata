@@ -1,0 +1,13 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/d2d1_3.h b/generation/WinSDK/RecompiledIdlHeaders/um/d2d1_3.h
+index bab69516..9b055669 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/d2d1_3.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/d2d1_3.h
+@@ -1932,6 +1932,7 @@ extern "C"
+ #endif
+ 
+ #if NTDDI_VERSION >= NTDDI_WINTHRESHOLD
++    _Win32_SupportedOS_10240_
+     void WINAPI 
+     D2D1GetGradientMeshInteriorPointsFromCoonsPatch(
+         _In_ CONST D2D1_POINT_2F *pPoint0,

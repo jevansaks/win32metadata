@@ -144,6 +144,7 @@ struct GdiplusStartupOutput
 // input  - may not be NULL
 // output - may be NULL only if input->SuppressBackgroundThread is FALSE.
 
+_Win32_SupportedOS_WindowsXP_
 extern "C" Status WINAPI GdiplusStartup(
     OUT ULONG_PTR *token,
     const GdiplusStartupInput *input,
@@ -155,6 +156,7 @@ extern "C" Status WINAPI GdiplusStartup(
 // GDI+ API's may not be called after GdiplusShutdown. Pay careful attention
 // to GDI+ object destructors.
 
+_Win32_SupportedOS_WindowsXP_
 extern "C" VOID WINAPI GdiplusShutdown(ULONG_PTR token);
 
 #if _MSC_VER >= 1200

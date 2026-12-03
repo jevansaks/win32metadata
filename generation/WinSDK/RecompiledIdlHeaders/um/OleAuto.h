@@ -140,6 +140,7 @@ WINOLEAUTAPI SafeArrayDestroyDescriptor(_In_ SAFEARRAY * psa);
 _Win32_SupportedOS_WindowsXP_
 WINOLEAUTAPI_(void) SafeArrayReleaseData(_In_ PVOID pData);
 WINOLEAUTAPI SafeArrayDestroyData(_In_ SAFEARRAY * psa);
+_Win32_SupportedOS_WindowsXP_
 WINOLEAUTAPI SafeArrayAddRef(_In_ SAFEARRAY * psa, _Out_ PVOID *ppDataToRelease);
 WINOLEAUTAPI SafeArrayDestroy(_In_ SAFEARRAY * psa);
 WINOLEAUTAPI SafeArrayRedim(_Inout_ SAFEARRAY * psa, _In_ SAFEARRAYBOUND * psaboundNew);

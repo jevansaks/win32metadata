@@ -60,6 +60,7 @@ IcmpCloseHandle(
     _In_ HANDLE  IcmpHandle
     );
 #endif
+_Win32_SupportedOS_Windows2000_
 _Win32_RAIIFree_(IcmpCloseHandle)
 _Win32_SetLastError_
 

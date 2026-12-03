@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h
+index e67b9cb2..506b8dc5 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  /*
  **  WS2TCPIP.H - WinSock2 Extension for TCP/IP protocols
  **
-@@ -114,6 +115,8 @@
+@@ -114,6 +115,8 @@ typedef ADDRINFOEXA     ADDRINFOEX, *PADDRINFOEX;
  #ifdef __cplusplus
  extern "C" {
  #endif
@@ -16,7 +17,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  
  WINSOCK_API_LINKAGE
  INT
-@@ -126,6 +129,7 @@
+@@ -126,6 +129,7 @@ getaddrinfo(
      );
  
  #if (NTDDI_VERSION >= NTDDI_WINXPSP2) || (_WIN32_WINNT >= 0x0502)
@@ -24,7 +25,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  WINSOCK_API_LINKAGE
  INT
  WSAAPI
-@@ -203,6 +207,7 @@
+@@ -185,6 +189,7 @@ void
+ 
+ #pragma region Desktop Family or OneCore Family or Game Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
++_Win32_SupportedOS_WindowsVista_
+ _WINSOCK_DEPRECATED_BY("GetAddrInfoExW()")
+ WINSOCK_API_LINKAGE
+ INT
+@@ -203,6 +208,7 @@ GetAddrInfoExA(
      );
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */
  #pragma endregion
@@ -32,7 +41,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  
  WINSOCK_API_LINKAGE
  INT
-@@ -219,6 +224,7 @@
+@@ -219,6 +225,7 @@ GetAddrInfoExW(
      _In_opt_    LPLOOKUPSERVICE_COMPLETION_ROUTINE  lpCompletionRoutine,
      _Out_opt_   LPHANDLE        lpHandle
      );
@@ -40,7 +49,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  
  WINSOCK_API_LINKAGE
  INT
-@@ -226,6 +232,7 @@
+@@ -226,6 +233,7 @@ WSAAPI
  GetAddrInfoExCancel(
      _In_        LPHANDLE        lpHandle
      );
@@ -48,7 +57,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  
  WINSOCK_API_LINKAGE
  INT
-@@ -320,6 +327,7 @@
+@@ -300,6 +308,7 @@ INT
+ #if (_WIN32_WINNT >= 0x0600)
+ #pragma region Desktop Family or OneCore Family or Games Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
++_Win32_SupportedOS_Windows81_
+ _WINSOCK_DEPRECATED_BY("SetAddrInfoExW()")
+ WINSOCK_API_LINKAGE
+ INT
+@@ -320,6 +329,7 @@ SetAddrInfoExA(
      );
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */
  #pragma endregion
@@ -56,7 +73,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  
  WINSOCK_API_LINKAGE
  INT
-@@ -392,6 +400,8 @@
+@@ -392,6 +402,8 @@ INT
  #endif
  
  #endif
@@ -65,7 +82,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  
  WINSOCK_API_LINKAGE
  VOID
-@@ -401,6 +411,7 @@
+@@ -401,6 +413,7 @@ freeaddrinfo(
      );
  
  #if (NTDDI_VERSION >= NTDDI_WINXPSP2) || (_WIN32_WINNT >= 0x0502)
@@ -73,7 +90,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  WINSOCK_API_LINKAGE
  VOID
  WSAAPI
-@@ -452,6 +463,7 @@
+@@ -443,6 +456,7 @@ VOID
+ 
+ #pragma region App Family or OneCore Family or Games Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
++_Win32_SupportedOS_Windows81_
+ _WINSOCK_DEPRECATED_BY("FreeAddrInfoExW()")
+ WINSOCK_API_LINKAGE
+ void
+@@ -452,6 +466,7 @@ FreeAddrInfoEx(
      );
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */
  #pragma endregion
@@ -81,7 +106,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  
  WINSOCK_API_LINKAGE
  void
-@@ -494,6 +506,8 @@
+@@ -494,6 +509,8 @@ void
  #endif
  
  typedef int socklen_t;
@@ -90,7 +115,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  
  WINSOCK_API_LINKAGE
  INT
-@@ -509,6 +523,7 @@
+@@ -509,6 +526,7 @@ getnameinfo(
      );
  
  #if (NTDDI_VERSION >= NTDDI_WINXPSP2) || (_WIN32_WINNT >= 0x0502)
@@ -98,7 +123,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  WINSOCK_API_LINKAGE
  INT
  WSAAPI
-@@ -567,6 +582,8 @@
+@@ -567,6 +585,8 @@ INT
  
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -107,7 +132,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  WINSOCK_API_LINKAGE
  INT
  WSAAPI
-@@ -577,6 +594,7 @@
+@@ -577,6 +597,7 @@ inet_pton(
      _When_(Family == AF_INET6, _Out_writes_bytes_(sizeof(IN6_ADDR)))
                                                PVOID           pAddrBuf
      );
@@ -115,7 +140,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  
  INT
  WSAAPI
-@@ -587,6 +605,8 @@
+@@ -587,6 +608,8 @@ InetPtonW(
      _When_(Family == AF_INET6, _Out_writes_bytes_(sizeof(IN6_ADDR)))
                                                PVOID           pAddrBuf
      );
@@ -124,7 +149,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  
  PCSTR
  WSAAPI
-@@ -596,6 +616,7 @@
+@@ -596,6 +619,7 @@ inet_ntop(
      _Out_writes_(StringBufSize)         PSTR            pStringBuf,
      _In_                                size_t          StringBufSize
      );
@@ -132,7 +157,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  
  PCWSTR
  WSAAPI
-@@ -1224,6 +1245,8 @@
+@@ -1224,6 +1248,8 @@ WSASetReceivedProcessorOption(
  #ifdef _SECURE_SOCKET_TYPES_DEFINED_
  #pragma region Desktop Family or AppRuntime Package
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_PKG_APPRUNTIME)
@@ -141,7 +166,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  
  //
  // Secure socket API definitions
-@@ -1239,6 +1262,8 @@
+@@ -1239,6 +1265,8 @@ WSASetSocketSecurity (
     _In_opt_ LPWSAOVERLAPPED Overlapped,
     _In_opt_ LPWSAOVERLAPPED_COMPLETION_ROUTINE CompletionRoutine
  );
@@ -150,7 +175,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  
  WINSOCK_API_LINKAGE
  INT
-@@ -1252,6 +1277,8 @@
+@@ -1252,6 +1280,8 @@ WSAQuerySocketSecurity (
     _In_opt_ LPWSAOVERLAPPED Overlapped,
     _In_opt_ LPWSAOVERLAPPED_COMPLETION_ROUTINE CompletionRoutine
  );
@@ -159,7 +184,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  
  WINSOCK_API_LINKAGE
  INT
-@@ -1263,6 +1290,8 @@
+@@ -1263,6 +1293,8 @@ WSASetSocketPeerTargetName (
     _In_opt_ LPWSAOVERLAPPED Overlapped,
     _In_opt_ LPWSAOVERLAPPED_COMPLETION_ROUTINE CompletionRoutine
  );
@@ -168,7 +193,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  
  WINSOCK_API_LINKAGE
  INT
-@@ -1274,6 +1303,8 @@
+@@ -1274,6 +1306,8 @@ WSADeleteSocketPeerTargetName (
     _In_opt_ LPWSAOVERLAPPED Overlapped,
     _In_opt_ LPWSAOVERLAPPED_COMPLETION_ROUTINE CompletionRoutine
  );
@@ -177,7 +202,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/W
  
  WINSOCK_API_LINKAGE
  INT
-@@ -1283,6 +1314,8 @@
+@@ -1283,6 +1317,8 @@ WSAImpersonateSocketPeer (
     _In_reads_bytes_opt_(PeerAddrLen) const struct sockaddr* PeerAddr,
     _In_ ULONG PeerAddrLen
  );

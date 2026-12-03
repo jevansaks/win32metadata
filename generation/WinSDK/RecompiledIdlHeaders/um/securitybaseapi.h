@@ -850,6 +850,7 @@ GetAclInformation(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SetLastError_
 WINADVAPI
 BOOL
 WINAPI
@@ -1003,6 +1004,7 @@ GetSidIdentifierAuthority(
     _In_ PSID pSid
     );
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -1110,6 +1112,8 @@ InitializeAcl(
     _Win32_AssociatedEnum_(ACE_REVISION) _In_ DWORD dwAclRevision
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 BOOL
 WINAPI
@@ -1117,6 +1121,7 @@ InitializeSecurityDescriptor(
     _Out_ PSECURITY_DESCRIPTOR pSecurityDescriptor,
     _In_ DWORD dwRevision
     );
+_Win32_SupportedOS_WindowsXP_
 _Win32_SetLastError_
 
 WINADVAPI

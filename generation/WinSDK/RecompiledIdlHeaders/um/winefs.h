@@ -363,6 +363,7 @@ AddUsersToEncryptedFile(
 
 #if (NTDDI_VERSION >= NTDDI_VISTA)
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -372,6 +373,7 @@ SetUserFileEncryptionKey(
 
 #else
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -420,6 +422,7 @@ EncryptionDisable(
 // in WS03 to use a CONST SECURITY_ATTRIBUTES structure
 #if (NTDDI_VERSION >= NTDDI_WS03)
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -435,6 +438,7 @@ DuplicateEncryptionInfoFile(
 #elif (NTDDI_VERSION >= NTDDI_WINXP)
 
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI

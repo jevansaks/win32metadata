@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h
+index d9e7285c..18dae7d3 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  /*===========================================================================
  
  Copyright (c) Microsoft Corporation. All rights reserved.
-@@ -93,6 +94,7 @@
+@@ -93,6 +94,7 @@ extern "C" {            /* Assume C declarations for C++ */
  #endif /* __cplusplus */
  
  #include <pshpack1.h>   /* Assume byte packing throughout */
@@ -15,7 +16,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  
  //===========================================================================
  //
-@@ -102,7 +104,9 @@
+@@ -102,7 +104,9 @@ extern "C" {            /* Assume C declarations for C++ */
  
  _Check_return_
  SHSTDAPI SHGetMalloc(_Outptr_ IMalloc **ppMalloc);   // CoGetMalloc(MEMCTX_TASK,ppMalloc)
@@ -25,7 +26,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  SHSTDAPI_(void)   SHFree(_In_opt_ void * pv);           // CoTaskMemFree(pv)
  
  
-@@ -386,7 +390,9 @@
+@@ -386,7 +390,9 @@ DECLARE_INTERFACE_IID_(IShellIconOverlay, IUnknown, "7d688a70-c613-11d0-999b-00c
  #define IDO_SHGIOI_LINK   0x0FFFFFFE
  #define IDO_SHGIOI_SLOWFILE 0x0FFFFFFFD
  #define IDO_SHGIOI_DEFAULT  0x0FFFFFFFC
@@ -35,7 +36,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  SHSTDAPI_(int) SHGetIconOverlayIndexW(_In_opt_ LPCWSTR pszIconPath, int iIconIndex);
  #ifdef UNICODE
  #define SHGetIconOverlayIndex  SHGetIconOverlayIndexW
-@@ -649,28 +655,44 @@
+@@ -649,28 +655,44 @@ DECLARE_INTERFACE_IID_(IURLSearchHook2, IURLSearchHook, "5ee44da4-6d32-46e3-86bc
  #define FCIDM_MENU_FIND             (FCIDM_GLOBALFIRST+0x0140)
  #define FCIDM_MENU_EXPLORE          (FCIDM_GLOBALFIRST+0x0150)
  #define FCIDM_MENU_FAVORITES        (FCIDM_GLOBALFIRST+0x0170)
@@ -80,7 +81,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  SHSTDAPI_(PIDLIST_ABSOLUTE)     ILCreateFromPath(_In_ PCTSTR pszPath);
  #else
  #ifdef UNICODE
-@@ -679,6 +701,7 @@
+@@ -679,6 +701,7 @@ SHSTDAPI_(PIDLIST_ABSOLUTE)     ILCreateFromPath(_In_ PCTSTR pszPath);
  #define ILCreateFromPath        ILCreateFromPathA
  #endif  // !UNICODE
  #endif  // NO_WRAPPERS_FOR_ILCREATEFROMPATH
@@ -88,7 +89,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  
  SHSTDAPI SHILCreateFromPath(_In_ PCWSTR pszPath, _Outptr_ PIDLIST_ABSOLUTE *ppidl, _Inout_opt_ DWORD *rgfInOut);
  
-@@ -696,14 +719,17 @@
+@@ -696,14 +719,17 @@ inline PITEMID_CHILD    ILCloneChild(_In_ PCUITEMID_CHILD pidl)   { return ILClo
  inline HRESULT ILLoadFromStreamEx(_In_ IStream *pstm, _Outptr_ PIDLIST_ABSOLUTE *ppidl) { return ILLoadFromStreamEx(pstm, reinterpret_cast<PIDLIST_RELATIVE*>(ppidl)); }
  inline HRESULT ILLoadFromStreamEx(_In_ IStream *pstm, _Outptr_ PITEMID_CHILD *ppidl)    { return ILLoadFromStreamEx(pstm, reinterpret_cast<PIDLIST_RELATIVE*>(ppidl)); }
  #endif // NTDDI_VISTA
@@ -106,7 +107,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  
  inline BOOL ILIsEmpty(_In_opt_ PCUIDLIST_RELATIVE pidl)     { return ((pidl == NULL) || (pidl->mkid.cb==0)); }
  
-@@ -732,6 +758,7 @@
+@@ -732,6 +758,7 @@ extern "C" {
  #define ILIsChild(pidl)         (ILIsEmpty(pidl) || ILIsEmpty(ILNext(pidl)))
  
  #endif // defined(STRICT_TYPED_ITEMIDS) && defined(__cplusplus)
@@ -114,7 +115,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  
  SHSTDAPI_(PIDLIST_RELATIVE) ILAppendID(_In_opt_ PIDLIST_RELATIVE pidl, _In_ LPCSHITEMID pmkid, BOOL fAppend);
  
-@@ -748,13 +775,16 @@
+@@ -748,13 +775,16 @@ enum
  
  
  typedef int GPFIDL_FLAGS;
@@ -131,7 +132,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  //
  // SHGetPathFromIDListW is the old version of SHGetPathFromIDListEx that assumes the size of the buffer (MAX_PATH).
  // The pidl should point to a file system object.
-@@ -765,9 +795,12 @@
+@@ -765,9 +795,12 @@ SHSTDAPI_(BOOL) SHGetPathFromIDListW(_In_ PCIDLIST_ABSOLUTE pidl, _Out_writes_(M
  #else
  #define SHGetPathFromIDList  SHGetPathFromIDListA
  #endif // !UNICODE
@@ -144,7 +145,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  SHSTDAPI_(int) SHCreateDirectoryExW(_In_opt_ HWND hwnd, _In_ LPCWSTR pszPath, _In_opt_ const SECURITY_ATTRIBUTES *psa);
  #ifdef UNICODE
  #define SHCreateDirectoryEx  SHCreateDirectoryExW
-@@ -781,8 +814,10 @@
+@@ -781,8 +814,10 @@ SHSTDAPI_(int) SHCreateDirectoryExW(_In_opt_ HWND hwnd, _In_ LPCWSTR pszPath, _I
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_WINXP)
@@ -155,7 +156,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  
  //  deprecated because of parameter ambiguity
  //  call SHCreateItemWithParent() or SHCreateItemFromIDList() instead
-@@ -889,13 +924,17 @@
+@@ -889,13 +924,17 @@ SHSTDAPI SHCreateShellItem(_In_opt_ PCIDLIST_ABSOLUTE pidlParent, _In_opt_ IShel
  #define CSIDL_FLAG_PER_USER_INIT        0x0800        // combine with CSIDL_ value to indicate per-user init (eg. upgrade)
  #endif  // NTDDI_WINXP
  #define CSIDL_FLAG_MASK                 0xFF00        // mask for all possible flag values
@@ -173,7 +174,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  _Success_(return != 0)
  SHSTDAPI_(BOOL) SHGetSpecialFolderPathW(_Reserved_ HWND hwnd, _Out_writes_(MAX_PATH) LPWSTR pszPath, _In_ int csidl, _In_ BOOL fCreate);
  #ifdef UNICODE
-@@ -905,32 +944,40 @@
+@@ -905,32 +944,40 @@ SHSTDAPI_(BOOL) SHGetSpecialFolderPathW(_Reserved_ HWND hwnd, _Out_writes_(MAX_P
  #endif // !UNICODE
  
  #if (NTDDI_VERSION >= NTDDI_WIN2K)
@@ -214,7 +215,14 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  STDAPI SHGetFolderPathAndSubDirW(_Reserved_ HWND hwnd, _In_ int csidl, _In_opt_ HANDLE hToken, _In_ DWORD dwFlags, _In_opt_ LPCWSTR pszSubDir, _Out_writes_(MAX_PATH) LPWSTR pszPath);
  #ifdef UNICODE
  #define SHGetFolderPathAndSubDir  SHGetFolderPathAndSubDirW
-@@ -1037,26 +1084,29 @@
+@@ -1031,32 +1078,36 @@ typedef enum
+ } KNOWN_FOLDER_FLAG;
+ 
+ 
++_Win32_SupportedOS_WindowsVista_
+ DEFINE_ENUM_FLAG_OPERATORS(KNOWN_FOLDER_FLAG)
+ 
+ STDAPI SHGetKnownFolderIDList(_In_ REFKNOWNFOLDERID rfid,
                                _In_ DWORD /* KNOWN_FOLDER_FLAG */ dwFlags,
                                _In_opt_ HANDLE hToken,
                                _Outptr_ PIDLIST_ABSOLUTE *ppidl);
@@ -246,7 +254,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  #endif // NTDDI_WIN7
  
  #if (NTDDI_VERSION >= NTDDI_WIN2K)
-@@ -1112,6 +1162,7 @@
+@@ -1112,6 +1163,7 @@ typedef struct
  } SHFOLDERCUSTOMSETTINGS, *LPSHFOLDERCUSTOMSETTINGS;
  
  #include <poppack.h>        /* Return to byte packing */
@@ -254,7 +262,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  
  // Gets/Sets the Folder Custom Settings for pszPath based on dwReadWrite. dwReadWrite can be FCS_READ/FCS_WRITE/FCS_FORCEWRITE
  SHSTDAPI SHGetSetFolderCustomSettings(_Inout_ LPSHFOLDERCUSTOMSETTINGS pfcs, _In_ PCWSTR pszPath, DWORD dwReadWrite);
-@@ -1206,8 +1257,10 @@
+@@ -1206,8 +1258,10 @@ typedef struct _browseinfoW {
  #define BFFM_SETSTATUSTEXTW     (WM_USER + 104)
  #define BFFM_SETOKTEXT          (WM_USER + 105) // Unicode only
  #define BFFM_SETEXPANDED        (WM_USER + 106) // Unicode only
@@ -265,7 +273,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  SHSTDAPI_(PIDLIST_ABSOLUTE) SHBrowseForFolderW(_In_ LPBROWSEINFOW lpbi);
  
  #ifdef UNICODE
-@@ -1223,6 +1276,7 @@
+@@ -1223,6 +1277,7 @@ SHSTDAPI_(PIDLIST_ABSOLUTE) SHBrowseForFolderW(_In_ LPBROWSEINFOW lpbi);
  
  #define BFFM_VALIDATEFAILED BFFM_VALIDATEFAILEDA
  #endif
@@ -273,7 +281,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  
  //-------------------------------------------------------------------------
  //
-@@ -1270,6 +1324,7 @@
+@@ -1270,6 +1325,7 @@ enum
  // folder. This is equivalent to call CoCreateInstance with CLSID_ShellDesktop.
  //
  //  CoCreateInstance(CLSID_Desktop, NULL, CLSCTX_INPROC, IID_PPV_ARGS(&pshf));
@@ -281,7 +289,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  //
  _Check_return_
  SHSTDAPI SHGetDesktopFolder(_Outptr_ IShellFolder **ppshf);
-@@ -2150,6 +2205,7 @@
+@@ -2057,6 +2113,7 @@ typedef struct _SHChangeNotifyEntry
+ //
+ //  APIs
+ //
++_Win32_SupportedOS_WindowsXP_
+ SHSTDAPI_(void) SHChangeNotify(LONG wEventId, UINT uFlags, _In_opt_ LPCVOID dwItem1, _In_opt_ LPCVOID dwItem2);
+ 
+ //
+@@ -2150,6 +2207,7 @@ typedef struct SHARDAPPIDINFOLINK
  #else
  #define SHARD_PATH  SHARD_PATHA
  #endif
@@ -289,7 +305,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  
  // The type of the data pointed to by pv is a function of uFlags values that are SHARD_XXX values.  PV can be a PCIDLIST_ABSOLUTE, PCWSTR, PCSTR, SHARDAPPIDINFO, or SHARDAPPIDINFOIDLIST.
  SHSTDAPI_(void) SHAddToRecentDocs(UINT uFlags, _In_opt_ LPCVOID pv);
-@@ -2177,8 +2233,11 @@
+@@ -2177,8 +2235,11 @@ typedef struct _SHChangeUpdateImageIDList {
      WCHAR szName[MAX_PATH];
      USHORT cbZero;
  } SHChangeUpdateImageIDList, * LPSHChangeUpdateImageIDList;
@@ -301,15 +317,28 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  SHSTDAPI_(void) SHUpdateImageW(_In_ LPCWSTR pszHashItem, int iIndex, UINT uFlags, int iImageIndex);
  #ifdef UNICODE
  #define SHUpdateImage  SHUpdateImageW
-@@ -2196,11 +2255,17 @@
+@@ -2187,7 +2248,9 @@ SHSTDAPI_(void) SHUpdateImageW(_In_ LPCWSTR pszHashItem, int iIndex, UINT uFlags
+ #endif // !UNICODE
+ #endif /* NTDDI_WIN2K */
+ 
++_Win32_SupportedOS_Windows2000_
+ SHSTDAPI_(ULONG) SHChangeNotifyRegister(_In_ HWND hwnd, int fSources, LONG fEvents, UINT wMsg, int cEntries, _In_ const SHChangeNotifyEntry *pshcne);
++_Win32_SupportedOS_WindowsXP_
+ SHSTDAPI_(BOOL) SHChangeNotifyDeregister(ULONG ulID);
+ 
+ typedef enum
+@@ -2196,11 +2259,20 @@ typedef enum
      SCNRT_DISABLE = 1,
  } SCNRT_STATUS;
  
 +#if defined(WIN32METADATA) && defined(__clang__)
++_Win32_SupportedOS_Windows2000_
 +SHSTDAPI_(BOOL) SHChangeNotification_Unlock(_In_ HANDLE hLock);
 +#endif
++_Win32_SupportedOS_Windows2000_
 +_Win32_RAIIFree_(SHChangeNotification_Unlock)
  SHSTDAPI_(HANDLE) SHChangeNotification_Lock(_In_ HANDLE hChange, DWORD dwProcId, _Outptr_opt_result_buffer_(2) PIDLIST_ABSOLUTE **pppidl, _Out_opt_ LONG *plEvent);
++_Win32_SupportedOS_Windows2000_
  SHSTDAPI_(BOOL) SHChangeNotification_Unlock(_In_ HANDLE hLock);
 +_Win32_SupportedOS_WindowsXP_
  // The pidls that are given to the view via the ChangeNotifyEvents are simple Pidls,
@@ -319,8 +348,21 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  
  
  _Check_return_
-@@ -2276,15 +2341,17 @@
+@@ -2254,7 +2326,9 @@ typedef struct _SHDESCRIPTIONID {
  
+ // these delegate to IShellFolder2::GetDetailsEx()
+ 
++_Win32_SupportedOS_WindowsXP_
+ SHSTDAPI SHGetDataFromIDListA(_In_ IShellFolder *psf, _In_ PCUITEMID_CHILD pidl, int nFormat, _Out_writes_bytes_(cb) void *pv, int cb);
++_Win32_SupportedOS_WindowsXP_
+ SHSTDAPI SHGetDataFromIDListW(_In_ IShellFolder *psf, _In_ PCUITEMID_CHILD pidl, int nFormat, _Out_writes_bytes_(cb) void *pv, int cb);
+ #ifdef UNICODE
+ #define SHGetDataFromIDList  SHGetDataFromIDListW
+@@ -2274,18 +2348,25 @@ SHSTDAPI SHGetDataFromIDListW(_In_ IShellFolder *psf, _In_ PCUITEMID_CHILD pidl,
+ #define PRF_REQUIREABSOLUTE         0x0010
+ #endif
+ 
++_Win32_SupportedOS_Windows2000_
  SHSTDAPI_(int) RestartDialog(_In_opt_ HWND hwnd, _In_opt_ PCWSTR pszPrompt, DWORD dwReturn);
  #if (NTDDI_VERSION >= NTDDI_WINXP)
 +_Win32_SupportedOS_Windows2000_
@@ -328,18 +370,23 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  #endif
  
 -SHSTDAPI SHCoCreateInstance(_In_opt_ PCWSTR pszCLSID, _In_opt_ const CLSID *pclsid, _In_opt_ IUnknown *pUnkOuter, _In_ REFIID riid, _Outptr_ void **ppv);
++_Win32_SupportedOS_WindowsXP_
 +SHSTDAPI SHCoCreateInstance(_In_opt_ PCWSTR pszCLSID, _In_opt_ const CLSID *pclsid, _In_opt_ IUnknown *pUnkOuter, _In_ REFIID riid, _COM_Outptr_ void **ppv);
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
 -SHSTDAPI SHCreateDataObject(_In_opt_ PCIDLIST_ABSOLUTE pidlFolder, _In_ UINT cidl, _In_reads_opt_(cidl) PCUITEMID_CHILD_ARRAY apidl, _In_opt_ IDataObject *pdtInner, _In_ REFIID riid, _Outptr_ void **ppv);
++_Win32_SupportedOS_WindowsVista_
 +SHSTDAPI SHCreateDataObject(_In_opt_ PCIDLIST_ABSOLUTE pidlFolder, _In_ UINT cidl, _In_reads_opt_(cidl) PCUITEMID_CHILD_ARRAY apidl, _In_opt_ IDataObject *pdtInner, _In_ REFIID riid, _COM_Outptr_ void **ppv);
  #endif
++_Win32_SupportedOS_Windows2000_
  SHSTDAPI CIDLData_CreateFromIDArray(_In_ PCIDLIST_ABSOLUTE pidlFolder, _In_ UINT cidl, _In_reads_opt_(cidl) PCUIDLIST_RELATIVE_ARRAY apidl, _Outptr_ IDataObject **ppdtobj);
 +_Win32_SupportedOS_WindowsXP_
  SHSTDAPI SHCreateStdEnumFmtEtc(_In_ UINT cfmt, _In_reads_(cfmt) const FORMATETC afmt[], _Outptr_ IEnumFORMATETC **ppenumFormatEtc);
++_Win32_SupportedOS_WindowsXP_
  SHSTDAPI SHDoDragDrop(_In_opt_ HWND hwnd, _In_ IDataObject *pdata, _In_opt_ IDropSource *pdsrc, _In_ DWORD dwEffect, _Out_ DWORD *pdwEffect);
  // stuff for doing auto scrolling
-@@ -2296,13 +2363,20 @@
+ #define NUM_POINTS      3
+@@ -2296,13 +2377,20 @@ typedef struct {        // asd
      POINT pts[NUM_POINTS];
      DWORD dwTimes[NUM_POINTS];
  } AUTO_SCROLL_DATA;
@@ -360,7 +407,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  SHSTDAPI_(BOOL) DAD_AutoScroll(HWND hwnd, AUTO_SCROLL_DATA *pad, const POINT *pptNow);
  typedef struct {
      WORD cLength;
-@@ -2324,11 +2398,15 @@
+@@ -2324,11 +2412,15 @@ typedef struct {
  } CABINETSTATE, * LPCABINETSTATE;
  
  #define CABINETSTATE_VERSION 2
@@ -376,7 +423,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  SHSTDAPI_(BOOL) PathIsExe(_In_ PCWSTR pszPath);
  //
  //  Return codes from PathCleanupSpec.  Negative return values are
-@@ -2339,15 +2417,19 @@
+@@ -2339,21 +2431,28 @@ SHSTDAPI_(BOOL) PathIsExe(_In_ PCWSTR pszPath);
  #define PCS_REMOVEDCHAR     0x00000002
  #define PCS_TRUNCATED       0x00000004
  #define PCS_PATHTOOLONG     0x00000008  // Always combined with FATAL
@@ -384,6 +431,8 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  
  SHSTDAPI_(int) PathCleanupSpec(_In_opt_ PCWSTR pszDir, _Inout_ PWSTR pszSpec);
  
++_Win32_SetLastError_
++_Win32_SupportedOS_WindowsXP_
  SHSTDAPI_(int) PathResolve(_Inout_updates_(MAX_PATH) PWSTR pszPath, _In_opt_ PZPCWSTR dirs, UINT fFlags);
  SHSTDAPI_(BOOL) GetFileNameFromBrowse(_In_opt_ HWND hwnd, _Inout_updates_(cchFilePath) PWSTR pszFilePath, UINT cchFilePath,
                                        _In_opt_ PCWSTR pszWorkingDir, _In_ PCWSTR pszDefExt, _In_opt_ PCWSTR pszFilters, _In_opt_ PCWSTR pszTitle);
@@ -396,7 +445,30 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  SHSTDAPI_(int) IsNetDrive(int iDrive);
  // Flags for Shell_MergeMenus
  #define MM_ADDSEPARATOR         0x00000001L
-@@ -2471,8 +2553,11 @@
+ #define MM_SUBMENUSHAVEIDS      0x00000002L
+ #define MM_DONTREMOVESEPS       0x00000004L
+ 
++_Win32_SupportedOS_WindowsXP_
+ SHSTDAPI_(UINT) Shell_MergeMenus(_In_ HMENU hmDst, _In_ HMENU hmSrc, UINT uInsert, UINT uIDAdjust, UINT uIDAdjustMax, ULONG uFlags);
+ 
+ 
+@@ -2372,6 +2471,7 @@ SHSTDAPI_(UINT) Shell_MergeMenus(_In_ HMENU hmDst, _In_ HMENU hmSrc, UINT uInser
+  *
+  *     TRUE if the Properties command was invoked
+  */
++_Win32_SupportedOS_WindowsXP_
+ SHSTDAPI_(BOOL) SHObjectProperties(_In_opt_ HWND hwnd, _In_ DWORD shopObjectType, _In_ PCWSTR pszObjectName, _In_opt_ PCWSTR pszPropertyPage);
+ 
+ #define SHOP_PRINTERNAME 0x00000001  // pszObjectName points to a printer friendly name
+@@ -2447,6 +2547,7 @@ SHSTDAPI_(BOOL) SHObjectProperties(_In_opt_ HWND hwnd, _In_ DWORD shopObjectType
+  *      last time".
+  *
+  */
++_Win32_SupportedOS_WindowsXP_
+ SHSTDAPI_(DWORD) SHFormatDrive(_In_ HWND hwnd, UINT drive, UINT fmtID, UINT options);
+ 
+ //
+@@ -2471,8 +2572,11 @@ SHSTDAPI_(DWORD) SHFormatDrive(_In_ HWND hwnd, UINT drive, UINT fmtID, UINT opti
  #define HPSXA_DEFINED
  DECLARE_HANDLE( HPSXA );
  #endif
@@ -408,7 +480,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  WINSHELLAPI UINT WINAPI SHReplaceFromPropSheetExtArray(_In_ HPSXA hpsxa, UINT uPageID, _In_ LPFNADDPROPSHEETPAGE lpfnReplaceWith, LPARAM lParam);
  
  // shell restriction values, parameter for SHRestricted()
-@@ -2698,22 +2783,32 @@
+@@ -2698,22 +2802,32 @@ typedef enum RESTRICTIONS
  #endif  // NTDDI_VISTA
  #endif  // NTDDI_WINXPSP2
  } RESTRICTIONS;
@@ -441,18 +513,20 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  // both ANSI and UNICODE
  SHSTDAPI SHStartNetConnectionDialogW(_In_opt_ HWND hwnd, _In_opt_ LPCWSTR pszRemoteName, DWORD dwType);
  #ifdef UNICODE
-@@ -2721,8 +2816,10 @@
+@@ -2721,8 +2835,12 @@ SHSTDAPI SHStartNetConnectionDialogW(_In_opt_ HWND hwnd, _In_opt_ LPCWSTR pszRem
  #else
  #define SHStartNetConnectionDialog  SHStartNetConnectionDialogA
  #endif // !UNICODE
++_Win32_SupportedOS_WindowsXP_
 +_Win32_PreserveResult_
  SHSTDAPI SHDefExtractIconA(_In_ LPCSTR pszIconFile, int iIndex, UINT uFlags,
                             _Out_opt_ HICON *phiconLarge, _Out_opt_ HICON *phiconSmall, UINT nIconSize);
++_Win32_SupportedOS_WindowsXP_
 +_Win32_PreserveResult_
  SHSTDAPI SHDefExtractIconW(_In_ LPCWSTR pszIconFile, int iIndex, UINT uFlags,
                             _Out_opt_ HICON *phiconLarge, _Out_opt_ HICON *phiconSmall, UINT nIconSize);
  #ifdef UNICODE
-@@ -2765,13 +2862,18 @@
+@@ -2765,13 +2883,18 @@ typedef struct _openasinfo
  #include <poppack.h>        /* Return to byte packing */
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -471,7 +545,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  SHSTDAPI_(int)  Shell_GetCachedImageIndexW(_In_ LPCWSTR pszIconPath, int iIconIndex, UINT uIconFlags);
  #ifdef UNICODE
  #define Shell_GetCachedImageIndex  Shell_GetCachedImageIndexW
-@@ -2816,14 +2918,21 @@
+@@ -2789,6 +2912,7 @@ SHSTDAPI_(int)  Shell_GetCachedImageIndexW(_In_ LPCWSTR pszIconPath, int iIconIn
+ #define VALIDATEUNC_VALID       0x0007          // valid flags
+ #endif
+ 
++_Win32_SupportedOS_WindowsXP_
+ SHSTDAPI_(BOOL) SHValidateUNC(_In_opt_ HWND hwndOwner, _Inout_ PWSTR pszFile, UINT fConnect);
+ #define PIFNAMESIZE     30
+ #define PIFSTARTLOCSIZE 63
+@@ -2816,14 +2940,21 @@ typedef struct PROPPRG {                    /* prg */
  typedef UNALIGNED PROPPRG *PPROPPRG;
  typedef UNALIGNED PROPPRG FAR *LPPROPPRG;
  typedef const UNALIGNED PROPPRG FAR *LPCPROPPRG;
@@ -493,7 +575,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  
  SHSTDAPI_(LRESULT) SHShellFolderView_Message(_In_ HWND hwndMain, UINT uMsg, LPARAM lParam);
  
-@@ -2991,6 +3100,7 @@
+@@ -2991,11 +3122,13 @@ typedef struct _SFV_CREATE
      IShellView*     psvOuter;   // optional: IShellView to pass to psfvcb
      IShellFolderViewCB* psfvcb; // No callback if NULL
  } SFV_CREATE;
@@ -501,16 +583,23 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  
  SHSTDAPI SHCreateShellFolderView(_In_ const SFV_CREATE* pcsfv, _Outptr_ IShellView ** ppsv);
  typedef HRESULT (CALLBACK * LPFNDFMCALLBACK)(_In_opt_ IShellFolder *psf, _In_opt_ HWND hwnd,
-@@ -3017,7 +3127,7 @@
+                                              _In_opt_ IDataObject *pdtobj, UINT uMsg, WPARAM wParam, LPARAM lParam);
+ 
++_Win32_SupportedOS_Windows2000_
+ SHSTDAPI CDefFolderMenu_Create2(_In_opt_ PCIDLIST_ABSOLUTE pidlFolder, _In_opt_ HWND hwnd,
+                                 UINT cidl, _In_reads_opt_(cidl) PCUITEMID_CHILD_ARRAY apidl,
+                                 _In_opt_ IShellFolder *psf, _In_opt_ LPFNDFMCALLBACK pfn,
+@@ -3017,7 +3150,8 @@ typedef struct {
  // used in the implemetnation of ::GetUIObjectOf()
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
 -SHSTDAPI SHCreateDefaultContextMenu(_In_ const DEFCONTEXTMENU *pdcm, _In_ REFIID riid, _Outptr_ void **ppv);
++_Win32_SupportedOS_WindowsVista_
 +SHSTDAPI SHCreateDefaultContextMenu(_In_ const DEFCONTEXTMENU *pdcm, _In_ REFIID riid, _COM_Outptr_ void **ppv);
  #endif // NTDDI_VISTA
  
  // structure for lParam of DFM_INFOKECOMMANDEX
-@@ -3099,8 +3209,10 @@
+@@ -3099,8 +3233,10 @@ typedef struct _CSFV
  } CSFV, * LPCSFV;
  
  #include <poppack.h>        /* Return to byte packing */
@@ -521,7 +610,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  SHSTDAPI SHCreateShellFolderViewEx(_In_ CSFV *pcsfv, _Outptr_ IShellView **ppsv);
  
  
-@@ -3386,6 +3498,7 @@
+@@ -3313,6 +3449,7 @@ typedef struct {
+ #define SHELLSTATE_SIZE_IE4   FIELD_OFFSET(SHELLSTATE,uNotUsed)
+ #define SHELLSTATE_SIZE_WIN2K sizeof(SHELLSTATE)
+ 
++_Win32_SupportedOS_WindowsXP_
+ SHSTDAPI_(void) SHGetSetSettings(_Inout_opt_ LPSHELLSTATE lpss, DWORD dwMask, BOOL bSet);
+ 
+ //
+@@ -3386,6 +3523,7 @@ typedef struct {
  #if (NTDDI_VERSION >= NTDDI_WIN8)
  #define SSF_SHOWSTATUSBAR           0x04000000
  #endif  // NTDDI_VISTA
@@ -529,30 +626,34 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  
  //
  // Specify the bits you are interested in in dwMask and they will be
-@@ -3400,18 +3513,18 @@
+@@ -3400,18 +3538,22 @@ SHSTDAPI_(void) SHGetSettings(_Out_ SHELLFLAGSTATE *psfs, DWORD dwMask);
  // Given a pidl, you can get an interface pointer (as specified by riid) of the pidl's parent folder (in ppv)
  // If ppidlLast is non-NULL, you can also get the pidl of the last item.
  //
 -SHSTDAPI SHBindToParent(_In_ PCIDLIST_ABSOLUTE pidl, _In_ REFIID riid, _Outptr_ void **ppv, _Outptr_opt_ PCUITEMID_CHILD *ppidlLast);
++_Win32_SupportedOS_Windows2000_
 +SHSTDAPI SHBindToParent(_In_ PCIDLIST_ABSOLUTE pidl, _In_ REFIID riid, _COM_Outptr_ void **ppv, _Outptr_opt_ PCUITEMID_CHILD *ppidlLast);
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
  
  // Same as SHBindToParent, except you also specify which root to use.
 -SHSTDAPI SHBindToFolderIDListParent(_In_opt_ IShellFolder *psfRoot, _In_ PCUIDLIST_RELATIVE pidl, _In_ REFIID riid, _Outptr_ void **ppv, _Outptr_opt_ PCUITEMID_CHILD *ppidlLast);
++_Win32_SupportedOS_WindowsVista_
 +SHSTDAPI SHBindToFolderIDListParent(_In_opt_ IShellFolder *psfRoot, _In_ PCUIDLIST_RELATIVE pidl, _In_ REFIID riid, _COM_Outptr_ void **ppv, _Outptr_opt_ PCUITEMID_CHILD *ppidlLast);
  
  // same as SHBindToFolderIDListParent but with a IBindCtx *pbc;
 -SHSTDAPI SHBindToFolderIDListParentEx(_In_opt_ IShellFolder *psfRoot, _In_ PCUIDLIST_RELATIVE pidl, _In_opt_ IBindCtx *ppbc, _In_ REFIID riid, _Outptr_ void **ppv, _Outptr_opt_ PCUITEMID_CHILD *ppidlLast);
++_Win32_SupportedOS_WindowsVista_
 +SHSTDAPI SHBindToFolderIDListParentEx(_In_opt_ IShellFolder *psfRoot, _In_ PCUIDLIST_RELATIVE pidl, _In_opt_ IBindCtx *ppbc, _In_ REFIID riid, _COM_Outptr_ void **ppv, _Outptr_opt_ PCUITEMID_CHILD *ppidlLast);
  
  // helper function that gets the desktop object, then calls BindToObject on that
 -SHSTDAPI SHBindToObject(_In_opt_ IShellFolder *psf, _In_ PCUIDLIST_RELATIVE pidl, _In_opt_ IBindCtx *pbc, _In_ REFIID riid, _Outptr_ void **ppv);
++_Win32_SupportedOS_WindowsVista_
 +SHSTDAPI SHBindToObject(_In_opt_ IShellFolder *psf, _In_ PCUIDLIST_RELATIVE pidl, _In_opt_ IBindCtx *pbc, _In_ REFIID riid, _COM_Outptr_ void **ppv);
  
  #endif // NTDDI_VISTA
  
-@@ -3445,6 +3558,7 @@
+@@ -3445,6 +3587,7 @@ __inline BOOL IDListContainerIsConsistent(_In_reads_bytes_(cbAlloc) PCUIDLIST_RE
  //  psfgaoOut is optional for SFGAO attributes
  //
  #if (NTDDI_VERSION >= NTDDI_WINXP)
@@ -560,7 +661,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  SHSTDAPI SHParseDisplayName(_In_ PCWSTR pszName, _In_opt_ IBindCtx *pbc, _Outptr_ PIDLIST_ABSOLUTE *ppidl, _In_ SFGAOF sfgaoIn, _Out_opt_ SFGAOF *psfgaoOut);
  #endif // NTDDI_WINXP
  
-@@ -3473,9 +3587,11 @@
+@@ -3473,9 +3616,11 @@ SHSTDAPI SHParseDisplayName(_In_ PCWSTR pszName, _In_opt_ IBindCtx *pbc, _Outptr
  #if (NTDDI_VERSION >= NTDDI_WINXP)
  #define SHPPFW_MEDIACHECKONLY   0x00000010              // do the retrys on the media (or net path), return errors if the file can't be found
  #endif // NTDDI_WINXP
@@ -572,7 +673,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  SHSTDAPI SHPathPrepareForWriteW(_In_opt_ HWND hwnd, _In_opt_ IUnknown *punkEnableModless, _In_ LPCWSTR pszPath, DWORD dwFlags);
  #ifdef UNICODE
  #define SHPathPrepareForWrite  SHPathPrepareForWriteW
-@@ -3504,6 +3620,7 @@
+@@ -3504,6 +3649,7 @@ DECLARE_INTERFACE_IID_(INamedPropertyBag, IUnknown, "FB700430-952C-11d1-946F-000
      STDMETHOD(RemovePropertyNPB)(THIS_ _In_ PCWSTR pszBagname,
                                   _In_ PCWSTR pszPropName) PURE;
  };
@@ -580,7 +681,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  
  //  SHPropStgCreate()
  //  Wrap of IPropertySetStorage::Open/Create
-@@ -3522,6 +3639,7 @@
+@@ -3522,6 +3668,7 @@ DECLARE_INTERFACE_IID_(INamedPropertyBag, IUnknown, "FB700430-952C-11d1-946F-000
  //  puCodePage      //  Optional address to receive the code page ID for the set.
  //
  SHSTDAPI SHPropStgCreate(_In_ IPropertySetStorage* psstg, _In_ REFFMTID fmtid, _In_opt_ const CLSID *pclsid, DWORD grfFlags, DWORD grfMode, DWORD dwDisposition, _Outptr_ IPropertyStorage** ppstg, _Out_opt_ UINT* puCodePage);
@@ -588,7 +689,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  
  
  //  SHPropStgReadMultiple()
-@@ -3537,6 +3655,7 @@
+@@ -3537,6 +3684,7 @@ SHSTDAPI SHPropStgCreate(_In_ IPropertySetStorage* psstg, _In_ REFFMTID fmtid, _
  //  rgvar      //Array of PROPVARIANTs containing the property values on return
  //
  SHSTDAPI SHPropStgReadMultiple(_In_ IPropertyStorage* pps, UINT uCodePage, ULONG cpspec, _In_reads_(cpspec) PROPSPEC const rgpspec[], _Out_writes_all_(cpspec) PROPVARIANT rgvar[] );
@@ -596,11 +697,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  
  
  //  SHPropStgWriteMultiple()
-@@ -3556,31 +3675,36 @@
+@@ -3556,31 +3704,39 @@ SHSTDAPI SHPropStgWriteMultiple(_In_ IPropertyStorage* pps, _Inout_opt_ UINT* pu
  
  #if (NTDDI_VERSION >= NTDDI_WINXP)
  SHSTDAPI SHCreateFileExtractIconA(_In_ LPCSTR pszFile, _In_ DWORD dwFileAttributes, _In_ REFIID riid, _Outptr_ void **ppv);
 -SHSTDAPI SHCreateFileExtractIconW(_In_ LPCWSTR pszFile, _In_ DWORD dwFileAttributes, _In_ REFIID riid, _Outptr_ void **ppv);
++_Win32_SupportedOS_WindowsXP_
 +SHSTDAPI SHCreateFileExtractIconW(_In_ LPCWSTR pszFile, _In_ DWORD dwFileAttributes, _In_ REFIID riid, _COM_Outptr_ void **ppv);
  #ifdef UNICODE
  #define SHCreateFileExtractIcon  SHCreateFileExtractIconW
@@ -611,6 +713,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  
  SHSTDAPI SHLimitInputEdit(_In_ HWND hwndEdit, _In_ IShellFolder *psf);
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_PreserveResult_
  STDAPI SHGetAttributesFromDataObject(_In_opt_ IDataObject *pdo, DWORD dwAttributeMask, _Out_opt_ DWORD *pdwAttributes, _Out_opt_ UINT *pcItems);
  
@@ -631,6 +734,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generatio
  #if (NTDDI_VERSION >= NTDDI_WIN7)
  // returns an IStream or IStorage via riid/ppv
 -STDAPI StgMakeUniqueName(_In_ IStorage *pstgParent, _In_ PCWSTR pszFileSpec, _In_ DWORD grfMode, _In_ REFIID riid, _Outptr_ void **ppv);
++_Win32_SupportedOS_Windows7_
 +STDAPI StgMakeUniqueName(_In_ IStorage *pstgParent, _In_ PCWSTR pszFileSpec, _In_ DWORD grfMode, _In_ REFIID riid, _COM_Outptr_ void **ppv);
  #endif // NTDDI_WIN7
  

@@ -51,6 +51,7 @@ typedef VOID (CALLBACK *FN_PROGRESS) (
     _In_ BOOL                       SecuritySet     // Whether security was set
     );
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -60,6 +61,7 @@ SetEntriesInAclA(
     _In_opt_  PACL           OldAcl,
     _Out_ PACL              * NewAcl
     );
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -76,6 +78,7 @@ SetEntriesInAclW(
 #endif // !UNICODE
 
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -84,6 +87,7 @@ GetExplicitEntriesFromAclA(
     _Out_ PULONG                pcCountOfExplicitEntries,
     _Outptr_result_buffer_(*pcCountOfExplicitEntries) PEXPLICIT_ACCESS_A  * pListOfExplicitEntries
     );
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -104,6 +108,7 @@ GetExplicitEntriesFromAclW(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -112,6 +117,7 @@ GetEffectiveRightsFromAclA(
     _In_  PTRUSTEE_A    pTrustee,
     _Out_ PACCESS_MASK  pAccessRights
     );
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -127,6 +133,7 @@ GetEffectiveRightsFromAclW(
 #endif // !UNICODE
 
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -136,6 +143,7 @@ GetAuditedPermissionsFromAclA(
     _Out_ PACCESS_MASK  pSuccessfulAuditedRights,
     _Out_ PACCESS_MASK  pFailedAuditRights
     );
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -157,6 +165,7 @@ GetAuditedPermissionsFromAclW(
 #pragma region Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -170,6 +179,7 @@ GetNamedSecurityInfoA(
     _Out_opt_       PACL         * ppSacl,
     _Out_ PSECURITY_DESCRIPTOR   * ppSecurityDescriptor
     );
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -189,6 +199,7 @@ GetNamedSecurityInfoW(
 #define GetNamedSecurityInfo  GetNamedSecurityInfoA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -203,6 +214,7 @@ GetSecurityInfo(
     _Out_opt_ PSECURITY_DESCRIPTOR * ppSecurityDescriptor
     );
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -215,6 +227,7 @@ SetNamedSecurityInfoA(
     _In_opt_ PACL              pDacl,
     _In_opt_ PACL              pSacl
     );
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -233,6 +246,7 @@ SetNamedSecurityInfoW(
 #define SetNamedSecurityInfo  SetNamedSecurityInfoA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -252,6 +266,7 @@ SetSecurityInfo(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -267,6 +282,7 @@ GetInheritanceSourceA(
     _In_ PGENERIC_MAPPING         pGenericMapping,
     _Out_ PINHERITED_FROMA         pInheritArray
     );
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -288,6 +304,7 @@ GetInheritanceSourceW(
 #define GetInheritanceSource  GetInheritanceSourceA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -297,6 +314,7 @@ FreeInheritedFromArray(
     _In_opt_ PFN_OBJECT_MGR_FUNCTS   pfnArray OPTIONAL
     );
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -313,6 +331,7 @@ TreeResetNamedSecurityInfoA(
     _In_     PROG_INVOKE_SETTING  ProgressInvokeSetting,
     _In_opt_ PVOID                Args
     );
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -337,6 +356,7 @@ TreeResetNamedSecurityInfoW(
 
 
 #if (NTDDI_VERSION >= NTDDI_VISTA)
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 DWORD
 WINAPI
@@ -353,6 +373,7 @@ TreeSetNamedSecurityInfoA(
     _In_     PROG_INVOKE_SETTING  ProgressInvokeSetting,
     _In_opt_ PVOID                Args
     );
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 DWORD
 WINAPI
@@ -382,6 +403,7 @@ TreeSetNamedSecurityInfoW(
 // implement access control on their own objects.
 //----------------------------------------------------------------------------
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -396,6 +418,7 @@ BuildSecurityDescriptorA(
     _Out_ PULONG                  pSizeNewSD,
     _Outptr_result_bytebuffer_(*pSizeNewSD) PSECURITY_DESCRIPTOR  * pNewSD
     );
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -416,6 +439,7 @@ BuildSecurityDescriptorW(
 #define BuildSecurityDescriptor  BuildSecurityDescriptorA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI
@@ -428,6 +452,7 @@ LookupSecurityDescriptorPartsA(
     _Outptr_result_buffer_maybenull_(*pcCountOfAuditEntries) PEXPLICIT_ACCESS_A * ppListOfAuditEntries,
     _In_  PSECURITY_DESCRIPTOR pSD
     );
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 DWORD
 WINAPI

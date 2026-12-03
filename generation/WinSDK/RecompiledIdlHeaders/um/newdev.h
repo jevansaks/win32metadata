@@ -143,6 +143,7 @@ DiInstallDriverW(
     _Out_opt_ PBOOL NeedReboot
     );
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 BOOL
 WINAPI
@@ -238,6 +239,7 @@ DiShowUpdateDevice(
 #define ROLLBACK_BITS                   0x00000001
 
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 BOOL
 WINAPI

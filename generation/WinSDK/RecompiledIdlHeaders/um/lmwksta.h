@@ -115,6 +115,7 @@ NetWkstaTransportDel (
     IN  DWORD   ucond
     );
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 _Success_( return == NERR_Success || return == ERROR_MORE_DATA )
 NET_API_STATUS NET_API_FUNCTION

@@ -27,6 +27,7 @@ extern "C" {
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_APP | WINAPI_PARTITION_GAMES)
 
 #if (WINVER >= 0x0600)
+_Win32_SetLastError_
 _Win32_SupportedOS_WindowsVista_
 
 WINBASEAPI
@@ -43,6 +44,7 @@ CompareStringEx(
     _Reserved_ LPVOID lpReserved,
     _Reserved_ LPARAM lParam
     );
+_Win32_SetLastError_
 _Win32_SupportedOS_WindowsVista_
 
 WINBASEAPI
@@ -58,6 +60,7 @@ CompareStringOrdinal(
 
 #endif //(WINVER >= 0x0600)
 
+_Win32_SupportedOS_Windows2000_
 WINBASEAPI
 int
 WINAPI

@@ -791,11 +791,13 @@ public:
 #define VSS_SW_BOOTABLE_STATE   (1 << 0)
 
 extern "C"  {
+    _Win32_SupportedOS_WindowsXP_
     HRESULT STDAPICALLTYPE CreateVssBackupComponentsInternal
         (
         _Out_ IVssBackupComponents **ppBackup
         );
 
+    _Win32_SupportedOS_WindowsXP_
     HRESULT STDAPICALLTYPE CreateVssExamineWriterMetadataInternal
         (
         _In_ BSTR bstrXML,
@@ -803,6 +805,7 @@ extern "C"  {
         );
 
 
+    _Win32_SupportedOS_WindowsXP_
     HRESULT APIENTRY IsVolumeSnapshottedInternal
         (
         _In_z_ VSS_PWSZ  pwszVolumeName,
@@ -813,6 +816,7 @@ extern "C"  {
 /////////////////////////////////////////////////////////////////////
 // Life-management methods for structure members
 
+    _Win32_SupportedOS_WindowsXP_
     void APIENTRY VssFreeSnapshotPropertiesInternal(
         _In_ VSS_SNAPSHOT_PROP*  pProp
         );

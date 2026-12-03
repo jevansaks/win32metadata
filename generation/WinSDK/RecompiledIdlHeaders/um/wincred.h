@@ -1493,6 +1493,7 @@ CredUIPromptForCredentialsW(
     _Win32_AssociatedEnum_(CREDUI_FLAGS) _In_ DWORD dwFlags
     );
 
+_Win32_SupportedOS_WindowsXP_
 CREDUIAPI
 DWORD
 WINAPI
@@ -1531,6 +1532,7 @@ CredUIPromptForWindowsCredentialsW(
     _Win32_AssociatedEnum_(CREDUIWIN_FLAGS) _In_ DWORD dwFlags
     );
 
+_Win32_SupportedOS_WindowsVista_
 CREDUIAPI
 DWORD
 WINAPI
@@ -1601,6 +1603,7 @@ CredUICmdLinePromptForCredentialsW(
     _Win32_AssociatedEnum_(CREDUI_FLAGS) _In_ DWORD dwFlags
     );
 
+_Win32_SupportedOS_WindowsXP_
 CREDUIAPI
 DWORD
 WINAPI

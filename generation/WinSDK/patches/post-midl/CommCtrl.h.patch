@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h
+index cee068ed..834b7573 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  
  /*****************************************************************************\
  *                                                                             *
-@@ -137,6 +138,7 @@
+@@ -137,6 +138,7 @@ extern "C" {
  #endif // _WLM_NOFORCE_LIBS
  #endif // RC_INVOKED
  #endif //_MAC
@@ -15,7 +16,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  
  WINCOMMCTRLAPI void WINAPI InitCommonControls(void);
  
-@@ -163,6 +165,7 @@
+@@ -163,6 +165,7 @@ typedef struct tagINITCOMMONCONTROLSEX {
  #define ICC_STANDARD_CLASSES   0x00004000
  #define ICC_LINK_CLASS         0x00008000
  #endif // (NTDDI_VERSION >= NTDDI_WINXP)
@@ -23,9 +24,13 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  
  
  WINCOMMCTRLAPI BOOL WINAPI InitCommonControlsEx(_In_ const INITCOMMONCONTROLSEX *picce);
-@@ -548,15 +551,22 @@
+@@ -546,17 +549,26 @@ typedef struct _IMAGELISTDRAWPARAMS
+ #define ILC_ORIGINALSIZE        0x00010000      // Imagelist should accept smaller than set images and apply OriginalSize based on image added
+ #define ILC_HIGHQUALITYSCALE    0x00020000      // Imagelist should enable use of the high quality scaler.
  #endif
++_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI HIMAGELIST  WINAPI ImageList_Create(int cx, int cy, UINT flags, int cInitial, int cGrow);
++_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI BOOL        WINAPI ImageList_Destroy(_In_opt_ HIMAGELIST himl);
 +_Win32_SupportedOS_WindowsVista_
  
@@ -46,16 +51,17 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  WINCOMMCTRLAPI BOOL        WINAPI ImageList_SetOverlayImage(_In_ HIMAGELIST himl, _In_ int iImage, _In_ int iOverlay);
  
  #define     ImageList_AddIcon(himl, hicon) ImageList_ReplaceIcon(himl, -1, hicon)
-@@ -593,7 +603,7 @@
+@@ -593,7 +605,8 @@ WINCOMMCTRLAPI BOOL        WINAPI ImageList_SetOverlayImage(_In_ HIMAGELIST himl
  #define ILGT_ASYNC              0x00000001
  #endif
  
 -WINCOMMCTRLAPI BOOL WINAPI ImageList_Draw(_In_ HIMAGELIST himl, _In_ int i, _In_ HDC hdcDst, _In_ int x, _In_ int y, _In_ UINT fStyle);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI BOOL WINAPI ImageList_Draw(_In_ HIMAGELIST himl, _In_ int i, _In_ HDC hdcDst, _In_ int x, _In_ int y, _Win32_AssociatedEnum_(IMAGE_LIST_DRAW_STYLE) _In_ UINT fStyle);
  
  
  #ifdef _WIN32
-@@ -601,16 +611,19 @@
+@@ -601,16 +614,24 @@ WINCOMMCTRLAPI BOOL WINAPI ImageList_Draw(_In_ HIMAGELIST himl, _In_ int i, _In_
  #if (NTDDI_VERSION >= NTDDI_VISTA)
  #define HBITMAP_CALLBACK               ((HBITMAP)-1)       // only for SparseImageList
  #endif
@@ -66,26 +72,33 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  
  WINCOMMCTRLAPI int         WINAPI ImageList_AddMasked(_In_ HIMAGELIST himl, _In_ HBITMAP hbmImage, _In_ COLORREF crMask);
 -WINCOMMCTRLAPI BOOL        WINAPI ImageList_DrawEx(_In_ HIMAGELIST himl, _In_ int i, _In_ HDC hdcDst, _In_ int x, _In_ int y, _In_ int dx, _In_ int dy, _In_ COLORREF rgbBk, _In_ COLORREF rgbFg, _In_ UINT fStyle);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI BOOL        WINAPI ImageList_DrawEx(_In_ HIMAGELIST himl, _In_ int i, _In_ HDC hdcDst, _In_ int x, _In_ int y, _In_ int dx, _In_ int dy, _In_ COLORREF rgbBk, _In_ COLORREF rgbFg, _Win32_AssociatedEnum_(IMAGE_LIST_DRAW_STYLE) _In_ UINT fStyle);
++_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI BOOL        WINAPI ImageList_DrawIndirect(_In_ IMAGELISTDRAWPARAMS* pimldp);
 +_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI BOOL        WINAPI ImageList_Remove(_In_ HIMAGELIST himl, _In_ int i);
 -WINCOMMCTRLAPI HICON       WINAPI ImageList_GetIcon(_In_ HIMAGELIST himl, _In_ int i, _In_ UINT flags);
 -WINCOMMCTRLAPI HIMAGELIST  WINAPI ImageList_LoadImageA(HINSTANCE hi, LPCSTR lpbmp, int cx, int cGrow, COLORREF crMask, UINT uType, UINT uFlags);
 -WINCOMMCTRLAPI HIMAGELIST  WINAPI ImageList_LoadImageW(HINSTANCE hi, LPCWSTR lpbmp, int cx, int cGrow, COLORREF crMask, UINT uType, UINT uFlags);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI HICON       WINAPI ImageList_GetIcon(_In_ HIMAGELIST himl, _In_ int i, _Win32_AssociatedEnum_(IMAGE_LIST_DRAW_STYLE) _In_ UINT flags);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI HIMAGELIST  WINAPI ImageList_LoadImageA(HINSTANCE hi, LPCSTR lpbmp, int cx, int cGrow, COLORREF crMask, UINT uType, _Win32_AssociatedEnum_(IMAGE_FLAGS) UINT uFlags);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI HIMAGELIST  WINAPI ImageList_LoadImageW(HINSTANCE hi, LPCWSTR lpbmp, int cx, int cGrow, COLORREF crMask, UINT uType, _Win32_AssociatedEnum_(IMAGE_FLAGS) UINT uFlags);
  
  #ifdef UNICODE
  #define ImageList_LoadImage     ImageList_LoadImageW
-@@ -620,16 +633,23 @@
+@@ -620,16 +641,25 @@ WINCOMMCTRLAPI HIMAGELIST  WINAPI ImageList_LoadImageW(HINSTANCE hi, LPCWSTR lpb
  
  #define ILCF_MOVE   (0x00000000)
  #define ILCF_SWAP   (0x00000001)
 -WINCOMMCTRLAPI BOOL        WINAPI ImageList_Copy(_In_ HIMAGELIST himlDst, _In_ int iDst, _In_ HIMAGELIST himlSrc, _In_ int iSrc, _In_ UINT uFlags);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI BOOL        WINAPI ImageList_Copy(_In_ HIMAGELIST himlDst, _In_ int iDst, _In_ HIMAGELIST himlSrc, _In_ int iSrc, _Win32_AssociatedEnum_(IMAGE_LIST_COPY_FLAGS) _In_ UINT uFlags);
  
++_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI BOOL        WINAPI ImageList_BeginDrag(_In_ HIMAGELIST himlTrack, _In_ int iTrack, _In_ int dxHotspot, _In_ int dyHotspot);
 +_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI void        WINAPI ImageList_EndDrag(void);
@@ -104,7 +117,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  _Success_(return != NULL) WINCOMMCTRLAPI HIMAGELIST  WINAPI ImageList_GetDragImage(_Out_opt_ POINT *ppt, _Out_opt_ POINT *pptHotspot);
  
  #define     ImageList_RemoveAll(himl) ImageList_Remove(himl, -1)
-@@ -637,8 +657,10 @@
+@@ -637,8 +667,10 @@ _Success_(return != NULL) WINCOMMCTRLAPI HIMAGELIST  WINAPI ImageList_GetDragIma
  #define     ImageList_LoadBitmap(hi, lpbmp, cx, cGrow, crMask) ImageList_LoadImage(hi, lpbmp, cx, cGrow, crMask, IMAGE_BITMAP, 0)
  
  struct IStream;
@@ -115,18 +128,20 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  WINCOMMCTRLAPI BOOL        WINAPI ImageList_Write(_In_ HIMAGELIST himl, _In_ struct IStream *pstm);
  
  #if (NTDDI_VERSION >= NTDDI_WINXP)
-@@ -646,8 +668,8 @@
+@@ -646,8 +678,10 @@ WINCOMMCTRLAPI BOOL        WINAPI ImageList_Write(_In_ HIMAGELIST himl, _In_ str
  #define ILP_DOWNLEVEL       1           // Write or reads the stream using downlevel sematics.
  
  
 -WINCOMMCTRLAPI HRESULT WINAPI ImageList_ReadEx(_In_ DWORD dwFlags, _In_ struct IStream *pstm, _In_ REFIID riid, _Outptr_ PVOID* ppv);
 -WINCOMMCTRLAPI HRESULT WINAPI ImageList_WriteEx(_In_ HIMAGELIST himl, _In_ DWORD dwFlags, _In_ struct IStream *pstm);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI HRESULT WINAPI ImageList_ReadEx(_In_ DWORD dwFlags, _In_ struct IStream *pstm, _In_ REFIID riid, _COM_Outptr_ PVOID* ppv);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI HRESULT WINAPI ImageList_WriteEx(_In_ HIMAGELIST himl, _Win32_AssociatedEnum_(IMAGE_LIST_WRITE_STREAM_FLAGS) _In_ DWORD dwFlags, _In_ struct IStream *pstm);
  #endif
  
  
-@@ -661,18 +683,23 @@
+@@ -661,18 +695,24 @@ typedef struct _IMAGEINFO
      RECT    rcImage;
  } IMAGEINFO, *LPIMAGEINFO;
  #endif
@@ -147,11 +162,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  
  #if (NTDDI_VERSION >= NTDDI_WINXP)
 -WINCOMMCTRLAPI HRESULT WINAPI HIMAGELIST_QueryInterface(_In_ HIMAGELIST himl, _In_ REFIID riid, _Outptr_ void **ppv);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI HRESULT WINAPI HIMAGELIST_QueryInterface(_In_ HIMAGELIST himl, _In_ REFIID riid, _COM_Outptr_ void **ppv);
  
  #ifdef __cplusplus
  FORCEINLINE HIMAGELIST IImageListToHIMAGELIST(struct IImageList *himl)
-@@ -1220,11 +1247,15 @@
+@@ -1220,11 +1260,15 @@ typedef struct _COLORMAP {
      COLORREF from;
      COLORREF to;
  } COLORMAP, *LPCOLORMAP;
@@ -167,7 +183,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  
  WINCOMMCTRLAPI HBITMAP WINAPI CreateMappedBitmap(HINSTANCE hInstance, INT_PTR idBitmap,
                                    UINT wFlags, _In_opt_ LPCOLORMAP lpColorMap,
-@@ -2513,13 +2544,19 @@
+@@ -2513,13 +2557,19 @@ typedef struct tagNMTTDISPINFOW {
  
  // this is a status bar flag, preference to SBARS_TOOLTIPS
  #define SBT_TOOLTIPS            0x0800
@@ -187,7 +203,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  WINCOMMCTRLAPI HWND WINAPI CreateStatusWindowW(LONG style, LPCWSTR lpszText, HWND hwndParent, UINT wID);
  
  #ifdef UNICODE
-@@ -2601,9 +2638,12 @@
+@@ -2601,9 +2651,12 @@ WINCOMMCTRLAPI HWND WINAPI CreateStatusWindowW(LONG style, LPCWSTR lpszText, HWN
  //====== MENU HELP ============================================================
  
  #ifndef NOMENUHELP
@@ -200,7 +216,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  WINCOMMCTRLAPI void WINAPI GetEffectiveClientRect(_In_ HWND hWnd, _Out_ LPRECT lprc,  _In_z_ const INT *lpInfo);
  
  #define MINSYSCOMMAND   SC_SIZE
-@@ -2755,9 +2795,12 @@
+@@ -2755,9 +2808,12 @@ typedef struct tagDRAGLISTINFO {
  #define DL_MOVECURSOR           3
  
  #define DRAGLISTMSGSTRING       TEXT("commctrl_DragListMsg")
@@ -213,7 +229,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  
  WINCOMMCTRLAPI int WINAPI LBItemFromPt(HWND hLB, POINT pt, BOOL bAutoScroll);
  
-@@ -2822,6 +2865,7 @@
+@@ -2822,6 +2878,7 @@ typedef struct _UDACCEL {
  #define UDM_GETUNICODEFORMAT    CCM_GETUNICODEFORMAT
  #define UDM_SETPOS32            (WM_USER+113)
  #define UDM_GETPOS32            (WM_USER+114)
@@ -221,7 +237,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  
  WINCOMMCTRLAPI HWND WINAPI CreateUpDownControl(DWORD dwStyle, int x, int y, int cx, int cy,
                                  HWND hParent, int nID, HINSTANCE hInst,
-@@ -7624,7 +7668,7 @@
+@@ -7624,7 +7681,7 @@ typedef struct NMSEARCHWEB
  #include <pshpack1.h>
  #endif
  
@@ -230,7 +246,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  
  enum _TASKDIALOG_FLAGS
  {
-@@ -7760,9 +7804,11 @@
+@@ -7760,9 +7817,11 @@ typedef struct _TASKDIALOGCONFIG
      LONG_PTR    lpCallbackData;
      UINT        cxWidth;                                // width of the Task Dialog's client area in DLU's. If 0, Task Dialog will calculate the ideal width.
  } TASKDIALOGCONFIG;
@@ -242,7 +258,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  WINCOMMCTRLAPI HRESULT WINAPI TaskDialog(_In_opt_ HWND hwndOwner, _In_opt_ HINSTANCE hInstance, _In_opt_ PCWSTR pszWindowTitle, _In_opt_ PCWSTR pszMainInstruction, _In_opt_ PCWSTR pszContent, TASKDIALOG_COMMON_BUTTON_FLAGS dwCommonButtons, _In_opt_ PCWSTR pszIcon, _Out_opt_ int *pnButton);
  
  
-@@ -7781,7 +7827,9 @@
+@@ -7781,7 +7840,9 @@ WINCOMMCTRLAPI HRESULT WINAPI TaskDialog(_In_opt_ HWND hwndOwner, _In_opt_ HINST
  // === MUI APIs ===
  //
  #ifndef NOMUI
@@ -252,7 +268,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  
  
  LANGID WINAPI GetMUILanguage(void);
-@@ -7829,6 +7877,7 @@
+@@ -7829,6 +7890,7 @@ typedef struct tagTRACKMOUSEEVENT {
  } TRACKMOUSEEVENT, *LPTRACKMOUSEEVENT;
  
  #endif // !TME_HOVER
@@ -260,7 +276,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  
  
  //
-@@ -7863,34 +7912,37 @@
+@@ -7863,34 +7925,46 @@ _TrackMouseEvent(
  #define FSB_FLAT_MODE           2
  #define FSB_ENCARTA_MODE        1
  #define FSB_REGULAR_MODE        0
@@ -268,18 +284,23 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  
  WINCOMMCTRLAPI BOOL WINAPI FlatSB_EnableScrollBar(HWND, int, UINT);
 -WINCOMMCTRLAPI BOOL WINAPI FlatSB_ShowScrollBar(HWND, int code, BOOL);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI BOOL WINAPI FlatSB_ShowScrollBar(HWND, _Win32_AssociatedEnum_(SCROLLBAR_CONSTANTS) int code, BOOL);
  
 -WINCOMMCTRLAPI BOOL WINAPI FlatSB_GetScrollRange(HWND, int code, LPINT, LPINT);
 -WINCOMMCTRLAPI BOOL WINAPI FlatSB_GetScrollInfo(HWND, int code, LPSCROLLINFO);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI BOOL WINAPI FlatSB_GetScrollRange(HWND, _Win32_AssociatedEnum_(SCROLLBAR_CONSTANTS) int code, LPINT, LPINT);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI BOOL WINAPI FlatSB_GetScrollInfo(HWND, _Win32_AssociatedEnum_(SCROLLBAR_CONSTANTS) int code, LPSCROLLINFO);
  
 -WINCOMMCTRLAPI int WINAPI FlatSB_GetScrollPos(HWND, int code);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI int WINAPI FlatSB_GetScrollPos(HWND, _Win32_AssociatedEnum_(SCROLLBAR_CONSTANTS) int code);
  
  
 -WINCOMMCTRLAPI BOOL WINAPI FlatSB_GetScrollProp(HWND, int propIndex, LPINT);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI BOOL WINAPI FlatSB_GetScrollProp(HWND, _Win32_AssociatedEnum_(WSB_PROP) int propIndex, LPINT);
  #ifdef _WIN64
 -WINCOMMCTRLAPI BOOL WINAPI FlatSB_GetScrollPropPtr(HWND, int propIndex, PINT_PTR);
@@ -290,15 +311,19 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  
  
 -WINCOMMCTRLAPI int WINAPI FlatSB_SetScrollPos(HWND, int code, int pos, BOOL fRedraw);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI int WINAPI FlatSB_SetScrollPos(HWND, _Win32_AssociatedEnum_(SCROLLBAR_CONSTANTS) int code, int pos, BOOL fRedraw);
  
 -WINCOMMCTRLAPI int WINAPI FlatSB_SetScrollInfo(HWND, int code, LPSCROLLINFO psi, BOOL fRedraw);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI int WINAPI FlatSB_SetScrollInfo(HWND, _Win32_AssociatedEnum_(SCROLLBAR_CONSTANTS) int code, LPSCROLLINFO psi, BOOL fRedraw);
  
  
 -WINCOMMCTRLAPI int WINAPI FlatSB_SetScrollRange(HWND, int code, int min, int max, BOOL fRedraw);
 -WINCOMMCTRLAPI BOOL WINAPI FlatSB_SetScrollProp(HWND, UINT index, INT_PTR newValue, BOOL);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI int WINAPI FlatSB_SetScrollRange(HWND, _Win32_AssociatedEnum_(SCROLLBAR_CONSTANTS) int code, int min, int max, BOOL fRedraw);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI BOOL WINAPI FlatSB_SetScrollProp(HWND, _Win32_AssociatedEnum_(WSB_PROP) UINT index, INT_PTR newValue, BOOL);
  #define FlatSB_SetScrollPropPtr FlatSB_SetScrollProp
 +_Win32_SupportedOS_WindowsVista_
@@ -308,7 +333,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  WINCOMMCTRLAPI HRESULT WINAPI UninitializeFlatSB(HWND);
  
  #endif  //  NOFLATSBAPIS
-@@ -7905,14 +7957,18 @@
+@@ -7905,14 +7979,18 @@ WINCOMMCTRLAPI HRESULT WINAPI UninitializeFlatSB(HWND);
  //
  typedef LRESULT (CALLBACK *SUBCLASSPROC)(HWND hWnd, UINT uMsg, WPARAM wParam,
      LPARAM lParam, UINT_PTR uIdSubclass, DWORD_PTR dwRefData);
@@ -327,12 +352,14 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  
  LRESULT WINAPI DefSubclassProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
  #endif
-@@ -7925,12 +7981,13 @@
+@@ -7925,12 +8003,15 @@ enum _LI_METRIC
     LIM_LARGE, // corresponds to SM_CXICON/SM_CYICON
  };
  
 -WINCOMMCTRLAPI HRESULT WINAPI LoadIconMetric(HINSTANCE hinst, PCWSTR pszName, int lims, _Out_ HICON *phico);
++_Win32_SupportedOS_WindowsVista_
 +WINCOMMCTRLAPI HRESULT WINAPI LoadIconMetric(HINSTANCE hinst, PCWSTR pszName, _Win32_AssociatedEnum_(_LI_METRIC) int lims, _Out_ HICON *phico);
++_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI HRESULT WINAPI LoadIconWithScaleDown(HINSTANCE hinst, PCWSTR pszName, int cx, int cy, _Out_ HICON *phico);
  
  #endif // NTDDI_VISTA
@@ -342,7 +369,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/W
  
  int WINAPI DrawShadowText(_In_ HDC hdc, _In_reads_(cch) LPCWSTR pszText, _In_ UINT cch, _In_ RECT* prc, _In_ DWORD dwFlags, _In_ COLORREF crText, _In_ COLORREF crShadow,
      _In_ int ixOffset, _In_ int iyOffset);
-@@ -7960,5 +8017,161 @@
+@@ -7960,5 +8041,161 @@ int WINAPI DrawShadowText(_In_ HDC hdc, _In_reads_(cch) LPCWSTR pszText, _In_ UI
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
  #pragma endregion
  

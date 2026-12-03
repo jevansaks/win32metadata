@@ -1374,6 +1374,7 @@ NdrConformantVaryingStructMarshall(
     PFORMAT_STRING          pFormat
     );
 
+_Win32_SupportedOS_Windows2000_
 RPCRTAPI
 unsigned char  *
 RPC_ENTRY
@@ -1421,6 +1422,7 @@ NdrVaryingArrayMarshall(
     PFORMAT_STRING          pFormat
     );
 
+_Win32_SupportedOS_Windows2000_
 RPCRTAPI
 unsigned char  *
 RPC_ENTRY
@@ -1659,6 +1661,7 @@ NdrConformantVaryingStructUnmarshall(
     unsigned char           fMustAlloc
     );
 
+_Win32_SupportedOS_Windows2000_
 RPCRTAPI
 unsigned char  *
 RPC_ENTRY
@@ -1712,6 +1715,7 @@ NdrVaryingArrayUnmarshall(
     unsigned char           fMustAlloc
     );
 
+_Win32_SupportedOS_Windows2000_
 RPCRTAPI
 unsigned char  *
 RPC_ENTRY
@@ -1916,6 +1920,7 @@ NdrConformantVaryingStructBufferSize(
     PFORMAT_STRING          pFormat
     );
 
+_Win32_SupportedOS_Windows2000_
 RPCRTAPI
 void
 RPC_ENTRY
@@ -1963,6 +1968,7 @@ NdrVaryingArrayBufferSize(
     PFORMAT_STRING          pFormat
     );
 
+_Win32_SupportedOS_Windows2000_
 RPCRTAPI
 void
 RPC_ENTRY

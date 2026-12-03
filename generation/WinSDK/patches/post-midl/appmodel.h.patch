@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/appmodel.h b/generation/WinSDK/RecompiledIdlHeaders/um/appmodel.h
+index 34cc8993..37124669 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/appmodel.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/appmodel.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,14 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/appmodel.h b/generation/W
  /***************************************************
  *                                                  *
  *   Copyright (C) Microsoft. All rights reserved.  *
-@@ -85,7 +86,7 @@ LONG
+@@ -79,15 +80,17 @@ typedef struct PACKAGE_ID {
+ 
+ // Identity Functions
+ 
++_Win32_SupportedOS_Windows8_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
  WINAPI
  GetCurrentPackageId(
      _Inout_ UINT32* bufferLength,
@@ -15,8 +23,35 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/appmodel.h b/generation/W
 +    _Win32_ContainsInteriorPointers_ _Out_writes_bytes_opt_(*bufferLength) BYTE* buffer
      );
  
++_Win32_SupportedOS_Windows8_
  WINBASEAPI
-@@ -122,7 +123,7 @@ WINAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -97,6 +100,7 @@ GetCurrentPackageFullName(
+     _Out_writes_opt_(*packageFullNameLength) PWSTR packageFullName
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -106,6 +110,7 @@ GetCurrentPackageFamilyName(
+     _Out_writes_opt_(*packageFamilyNameLength) PWSTR packageFamilyName
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -115,6 +120,7 @@ GetCurrentPackagePath(
+     _Out_writes_opt_(*pathLength) PWSTR path
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -122,9 +128,10 @@ WINAPI
  GetPackageId(
      _In_ HANDLE hProcess,
      _Inout_ UINT32* bufferLength,
@@ -24,8 +59,83 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/appmodel.h b/generation/W
 +    _Win32_ContainsInteriorPointers_ _Out_writes_bytes_opt_(*bufferLength) BYTE* buffer
      );
  
++_Win32_SupportedOS_Windows8_
  WINBASEAPI
-@@ -244,7 +245,7 @@ GetCurrentPackageInfo2(
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -136,6 +143,7 @@ GetPackageFullName(
+     );
+ 
+ //TODO:8645770 Change 0x0101 to 0x0102 once THRESHOLD constants are available
++_Win32_SupportedOS_Windows8_
+ WINBASEAPI
+ _Check_return_
+ _Success_(return == ERROR_SUCCESS)
+@@ -147,6 +155,7 @@ GetPackageFullNameFromToken(
+     _Out_writes_opt_(*packageFullNameLength) PWSTR packageFullName
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -158,6 +167,7 @@ GetPackageFamilyName(
+     );
+ 
+ //TODO:8645770 Change 0x0101 to 0x0102 once THRESHOLD constants are available
++_Win32_SupportedOS_Windows8_
+ WINBASEAPI
+ _Check_return_
+ _Success_(return == ERROR_SUCCESS)
+@@ -169,6 +179,7 @@ GetPackageFamilyNameFromToken(
+     _Out_writes_opt_(*packageFamilyNameLength) PWSTR packageFamilyName
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -180,6 +191,7 @@ GetPackagePath(
+     _Out_writes_opt_(*pathLength) PWSTR path
+     );
+ 
++_Win32_SupportedOS_Windows81_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -190,6 +202,7 @@ GetPackagePathByFullName(
+     _Out_writes_opt_(*pathLength) PWSTR path
+     );
+ 
++_Win32_SupportedOS_Windows81_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -214,6 +227,7 @@ typedef enum PackagePathType
+ #endif // NTDDI_VERSION >= NTDDI_WIN10_VB
+ } PackagePathType;
+ 
++_Win32_SupportedOS_10240_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -225,6 +239,7 @@ GetPackagePathByFullName2(
+     _Out_writes_opt_(*pathLength) PWSTR path
+     );
+ 
++_Win32_SupportedOS_10240_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -236,6 +251,7 @@ GetStagedPackagePathByFullName2(
+     _Out_writes_opt_(*pathLength) PWSTR path
+     );
+ 
++_Win32_SupportedOS_10240_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -244,10 +260,11 @@ GetCurrentPackageInfo2(
      _In_ const UINT32 flags,
      _In_ PackagePathType packagePathType,
      _Inout_ UINT32* bufferLength,
@@ -34,7 +144,19 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/appmodel.h b/generation/W
      _Out_opt_ UINT32* count
      );
  
-@@ -358,7 +359,7 @@ PackageIdFromFullName(
++_Win32_SupportedOS_10240_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -349,6 +366,7 @@ VerifyPackageRelativeApplicationId(
+ 
+ // Conversion Functions
+ 
++_Win32_SupportedOS_Windows8_
+ WINBASEAPI
+ _Check_return_
+ _Success_(return == ERROR_SUCCESS)
+@@ -358,9 +376,10 @@ PackageIdFromFullName(
      _In_ PCWSTR packageFullName,
      _In_ const UINT32 flags,
      _Inout_ UINT32* bufferLength,
@@ -42,8 +164,51 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/appmodel.h b/generation/W
 +    _Win32_ContainsInteriorPointers_ _Out_writes_bytes_opt_(*bufferLength) BYTE* buffer
      );
  
++_Win32_SupportedOS_Windows8_
  WINBASEAPI
-@@ -431,6 +432,7 @@ ParseApplicationUserModelId(
+ _Check_return_
+ _Success_(return == ERROR_SUCCESS)
+@@ -372,6 +391,7 @@ PackageFullNameFromId(
+     _Out_writes_opt_(*packageFullNameLength) PWSTR packageFullName
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ WINBASEAPI
+ _Check_return_
+ _Success_(return == ERROR_SUCCESS)
+@@ -383,6 +403,7 @@ PackageFamilyNameFromId(
+     _Out_writes_opt_(*packageFamilyNameLength) PWSTR packageFamilyName
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ WINBASEAPI
+ _Check_return_
+ _Success_(return == ERROR_SUCCESS)
+@@ -394,6 +415,7 @@ PackageFamilyNameFromFullName(
+     _Out_writes_opt_(*packageFamilyNameLength) PWSTR packageFamilyName
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ WINBASEAPI
+ _Check_return_
+ _Success_(return == ERROR_SUCCESS)
+@@ -407,6 +429,7 @@ PackageNameAndPublisherIdFromFamilyName(
+     _Out_writes_opt_(*packagePublisherIdLength) PWSTR packagePublisherId
+     );
+ 
++_Win32_SupportedOS_Windows81_
+ WINBASEAPI
+ _Check_return_
+ _Success_(return == ERROR_SUCCESS)
+@@ -419,6 +442,7 @@ FormatApplicationUserModelId(
+     _Out_writes_opt_(*applicationUserModelIdLength) PWSTR applicationUserModelId
+     );
+ 
++_Win32_SupportedOS_Windows81_
+ WINBASEAPI
+ _Check_return_
+ _Success_(return == ERROR_SUCCESS)
+@@ -431,6 +455,7 @@ ParseApplicationUserModelId(
      _Inout_ UINT32* packageRelativeApplicationIdLength,
      _Out_writes_opt_(*packageRelativeApplicationIdLength) PWSTR packageRelativeApplicationId
      );
@@ -51,7 +216,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/appmodel.h b/generation/W
  
  /* ---------------------------------------------------------------- */
  
-@@ -450,6 +452,7 @@ GetPackagesByPackageFamily(
+@@ -450,6 +475,7 @@ GetPackagesByPackageFamily(
      _Inout_ UINT32* bufferLength,
      _Out_writes_opt_(*bufferLength) WCHAR* buffer
      );
@@ -59,7 +224,23 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/appmodel.h b/generation/W
  
  /* Any combination of PACKAGE_FILTER_* */
  WINBASEAPI
-@@ -590,7 +593,7 @@ WINAPI
+@@ -481,6 +507,7 @@ typedef enum _PackageOrigin
+     PackageOrigin_SignedSBOM        = 7
+ } PackageOrigin;
+ 
++_Win32_SupportedOS_Windows81_
+ WINBASEAPI
+ _Check_return_
+ _Success_(return == ERROR_SUCCESS)
+@@ -583,6 +610,7 @@ typedef struct PACKAGE_INFO {
+ 
+ // Dependency Functions
+ 
++_Win32_SupportedOS_Windows8_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -590,10 +618,11 @@ WINAPI
  GetCurrentPackageInfo(
      _In_ const UINT32 flags,
      _Inout_ UINT32* bufferLength,
@@ -68,7 +249,27 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/appmodel.h b/generation/W
      _Out_opt_ UINT32* count
      );
  
-@@ -633,7 +636,7 @@ GetPackageInfo(
++_Win32_SupportedOS_Windows8_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -617,6 +646,7 @@ OpenPackageInfoByFullNameForUser(
+     _Out_ PACKAGE_INFO_REFERENCE* packageInfoReference
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -625,6 +655,7 @@ ClosePackageInfo(
+     _In_ PACKAGE_INFO_REFERENCE packageInfoReference
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -633,10 +664,11 @@ GetPackageInfo(
      _In_ PACKAGE_INFO_REFERENCE packageInfoReference,
      _In_ const UINT32 flags,
      _Inout_ UINT32* bufferLength,
@@ -77,7 +278,11 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/appmodel.h b/generation/W
      _Out_opt_ UINT32* count
      );
  
-@@ -644,7 +647,7 @@ WINAPI
++_Win32_SupportedOS_Windows81_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -644,11 +676,12 @@ WINAPI
  GetPackageApplicationIds(
      _In_ PACKAGE_INFO_REFERENCE packageInfoReference,
      _Inout_ UINT32* bufferLength,
@@ -86,7 +291,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/appmodel.h b/generation/W
      _Out_opt_ UINT32* count
      );
  
-@@ -658,7 +661,7 @@ GetPackageInfo2(
+ #if NTDDI_VERSION >= NTDDI_WIN10_19H1
++_Win32_SupportedOS_10240_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ LONG
+@@ -658,7 +691,7 @@ GetPackageInfo2(
      _In_ const UINT32 flags,
      _In_ PackagePathType packagePathType,
      _Inout_ UINT32* bufferLength,
@@ -95,7 +305,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/appmodel.h b/generation/W
      _Out_opt_ UINT32* count
      );
  
-@@ -897,6 +900,14 @@ DeletePackageDependency(
+@@ -897,6 +930,14 @@ DeletePackageDependency(
  /// @param packageDependencyContext valid until passed to RemovePackageDependency()
  /// @param packageFullName allocated via HeapAlloc; use HeapFree to deallocate
  /// @see AddPackageDependency2()
@@ -110,7 +320,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/appmodel.h b/generation/W
  WINBASEAPI
  HRESULT
  WINAPI
-@@ -904,7 +915,7 @@ AddPackageDependency(
+@@ -904,7 +945,7 @@ AddPackageDependency(
      _In_ PCWSTR packageDependencyId,
      INT32 rank,
      AddPackageDependencyOptions options,
@@ -119,7 +329,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/appmodel.h b/generation/W
      _Outptr_opt_result_maybenull_ PWSTR* packageFullName
      );
  
-@@ -957,7 +968,7 @@ AddPackageDependency2(
+@@ -957,7 +998,7 @@ AddPackageDependency2(
      _In_ PCWSTR packageDependencyId,
      INT32 rank,
      AddPackageDependencyOptions2 options,

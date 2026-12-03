@@ -377,6 +377,7 @@ joyGetDevCapsW(
 MMRESULT WINAPI joyGetDevCaps(UINT uJoyID, LPJOYCAPS pjc, UINT cbjc);
 #endif
 
+_Win32_SupportedOS_Windows2000_
 WINMMAPI
 MMRESULT
 WINAPI

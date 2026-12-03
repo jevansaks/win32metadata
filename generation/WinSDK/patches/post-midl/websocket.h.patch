@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/websocket.h b/generation/WinSDK/RecompiledIdlHeaders/um/websocket.h
+index b1fa92da..518cb431 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/websocket.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/websocket.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,21 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/websocket.h b/generation/
  /*
  
  Copyright (c) Microsoft Corporation.  All rights reserved.
-@@ -135,6 +136,7 @@
+@@ -120,11 +121,13 @@ typedef union _WEB_SOCKET_BUFFER
+     } CloseStatus;
+ } WEB_SOCKET_BUFFER, *PWEB_SOCKET_BUFFER;
+ 
++_Win32_SupportedOS_Windows8_
+ HRESULT WINAPI WebSocketCreateClientHandle(
+     _In_reads_(ulPropertyCount) const PWEB_SOCKET_PROPERTY pProperties,
+     _In_ ULONG ulPropertyCount,
+     _Out_ WEB_SOCKET_HANDLE *phWebSocket);
+ 
++_Win32_SupportedOS_Windows8_
+ HRESULT WINAPI WebSocketBeginClientHandshake(
+     _In_ WEB_SOCKET_HANDLE hWebSocket,
+     _In_reads_opt_(ulSubprotocolCount) PCSTR *pszSubprotocols,
+@@ -135,6 +138,7 @@ HRESULT WINAPI WebSocketBeginClientHandshake(
      _In_ ULONG ulInitialHeaderCount,
      _Out_writes_(*pulAdditionalHeaderCount) PWEB_SOCKET_HTTP_HEADER *pAdditionalHeaders,
      _Out_ ULONG *pulAdditionalHeaderCount);
@@ -15,7 +30,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/websocket.h b/generation/
  
  HRESULT WINAPI WebSocketEndClientHandshake(
      _In_ WEB_SOCKET_HANDLE hWebSocket,
-@@ -143,6 +145,7 @@
+@@ -143,12 +147,14 @@ HRESULT WINAPI WebSocketEndClientHandshake(
      _Inout_updates_to_opt_(*pulSelectedExtensionCount, *pulSelectedExtensionCount) ULONG *pulSelectedExtensions,
      _Inout_opt_ ULONG *pulSelectedExtensionCount,
      _Inout_opt_ ULONG *pulSelectedSubprotocol);
@@ -23,7 +38,14 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/websocket.h b/generation/
  
  HRESULT WINAPI WebSocketCreateServerHandle(
      _In_reads_(ulPropertyCount) const PWEB_SOCKET_PROPERTY pProperties,
-@@ -158,20 +161,24 @@
+     _In_ ULONG ulPropertyCount,
+     _Out_ WEB_SOCKET_HANDLE *phWebSocket);
+ 
++_Win32_SupportedOS_Windows8_
+ HRESULT WINAPI WebSocketBeginServerHandshake(
+     _In_ WEB_SOCKET_HANDLE hWebSocket,
+     _In_opt_ PCSTR pszSubprotocolSelected,
+@@ -158,20 +164,24 @@ HRESULT WINAPI WebSocketBeginServerHandshake(
      _In_ ULONG ulRequestHeaderCount,
      _Out_writes_(*pulResponseHeaderCount) PWEB_SOCKET_HTTP_HEADER *pResponseHeaders,
      _Out_ ULONG* pulResponseHeaderCount);
@@ -48,7 +70,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/websocket.h b/generation/
  
  HRESULT WINAPI WebSocketGetAction(
      _In_ WEB_SOCKET_HANDLE hWebSocket,
-@@ -182,11 +189,13 @@
+@@ -182,18 +192,22 @@ HRESULT WINAPI WebSocketGetAction(
      _Out_ WEB_SOCKET_BUFFER_TYPE *pBufferType,
      _Out_opt_ PVOID *pvApplicationContext,
      _Out_ PVOID *pvActionContext);
@@ -62,3 +84,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/websocket.h b/generation/
  
  VOID WINAPI WebSocketAbortHandle(
      _In_ WEB_SOCKET_HANDLE hWebSocket);
+ 
++_Win32_SupportedOS_Windows8_
+ VOID WINAPI WebSocketDeleteHandle(
+     _In_ WEB_SOCKET_HANDLE hWebSocket);
+ 
++_Win32_SupportedOS_Windows8_
+ HRESULT WINAPI WebSocketGetGlobalProperty(
+     _In_ WEB_SOCKET_PROPERTY_TYPE eType,
+     _Inout_updates_to_(*ulSize, *ulSize) PVOID pvValue,

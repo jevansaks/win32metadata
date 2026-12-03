@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h
+index 6a4a1b56..98e7ca39 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  /*****************************************************************************\
  *                                                                             *
  * powrprof.h - - Interface for powrprof.dll, the power policy applicator      *
-@@ -202,6 +203,8 @@
+@@ -202,6 +203,8 @@ typedef PWRSCHEMESENUMPROC_V2 *PWRSCHEMESENUMPROC;
  typedef PWRSCHEMESENUMPROC_V1 *PWRSCHEMESENUMPROC;
  
  #endif
@@ -16,7 +17,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  
  // Public function prototypes
  
-@@ -210,23 +213,31 @@
+@@ -210,23 +213,31 @@ GetPwrDiskSpindownRange(
      _Out_ PUINT puiMax,
      _Out_ PUINT puiMin
      );
@@ -48,7 +49,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  
  STDAPI_(BOOLEAN)
  WritePwrScheme(
-@@ -235,21 +246,29 @@
+@@ -235,21 +246,29 @@ WritePwrScheme(
      _In_opt_ LPCWSTR lpszDescription,
      _In_ PPOWER_POLICY lpScheme
      );
@@ -78,7 +79,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  
  STDAPI_(BOOLEAN)
  SetActivePwrScheme(
-@@ -257,16 +276,19 @@
+@@ -257,16 +276,19 @@ SetActivePwrScheme(
      _In_opt_ PGLOBAL_POWER_POLICY pGlobalPowerPolicy,
      _In_opt_ PPOWER_POLICY pPowerPolicy
      );
@@ -98,7 +99,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  
  STDAPI_(BOOLEAN)
  IsPwrShutdownAllowed(
-@@ -277,6 +299,8 @@
+@@ -277,6 +299,8 @@ STDAPI_(BOOLEAN)
  IsAdminOverrideActive(
      _In_ PADMINISTRATOR_POWER_POLICY papp
      );
@@ -107,7 +108,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  
  STDAPI_(BOOLEAN)
  SetSuspendState(
-@@ -284,12 +308,16 @@
+@@ -284,12 +308,16 @@ SetSuspendState(
      _In_ BOOLEAN bForce,
      _In_ BOOLEAN bWakeupEventsDisabled
      );
@@ -124,7 +125,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  
  STDAPI_(BOOLEAN)
  CanUserWritePwrScheme(
-@@ -297,6 +325,8 @@
+@@ -297,6 +325,8 @@ CanUserWritePwrScheme(
          );
  
  #if (NTDDI_VERSION >= NTDDI_WINXP)
@@ -133,7 +134,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  //
  // deprecated.
  //
-@@ -308,6 +338,8 @@
+@@ -308,6 +338,8 @@ ReadProcessorPwrScheme(
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_WINXP)
@@ -142,7 +143,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  //
  // deprecated.
  //
-@@ -409,6 +441,7 @@
+@@ -409,6 +441,7 @@ typedef struct _DEVICE_NOTIFY_SUBSCRIBE_PARAMETERS {
  
  
  #if (NTDDI_VERSION >= NTDDI_WIN7)
@@ -150,7 +151,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(BOOLEAN)
  PowerIsSettingRangeDefined (
      _In_opt_ CONST GUID *SubKeyGuid OPTIONAL,
-@@ -418,11 +451,12 @@
+@@ -418,16 +451,18 @@ PowerIsSettingRangeDefined (
  
  
  #if (NTDDI_VERSION >= NTDDI_WIN7)
@@ -164,7 +165,13 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
      );
  #endif
  
-@@ -467,6 +501,7 @@
+ 
+ #if (NTDDI_VERSION >= NTDDI_VISTA)
++_Win32_SupportedOS_WindowsVista_
+ STDAPI_(DWORD)
+ PowerSettingAccessCheck (
+     _In_ POWER_DATA_ACCESSOR AccessFlags,
+@@ -467,6 +502,7 @@ PowerSetUserConfiguredDCPowerMode(
  // Read functions.
  //
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -172,7 +179,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerReadACValueIndex (
      _In_opt_ HKEY RootPowerKey,
-@@ -478,6 +513,7 @@
+@@ -478,6 +514,7 @@ PowerReadACValueIndex (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -180,7 +187,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerReadDCValueIndex (
      _In_opt_ HKEY RootPowerKey,
-@@ -489,6 +525,7 @@
+@@ -489,6 +526,7 @@ PowerReadDCValueIndex (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -188,7 +195,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerReadFriendlyName (
      _In_opt_ HKEY RootPowerKey,
-@@ -501,6 +538,7 @@
+@@ -501,6 +539,7 @@ PowerReadFriendlyName (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -196,7 +203,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerReadDescription (
      _In_opt_ HKEY RootPowerKey,
-@@ -513,6 +551,7 @@
+@@ -513,6 +552,7 @@ PowerReadDescription (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -204,7 +211,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerReadPossibleValue (
      _In_opt_ HKEY RootPowerKey,
-@@ -526,6 +565,7 @@
+@@ -526,6 +566,7 @@ PowerReadPossibleValue (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -212,7 +219,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerReadPossibleFriendlyName (
      _In_opt_ HKEY RootPowerKey,
-@@ -538,6 +578,7 @@
+@@ -538,6 +579,7 @@ PowerReadPossibleFriendlyName (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -220,7 +227,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerReadPossibleDescription (
      _In_opt_ HKEY RootPowerKey,
-@@ -550,6 +591,7 @@
+@@ -550,6 +592,7 @@ PowerReadPossibleDescription (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -228,7 +235,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerReadValueMin (
      _In_opt_ HKEY RootPowerKey,
-@@ -560,6 +602,7 @@
+@@ -560,6 +603,7 @@ PowerReadValueMin (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -236,7 +243,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerReadValueMax (
      _In_opt_ HKEY RootPowerKey,
-@@ -570,6 +613,7 @@
+@@ -570,6 +614,7 @@ PowerReadValueMax (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -244,7 +251,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerReadValueIncrement (
      _In_opt_ HKEY RootPowerKey,
-@@ -580,6 +624,7 @@
+@@ -580,6 +625,7 @@ PowerReadValueIncrement (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -252,7 +259,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerReadValueUnitsSpecifier (
      _In_opt_ HKEY RootPowerKey,
-@@ -591,6 +636,7 @@
+@@ -591,6 +637,7 @@ PowerReadValueUnitsSpecifier (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -260,7 +267,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerReadACDefaultIndex (
      _In_opt_ HKEY RootPowerKey,
-@@ -602,6 +648,7 @@
+@@ -602,6 +649,7 @@ PowerReadACDefaultIndex (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -268,7 +275,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerReadDCDefaultIndex (
      _In_opt_ HKEY RootPowerKey,
-@@ -613,6 +660,7 @@
+@@ -613,6 +661,7 @@ PowerReadDCDefaultIndex (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -276,7 +283,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerReadIconResourceSpecifier (
      _In_opt_ HKEY RootPowerKey,
-@@ -625,6 +673,7 @@
+@@ -625,6 +674,7 @@ PowerReadIconResourceSpecifier (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -284,7 +291,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerReadSettingAttributes (
      _In_opt_ CONST GUID *SubGroupGuid,
-@@ -636,6 +685,7 @@
+@@ -636,6 +686,7 @@ PowerReadSettingAttributes (
  // Write functions.
  //
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -292,7 +299,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerWriteFriendlyName (
      _In_opt_ HKEY RootPowerKey,
-@@ -648,6 +698,7 @@
+@@ -648,6 +699,7 @@ PowerWriteFriendlyName (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -300,7 +307,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerWriteDescription (
      _In_opt_ HKEY RootPowerKey,
-@@ -660,6 +711,7 @@
+@@ -660,6 +712,7 @@ PowerWriteDescription (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -308,7 +315,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerWritePossibleValue (
      _In_opt_ HKEY RootPowerKey,
-@@ -673,6 +725,7 @@
+@@ -673,6 +726,7 @@ PowerWritePossibleValue (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -316,7 +323,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerWritePossibleFriendlyName (
      _In_opt_ HKEY RootPowerKey,
-@@ -685,6 +738,7 @@
+@@ -685,6 +739,7 @@ PowerWritePossibleFriendlyName (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -324,7 +331,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerWritePossibleDescription (
      _In_opt_ HKEY RootPowerKey,
-@@ -697,6 +751,7 @@
+@@ -697,6 +752,7 @@ PowerWritePossibleDescription (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -332,7 +339,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerWriteValueMin (
      _In_opt_ HKEY RootPowerKey,
-@@ -707,6 +762,7 @@
+@@ -707,6 +763,7 @@ PowerWriteValueMin (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -340,7 +347,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerWriteValueMax (
      _In_opt_ HKEY RootPowerKey,
-@@ -717,6 +773,7 @@
+@@ -717,6 +774,7 @@ PowerWriteValueMax (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -348,7 +355,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerWriteValueIncrement (
      _In_opt_ HKEY RootPowerKey,
-@@ -727,6 +784,7 @@
+@@ -727,6 +785,7 @@ PowerWriteValueIncrement (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -356,7 +363,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerWriteValueUnitsSpecifier (
      _In_opt_ HKEY RootPowerKey,
-@@ -738,6 +796,7 @@
+@@ -738,6 +797,7 @@ PowerWriteValueUnitsSpecifier (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -364,7 +371,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerWriteACDefaultIndex (
      _In_opt_ HKEY RootSystemPowerKey,
-@@ -749,6 +808,7 @@
+@@ -749,6 +809,7 @@ PowerWriteACDefaultIndex (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -372,7 +379,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerWriteDCDefaultIndex (
      _In_opt_ HKEY RootSystemPowerKey,
-@@ -760,6 +820,7 @@
+@@ -760,6 +821,7 @@ PowerWriteDCDefaultIndex (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -380,7 +387,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerWriteIconResourceSpecifier (
      _In_opt_ HKEY RootPowerKey,
-@@ -772,6 +833,7 @@
+@@ -772,6 +834,7 @@ PowerWriteIconResourceSpecifier (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -388,7 +395,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerWriteSettingAttributes (
      _In_opt_ CONST GUID *SubGroupGuid,
-@@ -781,6 +843,7 @@
+@@ -781,6 +844,7 @@ PowerWriteSettingAttributes (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -396,7 +403,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerDuplicateScheme (
      _In_opt_ HKEY RootPowerKey,
-@@ -790,6 +853,7 @@
+@@ -790,6 +854,7 @@ PowerDuplicateScheme (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -404,7 +411,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerImportPowerScheme (
      _In_opt_ HKEY RootPowerKey,
-@@ -799,6 +863,7 @@
+@@ -799,6 +864,7 @@ PowerImportPowerScheme (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -412,7 +419,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerDeleteScheme (
      _In_opt_ HKEY RootPowerKey,
-@@ -807,6 +872,7 @@
+@@ -807,6 +873,7 @@ PowerDeleteScheme (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -420,7 +427,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerRemovePowerSetting (
     _In_ CONST GUID *PowerSettingSubKeyGuid,
-@@ -815,6 +881,7 @@
+@@ -815,6 +882,7 @@ PowerRemovePowerSetting (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -428,7 +435,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerCreateSetting (
      _In_opt_ HKEY RootSystemPowerKey,
-@@ -824,6 +891,7 @@
+@@ -824,6 +892,7 @@ PowerCreateSetting (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -436,7 +443,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerCreatePossibleSetting (
      _In_opt_ HKEY RootSystemPowerKey,
-@@ -837,6 +905,7 @@
+@@ -837,6 +906,7 @@ PowerCreatePossibleSetting (
  // Enumerate Functions.
  //
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -444,7 +451,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerEnumerate (
      _In_opt_ HKEY RootPowerKey,
-@@ -868,6 +937,7 @@
+@@ -868,6 +938,7 @@ PowerOpenSystemPowerKey (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -452,7 +459,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerCanRestoreIndividualDefaultPowerScheme (
      _In_ CONST GUID *SchemeGuid
-@@ -875,6 +945,7 @@
+@@ -875,6 +946,7 @@ PowerCanRestoreIndividualDefaultPowerScheme (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -460,7 +467,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerRestoreIndividualDefaultPowerScheme (
      _In_ CONST GUID *SchemeGuid
-@@ -882,6 +953,7 @@
+@@ -882,6 +954,7 @@ PowerRestoreIndividualDefaultPowerScheme (
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -468,7 +475,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerRestoreDefaultPowerSchemes(
      VOID
-@@ -889,6 +961,7 @@
+@@ -889,6 +962,7 @@ PowerRestoreDefaultPowerSchemes(
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -476,7 +483,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  PowerReplaceDefaultPowerSchemes(
      VOID
-@@ -896,6 +969,7 @@
+@@ -896,6 +970,7 @@ PowerReplaceDefaultPowerSchemes(
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -484,7 +491,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(POWER_PLATFORM_ROLE)
  PowerDeterminePlatformRole(
      VOID
-@@ -1046,6 +1120,7 @@
+@@ -1046,6 +1121,7 @@ PowerDeterminePlatformRole(
  // Function prototypes
  //
  #if (NTDDI_VERSION >= NTDDI_WS03)
@@ -492,7 +499,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(BOOLEAN)
  DevicePowerEnumDevices(
      _In_ ULONG  QueryIndex,
-@@ -1057,6 +1132,8 @@
+@@ -1057,6 +1133,8 @@ DevicePowerEnumDevices(
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_WS03)
@@ -501,7 +508,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(DWORD)
  DevicePowerSetDeviceState(
      _In_ LPCWSTR DeviceDescription,
-@@ -1066,6 +1143,7 @@
+@@ -1066,6 +1144,7 @@ DevicePowerSetDeviceState(
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_WS03)
@@ -509,7 +516,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(BOOLEAN)
  DevicePowerOpen(
      _In_opt_ ULONG DebugMask
-@@ -1073,6 +1151,7 @@
+@@ -1073,6 +1152,7 @@ DevicePowerOpen(
  #endif
  
  #if (NTDDI_VERSION >= NTDDI_WS03)
@@ -517,7 +524,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/W
  STDAPI_(BOOLEAN)
  DevicePowerClose(
      VOID
-@@ -1095,6 +1174,7 @@
+@@ -1095,6 +1175,7 @@ typedef struct _THERMAL_EVENT {
  } THERMAL_EVENT, *PTHERMAL_EVENT; 
  
  #if (NTDDI_VERSION >= NTDDI_WINBLUE)

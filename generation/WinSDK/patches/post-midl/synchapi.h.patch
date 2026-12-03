@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h
+index e7866bfd..71e52788 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h
 @@ -1,3 +1,4 @@
@@ -63,7 +64,23 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  _When_(return!=0, _Acquires_shared_lock_(*SRWLock))
-@@ -118,6 +126,7 @@ InitializeCriticalSection(
+@@ -100,6 +108,7 @@ TryAcquireSRWLockShared(
+ 
+ #if (_WIN32_WINNT < 0x0600)
+ 
++_Win32_SupportedOS_WindowsXP_
+ _Maybe_raises_SEH_exception_
+ WINBASEAPI
+ VOID
+@@ -110,6 +119,7 @@ InitializeCriticalSection(
+ 
+ #else
+ 
++_Win32_SupportedOS_WindowsXP_
+ WINBASEAPI
+ VOID
+ WINAPI
+@@ -118,6 +128,7 @@ InitializeCriticalSection(
      );
  
  #endif  // (_WIN32_WINNT < 0x0600)
@@ -71,7 +88,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  VOID
-@@ -125,6 +134,7 @@ WINAPI
+@@ -125,6 +136,7 @@ WINAPI
  EnterCriticalSection(
      _Inout_ LPCRITICAL_SECTION lpCriticalSection
      );
@@ -79,7 +96,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  VOID
-@@ -132,6 +142,8 @@ WINAPI
+@@ -132,6 +144,8 @@ WINAPI
  LeaveCriticalSection(
      _Inout_ LPCRITICAL_SECTION lpCriticalSection
      );
@@ -88,7 +105,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  _Must_inspect_result_
-@@ -143,6 +155,8 @@ InitializeCriticalSectionAndSpinCount(
+@@ -143,6 +157,8 @@ InitializeCriticalSectionAndSpinCount(
      );
  
  #if (_WIN32_WINNT >= 0x0600)
@@ -97,7 +114,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  BOOL
-@@ -154,6 +168,7 @@ InitializeCriticalSectionEx(
+@@ -154,6 +170,7 @@ InitializeCriticalSectionEx(
      );
  
  #endif // (_WIN32_WINNT >= 0x0600)
@@ -105,7 +122,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  DWORD
-@@ -164,6 +179,7 @@ SetCriticalSectionSpinCount(
+@@ -164,6 +181,7 @@ SetCriticalSectionSpinCount(
      );
  
  #if (_WIN32_WINNT >= 0x0400)
@@ -113,7 +130,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  BOOL
-@@ -173,6 +189,7 @@ TryEnterCriticalSection(
+@@ -173,6 +191,7 @@ TryEnterCriticalSection(
      );
  
  #endif /* _WIN32_WINNT >= 0x0400 */
@@ -121,7 +138,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  VOID
-@@ -215,6 +232,7 @@ BOOL
+@@ -215,6 +234,7 @@ BOOL
      );
  
  #if (_WIN32_WINNT >= 0x0600)
@@ -129,7 +146,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  VOID
-@@ -222,6 +240,8 @@ WINAPI
+@@ -222,6 +242,8 @@ WINAPI
  InitOnceInitialize(
      _Out_ PINIT_ONCE InitOnce
      );
@@ -138,7 +155,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  BOOL
-@@ -232,6 +252,8 @@ InitOnceExecuteOnce(
+@@ -232,6 +254,8 @@ InitOnceExecuteOnce(
      _Inout_opt_ PVOID Parameter,
      _Outptr_opt_result_maybenull_ LPVOID* Context
      );
@@ -147,7 +164,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  BOOL
-@@ -242,6 +264,8 @@ InitOnceBeginInitialize(
+@@ -242,6 +266,8 @@ InitOnceBeginInitialize(
      _Out_ PBOOL fPending,
      _Outptr_opt_result_maybenull_ LPVOID* lpContext
      );
@@ -156,7 +173,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  BOOL
-@@ -273,6 +297,7 @@ typedef RTL_CONDITION_VARIABLE CONDITION_VARIABLE, *PCONDITION_VARIABLE;
+@@ -273,6 +299,7 @@ typedef RTL_CONDITION_VARIABLE CONDITION_VARIABLE, *PCONDITION_VARIABLE;
  #define CONDITION_VARIABLE_LOCKMODE_SHARED RTL_CONDITION_VARIABLE_LOCKMODE_SHARED
  
  #if (_WIN32_WINNT >= 0x0600)
@@ -164,7 +181,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  VOID
-@@ -280,6 +305,7 @@ WINAPI
+@@ -280,6 +307,7 @@ WINAPI
  InitializeConditionVariable(
      _Out_ PCONDITION_VARIABLE ConditionVariable
      );
@@ -172,7 +189,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  VOID
-@@ -287,6 +313,7 @@ WINAPI
+@@ -287,6 +315,7 @@ WINAPI
  WakeConditionVariable(
      _Inout_ PCONDITION_VARIABLE ConditionVariable
      );
@@ -180,7 +197,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  VOID
-@@ -294,6 +321,8 @@ WINAPI
+@@ -294,6 +323,8 @@ WINAPI
  WakeAllConditionVariable(
      _Inout_ PCONDITION_VARIABLE ConditionVariable
      );
@@ -189,7 +206,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  BOOL
-@@ -303,6 +332,8 @@ SleepConditionVariableCS(
+@@ -303,6 +334,8 @@ SleepConditionVariableCS(
      _Inout_ PCRITICAL_SECTION CriticalSection,
      _In_ DWORD dwMilliseconds
      );
@@ -198,7 +215,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  BOOL
-@@ -315,6 +346,8 @@ SleepConditionVariableSRW(
+@@ -315,6 +348,8 @@ SleepConditionVariableSRW(
      );
  
  #endif // (_WIN32_WINNT >= 0x0600)
@@ -207,7 +224,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  BOOL
-@@ -322,6 +355,8 @@ WINAPI
+@@ -322,6 +357,8 @@ WINAPI
  SetEvent(
      _In_ HANDLE hEvent
      );
@@ -216,7 +233,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  BOOL
-@@ -329,6 +364,8 @@ WINAPI
+@@ -329,6 +366,8 @@ WINAPI
  ResetEvent(
      _In_ HANDLE hEvent
      );
@@ -225,7 +242,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  BOOL
-@@ -338,6 +375,8 @@ ReleaseSemaphore(
+@@ -338,6 +377,8 @@ ReleaseSemaphore(
      _In_ LONG lReleaseCount,
      _Out_opt_ LPLONG lpPreviousCount
      );
@@ -234,16 +251,17 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  BOOL
-@@ -346,6 +385,8 @@ ReleaseMutex(
+@@ -346,6 +387,9 @@ ReleaseMutex(
      _In_ HANDLE hMutex
      );
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_PreserveResult_
 +_Win32_SetLastError_
  WINBASEAPI
  DWORD
  WINAPI
-@@ -353,6 +394,7 @@ WaitForSingleObject(
+@@ -353,6 +397,7 @@ WaitForSingleObject(
      _In_ HANDLE hHandle,
      _In_ DWORD dwMilliseconds
      );
@@ -251,25 +269,27 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  DWORD
-@@ -362,6 +404,8 @@ SleepEx(
+@@ -362,6 +407,9 @@ SleepEx(
      _In_ BOOL bAlertable
      );
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_PreserveResult_
 +_Win32_SetLastError_
  WINBASEAPI
  DWORD
  WINAPI
-@@ -371,6 +415,8 @@ WaitForSingleObjectEx(
+@@ -371,6 +419,9 @@ WaitForSingleObjectEx(
      _In_ BOOL bAlertable
      );
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_PreserveResult_
 +_Win32_SetLastError_
  WINBASEAPI
  DWORD
  WINAPI
-@@ -388,6 +434,8 @@ WaitForMultipleObjectsEx(
+@@ -388,6 +439,8 @@ WaitForMultipleObjectsEx(
  
  #define MUTEX_MODIFY_STATE  MUTANT_QUERY_STATE
  #define MUTEX_ALL_ACCESS    MUTANT_ALL_ACCESS
@@ -278,7 +298,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -398,6 +446,8 @@ CreateMutexA(
+@@ -398,6 +451,8 @@ CreateMutexA(
      _In_ BOOL bInitialOwner,
      _In_opt_ LPCSTR lpName
      );
@@ -287,7 +307,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -414,6 +464,8 @@ CreateMutexW(
+@@ -414,6 +469,8 @@ CreateMutexW(
  #else
  #define CreateMutex  CreateMutexA
  #endif // !UNICODE
@@ -296,7 +316,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -428,6 +480,8 @@ OpenMutexW(
+@@ -428,6 +485,8 @@ OpenMutexW(
  #ifdef UNICODE
  #define OpenMutex  OpenMutexW
  #endif
@@ -305,7 +325,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -439,6 +493,8 @@ CreateEventA(
+@@ -439,6 +498,8 @@ CreateEventA(
      _In_ BOOL bInitialState,
      _In_opt_ LPCSTR lpName
      );
@@ -314,7 +334,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -456,6 +512,8 @@ CreateEventW(
+@@ -456,6 +517,8 @@ CreateEventW(
  #else
  #define CreateEvent  CreateEventA
  #endif // !UNICODE
@@ -323,7 +343,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -466,6 +524,8 @@ OpenEventA(
+@@ -466,6 +529,8 @@ OpenEventA(
      _In_ BOOL bInheritHandle,
      _In_ LPCSTR lpName
      );
@@ -332,7 +352,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -482,6 +542,8 @@ OpenEventW(
+@@ -482,6 +547,8 @@ OpenEventW(
  #else
  #define OpenEvent  OpenEventA
  #endif // !UNICODE
@@ -341,7 +361,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -506,6 +568,8 @@ VOID
+@@ -506,6 +573,8 @@ VOID
      _In_     DWORD dwTimerLowValue,
      _In_     DWORD dwTimerHighValue
      );
@@ -350,7 +370,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -522,6 +586,8 @@ OpenWaitableTimerW(
+@@ -522,6 +591,8 @@ OpenWaitableTimerW(
  #endif
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WIN7)
@@ -359,7 +379,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  BOOL
  WINAPI
-@@ -536,6 +602,8 @@ SetWaitableTimerEx(
+@@ -536,6 +607,8 @@ SetWaitableTimerEx(
      );
  
  #endif // (_WIN32_WINNT >= _WIN32_WINNT_WIN7)
@@ -368,7 +388,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  BOOL
-@@ -548,6 +616,8 @@ SetWaitableTimer(
+@@ -548,6 +621,8 @@ SetWaitableTimer(
      _In_opt_ LPVOID lpArgToCompletionRoutine,
      _In_ BOOL fResume
      );
@@ -377,7 +397,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  BOOL
-@@ -559,6 +629,8 @@ CancelWaitableTimer(
+@@ -559,6 +634,8 @@ CancelWaitableTimer(
  #if (_WIN32_WINNT >= 0x0600)
  
  #define CREATE_MUTEX_INITIAL_OWNER  0x00000001
@@ -386,7 +406,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -570,6 +642,8 @@ CreateMutexExA(
+@@ -570,6 +647,8 @@ CreateMutexExA(
      _In_ DWORD dwFlags,
      _In_ DWORD dwDesiredAccess
      );
@@ -395,7 +415,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -590,6 +664,8 @@ CreateMutexExW(
+@@ -590,6 +669,8 @@ CreateMutexExW(
  
  #define CREATE_EVENT_MANUAL_RESET   0x00000001
  #define CREATE_EVENT_INITIAL_SET    0x00000002
@@ -404,7 +424,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -598,9 +674,11 @@ WINAPI
+@@ -598,9 +679,11 @@ WINAPI
  CreateEventExA(
      _In_opt_ LPSECURITY_ATTRIBUTES lpEventAttributes,
      _In_opt_ LPCSTR lpName,
@@ -417,7 +437,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -609,7 +687,7 @@ WINAPI
+@@ -609,7 +692,7 @@ WINAPI
  CreateEventExW(
      _In_opt_ LPSECURITY_ATTRIBUTES lpEventAttributes,
      _In_opt_ LPCWSTR lpName,
@@ -426,7 +446,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
      _In_ DWORD dwDesiredAccess
      );
  
-@@ -618,6 +696,8 @@ CreateEventExW(
+@@ -618,6 +701,8 @@ CreateEventExW(
  #else
  #define CreateEventEx  CreateEventExA
  #endif // !UNICODE
@@ -435,7 +455,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -640,6 +720,8 @@ CreateSemaphoreExW(
+@@ -640,6 +725,8 @@ CreateSemaphoreExW(
  #if (_WIN32_WINNT >= _NT_TARGET_VERSION_WIN10_RS4)
  #define CREATE_WAITABLE_TIMER_HIGH_RESOLUTION 0x00000002
  #endif
@@ -444,7 +464,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -667,6 +749,7 @@ typedef PRTL_BARRIER LPSYNCHRONIZATION_BARRIER;
+@@ -667,6 +754,7 @@ typedef PRTL_BARRIER LPSYNCHRONIZATION_BARRIER;
  #define SYNCHRONIZATION_BARRIER_FLAGS_SPIN_ONLY  0x01
  #define SYNCHRONIZATION_BARRIER_FLAGS_BLOCK_ONLY 0x02
  #define SYNCHRONIZATION_BARRIER_FLAGS_NO_DELETE  0x04
@@ -452,7 +472,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  BOOL
  WINAPI
-@@ -674,6 +757,8 @@ EnterSynchronizationBarrier(
+@@ -674,6 +762,8 @@ EnterSynchronizationBarrier(
      _Inout_ LPSYNCHRONIZATION_BARRIER lpBarrier,
      _In_ DWORD dwFlags
      );
@@ -461,7 +481,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  BOOL
  WINAPI
-@@ -682,12 +767,14 @@ InitializeSynchronizationBarrier(
+@@ -682,12 +772,14 @@ InitializeSynchronizationBarrier(
      _In_ LONG lTotalThreads,
      _In_ LONG lSpinCount
      );
@@ -476,7 +496,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  VOID
-@@ -695,6 +782,8 @@ WINAPI
+@@ -695,6 +787,8 @@ WINAPI
  Sleep(
      _In_ DWORD dwMilliseconds
      );
@@ -485,7 +505,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  BOOL
  WINAPI
-@@ -704,12 +793,14 @@ WaitOnAddress(
+@@ -704,12 +798,14 @@ WaitOnAddress(
      _In_ SIZE_T AddressSize,
      _In_opt_ DWORD dwMilliseconds
      );
@@ -500,25 +520,27 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  VOID
  WINAPI
-@@ -725,6 +816,8 @@ WakeByAddressAll(
+@@ -725,6 +821,9 @@ WakeByAddressAll(
  
  #ifndef MIDL_PASS
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_PreserveResult_
 +_Win32_SetLastError_
  WINBASEAPI
  DWORD
  WINAPI
-@@ -743,6 +836,8 @@ SignalObjectAndWait(
+@@ -743,6 +842,9 @@ SignalObjectAndWait(
  #pragma region Application or OneCore Family or Games Partition
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_PreserveResult_
 +_Win32_SetLastError_
  WINBASEAPI
  DWORD
  WINAPI
-@@ -752,6 +847,8 @@ WaitForMultipleObjects(
+@@ -752,6 +854,8 @@ WaitForMultipleObjects(
      _In_ BOOL bWaitAll,
      _In_ DWORD dwMilliseconds
      );
@@ -527,7 +549,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  HANDLE
-@@ -766,6 +863,8 @@ CreateSemaphoreW(
+@@ -766,6 +870,8 @@ CreateSemaphoreW(
  #ifdef UNICODE
  #define CreateSemaphore  CreateSemaphoreW
  #endif
@@ -536,7 +558,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/synchapi.h b/generation/W
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -789,3 +888,8 @@ CreateWaitableTimerW(
+@@ -789,3 +895,8 @@ CreateWaitableTimerW(
  #endif
  
  #endif // _SYNCHAPI_H_

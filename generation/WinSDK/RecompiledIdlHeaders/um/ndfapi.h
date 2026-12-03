@@ -106,6 +106,7 @@ NdfCloseIncident(NDFHANDLE handle);
 
 // UI-less diagnosis API
 #ifdef __cplusplus
+_Win32_SupportedOS_Windows7_
 NOT_BUILD_WINDOWS_DEPRECATE_NDFAPI_STDAPI("NdfDiagnoseIncident is deprecated and might not work on all platforms. For more info, see MSDN.")
 NdfDiagnoseIncident(
     _In_ NDFHANDLE Handle,
@@ -114,6 +115,7 @@ NdfDiagnoseIncident(
     DWORD dwWait = INFINITE,
     DWORD dwFlags = 0);
 #else
+_Win32_SupportedOS_Windows7_
 NOT_BUILD_WINDOWS_DEPRECATE_NDFAPI_STDAPI("NdfDiagnoseIncident is deprecated and might not work on all platforms. For more info, see MSDN.")
 NdfDiagnoseIncident(
     _In_ NDFHANDLE Handle,
@@ -126,9 +128,11 @@ NdfDiagnoseIncident(
 
 // UI-less repair API
 #ifdef __cplusplus
+_Win32_SupportedOS_Windows7_
 NOT_BUILD_WINDOWS_DEPRECATE_NDFAPI_STDAPI("NdfRepairIncident is deprecated and might not work on all platforms. For more info, see MSDN.")
 NdfRepairIncident(_In_ NDFHANDLE Handle, _In_ RepairInfoEx* RepairEx, DWORD dwWait = INFINITE);
 #else
+_Win32_SupportedOS_Windows7_
 NOT_BUILD_WINDOWS_DEPRECATE_NDFAPI_STDAPI("NdfRepairIncident is deprecated and might not work on all platforms. For more info, see MSDN.")
 NdfRepairIncident(_In_ NDFHANDLE Handle, _In_ RepairInfoEx* RepairEx, DWORD dwWait);
 #endif

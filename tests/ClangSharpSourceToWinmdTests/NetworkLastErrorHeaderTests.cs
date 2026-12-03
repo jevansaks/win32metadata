@@ -46,6 +46,7 @@ namespace ClangSharpSourceToWinmdTests
                 new[] { "um", "shared", "ucrt", "winrt" }.Select(folder => Path.Combine(include, folder))) +
                 "\n" + compilerInclude.Output.Trim() +
                 "\n--remap\nHANDLE__=void\n--additional\n-DWINVER=0x0A00\n-D_WIN32_WINNT=0x0A00\n-DNTDDI_VERSION=0x0A00000C";
+            settings += LastErrorHeaderTests.RetainedAvailabilitySettings(QualifiedParent, names);
             using var fixture = new LastErrorHeaderTests.Fixture();
             byte[]? originalLegacy = null;
             byte[]? expected = null;

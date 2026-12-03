@@ -139,6 +139,8 @@ GetDateFormatEx(
 
 #define GetDurationFormatEx_DEFINED
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 WINBASEAPI
 int
 WINAPI

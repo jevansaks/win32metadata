@@ -61,6 +61,7 @@ RoGetActivatableClassRegistration(
     _COM_Outptr_ PActivatableClassRegistration* activatableClassRegistration
     );
 
+_Win32_SupportedOS_Windows8_
 ROAPI
 _On_failure_(_At_(*activatableClassIds, _Post_ _Null_))
 _Check_return_

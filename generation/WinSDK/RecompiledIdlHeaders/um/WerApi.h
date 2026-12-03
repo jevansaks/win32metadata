@@ -436,6 +436,7 @@ typedef enum _WER_CONSENT
     WerConsentMax
 }WER_CONSENT;
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT
 WINAPI
 WerReportCreate(
@@ -445,6 +446,7 @@ WerReportCreate(
     _Out_ HREPORT *phReportHandle
     );
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT
 WINAPI
 WerReportSetParameter(
@@ -464,6 +466,7 @@ WerReportAddFile(
     _Win32_AssociatedEnum_(WER_FILE) _In_ DWORD  dwFileFlags
     );
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT
 WINAPI
 WerReportSetUIOption(
@@ -529,6 +532,7 @@ WerReportAddDump(
     _In_ DWORD dwFlags
     );
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT
 WINAPI
 WerReportCloseHandle(
@@ -613,6 +617,7 @@ WerRegisterFile(
     _Win32_AssociatedEnum_(WER_FILE) _In_ DWORD dwFlags
     );
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT
 WINAPI
 WerUnregisterFile(
@@ -707,6 +712,7 @@ WerSetFlags(
     _Win32_AssociatedEnum_(WER_FAULT_REPORTING) _In_ DWORD dwFlags
     );
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT
 WINAPI
 WerGetFlags(

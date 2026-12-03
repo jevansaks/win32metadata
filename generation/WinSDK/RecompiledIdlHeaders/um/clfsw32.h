@@ -112,6 +112,7 @@ typedef PVOID CLFS_LOG_ARCHIVE_CONTEXT, *PCLFS_LOG_ARCHIVE_CONTEXT;
 // making this call.
 //------------------------------------------------------------------------------
 
+_Win32_SupportedOS_WindowsVista_
 CLFSUSER_API CLFS_LSN WINAPI LsnCreate (
                     IN CLFS_CONTAINER_ID    cidContainer,
                     IN ULONG                offBlock,
@@ -126,6 +127,7 @@ CLFSUSER_API CLFS_LSN WINAPI LsnCreate (
 // Entry point to extract the container identifier from the LSN.
 //-----------------------------------------------------------------------------
 
+_Win32_SupportedOS_WindowsVista_
 CLFSUSER_API CLFS_CONTAINER_ID WINAPI LsnContainer (
                     IN const CLFS_LSN* plsn
                     );
@@ -138,6 +140,7 @@ CLFSUSER_API CLFS_CONTAINER_ID WINAPI LsnContainer (
 // Entry point to extract the block offset from the LSN.
 //-----------------------------------------------------------------------------
 
+_Win32_SupportedOS_WindowsVista_
 CLFSUSER_API ULONG WINAPI LsnBlockOffset (
                     IN const CLFS_LSN* plsn
                     );
@@ -150,6 +153,7 @@ CLFSUSER_API ULONG WINAPI LsnBlockOffset (
 // Entry point to extract the bucket identifier from the LSN.
 //-----------------------------------------------------------------------------
 
+_Win32_SupportedOS_WindowsVista_
 CLFSUSER_API ULONG WINAPI LsnRecordSequence (
                     IN const CLFS_LSN* plsn
                     );

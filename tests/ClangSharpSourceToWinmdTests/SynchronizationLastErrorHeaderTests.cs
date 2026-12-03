@@ -74,6 +74,8 @@ namespace ClangSharpSourceToWinmdTests
                 settings += "\n@" + typeSettings + "\n--remap\n" + activationContext +
                     "\n--traverse\n" + Path.Combine(fixture.DirectoryPath, "threadpool-native-dependencies.h");
             }
+            settings += LastErrorHeaderTests.RetainedAvailabilitySettings(
+                "e2fbf7b2e9c51a05653443f0e9f692423e280fd8", allNames);
             byte[]? expected = null;
             var implementationFlags = new Dictionary<string, MethodImplAttributes>();
             foreach (bool native in new[] { false, true })

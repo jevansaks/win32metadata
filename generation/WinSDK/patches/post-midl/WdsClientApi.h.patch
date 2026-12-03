@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h b/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h
+index 8cc8d89c..a44e0878 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h b/generati
  /*++
  
  Copyright (c) 2006 Microsoft Corporation
-@@ -49,6 +50,7 @@
+@@ -49,6 +50,7 @@ typedef struct tagWDS_CLI_CRED
             pwszDomain,
             pwszPassword;
  } WDS_CLI_CRED, *PWDS_CLI_CRED, *LPWDS_CLI_CRED;
@@ -15,7 +16,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h b/generati
  
  
  //
-@@ -66,12 +68,14 @@
+@@ -66,12 +68,14 @@ VOID
      _In_ LPCWSTR pwszFormat,
      _In_ va_list Params
  );
@@ -30,7 +31,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h b/generati
  
  
  HRESULT
-@@ -79,6 +83,7 @@
+@@ -79,6 +83,7 @@ WDSCLIAPI
  WdsCliFreeStringArray(
      _Inout_updates_opt_(ulCount) PWSTR *ppwszArray,
      _In_ ULONG ulCount );
@@ -38,7 +39,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h b/generati
  
  //
  // Image enumeration functions
-@@ -93,12 +98,14 @@
+@@ -89,16 +94,19 @@ WdsCliFindFirstImage(
+     _In_ HANDLE hSession,
+     _Out_ PHANDLE phFindHandle );
+ 
++_Win32_SupportedOS_WindowsVista_
+ HRESULT
  WDSCLIAPI
  WdsCliFindNextImage(
      _In_ HANDLE Handle );
@@ -53,7 +59,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h b/generati
  
  HRESULT
  WDSCLIAPI
-@@ -156,6 +163,8 @@
+@@ -106,6 +114,7 @@ WdsCliGetImageHandleFromFindHandle(
+     _In_ HANDLE FindHandle,
+     _Out_ PHANDLE phImageHandle );
+ 
++_Win32_SupportedOS_WindowsVista_
+ HRESULT
+ WDSCLIAPI
+ WdsCliGetImageHandleFromTransferHandle(
+@@ -156,6 +165,8 @@ typedef enum _WDS_CLI_IMAGE_PARAM_TYPE
      WDS_CLI_IMAGE_PARAM_SPARSE_FILE = 1,
      WDS_CLI_IMAGE_PARAM_SUPPORTED_FIRMWARES = 2,
  } WDS_CLI_IMAGE_PARAM_TYPE, *PWDS_CLI_IMAGE_PARAM_TYPE;
@@ -62,7 +76,13 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h b/generati
  
  //
  // Session functions
-@@ -172,6 +181,7 @@
+@@ -167,11 +178,13 @@ WdsCliCreateSession(
+     _In_opt_ PWDS_CLI_CRED pCred,
+     _Out_ PHANDLE phSession );
+ 
++_Win32_SupportedOS_WindowsVista_
+ HRESULT
+ WDSCLIAPI
  WdsCliAuthorizeSession(
      _Inout_ HANDLE hSession,
      _In_opt_ PWDS_CLI_CRED pCred );
@@ -70,7 +90,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h b/generati
  
  //
  // Client -> Server Logging functions
-@@ -183,6 +193,7 @@
+@@ -183,6 +196,7 @@ WdsCliInitializeLog(
      _In_ ULONG ulClientArchitecture,
      _In_ PWSTR pwszClientId,
      _In_ PWSTR pwszClientAddress );
@@ -78,7 +98,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h b/generati
  
  HRESULT
  WDSCLIAPI
-@@ -237,6 +248,7 @@
+@@ -237,6 +251,7 @@ enum
      WDS_LOG_LEVEL_WARNING = 2,
      WDS_LOG_LEVEL_INFO = 3
  };
@@ -86,7 +106,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h b/generati
  
  //
  // Image information functions
-@@ -247,6 +259,7 @@
+@@ -247,6 +262,7 @@ WDSCLIAPI
  WdsCliGetImageName(
      _In_ HANDLE hIfh, 
      _Out_ PWSTR *ppwszValue );
@@ -94,7 +114,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h b/generati
  
  HRESULT
  WDSCLIAPI
-@@ -266,12 +279,14 @@
+@@ -266,12 +282,14 @@ WdsCliGetImageFiles(
      _In_ HANDLE hIfh,
      _Outptr_result_buffer_(*pdwCount) LPWSTR **pppwszFiles,
     _Out_ PDWORD pdwCount );
@@ -109,7 +129,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h b/generati
  
  HRESULT
  WDSCLIAPI
-@@ -279,24 +294,28 @@
+@@ -279,24 +297,28 @@ WdsCliGetImageLanguages(
      _In_ HANDLE hIfh,
      _Outptr_result_buffer_(*pdwNumValues) PTSTR **pppszValues,
      _Out_ PDWORD pdwNumValues );
@@ -138,7 +158,13 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h b/generati
  
  HRESULT
  WDSCLIAPI
-@@ -309,24 +328,28 @@
+@@ -304,29 +326,34 @@ WdsCliGetImageArchitecture(
+     _In_ HANDLE hIfh,
+     _Out_ PDWORD pdwValue );
+ 
++_Win32_SupportedOS_WindowsVista_
+ HRESULT
+ WDSCLIAPI
  WdsCliGetImageLastModifiedTime(
      _In_ HANDLE hIfh,
      _Out_ PSYSTEMTIME *ppSysTimeValue );
@@ -167,7 +193,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h b/generati
  
  HRESULT
  WDSCLIAPI
-@@ -385,6 +408,7 @@
+@@ -368,6 +395,7 @@ enum
+ };
+ 
+ 
++_Win32_SupportedOS_WindowsVista_
+ HRESULT
+ WDSCLIAPI
+ WdsCliGetTransferSize(
+@@ -385,6 +413,7 @@ VOID
  WDSCLIAPI
  WdsCliSetTransferBufferSize(
      _In_ ULONG ulSizeInBytes );
@@ -175,7 +209,20 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h b/generati
  
  HRESULT
  WDSCLIAPI
-@@ -414,11 +438,13 @@
+@@ -397,6 +426,7 @@ WdsCliTransferImage(
+     _In_opt_ PVOID pvUserData,
+     _Out_ PHANDLE phTransfer );
+ 
++_Win32_SupportedOS_WindowsVista_
+ HRESULT
+ WDSCLIAPI
+ WdsCliTransferFile(
+@@ -410,15 +440,18 @@ WdsCliTransferFile(
+     _In_opt_ PVOID pvUserData,
+     _Out_ PHANDLE phTransfer );
+ 
++_Win32_SupportedOS_WindowsVista_
+ HRESULT
  WDSCLIAPI
  WdsCliCancelTransfer(
      _In_ HANDLE hTransfer );
@@ -189,7 +236,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h b/generati
  
  //
  // Dynamic Driver Provisioning functions
-@@ -431,6 +457,7 @@
+@@ -431,6 +464,7 @@ WdsCliObtainDriverPackages(
      _Outptr_result_buffer_(*pulCount) PWSTR **pppwszDriverPackages,
      _Out_ ULONG *pulCount    
      );
@@ -197,7 +244,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WdsClientApi.h b/generati
  
  HRESULT
  WDSCLIAPI
-@@ -441,6 +468,7 @@
+@@ -441,6 +475,7 @@ WdsCliObtainDriverPackagesEx (
      _Outptr_result_buffer_(*pulCount) PWSTR **pppwszDriverPackages,
      _Out_ ULONG* pulCount
      );

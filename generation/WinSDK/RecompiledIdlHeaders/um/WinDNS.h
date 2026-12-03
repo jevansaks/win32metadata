@@ -530,6 +530,7 @@ typedef struct DNS_PROXY_INFORMATION {
 //  conversion enum.
 //
 
+_Win32_SupportedOS_Windows2000_
 PDNS_RECORD
 WINAPI
 DnsRecordCopyEx(
@@ -538,6 +539,7 @@ DnsRecordCopyEx(
     _In_    DNS_CHARSET     CharSetOut
     );
 
+_Win32_SupportedOS_Windows2000_
 PDNS_RECORD
 WINAPI
 DnsRecordSetCopyEx(
@@ -631,6 +633,7 @@ typedef enum
 }
 DNS_FREE_TYPE;
 
+_Win32_SupportedOS_WindowsXP_
 VOID
 WINAPI
 DnsFree(
@@ -768,6 +771,7 @@ DnsIsFlatRecord(
 
 
 
+_Win32_SupportedOS_Windows2000_
 DNS_STATUS
 WINAPI
 DnsQuery_A(
@@ -1113,12 +1117,14 @@ DnsCancelQueryRaw(
 //
 
 #if defined(WIN32METADATA) && defined(__clang__)
+_Win32_SupportedOS_Windows2000_
 VOID
 WINAPI
 DnsReleaseContextHandle(
     _In_        HANDLE          hContext
     );
 #endif
+_Win32_SupportedOS_Windows2000_
 DNS_STATUS
 WINAPI
 DnsAcquireContextHandle_W(
@@ -1127,6 +1133,7 @@ DnsAcquireContextHandle_W(
     _Outptr_     _Win32_RAIIFree_(DnsReleaseContextHandle) PHANDLE         pContext
     );
 
+_Win32_SupportedOS_Windows2000_
 DNS_STATUS
 WINAPI
 DnsAcquireContextHandle_A(
@@ -1141,6 +1148,7 @@ DnsAcquireContextHandle_A(
 #define DnsAcquireContextHandle DnsAcquireContextHandle_A
 #endif
 
+_Win32_SupportedOS_Windows2000_
 VOID
 WINAPI
 DnsReleaseContextHandle(
@@ -1309,6 +1317,7 @@ DnsValidateServerStatus(
 //  DNS name comparison
 //
 
+_Win32_SupportedOS_Windows2000_
 BOOL
 WINAPI
 DnsNameCompare_A(
@@ -1316,6 +1325,7 @@ DnsNameCompare_A(
     _In_    PCSTR           pName2
     );
 
+_Win32_SupportedOS_Windows2000_
 BOOL
 WINAPI
 DnsNameCompare_W(

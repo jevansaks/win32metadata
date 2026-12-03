@@ -1251,6 +1251,8 @@ WINAPI
 LoadKeyboardLayoutA(
     _In_ LPCSTR pwszKLID,
     _Win32_AssociatedEnum_(ACTIVATE_KEYBOARD_LAYOUT_FLAGS) _In_ UINT Flags);
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 HKL
 WINAPI
@@ -1524,6 +1526,8 @@ OpenInputDesktop(
     _In_ ACCESS_MASK dwDesiredAccess);
 
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 BOOL
 WINAPI
@@ -3498,6 +3502,8 @@ typedef struct tagCOMPAREITEMSTRUCT {
  * Message Function Templates
  */
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 _Win32_PreserveResult_
 WINUSERAPI
 BOOL
@@ -3507,6 +3513,8 @@ GetMessageA(
     _In_opt_ HWND hWnd,
     _In_ UINT wMsgFilterMin,
     _In_ UINT wMsgFilterMax);
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 _Win32_PreserveResult_
 WINUSERAPI
 BOOL
@@ -3618,6 +3626,7 @@ PeekMessageA(
     _In_ UINT wMsgFilterMin,
     _In_ UINT wMsgFilterMax,
     _In_ UINT wRemoveMsg);
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 BOOL
 WINAPI
@@ -3749,6 +3758,7 @@ ExitWindowsEx(
     _Win32_AssociatedEnum_(EXIT_WINDOWS_FLAGS) _In_ UINT uFlags,
     _In_ DWORD dwReason);
 
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 BOOL
 WINAPI
@@ -3865,6 +3875,8 @@ SendMessage(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 _Win32_PreserveResult_
 WINUSERAPI
 LRESULT
@@ -3877,6 +3889,8 @@ SendMessageTimeoutA(
     _Win32_AssociatedEnum_(SEND_MESSAGE_TIMEOUT_FLAGS) _In_ UINT fuFlags,
     _In_ UINT uTimeout,
     _Out_opt_ PDWORD_PTR lpdwResult);
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 _Win32_PreserveResult_
 WINUSERAPI
 LRESULT
@@ -3999,6 +4013,7 @@ BroadcastSystemMessageExW(
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
 #if defined(_WIN32_WINNT)
+_Win32_SetLastError_
 WINUSERAPI
 long
 WINAPI
@@ -4026,6 +4041,7 @@ BroadcastSystemMessageW(
 #endif // !UNICODE
 #elif defined(_WIN32_WINDOWS)
 // The Win95 version isn't A/W decorated
+_Win32_SetLastError_
 WINUSERAPI
 long
 WINAPI
@@ -4093,6 +4109,8 @@ RegisterDeviceNotificationA(
     _In_ HANDLE hRecipient,
     _In_ LPVOID NotificationFilter,
     _In_ DWORD Flags);
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINUSERAPI
 HDEVNOTIFY
 WINAPI
@@ -4252,6 +4270,7 @@ PostThreadMessageW(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_PreserveResult_
 WINUSERAPI
 BOOL
@@ -5010,6 +5029,8 @@ SetWindowPlacement(
 #define WDA_EXCLUDEFROMCAPTURE 0x00000011
 
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows7_
 WINUSERAPI
 BOOL
 WINAPI
@@ -5060,6 +5081,8 @@ DeferWindowPos(
     _Win32_AssociatedEnum_(SET_WINDOW_POS_FLAGS) _In_ UINT uFlags);
 
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 BOOL
 WINAPI
@@ -5499,6 +5522,8 @@ CheckDlgButton(
     _In_ int nIDButton,
     _Win32_AssociatedEnum_(DLG_BUTTON_CHECK_STATE) _In_ UINT uCheck);
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 WINUSERAPI
 BOOL
 WINAPI
@@ -6694,6 +6719,8 @@ RegisterTouchWindow(
     _In_ HWND hwnd,
     _Win32_AssociatedEnum_(REGISTER_TOUCH_WINDOW_FLAGS) _In_ ULONG ulFlags);
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows7_
 WINUSERAPI
 BOOL
 WINAPI
@@ -6910,6 +6937,8 @@ InitializeTouchInjection(
     _In_ UINT32 maxCount,
     _Win32_AssociatedEnum_(TOUCH_FEEDBACK_MODE) _In_ DWORD dwMode);
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows8_
 WINUSERAPI
 BOOL
 WINAPI
@@ -7480,6 +7509,7 @@ WINAPI
 MapVirtualKeyA(
     _In_ UINT uCode,
     _Win32_AssociatedEnum_(MAP_VIRTUAL_KEY_TYPE) _In_ UINT uMapType);
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 UINT
 WINAPI
@@ -7545,6 +7575,7 @@ GetQueueStatus(
     _In_ UINT flags);
 
 
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 HWND
 WINAPI
@@ -7566,6 +7597,8 @@ WINAPI
 ReleaseCapture(
     VOID);
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 _Win32_PreserveResult_
 WINUSERAPI
 DWORD
@@ -7577,6 +7610,8 @@ MsgWaitForMultipleObjects(
     _In_ DWORD dwMilliseconds,
     _In_ DWORD dwWakeMask);
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 _Win32_PreserveResult_
 WINUSERAPI
 DWORD
@@ -8187,6 +8222,7 @@ GetMenuStringA(
     _Out_writes_opt_(cchMax) LPSTR lpString,
     _In_ int cchMax,
     _In_ UINT flags);
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 int
 WINAPI
@@ -8211,6 +8247,8 @@ GetMenuState(
     _In_ UINT uId,
     _In_ UINT uFlags);
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 BOOL
 WINAPI
@@ -8274,6 +8312,7 @@ EnableMenuItem(
     _In_ UINT uIDEnableItem,
     _In_ UINT uEnable);
 
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 HMENU
 WINAPI
@@ -8388,6 +8427,8 @@ WINAPI RemoveMenu(
     _In_ UINT uPosition,
     _In_ UINT uFlags);
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 BOOL
 WINAPI
@@ -8396,6 +8437,8 @@ DeleteMenu(
     _In_ UINT uPosition,
     _In_ UINT uFlags);
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 BOOL
 WINAPI
@@ -8413,6 +8456,8 @@ WINAPI
 GetMenuCheckMarkDimensions(
     VOID);
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 _Win32_PreserveResult_
 WINUSERAPI
 BOOL
@@ -8440,6 +8485,8 @@ typedef struct tagTPMPARAMS
 }   TPMPARAMS;
 typedef TPMPARAMS FAR *LPTPMPARAMS;
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 _Win32_PreserveResult_
 WINUSERAPI
 BOOL
@@ -8720,6 +8767,8 @@ GetMenuDefaultItem(
     _In_ UINT fByPos,
     _Win32_AssociatedEnum_(GET_MENU_DEFAULT_ITEM_FLAGS) _In_ UINT gmdiFlags);
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 BOOL
 WINAPI
@@ -8944,6 +8993,7 @@ DrawTextA(
     _In_ int cchText,
     _Inout_ LPRECT lprc,
     _Win32_AssociatedEnum_(DRAW_TEXT_FORMAT) _In_ UINT format);
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 _Success_(return)
 int
@@ -9110,6 +9160,7 @@ DrawStateA(
     _In_ int cx,
     _In_ int cy,
     _Win32_AssociatedEnum_(DRAWSTATE_FLAGS) _In_ UINT uFlags);
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 BOOL
 WINAPI
@@ -9203,6 +9254,8 @@ WINAPI
 UpdateWindow(
     _In_ HWND hWnd);
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 _Win32_PreserveResult_
 WINUSERAPI
 HWND
@@ -9353,6 +9406,7 @@ GetUpdateRect(
     _Out_opt_ LPRECT lpRect,
     _In_ BOOL bErase);
 
+_Win32_SupportedOS_Windows2000_
 _Win32_AssociatedEnum_(GDI_REGION_TYPE)
 WINUSERAPI
 int
@@ -9378,6 +9432,7 @@ SetWindowRgn(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_Windows2000_
 _Win32_AssociatedEnum_(GDI_REGION_TYPE)
 WINUSERAPI
 int
@@ -9388,6 +9443,7 @@ GetWindowRgn(
 
 #if(_WIN32_WINNT >= 0x0501)
 
+_Win32_SupportedOS_Windows2000_
 _Win32_AssociatedEnum_(GDI_REGION_TYPE)
 WINUSERAPI
 int
@@ -9565,6 +9621,8 @@ GetScrollPos(
     _In_ HWND hWnd,
     _Win32_AssociatedEnum_(SCROLLBAR_CONSTANTS) _In_ int nBar);
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 WINUSERAPI
 BOOL
 WINAPI
@@ -10011,6 +10069,8 @@ GetMenuContextHelpId(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 int
 WINAPI
@@ -10019,6 +10079,8 @@ MessageBoxA(
     _In_opt_ LPCSTR lpText,
     _In_opt_ LPCSTR lpCaption,
     _Win32_AssociatedEnum_(MESSAGEBOX_STYLE) _In_ UINT uType);
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 int
 WINAPI
@@ -10057,6 +10119,8 @@ MessageBox(
 }
 #endif  /* _M_CEE */
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 int
 WINAPI
@@ -10066,6 +10130,8 @@ MessageBoxExA(
     _In_opt_ LPCSTR lpCaption,
     _Win32_AssociatedEnum_(MESSAGEBOX_STYLE) _In_ UINT uType,
     _In_ WORD wLanguageId);
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 int
 WINAPI
@@ -10121,11 +10187,13 @@ typedef PMSGBOXPARAMSA PMSGBOXPARAMS;
 typedef LPMSGBOXPARAMSA LPMSGBOXPARAMS;
 #endif // UNICODE
 
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 int
 WINAPI
 MessageBoxIndirectA(
     _In_ CONST MSGBOXPARAMSA * lpmbp);
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 int
 WINAPI
@@ -10714,6 +10782,8 @@ WINAPI
 GetWindowLongA(
     _In_ HWND hWnd,
     _In_ int nIndex);
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 LONG
 WINAPI
@@ -10760,6 +10830,8 @@ WINAPI
 GetWindowLongPtrA(
     _In_ HWND hWnd,
     _In_ int nIndex);
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 LONG_PTR
 WINAPI
@@ -10853,6 +10925,8 @@ WINAPI
 GetClassLongA(
     _In_ HWND hWnd,
     _In_ int nIndex);
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 DWORD
 WINAPI
@@ -10899,6 +10973,8 @@ WINAPI
 GetClassLongPtrA(
     _In_ HWND hWnd,
     _In_ int nIndex);
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 ULONG_PTR
 WINAPI
@@ -11176,6 +11252,7 @@ GetTopWindow(
 #define GetSysModalWindow() (NULL)
 #define SetSysModalWindow(hWnd) (NULL)
 
+_Win32_SupportedOS_Windows2000_
 _Win32_PreserveResult_
 WINUSERAPI
 DWORD
@@ -11222,6 +11299,8 @@ GetLastActivePopup(
 #define GW_MAX              6
 #endif
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 HWND
 WINAPI
@@ -11866,6 +11945,8 @@ LoadImageA(
     _In_ int cx,
     _In_ int cy,
     _Win32_AssociatedEnum_(IMAGE_FLAGS) _In_ UINT fuLoad);
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 HANDLE
 WINAPI
@@ -12143,6 +12224,8 @@ GetIconInfoExW(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 int
 WINAPI
@@ -12151,6 +12234,8 @@ LoadStringA(
     _In_ UINT uID,
     _Out_writes_to_(cchBufferMax, return + 1) LPSTR lpBuffer,
     _In_ int cchBufferMax);
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 int
 WINAPI
@@ -12556,6 +12641,7 @@ DlgDirListA(
     _In_ int nIDListBox,
     _In_ int nIDStaticPath,
     _Win32_AssociatedEnum_(DLG_DIR_LIST_FILE_TYPE) _In_ UINT uFileType);
+_Win32_SupportedOS_WindowsVista_
 WINUSERAPI
 int
 WINAPI
@@ -12628,6 +12714,8 @@ DlgDirListComboBoxA(
     _In_ int nIDComboBox,
     _In_ int nIDStaticPath,
     _Win32_AssociatedEnum_(DLG_DIR_LIST_FILE_TYPE) _In_ UINT uFiletype);
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 WINUSERAPI
 int
 WINAPI
@@ -14084,6 +14172,7 @@ typedef LPHIGHCONTRASTA LPHIGHCONTRAST;
 #ifdef _WINGDI_
 #ifndef NOGDI
 
+_Win32_SupportedOS_Windows2000_
 _Win32_AssociatedEnum_(DISP_CHANGE)
 WINUSERAPI
 LONG
@@ -14091,6 +14180,7 @@ WINAPI
 ChangeDisplaySettingsA(
     _In_opt_ DEVMODEA* lpDevMode,
     _Win32_AssociatedEnum_(CDS_TYPE) _In_ DWORD dwFlags);
+_Win32_SupportedOS_Windows2000_
 _Win32_AssociatedEnum_(DISP_CHANGE)
 WINUSERAPI
 LONG
@@ -14104,6 +14194,7 @@ ChangeDisplaySettingsW(
 #define ChangeDisplaySettings  ChangeDisplaySettingsA
 #endif // !UNICODE
 
+_Win32_SupportedOS_Windows2000_
 _Win32_AssociatedEnum_(DISP_CHANGE)
 WINUSERAPI
 LONG
@@ -14114,6 +14205,7 @@ ChangeDisplaySettingsExA(
     _Reserved_ HWND hwnd,
     _Win32_AssociatedEnum_(CDS_TYPE) _In_ DWORD dwflags,
     _In_opt_ LPVOID lParam);
+_Win32_SupportedOS_Windows2000_
 _Win32_AssociatedEnum_(DISP_CHANGE)
 WINUSERAPI
 LONG
@@ -14167,6 +14259,7 @@ EnumDisplaySettingsExA(
     _Win32_AssociatedEnum_(ENUM_DISPLAY_SETTINGS_MODE) _In_ DWORD iModeNum,
     _Inout_ DEVMODEA* lpDevMode,
     _Win32_AssociatedEnum_(ENUM_DISPLAY_SETTINGS_FLAGS) _In_ DWORD dwFlags);
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 BOOL
 WINAPI
@@ -14216,6 +14309,7 @@ EnumDisplayDevicesW(
 
 #if(WINVER >= 0x0601)
 
+_Win32_SupportedOS_WindowsVista_
 WINUSERAPI
 LONG
 WINAPI
@@ -14235,6 +14329,7 @@ SetDisplayConfig(
     _In_reads_opt_(numModeInfoArrayElements) DISPLAYCONFIG_MODE_INFO* modeInfoArray,
     _Win32_AssociatedEnum_(SET_DISPLAY_CONFIG_FLAGS) _In_ UINT32 flags);
 
+_Win32_SupportedOS_Windows7_
 WINUSERAPI
 _Success_(return == ERROR_SUCCESS) LONG
 WINAPI
@@ -14280,6 +14375,8 @@ SystemParametersInfoA(
     _In_ UINT uiParam,
     _Pre_maybenull_ _Post_valid_ PVOID pvParam,
     _Win32_AssociatedEnum_(SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS) _In_ UINT fWinIni);
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 _Success_(return != FALSE)
 BOOL
@@ -14603,6 +14700,7 @@ InternalGetWindowText(
 
 
 #if defined(WINNT)
+_Win32_SetLastError_
 WINUSERAPI
 BOOL
 WINAPI
@@ -14643,6 +14741,7 @@ MonitorFromPoint(
     _In_ POINT pt,
     _Win32_AssociatedEnum_(MONITOR_FROM_FLAGS) _In_ DWORD dwFlags);
 
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 HMONITOR
 WINAPI
@@ -14650,6 +14749,7 @@ MonitorFromRect(
     _In_ LPCRECT lprc,
     _Win32_AssociatedEnum_(MONITOR_FROM_FLAGS) _In_ DWORD dwFlags);
 
+_Win32_SupportedOS_Windows2000_
 WINUSERAPI
 HMONITOR
 WINAPI

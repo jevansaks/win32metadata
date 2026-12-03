@@ -532,6 +532,7 @@ CfConnectSyncRoot (
     _Out_ CF_CONNECTION_KEY *ConnectionKey
     );
 
+_Win32_SupportedOS_16299_
 STDAPI
 CfDisconnectSyncRoot (
     _In_ CF_CONNECTION_KEY ConnectionKey
@@ -788,6 +789,7 @@ CfOpenFileWithOplock (
     _Out_ _Win32_RAIIFree_(CfCloseHandle) PHANDLE ProtectedHandle
     );
 
+_Win32_SupportedOS_16299_
 STDAPI_( BOOLEAN )
 CfReferenceProtectedHandle (
     _In_ HANDLE ProtectedHandle

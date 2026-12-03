@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h
+index d4b98341..1422eeb9 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  /********************************************************************************
  *                                                                               *
  * libloaderapi.h -- ApiSet Contract for api-ms-win-core-libraryloader-l1        *
-@@ -126,6 +127,8 @@
+@@ -126,6 +127,8 @@ typedef ENUMRESLANGPROCA ENUMRESLANGPROC;
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -16,7 +17,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  BOOL
-@@ -150,6 +153,8 @@
+@@ -150,6 +153,8 @@ FindResourceExW(
  #endif
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WIN7)
@@ -25,7 +26,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  int
-@@ -164,6 +169,8 @@
+@@ -164,6 +169,8 @@ FindStringOrdinal(
      );
  
  #endif // (_WIN32_WINNT >= _WIN32_WINNT_WIN7)
@@ -34,7 +35,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  BOOL
-@@ -171,6 +178,7 @@
+@@ -171,6 +178,7 @@ WINAPI
  FreeLibrary(
      _In_ HMODULE hLibModule
      );
@@ -42,7 +43,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  DECLSPEC_NORETURN
-@@ -186,6 +194,7 @@
+@@ -186,6 +194,7 @@ FreeLibraryAndExitThread(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -50,7 +51,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  BOOL
-@@ -199,6 +208,8 @@
+@@ -199,6 +208,8 @@ FreeResource(
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -59,7 +60,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  _Success_(return != 0)
-@@ -210,6 +221,8 @@
+@@ -210,6 +221,8 @@ GetModuleFileNameA(
      _Out_writes_to_(nSize,((return < nSize) ? (return + 1) : nSize)) LPSTR lpFilename,
      _In_ DWORD nSize
      );
@@ -68,7 +69,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  _Success_(return != 0)
-@@ -227,6 +240,8 @@
+@@ -227,6 +240,8 @@ GetModuleFileNameW(
  #else
  #define GetModuleFileName  GetModuleFileNameA
  #endif // !UNICODE
@@ -77,7 +78,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  _When_(lpModuleName == NULL,_Ret_notnull_)
-@@ -236,6 +251,8 @@
+@@ -236,6 +251,8 @@ WINAPI
  GetModuleHandleA(
      _In_opt_ LPCSTR lpModuleName
      );
@@ -86,7 +87,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  _When_(lpModuleName == NULL,_Ret_notnull_)
-@@ -279,6 +296,8 @@
+@@ -279,6 +296,8 @@ PGET_MODULE_HANDLE_EXW)(
  #else
  #define PGET_MODULE_HANDLE_EX  PGET_MODULE_HANDLE_EXA
  #endif // !UNICODE
@@ -95,7 +96,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  BOOL
-@@ -288,6 +307,8 @@
+@@ -288,6 +307,8 @@ GetModuleHandleExA(
      _In_opt_ LPCSTR lpModuleName,
      _Out_ HMODULE* phModule
      );
@@ -104,7 +105,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  BOOL
-@@ -305,6 +326,8 @@
+@@ -305,6 +326,8 @@ GetModuleHandleExW(
  #endif // !UNICODE
  
  #endif
@@ -113,7 +114,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  FARPROC
-@@ -331,6 +354,8 @@
+@@ -331,6 +354,8 @@ typedef struct _REDIRECTION_DESCRIPTOR {
  } REDIRECTION_DESCRIPTOR, *PREDIRECTION_DESCRIPTOR;
  
  typedef const REDIRECTION_DESCRIPTOR *PCREDIRECTION_DESCRIPTOR;
@@ -122,7 +123,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -339,7 +364,7 @@
+@@ -339,9 +364,11 @@ WINAPI
  LoadLibraryExA(
      _In_ LPCSTR lpLibFileName,
      _Reserved_ HANDLE hFile,
@@ -130,8 +131,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
 +    _Win32_AssociatedEnum_(LOAD_LIBRARY_FLAGS) _In_ DWORD dwFlags
      );
  
++_Win32_SetLastError_
++_Win32_SupportedOS_WindowsXP_
  WINBASEAPI
-@@ -349,7 +374,7 @@
+ _Ret_maybenull_
+ HMODULE
+@@ -349,7 +376,7 @@ WINAPI
  LoadLibraryExW(
      _In_ LPCWSTR lpLibFileName,
      _Reserved_ HANDLE hFile,
@@ -140,7 +145,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
      );
  
  #ifdef UNICODE
-@@ -394,6 +419,8 @@
+@@ -394,6 +421,8 @@ LoadLibraryExW(
  #define LOAD_LIBRARY_OS_INTEGRITY_CONTINUITY   0x00008000
  
  #endif
@@ -149,7 +154,25 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -429,6 +456,7 @@
+@@ -404,6 +433,8 @@ LoadResource(
+     _In_ HRSRC hResInfo
+     );
+ 
++_Win32_SetLastError_
++_Win32_SupportedOS_Windows2000_
+ WINUSERAPI
+ int
+ WINAPI
+@@ -414,6 +445,8 @@ LoadStringA(
+     _In_ int cchBufferMax
+     );
+ 
++_Win32_SetLastError_
++_Win32_SupportedOS_Windows2000_
+ WINUSERAPI
+ int
+ WINAPI
+@@ -429,6 +462,7 @@ LoadStringW(
  #else
  #define LoadString  LoadStringA
  #endif // !UNICODE
@@ -157,7 +180,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  LPVOID
-@@ -436,6 +464,8 @@
+@@ -436,6 +470,8 @@ WINAPI
  LockResource(
      _In_ HGLOBAL hResData
      );
@@ -166,7 +189,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  DWORD
-@@ -452,6 +482,8 @@
+@@ -452,6 +488,8 @@ SizeofResource(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
  
  typedef PVOID DLL_DIRECTORY_COOKIE, *PDLL_DIRECTORY_COOKIE;
@@ -175,7 +198,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  DLL_DIRECTORY_COOKIE
-@@ -459,6 +491,8 @@
+@@ -459,6 +497,8 @@ WINAPI
  AddDllDirectory(
      _In_ PCWSTR NewDirectory
      );
@@ -184,7 +207,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  BOOL
-@@ -466,12 +500,14 @@
+@@ -466,12 +506,14 @@ WINAPI
  RemoveDllDirectory(
      _In_ DLL_DIRECTORY_COOKIE Cookie
      );
@@ -200,7 +223,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
      );
  
  #endif // WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
-@@ -481,6 +517,8 @@
+@@ -481,6 +523,8 @@ SetDefaultDllDirectories(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_VISTA)
@@ -209,7 +232,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  BOOL
-@@ -494,6 +532,8 @@
+@@ -494,6 +538,8 @@ EnumResourceLanguagesExA(
      DWORD dwFlags,
      LANGID LangId
      );
@@ -218,7 +241,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  BOOL
-@@ -513,6 +553,8 @@
+@@ -513,6 +559,8 @@ EnumResourceLanguagesExW(
  #else
  #define EnumResourceLanguagesEx  EnumResourceLanguagesExA
  #endif // !UNICODE
@@ -227,7 +250,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  BOOL
-@@ -525,6 +567,8 @@
+@@ -525,6 +573,8 @@ EnumResourceNamesExA(
      DWORD dwFlags,
      LANGID LangId
      );
@@ -236,7 +259,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  BOOL
-@@ -543,6 +587,8 @@
+@@ -543,6 +593,8 @@ EnumResourceNamesExW(
  #else
  #define EnumResourceNamesEx  EnumResourceNamesExA
  #endif // !UNICODE
@@ -245,7 +268,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  BOOL
-@@ -554,6 +600,8 @@
+@@ -554,6 +606,8 @@ EnumResourceTypesExA(
      DWORD dwFlags,
      LANGID LangId
      );
@@ -254,7 +277,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  BOOL
-@@ -593,6 +641,8 @@
+@@ -593,6 +647,8 @@ FindResourceW(
  #ifdef UNICODE
  #define FindResource  FindResourceW
  #endif
@@ -263,7 +286,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -601,6 +651,8 @@
+@@ -601,6 +657,8 @@ WINAPI
  LoadLibraryA(
      _In_ LPCSTR lpLibFileName
      );
@@ -272,7 +295,16 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/libloaderapi.h b/generati
  
  WINBASEAPI
  _Ret_maybenull_
-@@ -657,3 +709,8 @@
+@@ -632,6 +690,8 @@ EnumResourceNamesW(
+     _In_ LONG_PTR lParam
+     );
+ 
++_Win32_SetLastError_
++_Win32_SupportedOS_Windows2000_
+ WINBASEAPI
+ BOOL
+ WINAPI
+@@ -657,3 +717,8 @@ EnumResourceNamesA(
  
  #endif // _APISETLIBLOADER_
  

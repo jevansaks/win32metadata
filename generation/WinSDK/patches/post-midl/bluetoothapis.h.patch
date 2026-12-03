@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h
+index b36ff097..37912081 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  //
  //  Copyright 2002 - 2004, Microsoft Corporation
  //
-@@ -101,6 +102,8 @@
+@@ -101,6 +102,8 @@ typedef struct _BLUETOOTH_FIND_RADIO_PARAMS {
  } BLUETOOTH_FIND_RADIO_PARAMS;
  
  typedef HANDLE      HBLUETOOTH_RADIO_FIND;
@@ -16,7 +17,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -141,6 +144,8 @@
+@@ -141,6 +144,8 @@ BluetoothFindFirstRadio(
      _In_ const BLUETOOTH_FIND_RADIO_PARAMS * pbtfrp,
      _Out_ HANDLE * phRadio
      );
@@ -25,7 +26,16 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -225,6 +230,8 @@
+@@ -199,6 +204,8 @@ BluetoothFindNextRadio(
+ //          ERROR_INVALID_HANDLE
+ //              The handle is NULL.
+ //
++_Win32_SetLastError_
++_Win32_SupportedOS_WindowsVista_
+ BOOL
+ WINAPI
+ BluetoothFindRadioClose(
+@@ -225,6 +232,8 @@ typedef struct _BLUETOOTH_RADIO_INFO {
                                                  // list, goto the Bluetooth specification website and get the Bluetooth
                                                  // assigned numbers document.
  } BLUETOOTH_RADIO_INFO, *PBLUETOOTH_RADIO_INFO;
@@ -34,7 +44,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -384,6 +391,8 @@
+@@ -384,6 +393,8 @@ typedef struct _BLUETOOTH_DEVICE_SEARCH_PARAMS {
  } BLUETOOTH_DEVICE_SEARCH_PARAMS;
  
  typedef HANDLE      HBLUETOOTH_DEVICE_FIND;
@@ -43,7 +53,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -426,6 +435,8 @@
+@@ -426,6 +437,8 @@ BluetoothFindFirstDevice(
      _In_ const   BLUETOOTH_DEVICE_SEARCH_PARAMS * pbtsp,
      _Inout_ BLUETOOTH_DEVICE_INFO *   pbtdi
      );
@@ -52,7 +62,14 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -493,6 +504,7 @@
+@@ -488,11 +501,14 @@ BluetoothFindNextDevice(
+ //          ERROR_INVALID_HANDLE
+ //              The handle is NULL.
+ //
++_Win32_SetLastError_
++_Win32_SupportedOS_WindowsVista_
+ BOOL
+ WINAPI
  BluetoothFindDeviceClose(
      _In_ HBLUETOOTH_DEVICE_FIND hFind
      );
@@ -60,7 +77,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -539,6 +551,7 @@
+@@ -539,6 +555,7 @@ BluetoothGetDeviceInfo(
      _In_opt_ HANDLE  hRadio,
      _Inout_ BLUETOOTH_DEVICE_INFO * pbtdi
      );
@@ -68,7 +85,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -573,6 +586,7 @@
+@@ -573,6 +590,7 @@ WINAPI
  BluetoothUpdateDeviceRecord(
      _In_ const BLUETOOTH_DEVICE_INFO * pbtdi
      );
@@ -76,7 +93,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -676,6 +690,8 @@
+@@ -676,6 +694,8 @@ typedef struct _BLUETOOTH_SELECT_DEVICE_PARAMS {
                                                  //      call BluetoothSelectDevicesFree() to free
  
  } BLUETOOTH_SELECT_DEVICE_PARAMS;
@@ -85,7 +102,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -712,6 +728,7 @@
+@@ -712,6 +732,7 @@ WINAPI
  BluetoothSelectDevices(
      _Inout_ BLUETOOTH_SELECT_DEVICE_PARAMS * pbtsdp
      );
@@ -93,7 +110,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -734,6 +751,8 @@
+@@ -734,6 +755,8 @@ BluetoothSelectDevicesFree(
      );
  
  #endif //!defined(_ARM_)
@@ -102,7 +119,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  // ***************************************************************************
  //
-@@ -767,6 +786,7 @@
+@@ -767,6 +790,7 @@ BluetoothDisplayDeviceProperties(
      _In_opt_ HWND hwndParent,
      _Inout_ BLUETOOTH_DEVICE_INFO * pbtdi
      );
@@ -110,7 +127,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  
  // ***************************************************************************
-@@ -892,6 +912,7 @@
+@@ -892,6 +916,7 @@ typedef struct _BLUETOOTH_NUMERIC_COMPARISON_INFO {
  typedef struct _BLUETOOTH_PASSKEY_INFO {
      ULONG       passkey;
  }BLUETOOTH_PASSKEY_INFO, *PBLUETOOTH_PASSKEY_INFO;
@@ -118,7 +135,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -979,6 +1000,7 @@
+@@ -979,6 +1004,7 @@ BluetoothAuthenticateDeviceEx(
      );
  
  #endif // >= SP1+KB942567
@@ -126,7 +143,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -1053,6 +1075,7 @@
+@@ -1053,6 +1079,7 @@ BluetoothAuthenticateMultipleDevices(
  #define BLUETOOTH_SERVICE_DISABLE   0x00
  #define BLUETOOTH_SERVICE_ENABLE    0x01
  #define BLUETOOTH_SERVICE_MASK      ( BLUETOOTH_SERVICE_DISABLE | BLUETOOTH_SERVICE_ENABLE )
@@ -134,7 +151,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -1101,6 +1124,7 @@
+@@ -1101,6 +1128,7 @@ BluetoothSetServiceState(
      _In_ const GUID *  pGuidService,
      _In_ DWORD   dwServiceFlags
      );
@@ -142,7 +159,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -1144,6 +1168,7 @@
+@@ -1144,6 +1172,7 @@ BluetoothEnumerateInstalledServices(
      _Inout_ DWORD * pcServiceInout,
      _Out_writes_to_opt_(*pcServiceInout, *pcServiceInout) GUID *  pGuidServices
      );
@@ -150,7 +167,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -1181,6 +1206,7 @@
+@@ -1181,6 +1210,7 @@ BluetoothEnableDiscovery(
      _In_opt_ HANDLE hRadio,
      _In_ BOOL fEnabled
      );
@@ -158,7 +175,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -1206,6 +1232,7 @@
+@@ -1206,6 +1236,7 @@ WINAPI
  BluetoothIsDiscoverable(
      _In_opt_ HANDLE hRadio
      );
@@ -166,7 +183,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -1243,6 +1270,7 @@
+@@ -1243,6 +1274,7 @@ BluetoothEnableIncomingConnections(
      _In_opt_ HANDLE hRadio,
      _In_ BOOL fEnabled
      );
@@ -174,7 +191,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -1278,6 +1306,8 @@
+@@ -1278,6 +1310,8 @@ BluetoothIsConnectable(
  typedef HANDLE HBLUETOOTH_AUTHENTICATION_REGISTRATION;
  
  typedef BOOL (CALLBACK *PFN_AUTHENTICATION_CALLBACK)(LPVOID pvParam, PBLUETOOTH_DEVICE_INFO pDevice);
@@ -183,7 +200,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -1336,6 +1366,7 @@
+@@ -1336,6 +1370,7 @@ BluetoothRegisterForAuthentication(
  #pragma deprecated("BluetoothRegisterForAuthentication")
  
  typedef BOOL (CALLBACK *PFN_AUTHENTICATION_CALLBACK_EX)(_In_opt_ LPVOID pvParam, _In_ PBLUETOOTH_AUTHENTICATION_CALLBACK_PARAMS pAuthCallbackParams);
@@ -191,7 +208,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -1383,6 +1414,8 @@
+@@ -1383,6 +1418,8 @@ BluetoothRegisterForAuthenticationEx(
      );
  
  #endif // >= SP1+KB942567
@@ -200,7 +217,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -1412,6 +1445,7 @@
+@@ -1412,6 +1449,7 @@ WINAPI
  BluetoothUnregisterAuthentication(
      _In_ HBLUETOOTH_AUTHENTICATION_REGISTRATION hRegHandle
      );
@@ -208,7 +225,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  //  Description:
-@@ -1483,6 +1517,7 @@
+@@ -1483,6 +1521,7 @@ typedef struct _BLUETOOTH_AUTHENTICATE_RESPONSE {
      
      UCHAR negativeResponse;
  } BLUETOOTH_AUTHENTICATE_RESPONSE, *PBLUETOOTH_AUTHENTICATE_RESPONSE;
@@ -216,7 +233,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  
  //
-@@ -1614,6 +1649,7 @@
+@@ -1614,6 +1653,7 @@ typedef struct _SDP_ELEMENT_DATA {
      } data;
  
  } SDP_ELEMENT_DATA, *PSDP_ELEMENT_DATA;
@@ -224,7 +241,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  // Description:
-@@ -1706,6 +1742,7 @@
+@@ -1706,6 +1746,7 @@ typedef HANDLE HBLUETOOTH_CONTAINER_ELEMENT;
  //
  //      // do something with data ...
  // }
@@ -232,7 +249,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  //
  //
  _Must_inspect_result_
-@@ -1761,6 +1798,7 @@
+@@ -1761,6 +1802,7 @@ BluetoothSdpGetContainerElementData(
  // if (result == ERROR_SUCCESS) {
  //      printf("record handle is 0x%x\n", data.data.uint32);
  // }
@@ -240,7 +257,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  //
  _Must_inspect_result_
  _Success_(return == ERROR_SUCCESS)
-@@ -1795,6 +1833,7 @@
+@@ -1795,6 +1837,7 @@ typedef struct _SDP_STRING_TYPE_DATA {
      USHORT attributeId;
  
  } SDP_STRING_TYPE_DATA, *PSDP_STRING_TYPE_DATA;
@@ -248,7 +265,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  // Description:
-@@ -1897,6 +1936,8 @@
+@@ -1897,6 +1940,8 @@ typedef BOOL (CALLBACK *PFN_BLUETOOTH_ENUM_ATTRIBUTES_CALLBACK)(
  //          other Win32 errors.
  //
  #define BluetoothEnumAttributes BluetoothSdpEnumAttributes
@@ -257,7 +274,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  _Must_inspect_result_
  BOOL
-@@ -1911,6 +1952,7 @@
+@@ -1911,6 +1956,7 @@ BluetoothSdpEnumAttributes(
  #endif // (NTDDI_VERSION >= NTDDI_WINXPSP2)
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -265,7 +282,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bluetoothapis.h b/generat
  
  //
  // The following APIs are only available on Vista or later
-@@ -1934,6 +1976,7 @@
+@@ -1934,6 +1980,7 @@ BluetoothSetLocalServiceInfo(
  //
  #if (NTDDI_VERSION > NTDDI_VISTASP1 || \
      (NTDDI_VERSION == NTDDI_VISTASP1 && defined(VISTA_KB942567)))

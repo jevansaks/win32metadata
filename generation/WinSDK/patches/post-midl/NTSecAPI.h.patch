@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h
+index bc652987..31b6cdc2 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  /*++ BUILD Version: 0000     Increment this if a change has global effects
  
  Copyright (c) Microsoft Corporation. All rights reserved.
-@@ -1651,6 +1652,7 @@
+@@ -1651,6 +1652,7 @@ typedef enum _POLICY_AUDIT_EVENT_TYPE {
  #define LSA_SUCCESS(Error) ((LONG)(Error) >= 0)
  
  #ifndef _NTLSA_IFS_
@@ -15,7 +16,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  // begin_ntifs
  
  _IRQL_requires_same_
-@@ -1662,6 +1664,7 @@
+@@ -1662,6 +1664,7 @@ LsaRegisterLogonProcess (
      _Out_ PHANDLE LsaHandle,
      _Out_ PLSA_OPERATIONAL_MODE SecurityMode
      );
@@ -23,7 +24,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  //
  // The function below did not exist in NTIFS before windows XP
-@@ -1688,6 +1691,7 @@
+@@ -1688,6 +1691,7 @@ LsaLogonUser (
      _Out_       PQUOTA_LIMITS   Quotas,
      _Out_       PNTSTATUS       SubStatus
      );
@@ -31,7 +32,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  // end_ntifs
  
-@@ -1700,6 +1704,7 @@
+@@ -1700,6 +1704,7 @@ LsaLookupAuthenticationPackage (
      _In_ PLSA_STRING PackageName,
      _Out_ PULONG AuthenticationPackage
      );
@@ -39,7 +40,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  // begin_ntifs
  
-@@ -1709,6 +1714,7 @@
+@@ -1709,6 +1714,7 @@ NTAPI
  LsaFreeReturnBuffer (
      _In_ PVOID Buffer
      );
@@ -47,7 +48,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  // end_ntifs
  
-@@ -1725,6 +1731,7 @@
+@@ -1725,6 +1731,7 @@ LsaCallAuthenticationPackage (
      _Out_opt_ PULONG ReturnBufferLength,
      _Out_opt_ PNTSTATUS ProtocolStatus
      );
@@ -55,7 +56,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  _IRQL_requires_same_
  _IRQL_requires_max_(PASSIVE_LEVEL)
-@@ -1733,6 +1740,7 @@
+@@ -1733,6 +1740,7 @@ NTAPI
  LsaDeregisterLogonProcess (
      _In_ HANDLE LsaHandle
      );
@@ -63,7 +64,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  _IRQL_requires_same_
  _IRQL_requires_max_(PASSIVE_LEVEL)
-@@ -2848,6 +2856,7 @@
+@@ -2848,6 +2856,7 @@ typedef struct _LSA_ENUMERATION_INFORMATION {
      PSID Sid;
  
  } LSA_ENUMERATION_INFORMATION, *PLSA_ENUMERATION_INFORMATION;
@@ -71,7 +72,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  
  ////////////////////////////////////////////////////////////////////////////
-@@ -2862,6 +2871,7 @@
+@@ -2862,6 +2871,7 @@ NTAPI
  LsaFreeMemory(
      _In_opt_ PVOID Buffer
      );
@@ -79,7 +80,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -2922,6 +2932,7 @@
+@@ -2922,6 +2932,7 @@ typedef struct _SECURITY_LOGON_SESSION_DATA {
  
  #endif
  } SECURITY_LOGON_SESSION_DATA, * PSECURITY_LOGON_SESSION_DATA;
@@ -87,7 +88,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -2929,6 +2940,7 @@
+@@ -2929,6 +2940,7 @@ LsaEnumerateLogonSessions(
      _Out_ PULONG  LogonSessionCount,
      _Out_ PLUID * LogonSessionList
      );
@@ -95,7 +96,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -2938,6 +2950,7 @@
+@@ -2938,6 +2950,7 @@ LsaGetLogonSessionData(
      );
  
  #endif
@@ -103,7 +104,23 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  NTSTATUS
  NTAPI
  LsaOpenPolicy(
-@@ -3079,6 +3092,7 @@
+@@ -3063,6 +3076,7 @@ LsaSetCAPs(
+     _In_ ULONG Flags
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ NTSTATUS
+ NTAPI
+ LsaGetAppliedCAPIDs(
+@@ -3071,6 +3085,7 @@ LsaGetAppliedCAPIDs(
+     _Out_ PULONG CAPIDCount
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ NTSTATUS
+ NTAPI
+ LsaQueryCAPs(
+@@ -3079,6 +3094,7 @@ LsaQueryCAPs(
      _Outptr_result_buffer_(*CAPCount) PCENTRAL_ACCESS_POLICY *CAPs,
      _Out_ PULONG CAPCount
      );
@@ -111,7 +128,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  
  NTSTATUS
-@@ -3088,6 +3102,7 @@
+@@ -3088,6 +3104,7 @@ LsaQueryInformationPolicy(
      _In_ POLICY_INFORMATION_CLASS InformationClass,
      _Out_ PVOID *Buffer
      );
@@ -119,7 +136,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -3096,6 +3111,7 @@
+@@ -3096,6 +3113,7 @@ LsaSetInformationPolicy(
      _In_ POLICY_INFORMATION_CLASS InformationClass,
      _In_ PVOID Buffer
      );
@@ -127,7 +144,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -3104,6 +3120,7 @@
+@@ -3104,6 +3122,7 @@ LsaQueryDomainInformationPolicy(
      _In_ POLICY_DOMAIN_INFORMATION_CLASS InformationClass,
      _Out_ PVOID *Buffer
      );
@@ -135,7 +152,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -3112,6 +3129,7 @@
+@@ -3112,6 +3131,7 @@ LsaSetDomainInformationPolicy(
      _In_ POLICY_DOMAIN_INFORMATION_CLASS InformationClass,
      _In_opt_ PVOID Buffer
      );
@@ -143,7 +160,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  
  NTSTATUS
-@@ -3120,6 +3138,7 @@
+@@ -3120,6 +3140,7 @@ LsaRegisterPolicyChangeNotification(
      _In_ POLICY_NOTIFICATION_INFORMATION_CLASS InformationClass,
      _In_ HANDLE  NotificationEventHandle
      );
@@ -151,7 +168,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -3127,6 +3146,7 @@
+@@ -3127,6 +3148,7 @@ LsaUnregisterPolicyChangeNotification(
      _In_ POLICY_NOTIFICATION_INFORMATION_CLASS InformationClass,
      _In_ HANDLE  NotificationEventHandle
      );
@@ -159,7 +176,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  
  
-@@ -3139,6 +3159,7 @@
+@@ -3139,6 +3161,7 @@ LsaEnumerateTrustedDomains(
      _In_ ULONG PreferedMaximumLength,
      _Out_ PULONG CountReturned
      );
@@ -167,7 +184,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  
  NTSTATUS
-@@ -3152,6 +3173,7 @@
+@@ -3152,6 +3175,7 @@ LsaLookupNames(
      );
  
  #if (_WIN32_WINNT >= 0x0501)
@@ -175,7 +192,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  NTSTATUS
  NTAPI
  LsaLookupNames2(
-@@ -3163,6 +3185,7 @@
+@@ -3163,6 +3187,7 @@ LsaLookupNames2(
      _Out_ PLSA_TRANSLATED_SID2 *Sids
      );
  #endif
@@ -183,7 +200,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -3173,6 +3196,7 @@
+@@ -3173,6 +3198,7 @@ LsaLookupSids(
      _Out_ PLSA_REFERENCED_DOMAIN_LIST *ReferencedDomains,
      _Out_ PLSA_TRANSLATED_NAME *Names
      );
@@ -191,7 +208,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -3199,6 +3223,7 @@
+@@ -3199,6 +3225,7 @@ LsaLookupSids2(
  #define SE_REMOTE_INTERACTIVE_LOGON_NAME    TEXT("SeRemoteInteractiveLogonRight")
  #define SE_DENY_REMOTE_INTERACTIVE_LOGON_NAME TEXT("SeDenyRemoteInteractiveLogonRight")
  #endif
@@ -199,7 +216,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  //
  // This new API returns all the accounts with a certain privilege
-@@ -3212,6 +3237,7 @@
+@@ -3212,6 +3239,7 @@ LsaEnumerateAccountsWithUserRight(
      _Out_ PVOID *Buffer,
      _Out_ PULONG CountReturned
      );
@@ -207,7 +224,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  //
  // These new APIs differ by taking a SID instead of requiring the caller
-@@ -3226,6 +3252,7 @@
+@@ -3226,6 +3254,7 @@ LsaEnumerateAccountRights(
      _Outptr_result_buffer_(*CountOfRights) PLSA_UNICODE_STRING *UserRights,
      _Out_ PULONG CountOfRights
      );
@@ -215,7 +232,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -3235,6 +3262,7 @@
+@@ -3235,6 +3264,7 @@ LsaAddAccountRights(
      _In_reads_(CountOfRights) PLSA_UNICODE_STRING UserRights,
      _In_ ULONG CountOfRights
      );
@@ -223,7 +240,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -3245,6 +3273,7 @@
+@@ -3245,6 +3275,7 @@ LsaRemoveAccountRights(
      _In_reads_opt_(CountOfRights) PLSA_UNICODE_STRING UserRights,
      _In_ ULONG CountOfRights
      );
@@ -231,7 +248,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  ///////////////////////////////////////////////////////////////////////////////
  //                                                                           //
-@@ -3270,6 +3299,7 @@
+@@ -3262,6 +3293,7 @@ LsaOpenTrustedDomainByName(
+     );
+ 
+ 
++_Win32_SupportedOS_WindowsXP_
+ NTSTATUS
+ NTAPI
+ LsaQueryTrustedDomainInfo(
+@@ -3270,6 +3302,7 @@ LsaQueryTrustedDomainInfo(
      _In_ TRUSTED_INFORMATION_CLASS InformationClass,
      _Out_ PVOID *Buffer
      );
@@ -239,7 +264,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -3279,6 +3309,7 @@
+@@ -3279,6 +3312,7 @@ LsaSetTrustedDomainInformation(
      _In_ TRUSTED_INFORMATION_CLASS InformationClass,
      _In_ PVOID Buffer
      );
@@ -247,7 +272,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -3286,6 +3317,7 @@
+@@ -3286,6 +3320,7 @@ LsaDeleteTrustedDomain(
      _In_ LSA_HANDLE PolicyHandle,
      _In_ PSID TrustedDomainSid
      );
@@ -255,7 +280,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -3295,6 +3327,7 @@
+@@ -3295,6 +3330,7 @@ LsaQueryTrustedDomainInfoByName(
      _In_ TRUSTED_INFORMATION_CLASS InformationClass,
      _Out_ PVOID *Buffer
      );
@@ -263,7 +288,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -3304,6 +3337,7 @@
+@@ -3304,6 +3340,7 @@ LsaSetTrustedDomainInfoByName(
      _In_ TRUSTED_INFORMATION_CLASS InformationClass,
      _In_ PVOID Buffer
      );
@@ -271,7 +296,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -3314,6 +3348,7 @@
+@@ -3314,6 +3351,7 @@ LsaEnumerateTrustedDomainsEx(
      _In_ ULONG PreferedMaximumLength,
      _Out_ PULONG CountReturned
      );
@@ -279,7 +304,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -3326,6 +3361,7 @@
+@@ -3326,6 +3364,7 @@ LsaCreateTrustedDomainEx(
      );
  
  #if (_WIN32_WINNT >= 0x0501)
@@ -287,7 +312,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  NTSTATUS
  NTAPI
  LsaQueryForestTrustInformation(
-@@ -3333,6 +3369,7 @@
+@@ -3333,6 +3372,7 @@ LsaQueryForestTrustInformation(
      _In_ PLSA_UNICODE_STRING TrustedDomainName,
      _Out_ PLSA_FOREST_TRUST_INFORMATION * ForestTrustInfo
      );
@@ -295,7 +320,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -3359,6 +3396,7 @@
+@@ -3359,6 +3399,7 @@ LsaForestTrustFindMatch(
  
  #endif
  #endif
@@ -303,7 +328,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  //
  // This API sets the workstation password (equivalent of setting/getting
-@@ -3372,6 +3410,7 @@
+@@ -3372,6 +3413,7 @@ LsaStorePrivateData(
      _In_ PLSA_UNICODE_STRING KeyName,
      _In_opt_ PLSA_UNICODE_STRING PrivateData
      );
@@ -311,7 +336,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  NTAPI
-@@ -3380,6 +3419,7 @@
+@@ -3380,6 +3422,7 @@ LsaRetrievePrivateData(
      _In_ PLSA_UNICODE_STRING KeyName,
      _Out_ PLSA_UNICODE_STRING * PrivateData
      );
@@ -319,7 +344,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  
  ULONG
-@@ -4175,6 +4215,7 @@
+@@ -4175,6 +4218,7 @@ typedef struct _MSV1_0_SUBAUTH_RESPONSE{
  #endif
  
  #if(_WIN32_WINNT >= 0x0501)
@@ -327,7 +352,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  BOOLEAN
  __stdcall
  RtlGenRandom(
-@@ -4213,6 +4254,7 @@
+@@ -4213,6 +4257,7 @@ RtlGenRandom(
  //
  
  #define RTL_ENCRYPT_OPTION_FOR_SYSTEM       0x04
@@ -335,7 +360,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  __stdcall
-@@ -4221,6 +4263,7 @@
+@@ -4221,6 +4266,7 @@ RtlEncryptMemory(
      _In_ ULONG MemorySize,
      _In_ ULONG OptionFlags
      );
@@ -343,7 +368,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  NTSTATUS
  __stdcall
-@@ -5476,6 +5519,8 @@
+@@ -5476,6 +5522,8 @@ typedef const PAUDIT_POLICY_INFORMATION PCAUDIT_POLICY_INFORMATION, LPCAUDIT_POL
                                        AUDIT_SET_SYSTEM_POLICY)
  
  #define AUDIT_GENERIC_EXECUTE        (STANDARD_RIGHTS_EXECUTE)
@@ -352,7 +377,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  
  BOOLEAN
-@@ -5484,6 +5529,8 @@
+@@ -5484,6 +5532,8 @@ AuditSetSystemPolicy(
      _In_reads_(dwPolicyCount) PCAUDIT_POLICY_INFORMATION pAuditPolicy,
      _In_ ULONG dwPolicyCount
      );
@@ -361,7 +386,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  BOOLEAN
  NTAPI
-@@ -5492,6 +5539,8 @@
+@@ -5492,6 +5542,8 @@ AuditSetPerUserPolicy(
      _In_reads_(dwPolicyCount) PCAUDIT_POLICY_INFORMATION pAuditPolicy,
      _In_ ULONG dwPolicyCount
      );
@@ -370,7 +395,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  _Check_return_
  BOOLEAN
-@@ -5502,6 +5551,8 @@
+@@ -5502,6 +5554,8 @@ AuditQuerySystemPolicy(
      _Outptr_result_buffer_(dwPolicyCount)
      _When_(return != 0, __drv_allocatesMem(Mem)) PAUDIT_POLICY_INFORMATION* ppAuditPolicy
      );
@@ -379,7 +404,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  _Check_return_
  BOOLEAN
-@@ -5513,6 +5564,8 @@
+@@ -5513,6 +5567,8 @@ AuditQueryPerUserPolicy(
      _Outptr_result_buffer_(dwPolicyCount)
      _When_(return != 0, __drv_allocatesMem(Mem)) PAUDIT_POLICY_INFORMATION* ppAuditPolicy
      );
@@ -388,7 +413,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  _Check_return_
  BOOLEAN
-@@ -5520,6 +5573,8 @@
+@@ -5520,6 +5576,8 @@ NTAPI
  AuditEnumeratePerUserPolicy(
      _Out_ _When_(return != 0, __drv_allocatesMem(Mem)) PPOLICY_AUDIT_SID_ARRAY* ppAuditSidArray
      );
@@ -397,7 +422,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  _Check_return_
  BOOLEAN
-@@ -5531,6 +5586,8 @@
+@@ -5531,6 +5589,8 @@ AuditComputeEffectivePolicyBySid(
      _Outptr_result_buffer_(dwPolicyCount)
      _When_(return != 0, __drv_allocatesMem(Mem)) PAUDIT_POLICY_INFORMATION* ppAuditPolicy
      );
@@ -406,7 +431,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  _Check_return_
  BOOLEAN
-@@ -5542,6 +5599,8 @@
+@@ -5542,6 +5602,8 @@ AuditComputeEffectivePolicyByToken(
      _Outptr_result_buffer_(dwPolicyCount)
      _When_(return != 0, __drv_allocatesMem(Mem)) PAUDIT_POLICY_INFORMATION* ppAuditPolicy
      );
@@ -415,7 +440,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  _Check_return_
  BOOLEAN
-@@ -5551,6 +5610,8 @@
+@@ -5551,6 +5613,8 @@ AuditEnumerateCategories(
      _When_(return != 0, __drv_allocatesMem(Mem)) GUID** ppAuditCategoriesArray,
      _Out_ PULONG pdwCountReturned
      );
@@ -424,7 +449,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  _Check_return_
  BOOLEAN
-@@ -5562,6 +5623,8 @@
+@@ -5562,6 +5626,8 @@ AuditEnumerateSubCategories(
      _When_(return != 0, __drv_allocatesMem(Mem)) GUID** ppAuditSubCategoriesArray,
      _Out_ PULONG pdwCountReturned
      );
@@ -433,7 +458,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  _Check_return_
  BOOLEAN
-@@ -5570,6 +5633,8 @@
+@@ -5570,6 +5636,8 @@ AuditLookupCategoryNameW(
      _In_ const GUID* pAuditCategoryGuid,
      _Outptr_ _When_(return != 0, __drv_allocatesMem(Mem)) PWSTR* ppszCategoryName
      );
@@ -442,7 +467,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  _Check_return_
  BOOLEAN
-@@ -5584,6 +5649,8 @@
+@@ -5584,6 +5652,8 @@ AuditLookupCategoryNameA(
  #else
  #define AuditLookupCategoryName  AuditLookupCategoryNameA
  #endif
@@ -451,7 +476,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  _Check_return_
  BOOLEAN
-@@ -5592,6 +5659,8 @@
+@@ -5592,6 +5662,8 @@ AuditLookupSubCategoryNameW(
      _In_ const GUID* pAuditSubCategoryGuid,
      _Outptr_ _When_(return != 0, __drv_allocatesMem(Mem)) PWSTR* ppszSubCategoryName
      );
@@ -460,7 +485,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  _Check_return_
  BOOLEAN
-@@ -5606,6 +5675,8 @@
+@@ -5606,6 +5678,8 @@ AuditLookupSubCategoryNameA(
  #else
  #define AuditLookupSubCategoryName  AuditLookupSubCategoryNameA
  #endif
@@ -469,7 +494,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  BOOLEAN
  NTAPI
-@@ -5613,6 +5684,8 @@
+@@ -5613,6 +5687,8 @@ AuditLookupCategoryIdFromCategoryGuid(
      _In_ const GUID* pAuditCategoryGuid,
      _Out_ PPOLICY_AUDIT_EVENT_TYPE pAuditCategoryId
      );
@@ -478,7 +503,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  BOOLEAN
  NTAPI
-@@ -5620,6 +5693,8 @@
+@@ -5620,6 +5696,8 @@ AuditLookupCategoryGuidFromCategoryId(
      _In_ POLICY_AUDIT_EVENT_TYPE AuditCategoryId,
      _Out_ GUID* pAuditCategoryGuid
      );
@@ -487,7 +512,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  BOOLEAN
  NTAPI
-@@ -5627,6 +5702,8 @@
+@@ -5627,6 +5705,8 @@ AuditSetSecurity(
      _In_ SECURITY_INFORMATION SecurityInformation,
      _In_ PSECURITY_DESCRIPTOR pSecurityDescriptor
      );
@@ -496,7 +521,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  _Check_return_
  BOOLEAN
-@@ -5635,6 +5712,8 @@
+@@ -5635,6 +5715,8 @@ AuditQuerySecurity(
      _In_ SECURITY_INFORMATION SecurityInformation,
      _Outptr_ _When_(return != 0, __drv_allocatesMem(Mem)) PSECURITY_DESCRIPTOR *ppSecurityDescriptor
      );
@@ -505,7 +530,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  BOOLEAN
  NTAPI
-@@ -5642,6 +5721,8 @@
+@@ -5642,6 +5724,8 @@ AuditSetGlobalSaclW(
      _In_ PCWSTR ObjectTypeName,
      _In_opt_ PACL Acl
      );
@@ -514,7 +539,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  BOOLEAN
  NTAPI
-@@ -5655,6 +5736,8 @@
+@@ -5655,6 +5739,8 @@ AuditSetGlobalSaclA(
  #else
  #define AuditSetGlobalSacl AuditSetGlobalSaclA
  #endif
@@ -523,7 +548,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  _Check_return_
  BOOLEAN
-@@ -5663,6 +5746,8 @@
+@@ -5663,6 +5749,8 @@ AuditQueryGlobalSaclW(
      _In_ PCWSTR ObjectTypeName,
      _Out_ _When_(return != 0, __drv_allocatesMem(Mem)) PACL *Acl
      );
@@ -532,7 +557,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  _Check_return_
  BOOLEAN
-@@ -5677,6 +5762,7 @@
+@@ -5677,6 +5765,7 @@ AuditQueryGlobalSaclA(
  #else
  #define AuditQueryGlobalSacl AuditQueryGlobalSaclA
  #endif
@@ -540,7 +565,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NTSecAPI.h b/generation/W
  
  VOID
  NTAPI
-@@ -5750,3 +5836,27 @@
+@@ -5750,3 +5839,27 @@ typedef struct _PKU2U_CERTIFICATE_S4U_LOGON {
  #if _MSC_VER >= 1200
  #pragma warning(pop)
  #endif

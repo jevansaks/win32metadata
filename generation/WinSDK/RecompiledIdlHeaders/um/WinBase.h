@@ -1252,6 +1252,8 @@ GlobalMemoryStatus(
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
 #if defined(WIN32METADATA) && defined(__clang__)
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 _Success_(return==0)
 _Ret_maybenull_
@@ -1372,6 +1374,8 @@ LocalFlags(
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 _Success_(return==0)
 _Ret_maybenull_
@@ -1905,6 +1909,8 @@ SetProcessDEPPolicy(
     _Win32_AssociatedEnum_(PROCESS_DEP_FLAGS) _In_ DWORD dwFlags
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 WINBASEAPI
 BOOL
 WINAPI
@@ -2310,6 +2316,8 @@ EscapeCommFunction(
     _Win32_AssociatedEnum_(ESCAPE_COMM_FUNCTION) _In_ DWORD dwFunc
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 _Success_(return != FALSE)
 BOOL
@@ -2330,6 +2338,8 @@ GetCommMask(
     _Win32_AssociatedEnum_(COMM_EVENT_MASK) _Out_ LPDWORD lpEvtMask
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 BOOL
 WINAPI
@@ -2348,6 +2358,8 @@ GetCommModemStatus(
     _Win32_AssociatedEnum_(MODEM_STATUS_FLAGS) _Out_ LPDWORD lpModemStat
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 BOOL
 WINAPI
@@ -2376,6 +2388,8 @@ PurgeComm(
     _Win32_AssociatedEnum_(PURGE_COMM_FLAGS) _In_ DWORD dwFlags
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 BOOL
 WINAPI
@@ -2404,6 +2418,8 @@ SetCommMask(
     _Win32_AssociatedEnum_(COMM_EVENT_MASK) _In_ DWORD dwEvtMask
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 BOOL
 WINAPI
@@ -3258,6 +3274,7 @@ IsTextUnicode(
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
 #if(_WIN32_WINNT >= 0x0400)
+_Win32_SupportedOS_WindowsXP_
 _Win32_SetLastError_
 WINBASEAPI
 DWORD
@@ -4695,6 +4712,7 @@ EnumResourceLanguagesW(
 #else
 #define EnumResourceLanguages  EnumResourceLanguagesA
 #endif // !UNICODE
+_Win32_SetLastError_
 _Win32_SupportedOS_Windows2000_
 
 WINBASEAPI
@@ -4704,6 +4722,7 @@ BeginUpdateResourceA(
     _In_ LPCSTR pFileName,
     _In_ BOOL bDeleteExistingResources
     );
+_Win32_SetLastError_
 _Win32_SupportedOS_Windows2000_
 WINBASEAPI
 HANDLE
@@ -5798,6 +5817,7 @@ DefineDosDeviceA(
 #define DefineDosDevice  DefineDosDeviceA
 #endif
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_PreserveResult_
 _Win32_SetLastError_
 WINBASEAPI
@@ -6075,6 +6095,7 @@ CheckNameLegalDOS8Dot3W(
 
 #if _WIN32_WINNT >= 0x0600
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_RAIIFree_(FindClose)
 _Win32_SetLastError_
 WINBASEAPI
@@ -6089,6 +6110,7 @@ FindFirstFileTransactedA(
     _In_       DWORD dwAdditionalFlags,
     _In_       HANDLE hTransaction
     );
+_Win32_SupportedOS_WindowsVista_
 _Win32_RAIIFree_(FindClose)
 _Win32_SetLastError_
 WINBASEAPI
@@ -6204,6 +6226,7 @@ CopyFileExA(
     _Inout_opt_ LPBOOL pbCancel,
     _Win32_AssociatedEnum_(COPYFILE_FLAGS) _In_        DWORD dwCopyFlags
     );
+_Win32_SupportedOS_WindowsXP_
 _Win32_SetLastError_
 WINBASEAPI
 BOOL
@@ -6608,6 +6631,7 @@ MoveFileExA(
     _In_opt_ LPCSTR lpNewFileName,
     _Win32_AssociatedEnum_(MOVE_FILE_FLAGS) _In_     DWORD    dwFlags
     );
+_Win32_SupportedOS_WindowsXP_
 _Win32_SetLastError_
 WINBASEAPI
 BOOL
@@ -6642,6 +6666,7 @@ MoveFileWithProgressA(
     _In_opt_ LPVOID lpData,
     _Win32_AssociatedEnum_(MOVE_FILE_FLAGS) _In_     DWORD dwFlags
     );
+_Win32_SupportedOS_WindowsXP_
 _Win32_SetLastError_
 WINBASEAPI
 BOOL
@@ -6839,6 +6864,7 @@ CreateHardLinkTransactedW(
 
 #if _WIN32_WINNT >= 0x0600
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_RAIIFree_(FindClose)
 _Win32_SetLastError_
 WINBASEAPI
@@ -6852,6 +6878,7 @@ FindFirstStreamTransactedW (
     _In_       HANDLE hTransaction
     );
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_RAIIFree_(FindClose)
 _Win32_SetLastError_
 WINBASEAPI
@@ -7222,6 +7249,7 @@ GetOldestEventLogRecord (
     _Out_ PDWORD OldestRecord
     );
 
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _Success_(return != FALSE)
 _Win32_RAIIFree_(CloseEventLog)
@@ -7232,6 +7260,7 @@ OpenEventLogA (
     _In_opt_ LPCSTR lpUNCServerName,
     _In_     LPCSTR lpSourceName
     );
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _Success_(return != FALSE)
 _Win32_RAIIFree_(CloseEventLog)
@@ -7254,6 +7283,7 @@ OpenEventLogW (
 #pragma region Application Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP)
 
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _Success_(return != FALSE)
 _Win32_RAIIFree_(DeregisterEventSource)
@@ -7264,6 +7294,7 @@ RegisterEventSourceA (
     _In_opt_ LPCSTR lpUNCServerName,
     _In_     LPCSTR lpSourceName
     );
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _Success_(return != FALSE)
 _Win32_RAIIFree_(DeregisterEventSource)
@@ -7286,6 +7317,7 @@ RegisterEventSourceW (
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _Success_(return != FALSE)
 _Win32_RAIIFree_(CloseEventLog)
@@ -7296,6 +7328,7 @@ OpenBackupEventLogA (
     _In_opt_ LPCSTR lpUNCServerName,
     _In_     LPCSTR lpFileName
     );
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _Success_(return != FALSE)
 _Win32_RAIIFree_(CloseEventLog)
@@ -7827,6 +7860,8 @@ IsBadHugeWritePtr(
     _In_     UINT_PTR ucb
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 BOOL
 WINAPI
@@ -8537,6 +8572,7 @@ RegisterWaitForSingleObject(
     _Win32_AssociatedEnum_(WORKER_THREAD_FLAGS) _In_        ULONG dwFlags
     );
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_SetLastError_
 WINBASEAPI
 _Must_inspect_result_
@@ -8698,6 +8734,8 @@ SetThreadpoolCallbackPersistent(
 //  Private Namespaces support
 //
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 WINBASEAPI
 _Ret_maybenull_
 HANDLE
@@ -8714,6 +8752,7 @@ CreatePrivateNamespaceA(
 #define CreatePrivateNamespace CreatePrivateNamespaceW
 #endif
 
+_Win32_SupportedOS_WindowsVista_
 WINBASEAPI
 _Ret_maybenull_
 HANDLE
@@ -8734,6 +8773,8 @@ OpenPrivateNamespaceA(
 //  Boundary descriptors support
 //
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 _Win32_RAIIFree_(DeleteBoundaryDescriptor)
 WINBASEAPI
 _Ret_maybenull_
@@ -9031,6 +9072,7 @@ CreateJobSet (
 #pragma region Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_RAIIFree_(FindVolumeClose)
 _Win32_SetLastError_
 WINBASEAPI
@@ -9295,6 +9337,7 @@ typedef PCACTCTXA PCACTCTX;
 _Win32_SupportedOS_WindowsXP_
 WINBASEAPI VOID WINAPI ReleaseActCtx(_Inout_ HANDLE hActCtx);
 #endif
+_Win32_SetLastError_
 _Win32_SupportedOS_WindowsXP_
 
 
@@ -9306,6 +9349,7 @@ WINAPI
 CreateActCtxA(
     _In_ PCACTCTXA pActCtx
     );
+_Win32_SetLastError_
 _Win32_SupportedOS_WindowsXP_
 _Win32_RAIIFree_(ReleaseActCtx)
 WINBASEAPI
@@ -9789,6 +9833,7 @@ RegisterApplicationRestart(
     _Win32_AssociatedEnum_(REGISTER_APPLICATION_RESTART_FLAGS) _In_ DWORD dwFlags
     );
 
+_Win32_SupportedOS_WindowsVista_
 WINBASEAPI
 HRESULT
 WINAPI
@@ -9804,6 +9849,7 @@ UnregisterApplicationRestart(void);
 
 #if (_WIN32_WINNT >= 0x0600)
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_PreserveResult_
 WINBASEAPI
 HRESULT
@@ -10261,6 +10307,8 @@ OpenFileById (
 #define SYMBOLIC_LINK_FLAG_ALLOW_UNPRIVILEGED_CREATE    (0x2)
 
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 WINBASEAPI
 BOOLEAN
 APIENTRY
@@ -10269,6 +10317,8 @@ CreateSymbolicLinkA (
     _In_ LPCSTR lpTargetFileName,
     _Win32_AssociatedEnum_(SYMBOLIC_LINK_FLAGS) _In_ DWORD dwFlags
     );
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 WINBASEAPI
 BOOLEAN
 APIENTRY
@@ -10358,6 +10408,8 @@ ReplacePartitionUnit (
 
 #if (_WIN32_WINNT >= 0x0600)
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 WINBASEAPI
 BOOL
 WINAPI

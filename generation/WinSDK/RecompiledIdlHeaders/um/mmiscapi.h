@@ -195,6 +195,7 @@ DriverCallback(
     DWORD_PTR dwParam2
     );
 
+_Win32_SupportedOS_Windows81_
 /****************************************************************************
 
   Sound schemes

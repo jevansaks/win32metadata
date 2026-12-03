@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h
+index 3b444d9b..2456e046 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h
 @@ -1,3 +1,4 @@
@@ -7,13 +8,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  /*++
  
  Copyright (c) 2004 Microsoft Corporation
-@@ -1224,12 +1225,15 @@ typedef struct _WFD_GROUP_ID
+@@ -1224,26 +1225,34 @@ typedef struct _WFD_GROUP_ID
  
  
  // public APIs
 +#if defined(WIN32METADATA) && defined(__clang__)
++_Win32_SupportedOS_WindowsVista_
 +DWORD WINAPI WlanCloseHandle(_In_ HANDLE hClientHandle, _Reserved_ PVOID pReserved);
 +#endif
++_Win32_SupportedOS_WindowsVista_
  DWORD WINAPI
  WlanOpenHandle(
      _In_ DWORD dwClientVersion,
@@ -23,8 +26,17 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
 +    _Out_ _Win32_RAIIFree_(WlanCloseHandle) PHANDLE phClientHandle
  );
  
++_Win32_SupportedOS_WindowsVista_
  DWORD WINAPI
-@@ -1244,6 +1248,7 @@ WlanEnumInterfaces(
+ WlanCloseHandle(
+     _In_ HANDLE hClientHandle,
+     _Reserved_ PVOID pReserved
+ );
+ 
++_Win32_SupportedOS_WindowsVista_
+ DWORD WINAPI
+ WlanEnumInterfaces(
+     _In_ HANDLE hClientHandle,
      _Reserved_ PVOID pReserved,
      _Outptr_ PWLAN_INTERFACE_INFO_LIST *ppInterfaceList
  );
@@ -32,7 +44,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanSetAutoConfigParameter(
-@@ -1253,6 +1258,7 @@ WlanSetAutoConfigParameter(
+@@ -1253,6 +1262,7 @@ WlanSetAutoConfigParameter(
      _In_reads_bytes_(dwDataSize) CONST PVOID pData,
      _Reserved_ PVOID pReserved
  );
@@ -40,7 +52,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanQueryAutoConfigParameter(
-@@ -1263,6 +1269,7 @@ WlanQueryAutoConfigParameter(
+@@ -1263,6 +1273,7 @@ WlanQueryAutoConfigParameter(
      _Outptr_result_bytebuffer_(*pdwDataSize) PVOID *ppData,
      _Out_opt_ PWLAN_OPCODE_VALUE_TYPE pWlanOpcodeValueType
  );
@@ -48,7 +60,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanGetInterfaceCapability(
-@@ -1271,6 +1278,7 @@ WlanGetInterfaceCapability(
+@@ -1271,6 +1282,7 @@ WlanGetInterfaceCapability(
      _Reserved_ PVOID pReserved,
      _Outptr_ PWLAN_INTERFACE_CAPABILITY *ppCapability
  );
@@ -56,7 +68,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanSetInterface(
-@@ -1281,6 +1289,7 @@ WlanSetInterface(
+@@ -1281,6 +1293,7 @@ WlanSetInterface(
      _In_reads_bytes_(dwDataSize) CONST PVOID pData,
      _Reserved_ PVOID pReserved
  );
@@ -64,7 +76,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanQueryInterface(
-@@ -1292,6 +1301,7 @@ WlanQueryInterface(
+@@ -1292,6 +1305,7 @@ WlanQueryInterface(
      _Outptr_result_bytebuffer_(*pdwDataSize) PVOID *ppData,
      _Out_opt_ PWLAN_OPCODE_VALUE_TYPE pWlanOpcodeValueType
  );
@@ -72,7 +84,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanIhvControl(
-@@ -1304,6 +1314,7 @@ WlanIhvControl(
+@@ -1304,6 +1318,7 @@ WlanIhvControl(
      _Inout_updates_bytes_opt_(dwOutBufferSize) PVOID pOutBuffer,
      _Out_ PDWORD pdwBytesReturned
  );
@@ -80,7 +92,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanScan(
-@@ -1313,6 +1324,7 @@ WlanScan(
+@@ -1313,6 +1328,7 @@ WlanScan(
      _In_opt_ CONST PWLAN_RAW_DATA pIeData,
      _Reserved_ PVOID pReserved
  );
@@ -88,7 +100,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanGetAvailableNetworkList(
-@@ -1331,6 +1343,7 @@ WlanGetAvailableNetworkList2(
+@@ -1331,6 +1347,7 @@ WlanGetAvailableNetworkList2(
      _Reserved_ PVOID pReserved,
      _Outptr_ PWLAN_AVAILABLE_NETWORK_LIST_V2 *ppAvailableNetworkList
  );
@@ -96,7 +108,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanGetNetworkBssList(
-@@ -1342,6 +1355,7 @@ WlanGetNetworkBssList(
+@@ -1342,6 +1359,7 @@ WlanGetNetworkBssList(
      _Reserved_ PVOID pReserved,
      _Outptr_ PWLAN_BSS_LIST *ppWlanBssList
  );
@@ -104,7 +116,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanConnect(
-@@ -1358,6 +1372,7 @@ WlanConnect2(
+@@ -1358,6 +1376,7 @@ WlanConnect2(
      _In_        const PWLAN_CONNECTION_PARAMETERS_V2 pConnectionParameters,
      _Reserved_  PVOID pReserved
  );
@@ -112,7 +124,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanDisconnect(
-@@ -1365,17 +1380,19 @@ WlanDisconnect(
+@@ -1365,17 +1384,19 @@ WlanDisconnect(
      _In_ CONST GUID *pInterfaceGuid,
      _Reserved_ PVOID pReserved
  );
@@ -133,7 +145,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  
  DWORD WINAPI
-@@ -1388,6 +1405,7 @@ WlanGetProfile(
+@@ -1388,6 +1409,7 @@ WlanGetProfile(
      _Inout_opt_ DWORD *pdwFlags,
      _Out_opt_ DWORD *pdwGrantedAccess
  );
@@ -141,7 +153,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanSetProfileEapUserData(
-@@ -1395,21 +1413,23 @@ WlanSetProfileEapUserData(
+@@ -1395,21 +1417,23 @@ WlanSetProfileEapUserData(
      _In_ const GUID *pInterfaceGuid,
      _In_ LPCWSTR strProfileName,
      _In_ EAP_METHOD_TYPE eapType,
@@ -167,7 +179,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanSetProfile(
-@@ -1422,6 +1442,7 @@ WlanSetProfile(
+@@ -1422,6 +1446,7 @@ WlanSetProfile(
      _Reserved_ PVOID pReserved,
      _Out_ DWORD *pdwReasonCode
  );
@@ -175,7 +187,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanDeleteProfile(
-@@ -1430,6 +1451,7 @@ WlanDeleteProfile(
+@@ -1430,6 +1455,7 @@ WlanDeleteProfile(
      _In_ LPCWSTR strProfileName,
      _Reserved_ PVOID pReserved
  );
@@ -183,7 +195,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanRenameProfile(
-@@ -1439,6 +1461,7 @@ WlanRenameProfile(
+@@ -1439,6 +1465,7 @@ WlanRenameProfile(
      _In_ LPCWSTR strNewProfileName,
      _Reserved_ PVOID pReserved
  );
@@ -191,7 +203,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanGetProfileList(
-@@ -1447,6 +1470,7 @@ WlanGetProfileList(
+@@ -1447,6 +1474,7 @@ WlanGetProfileList(
      _Reserved_ PVOID pReserved,
      _Outptr_ PWLAN_PROFILE_INFO_LIST *ppProfileList
  );
@@ -199,7 +211,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanSetProfileList(
-@@ -1456,6 +1480,7 @@ WlanSetProfileList(
+@@ -1456,6 +1484,7 @@ WlanSetProfileList(
      _In_reads_(dwItems) LPCWSTR *strProfileNames,
      _Reserved_ PVOID pReserved
  );
@@ -207,7 +219,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanSetProfilePosition(
-@@ -1465,6 +1490,7 @@ WlanSetProfilePosition(
+@@ -1465,6 +1494,7 @@ WlanSetProfilePosition(
      _In_ DWORD dwPosition,
      _Reserved_ PVOID pReserved
  );
@@ -215,7 +227,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanSetProfileCustomUserData(
-@@ -1475,6 +1501,7 @@ WlanSetProfileCustomUserData(
+@@ -1475,6 +1505,7 @@ WlanSetProfileCustomUserData(
      _In_reads_bytes_(dwDataSize) CONST PBYTE pData,
      _Reserved_ PVOID pReserved
  );
@@ -223,7 +235,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanGetProfileCustomUserData(
-@@ -1485,6 +1512,7 @@ WlanGetProfileCustomUserData(
+@@ -1485,6 +1516,7 @@ WlanGetProfileCustomUserData(
      _Out_ DWORD *pdwDataSize,
      _Outptr_result_bytebuffer_(*pdwDataSize) PBYTE *ppData
  );
@@ -231,7 +243,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanSetFilterList(
-@@ -1493,6 +1521,7 @@ WlanSetFilterList(
+@@ -1493,6 +1525,7 @@ WlanSetFilterList(
      _In_opt_ CONST PDOT11_NETWORK_LIST pNetworkList,
      _Reserved_ PVOID pReserved
  );
@@ -239,7 +251,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanGetFilterList(
-@@ -1501,6 +1530,7 @@ WlanGetFilterList(
+@@ -1501,6 +1534,7 @@ WlanGetFilterList(
      _Reserved_ PVOID pReserved,
      _Outptr_ PDOT11_NETWORK_LIST *ppNetworkList
  );
@@ -247,7 +259,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanSetPsdIEDataList(
-@@ -1509,6 +1539,7 @@ WlanSetPsdIEDataList(
+@@ -1509,6 +1543,7 @@ WlanSetPsdIEDataList(
      _In_opt_ CONST PWLAN_RAW_DATA_LIST pPsdIEDataList,
      _Reserved_ PVOID pReserved
  );
@@ -255,7 +267,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanSaveTemporaryProfile(
-@@ -1549,6 +1580,7 @@ WlanRegisterDeviceServiceNotification(
+@@ -1549,6 +1584,7 @@ WlanRegisterDeviceServiceNotification(
  
  
  #if !defined(__midl)
@@ -263,7 +275,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  // client side APIs
  DWORD WINAPI
-@@ -1560,6 +1592,7 @@ WlanExtractPsdIEDataList(
+@@ -1560,6 +1596,7 @@ WlanExtractPsdIEDataList(
      _Reserved_ PVOID pReserved,
      _Outptr_ PWLAN_RAW_DATA_LIST *ppPsdIEDataList
  );
@@ -271,7 +283,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  
  DWORD WINAPI
-@@ -1569,16 +1602,20 @@ WlanReasonCodeToString(
+@@ -1569,16 +1606,20 @@ WlanReasonCodeToString(
      _In_reads_(dwBufferSize) PWCHAR pStringBuffer,
      _Reserved_ PVOID pReserved
  );
@@ -292,7 +304,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanSetSecuritySettings(
-@@ -1586,6 +1623,7 @@ WlanSetSecuritySettings(
+@@ -1586,6 +1627,7 @@ WlanSetSecuritySettings(
      _In_ WLAN_SECURABLE_OBJECT SecurableObject,
      _In_ LPCWSTR strModifiedSDDL
  );
@@ -300,7 +312,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanGetSecuritySettings(
-@@ -1614,6 +1652,7 @@ typedef enum _WL_DISPLAY_PAGES
+@@ -1614,6 +1656,7 @@ typedef enum _WL_DISPLAY_PAGES
      WLSecurityPage,
      WLAdvPage
  } WL_DISPLAY_PAGES, *PWL_DISPLAY_PAGES;
@@ -308,7 +320,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD WINAPI
  WlanUIEditProfile(
-@@ -1699,6 +1738,7 @@ enum _WLAN_HOSTED_NETWORK_PEER_AUTH_STATE
+@@ -1699,6 +1742,7 @@ enum _WLAN_HOSTED_NETWORK_PEER_AUTH_STATE
      wlan_hosted_network_peer_state_authenticated,
  }
  WLAN_HOSTED_NETWORK_PEER_AUTH_STATE, *PWLAN_HOSTED_NETWORK_PEER_AUTH_STATE;
@@ -316,7 +328,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  
  
-@@ -1710,6 +1750,7 @@ WlanHostedNetworkStartUsing
+@@ -1710,6 +1754,7 @@ WlanHostedNetworkStartUsing
      _Out_opt_   PWLAN_HOSTED_NETWORK_REASON     pFailReason,
      _Reserved_  PVOID                           pvReserved
  );
@@ -324,7 +336,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  
  
-@@ -1721,6 +1762,7 @@ WlanHostedNetworkStopUsing
+@@ -1721,6 +1766,7 @@ WlanHostedNetworkStopUsing
      _Out_opt_   PWLAN_HOSTED_NETWORK_REASON     pFailReason,
      _Reserved_  PVOID                           pvReserved
  );
@@ -332,7 +344,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  
  
-@@ -1733,6 +1775,7 @@ WlanHostedNetworkForceStart
+@@ -1733,6 +1779,7 @@ WlanHostedNetworkForceStart
      _Out_opt_   PWLAN_HOSTED_NETWORK_REASON     pFailReason,
      _Reserved_  PVOID                           pvReserved
  );
@@ -340,7 +352,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  
  
-@@ -1859,6 +1902,7 @@ struct _WLAN_HOSTED_NETWORK_SECURITY_SETTINGS
+@@ -1859,6 +1906,7 @@ struct _WLAN_HOSTED_NETWORK_SECURITY_SETTINGS
      DOT11_CIPHER_ALGORITHM      dot11CipherAlgo;
  }
  WLAN_HOSTED_NETWORK_SECURITY_SETTINGS, *PWLAN_HOSTED_NETWORK_SECURITY_SETTINGS;
@@ -348,7 +360,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  
  
-@@ -1889,6 +1933,7 @@ WlanHostedNetworkQueryProperty
+@@ -1889,6 +1937,7 @@ WlanHostedNetworkQueryProperty
      _Out_                               PWLAN_OPCODE_VALUE_TYPE     pWlanOpcodeValueType,
      _Reserved_  PVOID                                               pvReserved
  );
@@ -356,7 +368,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  
  
-@@ -1907,6 +1952,7 @@ WlanHostedNetworkSetProperty
+@@ -1907,6 +1956,7 @@ WlanHostedNetworkSetProperty
      _Out_opt_                   PWLAN_HOSTED_NETWORK_REASON     pFailReason,
      _Reserved_                  PVOID                           pvReserved
  );
@@ -364,7 +376,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  
  
-@@ -1923,6 +1969,7 @@ WlanHostedNetworkInitSettings
+@@ -1923,6 +1973,7 @@ WlanHostedNetworkInitSettings
      _Out_opt_   PWLAN_HOSTED_NETWORK_REASON     pFailReason,
      _Reserved_  PVOID                           pvReserved
  );
@@ -372,7 +384,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  
  
-@@ -1954,6 +2001,7 @@ struct _WLAN_HOSTED_NETWORK_STATUS
+@@ -1954,6 +2005,7 @@ struct _WLAN_HOSTED_NETWORK_STATUS
  #endif
  }
  WLAN_HOSTED_NETWORK_STATUS, *PWLAN_HOSTED_NETWORK_STATUS;
@@ -380,7 +392,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  
  //
-@@ -1967,6 +2015,7 @@ WlanHostedNetworkQueryStatus
+@@ -1967,6 +2019,7 @@ WlanHostedNetworkQueryStatus
      _Outptr_ PWLAN_HOSTED_NETWORK_STATUS*    ppWlanHostedNetworkStatus,
      _Reserved_  PVOID                           pvReserved
  );
@@ -388,7 +400,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  
  
-@@ -1989,6 +2038,7 @@ WlanHostedNetworkSetSecondaryKey
+@@ -1989,6 +2042,7 @@ WlanHostedNetworkSetSecondaryKey
      _Out_opt_   PWLAN_HOSTED_NETWORK_REASON     pFailReason,
      _Reserved_  PVOID                           pvReserved
  );
@@ -396,7 +408,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  
  
-@@ -2009,6 +2059,7 @@ WlanHostedNetworkQuerySecondaryKey
+@@ -2009,6 +2063,7 @@ WlanHostedNetworkQuerySecondaryKey
      _Out_opt_   PWLAN_HOSTED_NETWORK_REASON     pFailReason,
      _Reserved_  PVOID                           pvReserved
  );
@@ -404,7 +416,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  //
  // This function is used to register and unregister notifications on virtual station.
-@@ -2563,6 +2614,7 @@ DEFINE_DEVPROPKEY(
+@@ -2563,6 +2618,7 @@ DEFINE_DEVPROPKEY(
      0x31b37743, 0x7c5e, 0x4005, 0x93, 0xe6, 0xe9, 0x53, 0xf9, 0x2b, 0x82, 0xe9,
      0x07
      );
@@ -412,7 +424,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD
  WINAPI
-@@ -2571,6 +2623,7 @@ WFDOpenHandle(
+@@ -2571,6 +2627,7 @@ WFDOpenHandle(
      _Out_ PDWORD            pdwNegotiatedVersion,
      _Out_ PHANDLE           phClientHandle
      );
@@ -420,7 +432,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD
  WINAPI
-@@ -2585,6 +2638,7 @@ typedef VOID (WINAPI *WFD_OPEN_SESSION_COMPLETE_CALLBACK) (
+@@ -2585,6 +2642,7 @@ typedef VOID (WINAPI *WFD_OPEN_SESSION_COMPLETE_CALLBACK) (
      _In_ DWORD          dwError,
      _In_ DWORD          dwReasonCode
      );
@@ -428,7 +440,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD
  WINAPI
-@@ -2595,12 +2649,14 @@ WFDStartOpenSession(
+@@ -2595,12 +2653,14 @@ WFDStartOpenSession(
      _In_ WFD_OPEN_SESSION_COMPLETE_CALLBACK     pfnCallback,
      _Out_ PHANDLE                               phSessionHandle
      );
@@ -443,7 +455,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD
  WINAPI
-@@ -2610,12 +2666,14 @@ WFDOpenLegacySession(
+@@ -2610,12 +2670,14 @@ WFDOpenLegacySession(
      _Out_ HANDLE* phSessionHandle,
      _Out_ GUID* pGuidSessionInterface
      );
@@ -458,7 +470,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wlanapi.h b/generation/Wi
  
  DWORD
  WINAPI
-@@ -2649,3 +2707,12 @@ DEFINE_DEVPROPKEY(
+@@ -2649,3 +2711,12 @@ DEFINE_DEVPROPKEY(
  #pragma endregion
  
  #endif  // _WLAN_WLANAPI_H

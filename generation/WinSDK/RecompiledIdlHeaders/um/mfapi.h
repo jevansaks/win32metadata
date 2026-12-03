@@ -4692,11 +4692,13 @@ typedef enum _EAllocationType
     eAllocationTypeIgnore
 }   EAllocationType;
 
+_Win32_SupportedOS_WindowsVista_
 EXTERN_C void* WINAPI MFHeapAlloc( size_t nSize,
                             ULONG dwFlags,
                             _In_opt_ char *pszFile,
                             int line,
                             EAllocationType eat);
+_Win32_SupportedOS_WindowsVista_
 EXTERN_C void WINAPI MFHeapFree( void * pv );
 
 //////////////////////////       SourceResolver     ////////////////////////////

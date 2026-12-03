@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h
+index efa93221..91a855e5 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,38 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  /*=============================================================================
  
      Copyright (c) 1998-2001  Microsoft Corporation
-@@ -155,6 +156,8 @@
+@@ -111,6 +112,7 @@ typedef PVOID CLFS_LOG_ARCHIVE_CONTEXT, *PCLFS_LOG_ARCHIVE_CONTEXT;
+ // making this call.
+ //------------------------------------------------------------------------------
+ 
++_Win32_SupportedOS_WindowsVista_
+ CLFSUSER_API CLFS_LSN WINAPI LsnCreate (
+                     IN CLFS_CONTAINER_ID    cidContainer,
+                     IN ULONG                offBlock,
+@@ -125,6 +127,7 @@ CLFSUSER_API CLFS_LSN WINAPI LsnCreate (
+ // Entry point to extract the container identifier from the LSN.
+ //-----------------------------------------------------------------------------
+ 
++_Win32_SupportedOS_WindowsVista_
+ CLFSUSER_API CLFS_CONTAINER_ID WINAPI LsnContainer (
+                     IN const CLFS_LSN* plsn
+                     );
+@@ -137,6 +140,7 @@ CLFSUSER_API CLFS_CONTAINER_ID WINAPI LsnContainer (
+ // Entry point to extract the block offset from the LSN.
+ //-----------------------------------------------------------------------------
+ 
++_Win32_SupportedOS_WindowsVista_
+ CLFSUSER_API ULONG WINAPI LsnBlockOffset (
+                     IN const CLFS_LSN* plsn
+                     );
+@@ -149,12 +153,15 @@ CLFSUSER_API ULONG WINAPI LsnBlockOffset (
+ // Entry point to extract the bucket identifier from the LSN.
+ //-----------------------------------------------------------------------------
+ 
++_Win32_SupportedOS_WindowsVista_
+ CLFSUSER_API ULONG WINAPI LsnRecordSequence (
+                     IN const CLFS_LSN* plsn
+                     );
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -16,7 +48,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // CreateLogFile
  //
-@@ -167,12 +170,14 @@
+@@ -167,12 +174,14 @@ CLFSUSER_API HANDLE WINAPI CreateLogFile (
                      IN ACCESS_MASK fDesiredAccess,
                      IN DWORD dwShareMode,
                      IN LPSECURITY_ATTRIBUTES psaLogFile OPTIONAL,
@@ -32,7 +64,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // DeleteLogByHandle
  //
-@@ -184,6 +189,8 @@
+@@ -184,6 +193,8 @@ CLFSUSER_API BOOL WINAPI DeleteLogByHandle (IN HANDLE hLog);
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -41,7 +73,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // DeleteLogFile
  //
-@@ -198,6 +205,8 @@
+@@ -198,6 +209,8 @@ CLFSUSER_API BOOL WINAPI DeleteLogFile (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -50,7 +82,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // AddLogContainer
  //
-@@ -214,6 +223,8 @@
+@@ -214,6 +227,8 @@ CLFSUSER_API BOOL WINAPI AddLogContainer (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -59,7 +91,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // AddLogContainerSet
  //
-@@ -231,6 +242,8 @@
+@@ -231,6 +246,8 @@ CLFSUSER_API BOOL WINAPI AddLogContainerSet (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -68,7 +100,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // RemoveLogContainer
  //
-@@ -247,6 +260,8 @@
+@@ -247,6 +264,8 @@ CLFSUSER_API BOOL WINAPI RemoveLogContainer (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -77,7 +109,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // RemoveLogContainerSet
  //
-@@ -265,6 +280,8 @@
+@@ -265,6 +284,8 @@ CLFSUSER_API BOOL WINAPI RemoveLogContainerSet (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -86,7 +118,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // SetLogArchiveTail
  //
-@@ -280,6 +297,8 @@
+@@ -280,6 +301,8 @@ CLFSUSER_API BOOL WINAPI SetLogArchiveTail (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -95,7 +127,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // SetEndOfLog
  //
-@@ -300,6 +319,8 @@
+@@ -300,6 +323,8 @@ CLFSUSER_API BOOL WINAPI SetEndOfLog (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_LONGHORN)
@@ -104,7 +136,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // TruncateLog
  //
-@@ -317,6 +338,8 @@
+@@ -317,6 +342,8 @@ CLFSUSER_API BOOL WINAPI TruncateLog (
  
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -113,7 +145,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // CreateLogContainerScanContext
  //
-@@ -335,6 +358,8 @@
+@@ -335,6 +362,8 @@ CLFSUSER_API BOOL WINAPI CreateLogContainerScanContext (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -122,7 +154,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // ScanLogContainers
  //
-@@ -350,6 +375,8 @@
+@@ -350,6 +379,8 @@ CLFSUSER_API BOOL WINAPI ScanLogContainers (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -131,7 +163,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // AlignReservedLog
  //
-@@ -366,6 +393,8 @@
+@@ -366,6 +397,8 @@ CLFSUSER_API BOOL WINAPI AlignReservedLog (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -140,7 +172,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // AllocReservedLog
  //
-@@ -381,6 +410,8 @@
+@@ -381,6 +414,8 @@ CLFSUSER_API BOOL WINAPI AllocReservedLog (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -149,7 +181,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // FreeReservedLog
  //
-@@ -396,6 +427,8 @@
+@@ -396,6 +431,8 @@ CLFSUSER_API BOOL WINAPI FreeReservedLog (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -158,7 +190,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // GetLogFileInformation
  //
-@@ -411,6 +444,8 @@
+@@ -411,6 +448,8 @@ CLFSUSER_API BOOL WINAPI GetLogFileInformation (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -167,7 +199,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // SetLogArchiveMode
  //
-@@ -424,6 +459,8 @@
+@@ -424,6 +463,8 @@ CLFSUSER_API BOOL WINAPI SetLogArchiveMode (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -176,7 +208,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // ReadLogRestartArea
  //
-@@ -442,6 +479,8 @@
+@@ -442,6 +483,8 @@ CLFSUSER_API BOOL WINAPI ReadLogRestartArea (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -185,7 +217,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // ReadPreviousLogRestartArea
  //
-@@ -460,6 +499,8 @@
+@@ -460,6 +503,8 @@ CLFSUSER_API BOOL WINAPI ReadPreviousLogRestartArea (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -194,7 +226,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // WriteLogRestartArea
  //
-@@ -471,7 +512,7 @@
+@@ -471,7 +516,7 @@ CLFSUSER_API BOOL WINAPI WriteLogRestartArea (
                      IN PVOID pvRestartBuffer,
                      IN ULONG cbRestartBuffer,
                      IN PCLFS_LSN plsnBase OPTIONAL,
@@ -203,7 +235,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
                      OUT PULONG pcbWritten OPTIONAL,
                      OUT PCLFS_LSN plsnNext OPTIONAL,
                      IN OUT LPOVERLAPPED pOverlapped OPTIONAL
-@@ -494,6 +535,8 @@
+@@ -494,6 +539,8 @@ CLFSUSER_API BOOL WINAPI GetLogReservationInfo (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -212,7 +244,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // AdvanceLogBase
  //
-@@ -509,6 +552,8 @@
+@@ -509,6 +556,8 @@ CLFSUSER_API BOOL WINAPI AdvanceLogBase (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -221,7 +253,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // CloseAndResetLogFile
  //
-@@ -521,6 +566,8 @@
+@@ -521,6 +570,8 @@ CLFSUSER_API BOOL WINAPI CloseAndResetLogFile (IN HANDLE hLog);
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -230,7 +262,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // CreateLogMarshallingArea
  //
-@@ -541,6 +588,8 @@
+@@ -541,6 +592,8 @@ CLFSUSER_API BOOL WINAPI CreateLogMarshallingArea (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -239,7 +271,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // DeleteLogMarshallingArea
  //
-@@ -552,6 +601,8 @@
+@@ -552,6 +605,8 @@ CLFSUSER_API BOOL WINAPI DeleteLogMarshallingArea (IN PVOID pvMarshal);
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -248,7 +280,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // ReserveAndAppendLog
  //
-@@ -567,13 +618,15 @@
+@@ -567,13 +622,15 @@ CLFSUSER_API BOOL WINAPI ReserveAndAppendLog (
                      IN PCLFS_LSN plsnPrevious OPTIONAL,
                      IN ULONG cReserveRecords,
                      IN OUT LONGLONG rgcbReservation [] OPTIONAL,
@@ -265,7 +297,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // ReserveAndAppendLogAligned
  //
-@@ -590,13 +643,15 @@
+@@ -590,13 +647,15 @@ CLFSUSER_API BOOL WINAPI ReserveAndAppendLogAligned (
                      IN PCLFS_LSN plsnPrevious OPTIONAL,
                      IN ULONG cReserveRecords,
                      IN OUT LONGLONG rgcbReservation [] OPTIONAL,
@@ -282,28 +314,24 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // FlushLogBuffers
  // 
-@@ -605,12 +660,14 @@
+@@ -605,12 +664,14 @@ CLFSUSER_API BOOL WINAPI ReserveAndAppendLogAligned (
  //------------------------------------------------------------------------------
  
  CLFSUSER_API BOOL WINAPI FlushLogBuffers (
 -                    IN PVOID pvMarshal,
 -                    IN OUT LPOVERLAPPED pOverlapped OPTIONAL
--                    );
--#endif /* _WIN32_WINNT */
--
--#if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
 +                    _In_ IN PVOID pvMarshal,
 +                    _Inout_opt_ _In_opt_ _Win32_Retained_ IN OUT LPOVERLAPPED pOverlapped OPTIONAL
-+                    );
-+#endif /* _WIN32_WINNT */
-+
-+#if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+                     );
+ #endif /* _WIN32_WINNT */
+ 
+ #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
 +_Win32_SetLastError_
 +_Win32_SupportedOS_WindowsVista_
  //------------------------------------------------------------------------------
  // FlushLogToLsn
  // 
-@@ -627,6 +684,8 @@
+@@ -627,6 +688,8 @@ CLFSUSER_API BOOL WINAPI FlushLogToLsn (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -312,7 +340,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // ReadLogRecord
  //
-@@ -650,6 +709,8 @@
+@@ -650,6 +713,8 @@ CLFSUSER_API BOOL WINAPI ReadLogRecord (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -321,7 +349,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // ReadNextLogRecord
  //
-@@ -671,6 +732,8 @@
+@@ -671,6 +736,8 @@ CLFSUSER_API BOOL WINAPI ReadNextLogRecord (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -330,7 +358,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // TerminateReadLog
  //
-@@ -681,6 +744,8 @@
+@@ -681,6 +748,8 @@ CLFSUSER_API BOOL WINAPI TerminateReadLog (IN PVOID pvCursorContext);
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -339,7 +367,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // DumpLogRecords
  //
-@@ -704,6 +769,8 @@
+@@ -704,6 +773,8 @@ CLFSUSER_API BOOL WINAPI DumpLogRecords (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -348,7 +376,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // PrepareLogArchive
  //
-@@ -731,6 +798,8 @@
+@@ -731,6 +802,8 @@ CLFSUSER_API BOOL WINAPI PrepareLogArchive (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -357,7 +385,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // ReadLogArchiveMetadata
  //
-@@ -749,6 +818,8 @@
+@@ -749,6 +822,8 @@ CLFSUSER_API BOOL WINAPI ReadLogArchiveMetadata(
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -366,7 +394,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // GetNextLogArchiveExtent
  //
-@@ -766,6 +837,8 @@
+@@ -766,6 +841,8 @@ CLFSUSER_API BOOL WINAPI GetNextLogArchiveExtent (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -375,7 +403,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // TerminateLogArchive
  //
-@@ -780,6 +853,8 @@
+@@ -780,6 +857,8 @@ CLFSUSER_API BOOL WINAPI TerminateLogArchive (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -384,7 +412,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // ValidateLog
  //
-@@ -797,6 +872,8 @@
+@@ -797,6 +876,8 @@ CLFSUSER_API BOOL WINAPI ValidateLog (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
@@ -393,7 +421,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/clfsw32.h b/generation/Wi
  //------------------------------------------------------------------------------
  // GetLogContainerName
  //
-@@ -814,6 +891,8 @@
+@@ -814,6 +895,8 @@ CLFSUSER_API BOOL WINAPI GetLogContainerName (
  #endif /* _WIN32_WINNT */
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)

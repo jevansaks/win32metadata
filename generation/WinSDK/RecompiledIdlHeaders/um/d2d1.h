@@ -3665,6 +3665,7 @@ extern "C"
     // This export cannot be in a namespace because compiler name mangling isn't consistent
     // also, this must be 'C' callable.
     //
+    _Win32_SupportedOS_Windows7_
     HRESULT WINAPI
     D2D1CreateFactory(
         _In_ D2D1_FACTORY_TYPE factoryType,
@@ -3674,6 +3675,7 @@ extern "C"
         );
 
 
+    _Win32_SupportedOS_Windows7_
     void WINAPI
     D2D1MakeRotateMatrix(
         _In_ FLOAT angle,
@@ -3681,6 +3683,7 @@ extern "C"
         _Out_ D2D1_MATRIX_3X2_F *matrix
         );
 
+    _Win32_SupportedOS_Windows7_
     void WINAPI
     D2D1MakeSkewMatrix(
         _In_ FLOAT angleX,
@@ -3689,11 +3692,13 @@ extern "C"
         _Out_ D2D1_MATRIX_3X2_F *matrix
         );
 
+    _Win32_SupportedOS_Windows7_
     BOOL WINAPI
     D2D1IsMatrixInvertible(
         _In_ CONST D2D1_MATRIX_3X2_F *matrix
         );
 
+    _Win32_SupportedOS_Windows7_
     BOOL WINAPI
     D2D1InvertMatrix(
         _Inout_ D2D1_MATRIX_3X2_F *matrix

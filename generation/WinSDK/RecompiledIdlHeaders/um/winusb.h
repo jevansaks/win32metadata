@@ -81,6 +81,7 @@ WinUsb_Free(
     );
 
 
+_Win32_SetLastError_
 BOOL __stdcall
 WinUsb_GetAssociatedInterface(
     _In_  WINUSB_INTERFACE_HANDLE InterfaceHandle,
@@ -90,6 +91,7 @@ WinUsb_GetAssociatedInterface(
 
 
 
+_Win32_SetLastError_
 BOOL __stdcall
 WinUsb_GetDescriptor(
     _In_  WINUSB_INTERFACE_HANDLE InterfaceHandle,

@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h b/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h
+index 010b18f7..549a2dbf 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h b/generation/Wi
  /* WinSNMP.h */
  /* Copyright (C) 1993-1999 Microsoft Corporation */
  /* v1.0 - Sep 13, 1993 */
-@@ -185,6 +186,11 @@
+@@ -185,6 +186,11 @@ typedef const  smiVALUE       FAR *smiLPCVALUE;
  #define SNMPAPI_UNTRANSLATED_V1    1
  #define SNMPAPI_UNTRANSLATED_V2    2
  
@@ -19,19 +20,19 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h b/generation/Wi
  /* Values used to indicate "SNMP level" supported by the implementation */
  #define SNMPAPI_NO_SUPPORT         0
  #define SNMPAPI_V1_SUPPORT         1
-@@ -194,6 +200,11 @@
- /* Values used to indicate retransmit mode in the implementation */
+@@ -195,6 +201,11 @@ typedef const  smiVALUE       FAR *smiLPCVALUE;
  #define SNMPAPI_OFF                0    /* Refuse support */
  #define SNMPAPI_ON                 1    /* Request support */
-+
+ 
 +#ifndef _WIN32METADATA_WINSNMP_SNMPSTATUS_1_GROUPS_
 +#define _WIN32METADATA_WINSNMP_SNMPSTATUS_1_GROUPS_
 +_Win32_Enum_(SNMP_STATUS, unsigned int, SNMPAPI_ON, SNMPAPI_OFF);
 +#endif
- 
++
  /* WinSNMP API Function Return Codes */
  typedef smiUINT32    SNMPAPI_STATUS;    /* Used for function ret values */
-@@ -265,59 +276,68 @@
+ #define SNMPAPI_FAILURE            0    /* Generic error code */
+@@ -265,59 +276,73 @@ typedef SNMPAPI_STATUS (CALLBACK *SNMPAPI_CALLBACK)
                           IN WPARAM wParam,
                           IN LPARAM lParam,
                           IN LPVOID lpClientData);
@@ -42,18 +43,22 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h b/generation/Wi
 -                              (OUT smiLPUINT32 nTranslateMode);
 +                              (_Win32_AssociatedEnum_(SNMP_API_TRANSLATE_MODE) OUT smiLPUINT32 nTranslateMode);
  
++_Win32_SupportedOS_Windows2000_
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpSetTranslateMode
 -                              (IN smiUINT32 nTranslateMode);
 +                              (_Win32_AssociatedEnum_(SNMP_API_TRANSLATE_MODE) IN smiUINT32 nTranslateMode);
  
++_Win32_SupportedOS_Windows2000_
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpGetRetransmitMode
 -                              (OUT smiLPUINT32 nRetransmitMode);
 +                              (_Win32_AssociatedEnum_(SNMP_STATUS) OUT smiLPUINT32 nRetransmitMode);
  
++_Win32_SupportedOS_Windows2000_
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpSetRetransmitMode
 -                              (IN smiUINT32 nRetransmitMode);
 +                              (_Win32_AssociatedEnum_(SNMP_STATUS) IN smiUINT32 nRetransmitMode);
  
++_Win32_SupportedOS_Windows2000_
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpGetTimeout
                                (IN HSNMP_ENTITY hEntity,
                                OUT smiLPTIMETICKS nPolicyTimeout,
@@ -91,6 +96,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h b/generation/Wi
 +                              _Win32_AssociatedEnum_(SNMP_API_TRANSLATE_MODE) OUT smiLPUINT32 nTranslateMode,
 +                              _Win32_AssociatedEnum_(SNMP_STATUS) OUT smiLPUINT32 nRetransmitMode);
  
++_Win32_SupportedOS_Windows2000_
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpCleanup
                                (void);
 +_Win32_SupportedOS_Windows2000_
@@ -106,7 +112,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h b/generation/Wi
  
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpSendMsg
                                (IN HSNMP_SESSION session,
-@@ -325,6 +345,7 @@
+@@ -325,6 +350,7 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpSendMsg
                                IN HSNMP_ENTITY dstEntity,
                                IN HSNMP_CONTEXT context,
                                IN HSNMP_PDU PDU);
@@ -114,7 +120,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h b/generation/Wi
  
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpRecvMsg
                                (IN HSNMP_SESSION session,
-@@ -332,6 +353,7 @@
+@@ -332,6 +358,7 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpRecvMsg
                                OUT LPHSNMP_ENTITY dstEntity,
                                OUT LPHSNMP_CONTEXT  context,
                                OUT LPHSNMP_PDU PDU);
@@ -122,7 +128,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h b/generation/Wi
  
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpRegister
                                (IN HSNMP_SESSION session,
-@@ -339,7 +361,8 @@
+@@ -339,7 +366,8 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpRegister
                                IN HSNMP_ENTITY dstEntity,
                                IN HSNMP_CONTEXT context,
                                IN smiLPCOID notification,
@@ -132,7 +138,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h b/generation/Wi
  
  /* Following Communications Functions added in v2.0 */
  HSNMP_SESSION  SNMPAPI_CALL   SnmpCreateSession
-@@ -347,64 +370,76 @@
+@@ -347,64 +375,76 @@ HSNMP_SESSION  SNMPAPI_CALL   SnmpCreateSession
                                IN UINT wMsg,
                                IN SNMPAPI_CALLBACK fCallBack,
                                IN LPVOID lpClientData);
@@ -212,7 +218,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h b/generation/Wi
  
  /* PDU Functions */
  HSNMP_PDU      SNMPAPI_CALL   SnmpCreatePdu
-@@ -414,6 +449,7 @@
+@@ -414,6 +454,7 @@ HSNMP_PDU      SNMPAPI_CALL   SnmpCreatePdu
                                IN smiINT error_status,
                                IN smiINT error_index,
                                IN HSNMP_VBL varbindlist);
@@ -220,7 +226,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h b/generation/Wi
  
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpGetPduData
                                (IN HSNMP_PDU PDU,
-@@ -422,6 +458,7 @@
+@@ -422,6 +463,7 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpGetPduData
                                OUT smiLPINT error_status,
                                OUT smiLPINT error_index,
                                OUT LPHSNMP_VBL varbindlist);
@@ -228,7 +234,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h b/generation/Wi
  
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpSetPduData
                                (IN HSNMP_PDU PDU,
-@@ -430,68 +467,83 @@
+@@ -430,68 +472,83 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpSetPduData
                                IN const smiINT FAR *non_repeaters,
                                IN const smiINT FAR *max_repetitions,
                                IN const HSNMP_VBL FAR *varbindlist);
@@ -312,7 +318,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h b/generation/Wi
  
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpEncodeMsg
                                (IN HSNMP_SESSION session,
-@@ -500,6 +552,7 @@
+@@ -500,6 +557,7 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpEncodeMsg
                                IN HSNMP_CONTEXT context,
                                IN HSNMP_PDU pdu,
                                OUT smiLPOCTETS msgBufDesc);
@@ -320,7 +326,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h b/generation/Wi
  
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpDecodeMsg
                                (IN HSNMP_SESSION session,
-@@ -508,6 +561,7 @@
+@@ -508,6 +566,7 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpDecodeMsg
                                OUT LPHSNMP_CONTEXT context,
                                OUT LPHSNMP_PDU pdu,
                                IN smiLPCOCTETS msgBufDesc);

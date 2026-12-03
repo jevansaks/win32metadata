@@ -426,6 +426,7 @@ _Win32_SupportedOS_Windows2000_
 WINOLECTLAPI OleCreatePropertyFrame(HWND hwndOwner, UINT x, UINT y,
     LPCOLESTR lpszCaption, ULONG cObjects, _In_ LPUNKNOWN FAR* ppUnk, ULONG cPages,
     _In_ LPCLSID pPageClsID, LCID lcid, DWORD dwReserved, LPVOID pvReserved);
+_Win32_SupportedOS_Windows2000_
 WINOLECTLAPI OleCreatePropertyFrameIndirect(_In_ LPOCPFIPARAMS lpParams);
 _Win32_SupportedOS_Windows2000_
 
@@ -436,19 +437,24 @@ _Win32_SupportedOS_Windows2000_
 WINOLECTLAPI OleTranslateColor(OLE_COLOR clr, HPALETTE hpal,
     COLORREF* lpcolorref);
 
+_Win32_SupportedOS_Windows2000_
 WINOLECTLAPI OleCreateFontIndirect(LPFONTDESC lpFontDesc, REFIID riid,
     _COM_Outptr_ LPVOID FAR* lplpvObj);
 
+_Win32_SupportedOS_Windows2000_
 WINOLECTLAPI OleCreatePictureIndirect(LPPICTDESC lpPictDesc, REFIID riid,
     BOOL fOwn, _COM_Outptr_ LPVOID FAR* lplpvObj);
 
+_Win32_SupportedOS_Windows2000_
 WINOLECTLAPI OleLoadPicture(LPSTREAM lpstream, LONG lSize, BOOL fRunmode,
     REFIID riid, _COM_Outptr_ LPVOID FAR* lplpvObj);
 
+_Win32_SupportedOS_Windows2000_
 WINOLECTLAPI OleLoadPictureEx(LPSTREAM lpstream, LONG lSize, BOOL fRunmode,
     REFIID riid, DWORD xSizeDesired, DWORD ySizeDesired, DWORD dwFlags,
     LPVOID FAR* lplpvObj);
 
+_Win32_SupportedOS_Windows2000_
 WINOLECTLAPI OleLoadPicturePath(  _In_ LPOLESTR  szURLorPath,
 				  LPUNKNOWN punkCaller,
 				  DWORD     dwReserved,

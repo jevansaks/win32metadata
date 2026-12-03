@@ -204,6 +204,8 @@ BluetoothFindNextRadio(
 //          ERROR_INVALID_HANDLE
 //              The handle is NULL.
 //
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 BOOL
 WINAPI
 BluetoothFindRadioClose(
@@ -499,6 +501,8 @@ BluetoothFindNextDevice(
 //          ERROR_INVALID_HANDLE
 //              The handle is NULL.
 //
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 BOOL
 WINAPI
 BluetoothFindDeviceClose(

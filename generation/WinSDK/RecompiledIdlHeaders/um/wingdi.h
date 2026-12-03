@@ -3905,7 +3905,10 @@ _Win32_SupportedOS_Windows2000_
  WINGDIAPI BOOL  WINAPI AnimatePalette( _In_ HPALETTE hPal, _In_ UINT iStartIndex, _In_  UINT cEntries, _In_reads_(cEntries) CONST PALETTEENTRY * ppe);
 _Win32_SupportedOS_Windows2000_
  WINGDIAPI BOOL  WINAPI Arc( _In_ HDC hdc, _In_ int x1, _In_ int y1, _In_ int x2, _In_ int y2, _In_ int x3, _In_ int y3, _In_ int x4, _In_ int y4);
+ _Win32_SetLastError_
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI BOOL  WINAPI BitBlt( _In_ HDC hdc, _In_ int x, _In_ int y, _In_ int cx, _In_ int cy, _In_opt_ HDC hdcSrc, _In_ int x1, _In_ int y1, _Win32_AssociatedEnum_(ROP_CODE) _In_ DWORD rop);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL  WINAPI CancelDC( _In_ HDC hdc);
 _Win32_SupportedOS_Windows2000_
  WINGDIAPI BOOL  WINAPI Chord( _In_ HDC hdc, _In_ int x1, _In_ int y1, _In_ int x2, _In_ int y2, _In_ int x3, _In_ int y3, _In_ int x4, _In_ int y4);
@@ -3914,8 +3917,10 @@ _Win32_SupportedOS_Windows2000_
 WINGDIAPI int   WINAPI ChoosePixelFormat( _In_ HDC hdc, _In_ CONST PIXELFORMATDESCRIPTOR *ppfd);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI HMETAFILE  WINAPI CloseMetaFile( _In_ HDC hdc);
+_Win32_SupportedOS_Windows2000_
 _Win32_AssociatedEnum_(GDI_REGION_TYPE)
 WINGDIAPI int     WINAPI CombineRgn( _In_opt_ HRGN hrgnDst, _In_opt_ HRGN hrgnSrc1, _In_opt_ HRGN hrgnSrc2, _Win32_AssociatedEnum_(RGN_COMBINE_MODE) _In_ int iMode);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI HMETAFILE WINAPI CopyMetaFileA( _In_ HMETAFILE, _In_opt_ LPCSTR);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI HMETAFILE WINAPI CopyMetaFileW( _In_ HMETAFILE, _In_opt_ LPCWSTR);
@@ -3945,9 +3950,13 @@ WINGDIAPI HDC     WINAPI CreateDCW( _In_opt_ LPCWSTR pwszDriver, _In_opt_ LPCWST
 #else
 #define CreateDC  CreateDCA
 #endif // !UNICODE
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI HBITMAP WINAPI CreateDIBitmap( _In_ HDC hdc, _In_opt_ CONST BITMAPINFOHEADER *pbmih, _In_ DWORD flInit, _In_opt_ CONST VOID *pjBits, _In_opt_ CONST BITMAPINFO *pbmi, _Win32_AssociatedEnum_(DIB_USAGE) _In_ UINT iUsage);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI HBRUSH  WINAPI CreateDIBPatternBrush( _In_ HGLOBAL h, _Win32_AssociatedEnum_(DIB_USAGE) _In_ UINT iUsage);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI HBRUSH  WINAPI CreateDIBPatternBrushPt( _In_ CONST VOID *lpPackedDIB, _Win32_AssociatedEnum_(DIB_USAGE) _In_ UINT iUsage);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI HRGN    WINAPI CreateEllipticRgn( _In_ int x1, _In_ int y1, _In_ int x2, _In_ int y2);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI HRGN    WINAPI CreateEllipticRgnIndirect( _In_ CONST RECT *lprect);
@@ -3974,7 +3983,9 @@ WINGDIAPI HFONT   WINAPI CreateFontW( _In_ int cHeight, _In_ int cWidth, _In_ in
 #define CreateFont  CreateFontA
 #endif // !UNICODE
 
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI HBRUSH  WINAPI CreateHatchBrush( _Win32_AssociatedEnum_(HATCH_BRUSH_STYLE) _In_ int iHatch, _In_ COLORREF color);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI HDC     WINAPI CreateICA( _In_opt_ LPCSTR pszDriver, _In_opt_ LPCSTR pszDevice, _In_opt_ LPCSTR pszPort, _In_opt_ CONST DEVMODEA * pdm);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI HDC     WINAPI CreateICW( _In_opt_ LPCWSTR pszDriver, _In_opt_ LPCWSTR pszDevice, _In_opt_ LPCWSTR pszPort, _In_opt_ CONST DEVMODEW * pdm);
@@ -3994,13 +4005,16 @@ WINGDIAPI HDC     WINAPI CreateMetaFileW( _In_opt_ LPCWSTR pszFile);
 #endif // !UNICODE
 _Win32_SupportedOS_Windows2000_
  WINGDIAPI HPALETTE WINAPI CreatePalette( _In_reads_(_Inexpressible_(2*sizeof(WORD) + plpal->palNumEntries * sizeof(PALETTEENTRY))) CONST LOGPALETTE * plpal);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI HPEN    WINAPI CreatePen( _Win32_AssociatedEnum_(PEN_STYLE) _In_ int iStyle, _In_ int cWidth, _In_ COLORREF color);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI HPEN    WINAPI CreatePenIndirect( _In_ CONST LOGPEN *plpen);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI HRGN    WINAPI CreatePolyPolygonRgn(  _In_ CONST POINT *pptl,
                                                 _In_reads_(cPoly) CONST INT  *pc,
                                                 _In_ int cPoly,
                                                 _Win32_AssociatedEnum_(CREATE_POLYGON_RGN_MODE) _In_ int iMode);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI HBRUSH  WINAPI CreatePatternBrush( _In_ HBITMAP hbm);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI HRGN    WINAPI CreateRectRgn( _In_ int x1, _In_ int y1, _In_ int x2, _In_ int y2);
@@ -4160,6 +4174,7 @@ WINGDIAPI int  WINAPI DrawEscape(   _In_ HDC    hdc,
                                     _In_ int    cjIn,
                                     _In_reads_bytes_opt_(cjIn) LPCSTR lpIn);
 
+ _Win32_SupportedOS_Windows7_
  WINGDIAPI BOOL WINAPI Ellipse( _In_ HDC hdc, _In_ int left, _In_ int top,  _In_ int right, _In_ int bottom);
 
 #if(WINVER >= 0x0400)
@@ -4194,8 +4209,10 @@ WINGDIAPI int  WINAPI EnumFontsW( _In_ HDC hdc, _In_opt_ LPCWSTR lpLogfont,  _In
 #endif // !UNICODE
 
 #ifdef STRICT
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI int  WINAPI EnumObjects( _In_ HDC hdc, _In_ int nType, _In_ GOBJENUMPROC lpFunc, _In_ LPARAM lParam);
 #else
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI int  WINAPI EnumObjects( _In_ HDC hdc, _In_ int nType, _In_ GOBJENUMPROC lpFunc, _In_ LPVOID lParam);
 #endif
 _Win32_SupportedOS_Windows2000_
@@ -4215,16 +4232,22 @@ WINGDIAPI int  WINAPI ExtEscape(    _In_ HDC hdc,
                                     _In_reads_bytes_opt_(cjInput) LPCSTR lpInData,
                                     _In_ int cjOutput,
                                     _Out_writes_bytes_opt_(cjOutput) LPSTR lpOutData);
+_Win32_SupportedOS_Windows2000_
 _Win32_AssociatedEnum_(GDI_REGION_TYPE)
  WINGDIAPI int  WINAPI ExcludeClipRect( _In_ HDC hdc, _In_ int left, _In_ int top, _In_ int right, _In_ int bottom);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI HRGN WINAPI ExtCreateRegion( _In_opt_ CONST XFORM * lpx, _In_ DWORD nCount, _In_reads_bytes_(nCount) CONST RGNDATA * lpData);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI BOOL WINAPI ExtFloodFill( _In_ HDC hdc, _In_ int x, _In_ int y, _In_ COLORREF color, _Win32_AssociatedEnum_(EXT_FLOOD_FILL_TYPE) _In_ UINT type);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI BOOL WINAPI FillRgn( _In_ HDC hdc, _In_ HRGN hrgn, _In_ HBRUSH hbr);
 _Win32_SupportedOS_Windows2000_
  WINGDIAPI BOOL WINAPI FloodFill( _In_ HDC hdc, _In_ int x, _In_ int y, _In_ COLORREF color);
 _Win32_SupportedOS_Windows2000_
  WINGDIAPI BOOL WINAPI FrameRgn( _In_ HDC hdc, _In_ HRGN hrgn, _In_ HBRUSH hbr, _In_ int w, _In_ int h);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI int  WINAPI GetROP2( _In_ HDC hdc);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL WINAPI GetAspectRatioFilterEx( _In_ HDC hdc, _Out_ LPSIZE lpsize);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI COLORREF WINAPI GetBkColor( _In_ HDC hdc);
@@ -4316,8 +4339,10 @@ WINGDIAPI BOOL  APIENTRY GetCharABCWidthsFloatW( _In_ HDC hdc, _In_ UINT iFirst,
 #else
 #define GetCharABCWidthsFloat  GetCharABCWidthsFloatA
 #endif // !UNICODE
+_Win32_SupportedOS_Windows2000_
 _Win32_AssociatedEnum_(GDI_REGION_TYPE)
 WINGDIAPI int   WINAPI GetClipBox( _In_ HDC hdc,  _Out_ LPRECT lprect);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI int   WINAPI GetClipRgn( _In_ HDC hdc, _In_ HRGN hrgn);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI int   WINAPI GetMetaRgn( _In_ HDC hdc, _In_ HRGN hrgn);
@@ -4331,6 +4356,7 @@ _Win32_SupportedOS_Windows2000_
 WINGDIAPI int   WINAPI GetDIBits( _In_ HDC hdc, _In_ HBITMAP hbm, _In_ UINT start, _In_ UINT cLines,
     _Out_opt_ LPVOID lpvBits, _At_((LPBITMAPINFOHEADER)lpbmi, _Inout_) LPBITMAPINFO lpbmi, _Win32_AssociatedEnum_(DIB_USAGE) _In_ UINT usage);  // SAL actual size of lpbmi is computed from structure elements
 
+_Win32_SupportedOS_Windows2000_
 _Success_(return != GDI_ERROR)
 WINGDIAPI DWORD WINAPI GetFontData (    _In_ HDC     hdc,
                                         _In_ DWORD   dwTable,
@@ -4365,7 +4391,9 @@ WINGDIAPI DWORD WINAPI GetGlyphOutlineW(    _In_ HDC hdc,
 _Win32_SupportedOS_Windows2000_
 
 WINGDIAPI int   WINAPI GetGraphicsMode( _In_ HDC hdc);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI int   WINAPI GetMapMode( _In_ HDC hdc);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI UINT  WINAPI GetMetaFileBitsEx(_In_ HMETAFILE hMF, _In_ UINT cbBuffer, _Out_writes_bytes_opt_(cbBuffer) LPVOID lpData);
 WINGDIAPI HMETAFILE   WINAPI GetMetaFileA( _In_ LPCSTR lpName);
 WINGDIAPI HMETAFILE   WINAPI GetMetaFileW( _In_ LPCWSTR lpName);
@@ -4423,9 +4451,12 @@ _Win32_SupportedOS_Windows2000_
 WINGDIAPI DWORD WINAPI GetRegionData(   _In_ HRGN hrgn,
                                         _In_ DWORD nCount,
                                         _Out_writes_bytes_to_opt_(nCount, return) LPRGNDATA lpRgnData);
+_Win32_SupportedOS_Windows2000_
 _Win32_AssociatedEnum_(GDI_REGION_TYPE)
 WINGDIAPI int   WINAPI GetRgnBox( _In_ HRGN hrgn,  _Out_ LPRECT lprc);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI HGDIOBJ WINAPI GetStockObject( _Win32_AssociatedEnum_(GET_STOCK_OBJECT_FLAGS) _In_ int i);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI int   WINAPI GetStretchBltMode(_In_ HDC hdc);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI
@@ -4442,8 +4473,10 @@ _Win32_SupportedOS_Windows2000_
 WINGDIAPI UINT  WINAPI GetSystemPaletteUse(_In_ HDC hdc);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI int   WINAPI GetTextCharacterExtra(_In_ HDC hdc);
+_Win32_SupportedOS_Windows2000_
 _Win32_AssociatedEnum_(TEXT_ALIGN_OPTIONS)
 WINGDIAPI UINT  WINAPI GetTextAlign(_In_ HDC hdc);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI COLORREF WINAPI GetTextColor(_In_ HDC hdc);
 _Win32_SupportedOS_Windows2000_
 
@@ -4535,9 +4568,14 @@ _Win32_SupportedOS_Windows2000_
 WINGDIAPI int WINAPI GetTextCharset( _In_ HDC hdc);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI int WINAPI GetTextCharsetInfo( _In_ HDC hdc, _Out_opt_ LPFONTSIGNATURE lpSig, _In_ DWORD dwFlags);
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL WINAPI TranslateCharsetInfo( _Inout_ DWORD FAR *lpSrc,  _Out_ LPCHARSETINFO lpCs, _Win32_AssociatedEnum_(TRANSLATE_CHARSET_INFO_FLAGS) _In_ DWORD dwFlags);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI DWORD WINAPI GetFontLanguageInfo( _In_ HDC hdc);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI DWORD WINAPI GetCharacterPlacementA(  _In_ HDC hdc, _In_reads_(nCount) LPCSTR lpString, _In_ int nCount, _In_ int nMexExtent, _Inout_ LPGCP_RESULTSA lpResults, _Win32_AssociatedEnum_(GET_CHARACTER_PLACEMENT_FLAGS) _In_ DWORD dwFlags);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI DWORD WINAPI GetCharacterPlacementW(  _In_ HDC hdc, _In_reads_(nCount) LPCWSTR lpString, _In_ int nCount, _In_ int nMexExtent, _Inout_ LPGCP_RESULTSW lpResults, _Win32_AssociatedEnum_(GET_CHARACTER_PLACEMENT_FLAGS) _In_ DWORD dwFlags);
 #ifdef UNICODE
 #define GetCharacterPlacement  GetCharacterPlacementW
@@ -4633,7 +4671,9 @@ typedef struct tagDESIGNVECTOR
     LONG   dvValues[MM_MAX_NUMAXES];
 } DESIGNVECTOR, *PDESIGNVECTOR, FAR *LPDESIGNVECTOR;
 
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI int  WINAPI AddFontResourceExA( _In_ LPCSTR name, _Win32_AssociatedEnum_(FONT_RESOURCE_CHARACTERISTICS) _In_ DWORD fl, _Reserved_ PVOID res);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI int  WINAPI AddFontResourceExW( _In_ LPCWSTR name, _Win32_AssociatedEnum_(FONT_RESOURCE_CHARACTERISTICS) _In_ DWORD fl, _Reserved_ PVOID res);
 #ifdef UNICODE
 #define AddFontResourceEx  AddFontResourceExW
@@ -4783,8 +4823,10 @@ WINGDIAPI BOOL  WINAPI GetWindowExtEx( _In_ HDC hdc, _Out_ LPSIZE lpsize);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL  WINAPI GetWindowOrgEx( _In_ HDC hdc, _Out_ LPPOINT lppoint);
 
+_Win32_SupportedOS_Windows2000_
 _Win32_AssociatedEnum_(GDI_REGION_TYPE)
  WINGDIAPI int  WINAPI IntersectClipRect( _In_ HDC hdc, _In_ int left, _In_ int top, _In_ int right, _In_ int bottom);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI BOOL WINAPI InvertRgn( _In_ HDC hdc, _In_ HRGN hrgn);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL WINAPI LineDDA( _In_ int xStart, _In_ int yStart, _In_ int xEnd, _In_ int yEnd, _In_ LINEDDAPROC lpProc, _In_opt_ LPARAM data);
@@ -4797,11 +4839,15 @@ _Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL WINAPI PlgBlt( _In_ HDC hdcDest, _In_reads_(3) CONST POINT * lpPoint, _In_ HDC hdcSrc, _In_ int xSrc, _In_ int ySrc, _In_ int width,
                      _In_ int height, _In_opt_ HBITMAP hbmMask, _In_ int xMask, _In_ int yMask);
 
+_Win32_SupportedOS_Windows2000_
 _Win32_AssociatedEnum_(GDI_REGION_TYPE)
  WINGDIAPI int  WINAPI OffsetClipRgn(_In_ HDC hdc, _In_ int x, _In_ int y);
+_Win32_SupportedOS_Windows2000_
 _Win32_AssociatedEnum_(GDI_REGION_TYPE)
 WINGDIAPI int  WINAPI OffsetRgn(_In_ HRGN hrgn, _In_ int x, _In_ int y);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI BOOL WINAPI PatBlt(_In_ HDC hdc, _In_ int x, _In_ int y, _In_ int w, _In_ int h, _Win32_AssociatedEnum_(ROP_CODE) _In_ DWORD rop);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI BOOL WINAPI Pie(_In_ HDC hdc, _In_ int left, _In_ int top, _In_ int right, _In_ int bottom, _In_ int xr1, _In_ int yr1, _In_ int xr2, _In_ int yr2);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL WINAPI PlayMetaFile(_In_ HDC hdc, _In_ HMETAFILE hmf);
@@ -4848,12 +4894,16 @@ _Win32_SupportedOS_Windows2000_
 _Win32_SupportedOS_Windows2000_
 
  WINGDIAPI int  WINAPI SaveDC(_In_ HDC hdc);
+_Win32_SupportedOS_Windows2000_
 _Win32_AssociatedEnum_(GDI_REGION_TYPE)
  WINGDIAPI int  WINAPI SelectClipRgn(_In_ HDC hdc, _In_opt_ HRGN hrgn);
+_Win32_SupportedOS_Windows2000_
 _Win32_AssociatedEnum_(GDI_REGION_TYPE)
 WINGDIAPI int  WINAPI ExtSelectClipRgn(_In_ HDC hdc, _In_opt_ HRGN hrgn, _Win32_AssociatedEnum_(RGN_COMBINE_MODE) _In_ int mode);
+_Win32_SupportedOS_Windows2000_
 _Win32_AssociatedEnum_(GDI_REGION_TYPE)
 WINGDIAPI int  WINAPI SetMetaRgn(_In_ HDC hdc);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI HGDIOBJ WINAPI SelectObject(_In_ HDC hdc, _In_ HGDIOBJ h);
 _Win32_SupportedOS_Windows2000_
  WINGDIAPI HPALETTE WINAPI SelectPalette(_In_ HDC hdc, _In_ HPALETTE hPal, _In_ BOOL bForceBkgd);
@@ -4878,16 +4928,25 @@ SetBitmapBits(
     _In_ DWORD cb,
     _In_reads_bytes_(cb) CONST VOID *pvBits);
 
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI UINT  WINAPI SetBoundsRect(_In_ HDC hdc, _In_opt_ CONST RECT * lprect, _In_ _Win32_AssociatedEnum_(SET_BOUNDS_RECT_FLAGS) UINT flags);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI int   WINAPI SetDIBits(_In_opt_ HDC hdc, _In_ HBITMAP hbm, _In_ UINT start, _In_ UINT cLines, _In_ CONST VOID *lpBits, _In_ CONST BITMAPINFO * lpbmi, _Win32_AssociatedEnum_(DIB_USAGE) _In_ UINT ColorUse);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI int   WINAPI SetDIBitsToDevice(_In_ HDC hdc, _In_ int xDest, _In_ int yDest, _In_ DWORD w, _In_ DWORD h, _In_ int xSrc,
         _In_ int ySrc, _In_ UINT StartScan, _In_ UINT cLines, _In_ CONST VOID * lpvBits, _In_ CONST BITMAPINFO * lpbmi, _Win32_AssociatedEnum_(DIB_USAGE) _In_ UINT ColorUse);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI DWORD WINAPI SetMapperFlags(_In_ HDC hdc, _In_ DWORD flags);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI int   WINAPI SetGraphicsMode(_In_ HDC hdc, _Win32_AssociatedEnum_(GRAPHICS_MODE) _In_ int iMode);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI int   WINAPI SetMapMode(_In_ HDC hdc, _In_ int iMode);
 
 #if(WINVER >= 0x0500)
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI DWORD WINAPI SetLayout(_In_ HDC hdc, _Win32_AssociatedEnum_(DC_LAYOUT) _In_ DWORD l);
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI DWORD WINAPI GetLayout(_In_ HDC hdc);
 #endif /* WINVER >= 0x0500 */
 _Win32_SupportedOS_Windows2000_
@@ -4905,19 +4964,28 @@ WINGDIAPI BOOL   WINAPI SetPixelV(_In_ HDC hdc, _In_ int x, _In_ int y, _In_ COL
 _Win32_SetLastError_
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL  WINAPI SetPixelFormat(_In_ HDC hdc, _In_ int format, _In_ CONST PIXELFORMATDESCRIPTOR * ppfd);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI int   WINAPI SetPolyFillMode(_In_ HDC hdc, _Win32_AssociatedEnum_(CREATE_POLYGON_RGN_MODE) _In_ int mode);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI BOOL  WINAPI StretchBlt(_In_ HDC hdcDest, _In_ int xDest, _In_ int yDest, _In_ int wDest, _In_ int hDest, _In_opt_ HDC hdcSrc, _In_ int xSrc, _In_ int ySrc, _In_ int wSrc, _In_ int hSrc, _Win32_AssociatedEnum_(ROP_CODE) _In_ DWORD rop);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL   WINAPI SetRectRgn(_In_ HRGN hrgn, _In_ int left, _In_ int top, _In_ int right, _In_ int bottom);
 _Win32_SupportedOS_Windows2000_
  WINGDIAPI int   WINAPI StretchDIBits(_In_ HDC hdc, _In_ int xDest, _In_ int yDest, _In_ int DestWidth, _In_ int DestHeight, _In_ int xSrc, _In_ int ySrc, _In_ int SrcWidth, _In_ int SrcHeight,
         _In_opt_ CONST VOID * lpBits, _In_ CONST BITMAPINFO * lpbmi, _Win32_AssociatedEnum_(DIB_USAGE) _In_ UINT iUsage, _Win32_AssociatedEnum_(ROP_CODE) _In_ DWORD rop);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI int   WINAPI SetROP2(_In_ HDC hdc, _In_ int rop2);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI int   WINAPI SetStretchBltMode(_In_ HDC hdc, _Win32_AssociatedEnum_(STRETCH_BLT_MODE) _In_ int mode);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI UINT  WINAPI SetSystemPaletteUse(_In_ HDC hdc, _Win32_AssociatedEnum_(SYSTEM_PALETTE_USE) _In_ UINT use);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI int   WINAPI SetTextCharacterExtra(_In_ HDC hdc, _In_ int extra);
 _Win32_SupportedOS_Windows2000_
  WINGDIAPI COLORREF WINAPI SetTextColor(_In_ HDC hdc, _In_ COLORREF color);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI UINT  WINAPI SetTextAlign(_In_ HDC hdc, _Win32_AssociatedEnum_(TEXT_ALIGN_OPTIONS) _In_ UINT align);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI BOOL  WINAPI SetTextJustification(_In_ HDC hdc, _In_ int extra, _In_ int count);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL  WINAPI UpdateColors(_In_ HDC hdc);
@@ -5227,7 +5295,9 @@ WINGDIAPI BOOL  WINAPI GdiComment(_In_ HDC hdc, _In_ UINT nSize, _In_reads_bytes
 
 #ifndef NOTEXTMETRIC
 
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL WINAPI GetTextMetricsA( _In_ HDC hdc, _Out_ LPTEXTMETRICA lptm);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL WINAPI GetTextMetricsW( _In_ HDC hdc, _Out_ LPTEXTMETRICW lptm);
 #ifdef UNICODE
 #define GetTextMetrics  GetTextMetricsW
@@ -5276,7 +5346,9 @@ _Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL WINAPI GetWorldTransform( _In_ HDC hdc, _Out_ LPXFORM lpxf);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL WINAPI SetWorldTransform( _In_ HDC hdc, _In_ CONST XFORM * lpxf);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL WINAPI ModifyWorldTransform( _In_ HDC hdc, _In_opt_ CONST XFORM * lpxf, _In_ _Win32_AssociatedEnum_(MODIFY_WORLD_TRANSFORM_MODE) DWORD mode);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL WINAPI CombineTransform( _Out_ LPXFORM lpxfOut, _In_ CONST XFORM *lpxf1, _In_ CONST XFORM *lpxf2);
 
 #define GDI_WIDTHBYTES(bits) ((DWORD)(((bits)+31) & (~31)) / 8)
@@ -5443,8 +5515,11 @@ _Win32_SupportedOS_Windows2000_
 WINGDIAPI HRGN WINAPI PathToRegion(_In_ HDC hdc);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL WINAPI PolyDraw(_In_ HDC hdc, _In_reads_(cpt) CONST POINT * apt, _In_reads_(cpt) CONST BYTE * aj, _In_ int cpt);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL WINAPI SelectClipPath(_In_ HDC hdc, _Win32_AssociatedEnum_(RGN_COMBINE_MODE) _In_ int mode);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI int  WINAPI SetArcDirection(_In_ HDC hdc, _Win32_AssociatedEnum_(ARC_DIRECTION) _In_ int dir);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL WINAPI SetMiterLimit(_In_ HDC hdc, _In_ FLOAT limit, _Out_opt_ PFLOAT old);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL WINAPI StrokeAndFillPath(_In_ HDC hdc);
@@ -5464,6 +5539,7 @@ _Win32_SupportedOS_Windows2000_
 WINGDIAPI int  WINAPI GetArcDirection(_In_ HDC hdc);
 
 WINGDIAPI int   WINAPI GetObjectA(_In_ HANDLE h, _In_ int c, _Out_writes_bytes_opt_(c) LPVOID pv);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI int   WINAPI GetObjectW(_In_ HANDLE h, _In_ int c, _Out_writes_bytes_opt_(c) LPVOID pv);
 #ifdef UNICODE
 #define GetObject  GetObjectW
@@ -5504,7 +5580,9 @@ _Win32_SupportedOS_Windows2000_
 #else
 #define TextOut  TextOutA
 #endif // !UNICODE
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI BOOL  WINAPI ExtTextOutA( _In_ HDC hdc, _In_ int x, _In_ int y, _Win32_AssociatedEnum_(ETO_OPTIONS) _In_ UINT options, _In_opt_ CONST RECT * lprect, _In_reads_opt_(c) LPCSTR lpString, _In_ UINT c, _In_reads_opt_(c) CONST INT * lpDx);
+ _Win32_SupportedOS_Windows2000_
  WINGDIAPI BOOL  WINAPI ExtTextOutW( _In_ HDC hdc, _In_ int x, _In_ int y, _Win32_AssociatedEnum_(ETO_OPTIONS) _In_ UINT options, _In_opt_ CONST RECT * lprect, _In_reads_opt_(c) LPCWSTR lpString, _In_ UINT c, _In_reads_opt_(c) CONST INT * lpDx);
 #ifdef UNICODE
 #define ExtTextOut  ExtTextOutW
@@ -5525,6 +5603,7 @@ _Win32_SupportedOS_Windows2000_
 WINGDIAPI HRGN  WINAPI CreatePolygonRgn(    _In_reads_(cPoint) CONST POINT *pptl,
                                             _In_ int cPoint,
                                             _Win32_AssociatedEnum_(CREATE_POLYGON_RGN_MODE) _In_ int iMode);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL  WINAPI DPtoLP( _In_ HDC hdc, _Inout_updates_(c) LPPOINT lppt, _In_ int c);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL  WINAPI LPtoDP( _In_ HDC hdc, _Inout_updates_(c) LPPOINT lppt, _In_ int c);
@@ -5623,7 +5702,9 @@ typedef int (CALLBACK* ICMENUMPROCW)(LPWSTR, LPARAM);
 #define ICMENUMPROC  ICMENUMPROCA
 #endif // !UNICODE
 
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI int         WINAPI SetICMMode( _In_ HDC hdc, _Win32_AssociatedEnum_(ICM_MODE) _In_ int mode);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL        WINAPI CheckColorsInGamut(    _In_ HDC hdc,
                                                     _In_reads_(nCount) LPRGBTRIPLE lpRGBTriple,
                                                     _Out_writes_bytes_(nCount) LPVOID dlpBuffer,
@@ -5685,7 +5766,9 @@ _Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL        WINAPI GetDeviceGammaRamp( _In_ HDC hdc, _Out_writes_bytes_(3*256*2) LPVOID lpRamp);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL        WINAPI SetDeviceGammaRamp( _In_ HDC hdc, _In_reads_bytes_(3*256*2)  LPVOID lpRamp);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL        WINAPI ColorMatchToTarget( _In_ HDC hdc, _In_ HDC hdcTarget, _Win32_AssociatedEnum_(COLOR_MATCH_TO_TARGET_ACTION) _In_ DWORD action);
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI int         WINAPI EnumICMProfilesA( _In_ HDC hdc, _In_ ICMENUMPROCA proc, _In_opt_ LPARAM param);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI int         WINAPI EnumICMProfilesW( _In_ HDC hdc, _In_ ICMENUMPROCW proc, _In_opt_ LPARAM param);
@@ -5695,8 +5778,10 @@ WINGDIAPI int         WINAPI EnumICMProfilesW( _In_ HDC hdc, _In_ ICMENUMPROCW p
 #define EnumICMProfiles  EnumICMProfilesA
 #endif // !UNICODE
 // The Win95 update API UpdateICMRegKeyA is deprecated to set last error to ERROR_NOT_SUPPORTED and return FALSE
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL        WINAPI UpdateICMRegKeyA( _Reserved_ DWORD reserved, _In_ LPSTR lpszCMID, _In_ LPSTR lpszFileName, _Win32_AssociatedEnum_(ICM_COMMAND) _In_ UINT command);
 // The Win95 update API UpdateICMRegKeyW is deprecated to set last error to ERROR_NOT_SUPPORTED and return FALSE
+_Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL        WINAPI UpdateICMRegKeyW( _Reserved_ DWORD reserved, _In_ LPWSTR lpszCMID, _In_ LPWSTR lpszFileName, _Win32_AssociatedEnum_(ICM_COMMAND) _In_ UINT command);
 #ifdef UNICODE
 #define UpdateICMRegKey  UpdateICMRegKeyW

@@ -43,6 +43,8 @@ namespace ClangSharpSourceToWinmdTests
                 "\n" + compilerInclude.Output.Trim() +
                 "\n--remap\nHANDLE__=void\nHWND__=void" +
                 "\n--additional\n-DWINVER=0x0A00\n-D_WIN32_WINNT=0x0A00\n-DNTDDI_VERSION=0x0A00000C";
+            settings += LastErrorHeaderTests.RetainedAvailabilitySettings(
+                "7422e923bc481b5694a05040e0746d9f39286cdc", names.Append(control));
             using var fixture = new LastErrorHeaderTests.Fixture();
             byte[]? expected = null;
             foreach (bool native in new[] { false, true })

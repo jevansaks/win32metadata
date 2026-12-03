@@ -1695,6 +1695,7 @@ GetCPInfoExW(
 #pragma region Desktop or OneCore or Application or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_APP | WINAPI_PARTITION_GAMES)
 
+_Win32_SupportedOS_Windows2000_
 DEPRECATED("CompareStringEx is preferred. Set DISABLE_NLS_DEPRECATION to disable this warning.")
 WINBASEAPI
 int
@@ -3120,6 +3121,8 @@ GetCalendarInfoEx(
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP)
 
 #ifndef GetDurationFormatEx_DEFINED
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 WINBASEAPI
 int
 WINAPI

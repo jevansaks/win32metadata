@@ -73,6 +73,7 @@ DEFINE_ENUM_FLAG_OPERATORS(PATHCCH_OPTIONS)
 // (0x7FFF + 1 for NULL terminator)
 #define PATHCCH_MAX_CCH             0x8000
 
+_Win32_SupportedOS_Windows8_
 WINPATHCCHAPI
 BOOL
 APIENTRY
@@ -132,6 +133,7 @@ PathCchRemoveBackslash(
     _In_ size_t cchPath
     );
 
+_Win32_SupportedOS_Windows8_
 WINPATHCCHAPI
 HRESULT
 APIENTRY
@@ -159,6 +161,7 @@ PathCchRemoveFileSpec(
     _In_ size_t cchPath
     );
 
+_Win32_SupportedOS_Windows8_
 WINPATHCCHAPI
 HRESULT
 APIENTRY
@@ -209,6 +212,7 @@ PathCchCanonicalizeEx(
     _In_ _Win32_AssociatedEnum_(PATHCCH_OPTIONS) ULONG dwFlags
     );
 
+_Win32_SupportedOS_Windows8_
 WINPATHCCHAPI
 HRESULT
 APIENTRY
@@ -231,6 +235,7 @@ PathCchCombineEx(
     _In_ _Win32_AssociatedEnum_(PATHCCH_OPTIONS) ULONG dwFlags
     );
 
+_Win32_SupportedOS_Windows8_
 WINPATHCCHAPI
 HRESULT
 APIENTRY
@@ -253,6 +258,7 @@ PathCchAppendEx(
     _In_ _Win32_AssociatedEnum_(PATHCCH_OPTIONS) ULONG dwFlags
     );
 
+_Win32_SupportedOS_Windows8_
 WINPATHCCHAPI
 HRESULT
 APIENTRY

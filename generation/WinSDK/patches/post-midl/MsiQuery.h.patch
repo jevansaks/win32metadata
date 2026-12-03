@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h
+index 1d918099..be21f687 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  /*****************************************************************************\
  *                                                                             *
  * MsiQuery.h - Interface to running installer for custom actions and tools    *
-@@ -183,6 +184,7 @@
+@@ -183,6 +184,7 @@ typedef enum tagMSITRANSFORM_VALIDATE
  #ifdef __cplusplus
  extern "C" {
  #endif
@@ -15,7 +16,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // --------------------------------------------------------------------------
  // Installer database access functions
-@@ -196,6 +198,7 @@
+@@ -196,6 +198,7 @@ extern "C" {
  UINT WINAPI MsiDatabaseOpenViewA(MSIHANDLE hDatabase,
  	LPCSTR     szQuery,            // SQL query to be prepared
  	MSIHANDLE*  phView);            // returned view if TRUE
@@ -23,7 +24,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiDatabaseOpenViewW(MSIHANDLE hDatabase,
  	LPCWSTR     szQuery,            // SQL query to be prepared
  	MSIHANDLE*  phView);            // returned view if TRUE
-@@ -204,6 +207,7 @@
+@@ -204,6 +207,7 @@ UINT WINAPI MsiDatabaseOpenViewW(MSIHANDLE hDatabase,
  #else
  #define MsiDatabaseOpenView  MsiDatabaseOpenViewA
  #endif // !UNICODE
@@ -31,7 +32,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Returns the MSIDBERROR enum and name of the column corresponding to the error
  // Similar to a GetLastError function, but for the view. NOT the same as MsiGetLastErrorRecord
-@@ -212,6 +216,7 @@
+@@ -212,6 +216,7 @@ UINT WINAPI MsiDatabaseOpenViewW(MSIHANDLE hDatabase,
  MSIDBERROR WINAPI MsiViewGetErrorA(MSIHANDLE hView,
  	_Out_writes_opt_(*pcchBuf)  LPSTR szColumnNameBuffer,   // buffer to hold column name 
  	_Inout_opt_                 LPDWORD pcchBuf);             // size of buffer
@@ -39,7 +40,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  MSIDBERROR WINAPI MsiViewGetErrorW(MSIHANDLE hView,
  	_Out_writes_opt_(*pcchBuf)  LPWSTR szColumnNameBuffer,   // buffer to hold column name 
  	_Inout_opt_                 LPDWORD pcchBuf);             // size of buffer
-@@ -220,6 +225,7 @@
+@@ -220,6 +225,7 @@ MSIDBERROR WINAPI MsiViewGetErrorW(MSIHANDLE hView,
  #else
  #define MsiViewGetError  MsiViewGetErrorA
  #endif // !UNICODE
@@ -47,7 +48,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Exectute the view query, supplying parameters as required
  // Returns ERROR_SUCCESS, ERROR_INVALID_HANDLE, ERROR_INVALID_HANDLE_STATE, ERROR_GEN_FAILURE
-@@ -227,6 +233,7 @@
+@@ -227,6 +233,7 @@ MSIDBERROR WINAPI MsiViewGetErrorW(MSIHANDLE hView,
  
  UINT WINAPI MsiViewExecute(MSIHANDLE hView,
  	MSIHANDLE hRecord);             // optional parameter record, or 0 if none
@@ -55,7 +56,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Fetch the next sequential record from the view
  // Result is ERROR_SUCCESS if a row is found, and its handle is returned
-@@ -235,6 +242,7 @@
+@@ -235,6 +242,7 @@ UINT WINAPI MsiViewExecute(MSIHANDLE hView,
  
  UINT WINAPI MsiViewFetch(MSIHANDLE hView,
  	MSIHANDLE  *phRecord);          // returned data record if fetch succeeds
@@ -63,7 +64,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Modify a database record, parameters must match types in query columns
  // Returns ERROR_SUCCESS, ERROR_INVALID_HANDLE, ERROR_INVALID_HANDLE_STATE, ERROR_GEN_FAILURE, ERROR_ACCESS_DENIED
-@@ -243,6 +251,7 @@
+@@ -243,6 +251,7 @@ UINT WINAPI MsiViewFetch(MSIHANDLE hView,
  UINT WINAPI MsiViewModify(MSIHANDLE hView,
  	MSIMODIFY eModifyMode,         // modify action to perform
  	MSIHANDLE hRecord);            // record obtained from fetch, or new record
@@ -71,7 +72,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Return the column names or specifications for the current view
  // Returns ERROR_SUCCESS, ERROR_INVALID_HANDLE, ERROR_INVALID_PARAMETER, or ERROR_INVALID_HANDLE_STATE
-@@ -250,12 +259,14 @@
+@@ -250,12 +259,14 @@ UINT WINAPI MsiViewModify(MSIHANDLE hView,
  UINT WINAPI MsiViewGetColumnInfo(MSIHANDLE hView,
  	MSICOLINFO eColumnInfo,        // retrieve columns names or definitions
  	MSIHANDLE *phRecord);          // returned data record containing all names or definitions
@@ -86,7 +87,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Return a record containing the names of all primary key columns for a given table
  // Returns an MSIHANDLE for a record containing the name of each column.
-@@ -266,6 +277,7 @@
+@@ -266,6 +277,7 @@ UINT WINAPI MsiViewClose(MSIHANDLE hView);
  UINT WINAPI MsiDatabaseGetPrimaryKeysA(MSIHANDLE hDatabase,
  	LPCSTR    szTableName,       // the name of a specific table <case-sensitive>
  	MSIHANDLE  *phRecord);         // returned record if ERROR_SUCCESS
@@ -94,7 +95,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiDatabaseGetPrimaryKeysW(MSIHANDLE hDatabase,
  	LPCWSTR    szTableName,       // the name of a specific table <case-sensitive>
  	MSIHANDLE  *phRecord);         // returned record if ERROR_SUCCESS
-@@ -274,12 +286,14 @@
+@@ -274,12 +286,14 @@ UINT WINAPI MsiDatabaseGetPrimaryKeysW(MSIHANDLE hDatabase,
  #else
  #define MsiDatabaseGetPrimaryKeys  MsiDatabaseGetPrimaryKeysA
  #endif // !UNICODE
@@ -109,7 +110,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  MSICONDITION WINAPI MsiDatabaseIsTablePersistentW(MSIHANDLE hDatabase,
  	LPCWSTR szTableName);         // the name of a specific table
  #ifdef UNICODE
-@@ -287,6 +301,7 @@
+@@ -287,6 +301,7 @@ MSICONDITION WINAPI MsiDatabaseIsTablePersistentW(MSIHANDLE hDatabase,
  #else
  #define MsiDatabaseIsTablePersistent  MsiDatabaseIsTablePersistentA
  #endif // !UNICODE
@@ -117,7 +118,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // --------------------------------------------------------------------------
  // Summary information stream management functions
-@@ -304,6 +319,7 @@
+@@ -304,6 +319,7 @@ UINT WINAPI MsiGetSummaryInformationA(MSIHANDLE hDatabase, // 0 if not open
  	LPCSTR  szDatabasePath,  // path to database, 0 if database handle supplied
  	UINT     uiUpdateCount,    // maximium number of updated values, 0 to open read-only
  	MSIHANDLE *phSummaryInfo); // returned handle to summary information data
@@ -125,7 +126,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiGetSummaryInformationW(MSIHANDLE hDatabase, // 0 if not open
  	LPCWSTR  szDatabasePath,  // path to database, 0 if database handle supplied
  	UINT     uiUpdateCount,    // maximium number of updated values, 0 to open read-only
-@@ -313,11 +329,13 @@
+@@ -313,11 +329,13 @@ UINT WINAPI MsiGetSummaryInformationW(MSIHANDLE hDatabase, // 0 if not open
  #else
  #define MsiGetSummaryInformation  MsiGetSummaryInformationA
  #endif // !UNICODE
@@ -139,7 +140,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Set a single summary information property
  // Returns ERROR_SUCCESS, ERROR_INVALID_HANDLE, ERROR_UNKNOWN_PROPERTY
-@@ -328,6 +346,7 @@
+@@ -328,6 +346,7 @@ UINT WINAPI MsiSummaryInfoSetPropertyA(MSIHANDLE hSummaryInfo,
  	INT      iValue,         // integer value, used only if integer property
  	FILETIME *pftValue,      // pointer to filetime value, used only if datetime property
  	LPCSTR szValue);       // text value, used only if string property
@@ -147,7 +148,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiSummaryInfoSetPropertyW(MSIHANDLE hSummaryInfo,
  	UINT     uiProperty,     // property ID, one of allowed values for summary information
  	UINT     uiDataType,     // VT_I4, VT_LPSTR, VT_FILETIME, or VT_EMPTY
-@@ -339,6 +358,7 @@
+@@ -339,6 +358,7 @@ UINT WINAPI MsiSummaryInfoSetPropertyW(MSIHANDLE hSummaryInfo,
  #else
  #define MsiSummaryInfoSetProperty  MsiSummaryInfoSetPropertyA
  #endif // !UNICODE
@@ -155,7 +156,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Get a single property from the summary information
  // Returns ERROR_SUCCESS, ERROR_INVALID_HANDLE, ERROR_UNKNOWN_PROPERTY
-@@ -350,6 +370,7 @@
+@@ -350,6 +370,7 @@ UINT WINAPI MsiSummaryInfoGetPropertyA(MSIHANDLE hSummaryInfo,
  	_Out_opt_                        FILETIME  *pftValue,      // returned datetime property data
  	_Out_writes_opt_(*pcchValueBuf)  LPSTR   szValueBuf,     // buffer to return string property data
  	_Inout_opt_                      LPDWORD   pcchValueBuf);  // in/out buffer character count
@@ -163,7 +164,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiSummaryInfoGetPropertyW(MSIHANDLE hSummaryInfo,
  	UINT     uiProperty,     // property ID, one of allowed values for summary information
  	_Out_ PUINT     puiDataType,   // returned type: VT_I4, VT_LPSTR, VT_FILETIME, VT_EMPTY
-@@ -362,10 +383,12 @@
+@@ -362,10 +383,12 @@ UINT WINAPI MsiSummaryInfoGetPropertyW(MSIHANDLE hSummaryInfo,
  #else
  #define MsiSummaryInfoGetProperty  MsiSummaryInfoGetPropertyA
  #endif // !UNICODE
@@ -176,7 +177,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // --------------------------------------------------------------------------
  // Installer database management functions - not used by custom actions
-@@ -379,6 +402,7 @@
+@@ -379,6 +402,7 @@ UINT WINAPI MsiOpenDatabaseA(
  	LPCSTR      szDatabasePath,  // path to database, 0 to create temporary database
  	LPCSTR      szPersist,       // output database path or one of predefined values
  	MSIHANDLE*   phDatabase);     // location to return database handle
@@ -184,7 +185,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiOpenDatabaseW(
  	LPCWSTR      szDatabasePath,  // path to database, 0 to create temporary database
  	LPCWSTR      szPersist,       // output database path or one of predefined values
-@@ -388,6 +412,7 @@
+@@ -388,6 +412,7 @@ UINT WINAPI MsiOpenDatabaseW(
  #else
  #define MsiOpenDatabase  MsiOpenDatabaseA
  #endif // !UNICODE
@@ -192,7 +193,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Import an MSI text archive table into an open database
  // Execution of this function sets the error record, accessible via MsiGetLastErrorRecord
-@@ -395,6 +420,7 @@
+@@ -395,6 +420,7 @@ UINT WINAPI MsiOpenDatabaseW(
  UINT WINAPI MsiDatabaseImportA(MSIHANDLE hDatabase,
  	LPCSTR   szFolderPath,     // folder containing archive files
  	LPCSTR   szFileName);      // table archive file to be imported
@@ -200,7 +201,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiDatabaseImportW(MSIHANDLE hDatabase,
  	LPCWSTR   szFolderPath,     // folder containing archive files
  	LPCWSTR   szFileName);      // table archive file to be imported
-@@ -403,6 +429,7 @@
+@@ -403,6 +429,7 @@ UINT WINAPI MsiDatabaseImportW(MSIHANDLE hDatabase,
  #else
  #define MsiDatabaseImport  MsiDatabaseImportA
  #endif // !UNICODE
@@ -208,7 +209,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Export an MSI table from an open database to a text archive file
  // Execution of this function sets the error record, accessible via MsiGetLastErrorRecord
-@@ -411,6 +438,7 @@
+@@ -411,6 +438,7 @@ UINT WINAPI MsiDatabaseExportA(MSIHANDLE hDatabase,
  	LPCSTR   szTableName,      // name of table in database <case-sensitive>
  	LPCSTR   szFolderPath,     // folder containing archive files
  	LPCSTR   szFileName);      // name of exported table archive file
@@ -216,7 +217,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiDatabaseExportW(MSIHANDLE hDatabase,
  	LPCWSTR   szTableName,      // name of table in database <case-sensitive>
  	LPCWSTR   szFolderPath,     // folder containing archive files
-@@ -420,6 +448,7 @@
+@@ -420,6 +448,7 @@ UINT WINAPI MsiDatabaseExportW(MSIHANDLE hDatabase,
  #else
  #define MsiDatabaseExport  MsiDatabaseExportA
  #endif // !UNICODE
@@ -224,7 +225,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Merge two database together, allowing duplicate rows
  // Execution of this function sets the error record, accessible via MsiGetLastErrorRecord
-@@ -427,6 +456,7 @@
+@@ -427,6 +456,7 @@ UINT WINAPI MsiDatabaseExportW(MSIHANDLE hDatabase,
  UINT WINAPI MsiDatabaseMergeA(MSIHANDLE hDatabase,
  	MSIHANDLE hDatabaseMerge,    // database to be merged into hDatabase
  	LPCSTR   szTableName);      // name of non-persistent table to receive errors
@@ -232,7 +233,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiDatabaseMergeW(MSIHANDLE hDatabase,
  	MSIHANDLE hDatabaseMerge,    // database to be merged into hDatabase
  	LPCWSTR   szTableName);      // name of non-persistent table to receive errors
-@@ -435,6 +465,7 @@
+@@ -435,6 +465,7 @@ UINT WINAPI MsiDatabaseMergeW(MSIHANDLE hDatabase,
  #else
  #define MsiDatabaseMerge  MsiDatabaseMergeA
  #endif // !UNICODE
@@ -240,7 +241,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Generate a transform file of differences between two databases
  // Execution of this function sets the error record, accessible via MsiGetLastErrorRecord
-@@ -454,6 +485,7 @@
+@@ -444,6 +475,7 @@ UINT WINAPI MsiDatabaseGenerateTransformA(MSIHANDLE hDatabase,
+ 	LPCSTR   szTransformFile,   // name of generated transform file
+ 	int       iReserved1,         // reserved argument, not used
+ 	int       iReserved2);        // reserved argument, not used
++_Win32_SupportedOS_Windows8_
+ UINT WINAPI MsiDatabaseGenerateTransformW(MSIHANDLE hDatabase,
+ 	MSIHANDLE hDatabaseReference, // base database to reference changes
+ 	LPCWSTR   szTransformFile,   // name of generated transform file
+@@ -454,6 +486,7 @@ UINT WINAPI MsiDatabaseGenerateTransformW(MSIHANDLE hDatabase,
  #else
  #define MsiDatabaseGenerateTransform  MsiDatabaseGenerateTransformA
  #endif // !UNICODE
@@ -248,7 +257,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Apply a transform file containing database difference
  // Execution of this function sets the error record, accessible via MsiGetLastErrorRecord
-@@ -461,6 +493,7 @@
+@@ -461,6 +494,7 @@ UINT WINAPI MsiDatabaseGenerateTransformW(MSIHANDLE hDatabase,
  UINT WINAPI MsiDatabaseApplyTransformA(MSIHANDLE hDatabase,
  	LPCSTR   szTransformFile,    // name of transform file
  	int       iErrorConditions);   // errors to suppress, bits from MSITRANSFORM_ERROR
@@ -256,7 +265,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiDatabaseApplyTransformW(MSIHANDLE hDatabase,
  	LPCWSTR   szTransformFile,    // name of transform file
  	int       iErrorConditions);   // errors to suppress, bits from MSITRANSFORM_ERROR
-@@ -469,6 +502,7 @@
+@@ -469,6 +503,7 @@ UINT WINAPI MsiDatabaseApplyTransformW(MSIHANDLE hDatabase,
  #else
  #define MsiDatabaseApplyTransform  MsiDatabaseApplyTransformA
  #endif // !UNICODE
@@ -264,7 +273,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Create summary information of existing transform to include validation and error conditions
  // Execution of this function sets the error record, accessible via MsiGetLastErrorRecord
-@@ -478,6 +512,7 @@
+@@ -478,6 +513,7 @@ UINT WINAPI MsiCreateTransformSummaryInfoA(MSIHANDLE hDatabase,
  	LPCSTR   szTransformFile,    // name of generated transform file
  	int       iErrorConditions,    // errors to suppress when applied, from MSITRANSFORM_ERROR
  	int       iValidation);        // properties validated when applied, MSITRANSFORM_VALIDATE
@@ -272,7 +281,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiCreateTransformSummaryInfoW(MSIHANDLE hDatabase,
  	MSIHANDLE hDatabaseReference, // base database to reference changes
  	LPCWSTR   szTransformFile,    // name of generated transform file
-@@ -488,15 +523,18 @@
+@@ -488,15 +524,18 @@ UINT WINAPI MsiCreateTransformSummaryInfoW(MSIHANDLE hDatabase,
  #else
  #define MsiCreateTransformSummaryInfo  MsiCreateTransformSummaryInfoA
  #endif // !UNICODE
@@ -291,7 +300,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // --------------------------------------------------------------------------
  // Record object functions
-@@ -509,6 +547,7 @@
+@@ -509,6 +548,7 @@ MSIDBSTATE WINAPI MsiGetDatabaseState(MSIHANDLE hDatabase);
  
  MSIHANDLE WINAPI MsiCreateRecord(
  	UINT cParams);                   // the number of data fields
@@ -299,7 +308,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Report whether a record field is NULL
  // Returns TRUE if the field is null or does not exist
-@@ -516,6 +555,7 @@
+@@ -516,6 +556,7 @@ MSIHANDLE WINAPI MsiCreateRecord(
  
  BOOL WINAPI MsiRecordIsNull(MSIHANDLE hRecord,
  	UINT iField);
@@ -307,7 +316,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Return the length of a record field
  // Returns 0 if field is NULL or non-existent
-@@ -525,6 +565,7 @@
+@@ -525,6 +566,7 @@ BOOL WINAPI MsiRecordIsNull(MSIHANDLE hRecord,
  
  UINT WINAPI MsiRecordDataSize(MSIHANDLE hRecord,
  	UINT iField);
@@ -315,7 +324,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Set a record field to an integer value
  // Returns ERROR_SUCCESS, ERROR_INVALID_HANDLE, ERROR_INVALID_FIELD
-@@ -532,6 +573,7 @@
+@@ -532,6 +574,7 @@ UINT WINAPI MsiRecordDataSize(MSIHANDLE hRecord,
  UINT WINAPI MsiRecordSetInteger(MSIHANDLE hRecord,
  	UINT iField,
  	int iValue);
@@ -323,7 +332,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Copy a string into the designated field
  // A null string pointer and an empty string both set the field to null
-@@ -540,6 +582,7 @@
+@@ -540,6 +583,7 @@ UINT WINAPI MsiRecordSetInteger(MSIHANDLE hRecord,
  UINT WINAPI MsiRecordSetStringA(MSIHANDLE hRecord,
  	UINT iField,
  	LPCSTR      szValue);
@@ -331,7 +340,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiRecordSetStringW(MSIHANDLE hRecord,
  	UINT iField,
  	LPCWSTR      szValue);
-@@ -548,6 +591,7 @@
+@@ -548,6 +592,7 @@ UINT WINAPI MsiRecordSetStringW(MSIHANDLE hRecord,
  #else
  #define MsiRecordSetString  MsiRecordSetStringA
  #endif // !UNICODE
@@ -339,7 +348,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Return the integer value from a record field
  // Returns the value MSI_NULL_INTEGER if the field is null
-@@ -555,6 +599,7 @@
+@@ -555,6 +600,7 @@ UINT WINAPI MsiRecordSetStringW(MSIHANDLE hRecord,
  
  int WINAPI MsiRecordGetInteger(MSIHANDLE hRecord,
  	UINT iField);
@@ -347,7 +356,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Return the string value of a record field
  // Integer fields will be converted to a string
-@@ -567,6 +612,7 @@
+@@ -567,6 +613,7 @@ UINT WINAPI MsiRecordGetStringA(MSIHANDLE hRecord,
  	                                UINT iField,
  	_Out_writes_opt_(*pcchValueBuf) LPSTR  szValueBuf,      // buffer for returned value
  	_Inout_opt_                     LPDWORD  pcchValueBuf);   // in/out buffer character count
@@ -355,7 +364,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiRecordGetStringW(MSIHANDLE hRecord,
  	                                UINT iField,
  	_Out_writes_opt_(*pcchValueBuf) LPWSTR  szValueBuf,      // buffer for returned value
-@@ -576,11 +622,13 @@
+@@ -576,11 +623,13 @@ UINT WINAPI MsiRecordGetStringW(MSIHANDLE hRecord,
  #else
  #define MsiRecordGetString  MsiRecordGetStringA
  #endif // !UNICODE
@@ -369,7 +378,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Set a record stream field from a file
  // The contents of the specified file will be read into a stream object
-@@ -590,6 +638,7 @@
+@@ -590,6 +639,7 @@ UINT WINAPI MsiRecordGetFieldCount(MSIHANDLE hRecord);
  UINT WINAPI MsiRecordSetStreamA(MSIHANDLE hRecord,
  	UINT iField,
  	LPCSTR      szFilePath);   // path to file containing stream data
@@ -377,7 +386,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiRecordSetStreamW(MSIHANDLE hRecord,
  	UINT iField,
  	LPCWSTR      szFilePath);   // path to file containing stream data
-@@ -598,6 +647,7 @@
+@@ -598,6 +648,7 @@ UINT WINAPI MsiRecordSetStreamW(MSIHANDLE hRecord,
  #else
  #define MsiRecordSetStream  MsiRecordSetStreamA
  #endif // !UNICODE
@@ -385,7 +394,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Read bytes from a record stream field into a buffer
  // Must set the in/out argument to the requested byte count to read
-@@ -608,10 +658,12 @@
+@@ -608,10 +659,12 @@ UINT WINAPI MsiRecordReadStream(MSIHANDLE hRecord,
  	                               UINT iField,
  	_Out_writes_bytes_opt_(*pcbDataBuf)  char    *szDataBuf,   // buffer to receive bytes from stream
  	_Inout_                        LPDWORD pcbDataBuf);  // in/out buffer byte count
@@ -398,7 +407,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // --------------------------------------------------------------------------
  // Functions to access a running installation, called from custom actions
-@@ -621,6 +673,7 @@
+@@ -621,6 +674,7 @@ UINT WINAPI MsiRecordClearData(MSIHANDLE hRecord);
  // Return a handle to the database currently in use by this installer instance
  
  MSIHANDLE WINAPI MsiGetActiveDatabase(MSIHANDLE hInstall); // returns handle to database, 0 if none active
@@ -406,7 +415,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Set the value for an installer property
  // If the property is not defined, it will be created
-@@ -630,6 +683,7 @@
+@@ -630,6 +684,7 @@ MSIHANDLE WINAPI MsiGetActiveDatabase(MSIHANDLE hInstall); // returns handle to
  UINT WINAPI MsiSetPropertyA(MSIHANDLE hInstall,
  	LPCSTR   szName,       // property identifier, case-sensitive
  	LPCSTR   szValue);     // property value, null to undefine property
@@ -414,7 +423,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiSetPropertyW(MSIHANDLE hInstall,
  	LPCWSTR   szName,       // property identifier, case-sensitive
  	LPCWSTR   szValue);     // property value, null to undefine property
-@@ -638,6 +692,7 @@
+@@ -638,6 +693,7 @@ UINT WINAPI MsiSetPropertyW(MSIHANDLE hInstall,
  #else
  #define MsiSetProperty  MsiSetPropertyA
  #endif // !UNICODE
@@ -422,7 +431,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Get the value for an installer property
  // If the property is not defined, it is equivalent to a 0-length value, not error
-@@ -647,6 +702,7 @@
+@@ -647,6 +703,7 @@ UINT  WINAPI MsiGetPropertyA(MSIHANDLE hInstall,
  	                                 LPCSTR szName,           // property identifier, case-sensitive
  	_Out_writes_opt_(*pcchValueBuf)  LPSTR  szValueBuf,       // buffer for returned property value
  	_Inout_opt_                      LPDWORD  pcchValueBuf);    // in/out buffer character count
@@ -430,7 +439,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT  WINAPI MsiGetPropertyW(MSIHANDLE hInstall,
  	                                 LPCWSTR szName,           // property identifier, case-sensitive
  	_Out_writes_opt_(*pcchValueBuf)  LPWSTR  szValueBuf,       // buffer for returned property value
-@@ -656,17 +712,20 @@
+@@ -656,17 +713,20 @@ UINT  WINAPI MsiGetPropertyW(MSIHANDLE hInstall,
  #else
  #define MsiGetProperty  MsiGetPropertyA
  #endif // !UNICODE
@@ -451,7 +460,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Set an internal install session boolean mode - Note: most modes are read-only
  // Returns ERROR_SUCCESS if the mode can be set to the desired state
-@@ -676,6 +735,7 @@
+@@ -676,6 +736,7 @@ BOOL WINAPI MsiGetMode(MSIHANDLE hInstall,
  UINT WINAPI MsiSetMode(MSIHANDLE hInstall,
  	MSIRUNMODE eRunMode,    // particular mode for which state is to be set
  	BOOL fState);           // new state for bit flag
@@ -459,7 +468,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Format record data using a format string containing field markers and/or properties
  // Record field 0 must contain the format string
-@@ -685,6 +745,7 @@
+@@ -685,6 +746,7 @@ UINT WINAPI MsiFormatRecordA(MSIHANDLE hInstall, // non-zero for property expans
  	                                  MSIHANDLE hRecord,         // handle to record, field 0 contains format string
  	_Out_writes_opt_(*pcchResultBuf)  LPSTR    szResultBuf,    // buffer to return formatted string
  	_Inout_opt_                       LPDWORD    pcchResultBuf); // in/out buffer character count
@@ -467,7 +476,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiFormatRecordW(MSIHANDLE hInstall, // non-zero for property expansion
  	                                  MSIHANDLE hRecord,         // handle to record, field 0 contains format string
  	_Out_writes_opt_(*pcchResultBuf)  LPWSTR    szResultBuf,    // buffer to return formatted string
-@@ -694,6 +755,7 @@
+@@ -694,6 +756,7 @@ UINT WINAPI MsiFormatRecordW(MSIHANDLE hInstall, // non-zero for property expans
  #else
  #define MsiFormatRecord  MsiFormatRecordA
  #endif // !UNICODE
@@ -475,7 +484,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Execute another action, either built-in, custom, or UI wizard
  // Returns ERROR_FUNCTION_NOT_CALLED if action not found
-@@ -708,6 +770,7 @@
+@@ -708,6 +771,7 @@ UINT WINAPI MsiFormatRecordW(MSIHANDLE hInstall, // non-zero for property expans
  
  UINT WINAPI MsiDoActionA(MSIHANDLE hInstall,
  	LPCSTR szAction);     // name of action to call, case-sensitive
@@ -483,7 +492,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiDoActionW(MSIHANDLE hInstall,
  	LPCWSTR szAction);     // name of action to call, case-sensitive
  #ifdef UNICODE
-@@ -715,6 +778,7 @@
+@@ -715,6 +779,7 @@ UINT WINAPI MsiDoActionW(MSIHANDLE hInstall,
  #else
  #define MsiDoAction  MsiDoActionA
  #endif // !UNICODE
@@ -491,7 +500,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Execute another action sequence, as descibed in the specified table
  // Returns the same error codes as MsiDoAction
-@@ -722,6 +786,7 @@
+@@ -722,6 +787,7 @@ UINT WINAPI MsiDoActionW(MSIHANDLE hInstall,
  UINT WINAPI MsiSequenceA(MSIHANDLE hInstall,
  	LPCSTR szTable,       // name of table containing action sequence
  	INT iSequenceMode);     // for future use, must be 0 in MSI 1.0
@@ -499,7 +508,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiSequenceW(MSIHANDLE hInstall,
  	LPCWSTR szTable,       // name of table containing action sequence
  	INT iSequenceMode);     // for future use, must be 0 in MSI 1.0
-@@ -730,6 +795,7 @@
+@@ -730,6 +796,7 @@ UINT WINAPI MsiSequenceW(MSIHANDLE hInstall,
  #else
  #define MsiSequence  MsiSequenceA
  #endif // !UNICODE
@@ -507,7 +516,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Send an error record to the installer for processing.
  // If field 0 (template) is not set, field 1 must be set to the error code,
-@@ -742,11 +808,13 @@
+@@ -742,11 +809,13 @@ UINT WINAPI MsiSequenceW(MSIHANDLE hInstall,
  int WINAPI MsiProcessMessage(MSIHANDLE hInstall,
  	INSTALLMESSAGE eMessageType, // type of message
  	MSIHANDLE hRecord);          // record containing message format and data
@@ -521,7 +530,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  MSICONDITION WINAPI MsiEvaluateConditionW(MSIHANDLE hInstall,
  	LPCWSTR  szCondition);
  #ifdef UNICODE
-@@ -754,6 +822,7 @@
+@@ -754,6 +823,7 @@ MSICONDITION WINAPI MsiEvaluateConditionW(MSIHANDLE hInstall,
  #else
  #define MsiEvaluateCondition  MsiEvaluateConditionA
  #endif // !UNICODE
@@ -529,7 +538,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Get the installed state and requested action state of a feature
  // Execution of this function sets the error record, accessible via MsiGetLastErrorRecord
-@@ -762,6 +831,7 @@
+@@ -762,6 +832,7 @@ UINT WINAPI MsiGetFeatureStateA(MSIHANDLE hInstall,
  	LPCSTR     szFeature,     // feature name within product
  	INSTALLSTATE *piInstalled,  // returned current install state
  	INSTALLSTATE *piAction);    // action taken during install session
@@ -537,7 +546,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiGetFeatureStateW(MSIHANDLE hInstall,
  	LPCWSTR     szFeature,     // feature name within product
  	INSTALLSTATE *piInstalled,  // returned current install state
-@@ -771,6 +841,7 @@
+@@ -771,6 +842,7 @@ UINT WINAPI MsiGetFeatureStateW(MSIHANDLE hInstall,
  #else
  #define MsiGetFeatureState  MsiGetFeatureStateA
  #endif // !UNICODE
@@ -545,7 +554,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Request a feature to be set to a specified state
  // Execution of this function sets the error record, accessible via MsiGetLastErrorRecord
-@@ -778,6 +849,7 @@
+@@ -778,6 +850,7 @@ UINT WINAPI MsiGetFeatureStateW(MSIHANDLE hInstall,
  UINT WINAPI MsiSetFeatureStateA(MSIHANDLE hInstall,
  	LPCSTR     szFeature,     // feature name within product
  	INSTALLSTATE iState);       // requested state for feature
@@ -553,7 +562,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiSetFeatureStateW(MSIHANDLE hInstall,
  	LPCWSTR     szFeature,     // feature name within product
  	INSTALLSTATE iState);       // requested state for feature
-@@ -788,6 +860,7 @@
+@@ -788,6 +861,7 @@ UINT WINAPI MsiSetFeatureStateW(MSIHANDLE hInstall,
  #endif // !UNICODE
  
  #if (_WIN32_MSI >=  110)
@@ -561,7 +570,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Set the attribute bits of a specified feature at runtime.
  // Execution of this function sets the error record, accessible via MsiGetLastErrorRecord
-@@ -795,6 +868,7 @@
+@@ -795,6 +869,7 @@ UINT WINAPI MsiSetFeatureStateW(MSIHANDLE hInstall,
  UINT WINAPI MsiSetFeatureAttributesA(MSIHANDLE hInstall,
  	LPCSTR     szFeature,     // feature name within product
  	DWORD dwAttributes);        // attributes bits to set for this feature
@@ -569,7 +578,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiSetFeatureAttributesW(MSIHANDLE hInstall,
  	LPCWSTR     szFeature,     // feature name within product
  	DWORD dwAttributes);        // attributes bits to set for this feature
-@@ -805,6 +879,7 @@
+@@ -805,6 +880,7 @@ UINT WINAPI MsiSetFeatureAttributesW(MSIHANDLE hInstall,
  #endif // !UNICODE
  
  #endif //(_WIN32_MSI >=  110)
@@ -577,7 +586,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Get the installed state and requested action state of a component
  // Execution of this function sets the error record, accessible via MsiGetLastErrorRecord
-@@ -813,6 +888,7 @@
+@@ -813,6 +889,7 @@ UINT WINAPI MsiGetComponentStateA(MSIHANDLE hInstall,
  	LPCSTR     szComponent,   // component name within product
  	INSTALLSTATE *piInstalled,  // returned current install state
  	INSTALLSTATE *piAction);    // action taken during install session
@@ -585,7 +594,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiGetComponentStateW(MSIHANDLE hInstall,
  	LPCWSTR     szComponent,   // component name within product
  	INSTALLSTATE *piInstalled,  // returned current install state
-@@ -822,6 +898,7 @@
+@@ -822,6 +899,7 @@ UINT WINAPI MsiGetComponentStateW(MSIHANDLE hInstall,
  #else
  #define MsiGetComponentState  MsiGetComponentStateA
  #endif // !UNICODE
@@ -593,7 +602,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Request a component to be set to a specified state
  // Execution of this function sets the error record, accessible via MsiGetLastErrorRecord
-@@ -829,6 +906,7 @@
+@@ -829,6 +907,7 @@ UINT WINAPI MsiGetComponentStateW(MSIHANDLE hInstall,
  UINT WINAPI MsiSetComponentStateA(MSIHANDLE hInstall,
  	LPCSTR     szComponent,   // component name within product
  	INSTALLSTATE iState);       // requested state for component
@@ -601,7 +610,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiSetComponentStateW(MSIHANDLE hInstall,
  	LPCWSTR     szComponent,   // component name within product
  	INSTALLSTATE iState);       // requested state for component
-@@ -837,6 +915,7 @@
+@@ -837,6 +916,7 @@ UINT WINAPI MsiSetComponentStateW(MSIHANDLE hInstall,
  #else
  #define MsiSetComponentState  MsiSetComponentStateA
  #endif // !UNICODE
@@ -609,7 +618,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Return the disk cost for a feature and related features
  // Can specify either current feature state or proposed state
-@@ -850,6 +929,7 @@
+@@ -850,6 +930,7 @@ UINT  WINAPI MsiGetFeatureCostA(MSIHANDLE hInstall,
  	MSICOSTTREE  iCostTree,     // portion of tree to cost
  	INSTALLSTATE iState,        // requested state, or INSTALLSTATE_UNKNOWN
  	LPINT         piCost);      // returned cost, in units of 512 bytes
@@ -617,7 +626,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT  WINAPI MsiGetFeatureCostW(MSIHANDLE hInstall,
  	LPCWSTR      szFeature,      // name of feature
  	MSICOSTTREE  iCostTree,     // portion of tree to cost
-@@ -862,6 +942,7 @@
+@@ -862,6 +943,7 @@ UINT  WINAPI MsiGetFeatureCostW(MSIHANDLE hInstall,
  #endif // !UNICODE
  
  #if (_WIN32_MSI >= 150)
@@ -625,7 +634,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Enumerates the costs and temporary costs per drives for
  // szComponent. If szComponent is set to NULL, it enumerates
-@@ -883,6 +964,7 @@
+@@ -883,6 +965,7 @@ UINT WINAPI MsiEnumComponentCostsA(MSIHANDLE hInstall,
  	_Inout_                      LPDWORD       pcchDriveBuf,   // in/out buffer character count
  	_Out_                        LPINT         piCost,         // returned cost, in units of 512 bytes
  	_Out_                        LPINT         piTempCost);    // returned temporary cost, in units of 512 bytes
@@ -633,7 +642,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiEnumComponentCostsW(MSIHANDLE hInstall,
  	LPCWSTR      szComponent,     // name of component
  	DWORD        dwIndex,         // 0-based index into the list of drives
-@@ -898,6 +980,7 @@
+@@ -898,6 +981,7 @@ UINT WINAPI MsiEnumComponentCostsW(MSIHANDLE hInstall,
  #endif // !UNICODE
  
  #endif // (_WIN32_MSI >= 150)
@@ -641,7 +650,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Set the install level for a full product installation (not a feature request)
  // Setting the value to 0 initialized components and features to the default level
-@@ -905,6 +988,7 @@
+@@ -905,6 +989,7 @@ UINT WINAPI MsiEnumComponentCostsW(MSIHANDLE hInstall,
  
  UINT  WINAPI MsiSetInstallLevel(MSIHANDLE hInstall,
  	int iInstallLevel);
@@ -649,7 +658,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Get the valid install states for a feature, represented by bit flags
  // For each valid install state, a bit is set of value: (1 << INSTALLSTATE)
-@@ -913,6 +997,7 @@
+@@ -913,6 +998,7 @@ UINT  WINAPI MsiSetInstallLevel(MSIHANDLE hInstall,
  UINT  WINAPI MsiGetFeatureValidStatesA(MSIHANDLE hInstall,
  	LPCSTR szFeature,
  	LPDWORD  lpInstallStates);
@@ -657,7 +666,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT  WINAPI MsiGetFeatureValidStatesW(MSIHANDLE hInstall,
  	LPCWSTR szFeature,
  	LPDWORD  lpInstallStates);
-@@ -921,6 +1006,7 @@
+@@ -921,6 +1007,7 @@ UINT  WINAPI MsiGetFeatureValidStatesW(MSIHANDLE hInstall,
  #else
  #define MsiGetFeatureValidStates  MsiGetFeatureValidStatesA
  #endif // !UNICODE
@@ -665,7 +674,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Return the full source path for a folder in the Directory table
  // Execution of this function sets the error record, accessible via MsiGetLastErrorRecord
-@@ -929,6 +1015,7 @@
+@@ -929,6 +1016,7 @@ UINT WINAPI MsiGetSourcePathA(MSIHANDLE hInstall,
  	                                LPCSTR     szFolder,      // folder identifier, primary key into Directory table
  	_Out_writes_opt_(*pcchPathBuf)  LPSTR      szPathBuf,     // buffer to return full path
  	_Inout_opt_                     LPDWORD      pcchPathBuf);  // in/out buffer character count
@@ -673,7 +682,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiGetSourcePathW(MSIHANDLE hInstall,
  	                                LPCWSTR     szFolder,      // folder identifier, primary key into Directory table
  	_Out_writes_opt_(*pcchPathBuf)  LPWSTR      szPathBuf,     // buffer to return full path
-@@ -938,6 +1025,7 @@
+@@ -938,6 +1026,7 @@ UINT WINAPI MsiGetSourcePathW(MSIHANDLE hInstall,
  #else
  #define MsiGetSourcePath  MsiGetSourcePathA
  #endif // !UNICODE
@@ -681,7 +690,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Return the full target path for a folder in the Directory table
  // Execution of this function sets the error record, accessible via MsiGetLastErrorRecord
-@@ -946,6 +1034,7 @@
+@@ -946,6 +1035,7 @@ UINT WINAPI MsiGetTargetPathA(MSIHANDLE hInstall,
  	                                LPCSTR     szFolder,      // folder identifier, primary key into Directory table
  	_Out_writes_opt_(*pcchPathBuf)  LPSTR      szPathBuf,     // buffer to return full path
  	_Inout_opt_                     LPDWORD      pcchPathBuf);  // in/out buffer character count
@@ -689,7 +698,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiGetTargetPathW(MSIHANDLE hInstall,
  	                                LPCWSTR     szFolder,      // folder identifier, primary key into Directory table
  	_Out_writes_opt_(*pcchPathBuf)  LPWSTR      szPathBuf,     // buffer to return full path
-@@ -955,6 +1044,7 @@
+@@ -955,6 +1045,7 @@ UINT WINAPI MsiGetTargetPathW(MSIHANDLE hInstall,
  #else
  #define MsiGetTargetPath  MsiGetTargetPathA
  #endif // !UNICODE
@@ -697,7 +706,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Set the full target path for a folder in the Directory table
  // Execution of this function sets the error record, accessible via MsiGetLastErrorRecord
-@@ -962,6 +1052,7 @@
+@@ -962,6 +1053,7 @@ UINT WINAPI MsiGetTargetPathW(MSIHANDLE hInstall,
  UINT WINAPI MsiSetTargetPathA(MSIHANDLE hInstall,
  	LPCSTR     szFolder,       // folder identifier, primary key into Directory table
  	LPCSTR     szFolderPath);  // full path for folder, ending in directory separator
@@ -705,7 +714,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiSetTargetPathW(MSIHANDLE hInstall,
  	LPCWSTR     szFolder,       // folder identifier, primary key into Directory table
  	LPCWSTR     szFolderPath);  // full path for folder, ending in directory separator
-@@ -970,11 +1061,13 @@
+@@ -970,11 +1062,13 @@ UINT WINAPI MsiSetTargetPathW(MSIHANDLE hInstall,
  #else
  #define MsiSetTargetPath  MsiSetTargetPathA
  #endif // !UNICODE
@@ -719,7 +728,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // --------------------------------------------------------------------------
  // Functions for rendering UI dialogs from the database representations.
-@@ -986,12 +1079,14 @@
+@@ -986,12 +1080,14 @@ UINT WINAPI MsiVerifyDiskSpace(MSIHANDLE hInstall);
  
  UINT WINAPI MsiEnableUIPreview(MSIHANDLE hDatabase,
  	MSIHANDLE* phPreview);       // returned handle for UI preview capability
@@ -734,7 +743,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiPreviewDialogW(MSIHANDLE hPreview,
  	LPCWSTR szDialogName);      // dialog to display, Dialog table key
  #ifdef UNICODE
-@@ -999,6 +1094,7 @@
+@@ -999,6 +1095,7 @@ UINT WINAPI MsiPreviewDialogW(MSIHANDLE hPreview,
  #else
  #define MsiPreviewDialog  MsiPreviewDialogA
  #endif // !UNICODE
@@ -742,7 +751,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  
  // Display a billboard within a host control in the displayed dialog.
  // Supplying a null billboard name will remove any billboard displayed.
-@@ -1006,6 +1102,7 @@
+@@ -1006,6 +1103,7 @@ UINT WINAPI MsiPreviewDialogW(MSIHANDLE hPreview,
  UINT WINAPI MsiPreviewBillboardA(MSIHANDLE hPreview,
  	LPCSTR szControlName,      // name of control that accepts billboards
  	LPCSTR szBillboard);       // name of billboard to display
@@ -750,7 +759,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsiQuery.h b/generation/W
  UINT WINAPI MsiPreviewBillboardW(MSIHANDLE hPreview,
  	LPCWSTR szControlName,      // name of control that accepts billboards
  	LPCWSTR szBillboard);       // name of billboard to display
-@@ -1014,6 +1111,7 @@
+@@ -1014,6 +1112,7 @@ UINT WINAPI MsiPreviewBillboardW(MSIHANDLE hPreview,
  #else
  #define MsiPreviewBillboard  MsiPreviewBillboardA
  #endif // !UNICODE

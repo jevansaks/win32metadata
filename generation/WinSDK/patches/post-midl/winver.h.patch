@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winver.h b/generation/WinSDK/RecompiledIdlHeaders/um/winver.h
+index 8618aa1a..da1d1ed7 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/winver.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/winver.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winver.h b/generation/Win
  #include <winapifamily.h>
  
  /*****************************************************************************\
-@@ -27,14 +28,15 @@
+@@ -27,14 +28,15 @@ extern "C" {
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
  
  #ifndef RC_INVOKED              /* RC doesn't need to see the rest of this */
@@ -25,7 +26,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winver.h b/generation/Win
          _In_                         LPCSTR szFileName,
          _In_opt_                     LPCSTR szWinDir,
          _In_                         LPCSTR szAppDir,
-@@ -43,10 +45,11 @@
+@@ -43,10 +45,11 @@ VerFindFileA(
          _Out_writes_(*puDestDirLen)  LPSTR szDestDir,
          _Inout_                      PUINT puDestDirLen
          );
@@ -39,14 +40,13 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winver.h b/generation/Win
          _In_                         LPCWSTR szFileName,
          _In_opt_                     LPCWSTR szWinDir,
          _In_                         LPCWSTR szAppDir,
-@@ -70,11 +73,12 @@
+@@ -70,11 +73,12 @@ VerFindFileW(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
  
  #ifndef RC_INVOKED
--
--DWORD
 +_Win32_SupportedOS_Windows2000_
-+
+ 
+-DWORD
 +_Win32_AssociatedEnum_(VER_INSTALL_FILE_STATUS) DWORD
  APIENTRY
  VerInstallFileA(
@@ -55,7 +55,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winver.h b/generation/Win
          _In_                         LPCSTR szSrcFileName,
          _In_                         LPCSTR szDestFileName,
          _In_                         LPCSTR szSrcDir,
-@@ -83,10 +87,11 @@
+@@ -83,10 +87,11 @@ VerInstallFileA(
          _Out_writes_(*puTmpFileLen)  LPSTR szTmpFile,
          _Inout_                      PUINT puTmpFileLen
          );
@@ -69,7 +69,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winver.h b/generation/Win
          _In_                         LPCWSTR szSrcFileName,
          _In_                         LPCWSTR szDestFileName,
          _In_                         LPCWSTR szSrcDir,
-@@ -110,15 +115,21 @@
+@@ -110,15 +115,21 @@ VerInstallFileW(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
  
  #ifndef RC_INVOKED
@@ -91,7 +91,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winver.h b/generation/Win
  DWORD
  APIENTRY
  GetFileVersionInfoSizeW(
-@@ -130,6 +141,8 @@
+@@ -130,6 +141,8 @@ GetFileVersionInfoSizeW(
  #else
  #define GetFileVersionInfoSize  GetFileVersionInfoSizeA
  #endif // !UNICODE
@@ -100,7 +100,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winver.h b/generation/Win
  
  /* Read version info into buffer */
  BOOL
-@@ -140,6 +153,8 @@
+@@ -140,6 +153,8 @@ GetFileVersionInfoA(
          _In_                DWORD dwLen,             /* Length of buffer for info */
          _Out_writes_bytes_(dwLen) LPVOID lpData            /* Buffer to place the data structure */
          );
@@ -109,13 +109,17 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winver.h b/generation/Win
  /* Read version info into buffer */
  BOOL
  APIENTRY
-@@ -155,20 +170,20 @@
+@@ -155,20 +170,28 @@ GetFileVersionInfoW(
  #define GetFileVersionInfo  GetFileVersionInfoA
  #endif // !UNICODE
  
 -DWORD APIENTRY GetFileVersionInfoSizeExA(_In_ DWORD dwFlags, _In_ LPCSTR lpwstrFilename, _Out_ LPDWORD lpdwHandle);
 -DWORD APIENTRY GetFileVersionInfoSizeExW(_In_ DWORD dwFlags, _In_ LPCWSTR lpwstrFilename, _Out_ LPDWORD lpdwHandle);
++_Win32_SetLastError_
++_Win32_SupportedOS_WindowsVista_
 +DWORD APIENTRY GetFileVersionInfoSizeExA(_Win32_AssociatedEnum_(GET_FILE_VERSION_INFO_FLAGS) _In_ DWORD dwFlags, _In_ LPCSTR lpwstrFilename, _Out_ LPDWORD lpdwHandle);
++_Win32_SetLastError_
++_Win32_SupportedOS_WindowsVista_
 +DWORD APIENTRY GetFileVersionInfoSizeExW(_Win32_AssociatedEnum_(GET_FILE_VERSION_INFO_FLAGS) _In_ DWORD dwFlags, _In_ LPCWSTR lpwstrFilename, _Out_ LPDWORD lpdwHandle);
  #ifdef UNICODE
  #define GetFileVersionInfoSizeEx  GetFileVersionInfoSizeExW
@@ -124,17 +128,21 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winver.h b/generation/Win
  #endif // !UNICODE
  
 -BOOL APIENTRY GetFileVersionInfoExA(_In_ DWORD dwFlags,
++_Win32_SetLastError_
++_Win32_SupportedOS_WindowsVista_
 +BOOL APIENTRY GetFileVersionInfoExA(_Win32_AssociatedEnum_(GET_FILE_VERSION_INFO_FLAGS) _In_ DWORD dwFlags,
                                      _In_ LPCSTR lpwstrFilename,
                                      _Reserved_ DWORD dwHandle,
                                      _In_ DWORD dwLen,
                                      _Out_writes_bytes_(dwLen) LPVOID lpData);
 -BOOL APIENTRY GetFileVersionInfoExW(_In_ DWORD dwFlags,
++_Win32_SetLastError_
++_Win32_SupportedOS_WindowsVista_
 +BOOL APIENTRY GetFileVersionInfoExW(_Win32_AssociatedEnum_(GET_FILE_VERSION_INFO_FLAGS) _In_ DWORD dwFlags,
                                      _In_ LPCWSTR lpwstrFilename,
                                      _Reserved_ DWORD dwHandle,
                                      _In_ DWORD dwLen,
-@@ -199,6 +214,7 @@
+@@ -199,6 +222,7 @@ BOOL APIENTRY GetFileVersionInfoExW(_In_ DWORD dwFlags,
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
  
  #ifndef RC_INVOKED
@@ -142,7 +150,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winver.h b/generation/Win
  
  DWORD
  APIENTRY
-@@ -207,6 +223,7 @@
+@@ -207,6 +231,7 @@ VerLanguageNameA(
          _Out_writes_(cchLang) LPSTR szLang,
          _In_                  DWORD cchLang
          );
@@ -150,7 +158,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winver.h b/generation/Win
  DWORD
  APIENTRY
  VerLanguageNameW(
-@@ -219,6 +236,7 @@
+@@ -219,6 +244,7 @@ VerLanguageNameW(
  #else
  #define VerLanguageName  VerLanguageNameA
  #endif // !UNICODE
@@ -158,7 +166,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winver.h b/generation/Win
  
  BOOL
  APIENTRY
-@@ -228,6 +246,7 @@
+@@ -228,6 +254,7 @@ VerQueryValueA(
          _Outptr_result_buffer_(_Inexpressible_("buffer can be PWSTR or DWORD*")) LPVOID * lplpBuffer,
          _Out_ PUINT puLen
          );

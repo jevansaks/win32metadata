@@ -35,6 +35,7 @@
 //   dwTabThreadID - ID of the tab thread
 //   dwAssociatedThreadID - ID of the thread to associate with the tab thread.
 //
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IEAssociateThreadWithTab(_In_ DWORD dwTabThreadID,
                                 _In_ DWORD dwAssociatedThreadID);
 
@@ -46,6 +47,7 @@ STDAPI IEAssociateThreadWithTab(_In_ DWORD dwTabThreadID,
 //   dwTabThreadID - ID of the tab thread
 //   dwAssociatedThreadID - ID of the thread to disassociate with the tab thread.
 //
+_Win32_ImportLibrary_("Ieframe.dll")
 STDAPI IEDisassociateThreadWithTab(_In_ DWORD dwTabThreadID,
                                    _In_ DWORD dwAssociatedThreadID);
 

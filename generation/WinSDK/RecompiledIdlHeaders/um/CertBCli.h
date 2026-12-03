@@ -188,6 +188,7 @@ typedef HRESULT (CERTBCLI_CALL FNCERTSRVBACKUPGETDYNAMICFILELISTW)(
     _In_ IN  HCSBC hbc,
     _Out_ OUT WCHAR **ppwszzFileList,
     _Out_ OUT DWORD *pcbSize);
+_Win32_SupportedOS_Server2003_
 HRESULT
 CERTBCLI_API
 CertSrvBackupGetDynamicFileListW(

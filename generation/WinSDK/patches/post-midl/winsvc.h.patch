@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsvc.h b/generation/WinSDK/RecompiledIdlHeaders/um/winsvc.h
+index 2a80ff95..980a8ed0 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/winsvc.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/winsvc.h
 @@ -1,3 +1,4 @@
@@ -584,11 +585,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsvc.h b/generation/Win
  
  WINADVAPI
  BOOL
-@@ -1754,6 +1853,14 @@ typedef SC_NOTIFICATION_CALLBACK* PSC_NOTIFICATION_CALLBACK;
+@@ -1754,6 +1853,16 @@ typedef SC_NOTIFICATION_CALLBACK* PSC_NOTIFICATION_CALLBACK;
  
  typedef struct _SC_NOTIFICATION_REGISTRATION* PSC_NOTIFICATION_REGISTRATION;
  
 +#if defined(WIN32METADATA) && defined(__clang__)
++_Win32_ImportLibrary_("SecHost.dll")
 +WINADVAPI
 +VOID
 +WINAPI
@@ -596,10 +598,11 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsvc.h b/generation/Win
 +    _In_      PSC_NOTIFICATION_REGISTRATION pSubscription
 +    );
 +#endif
++_Win32_ImportLibrary_("SecHost.dll")
  WINADVAPI
  DWORD
  WINAPI
-@@ -1762,7 +1869,7 @@ SubscribeServiceChangeNotifications (
+@@ -1762,9 +1871,10 @@ SubscribeServiceChangeNotifications (
      _In_      SC_EVENT_TYPE                  eEventType,
      _In_      PSC_NOTIFICATION_CALLBACK      pCallback,
      _In_opt_  PVOID                          pCallbackContext,
@@ -607,8 +610,11 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsvc.h b/generation/Win
 +    _Out_     _Win32_RAIIFree_(UnsubscribeServiceChangeNotifications) PSC_NOTIFICATION_REGISTRATION* pSubscription
      );
  
++_Win32_ImportLibrary_("SecHost.dll")
  WINADVAPI
-@@ -1795,6 +1902,7 @@ typedef enum SERVICE_REGISTRY_STATE_TYPE {
+ VOID
+ WINAPI
+@@ -1795,6 +1905,7 @@ typedef enum SERVICE_REGISTRY_STATE_TYPE {
      ServiceRegistryStatePersistent = 1,
      MaxServiceRegistryStateType = 2,
  } SERVICE_REGISTRY_STATE_TYPE;
@@ -616,7 +622,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsvc.h b/generation/Win
  
  _Must_inspect_result_
  DWORD
-@@ -1814,6 +1922,7 @@ typedef enum SERVICE_DIRECTORY_TYPE {
+@@ -1814,6 +1925,7 @@ typedef enum SERVICE_DIRECTORY_TYPE {
      ServiceDirectoryPersistentState = 0,
      ServiceDirectoryTypeMax = 1,
  } SERVICE_DIRECTORY_TYPE;
@@ -624,7 +630,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsvc.h b/generation/Win
  
  _Must_inspect_result_
  DWORD
-@@ -1874,3 +1983,17 @@ GetSharedServiceDirectory(
+@@ -1874,3 +1986,17 @@ GetSharedServiceDirectory(
  
  #endif // _WINSVC_
  

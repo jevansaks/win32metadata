@@ -629,6 +629,7 @@ DsGetDcCloseW(
     _In_ HANDLE GetDcContextHandle
     );
 #endif
+_Win32_SupportedOS_WindowsVista_
 DSGETDCAPI
 DWORD
 WINAPI
@@ -642,6 +643,7 @@ DsGetDcOpenW(
     _Out_ _Win32_RAIIFree_(DsGetDcCloseW) PHANDLE RetGetDcContext
     );
 
+_Win32_SupportedOS_WindowsVista_
 DSGETDCAPI
 DWORD
 WINAPI

@@ -163,6 +163,7 @@ typedef LPNETRESOURCEA LPNETRESOURCE;
 
 #endif
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetAddConnectionA(
@@ -170,6 +171,7 @@ WNetAddConnectionA(
     _In_opt_ LPCSTR   lpPassword,
     _In_opt_ LPCSTR   lpLocalName
     );
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetAddConnectionW(
@@ -183,6 +185,7 @@ WNetAddConnectionW(
 #define WNetAddConnection  WNetAddConnectionA
 #endif // !UNICODE
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetAddConnection2A(
@@ -191,6 +194,7 @@ WNetAddConnection2A(
     _In_opt_ LPCSTR       lpUserName,
     _Win32_AssociatedEnum_(NET_CONNECT_FLAGS) _In_     DWORD          dwFlags
     );
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetAddConnection2W(
@@ -205,6 +209,7 @@ WNetAddConnection2W(
 #define WNetAddConnection2  WNetAddConnection2A
 #endif // !UNICODE
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetAddConnection3A(
@@ -214,6 +219,7 @@ WNetAddConnection3A(
     _In_opt_ LPCSTR       lpUserName,
     _Win32_AssociatedEnum_(NET_CONNECT_FLAGS) _In_     DWORD          dwFlags
     );
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetAddConnection3W(
@@ -259,12 +265,14 @@ WNetAddConnection4W(
 #endif // !UNICODE
 #endif //(_WIN32_WINNT >= _WIN32_WINNT_WIN10)
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetCancelConnectionA(
     _In_ LPCSTR lpName,
     _In_ BOOL     fForce
     );
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetCancelConnectionW(
@@ -277,6 +285,7 @@ WNetCancelConnectionW(
 #define WNetCancelConnection  WNetCancelConnectionA
 #endif // !UNICODE
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetCancelConnection2A(
@@ -284,6 +293,7 @@ WNetCancelConnection2A(
     _Win32_AssociatedEnum_(NET_CONNECT_FLAGS) _In_ DWORD    dwFlags,
     _In_ BOOL     fForce
     );
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetCancelConnection2W(
@@ -297,6 +307,7 @@ WNetCancelConnection2W(
 #define WNetCancelConnection2  WNetCancelConnection2A
 #endif // !UNICODE
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetGetConnectionA(
@@ -304,6 +315,7 @@ WNetGetConnectionA(
     _Out_writes_opt_(*lpnLength) LPSTR  lpRemoteName,
     _Inout_ LPDWORD lpnLength
     );
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetGetConnectionW(
@@ -351,6 +363,7 @@ WNetRestoreConnectionW(
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
 #if(WINVER >= 0x0400)
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetUseConnectionA(
@@ -363,6 +376,7 @@ WNetUseConnectionA(
     _Inout_opt_ LPDWORD lpBufferSize,
     _Out_opt_ LPDWORD   lpResult
     );
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetUseConnectionW(
@@ -422,6 +436,7 @@ WNetUseConnection4W(
 //
 //  Network Connection Dialogs.
 //
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetConnectionDialog(
@@ -429,6 +444,7 @@ WNetConnectionDialog(
     _In_ DWORD dwType
     );
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetDisconnectDialog(
@@ -472,11 +488,13 @@ typedef LPCONNECTDLGSTRUCTA LPCONNECTDLGSTRUCT;
 #define CONNDLG_PERSIST     0x00000010 /* Force persistent connection */
 #define CONNDLG_NOT_PERSIST 0x00000020 /* Force connection NOT persistent */
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetConnectionDialog1A(
     _Inout_ LPCONNECTDLGSTRUCTA lpConnDlgStruct
     );
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetConnectionDialog1W(
@@ -513,11 +531,13 @@ typedef LPDISCDLGSTRUCTA LPDISCDLGSTRUCT;
 #define DISC_UPDATE_PROFILE         0x00000001
 #define DISC_NO_FORCE               0x00000040
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetDisconnectDialog1A(
     _In_ LPDISCDLGSTRUCTA lpConnDlgStruct
     );
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetDisconnectDialog1W(
@@ -530,6 +550,7 @@ WNetDisconnectDialog1W(
 #endif // !UNICODE
 #endif /* WINVER >= 0x0400 */
 #if defined(WIN32METADATA) && defined(__clang__)
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetCloseEnum(
@@ -551,6 +572,7 @@ WNetOpenEnumA(
     _In_opt_ LPNETRESOURCEA lpNetResource,
     _Out_ _Win32_RAIIFree_(WNetCloseEnum) LPHANDLE       lphEnum
     );
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetOpenEnumW(
@@ -566,6 +588,7 @@ WNetOpenEnumW(
 #define WNetOpenEnum  WNetOpenEnumA
 #endif // !UNICODE
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetEnumResourceA(
@@ -574,6 +597,7 @@ WNetEnumResourceA(
     _Win32_ContainsInteriorPointers_ _Out_writes_bytes_(*lpBufferSize) LPVOID  lpBuffer,
     _Inout_ LPDWORD lpBufferSize
     );
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetEnumResourceW(
@@ -588,6 +612,7 @@ WNetEnumResourceW(
 #define WNetEnumResource  WNetEnumResourceA
 #endif // !UNICODE
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetCloseEnum(
@@ -595,6 +620,7 @@ WNetCloseEnum(
     );
 
 #if(WINVER >= 0x0400)
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetGetResourceParentA(
@@ -602,6 +628,7 @@ WNetGetResourceParentA(
     _Win32_ContainsInteriorPointers_ _Out_writes_bytes_(*lpcbBuffer) LPVOID lpBuffer,
     _Inout_ LPDWORD lpcbBuffer
     );
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetGetResourceParentW(
@@ -615,6 +642,7 @@ WNetGetResourceParentW(
 #define WNetGetResourceParent  WNetGetResourceParentA
 #endif // !UNICODE
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetGetResourceInformationA(
@@ -623,6 +651,7 @@ WNetGetResourceInformationA(
     _Inout_ LPDWORD lpcbBuffer,
     _Outptr_ LPSTR *lplpSystem
     );
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetGetResourceInformationW(
@@ -677,6 +706,7 @@ typedef REMOTE_NAME_INFOA REMOTE_NAME_INFO;
 typedef LPREMOTE_NAME_INFOA LPREMOTE_NAME_INFO;
 #endif // UNICODE
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetGetUniversalNameA(
@@ -685,6 +715,7 @@ WNetGetUniversalNameA(
     _Win32_ContainsInteriorPointers_ _Out_writes_bytes_(*lpBufferSize) LPVOID lpBuffer,
     _Inout_ LPDWORD lpBufferSize
     );
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetGetUniversalNameW(
@@ -702,6 +733,7 @@ WNetGetUniversalNameW(
 //
 //  Authentication and Logon/Logoff.
 //
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetGetUserA(
@@ -712,6 +744,7 @@ WNetGetUserA(
 //
 //  Authentication and Logon/Logoff.
 //
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetGetUserW(
@@ -740,6 +773,7 @@ WNetGetUserW(
 
 
 #if(WINVER >= 0x0400)
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetGetProviderNameA(
@@ -747,6 +781,7 @@ WNetGetProviderNameA(
     _Out_writes_(*lpBufferSize) LPSTR lpProviderName,
     _Inout_ LPDWORD lpBufferSize
     );
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetGetProviderNameW(
@@ -775,12 +810,14 @@ typedef struct _NETINFOSTRUCT{
 #define NETINFO_DISKRED     0x00000004  /* Provider requires disk redirections to connect */
 #define NETINFO_PRINTERRED  0x00000008  /* Provider requires printer redirections to connect */
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetGetNetworkInformationA(
     _In_  LPCSTR        lpProvider,
     _Out_ LPNETINFOSTRUCT lpNetInfoStruct
     );
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 WNetGetNetworkInformationW(
@@ -794,6 +831,7 @@ WNetGetNetworkInformationW(
 #endif // !UNICODE
 
 #endif /* WINVER >= 0x0400 */
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 
 //
@@ -809,6 +847,7 @@ WNetGetLastErrorA(
     _Out_writes_(nNameBufSize) LPSTR  lpNameBuf,
     _In_ DWORD      nNameBufSize
     );
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _Check_return_
 DWORD APIENTRY
@@ -907,12 +946,14 @@ typedef struct _NETCONNECTINFOSTRUCT{
 #define WNCON_SLOWLINK          0x00000004
 #define WNCON_DYNAMIC           0x00000008
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 MultinetGetConnectionPerformanceA(
     _In_  LPNETRESOURCEA lpNetResource,
     _Out_ LPNETCONNECTINFOSTRUCT lpNetConnectInfoStruct
     );
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 DWORD APIENTRY
 MultinetGetConnectionPerformanceW(

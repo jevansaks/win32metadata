@@ -139,6 +139,7 @@ GetConsoleMode(
     _Out_ LPDWORD lpMode
     );
 
+_Win32_SetLastError_
 WINBASEAPI
 BOOL
 WINAPI
@@ -147,6 +148,7 @@ SetConsoleMode(
     _In_ DWORD dwMode
     );
 
+_Win32_SetLastError_
 WINBASEAPI
 BOOL
 WINAPI

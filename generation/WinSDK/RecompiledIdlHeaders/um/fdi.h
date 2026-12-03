@@ -1021,6 +1021,7 @@ BOOL FAR DIAMONDAPI FDIIsCabinet(_In_  HFDI             hfdi,
  *      it will not be in a valid state (since there was an error while
  *      writing it out).
  */
+_Win32_SupportedOS_Windows2000_
 BOOL FAR DIAMONDAPI FDICopy(_In_ HFDI                   hfdi,
                             _In_ LPSTR                  pszCabinet,
                             _In_ LPSTR                  pszCabPath,
@@ -1041,6 +1042,7 @@ BOOL FAR DIAMONDAPI FDICopy(_In_ HFDI                   hfdi,
  *  Exit-Failure:
  *      Returns FALSE;
  */
+_Win32_SupportedOS_Windows2000_
 BOOL FAR DIAMONDAPI FDIDestroy(_In_ HFDI hfdi);
 
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM) */

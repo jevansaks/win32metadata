@@ -95,13 +95,17 @@ WINOLEAPI CreateDataAdviseHolder(_Outptr_ LPDATAADVISEHOLDER FAR* ppDAHolder);
 
 WINOLEAPI_(DWORD) OleBuildVersion( VOID );
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_ WINOLEAPI WriteFmtUserTypeStg (IN LPSTORAGE pstg, IN CLIPFORMAT cf, _In_z_ LPOLESTR lpszUserType);
+_Win32_SupportedOS_Windows2000_
 WINOLEAPI ReadFmtUserTypeStg (IN LPSTORAGE pstg, OUT CLIPFORMAT FAR* pcf, _Outptr_opt_result_z_ LPOLESTR FAR* lplpszUserType);
 
 
 /* init/term */
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_ WINOLEAPI OleInitialize(IN LPVOID pvReserved);
+_Win32_SupportedOS_Windows2000_
 WINOLEAPI_(void) OleUninitialize(void);
 _Win32_SupportedOS_Windows2000_
 
@@ -116,10 +120,12 @@ WINOLEAPI  OleQueryCreateFromData(IN LPDATAOBJECT pSrcDataObject);
 
 /* Object creation APIs */
 
+_Win32_SupportedOS_Windows2000_
 WINOLEAPI  OleCreate(IN REFCLSID rclsid, IN REFIID riid, _Win32_AssociatedEnum_(OLERENDER) IN DWORD renderopt,
                 IN LPFORMATETC pFormatEtc, IN LPOLECLIENTSITE pClientSite,
                 IN LPSTORAGE pStg, OUT LPVOID FAR* ppvObj);
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_
 WINOLEAPI  OleCreateEx(IN REFCLSID rclsid, IN REFIID riid, IN DWORD dwFlags,
                 _Win32_AssociatedEnum_(OLERENDER) IN DWORD renderopt, IN ULONG cFormats, IN DWORD* rgAdvf,
@@ -186,6 +192,7 @@ WINOLEAPI  OleCreateLinkToFileEx(IN LPCOLESTR lpszFileName, IN REFIID riid,
             OUT DWORD FAR* rgdwConnection, IN LPOLECLIENTSITE pClientSite,
             IN LPSTORAGE pStg, OUT LPVOID FAR* ppvObj);
 
+_Win32_SupportedOS_Windows2000_
 WINOLEAPI  OleCreateFromFile(IN REFCLSID rclsid, IN LPCOLESTR lpszFileName, IN REFIID riid,
             _Win32_AssociatedEnum_(OLERENDER) IN DWORD renderopt, IN LPFORMATETC lpFormatEtc,
             IN LPOLECLIENTSITE pClientSite, IN LPSTORAGE pStg, OUT LPVOID FAR* ppvObj);
@@ -205,10 +212,13 @@ _Win32_SupportedOS_Windows2000_
 
 WINOLEAPI  OleSave(_In_ LPPERSISTSTORAGE pPS, _In_ LPSTORAGE pStg, _In_ BOOL fSameAsLoad);
 
+_Win32_SupportedOS_Windows2000_
 WINOLEAPI  OleLoadFromStream( IN LPSTREAM pStm, IN REFIID iidInterface, _COM_Outptr_ LPVOID FAR* ppvObj);
+_Win32_SupportedOS_Windows2000_
 WINOLEAPI  OleSaveToStream( IN LPPERSISTSTREAM pPStm, IN LPSTREAM pStm );
 
 
+_Win32_SupportedOS_Windows2000_
 WINOLEAPI  OleSetContainedObject(IN LPUNKNOWN pUnknown, IN BOOL fContained);
 _Win32_SupportedOS_Windows2000_
 WINOLEAPI  OleNoteObjectVisible(IN LPUNKNOWN pUnknown, IN BOOL fVisible);
@@ -220,6 +230,7 @@ _Win32_SupportedOS_Windows2000_
 WINOLEAPI  RegisterDragDrop(IN HWND hwnd, IN LPDROPTARGET pDropTarget);
 _Win32_SupportedOS_Windows2000_
 WINOLEAPI  RevokeDragDrop(IN HWND hwnd);
+_Win32_SupportedOS_Windows2000_
 _Win32_PreserveResult_
 WINOLEAPI  DoDragDrop(IN LPDATAOBJECT pDataObj, IN LPDROPSOURCE pDropSource,
             IN DWORD dwOKEffects, OUT LPDWORD pdwEffect);
@@ -263,15 +274,19 @@ WINOLEAPI              OleTranslateAccelerator (IN LPOLEINPLACEFRAME lpFrame,
 
 /* Helper APIs */
 
+_Win32_SupportedOS_Windows2000_
 WINOLEAPI_(HANDLE) OleDuplicateData (IN HANDLE hSrc, _Win32_AssociatedEnum_(CLIPBOARD_FORMAT) IN CLIPFORMAT cfFormat,
                         _Win32_AssociatedEnum_(GLOBAL_ALLOC_FLAGS) IN UINT uiFlags);
 
 
 
+_Win32_SupportedOS_Windows2000_
 WINOLEAPI          OleDraw (IN LPUNKNOWN pUnknown, IN DWORD dwAspect, IN HDC hdcDraw,
                     IN LPCRECT lprcBounds);
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_ WINOLEAPI          OleRun(IN LPUNKNOWN pUnknown);
+_Win32_SupportedOS_Windows2000_
 WINOLEAPI_(BOOL)   OleIsRunning(IN LPOLEOBJECT pObject);
 _Win32_SupportedOS_Windows2000_
 WINOLEAPI          OleLockRunning(IN LPUNKNOWN pUnknown, IN BOOL fLock, IN BOOL fLastUnlockCloses);
@@ -312,6 +327,7 @@ WINOLEAPI_(HGLOBAL) OleMetafilePictFromIconAndLabel(IN HICON hIcon, _In_ LPOLEST
 
 /* Registration Database Helper APIs */
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_ WINOLEAPI                  OleRegGetUserType (IN REFCLSID clsid, _Win32_AssociatedEnum_(USERCLASSTYPE) IN DWORD dwFormOfType,
                                         _Outptr_ LPOLESTR FAR* pszUserType);
 _Win32_SupportedOS_Windows2000_

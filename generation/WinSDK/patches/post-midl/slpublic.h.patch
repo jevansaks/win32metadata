@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h
+index 7f240e50..e091c481 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  
  Copyright (C) Microsoft Corporation, 2006
-@@ -232,6 +233,7 @@
+@@ -232,6 +233,7 @@ typedef struct _tagSL_NONGENUINE_UI_OPTIONS
  #define SL_POLICY_EVALUATION_MODE_ENABLED                   L"Security-SPP-EvaluationModeEnabled"
  
  #define SL_DEFAULT_MIGRATION_ENCRYPTOR_URI                  L"msft:spp/migrationencryptor/tokenact/1.0"
@@ -15,7 +16,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  
  __control_entrypoint(DllExport)
  HRESULT
-@@ -239,6 +241,7 @@
+@@ -239,6 +241,7 @@ WINAPI
  SLOpen(
      _Out_                       HSLC*                       phSLC
      );
@@ -23,7 +24,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
      Initializes the Software Licensing Client (SLC)
-@@ -259,6 +262,7 @@
+@@ -259,6 +262,7 @@ WINAPI
  SLClose(
      _In_                        HSLC                        hSLC
      );
@@ -31,7 +32,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -286,6 +290,7 @@
+@@ -286,6 +290,7 @@ SLInstallProofOfPurchase(
      _In_reads_bytes_opt_(cbPKeySpecificData) PBYTE          pbPKeySpecificData,
      _Out_                   SLID*                           pPkeyId
      );
@@ -39,7 +40,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*+
  Routine Description:
  
-@@ -336,6 +341,7 @@
+@@ -336,6 +341,7 @@ SLInstallProofOfPurchaseEx(
      _In_reads_bytes_opt_(cbPKeySpecificData) PBYTE          pbPKeySpecificData,
      _Out_                   SLID*                           pPkeyId
      );
@@ -47,7 +48,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*+
  Routine Description:
  
-@@ -387,6 +393,7 @@
+@@ -387,6 +393,7 @@ SLUninstallProofOfPurchase(
      _In_                        HSLC                        hSLC,
      _In_                        CONST SLID*                 pPKeyId
      );
@@ -55,7 +56,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -417,6 +424,7 @@
+@@ -417,6 +424,7 @@ SLInstallLicense(
      _In_reads_bytes_(cbLicenseBlob)  CONST BYTE*            pbLicenseBlob,
      _Out_                       SLID*                       pLicenseFileId
      );
@@ -63,7 +64,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -453,6 +461,7 @@
+@@ -453,6 +461,7 @@ SLUninstallLicense(
      _In_                        HSLC                        hSLC,
      _In_                        CONST SLID*                 pLicenseFileId
      );
@@ -71,7 +72,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -485,6 +494,7 @@
+@@ -485,6 +494,7 @@ SLConsumeRight(
      _In_opt_                    PCWSTR                      pwszRightName,
      _Reserved_                  PVOID                       pvReserved
      );
@@ -79,7 +80,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -529,6 +539,7 @@
+@@ -529,6 +539,7 @@ SLGetProductSkuInformation(
      _Out_                       UINT*                       pcbValue,
      _Outptr_result_bytebuffer_(*pcbValue) PBYTE*            ppbValue
      );
@@ -87,7 +88,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -581,6 +592,7 @@
+@@ -581,6 +592,7 @@ SLGetPKeyInformation(
      _Out_                       UINT*                       pcbValue,
      _Outptr_result_bytebuffer_(*pcbValue) PBYTE*            ppbValue
      );
@@ -95,7 +96,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -638,6 +650,7 @@
+@@ -638,6 +650,7 @@ SLGetLicenseInformation(
      _Out_                       UINT*                       pcbValue,
      _Outptr_result_bytebuffer_(*pcbValue) PBYTE*            ppbValue
      );
@@ -103,7 +104,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
      Get information of specified license
-@@ -690,6 +703,7 @@
+@@ -690,6 +703,7 @@ SLGetLicensingStatusInformation(
      _Out_                       UINT*                       pnStatusCount,
      _Outptr_result_buffer_(*pnStatusCount) SL_LICENSING_STATUS** ppLicensingStatus
      );
@@ -111,7 +112,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -735,6 +749,7 @@
+@@ -735,6 +749,7 @@ SLGetPolicyInformation(
      _Out_                       UINT*                       pcbValue,
      _Outptr_result_bytebuffer_(*pcbValue) PBYTE*            ppbValue
      );
@@ -119,7 +120,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -775,6 +790,7 @@
+@@ -775,6 +790,7 @@ SLGetPolicyInformationDWORD(
      _In_                        PCWSTR                      pwszValueName,
      _Out_                       DWORD*                      pdwValue
      );
@@ -127,7 +128,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -809,6 +825,7 @@
+@@ -809,6 +825,7 @@ SLGetServiceInformation(
      _Out_                       UINT*                       pcbValue,
      _Outptr_result_bytebuffer_(*pcbValue) PBYTE*            ppbValue
      );
@@ -135,7 +136,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -876,6 +893,7 @@
+@@ -876,6 +893,7 @@ SLGetApplicationInformation(
      _Out_                       UINT*                       pcbValue,
      _Outptr_result_bytebuffer_(*pcbValue) PBYTE*            ppbValue
      );
@@ -143,7 +144,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -1104,6 +1122,7 @@
+@@ -1014,6 +1032,7 @@ Return Error:
+     Network errors
+ --*/
+ 
++_Win32_SupportedOS_Windows8_
+ __control_entrypoint(DllExport)
+ HRESULT
+ WINAPI
+@@ -1104,6 +1123,7 @@ SLDepositStoreToken(
      _In_                        UINT                        cbValue,
      _In_reads_bytes_(cbValue)   CONST BYTE*                 pbValue
      );
@@ -151,7 +160,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -1134,6 +1153,7 @@
+@@ -1134,6 +1154,7 @@ SLReArm(
      _In_opt_                    CONST SLID*                 pProductSkuId,
      _In_                        DWORD                       dwFlags
      );
@@ -159,7 +168,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -1168,6 +1188,7 @@
+@@ -1168,6 +1189,7 @@ SLGenerateOfflineInstallationId(
      _In_                        CONST SLID*                 pProductSkuId,
      _Outptr_                    PWSTR*                      ppwszInstallationId
      );
@@ -167,7 +176,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -1262,6 +1283,7 @@
+@@ -1253,6 +1275,7 @@ Return Error:
+     TODO: (ADA) more error codes here.
+ --*/
+ 
++_Win32_SupportedOS_Windows8_
+ __control_entrypoint(DllExport)
+ HRESULT
+ WINAPI
+@@ -1262,6 +1285,7 @@ SLDepositOfflineConfirmationId(
      _In_                        PCWSTR                      pwszInstallationId,
      _In_                        PCWSTR                      pwszConfirmationId
      );
@@ -175,7 +192,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -1364,6 +1386,7 @@
+@@ -1353,6 +1377,7 @@ Return Error:
+     
+ --*/
+ 
++_Win32_SupportedOS_Windows8_
+ __control_entrypoint(DllExport)
+ HRESULT
+ WINAPI
+@@ -1364,6 +1389,7 @@ SLGetPKeyId(
      _In_reads_bytes_opt_(cbPKeySpecificData) CONST BYTE*    pbPKeySpecificData,
      _Out_                       SLID*                       pPKeyId
      );
@@ -183,7 +208,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -1405,6 +1428,7 @@
+@@ -1405,6 +1431,7 @@ SLGetInstalledProductKeyIds(
      _Out_                       UINT*                       pnProductKeyIds,
      _Outptr_result_buffer_(*pnProductKeyIds) SLID**         ppProductKeyIds
      );
@@ -191,7 +216,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -1439,6 +1463,7 @@
+@@ -1439,6 +1466,7 @@ SLSetCurrentProductKey(
      _In_ CONST SLID* pProductSkuId,
      _In_ CONST SLID* pProductKeyId
      );
@@ -199,7 +224,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -1474,6 +1499,7 @@
+@@ -1474,6 +1502,7 @@ SLGetSLIDList(
      _Out_                       UINT*                       pnReturnIds,
      _Outptr_result_buffer_(*pnReturnIds) SLID**             ppReturnIds
      );
@@ -207,7 +232,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  
  Description:
-@@ -1561,6 +1587,7 @@
+@@ -1561,6 +1590,7 @@ SLGetLicenseFileId(
      _In_reads_bytes_(cbLicenseBlob)  CONST BYTE*                 pbLicenseBlob,
      _Out_                       SLID*                       pLicenseFileId
      );
@@ -215,7 +240,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -1599,6 +1626,7 @@
+@@ -1599,6 +1629,7 @@ SLGetLicense(
      _Out_                       UINT*                       pcbLicenseFile,
      _Outptr_result_bytebuffer_(*pcbLicenseFile) PBYTE*      ppbLicenseFile
      );
@@ -223,7 +248,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -1632,6 +1660,7 @@
+@@ -1632,6 +1663,7 @@ SLFireEvent(
      _In_                        PCWSTR                      pwszEventId,
      _In_                        CONST SLID*                 pApplicationId
      );
@@ -231,7 +256,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
      This function sends specified event to registered listener
-@@ -1666,6 +1695,7 @@
+@@ -1666,6 +1698,7 @@ SLRegisterEvent(
      _In_                        CONST SLID*                 pApplicationId,
      _In_                        HANDLE                      hEvent
      );
@@ -239,7 +264,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -1707,6 +1737,7 @@
+@@ -1707,6 +1740,7 @@ SLUnregisterEvent(
      _In_                        CONST SLID*                 pApplicationId,
      _In_                        HANDLE                      hEvent
      );
@@ -247,7 +272,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -1749,6 +1780,7 @@
+@@ -1749,6 +1783,7 @@ SLGetWindowsInformation(
      _Out_                       UINT*                       pcbValue,
      _Outptr_result_bytebuffer_(*pcbValue) PBYTE*            ppbValue
      );
@@ -255,7 +280,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -1787,6 +1819,7 @@
+@@ -1787,6 +1822,7 @@ SLGetWindowsInformationDWORD(
      _In_ PCWSTR pwszValueName,
      _Out_ DWORD* pdwValue
      );
@@ -263,7 +288,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -1816,6 +1849,7 @@
+@@ -1816,6 +1852,7 @@ SLIsGenuineLocal(
      _Out_                       SL_GENUINE_STATE*           pGenuineState, 
      _Inout_opt_                 SL_NONGENUINE_UI_OPTIONS*   pUIOptions
      );
@@ -271,7 +296,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -1856,6 +1890,7 @@
+@@ -1856,6 +1893,7 @@ SLIsGenuineLocalEx(
      _In_opt_                    CONST SLID*                 pSkuId,
      _Out_                       SL_GENUINE_STATE*           pGenuineState
      );
@@ -279,7 +304,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -1901,6 +1936,7 @@
+@@ -1901,6 +1939,7 @@ SLAcquireGenuineTicket(
      _In_                        PCWSTR                      pwszServerUrl, 
      _In_opt_                    PCWSTR                      pwszClientToken 
      );
@@ -287,7 +312,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -1947,6 +1983,7 @@
+@@ -1947,6 +1986,7 @@ SLSetGenuineInformation(
      _In_opt_                    UINT                        cbValue,
      _In_reads_bytes_opt_(cbValue)    CONST BYTE*            pbValue
      );
@@ -295,7 +320,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -2014,6 +2051,7 @@
+@@ -2014,6 +2054,7 @@ SLGetReferralInformation(
      _In_                        PCWSTR                      pwszValueName,
      _Outptr_                    PWSTR*                      ppwszValue 
      );
@@ -303,7 +328,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  SLGetReferralInformation
  
-@@ -2070,6 +2108,7 @@
+@@ -2070,6 +2111,7 @@ SLPersistRTSPayloadOverride(
      _In_reads_bytes_(cbData)    BYTE*                       pbData,
      _In_                        DWORD                       cbData
      );
@@ -311,7 +336,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  SLPersistRTSPayloadOverride
  
-@@ -2106,6 +2145,7 @@
+@@ -2106,6 +2148,7 @@ SLPersistApplicationPolicies(
      _In_opt_                    CONST SLID*                 pProductSkuId,
      _In_                        DWORD                       dwFlags
      );
@@ -319,7 +344,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -2142,6 +2182,7 @@
+@@ -2142,6 +2185,7 @@ SLGetApplicationPolicy(
      _Out_                       UINT*                       pcbValue,
      _Outptr_result_bytebuffer_(*pcbValue) PBYTE*            ppbValue
      );
@@ -327,7 +352,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -2182,6 +2223,7 @@
+@@ -2182,6 +2226,7 @@ SLLoadApplicationPolicies(
      _In_                        DWORD                       dwFlags,
      _Out_                       HSLP*                       phPolicyContext
      );
@@ -335,7 +360,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -2216,6 +2258,7 @@
+@@ -2216,6 +2261,7 @@ SLUnloadApplicationPolicies(
      _In_                        HSLP                        hPolicyContext,
      _In_                        DWORD                       dwFlags
      );
@@ -343,7 +368,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -2243,6 +2286,7 @@
+@@ -2243,6 +2289,7 @@ SLGetAuthenticationResult(
      _Out_                         UINT*                     pcbValue,
      _Outptr_result_bytebuffer_(*pcbValue) PBYTE*            ppbValue
      );
@@ -351,7 +376,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -2282,6 +2326,7 @@
+@@ -2282,6 +2329,7 @@ SLSetAuthenticationData(
      _In_opt_                      UINT                      cbValue,
      _In_reads_bytes_opt_(cbValue) CONST BYTE*               pbValue
      );
@@ -359,7 +384,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -2321,6 +2366,7 @@
+@@ -2321,6 +2369,7 @@ SLGetGenuineInformation(
      _Out_                       UINT*                       pcbValue,
      _Outptr_result_bytebuffer_(*pcbValue) BYTE**            ppbValue
      );
@@ -367,7 +392,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -2389,6 +2435,7 @@
+@@ -2389,6 +2438,7 @@ SLGetGenuineInformationEx(
      _Out_                       UINT*                       pcbValue,
      _Outptr_result_bytebuffer_(*pcbValue) BYTE**            ppbValue
      );
@@ -375,7 +400,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*++
  Routine Description:
  
-@@ -2470,6 +2517,7 @@
+@@ -2470,6 +2520,7 @@ SLGatherMigrationBlobEx(
      __in_opt                        LPCWSTR                 pwszEncryptorUri,
      __in                            HANDLE                  hFile
      );
@@ -383,7 +408,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/slpublic.h b/generation/W
  /*+
  Routine Description:
  
-@@ -2556,6 +2604,7 @@
+@@ -2556,6 +2607,7 @@ typedef struct _SL_SYSTEM_POLICY_INFORMATION {
  
  #pragma region Application Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP) 

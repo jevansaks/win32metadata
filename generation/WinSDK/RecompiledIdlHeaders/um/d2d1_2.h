@@ -186,6 +186,7 @@ extern "C"
 #endif
 
 #if NTDDI_VERSION >= NTDDI_WINBLUE
+    _Win32_SupportedOS_Windows81_
     FLOAT WINAPI 
     D2D1ComputeMaximumScaleFactor(
         _In_ CONST D2D1_MATRIX_3X2_F *matrix

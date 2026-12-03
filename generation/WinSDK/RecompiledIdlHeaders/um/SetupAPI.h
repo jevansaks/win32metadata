@@ -1956,6 +1956,7 @@ typedef PSP_BACKUP_QUEUE_PARAMS_V2 PSP_BACKUP_QUEUE_PARAMS;
 
 #endif // _SPAPI_ERRORS
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_SetLastError_
 _Success_(return != FALSE)
 WINSETUPAPI
@@ -2567,6 +2568,8 @@ SetupGetFileCompressionInfoA(
     _Win32_AssociatedEnum_(FILE_COMPRESSION_TYPE) _Out_ PUINT CompressionType
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINSETUPAPI
 DWORD
 WINAPI
@@ -2608,6 +2611,7 @@ SetupGetFileCompressionInfoExA(
     _Win32_AssociatedEnum_(FILE_COMPRESSION_TYPE) _Out_ PUINT CompressionType
     );
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_SetLastError_
 WINSETUPAPI
 BOOL
@@ -2650,6 +2654,8 @@ SetupDecompressOrCopyFileA(
     _Win32_AssociatedEnum_(FILE_COMPRESSION_TYPE) _In_opt_ PUINT CompressionType
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINSETUPAPI
 DWORD
 WINAPI
@@ -4947,6 +4953,7 @@ SetupInstallServicesFromInfSectionA(
     _Win32_AssociatedEnum_(SPSVCINST_FLAGS) _In_ DWORD Flags
     );
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_SetLastError_
 WINSETUPAPI
 BOOL
@@ -5475,6 +5482,7 @@ SetupDiGetDeviceInfoListDetailA(
     _Inout_ PSP_DEVINFO_LIST_DETAIL_DATA_A DeviceInfoSetDetailData
     );
 
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 WINSETUPAPI
 BOOL
@@ -5512,6 +5520,7 @@ SetupDiCreateDeviceInfoA(
     _Inout_opt_ PSP_DEVINFO_DATA DeviceInfoData
     );
 
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 WINSETUPAPI
 BOOL
@@ -5552,6 +5561,7 @@ SetupDiOpenDeviceInfoA(
     _Inout_opt_ PSP_DEVINFO_DATA DeviceInfoData
     );
 
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 WINSETUPAPI
 BOOL
@@ -5627,6 +5637,7 @@ SetupDiEnumDeviceInfo(
     );
 
 
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 WINSETUPAPI
 BOOL
@@ -5669,6 +5680,7 @@ SetupDiCreateDeviceInterfaceA(
     _Inout_opt_ PSP_DEVICE_INTERFACE_DATA DeviceInterfaceData
     );
 
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 WINSETUPAPI
 BOOL
@@ -5717,6 +5729,7 @@ SetupDiOpenDeviceInterfaceA(
     _Inout_opt_ PSP_DEVICE_INTERFACE_DATA DeviceInterfaceData
     );
 
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 WINSETUPAPI
 BOOL
@@ -5811,6 +5824,7 @@ SetupDiGetDeviceInterfaceDetailA(
     _Inout_opt_ PSP_DEVINFO_DATA DeviceInfoData
     );
 
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _Success_(return != FALSE)
 _At_((LPWSTR)DeviceInterfaceDetailData->DevicePath, _Post_z_)
@@ -5925,6 +5939,7 @@ SetupDiBuildDriverInfoList(
     );
 
 
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 WINSETUPAPI
 BOOL
@@ -5947,6 +5962,7 @@ SetupDiEnumDriverInfoA(
     _Inout_ PSP_DRVINFO_DATA_A DriverInfoData
     );
 
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 WINSETUPAPI
 BOOL
@@ -5977,6 +5993,7 @@ SetupDiGetSelectedDriverA(
     _Inout_ PSP_DRVINFO_DATA_A DriverInfoData
     );
 
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 WINSETUPAPI
 BOOL
@@ -6098,6 +6115,7 @@ SetupDiGetClassDevsA(
     _Win32_AssociatedEnum_(SETUP_DI_GET_CLASS_DEVS_FLAGS) _In_ DWORD Flags
     );
 
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _Check_return_
 WINSETUPAPI
@@ -7257,6 +7275,7 @@ SetupDiGetDeviceInstallParamsA(
     _Inout_ PSP_DEVINSTALL_PARAMS_A DeviceInstallParams
     );
 
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 WINSETUPAPI
 BOOL
@@ -7380,6 +7399,7 @@ SetupDiGetDriverInstallParamsA(
     _Inout_ PSP_DRVINSTALL_PARAMS DriverInstallParams
     );
 
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 WINSETUPAPI
 BOOL
@@ -7499,6 +7519,7 @@ SetupDiGetClassImageList(
     );
 
 
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 WINSETUPAPI
 BOOL
@@ -7871,6 +7892,7 @@ SetupDiGetSelectedDevice(
     );
 
 
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 WINSETUPAPI
 BOOL

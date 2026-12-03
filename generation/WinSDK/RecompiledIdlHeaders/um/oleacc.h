@@ -191,15 +191,26 @@ DEFINE_GUID(IIS_ControlAccessible,   0x38c682a6, 0x9731, 0x43f2, 0x9f, 0xae, 0xe
 // MSAA API Prototypes
 //=--------------------------------------------------------------------------=
 
+_Win32_SupportedOS_Windows2000_
 STDAPI_(LRESULT) LresultFromObject(_In_ REFIID riid, _In_ WPARAM wParam, _In_ LPUNKNOWN punk);
+_Win32_SupportedOS_WindowsXP_
 STDAPI          ObjectFromLresult(_In_ LRESULT lResult, _In_ REFIID riid, _In_ WPARAM wParam, _Outptr_ void** ppvObject);
+_Win32_SupportedOS_Windows2000_
 STDAPI          WindowFromAccessibleObject(_In_ IAccessible*, _Out_opt_ HWND* phwnd);
+_Win32_SupportedOS_Windows2000_
 STDAPI          AccessibleObjectFromWindow(_In_ HWND hwnd, _In_ DWORD dwId, _In_ REFIID riid, _COM_Outptr_ void **ppvObject);
+_Win32_SupportedOS_Windows2000_
 STDAPI          AccessibleObjectFromEvent(_In_ HWND hwnd, _In_ DWORD dwId, _In_ DWORD dwChildId, _Outptr_ IAccessible** ppacc, _Out_ VARIANT* pvarChild);
+_Win32_SupportedOS_Windows2000_
 STDAPI          AccessibleObjectFromPoint(_In_ POINT ptScreen, _Outptr_ IAccessible ** ppacc, _Out_ VARIANT* pvarChild);
+_Win32_SupportedOS_Windows2000_
 STDAPI          AccessibleChildren (_In_ IAccessible* paccContainer, _In_ LONG iChildStart, _In_ LONG cChildren, _Out_writes_(cChildren) VARIANT* rgvarChildren, _Out_ LONG* pcObtained);
 
+_Win32_SupportedOS_Windows2000_
+_Win32_SetLastError_
 STDAPI_(UINT)   GetRoleTextA(_In_ DWORD lRole, _Out_writes_opt_(cchRoleMax) LPSTR lpszRole, _In_ UINT cchRoleMax);
+_Win32_SupportedOS_Windows2000_
+_Win32_SetLastError_
 STDAPI_(UINT)   GetRoleTextW(_In_ DWORD lRole, _Out_writes_opt_(cchRoleMax) LPWSTR lpszRole, _In_ UINT cchRoleMax);
 
 #ifdef UNICODE
@@ -208,7 +219,11 @@ STDAPI_(UINT)   GetRoleTextW(_In_ DWORD lRole, _Out_writes_opt_(cchRoleMax) LPWS
 #define GetRoleText     GetRoleTextA
 #endif // UNICODE
 
+_Win32_SupportedOS_Windows2000_
+_Win32_SetLastError_
 STDAPI_(UINT)   GetStateTextA(_In_ DWORD lStateBit, _Out_writes_opt_(cchState) LPSTR lpszState, _In_ UINT cchState);
+_Win32_SupportedOS_Windows2000_
+_Win32_SetLastError_
 STDAPI_(UINT)   GetStateTextW(_In_ DWORD lStateBit, _Out_writes_opt_(cchState) LPWSTR lpszState, _In_ UINT cchState);
 #ifdef UNICODE
 #define GetStateText    GetStateTextW
@@ -216,11 +231,15 @@ STDAPI_(UINT)   GetStateTextW(_In_ DWORD lStateBit, _Out_writes_opt_(cchState) L
 #define GetStateText    GetStateTextA
 #endif // UNICODE
 
+_Win32_SupportedOS_Windows2000_
 STDAPI_(VOID)   GetOleaccVersionInfo(_Out_ DWORD* pVer, _Out_ DWORD* pBuild);
 
+_Win32_SupportedOS_Windows2000_
 STDAPI          CreateStdAccessibleObject(_In_ HWND hwnd, _In_ LONG idObject, _In_ REFIID riid, _COM_Outptr_ void** ppvObject);
 
+_Win32_SupportedOS_Windows2000_
 STDAPI          CreateStdAccessibleProxyA(_In_ HWND hwnd, _In_ LPCSTR pClassName, _In_ LONG idObject, _In_ REFIID riid, _COM_Outptr_ void** ppvObject);
+_Win32_SupportedOS_Windows2000_
 STDAPI          CreateStdAccessibleProxyW(_In_ HWND hwnd, _In_ LPCWSTR pClassName, _In_ LONG idObject, _In_ REFIID riid, _COM_Outptr_ void** ppvObject);
 
 #ifdef UNICODE
@@ -235,8 +254,10 @@ STDAPI          CreateStdAccessibleProxyW(_In_ HWND hwnd, _In_ LPCWSTR pClassNam
 #define ANRUS_PRIORITY_AUDIO_ACTIVE_NODUCK 0x0000008
 #define ANRUS_PRIORITY_AUDIO_DYNAMIC_DUCK 0x0000010
 
+_Win32_SupportedOS_Windows8_
 STDAPI          AccSetRunningUtilityState(_In_ HWND hwndApp, _In_ DWORD dwUtilityStateMask, _In_ DWORD dwUtilityState);
 
+_Win32_SupportedOS_Windows8_
 STDAPI          AccNotifyTouchInteraction(_In_ HWND hwndApp, _In_ HWND hwndTarget, _In_ POINT ptTarget);
 
 

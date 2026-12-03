@@ -713,6 +713,7 @@ _Win32_SupportedOS_Windows8_
 UINT WINAPI MsiReinstallProductA(
 	_In_ LPCSTR      szProduct,        // product code
 	_In_ _Win32_AssociatedEnum_(REINSTALLMODE) DWORD         szReinstallMode); // one or more REINSTALLMODE modes
+_Win32_SupportedOS_Windows8_
 UINT WINAPI MsiReinstallProductW(
 	_In_ LPCWSTR      szProduct,        // product code
 	_In_ _Win32_AssociatedEnum_(REINSTALLMODE) DWORD         szReinstallMode); // one or more REINSTALLMODE modes
@@ -1278,6 +1279,7 @@ UINT WINAPI MsiReinstallFeatureA(
 	_In_ LPCSTR      szProduct,        // product code
 	_In_ LPCSTR      szFeature,        // feature ID, NULL for entire product
 	_In_ _Win32_AssociatedEnum_(REINSTALLMODE) DWORD         dwReinstallMode); // one or more REINSTALLMODE modes
+_Win32_SupportedOS_Windows8_
 UINT WINAPI MsiReinstallFeatureW(
 	_In_ LPCWSTR      szProduct,        // product code
 	_In_ LPCWSTR      szFeature,        // feature ID, NULL for entire product

@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h
+index 6844be98..5dd6fbfa 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h
 @@ -1,4 +1,5 @@
@@ -8,7 +9,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
  //+---------------------------------------------------------------------------
  //
  //  Microsoft Windows
-@@ -314,7 +315,9 @@
+@@ -314,7 +315,9 @@ typedef BCryptBufferDesc* PNCryptBufferDesc;
  //
  
  typedef ULONG_PTR NCRYPT_HANDLE;
@@ -18,7 +19,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
  typedef ULONG_PTR NCRYPT_KEY_HANDLE;
  typedef ULONG_PTR NCRYPT_HASH_HANDLE;
  typedef ULONG_PTR NCRYPT_SECRET_HANDLE;
-@@ -700,6 +703,7 @@
+@@ -700,6 +703,7 @@ typedef struct _NCRYPT_TPM_PLATFORM_ATTESTATION_STATEMENT
  #if (NTDDI_VERSION >= NTDDI_WINBLUE)
  #define NCRYPT_IGNORE_DEVICE_STATE_FLAG         0x00001000  // NCryptOpenStorageProvider
  #endif // (NTDDI_VERSION >= NTDDI_WINBLUE)
@@ -26,7 +27,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
  
  _Check_return_
  SECURITY_STATUS
-@@ -739,9 +743,10 @@
+@@ -739,9 +743,10 @@ typedef struct _NCryptAlgorithmName
  {
      LPWSTR  pszName;
      DWORD   dwClass;            // the CNG interface that supports this algorithm
@@ -38,7 +39,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
  // certenrolls_end
  
  _Check_return_
-@@ -749,10 +754,11 @@
+@@ -749,10 +754,11 @@ SECURITY_STATUS
  WINAPI
  NCryptEnumAlgorithms(
      _In_    NCRYPT_PROV_HANDLE hProvider,
@@ -51,7 +52,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
  
  
  
-@@ -776,6 +782,7 @@
+@@ -776,6 +782,7 @@ typedef struct NCryptKeyName
      DWORD   dwLegacyKeySpec;
      DWORD   dwFlags;
  } NCryptKeyName;
@@ -59,7 +60,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
  
  _Check_return_
  SECURITY_STATUS
-@@ -797,6 +804,7 @@
+@@ -797,6 +804,7 @@ typedef struct NCryptProviderName
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -67,7 +68,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
  
  _Check_return_
  SECURITY_STATUS
-@@ -810,12 +818,19 @@
+@@ -810,6 +818,7 @@ NCryptEnumStorageProviders(
  
  #endif // WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
  #pragma endregion
@@ -75,19 +76,20 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
  
  SECURITY_STATUS
  WINAPI
- NCryptFreeBuffer(
+@@ -817,6 +826,12 @@ NCryptFreeBuffer(
      _Pre_notnull_ PVOID   pvInput);
  
-+
+ 
 +_Win32_SupportedOS_WindowsVista_
 +SECURITY_STATUS
 +WINAPI
 +NCryptFreeObject(
 +    _In_    NCRYPT_HANDLE hObject);
- 
++
  
  // NCryptOpenKey flags
-@@ -827,15 +842,16 @@
+ #define NCRYPT_MACHINE_KEY_FLAG         0x00000020
+@@ -827,15 +842,16 @@ NCryptFreeBuffer(
  #if (NTDDI_VERSION >= NTDDI_WIN10_NI)
  #define NCRYPT_EXTENDED_ERRORS_FLAG     0x10000000
  #endif
@@ -106,7 +108,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
      _In_    DWORD   dwFlags);
  
  
-@@ -843,16 +859,17 @@
+@@ -843,16 +859,17 @@ NCryptOpenKey(
  // NCryptCreatePersistedKey flags
  #define NCRYPT_MACHINE_KEY_FLAG         0x00000020
  #define NCRYPT_OVERWRITE_KEY_FLAG       0x00000080
@@ -126,7 +128,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
      _In_    DWORD   dwFlags);
  
  
-@@ -1268,6 +1285,7 @@
+@@ -1268,6 +1285,7 @@ typedef struct __NCRYPT_PCP_RAW_POLICYDIGEST
  
  // NCryptGetProperty flags
  #define NCRYPT_PERSIST_ONLY_FLAG        0x40000000
@@ -134,7 +136,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
  
  _Check_return_
  _Success_( return == 0 )
-@@ -1286,6 +1304,7 @@
+@@ -1286,6 +1304,7 @@ NCryptGetProperty(
  // NCryptSetProperty flags
  #define NCRYPT_PERSIST_FLAG             0x80000000
  #define NCRYPT_PERSIST_ONLY_FLAG        0x40000000
@@ -142,7 +144,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
  
  _Check_return_
  SECURITY_STATUS
-@@ -1301,6 +1320,7 @@
+@@ -1301,6 +1320,7 @@ NCryptSetProperty(
  
  // NCryptFinalizeKey flags
  #define     NCRYPT_WRITE_KEY_TO_LEGACY_STORE_FLAG   0x00000200
@@ -150,7 +152,23 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
  
  _Check_return_
  SECURITY_STATUS
-@@ -1450,6 +1470,7 @@
+@@ -1311,6 +1331,7 @@ NCryptFinalizeKey(
+ 
+ 
+ 
++_Win32_SupportedOS_WindowsVista_
+ _Check_return_
+ SECURITY_STATUS
+ WINAPI
+@@ -1326,6 +1347,7 @@ NCryptEncrypt(
+ 
+ 
+ 
++_Win32_SupportedOS_WindowsVista_
+ _Check_return_
+ SECURITY_STATUS
+ WINAPI
+@@ -1450,6 +1472,7 @@ typedef struct _NCRYPT_PQ_BLOB
  #define NCRYPT_MACHINE_KEY_FLAG         0x00000020
  #define NCRYPT_DO_NOT_FINALIZE_FLAG     0x00000400
  #define NCRYPT_EXPORT_LEGACY_FLAG       0x00000800
@@ -158,7 +176,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
  
  _Check_return_
  SECURITY_STATUS
-@@ -1459,7 +1480,7 @@
+@@ -1459,13 +1482,14 @@ NCryptImportKey(
      _In_opt_ NCRYPT_KEY_HANDLE hImportKey,
      _In_    LPCWSTR pszBlobType,
      _In_opt_ NCryptBufferDesc *pParameterList,
@@ -167,7 +185,38 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
      _In_reads_bytes_(cbData) PBYTE pbData,
      _In_    DWORD   cbData,
      _In_    DWORD   dwFlags);
-@@ -1518,29 +1539,24 @@
+ 
+ 
+ 
++_Win32_SupportedOS_WindowsVista_
+ _Check_return_
+ SECURITY_STATUS
+ WINAPI
+@@ -1481,6 +1505,7 @@ NCryptExportKey(
+ 
+ 
+ 
++_Win32_SupportedOS_WindowsVista_
+ _Check_return_
+ SECURITY_STATUS
+ WINAPI
+@@ -1496,6 +1521,7 @@ NCryptSignHash(
+ 
+ 
+ 
++_Win32_SupportedOS_WindowsVista_
+ _Check_return_
+ SECURITY_STATUS
+ WINAPI
+@@ -1510,6 +1536,7 @@ NCryptVerifySignature(
+ 
+ 
+ 
++_Win32_SupportedOS_WindowsVista_
+ SECURITY_STATUS
+ WINAPI
+ NCryptDeleteKey(
+@@ -1518,29 +1545,24 @@ NCryptDeleteKey(
  
  
  
@@ -201,7 +250,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
      _In_    DWORD   dwFlags);
  
  #endif // WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
-@@ -1554,6 +1570,7 @@
+@@ -1554,6 +1576,7 @@ NCryptTranslateHandle(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -209,7 +258,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
  
  _Check_return_
  SECURITY_STATUS
-@@ -1567,6 +1584,7 @@
+@@ -1567,6 +1590,7 @@ NCryptNotifyChangeKey(
  
  #endif // WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
  #pragma endregion
@@ -217,7 +266,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
  
  _Check_return_
  SECURITY_STATUS
-@@ -1594,6 +1612,7 @@
+@@ -1579,6 +1603,7 @@ NCryptSecretAgreement(
+ 
+ 
+ 
++_Win32_SupportedOS_WindowsVista_
+ _Check_return_
+ SECURITY_STATUS
+ WINAPI
+@@ -1594,6 +1619,7 @@ NCryptDeriveKey(
  
  
  #if (NTDDI_VERSION >= NTDDI_WIN8)
@@ -225,7 +282,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
  
  _Check_return_
  SECURITY_STATUS
-@@ -1610,6 +1629,7 @@
+@@ -1610,6 +1636,7 @@ NCryptKeyDerivation(
  
  
  #if (NTDDI_VERSION >= NTDDI_WINTHRESHOLD)
@@ -233,7 +290,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
  
  _Check_return_
  SECURITY_STATUS
-@@ -1628,6 +1648,7 @@
+@@ -1628,6 +1655,7 @@ NCryptCreateClaim(
  
  
  #if (NTDDI_VERSION >= NTDDI_WINTHRESHOLD)
@@ -241,7 +298,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ncrypt.h b/generation/Win
  
  _Check_return_
  SECURITY_STATUS
-@@ -1661,3 +1682,18 @@
+@@ -1661,3 +1689,18 @@ NCryptVerifyClaim(
  
  #endif // __NCRYPT_H__
  

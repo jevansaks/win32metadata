@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h
+index f91b63b4..6e8ce9c0 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  /********************************************************************************
  *                                                                               *
  * mmiscapi.h -- ApiSet Contract for api-ms-win-mm-misc-l1-1                     *
-@@ -94,6 +95,7 @@
+@@ -94,6 +95,7 @@ typedef struct tagDRVCONFIGINFO {
  #ifdef _WIN32
  
  typedef LRESULT (CALLBACK* DRIVERPROC)(DWORD_PTR, HDRVR, UINT, LPARAM, LPARAM);
@@ -15,7 +16,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  LRESULT
-@@ -103,6 +105,7 @@
+@@ -103,6 +105,7 @@ CloseDriver(
      _In_ LPARAM lParam1,
      _In_ LPARAM lParam2
      );
@@ -23,7 +24,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  HDRVR
-@@ -112,6 +115,7 @@
+@@ -112,6 +115,7 @@ OpenDriver(
      _In_ LPCWSTR szSectionName,
      _In_ LPARAM lParam2
      );
@@ -31,7 +32,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  LRESULT
-@@ -122,6 +126,7 @@
+@@ -122,6 +126,7 @@ SendDriverMessage(
      _In_ LPARAM lParam1,
      _In_ LPARAM lParam2
      );
@@ -39,7 +40,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  HMODULE
-@@ -129,6 +134,7 @@
+@@ -129,6 +134,7 @@ WINAPI
  DrvGetModuleHandle(
      _In_ HDRVR hDriver
      );
@@ -47,7 +48,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  HMODULE
-@@ -136,6 +142,7 @@
+@@ -136,6 +142,7 @@ WINAPI
  GetDriverModuleHandle(
      _In_ HDRVR hDriver
      );
@@ -55,7 +56,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  LRESULT
-@@ -169,6 +176,7 @@
+@@ -169,6 +176,7 @@ LRESULT   WINAPI DrvDefDriverProc(DWORD dwDriverIdentifier, HDRVR hdrvr, UINT uM
  
  #define DRV_MCI_FIRST          DRV_RESERVED
  #define DRV_MCI_LAST           (DRV_RESERVED + 0xFFF)
@@ -63,7 +64,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  /***************************************************************************
  
-@@ -381,6 +389,7 @@
+@@ -187,6 +195,7 @@ DriverCallback(
+     DWORD_PTR dwParam2
+     );
+ 
++_Win32_SupportedOS_Windows81_
+ /****************************************************************************
+ 
+   Sound schemes
+@@ -381,6 +390,7 @@ typedef const MMCKINFO *LPCMMCKINFO;
  
  /* MMIO function prototypes */
  #ifdef _WIN32
@@ -71,7 +80,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  FOURCC
-@@ -389,6 +398,7 @@
+@@ -389,6 +399,7 @@ mmioStringToFOURCCA(
      LPCSTR sz,
      _In_ UINT uFlags
      );
@@ -79,7 +88,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  FOURCC
-@@ -403,6 +413,7 @@
+@@ -403,6 +414,7 @@ mmioStringToFOURCCW(
  #else
  #define mmioStringToFOURCC  mmioStringToFOURCCA
  #endif // !UNICODE
@@ -87,7 +96,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  WINMMAPI
  LPMMIOPROC
  WINAPI
-@@ -411,6 +422,7 @@
+@@ -411,6 +423,7 @@ mmioInstallIOProcA(
      _In_opt_ LPMMIOPROC pIOProc,
      _In_ DWORD dwFlags
      );
@@ -95,7 +104,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  LPMMIOPROC
-@@ -426,6 +438,7 @@
+@@ -426,6 +439,7 @@ mmioInstallIOProcW(
  #else
  #define mmioInstallIOProc  mmioInstallIOProcA
  #endif // !UNICODE
@@ -103,7 +112,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  WINMMAPI
  HMMIO
  WINAPI
-@@ -434,6 +447,7 @@
+@@ -434,6 +448,7 @@ mmioOpenA(
      _Inout_opt_ LPMMIOINFO pmmioinfo,
      _In_ DWORD fdwOpen
      );
@@ -111,7 +120,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  HMMIO
-@@ -449,6 +463,7 @@
+@@ -449,6 +464,7 @@ mmioOpenW(
  #else
  #define mmioOpen  mmioOpenA
  #endif // !UNICODE
@@ -119,7 +128,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  WINMMAPI
  MMRESULT
  WINAPI
-@@ -458,6 +473,7 @@
+@@ -458,6 +474,7 @@ mmioRenameA(
      _In_opt_ LPCMMIOINFO pmmioinfo,
      _In_ DWORD fdwRename
      );
@@ -127,7 +136,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  MMRESULT
-@@ -482,6 +498,7 @@
+@@ -482,6 +499,7 @@ HMMIO WINAPI mmioOpen(_Inout_opt_ LPSTR pszFileName, LPMMIOINFO pmmioinfo, DWORD
  MMRESULT WINAPI mmioRename( _In_ LPCSTR pszFileName, _In_ LPCSTR pszNewFileName, _In_opt_ const MMIOINFO FAR* pmmioinfo, _In_ DWORD fdwRename);
  #endif /* ifdef WINVER >= 0x030a */
  #endif
@@ -135,7 +144,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  MMRESULT
-@@ -490,6 +507,7 @@
+@@ -490,6 +508,7 @@ mmioClose(
      _In_ HMMIO hmmio,
      _In_ UINT fuClose
      );
@@ -143,7 +152,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  LONG
-@@ -499,6 +517,7 @@
+@@ -499,6 +518,7 @@ mmioRead(
      _Out_writes_bytes_(cch) HPSTR pch,
      _In_ LONG cch
      );
@@ -151,7 +160,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  LONG
-@@ -508,6 +527,7 @@
+@@ -508,6 +528,7 @@ mmioWrite(
      _In_reads_bytes_(cch) const char  _huge * pch,
      _In_ LONG cch
      );
@@ -159,7 +168,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  LONG
-@@ -517,6 +537,7 @@
+@@ -517,6 +538,7 @@ mmioSeek(
      _In_ LONG lOffset,
      _In_ int iOrigin
      );
@@ -167,7 +176,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  MMRESULT
-@@ -526,6 +547,7 @@
+@@ -526,6 +548,7 @@ mmioGetInfo(
      _Out_ LPMMIOINFO pmmioinfo,
      _In_ UINT fuInfo
      );
@@ -175,7 +184,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  MMRESULT
-@@ -535,6 +557,7 @@
+@@ -535,6 +558,7 @@ mmioSetInfo(
      _In_ LPCMMIOINFO pmmioinfo,
      _In_ UINT fuInfo
      );
@@ -183,7 +192,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  MMRESULT
-@@ -545,6 +568,7 @@
+@@ -545,6 +569,7 @@ mmioSetBuffer(
      _In_ LONG cchBuffer,
      _In_ UINT fuBuffer
      );
@@ -191,7 +200,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  MMRESULT
-@@ -553,6 +577,7 @@
+@@ -553,6 +578,7 @@ mmioFlush(
      _In_ HMMIO hmmio,
      _In_ UINT fuFlush
      );
@@ -199,7 +208,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  MMRESULT
-@@ -562,6 +587,7 @@
+@@ -562,6 +588,7 @@ mmioAdvance(
      _In_opt_ LPMMIOINFO pmmioinfo,
      _In_ UINT fuAdvance
      );
@@ -207,7 +216,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  LRESULT
-@@ -572,6 +598,7 @@
+@@ -572,6 +599,7 @@ mmioSendMessage(
      _In_opt_ LPARAM lParam1,
      _In_opt_ LPARAM lParam2
      );
@@ -215,7 +224,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  MMRESULT
-@@ -582,6 +609,7 @@
+@@ -582,6 +610,7 @@ mmioDescend(
      _In_opt_ const MMCKINFO  FAR * pmmckiParent,
      _In_ UINT fuDescend
      );
@@ -223,7 +232,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mmiscapi.h b/generation/W
  
  WINMMAPI
  MMRESULT
-@@ -591,6 +619,7 @@
+@@ -591,6 +620,7 @@ mmioAscend(
      _In_ LPMMCKINFO pmmcki,
      _In_ UINT fuAscend
      );

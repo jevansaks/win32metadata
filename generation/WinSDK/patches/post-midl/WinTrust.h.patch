@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinTrust.h b/generation/WinSDK/RecompiledIdlHeaders/um/WinTrust.h
+index 7675a39d..c0de40f7 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/WinTrust.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/WinTrust.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinTrust.h b/generation/W
  //+-------------------------------------------------------------------------
  //
  //  Microsoft Windows
-@@ -373,6 +374,7 @@
+@@ -373,6 +374,7 @@ typedef struct WINTRUST_CERT_INFO_
  } WINTRUST_CERT_INFO, *PWINTRUST_CERT_INFO;
  
  #include <poppack.h>
@@ -15,7 +16,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinTrust.h b/generation/W
  
  
  //////////////////////////////////////////////////////////////////////////////
-@@ -461,6 +463,7 @@
+@@ -461,6 +463,7 @@ typedef struct WINTRUST_CERT_INFO_
  //
  extern LONG WINAPI WinVerifyTrust(HWND hwnd, GUID *pgActionID,
                                    LPVOID pWVTData);
@@ -23,25 +24,27 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinTrust.h b/generation/W
  
  // This API returns a Win32 error code, previously it was declared to return HRESULT.
  // Do not test the result with SUCCEEDED() or FAILED(), any non-zero value represents
-@@ -521,7 +524,7 @@
+@@ -521,7 +524,8 @@ extern long WINAPI WinVerifyTrustEx(HWND hwnd, GUID *pgActionID, WINTRUST_DATA *
  //  This API call is exported from WINTRUST.DLL and is the recommended method
  //  of retrieving the DWORD representing the Policy Flags.
  //
 -extern void WINAPI      WintrustGetRegPolicyFlags(DWORD *pdwPolicyFlags);
++_Win32_SupportedOS_WindowsXP_
 +extern void WINAPI      WintrustGetRegPolicyFlags(_Win32_AssociatedEnum_(WINTRUST_POLICY_FLAGS) DWORD *pdwPolicyFlags);
  
  //////////////////////////////////////////////////////////////////////////////
  //
-@@ -532,7 +535,7 @@
+@@ -532,7 +536,8 @@ extern void WINAPI      WintrustGetRegPolicyFlags(DWORD *pdwPolicyFlags);
  //  WintrustGetRegPolicyFlags to get the current value and or/and the value
  //  you need then call the set the flags.
  //
 -extern BOOL WINAPI      WintrustSetRegPolicyFlags(DWORD dwPolicyFlags);
++_Win32_SupportedOS_WindowsXP_
 +extern BOOL WINAPI      WintrustSetRegPolicyFlags(_Win32_AssociatedEnum_(WINTRUST_POLICY_FLAGS) DWORD dwPolicyFlags);
  
  
  
-@@ -1080,6 +1083,8 @@
+@@ -1080,6 +1085,8 @@ typedef struct _CRYPT_PROVIDER_DEFUSAGE
  //
  #define WT_PROVIDER_DLL_NAME                L"WINTRUST.DLL"
  #define WT_PROVIDER_CERTTRUST_FUNCTION      L"WintrustCertificateTrust"
@@ -50,7 +53,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinTrust.h b/generation/W
  
  //////////////////////////////////////////////////////////////////////////////
  //
-@@ -1103,6 +1108,7 @@
+@@ -1103,6 +1110,7 @@ extern BOOL WINAPI  WintrustAddActionID(_In_ GUID *pgActionID,
  // Set this flag to return registry errors. If FALSE is returned,
  // LastError is set.
  #define WT_ADD_ACTION_ID_RET_RESULT_FLAG    0x1
@@ -58,7 +61,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinTrust.h b/generation/W
  
  
  //////////////////////////////////////////////////////////////////////////////
-@@ -1117,6 +1123,7 @@
+@@ -1117,6 +1125,7 @@ extern BOOL WINAPI  WintrustAddActionID(_In_ GUID *pgActionID,
  //      FALSE:                          Errors occured.  See GetLastError()
  //
  extern BOOL WINAPI  WintrustRemoveActionID(_In_ GUID *pgActionID);
@@ -66,7 +69,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinTrust.h b/generation/W
  
  //////////////////////////////////////////////////////////////////////////////
  //
-@@ -1129,6 +1136,8 @@
+@@ -1129,6 +1138,8 @@ extern BOOL WINAPI  WintrustRemoveActionID(_In_ GUID *pgActionID);
  //      FALSE                           fail.
  //
  extern BOOL WINAPI WintrustLoadFunctionPointers(GUID *pgActionID, CRYPT_PROVIDER_FUNCTIONS *pPfns);
@@ -75,11 +78,13 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinTrust.h b/generation/W
  
  
  //////////////////////////////////////////////////////////////////////////////
-@@ -1162,22 +1171,28 @@
+@@ -1162,22 +1173,30 @@ extern BOOL WINAPI              WintrustAddDefaultForUsage(_In_ const char *pszU
  //
  #define                             DWACTION_ALLOCANDFILL           1
  #define                             DWACTION_FREE                   2
 -extern BOOL WINAPI              WintrustGetDefaultForUsage(_In_ DWORD dwAction,
++_Win32_SetLastError_
++_Win32_SupportedOS_WindowsXP_
 +extern BOOL WINAPI              WintrustGetDefaultForUsage(_Win32_AssociatedEnum_(WINTRUST_GET_DEFAULT_FOR_USAGE_ACTION) _In_ DWORD dwAction,
                                                             _In_ const char *pszUsageOID,
                                                             _Inout_ CRYPT_PROVIDER_DEFUSAGE *psUsage);
@@ -105,7 +110,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinTrust.h b/generation/W
  
  extern HRESULT WINAPI                   WTHelperCertCheckValidSignature(CRYPT_PROVIDER_DATA *pProvData);
  
-@@ -1609,6 +1624,7 @@
+@@ -1609,6 +1628,7 @@ typedef struct _WIN_SPUB_TRUSTED_PUBLISHER_DATA
  } WIN_SPUB_TRUSTED_PUBLISHER_DATA, *LPWIN_SPUB_TRUSTED_PUBLISHER_DATA;
  
  #endif
@@ -113,7 +118,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinTrust.h b/generation/W
  
  
  
-@@ -1657,12 +1673,14 @@
+@@ -1657,12 +1677,14 @@ extern BOOL WINAPI OpenPersonalTrustDBDialogEx(
  #define WT_TRUSTDBDIALOG_ONLY_PUB_TAB_FLAG      0x00000002
  #define WT_TRUSTDBDIALOG_WRITE_LEGACY_REG_FLAG  0x00000100
  #define WT_TRUSTDBDIALOG_WRITE_IEAK_STORE_FLAG  0x00000200
@@ -128,7 +133,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinTrust.h b/generation/W
  
  //////////////////////////////////////////////////////////////////////////////
  //
-@@ -1698,3 +1716,23 @@
+@@ -1698,3 +1720,23 @@ WintrustSetDefaultIncludePEPageHashes(
  #pragma endregion
  
  #endif // WINTRUST_H

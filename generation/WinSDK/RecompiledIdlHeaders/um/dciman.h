@@ -82,8 +82,11 @@ extern BOOL WINAPI WinWatchNotify(HWINWATCH hWW, WINWATCHNOTIFYPROC NotifyCallba
 /****************************************************************************
  helper functions to call DCIMAN16.DLL
  ***************************************************************************/
+_Win32_SupportedOS_Windows2000_
 extern void WINAPI DCIEndAccess(LPDCISURFACEINFO pdci);
+_Win32_SupportedOS_Windows2000_
 extern DCIRVAL WINAPI DCIBeginAccess(LPDCISURFACEINFO pdci, int x, int y, int dx, int dy);
+_Win32_SupportedOS_Windows2000_
 extern void WINAPI DCIDestroy(LPDCISURFACEINFO pdci);
 extern DCIRVAL WINAPI DCIDraw(LPDCIOFFSCREEN pdci);
 extern DCIRVAL WINAPI DCISetClipList(LPDCIOFFSCREEN pdci, LPRGNDATA prd);

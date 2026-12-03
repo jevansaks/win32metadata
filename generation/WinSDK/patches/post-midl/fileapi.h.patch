@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h
+index a599200b..a6631510 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h
 @@ -17,6 +17,7 @@
@@ -138,10 +139,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -208,22 +232,24 @@ FindCloseChangeNotification(
+@@ -208,22 +232,28 @@ FindCloseChangeNotification(
      _In_ HANDLE hChangeHandle
      );
  
++_Win32_SetLastError_
++_Win32_SupportedOS_WindowsXP_
 +_Win32_RAIIFree_(FindCloseChangeNotification)
  WINBASEAPI
  HANDLE
@@ -153,6 +156,8 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
 +    _Win32_AssociatedEnum_(FILE_NOTIFY_CHANGE) _In_ DWORD dwNotifyFilter
      );
  
++_Win32_SetLastError_
++_Win32_SupportedOS_WindowsXP_
 +_Win32_RAIIFree_(FindCloseChangeNotification)
  WINBASEAPI
  HANDLE
@@ -165,43 +170,47 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
      );
  
  #ifdef UNICODE
-@@ -238,6 +264,8 @@ FindFirstChangeNotificationW(
+@@ -238,6 +268,9 @@ FindFirstChangeNotificationW(
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_RAIIFree_(FindClose)
 +_Win32_SetLastError_
  WINBASEAPI
  HANDLE
  WINAPI
-@@ -246,6 +274,8 @@ FindFirstFileA(
+@@ -246,6 +279,9 @@ FindFirstFileA(
      _Out_ LPWIN32_FIND_DATAA lpFindFileData
      );
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_RAIIFree_(FindClose)
 +_Win32_SetLastError_
  WINBASEAPI
  HANDLE
  WINAPI
-@@ -262,6 +292,8 @@ FindFirstFileW(
+@@ -262,6 +298,9 @@ FindFirstFileW(
  
  #if (_WIN32_WINNT >= 0x0400)
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_RAIIFree_(FindClose)
 +_Win32_SetLastError_
  WINBASEAPI
  HANDLE
  WINAPI
-@@ -274,6 +306,8 @@ FindFirstFileExA(
+@@ -274,6 +313,9 @@ FindFirstFileExA(
      _In_ DWORD dwAdditionalFlags
      );
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_RAIIFree_(FindClose)
 +_Win32_SetLastError_
  WINBASEAPI
  HANDLE
  WINAPI
-@@ -300,6 +334,13 @@ FindFirstFileExW(
+@@ -300,6 +342,14 @@ FindFirstFileExW(
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
  
@@ -210,12 +219,13 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
 +_Win32_SupportedOS_WindowsXP_
 +WINBASEAPI BOOL WINAPI FindVolumeClose(_In_ HANDLE hFindVolume);
 +#endif
++_Win32_SupportedOS_WindowsXP_
 +_Win32_RAIIFree_(FindVolumeClose)
 +_Win32_SetLastError_
  WINBASEAPI
  HANDLE
  WINAPI
-@@ -311,6 +352,8 @@ FindFirstVolumeW(
+@@ -311,6 +361,8 @@ FindFirstVolumeW(
  #ifdef UNICODE
  #define FindFirstVolume FindFirstVolumeW
  #endif // !UNICODE
@@ -224,7 +234,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -324,6 +367,8 @@ FindNextChangeNotification(
+@@ -324,6 +376,8 @@ FindNextChangeNotification(
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -233,7 +243,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -332,6 +377,8 @@ FindNextFileA(
+@@ -332,6 +386,8 @@ FindNextFileA(
      _In_ HANDLE hFindFile,
      _Out_ LPWIN32_FIND_DATAA lpFindFileData
      );
@@ -242,7 +252,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -352,6 +399,8 @@ FindNextFileW(
+@@ -352,6 +408,8 @@ FindNextFileW(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -251,7 +261,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -365,6 +414,8 @@ FindNextVolumeW(
+@@ -365,6 +423,8 @@ FindNextVolumeW(
  #ifdef UNICODE
  #define FindNextVolume FindNextVolumeW
  #endif
@@ -260,7 +270,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -378,6 +429,8 @@ FindVolumeClose(
+@@ -378,6 +438,8 @@ FindVolumeClose(
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -269,7 +279,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -385,6 +438,8 @@ WINAPI
+@@ -385,6 +447,8 @@ WINAPI
  FlushFileBuffers(
      _In_ HANDLE hFile
      );
@@ -278,7 +288,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -396,6 +451,8 @@ GetDiskFreeSpaceA(
+@@ -396,6 +460,8 @@ GetDiskFreeSpaceA(
      _Out_opt_ LPDWORD lpNumberOfFreeClusters,
      _Out_opt_ LPDWORD lpTotalNumberOfClusters
      );
@@ -287,7 +297,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -413,6 +470,8 @@ GetDiskFreeSpaceW(
+@@ -413,6 +479,8 @@ GetDiskFreeSpaceW(
  #else
  #define GetDiskFreeSpace  GetDiskFreeSpaceA
  #endif // !UNICODE
@@ -296,7 +306,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -423,6 +482,8 @@ GetDiskFreeSpaceExA(
+@@ -423,6 +491,8 @@ GetDiskFreeSpaceExA(
      _Out_opt_ PULARGE_INTEGER lpTotalNumberOfBytes,
      _Out_opt_ PULARGE_INTEGER lpTotalNumberOfFreeBytes
      );
@@ -305,7 +315,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -564,6 +625,7 @@ GetDiskSpaceInformationW(
+@@ -564,6 +634,7 @@ GetDiskSpaceInformationW(
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -313,7 +323,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  UINT
-@@ -571,6 +633,7 @@ WINAPI
+@@ -571,6 +642,7 @@ WINAPI
  GetDriveTypeA(
      _In_opt_ LPCSTR lpRootPathName
      );
@@ -321,7 +331,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  UINT
-@@ -593,14 +656,20 @@ typedef struct _WIN32_FILE_ATTRIBUTE_DATA {
+@@ -593,14 +665,20 @@ typedef struct _WIN32_FILE_ATTRIBUTE_DATA {
      DWORD nFileSizeHigh;
      DWORD nFileSizeLow;
  } WIN32_FILE_ATTRIBUTE_DATA, *LPWIN32_FILE_ATTRIBUTE_DATA;
@@ -342,7 +352,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  WINBASEAPI
  DWORD
  WINAPI
-@@ -613,6 +682,8 @@ GetFileAttributesW(
+@@ -613,6 +691,8 @@ GetFileAttributesW(
  #else
  #define GetFileAttributes  GetFileAttributesA
  #endif // !UNICODE
@@ -351,7 +361,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -622,6 +693,8 @@ GetFileAttributesExA(
+@@ -622,6 +702,8 @@ GetFileAttributesExA(
      _In_ GET_FILEEX_INFO_LEVELS fInfoLevelId,
      _Out_writes_bytes_(sizeof(WIN32_FILE_ATTRIBUTE_DATA)) LPVOID lpFileInformation
      );
@@ -360,7 +370,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -650,6 +723,8 @@ typedef struct _BY_HANDLE_FILE_INFORMATION {
+@@ -650,6 +732,8 @@ typedef struct _BY_HANDLE_FILE_INFORMATION {
      DWORD nFileIndexHigh;
      DWORD nFileIndexLow;
  } BY_HANDLE_FILE_INFORMATION, *PBY_HANDLE_FILE_INFORMATION, *LPBY_HANDLE_FILE_INFORMATION;
@@ -369,7 +379,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -664,6 +739,8 @@ GetFileInformationByHandle(
+@@ -664,6 +748,8 @@ GetFileInformationByHandle(
  
  #pragma region Desktop Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -378,7 +388,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  DWORD
-@@ -678,6 +755,8 @@ GetFileSize(
+@@ -678,6 +764,8 @@ GetFileSize(
  
  #pragma region Application Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -387,16 +397,17 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -687,6 +766,8 @@ GetFileSizeEx(
+@@ -687,6 +775,9 @@ GetFileSizeEx(
      _Out_ PLARGE_INTEGER lpFileSize
      );
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_AssociatedEnum_(FILE_TYPE)
 +_Win32_SetLastError_
  WINBASEAPI
  DWORD
  WINAPI
-@@ -695,6 +776,8 @@ GetFileType(
+@@ -695,6 +786,8 @@ GetFileType(
      );
  
  #if (_WIN32_WINNT >= 0x0600)
@@ -405,7 +416,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  DWORD
-@@ -703,9 +786,10 @@ GetFinalPathNameByHandleA(
+@@ -703,9 +796,11 @@ GetFinalPathNameByHandleA(
      _In_ HANDLE hFile,
      _Out_writes_(cchFilePath) LPSTR lpszFilePath,
      _In_ DWORD cchFilePath,
@@ -413,11 +424,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
 +    _Win32_AssociatedEnum_(GETFINALPATHNAMEBYHANDLE_FLAGS) _In_ DWORD dwFlags
      );
  
++_Win32_SupportedOS_WindowsVista_
 +_Win32_SetLastError_
  WINBASEAPI
  DWORD
  WINAPI
-@@ -713,7 +797,7 @@ GetFinalPathNameByHandleW(
+@@ -713,7 +808,7 @@ GetFinalPathNameByHandleW(
      _In_ HANDLE hFile,
      _Out_writes_(cchFilePath) LPWSTR lpszFilePath,
      _In_ DWORD cchFilePath,
@@ -426,7 +438,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
      );
  
  #ifdef UNICODE
-@@ -723,6 +807,8 @@ GetFinalPathNameByHandleW(
+@@ -723,6 +818,8 @@ GetFinalPathNameByHandleW(
  #endif // !UNICODE
  
  #endif // (_WIN32_WINNT >= 0x0600)
@@ -435,7 +447,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -733,6 +819,8 @@ GetFileTime(
+@@ -733,6 +830,8 @@ GetFileTime(
      _Out_opt_ LPFILETIME lpLastAccessTime,
      _Out_opt_ LPFILETIME lpLastWriteTime
      );
@@ -444,7 +456,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  _Success_(return != 0 && return < nBufferLength)
-@@ -748,6 +836,8 @@ GetFullPathNameW(
+@@ -748,6 +847,8 @@ GetFullPathNameW(
  #ifdef UNICODE
  #define GetFullPathName  GetFullPathNameW
  #endif
@@ -453,7 +465,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  _Success_(return != 0 && return < nBufferLength)
-@@ -763,6 +853,8 @@ GetFullPathNameA(
+@@ -763,6 +864,8 @@ GetFullPathNameA(
  #ifndef UNICODE
  #define GetFullPathName GetFullPathNameA
  #endif
@@ -462,7 +474,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  DWORD
-@@ -776,6 +868,8 @@ GetLogicalDrives(
+@@ -776,6 +879,8 @@ GetLogicalDrives(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -471,7 +483,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  DWORD
-@@ -794,6 +888,8 @@ GetLogicalDriveStringsW(
+@@ -794,6 +899,8 @@ GetLogicalDriveStringsW(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -480,7 +492,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  _Success_(return != 0 && return < cchBuffer)
-@@ -808,6 +904,8 @@ GetLongPathNameA(
+@@ -808,6 +915,8 @@ GetLongPathNameA(
  #ifndef UNICODE
  #define GetLongPathName GetLongPathNameA
  #endif
@@ -489,7 +501,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  _Success_(return != 0 && return < cchBuffer)
-@@ -840,6 +938,8 @@ AreShortNamesEnabled(
+@@ -840,6 +949,8 @@ AreShortNamesEnabled(
      );
  
  #endif // (NTDDI_VERSION >= NTDDI_WIN10_FE)
@@ -498,7 +510,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  _Success_(return != 0 && return < cchBuffer)
-@@ -860,6 +960,8 @@ GetShortPathNameW(
+@@ -860,6 +971,8 @@ GetShortPathNameW(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -507,7 +519,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  UINT
-@@ -882,6 +984,8 @@ GetTempFileNameW(
+@@ -882,6 +995,8 @@ GetTempFileNameW(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
  
  #if (_WIN32_WINNT >= 0x0600)
@@ -516,7 +528,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -898,6 +1002,8 @@ GetVolumeInformationByHandleW(
+@@ -898,6 +1013,8 @@ GetVolumeInformationByHandleW(
      );
  
  #endif /* _WIN32_WINNT >=  0x0600 */
@@ -525,7 +537,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -916,6 +1022,8 @@ GetVolumeInformationW(
+@@ -916,6 +1033,8 @@ GetVolumeInformationW(
  #ifdef UNICODE
  #define GetVolumeInformation  GetVolumeInformationW
  #endif
@@ -534,7 +546,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -929,6 +1037,8 @@ GetVolumePathNameW(
+@@ -929,6 +1048,8 @@ GetVolumePathNameW(
  #ifdef UNICODE
  #define GetVolumePathName  GetVolumePathNameW
  #endif
@@ -543,7 +555,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -937,6 +1047,8 @@ LocalFileTimeToFileTime(
+@@ -937,6 +1058,8 @@ LocalFileTimeToFileTime(
      _In_ CONST FILETIME* lpLocalFileTime,
      _Out_ LPFILETIME lpFileTime
      );
@@ -552,7 +564,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -948,13 +1060,15 @@ LockFile(
+@@ -948,13 +1071,15 @@ LockFile(
      _In_ DWORD nNumberOfBytesToLockLow,
      _In_ DWORD nNumberOfBytesToLockHigh
      );
@@ -569,7 +581,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
      _Reserved_ DWORD dwReserved,
      _In_ DWORD nNumberOfBytesToLockLow,
      _In_ DWORD nNumberOfBytesToLockHigh,
-@@ -966,7 +1080,10 @@ LockFileEx(
+@@ -966,7 +1091,10 @@ LockFileEx(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -580,7 +592,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  WINBASEAPI
  DWORD
  WINAPI
-@@ -985,6 +1102,8 @@ QueryDosDeviceW(
+@@ -985,6 +1113,8 @@ QueryDosDeviceW(
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -589,7 +601,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  _Must_inspect_result_
-@@ -997,6 +1116,8 @@ ReadFile(
+@@ -997,6 +1127,8 @@ ReadFile(
      _Out_opt_ LPDWORD lpNumberOfBytesRead,
      _Inout_opt_ LPOVERLAPPED lpOverlapped
      );
@@ -598,7 +610,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  _Must_inspect_result_
-@@ -1006,9 +1127,11 @@ ReadFileEx(
+@@ -1006,9 +1138,11 @@ ReadFileEx(
      _In_ HANDLE hFile,
      _Out_writes_bytes_opt_(nNumberOfBytesToRead) __out_data_source(FILE) LPVOID lpBuffer,
      _In_ DWORD nNumberOfBytesToRead,
@@ -611,7 +623,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  _Must_inspect_result_
-@@ -1021,6 +1144,8 @@ ReadFileScatter(
+@@ -1021,6 +1155,8 @@ ReadFileScatter(
      _Reserved_ LPDWORD lpReserved,
      _Inout_ LPOVERLAPPED lpOverlapped
      );
@@ -620,7 +632,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -1028,6 +1153,8 @@ WINAPI
+@@ -1028,6 +1164,8 @@ WINAPI
  RemoveDirectoryA(
      _In_ LPCSTR lpPathName
      );
@@ -629,7 +641,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -1041,6 +1168,8 @@ RemoveDirectoryW(
+@@ -1041,6 +1179,8 @@ RemoveDirectoryW(
  #else
  #define RemoveDirectory  RemoveDirectoryA
  #endif // !UNICODE
@@ -638,7 +650,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -1048,6 +1177,8 @@ WINAPI
+@@ -1048,6 +1188,8 @@ WINAPI
  SetEndOfFile(
      _In_ HANDLE hFile
      );
@@ -647,15 +659,16 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -1057,6 +1188,7 @@ SetFileAttributesA(
+@@ -1057,6 +1199,8 @@ SetFileAttributesA(
      _In_ DWORD dwFileAttributes
      );
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_SetLastError_
  WINBASEAPI
  BOOL
  WINAPI
-@@ -1072,6 +1204,8 @@ SetFileAttributesW(
+@@ -1072,6 +1216,8 @@ SetFileAttributesW(
  #endif // !UNICODE
  
  #if (_WIN32_WINNT >= 0x0600)
@@ -664,7 +677,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -1084,6 +1218,8 @@ SetFileInformationByHandle(
+@@ -1084,6 +1230,8 @@ SetFileInformationByHandle(
      );
  
  #endif
@@ -673,7 +686,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  DWORD
-@@ -1092,9 +1228,10 @@ SetFilePointer(
+@@ -1092,9 +1240,11 @@ SetFilePointer(
      _In_ HANDLE hFile,
      _In_ LONG lDistanceToMove,
      _Inout_opt_ PLONG lpDistanceToMoveHigh,
@@ -681,11 +694,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
 +    _Win32_AssociatedEnum_(SET_FILE_POINTER_MOVE_METHOD) _In_ DWORD dwMoveMethod
      );
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_SetLastError_
  WINBASEAPI
  BOOL
  WINAPI
-@@ -1102,9 +1239,10 @@ SetFilePointerEx(
+@@ -1102,9 +1252,11 @@ SetFilePointerEx(
      _In_ HANDLE hFile,
      _In_ LARGE_INTEGER liDistanceToMove,
      _Out_opt_ PLARGE_INTEGER lpNewFilePointer,
@@ -693,11 +707,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
 +    _Win32_AssociatedEnum_(SET_FILE_POINTER_MOVE_METHOD) _In_ DWORD dwMoveMethod
      );
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_SetLastError_
  WINBASEAPI
  BOOL
  WINAPI
-@@ -1116,6 +1254,8 @@ SetFileTime(
+@@ -1116,6 +1268,8 @@ SetFileTime(
      );
  
  #if _WIN32_WINNT >= 0x0501
@@ -706,7 +721,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -1126,6 +1266,8 @@ SetFileValidData(
+@@ -1126,6 +1280,8 @@ SetFileValidData(
      );
  
  #endif // (_WIN32_WINNT >= 0x0501)
@@ -715,7 +730,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -1137,6 +1279,8 @@ UnlockFile(
+@@ -1137,6 +1293,8 @@ UnlockFile(
      _In_ DWORD nNumberOfBytesToUnlockLow,
      _In_ DWORD nNumberOfBytesToUnlockHigh
      );
@@ -724,7 +739,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -1148,6 +1292,8 @@ UnlockFileEx(
+@@ -1148,6 +1306,8 @@ UnlockFileEx(
      _In_ DWORD nNumberOfBytesToUnlockHigh,
      _Inout_ LPOVERLAPPED lpOverlapped
      );
@@ -733,7 +748,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -1159,6 +1305,8 @@ WriteFile(
+@@ -1159,6 +1319,8 @@ WriteFile(
      _Out_opt_ LPDWORD lpNumberOfBytesWritten,
      _Inout_opt_ LPOVERLAPPED lpOverlapped
      );
@@ -742,7 +757,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -1167,9 +1315,11 @@ WriteFileEx(
+@@ -1167,9 +1329,11 @@ WriteFileEx(
      _In_ HANDLE hFile,
      _In_reads_bytes_opt_(nNumberOfBytesToWrite) LPCVOID lpBuffer,
      _In_ DWORD nNumberOfBytesToWrite,
@@ -755,7 +770,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -1181,6 +1331,8 @@ WriteFileGather(
+@@ -1181,6 +1345,8 @@ WriteFileGather(
      _Reserved_ LPDWORD lpReserved,
      _Inout_ LPOVERLAPPED lpOverlapped
      );
@@ -764,7 +779,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  DWORD
-@@ -1199,6 +1351,8 @@ GetTempPathW(
+@@ -1199,6 +1365,8 @@ GetTempPathW(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -773,7 +788,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -1220,6 +1374,8 @@ GetVolumeNameForVolumeMountPointW(
+@@ -1220,6 +1388,8 @@ GetVolumeNameForVolumeMountPointW(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
  
  #if (_WIN32_WINNT >= 0x0501)
@@ -782,7 +797,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -1253,6 +1409,8 @@ typedef struct _CREATEFILE2_EXTENDED_PARAMETERS {
+@@ -1253,6 +1423,8 @@ typedef struct _CREATEFILE2_EXTENDED_PARAMETERS {
      LPSECURITY_ATTRIBUTES lpSecurityAttributes;
      HANDLE hTemplateFile;
  } CREATEFILE2_EXTENDED_PARAMETERS, *PCREATEFILE2_EXTENDED_PARAMETERS, *LPCREATEFILE2_EXTENDED_PARAMETERS;
@@ -791,7 +806,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  HANDLE
-@@ -1261,7 +1419,7 @@ CreateFile2(
+@@ -1261,7 +1433,7 @@ CreateFile2(
      _In_ LPCWSTR lpFileName,
      _In_ DWORD dwDesiredAccess,
      _In_ DWORD dwShareMode,
@@ -800,7 +815,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
      _In_opt_ LPCREATEFILE2_EXTENDED_PARAMETERS pCreateExParams
      );
  
-@@ -1274,6 +1432,8 @@ CreateFile2(
+@@ -1274,6 +1446,8 @@ CreateFile2(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
  
  #if (_WIN32_WINNT >= 0x0600)
@@ -809,7 +824,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -1287,6 +1447,8 @@ SetFileIoOverlappedRange(
+@@ -1287,6 +1461,8 @@ SetFileIoOverlappedRange(
  #endif // _WIN32_WINNT >= 0x0600
  
  #if _WIN32_WINNT >= 0x0501
@@ -818,7 +833,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  DWORD
-@@ -1295,6 +1457,8 @@ GetCompressedFileSizeA(
+@@ -1295,6 +1471,8 @@ GetCompressedFileSizeA(
      _In_ LPCSTR lpFileName,
      _Out_opt_ LPDWORD lpFileSizeHigh
      );
@@ -827,16 +842,17 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  DWORD
-@@ -1328,6 +1492,8 @@ typedef struct _WIN32_FIND_STREAM_DATA {
+@@ -1328,6 +1506,9 @@ typedef struct _WIN32_FIND_STREAM_DATA {
  
  } WIN32_FIND_STREAM_DATA, *PWIN32_FIND_STREAM_DATA;
  
++_Win32_SupportedOS_WindowsVista_
 +_Win32_RAIIFree_(FindClose)
 +_Win32_SetLastError_
  WINBASEAPI
  HANDLE
  WINAPI
-@@ -1337,6 +1503,8 @@ FindFirstStreamW(
+@@ -1337,6 +1518,8 @@ FindFirstStreamW(
      _Out_writes_bytes_(sizeof(WIN32_FIND_STREAM_DATA)) LPVOID lpFindStreamData,
      _Reserved_ DWORD dwFlags
      );
@@ -845,7 +861,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -1353,6 +1521,7 @@ FindNextStreamW(
+@@ -1353,6 +1536,7 @@ FindNextStreamW(
  
  #pragma region Desktop Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -853,7 +869,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -1366,6 +1535,8 @@ AreFileApisANSI(
+@@ -1366,6 +1550,8 @@ AreFileApisANSI(
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -862,16 +878,17 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  DWORD
-@@ -1387,6 +1558,8 @@ GetTempPathA(
+@@ -1387,6 +1573,9 @@ GetTempPathA(
  
  #if _WIN32_WINNT >= 0x0600
  
++_Win32_SupportedOS_WindowsVista_
 +_Win32_RAIIFree_(FindClose)
 +_Win32_SetLastError_
  WINBASEAPI
  HANDLE
  WINAPI
-@@ -1396,6 +1569,8 @@ FindFirstFileNameW(
+@@ -1396,6 +1585,8 @@ FindFirstFileNameW(
      _Inout_ LPDWORD StringLength,
      _Out_writes_(*StringLength) PWSTR LinkName
      );
@@ -880,7 +897,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -1413,6 +1588,8 @@ FindNextFileNameW(
+@@ -1413,6 +1604,8 @@ FindNextFileNameW(
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -889,7 +906,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  BOOL
-@@ -1437,6 +1614,8 @@ GetVolumeInformationA(
+@@ -1437,6 +1630,8 @@ GetVolumeInformationA(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -898,7 +915,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  UINT
-@@ -1456,6 +1635,7 @@ GetTempFileNameA(
+@@ -1456,6 +1651,7 @@ GetTempFileNameA(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -906,7 +923,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  VOID
-@@ -1463,6 +1643,7 @@ WINAPI
+@@ -1463,6 +1659,7 @@ WINAPI
  SetFileApisToOEM(
      VOID
      );
@@ -914,7 +931,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fileapi.h b/generation/Wi
  
  WINBASEAPI
  VOID
-@@ -1623,3 +1804,8 @@ DeleteFile2W(
+@@ -1623,3 +1820,8 @@ DeleteFile2W(
  #endif
  
  #endif // _APISETFILE_

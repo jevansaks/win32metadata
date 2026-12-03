@@ -1435,6 +1435,7 @@ BCryptEncrypt(
     _In_                                        ULONG   dwFlags);
 
 
+_Win32_SupportedOS_WindowsVista_
 _Must_inspect_result_
 NTSTATUS
 WINAPI
@@ -1451,6 +1452,7 @@ BCryptDecrypt(
     _In_                                        ULONG   dwFlags);
 
 
+_Win32_SupportedOS_WindowsVista_
 _Must_inspect_result_
 NTSTATUS
 WINAPI
@@ -1552,6 +1554,7 @@ BCryptSignHash(
     _In_                                        ULONG   dwFlags);
 
 
+_Win32_SupportedOS_WindowsVista_
 _Must_inspect_result_
 NTSTATUS
 WINAPI
@@ -1565,6 +1568,7 @@ BCryptVerifySignature(
     _In_                        ULONG   dwFlags);
 
 
+_Win32_SupportedOS_WindowsVista_
 _Must_inspect_result_
 NTSTATUS
 WINAPI
@@ -2188,6 +2192,7 @@ BCryptQueryContextFunctionProperty(
 //
 
 #ifdef KERNEL_MODE_CNG
+_Win32_SupportedOS_WindowsVista_
 _Must_inspect_result_
 NTSTATUS
 WINAPI
@@ -2195,6 +2200,7 @@ BCryptRegisterConfigChangeNotify(
     _In_ PRKEVENT pEvent);
 
 #else
+_Win32_SupportedOS_WindowsVista_
 _Must_inspect_result_
 NTSTATUS
 WINAPI
@@ -2203,12 +2209,14 @@ BCryptRegisterConfigChangeNotify(
 #endif
 
 #ifdef KERNEL_MODE_CNG
+_Win32_SupportedOS_WindowsVista_
 NTSTATUS
 WINAPI
 BCryptUnregisterConfigChangeNotify(
     _In_ PRKEVENT pEvent);
 
 #else
+_Win32_SupportedOS_WindowsVista_
 NTSTATUS
 WINAPI
 BCryptUnregisterConfigChangeNotify(

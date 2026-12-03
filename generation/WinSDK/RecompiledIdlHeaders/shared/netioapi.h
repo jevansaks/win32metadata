@@ -2819,6 +2819,7 @@ Return Value:
 
 --*/
 
+_Win32_SupportedOS_WindowsVista_
 _IRQL_requires_max_(PASSIVE_LEVEL)
 IPHLPAPI_DLL_LINKAGE
 _NETIOAPI_SUCCESS_
@@ -3124,6 +3125,7 @@ Return Value:
 
 --*/
 
+_Win32_SupportedOS_10240_
 _IRQL_requires_max_(PASSIVE_LEVEL)
 IPHLPAPI_DLL_LINKAGE
 NET_IF_COMPARTMENT_ID

@@ -2687,6 +2687,8 @@ BOOLAPI HttpAddRequestHeadersA(
     _In_ DWORD dwHeadersLength,
     _Win32_AssociatedEnum_(HTTP_ADDREQ_FLAG) _In_ DWORD dwModifiers
     );
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 BOOLAPI HttpAddRequestHeadersW(
     _In_ HINTERNET hRequest,
     _When_(dwHeadersLength == (DWORD)-1, _In_z_)
@@ -2744,6 +2746,8 @@ BOOLAPI HttpAddRequestHeadersW(
 #define HTTP_ADDREQ_FLAG_REPLACE    0x80000000
 
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 BOOLAPI HttpSendRequestA(
     _In_ HINTERNET hRequest,
     _In_reads_opt_(dwHeadersLength) LPCSTR lpszHeaders,
@@ -4006,6 +4010,7 @@ INTERNETAPI_(DWORD) InternetDialA(
     _Reserved_ DWORD    dwReserved
     );
 
+_Win32_SupportedOS_Windows2000_
 INTERNETAPI_(DWORD) InternetDialW(
     _In_ HWND     hwndParent,
     _In_opt_ LPWSTR   lpszConnectoid,
@@ -4037,6 +4042,7 @@ INTERNETAPI_(DWORD) InternetDial(
 #define INTERNET_DIAL_SHOW_OFFLINE     0x4000
 #define INTERNET_DIAL_UNATTENDED       0x8000
 
+_Win32_SupportedOS_Windows2000_
 INTERNETAPI_(DWORD) InternetHangUp(
     _In_   DWORD_PTR    dwConnection,
     _Reserved_ DWORD        dwReserved);

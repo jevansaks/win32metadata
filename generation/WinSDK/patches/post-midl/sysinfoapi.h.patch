@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h
+index ee369495..4f206a08 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  /********************************************************************************
  *                                                                               *
  * sysinfoapi.h -- ApiSet Contract for api-ms-win-core-sysinfo-l1                *
-@@ -79,6 +80,8 @@
+@@ -79,6 +80,8 @@ typedef struct _MEMORYSTATUSEX {
  #define USER_CET_ENVIRONMENT_SGX2_ENCLAVE         0x00000002
  #define USER_CET_ENVIRONMENT_VBS_ENCLAVE          0x00000010
  #define USER_CET_ENVIRONMENT_VBS_BASIC_ENCLAVE    0x00000011
@@ -16,7 +17,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  BOOL
-@@ -86,6 +89,7 @@
+@@ -86,6 +89,7 @@ WINAPI
  GlobalMemoryStatusEx(
      _Out_ LPMEMORYSTATUSEX lpBuffer
      );
@@ -24,7 +25,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  VOID
-@@ -93,6 +97,7 @@
+@@ -93,6 +97,7 @@ WINAPI
  GetSystemInfo(
      _Out_ LPSYSTEM_INFO lpSystemInfo
      );
@@ -32,7 +33,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  VOID
-@@ -100,6 +105,7 @@
+@@ -100,6 +105,7 @@ WINAPI
  GetSystemTime(
      _Out_ LPSYSTEMTIME lpSystemTime
      );
@@ -40,7 +41,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  VOID
-@@ -107,6 +113,7 @@
+@@ -107,6 +113,7 @@ WINAPI
  GetSystemTimeAsFileTime(
      _Out_ LPFILETIME lpSystemTimeAsFileTime
      );
@@ -48,7 +49,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  VOID
-@@ -121,7 +128,7 @@
+@@ -121,7 +128,7 @@ WINBASEAPI
  BOOL
  WINAPI
  IsUserCetAvailableInEnvironment(
@@ -57,7 +58,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
      );
  
  #endif
-@@ -149,6 +156,7 @@
+@@ -149,6 +156,7 @@ GetSystemLeapSecondInformation(
  
  #pragma region Desktop Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -65,7 +66,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  NOT_BUILD_WINDOWS_DEPRECATE
  WINBASEAPI
-@@ -158,6 +166,8 @@
+@@ -158,6 +166,8 @@ WINAPI
  GetVersion(
      VOID
      );
@@ -74,7 +75,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  BOOL
-@@ -171,6 +181,7 @@
+@@ -171,6 +181,7 @@ SetLocalTime(
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -82,7 +83,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  __drv_preferredFunction("GetTickCount64", "GetTickCount overflows roughly every 49 days.  Code that does not take that into account can loop indefinitely.  GetTickCount64 operates on 64 bit values and does not have that problem")
  WINBASEAPI
-@@ -181,6 +192,7 @@
+@@ -181,6 +192,7 @@ GetTickCount(
      );
  
  #if (_WIN32_WINNT >= 0x0600)
@@ -90,7 +91,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  ULONGLONG
-@@ -196,6 +208,8 @@
+@@ -196,6 +208,8 @@ GetTickCount64(
  
  #pragma region Desktop Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -99,7 +100,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -212,6 +226,8 @@
+@@ -212,6 +226,8 @@ GetSystemTimeAdjustment(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -108,7 +109,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -228,6 +244,8 @@
+@@ -228,6 +244,8 @@ GetSystemTimeAdjustmentPrecise(
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -117,7 +118,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  _Success_(return != 0 && return < uSize)
-@@ -237,6 +255,8 @@
+@@ -237,6 +255,8 @@ GetSystemDirectoryA(
      _Out_writes_to_opt_(uSize,return + 1) LPSTR lpBuffer,
      _In_ UINT uSize
      );
@@ -126,7 +127,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  _Success_(return != 0 && return < uSize)
-@@ -258,6 +278,8 @@
+@@ -258,6 +278,8 @@ GetSystemDirectoryW(
  
  #pragma region Desktop Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -135,7 +136,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  _Must_inspect_result_
-@@ -268,6 +290,8 @@
+@@ -268,6 +290,8 @@ GetWindowsDirectoryA(
      _Out_writes_to_opt_(uSize,return + 1) LPSTR lpBuffer,
      _In_ UINT uSize
      );
@@ -144,7 +145,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  _Must_inspect_result_
-@@ -290,6 +314,8 @@
+@@ -290,6 +314,8 @@ GetWindowsDirectoryW(
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -153,7 +154,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  _Success_(return != 0 && return < uSize)
-@@ -299,6 +325,8 @@
+@@ -299,6 +325,8 @@ GetSystemWindowsDirectoryA(
      _Out_writes_to_opt_(uSize,return + 1) LPSTR lpBuffer,
      _In_ UINT uSize
      );
@@ -162,7 +163,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  _Success_(return != 0 && return < uSize)
-@@ -332,6 +360,8 @@
+@@ -332,6 +360,8 @@ typedef enum _COMPUTER_NAME_FORMAT {
      ComputerNamePhysicalDnsFullyQualified,
      ComputerNameMax
  } COMPUTER_NAME_FORMAT ;
@@ -171,7 +172,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -342,6 +372,8 @@
+@@ -342,6 +372,8 @@ GetComputerNameExA(
      _Out_writes_to_opt_(*nSize,*nSize + 1) LPSTR lpBuffer,
      _Inout_ LPDWORD nSize
      );
@@ -180,7 +181,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -364,6 +396,8 @@
+@@ -364,6 +396,8 @@ GetComputerNameExW(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -189,7 +190,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  BOOL
-@@ -376,6 +410,8 @@
+@@ -376,6 +410,8 @@ SetComputerNameExW(
  #ifdef UNICODE
  #define SetComputerNameEx SetComputerNameExW
  #endif
@@ -198,7 +199,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  BOOL
-@@ -389,6 +425,8 @@
+@@ -389,6 +425,8 @@ SetSystemTime(
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -207,7 +208,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  NOT_BUILD_WINDOWS_DEPRECATE
  WINBASEAPI
-@@ -398,6 +436,8 @@
+@@ -398,6 +436,8 @@ WINAPI
  GetVersionExA(
      _Inout_ LPOSVERSIONINFOA lpVersionInformation
      );
@@ -216,7 +217,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  NOT_BUILD_WINDOWS_DEPRECATE
  WINBASEAPI
-@@ -413,6 +453,8 @@
+@@ -413,6 +453,8 @@ GetVersionExW(
  #else
  #define GetVersionEx  GetVersionExA
  #endif // !UNICODE
@@ -225,7 +226,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  BOOL
-@@ -423,6 +465,8 @@
+@@ -423,6 +465,8 @@ GetLogicalProcessorInformation(
      );
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WIN7)
@@ -234,7 +235,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  BOOL
-@@ -436,6 +480,7 @@
+@@ -436,6 +480,7 @@ GetLogicalProcessorInformationEx(
  #endif // (_WIN32_WINNT >= _WIN32_WINNT_WIN7)
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WINXP)
@@ -242,7 +243,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  VOID
-@@ -447,6 +492,7 @@
+@@ -447,6 +492,7 @@ GetNativeSystemInfo(
  #endif // (_WIN32_WINNT >= _WIN32_WINNT_WINXP)
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WIN8)
@@ -250,7 +251,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  VOID
-@@ -464,6 +510,7 @@
+@@ -464,6 +510,7 @@ GetSystemTimePreciseAsFileTime(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_VISTA)
@@ -258,7 +259,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  BOOL
-@@ -473,7 +520,7 @@
+@@ -473,7 +520,7 @@ GetProductInfo(
      _In_ DWORD dwOSMinorVersion,
      _In_ DWORD dwSpMajorVersion,
      _In_ DWORD dwSpMinorVersion,
@@ -267,7 +268,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
      );
  
  #endif // (_WIN32_WINNT >= _WIN32_WINNT_VISTA)
-@@ -513,6 +560,8 @@
+@@ -486,6 +533,7 @@ GetProductInfo(
+ 
+ #if (NTDDI_VERSION >= NTDDI_WIN2K)
+ 
++_Win32_SupportedOS_Windows2000_
+ NTSYSAPI
+ ULONGLONG
+ NTAPI
+@@ -513,6 +561,8 @@ GetOsSafeBootMode(
  
  #pragma region OneCore Family or App Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_APP)
@@ -276,7 +285,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  UINT
-@@ -522,6 +571,8 @@
+@@ -522,6 +572,8 @@ EnumSystemFirmwareTables(
      _Out_writes_bytes_to_opt_(BufferSize,return) PVOID pFirmwareTableEnumBuffer,
      _In_ DWORD BufferSize
      );
@@ -285,7 +294,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  UINT
-@@ -548,6 +599,8 @@
+@@ -548,6 +600,8 @@ DnsHostnameToComputerNameExW(
      _Out_writes_to_opt_(*nSize,*nSize + 1) LPWSTR ComputerName,
      _Inout_ LPDWORD nSize
      );
@@ -294,7 +303,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -571,6 +624,8 @@
+@@ -571,6 +625,8 @@ SetComputerNameEx2W(
  #ifdef UNICODE
  #define SetComputerNameEx2 SetComputerNameEx2W
  #endif
@@ -303,7 +312,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -580,6 +635,8 @@
+@@ -580,6 +636,8 @@ SetSystemTimeAdjustment(
      _In_ DWORD dwTimeAdjustment,
      _In_ BOOL bTimeAdjustmentDisabled
      );
@@ -312,7 +321,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  _Success_(return != FALSE)
-@@ -589,6 +646,8 @@
+@@ -589,6 +647,8 @@ SetSystemTimeAdjustmentPrecise(
      _In_ DWORD64 dwTimeAdjustment,
      _In_ BOOL bTimeAdjustmentDisabled
      );
@@ -321,7 +330,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  BOOL
-@@ -601,6 +660,8 @@
+@@ -601,6 +661,8 @@ InstallELAMCertificateInfo(
  #pragma endregion
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WIN7)
@@ -330,7 +339,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  BOOL
-@@ -634,6 +695,7 @@
+@@ -634,6 +696,7 @@ GetOsManufacturingMode(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WINTHRESHOLD)
@@ -338,7 +347,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  HRESULT
-@@ -649,6 +711,8 @@
+@@ -649,6 +712,8 @@ GetIntegratedDisplaySize(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -347,7 +356,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  BOOL
-@@ -656,6 +720,8 @@
+@@ -656,6 +721,8 @@ WINAPI
  SetComputerNameA(
      _In_ LPCSTR lpComputerName
      );
@@ -356,7 +365,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  BOOL
-@@ -669,6 +735,8 @@
+@@ -669,6 +736,8 @@ SetComputerNameW(
  #else
  #define SetComputerName  SetComputerNameA
  #endif // !UNICODE
@@ -365,7 +374,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sysinfoapi.h b/generation
  
  WINBASEAPI
  BOOL
-@@ -747,3 +815,8 @@
+@@ -747,3 +816,8 @@ GetRuntimeAttestationReport(
  
  #endif // _SYSINFOAPI_H_
  

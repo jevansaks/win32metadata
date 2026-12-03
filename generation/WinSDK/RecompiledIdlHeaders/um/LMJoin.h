@@ -186,6 +186,7 @@ NetJoinDomain(
     _Win32_AssociatedEnum_(NET_JOIN_DOMAIN_JOIN_OPTIONS) _In_ DWORD   fJoinOptions
     );
 
+_Win32_SupportedOS_Windows2000_
 NET_API_STATUS
 NET_API_FUNCTION
 NetUnjoinDomain(

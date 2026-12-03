@@ -30,6 +30,7 @@ WindowsCreateString(
     _Outptr_result_maybenull_ _Result_nullonfailure_ HSTRING* string
     );
 
+_Win32_SupportedOS_Windows8_
 STDAPI
 WindowsCreateStringReference(
     _In_reads_opt_(length+1) PCWSTR sourceString,
@@ -51,6 +52,7 @@ WindowsDuplicateString(
     _Outptr_result_maybenull_ _Result_nullonfailure_ HSTRING* newString
     );
 
+_Win32_SupportedOS_Windows8_
 STDAPI_(UINT32)
 WindowsGetStringLen(
     _In_opt_ HSTRING string
@@ -92,6 +94,7 @@ WindowsSubstring(
     _Outptr_result_maybenull_ _Result_nullonfailure_ HSTRING* newString
     );
 
+_Win32_SupportedOS_Windows8_
 STDAPI
 WindowsSubstringWithSpecifiedLength(
     _In_opt_ HSTRING string,
@@ -100,6 +103,7 @@ WindowsSubstringWithSpecifiedLength(
     _Outptr_result_maybenull_ _Result_nullonfailure_ HSTRING* newString
     );
 
+_Win32_SupportedOS_Windows8_
 STDAPI
 WindowsConcatString(
     _In_opt_ HSTRING string1,
@@ -107,6 +111,7 @@ WindowsConcatString(
     _Outptr_result_maybenull_ _Result_nullonfailure_ HSTRING* newString
     );
 
+_Win32_SupportedOS_Windows8_
 STDAPI
 WindowsReplaceString(
     _In_opt_ HSTRING string,
@@ -115,6 +120,7 @@ WindowsReplaceString(
     _Outptr_result_maybenull_ _Result_nullonfailure_ HSTRING* newString
     );
 
+_Win32_SupportedOS_Windows8_
 STDAPI
 WindowsTrimStringStart(
     _In_opt_ HSTRING string,
@@ -122,6 +128,7 @@ WindowsTrimStringStart(
     _Outptr_result_maybenull_ _Result_nullonfailure_ HSTRING* newString
     );
 
+_Win32_SupportedOS_Windows8_
 STDAPI
 WindowsTrimStringEnd(
     _In_opt_ HSTRING string,
@@ -138,12 +145,14 @@ WindowsPreallocateStringBuffer(
     _Outptr_ _Result_nullonfailure_ HSTRING_BUFFER* bufferHandle
     );
 
+_Win32_SupportedOS_Windows8_
 STDAPI
 WindowsPromoteStringBuffer(
     _In_ HSTRING_BUFFER bufferHandle,
     _Outptr_result_maybenull_ _Result_nullonfailure_ HSTRING* string
     );
 
+_Win32_SupportedOS_Windows8_
 STDAPI
 WindowsDeleteStringBuffer(
     _In_opt_ HSTRING_BUFFER bufferHandle

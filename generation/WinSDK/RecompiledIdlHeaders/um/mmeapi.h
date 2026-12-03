@@ -444,6 +444,7 @@ waveOutOpen(
     _In_ DWORD fdwOpen
     );
 
+_Win32_SupportedOS_Windows2000_
 WINMMAPI
 MMRESULT
 WINAPI
@@ -667,6 +668,7 @@ waveInOpen(
     _In_ DWORD fdwOpen
     );
 
+_Win32_SupportedOS_Windows2000_
 WINMMAPI
 MMRESULT
 WINAPI
@@ -1325,6 +1327,7 @@ midiOutOpen(
     _In_ DWORD fdwOpen
     );
 
+_Win32_SupportedOS_Windows2000_
 WINMMAPI
 MMRESULT
 WINAPI
@@ -1506,6 +1509,7 @@ midiInOpen(
     _In_ DWORD fdwOpen
     );
 
+_Win32_SupportedOS_Windows2000_
 WINMMAPI
 MMRESULT
 WINAPI

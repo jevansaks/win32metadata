@@ -2458,6 +2458,7 @@ WINLDAPAPI VOID LDAPAPI ldap_memfreeW( _In_ PWCHAR Block );
 _Win32_SupportedOS_WindowsVista_
 WINLDAPAPI VOID LDAPAPI ldap_memfreeA( _In_ PCHAR Block );
 
+_Win32_SupportedOS_WindowsVista_
 WINLDAPAPI VOID LDAPAPI ber_bvfree( struct berval *bv );
 
 #if LDAP_UNICODE
@@ -3466,6 +3467,7 @@ WINLDAPAPI ULONG LDAPAPI LdapGetLastError( VOID );
 //  Translate from LdapError to closest Win32 error code.
 //
 
+_Win32_SupportedOS_WindowsVista_
 WINLDAPAPI ULONG LDAPAPI LdapMapErrorToWin32( _Win32_AssociatedEnum_(LDAP_RETCODE) ULONG LdapError );
 
 //

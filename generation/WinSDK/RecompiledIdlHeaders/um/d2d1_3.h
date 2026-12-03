@@ -1932,6 +1932,7 @@ extern "C"
 #endif
 
 #if NTDDI_VERSION >= NTDDI_WINTHRESHOLD
+    _Win32_SupportedOS_10240_
     void WINAPI 
     D2D1GetGradientMeshInteriorPointsFromCoonsPatch(
         _In_ CONST D2D1_POINT_2F *pPoint0,

@@ -1226,8 +1226,10 @@ typedef struct _WFD_GROUP_ID
 
 // public APIs
 #if defined(WIN32METADATA) && defined(__clang__)
+_Win32_SupportedOS_WindowsVista_
 DWORD WINAPI WlanCloseHandle(_In_ HANDLE hClientHandle, _Reserved_ PVOID pReserved);
 #endif
+_Win32_SupportedOS_WindowsVista_
 DWORD WINAPI
 WlanOpenHandle(
     _In_ DWORD dwClientVersion,
@@ -1236,12 +1238,14 @@ WlanOpenHandle(
     _Out_ _Win32_RAIIFree_(WlanCloseHandle) PHANDLE phClientHandle
 );
 
+_Win32_SupportedOS_WindowsVista_
 DWORD WINAPI
 WlanCloseHandle(
     _In_ HANDLE hClientHandle,
     _Reserved_ PVOID pReserved
 );
 
+_Win32_SupportedOS_WindowsVista_
 DWORD WINAPI
 WlanEnumInterfaces(
     _In_ HANDLE hClientHandle,

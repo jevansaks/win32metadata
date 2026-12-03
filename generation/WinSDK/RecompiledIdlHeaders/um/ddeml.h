@@ -371,6 +371,8 @@ DdeEnableCallback(
     _In_ HCONV hConv,
     _Win32_AssociatedEnum_(DDE_ENABLE_CALLBACK_CMD) _In_ UINT wCmd);
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 BOOL
 WINAPI
 DdeImpersonateClient(

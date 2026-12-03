@@ -165,6 +165,7 @@ NetShareCheck(
     _Out_ LPDWORD type
     );
 
+_Win32_SupportedOS_WindowsXP_
 _Check_return_
 NET_API_STATUS NET_API_FUNCTION
 NetShareDelEx(

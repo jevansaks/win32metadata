@@ -887,6 +887,7 @@ MakeSureDirectoryPathExists(
 #define UNDNAME_NO_ARGUMENTS             (0x2000)  // Don't undecorate arguments to function
 #define UNDNAME_NO_SPECIAL_SYMS          (0x4000)  // Don't undecorate special names (v-table, vcall, vector xxx, metatype, etc)
 
+_Win32_SetLastError_
 DWORD
 IMAGEAPI
 WINAPI
@@ -897,6 +898,7 @@ UnDecorateSymbolName(
     _In_ DWORD flags
     );
 
+_Win32_SetLastError_
 DWORD
 IMAGEAPI
 WINAPI

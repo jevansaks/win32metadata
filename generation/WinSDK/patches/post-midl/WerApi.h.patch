@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h
+index 436ffd83..8b107704 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,23 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/Win
  #include <winapifamily.h>
  
  /*++
-@@ -452,6 +453,7 @@
+@@ -435,6 +436,7 @@ typedef enum _WER_CONSENT
+     WerConsentMax
+ }WER_CONSENT;
+ 
++_Win32_SupportedOS_WindowsVista_
+ HRESULT
+ WINAPI
+ WerReportCreate(
+@@ -444,6 +446,7 @@ WerReportCreate(
+     _Out_ HREPORT *phReportHandle
+     );
+ 
++_Win32_SupportedOS_WindowsVista_
+ HRESULT
+ WINAPI
+ WerReportSetParameter(
+@@ -452,6 +455,7 @@ WerReportSetParameter(
      _In_opt_ PCWSTR pwzName,
      _In_ PCWSTR pwzValue
      );
@@ -15,7 +32,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/Win
  
  HRESULT
  WINAPI
-@@ -459,7 +461,7 @@
+@@ -459,9 +463,10 @@ WerReportAddFile(
      _In_ HREPORT hReportHandle,
      _In_ PCWSTR pwzPath,
      _In_ WER_FILE_TYPE repFileType,
@@ -23,8 +40,11 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/Win
 +    _Win32_AssociatedEnum_(WER_FILE) _In_ DWORD  dwFileFlags
      );
  
++_Win32_SupportedOS_WindowsVista_
  HRESULT
-@@ -469,6 +471,7 @@
+ WINAPI
+ WerReportSetUIOption(
+@@ -469,6 +474,7 @@ WerReportSetUIOption(
      _In_ WER_REPORT_UI repUITypeID,
      _In_ PCWSTR pwzValue
      );
@@ -32,7 +52,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/Win
  
  HRESULT
  WINAPI
-@@ -512,6 +515,7 @@
+@@ -512,6 +518,7 @@ typedef enum _WER_DUMP_TYPE
      WerDumpTypeTriageDump = 4,
      WerDumpTypeMax = 5
  } WER_DUMP_TYPE;
@@ -40,7 +60,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/Win
  
  HRESULT
  WINAPI
-@@ -599,13 +603,14 @@
+@@ -525,6 +532,7 @@ WerReportAddDump(
+     _In_ DWORD dwFlags
+     );
+ 
++_Win32_SupportedOS_WindowsVista_
+ HRESULT
+ WINAPI
+ WerReportCloseHandle(
+@@ -599,20 +607,23 @@ WerReportCloseHandle(
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -55,8 +83,9 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/Win
 +    _Win32_AssociatedEnum_(WER_FILE) _In_ DWORD dwFlags
      );
  
++_Win32_SupportedOS_WindowsVista_
  HRESULT
-@@ -613,6 +618,7 @@
+ WINAPI
  WerUnregisterFile(
      _In_ PCWSTR pwzFilePath
      );
@@ -64,7 +93,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/Win
  
  HRESULT
  WINAPI
-@@ -620,29 +626,34 @@
+@@ -620,29 +631,34 @@ WerRegisterMemoryBlock(
      _In_ PVOID pvAddress,
      _In_ DWORD dwSize
      );
@@ -99,7 +128,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/Win
  
  STDAPI
  WerUnregisterCustomMetadata(
-@@ -654,22 +665,26 @@
+@@ -654,22 +670,26 @@ WerUnregisterCustomMetadata(
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -126,7 +155,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/Win
  
  STDAPI
  WerUnregisterAppLocalDump();
-@@ -684,18 +699,19 @@
+@@ -684,18 +704,20 @@ WerSetMaxProcessHoldMilliseconds(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -139,6 +168,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/Win
 +    _Win32_AssociatedEnum_(WER_FAULT_REPORTING) _In_ DWORD dwFlags
      );
  
++_Win32_SupportedOS_WindowsVista_
  HRESULT
  WINAPI
  WerGetFlags(
@@ -148,7 +178,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/Win
      );
  
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM) */
-@@ -703,6 +719,7 @@
+@@ -703,6 +725,7 @@ WerGetFlags(
  
  #pragma region Desktop Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -156,7 +186,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/Win
  
  //
  // ++++++++++++++++++++++++++ Application Setup APIs ++++++++++++++++++++++++++++++++++++++
-@@ -713,6 +730,7 @@
+@@ -713,6 +736,7 @@ WerAddExcludedApplication(
      _In_ PCWSTR pwzExeName,
      _In_ BOOL bAllUsers
      );
@@ -164,7 +194,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/Win
  
  HRESULT
  WINAPI
-@@ -732,6 +750,7 @@
+@@ -732,6 +756,7 @@ WerRemoveExcludedApplication(
  //
  
  #define WER_MAX_REGISTERED_RUNTIME_EXCEPTION_MODULES 16
@@ -172,7 +202,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/Win
  
  HRESULT
  WINAPI
-@@ -739,6 +758,7 @@
+@@ -739,6 +764,7 @@ WerRegisterRuntimeExceptionModule(
      _In_ PCWSTR pwszOutOfProcessCallbackDll,
      _In_ PVOID pContext
      );
@@ -180,7 +210,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/Win
  
  HRESULT
  WINAPI
-@@ -971,6 +991,7 @@
+@@ -971,6 +997,7 @@ WerStoreGetFirstReportKey(
      _In_ HREPORTSTORE hReportStore,
      _Outptr_result_maybenull_z_ PCWSTR* ppszReportKey
      );
@@ -188,7 +218,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/Win
  
  __control_entrypoint(DllExport)
  HRESULT
-@@ -978,6 +999,7 @@
+@@ -978,6 +1005,7 @@ WerStoreGetNextReportKey(
      _In_ HREPORTSTORE hReportStore,
      _Outptr_result_maybenull_z_ PCWSTR* ppszReportKey
      );
@@ -196,7 +226,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/Win
  
  __control_entrypoint(DllExport)
  HRESULT
-@@ -994,6 +1016,7 @@
+@@ -994,6 +1022,7 @@ WerStoreQueryReportMetadataV3(
      _In_ PCWSTR pszReportKey,
      _Out_ PWER_REPORT_METADATA_V3 pReportMetadata
  );
@@ -204,7 +234,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WerApi.h b/generation/Win
  
  __control_entrypoint(DllExport)
  VOID
-@@ -1079,3 +1102,8 @@
+@@ -1079,3 +1108,8 @@ WerStoreUploadReport(
  }
  #endif
  

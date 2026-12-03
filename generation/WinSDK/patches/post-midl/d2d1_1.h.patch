@@ -1,0 +1,21 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/d2d1_1.h b/generation/WinSDK/RecompiledIdlHeaders/um/d2d1_1.h
+index 562f9109..64506e54 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/d2d1_1.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/d2d1_1.h
+@@ -2445,6 +2445,7 @@ extern "C"
+ {
+ #endif
+ 
++    _Win32_SupportedOS_Windows8_
+     HRESULT WINAPI 
+     D2D1CreateDevice(
+         _In_ IDXGIDevice *dxgiDevice,
+@@ -2452,6 +2453,7 @@ extern "C"
+         _Outptr_ ID2D1Device **d2dDevice
+         ); 
+         
++    _Win32_SupportedOS_Windows8_
+     HRESULT WINAPI 
+     D2D1CreateDeviceContext(
+         _In_ IDXGISurface *dxgiSurface,

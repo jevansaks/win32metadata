@@ -121,11 +121,13 @@ typedef union _WEB_SOCKET_BUFFER
     } CloseStatus;
 } WEB_SOCKET_BUFFER, *PWEB_SOCKET_BUFFER;
 
+_Win32_SupportedOS_Windows8_
 HRESULT WINAPI WebSocketCreateClientHandle(
     _In_reads_(ulPropertyCount) const PWEB_SOCKET_PROPERTY pProperties,
     _In_ ULONG ulPropertyCount,
     _Out_ WEB_SOCKET_HANDLE *phWebSocket);
 
+_Win32_SupportedOS_Windows8_
 HRESULT WINAPI WebSocketBeginClientHandshake(
     _In_ WEB_SOCKET_HANDLE hWebSocket,
     _In_reads_opt_(ulSubprotocolCount) PCSTR *pszSubprotocols,
@@ -152,6 +154,7 @@ HRESULT WINAPI WebSocketCreateServerHandle(
     _In_ ULONG ulPropertyCount,
     _Out_ WEB_SOCKET_HANDLE *phWebSocket);
 
+_Win32_SupportedOS_Windows8_
 HRESULT WINAPI WebSocketBeginServerHandshake(
     _In_ WEB_SOCKET_HANDLE hWebSocket,
     _In_opt_ PCSTR pszSubprotocolSelected,
@@ -200,9 +203,11 @@ _Win32_SupportedOS_Windows8_
 VOID WINAPI WebSocketAbortHandle(
     _In_ WEB_SOCKET_HANDLE hWebSocket);
 
+_Win32_SupportedOS_Windows8_
 VOID WINAPI WebSocketDeleteHandle(
     _In_ WEB_SOCKET_HANDLE hWebSocket);
 
+_Win32_SupportedOS_Windows8_
 HRESULT WINAPI WebSocketGetGlobalProperty(
     _In_ WEB_SOCKET_PROPERTY_TYPE eType,
     _Inout_updates_to_(*ulSize, *ulSize) PVOID pvValue,

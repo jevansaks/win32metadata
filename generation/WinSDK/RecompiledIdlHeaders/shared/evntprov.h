@@ -615,6 +615,7 @@ if (EventEnabled(regHandle, &myEventDesc))
     EventWrite(regHandle, &myEventDesc, ...);
 }
 */
+_Win32_SupportedOS_WindowsVista_
 BOOLEAN
 EVNTAPI
 EventEnabled(
@@ -656,6 +657,7 @@ if (EventProviderEnabled(regHandle, myEventDesc.Level, myEventDesc.Keyword))
     EventWrite(regHandle, &myEventDesc, ...);
 }
 */
+_Win32_SupportedOS_WindowsVista_
 BOOLEAN
 EVNTAPI
 EventProviderEnabled(

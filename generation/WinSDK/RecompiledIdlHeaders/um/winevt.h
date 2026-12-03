@@ -155,6 +155,7 @@ typedef struct _EVT_RPC_LOGIN
 
 
 // Timeout and Flags must currently be 0
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 EVT_HANDLE
 WINAPI
@@ -230,6 +231,7 @@ typedef enum _EVT_SEEK_FLAGS
 } EVT_SEEK_FLAGS;
 
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 EVT_HANDLE
 WINAPI
@@ -298,6 +300,7 @@ typedef DWORD (WINAPI *EVT_SUBSCRIBE_CALLBACK)(
     _Maybenull_ PVOID UserContext,
     _In_ EVT_HANDLE Event );
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 EVT_HANDLE
 WINAPI
@@ -358,6 +361,7 @@ typedef enum _EVT_RENDER_FLAGS
 
  } EVT_RENDER_FLAGS;
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 EVT_HANDLE
 WINAPI
@@ -441,6 +445,7 @@ typedef enum _EVT_LOG_PROPERTY_ID
 
 } EVT_LOG_PROPERTY_ID;
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 EVT_HANDLE
 WINAPI
@@ -573,6 +578,7 @@ typedef enum _EVT_CHANNEL_SID_TYPE
 } EVT_CHANNEL_SID_TYPE;
 
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 EVT_HANDLE
 WINAPI
@@ -593,6 +599,7 @@ EvtNextChannelPath(
     _Out_ PDWORD ChannelPathBufferUsed
     );
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 EVT_HANDLE
 WINAPI
@@ -691,6 +698,7 @@ typedef enum _EVT_PUBLISHER_METADATA_PROPERTY_ID
 } EVT_PUBLISHER_METADATA_PROPERTY_ID;
 
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 EVT_HANDLE
 WINAPI
@@ -711,6 +719,7 @@ EvtNextPublisherId(
     _Out_ PDWORD PublisherIdBufferUsed
     );
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 EVT_HANDLE
 WINAPI
@@ -758,6 +767,7 @@ typedef enum _EVT_EVENT_METADATA_PROPERTY_ID
 } EVT_EVENT_METADATA_PROPERTY_ID;
 
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 EVT_HANDLE
 WINAPI
@@ -766,6 +776,7 @@ EvtOpenEventMetadataEnum(
     DWORD Flags
     );
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 EVT_HANDLE
 WINAPI
@@ -869,6 +880,7 @@ EvtGetQueryInfo(
     _Out_ PDWORD PropertyValueBufferUsed
     );
 
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 EVT_HANDLE
 WINAPI

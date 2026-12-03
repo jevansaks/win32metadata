@@ -422,6 +422,7 @@ PssDuplicateSnapshot(
     );
 
 // Win32 walk marker management.
+_Win32_SupportedOS_Windows81_
 _Success_(return == ERROR_SUCCESS)
 STDAPI_(DWORD)
 PssWalkMarkerCreate(
@@ -429,12 +430,14 @@ PssWalkMarkerCreate(
     _Out_ HPSSWALK* WalkMarkerHandle
     );
 
+_Win32_SupportedOS_Windows81_
 _Success_(return == ERROR_SUCCESS)
 STDAPI_(DWORD)
 PssWalkMarkerFree(
     _In_ HPSSWALK WalkMarkerHandle
     );
 
+_Win32_SupportedOS_Windows81_
 _Success_(return == ERROR_SUCCESS)
 STDAPI_(DWORD)
 PssWalkMarkerGetPosition(

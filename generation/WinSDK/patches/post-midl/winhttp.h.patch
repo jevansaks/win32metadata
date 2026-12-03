@@ -1,8 +1,9 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h
+index ecfb21f9..aa469001 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h
-@@ -16,6 +16,7 @@
+@@ -16,6 +16,7 @@ Abstract:
  #define _WINHTTPX_
  
  #include <winapifamily.h>
@@ -10,11 +11,10 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
-@@ -89,6 +90,15 @@
-                                                  SECURITY_FLAG_IGNORE_CERT_CN_INVALID   | \
+@@ -90,6 +91,15 @@ typedef INTERNET_PORT * LPINTERNET_PORT;
                                                   SECURITY_FLAG_IGNORE_CERT_DATE_INVALID)
  
-+
+ 
 +_Win32_FlagsEnum_(WINHTTP_OPEN_REQUEST_FLAGS, DWORD,
 +    WINHTTP_FLAG_BYPASS_PROXY_CACHE,
 +    WINHTTP_FLAG_ESCAPE_DISABLE,
@@ -23,10 +23,11 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
 +    WINHTTP_FLAG_NULL_CODEPAGE,
 +    WINHTTP_FLAG_REFRESH,
 +    WINHTTP_FLAG_SECURE);
- 
++
  //
  // WINHTTP_ASYNC_RESULT - this structure is returned to the application via
-@@ -196,7 +206,7 @@
+ // the callback with WINHTTP_CALLBACK_STATUS_REQUEST_COMPLETE. It is not sufficient to
+@@ -196,7 +206,7 @@ typedef LPURL_COMPONENTS LPURL_COMPONENTSW;
  
  typedef struct _WINHTTP_PROXY_INFO
  {
@@ -35,7 +36,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
      LPWSTR lpszProxy;         // proxy server list
      LPWSTR lpszProxyBypass;   // proxy bypass list
  } WINHTTP_PROXY_INFO, *LPWINHTTP_PROXY_INFO, *PWINHTTP_PROXY_INFO;
-@@ -1355,6 +1365,12 @@
+@@ -1355,6 +1365,12 @@ typedef WINHTTP_STATUS_CALLBACK * LPWINHTTP_STATUS_CALLBACK;
  #define WINHTTP_ACCESS_TYPE_NAMED_PROXY                 3
  #define WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY             4
  
@@ -48,7 +49,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  // WinHttpOpen prettifiers for optional parameters
  #define WINHTTP_NO_PROXY_NAME     NULL
  #define WINHTTP_NO_PROXY_BYPASS   NULL
-@@ -1575,6 +1591,7 @@
+@@ -1575,6 +1591,7 @@ typedef struct _WINHTTP_CURRENT_USER_IE_PROXY_CONFIG
  #define WINHTTP_RESET_NOTIFY_NETWORK_CHANGED    0x00010000
  #define WINHTTP_RESET_OUT_OF_PROC               0x00020000
  #define WINHTTP_RESET_DISCARD_RESOLVERS         0x00040000
@@ -56,7 +57,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  
  
  //#endif // !defined(_WINERROR_)
-@@ -1584,6 +1601,7 @@
+@@ -1584,6 +1601,7 @@ typedef struct _WINHTTP_CURRENT_USER_IE_PROXY_CONFIG
  // prototypes
  //
  
@@ -64,40 +65,37 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  WINHTTPAPI
  WINHTTP_STATUS_CALLBACK
  WINAPI
-@@ -1594,7 +1612,9 @@
+@@ -1594,7 +1612,9 @@ WinHttpSetStatusCallback
      IN DWORD dwNotificationFlags,
      IN DWORD_PTR dwReserved
  );
--
 +_Win32_SetLastError_
-+
+ 
 +_Win32_SupportedOS_WindowsXP_
  WINHTTPAPI
  BOOL
  WINAPI
-@@ -1603,7 +1623,9 @@
+@@ -1603,7 +1623,9 @@ WinHttpTimeFromSystemTime
      _In_ CONST SYSTEMTIME *pst,  // input GMT time
      _Out_writes_bytes_(WINHTTP_TIME_FORMAT_BUFSIZE) LPWSTR pwszTime // output string buffer
  );
--
 +_Win32_SetLastError_
-+
+ 
 +_Win32_SupportedOS_WindowsXP_
  WINHTTPAPI
  BOOL
  WINAPI
-@@ -1612,7 +1634,9 @@
+@@ -1612,7 +1634,9 @@ WinHttpTimeToSystemTime
      _In_z_ LPCWSTR pwszTime,        // NULL terminated string
      _Out_ SYSTEMTIME *pst           // output in GMT time
  );
--
 +_Win32_SetLastError_
-+
+ 
 +_Win32_SupportedOS_WindowsXP_
  WINHTTPAPI
  BOOL
  WINAPI
-@@ -1623,15 +1647,17 @@
+@@ -1623,15 +1647,17 @@ WinHttpCrackUrl
      _In_ DWORD dwFlags,
      _Inout_ LPURL_COMPONENTS lpUrlComponents
  );
@@ -116,18 +114,16 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
      _Out_writes_to_opt_(*pdwUrlLength, *pdwUrlLength) LPWSTR pwszUrl,
      _Inout_ LPDWORD pdwUrlLength
  );
-@@ -1641,10 +1667,16 @@
+@@ -1641,10 +1667,16 @@ WinHttpCreateUrl
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
--
 +_Win32_SetLastError_
-+
+ 
 +_Win32_SupportedOS_WindowsXP_
  WINHTTPAPI BOOL WINAPI WinHttpCheckPlatform(void);
--
 +_Win32_SetLastError_
-+
+ 
 +_Win32_SupportedOS_WindowsXP_
  WINHTTPAPI BOOL WINAPI WinHttpGetDefaultProxyConfiguration( IN OUT WINHTTP_PROXY_INFO * pProxyInfo);
 +_Win32_SetLastError_
@@ -135,13 +131,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  WINHTTPAPI BOOL WINAPI WinHttpSetDefaultProxyConfiguration( IN WINHTTP_PROXY_INFO * pProxyInfo);
  
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM) */
-@@ -1652,19 +1684,23 @@
+@@ -1652,19 +1684,23 @@ WINHTTPAPI BOOL WINAPI WinHttpSetDefaultProxyConfiguration( IN WINHTTP_PROXY_INF
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
--
 +_Win32_SetLastError_
-+
+ 
 +_Win32_SupportedOS_WindowsXP_
  WINHTTPAPI
  HINTERNET
@@ -155,25 +150,23 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
      _In_opt_z_ LPCWSTR pszProxyBypassW,
      _In_ DWORD dwFlags
  );
--
 +_Win32_SetLastError_
-+
+ 
 +_Win32_SupportedOS_WindowsXP_
  WINHTTPAPI
  BOOL
  WINAPI
-@@ -1672,7 +1708,9 @@
+@@ -1672,7 +1708,9 @@ WinHttpCloseHandle
  (
      IN HINTERNET hInternet
  );
--
 +_Win32_SetLastError_
-+
+ 
 +_Win32_SupportedOS_WindowsXP_
  WINHTTPAPI
  HINTERNET
  WINAPI
-@@ -1684,6 +1722,8 @@
+@@ -1684,6 +1722,8 @@ WinHttpConnect
      IN DWORD dwReserved
  );
  
@@ -182,29 +175,27 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  WINHTTPAPI
  BOOL
  WINAPI
-@@ -1708,7 +1748,9 @@
+@@ -1708,7 +1748,9 @@ WinHttpReadDataEx
      IN DWORD cbProperty,
      _In_reads_bytes_opt_(cbProperty) PVOID pvProperty
  );
--
 +_Win32_SetLastError_
-+
+ 
 +_Win32_SupportedOS_WindowsXP_
  WINHTTPAPI
  BOOL
  WINAPI
-@@ -1719,7 +1761,9 @@
+@@ -1719,7 +1761,9 @@ WinHttpWriteData
      IN DWORD dwNumberOfBytesToWrite,
      OUT LPDWORD lpdwNumberOfBytesWritten
  );
--
 +_Win32_SetLastError_
-+
+ 
 +_Win32_SupportedOS_WindowsXP_
  WINHTTPAPI
  BOOL
  WINAPI
-@@ -1728,8 +1772,10 @@
+@@ -1728,8 +1772,10 @@ WinHttpQueryDataAvailable
      IN HINTERNET hRequest,
      __out_data_source(NETWORK) LPDWORD lpdwNumberOfBytesAvailable
  );
@@ -215,29 +206,27 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  WINHTTPAPI
  BOOL
  WINAPI
-@@ -1740,7 +1786,9 @@
+@@ -1740,7 +1786,9 @@ WinHttpQueryOption
      _Out_writes_bytes_to_opt_(*lpdwBufferLength, *lpdwBufferLength) __out_data_source(NETWORK) LPVOID lpBuffer,
      IN OUT LPDWORD lpdwBufferLength
  );
--
 +_Win32_SetLastError_
-+
+ 
 +_Win32_SupportedOS_WindowsXP_
  WINHTTPAPI
  BOOL
  WINAPI
-@@ -1766,7 +1814,9 @@
+@@ -1766,7 +1814,9 @@ WinHttpSetOption
      LPVOID lpBuffer,
      _In_ DWORD dwBufferLength
  );
--
 +_Win32_SetLastError_
-+
+ 
 +_Win32_SupportedOS_WindowsXP_
  WINHTTPAPI
  BOOL
  WINAPI
-@@ -1802,11 +1852,13 @@
+@@ -1802,11 +1852,13 @@ WinHttpIsHostInProxyBypassList
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -251,21 +240,20 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  WINHTTPAPI
  HINTERNET
  WINAPI
-@@ -1818,9 +1870,10 @@
+@@ -1818,9 +1870,11 @@ WinHttpOpenRequest
      IN LPCWSTR pwszVersion,
      IN LPCWSTR pwszReferrer OPTIONAL,
      IN LPCWSTR FAR * ppwszAcceptTypes OPTIONAL,
 -    IN DWORD dwFlags
--);
--
 +    IN _Win32_AssociatedEnum_(WINHTTP_OPEN_REQUEST_FLAGS) DWORD dwFlags
-+);
-+
+ );
+ 
++_Win32_SetLastError_
 +_Win32_SupportedOS_WindowsXP_
  WINHTTPAPI
  BOOL
  WINAPI
-@@ -1847,6 +1900,8 @@
+@@ -1847,6 +1901,8 @@ WinHttpAddRequestHeadersEx
      _In_reads_(cHeaders) WINHTTP_EXTENDED_HEADER *pHeaders
  );
  
@@ -274,26 +262,26 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  WINHTTPAPI
  BOOL
  WINAPI
-@@ -1861,6 +1916,7 @@
+@@ -1861,6 +1917,8 @@ WinHttpSendRequest
      IN DWORD_PTR dwContext
  );
+ 
++_Win32_SetLastError_
++_Win32_SupportedOS_WindowsXP_
+ WINHTTPAPI
+ BOOL
+ WINAPI
+@@ -1880,7 +1938,9 @@ WinHttpSetCredentials
+                                     // NULL if pszUserName is not NULL
+     IN LPVOID      pAuthParams
+ );
++_Win32_SetLastError_
  
 +_Win32_SupportedOS_WindowsXP_
  WINHTTPAPI
  BOOL
  WINAPI
-@@ -1880,7 +1936,9 @@
-                                     // NULL if pszUserName is not NULL
-     IN LPVOID      pAuthParams
- );
--
-+_Win32_SetLastError_
-+
-+_Win32_SupportedOS_WindowsXP_
- WINHTTPAPI
- BOOL
- WINAPI
-@@ -1914,6 +1972,8 @@
+@@ -1914,6 +1974,8 @@ WinHttpQueryAuthParams
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
  
@@ -302,7 +290,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  WINHTTPAPI
  BOOL
  WINAPI
-@@ -1922,8 +1982,10 @@
+@@ -1922,8 +1984,10 @@ WinHttpReceiveResponse
      IN HINTERNET hRequest,
      IN LPVOID lpReserved
  );
@@ -313,7 +301,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  WINHTTPAPI
  BOOL
  WINAPI
-@@ -1948,7 +2010,7 @@
+@@ -1948,7 +2012,7 @@ WinHttpQueryHeadersEx
      _In_ UINT uiCodePage,
      _Inout_opt_ PDWORD pdwIndex,
      _In_opt_ PWINHTTP_HEADER_NAME pHeaderName,
@@ -322,29 +310,27 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
      _Inout_ PDWORD pdwBufferLength,
      _Out_writes_opt_(*pdwHeadersCount) PWINHTTP_EXTENDED_HEADER *ppHeaders,
      _Out_ PDWORD pdwHeadersCount
-@@ -1978,7 +2040,9 @@
+@@ -1978,7 +2042,9 @@ WinHttpFreeQueryConnectionGroupResult
  
  #pragma region Application Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
--
 +_Win32_SetLastError_
-+
+ 
 +_Win32_SupportedOS_WindowsXP_
  WINHTTPAPI
  BOOL
  WINAPI
-@@ -1987,7 +2051,9 @@
+@@ -1987,7 +2053,9 @@ WinHttpDetectAutoProxyConfigUrl
      DWORD dwAutoDetectFlags,
      _Outptr_result_maybenull_ LPWSTR * ppwstrAutoConfigUrl
  );
--
 +_Win32_SetLastError_
-+
+ 
 +_Win32_SupportedOS_WindowsXP_
  WINHTTPAPI
  BOOL
  WINAPI
-@@ -1999,6 +2065,7 @@
+@@ -1999,6 +2067,7 @@ WinHttpGetProxyForUrl
      OUT WINHTTP_PROXY_INFO *        pProxyInfo
  );
  
@@ -352,7 +338,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  WINHTTPAPI
  DWORD
  WINAPI
-@@ -2008,6 +2075,7 @@
+@@ -2008,6 +2077,7 @@ WinHttpCreateProxyResolver
      _Out_ HINTERNET *phResolver
  );
  
@@ -360,7 +346,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  WINHTTPAPI
  DWORD
  WINAPI
-@@ -2032,6 +2100,7 @@
+@@ -2032,6 +2102,7 @@ WinHttpGetProxyForUrlEx2
      _In_opt_ DWORD_PTR pContext
  );
  
@@ -368,7 +354,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  WINHTTPAPI
  DWORD
  WINAPI
-@@ -2050,6 +2119,7 @@
+@@ -2050,6 +2121,7 @@ WinHttpGetProxyResultEx
      _Out_ WINHTTP_PROXY_RESULT_EX *pProxyResultEx
  );
  
@@ -376,7 +362,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  WINHTTPAPI
  VOID
  WINAPI
-@@ -2066,6 +2136,7 @@
+@@ -2066,6 +2138,7 @@ WinHttpFreeProxyResultEx
      _Inout_ WINHTTP_PROXY_RESULT_EX *pProxyResultEx
  );
  
@@ -384,29 +370,27 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  WINHTTPAPI
  DWORD
  WINAPI
-@@ -2074,7 +2145,9 @@
+@@ -2074,7 +2147,9 @@ WinHttpResetAutoProxy
      _In_ HINTERNET hSession,
      _In_ DWORD dwFlags
  );
--
 +_Win32_SetLastError_
-+
+ 
 +_Win32_SupportedOS_WindowsXP_
  WINHTTPAPI
  BOOL
  WINAPI
-@@ -2180,7 +2253,9 @@
+@@ -2180,7 +2255,9 @@ typedef struct _WINHTTP_WEB_SOCKET_STATUS
  
  #define WINHTTP_WEB_SOCKET_MAX_CLOSE_REASON_LENGTH 123
  #define WINHTTP_WEB_SOCKET_MIN_KEEPALIVE_VALUE 15000
--
 +_Win32_SetLastError_
-+
+ 
 +_Win32_SupportedOS_Windows8_
  WINHTTPAPI
  HINTERNET
  WINAPI
-@@ -2190,6 +2265,7 @@
+@@ -2190,6 +2267,7 @@ WinHttpWebSocketCompleteUpgrade
      _In_opt_ DWORD_PTR pContext
  );
  
@@ -414,7 +398,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  WINHTTPAPI
  DWORD
  WINAPI
-@@ -2201,6 +2277,7 @@
+@@ -2201,6 +2279,7 @@ WinHttpWebSocketSend
      _In_ DWORD dwBufferLength
  );
  
@@ -422,7 +406,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  WINHTTPAPI
  DWORD
  WINAPI
-@@ -2213,6 +2290,7 @@
+@@ -2213,6 +2292,7 @@ WinHttpWebSocketReceive
      _Out_ WINHTTP_WEB_SOCKET_BUFFER_TYPE *peBufferType
  );
  
@@ -430,7 +414,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  WINHTTPAPI
  DWORD
  WINAPI
-@@ -2224,6 +2302,7 @@
+@@ -2224,6 +2304,7 @@ WinHttpWebSocketShutdown
      _In_range_(0, WINHTTP_WEB_SOCKET_MAX_CLOSE_REASON_LENGTH) DWORD dwReasonLength
  );
  
@@ -438,7 +422,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  WINHTTPAPI
  DWORD
  WINAPI
-@@ -2235,6 +2314,7 @@
+@@ -2235,6 +2316,7 @@ WinHttpWebSocketClose
      _In_range_(0, WINHTTP_WEB_SOCKET_MAX_CLOSE_REASON_LENGTH) DWORD dwReasonLength
  );
  
@@ -446,7 +430,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winhttp.h b/generation/Wi
  WINHTTPAPI
  DWORD
  WINAPI
-@@ -2526,3 +2606,14 @@
+@@ -2526,3 +2608,14 @@ typedef struct _WINHTTP_FAST_FORWARDING_STATUS
  
  #endif // !defined(_WINHTTPX_)
  

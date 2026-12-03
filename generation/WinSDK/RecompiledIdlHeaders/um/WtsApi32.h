@@ -1236,6 +1236,8 @@ WTSVirtualChannelClose(
     IN HANDLE hChannelHandle
     );
 #endif
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 _Win32_RAIIFree_(WTSVirtualChannelClose)
 HANDLE
 WINAPI
@@ -1252,6 +1254,8 @@ WTSVirtualChannelOpen(
 #define WTS_CHANNEL_OPTION_DYNAMIC_PRI_REAL 0x00000006
 #define WTS_CHANNEL_OPTION_DYNAMIC_NO_COMPRESS 0x00000008
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 _Win32_RAIIFree_(WTSVirtualChannelClose)
 HANDLE
 WINAPI

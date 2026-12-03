@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ndfapi.h b/generation/WinSDK/RecompiledIdlHeaders/um/ndfapi.h
+index 9f01c9f7..9a00b20a 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/ndfapi.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/ndfapi.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ndfapi.h b/generation/Win
  // Copyright (C) Microsoft Corporation. All rights reserved.
  //
  // This file contains declaration for Network Diagnostics Framework (NDF) client API
-@@ -28,30 +29,39 @@
+@@ -28,30 +29,39 @@ typedef void* NDFHANDLE;
  #define NOT_BUILD_WINDOWS_DEPRECATE_NDFAPI_STDAPI(message) DEPRECATED_STDAPI(message)
  #define NOT_BUILD_WINDOWS_DEPRECATE_NDFAPI(message) __declspec(deprecated(message))
  #endif
@@ -47,7 +48,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ndfapi.h b/generation/Win
  
  NOT_BUILD_WINDOWS_DEPRECATE_NDFAPI_STDAPI("NdfCreatePnrpIncident is deprecated and might not work on all platforms. For more info, see MSDN.")
  NdfCreatePnrpIncident(_In_ LPCWSTR cloudname, _In_opt_ LPCWSTR peername, _In_ BOOL diagnosePublish, _In_opt_ LPCWSTR appId, _Outptr_ NDFHANDLE* handle);
-@@ -70,6 +80,7 @@
+@@ -70,6 +80,7 @@ NdfCreateInboundIncident(
      DWORD dwFlags,
      _Outptr_ NDFHANDLE* handle);
  #endif
@@ -55,7 +56,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ndfapi.h b/generation/Win
  
  NOT_BUILD_WINDOWS_DEPRECATE_NDFAPI("NdfCreateGroupingIncident is deprecated and might not work on all platforms. For more info, see MSDN.")
  HRESULT WINAPI NdfCreateGroupingIncident(
-@@ -80,9 +91,11 @@
+@@ -80,9 +91,11 @@ HRESULT WINAPI NdfCreateGroupingIncident(
      _In_opt_ SOCKET_ADDRESS_LIST* Addresses,
      _In_opt_ LPCWSTR appId,
      _Outptr_ NDFHANDLE* handle);
@@ -67,7 +68,31 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ndfapi.h b/generation/Win
  
  NOT_BUILD_WINDOWS_DEPRECATE_NDFAPI_STDAPI("NdfCloseIncident is deprecated and might not work on all platforms. For more info, see MSDN.")
  NdfCloseIncident(NDFHANDLE handle);
-@@ -119,10 +132,12 @@
+@@ -93,6 +106,7 @@ NdfCloseIncident(NDFHANDLE handle);
+ 
+ // UI-less diagnosis API
+ #ifdef __cplusplus
++_Win32_SupportedOS_Windows7_
+ NOT_BUILD_WINDOWS_DEPRECATE_NDFAPI_STDAPI("NdfDiagnoseIncident is deprecated and might not work on all platforms. For more info, see MSDN.")
+ NdfDiagnoseIncident(
+     _In_ NDFHANDLE Handle,
+@@ -101,6 +115,7 @@ NdfDiagnoseIncident(
+     DWORD dwWait = INFINITE,
+     DWORD dwFlags = 0);
+ #else
++_Win32_SupportedOS_Windows7_
+ NOT_BUILD_WINDOWS_DEPRECATE_NDFAPI_STDAPI("NdfDiagnoseIncident is deprecated and might not work on all platforms. For more info, see MSDN.")
+ NdfDiagnoseIncident(
+     _In_ NDFHANDLE Handle,
+@@ -113,16 +128,20 @@ NdfDiagnoseIncident(
+ 
+ // UI-less repair API
+ #ifdef __cplusplus
++_Win32_SupportedOS_Windows7_
+ NOT_BUILD_WINDOWS_DEPRECATE_NDFAPI_STDAPI("NdfRepairIncident is deprecated and might not work on all platforms. For more info, see MSDN.")
+ NdfRepairIncident(_In_ NDFHANDLE Handle, _In_ RepairInfoEx* RepairEx, DWORD dwWait = INFINITE);
+ #else
++_Win32_SupportedOS_Windows7_
  NOT_BUILD_WINDOWS_DEPRECATE_NDFAPI_STDAPI("NdfRepairIncident is deprecated and might not work on all platforms. For more info, see MSDN.")
  NdfRepairIncident(_In_ NDFHANDLE Handle, _In_ RepairInfoEx* RepairEx, DWORD dwWait);
  #endif

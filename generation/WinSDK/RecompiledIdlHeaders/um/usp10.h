@@ -570,6 +570,7 @@ typedef struct tag_SCRIPT_VISATTR {
 //      it, possibly more than once, until a large enough buffer is found.
 
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_ HRESULT WINAPI ScriptShape(
     HDC                                                     hdc,            // In    Optional (see under caching)
     _Inout_updates_(1) SCRIPT_CACHE                         *psc,           // InOut Cache handle
@@ -675,6 +676,7 @@ typedef struct tagGOFFSET {
 #endif
 
 
+_Win32_SupportedOS_Windows2000_
 _Check_return_ HRESULT WINAPI ScriptPlace(
     HDC                                         hdc,        // In    Optional (see under caching)
     _Inout_updates_(1) SCRIPT_CACHE             *psc,       // InOut Cache handle
@@ -1788,6 +1790,7 @@ _Check_return_ HRESULT WINAPI ScriptStringOut(
 //                       side from left to right.
 
 
+_Win32_SupportedOS_Windows2000_
 _Win32_PreserveResult_
 _Check_return_ HRESULT WINAPI ScriptIsComplex(
     _In_reads_(cInChars) const WCHAR   *pwcInChars,    //In  String to be tested
@@ -2033,6 +2036,7 @@ typedef struct script_glyphprop{
 // pGlyphProps          - array of glyph properties, replaces visual attributes (4 bytes now)
 // pfCanGlyphAlone      - flag per character, indicate that char can be shaped independently 
 //
+_Win32_SupportedOS_WindowsVista_
 _Check_return_ HRESULT WINAPI ScriptShapeOpenType(
     _In_opt_                   HDC                     hdc,            // In    Optional (see under caching)
     _Inout_                    SCRIPT_CACHE           *psc,            // InOut Cache handle
@@ -2075,6 +2079,7 @@ _Check_return_ HRESULT WINAPI ScriptShapeOpenType(
 // Character information - pwcChars, pwLogClust, pCharProps are now passed to ScriptPlace
 // pGlyphProps           - array of glyph properties, replaces visual attributes (4 bytes now)
 //
+_Win32_SupportedOS_WindowsVista_
 _Check_return_ HRESULT WINAPI ScriptPlaceOpenType(
     _In_opt_                   HDC                     hdc,            // In    Optional (see under caching)
     _Inout_                    SCRIPT_CACHE           *psc,            // InOut Cache handle
@@ -2130,6 +2135,7 @@ _Check_return_ HRESULT WINAPI ScriptItemizeOpenType(
 //       shaping engine may require particular language system or feature
 //       to be present.
 //
+_Win32_SupportedOS_WindowsVista_
 _Check_return_ HRESULT WINAPI ScriptGetFontScriptTags(
     _In_opt_           HDC                              hdc,             // In    Optional (see under caching)
     _Inout_            SCRIPT_CACHE                    *psc,             // InOut Cache handle
@@ -2144,6 +2150,7 @@ _Check_return_ HRESULT WINAPI ScriptGetFontScriptTags(
 // 
 // Returns list of language system tags supported by layout tables for particular script.
 //
+_Win32_SupportedOS_WindowsVista_
 _Check_return_ HRESULT WINAPI ScriptGetFontLanguageTags(
     _In_opt_           HDC                    hdc,             // In    Optional (see under caching)
     _Inout_            SCRIPT_CACHE          *psc,             // InOut Cache handle
@@ -2166,6 +2173,7 @@ _Check_return_ HRESULT WINAPI ScriptGetFontLanguageTags(
 //
 // If psa==NULL function returns unfiltered feature list
 //
+_Win32_SupportedOS_WindowsVista_
 _Check_return_ HRESULT WINAPI ScriptGetFontFeatureTags(
     _In_opt_           HDC                    hdc,             // In    Optional (see under caching)
     _Inout_            SCRIPT_CACHE          *psc,             // InOut Cache handle
@@ -2195,6 +2203,7 @@ _Check_return_ HRESULT WINAPI ScriptGetFontFeatureTags(
 //  Note: It theoretically can be emulated by ScriptSubstituteSingleGlyph. 
 //        Just try parameters one by one while glyphs are substituted.
 //
+_Win32_SupportedOS_WindowsVista_
 _Check_return_ HRESULT WINAPI ScriptGetFontAlternateGlyphs(
     _In_opt_           HDC                    hdc,             // In    Optional (see under caching)
     _Inout_            SCRIPT_CACHE          *psc,             // InOut Cache handle
@@ -2216,6 +2225,7 @@ _Check_return_ HRESULT WINAPI ScriptGetFontAlternateGlyphs(
 //  Apply partcular feature to single glyph, assuming that 
 //  expected result is one-to-one substitution
 //
+_Win32_SupportedOS_WindowsVista_
 _Check_return_ HRESULT WINAPI ScriptSubstituteSingleGlyph(
     _In_opt_           HDC                    hdc,             // In    Optional (see under caching)
     _Inout_            SCRIPT_CACHE          *psc,             // InOut Cache handle
@@ -2235,6 +2245,7 @@ _Check_return_ HRESULT WINAPI ScriptSubstituteSingleGlyph(
 //  Apply particular feature to single glyph, assuming that 
 //  expected result is single position adjustment.
 //
+_Win32_SupportedOS_WindowsVista_
 _Check_return_ HRESULT WINAPI ScriptPositionSingleGlyph(
     _In_opt_           HDC                    hdc,             // In    Optional (see under caching)
     _Inout_            SCRIPT_CACHE          *psc,             // InOut Cache handle

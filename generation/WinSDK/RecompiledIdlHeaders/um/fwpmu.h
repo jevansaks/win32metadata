@@ -3334,6 +3334,7 @@ _Win32_SupportedOS_WindowsVista_
 
 void WINAPI FwpmFreeMemory0(_Inout_ void** p);
 
+_Win32_SupportedOS_WindowsVista_
 DWORD
 WINAPI
 FwpmEngineClose0(_Inout_ HANDLE engineHandle);

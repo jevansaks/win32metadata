@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/OleCtl.h b/generation/WinSDK/RecompiledIdlHeaders/um/OleCtl.h
+index 5ca5e7a7..18016614 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/OleCtl.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/OleCtl.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/OleCtl.h b/generation/Win
  /////////////////////////////////////////////////////////////////////////////
  //
  // olectl.h     OLE Control interfaces
-@@ -406,24 +407,27 @@
+@@ -406,24 +407,28 @@ typedef VARIANT_BOOL OLE_ENABLEDEFAULTBOOL;
  #if (WINVER >= 0x0400)
  #define OCM_NOTIFY            (OCM__BASE + WM_NOTIFY)
  #endif
@@ -34,29 +35,39 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/OleCtl.h b/generation/Win
 -WINOLECTLAPI OleCreatePropertyFrameIndirect(LPOCPFIPARAMS lpParams);
 +    LPCOLESTR lpszCaption, ULONG cObjects, _In_ LPUNKNOWN FAR* ppUnk, ULONG cPages,
 +    _In_ LPCLSID pPageClsID, LCID lcid, DWORD dwReserved, LPVOID pvReserved);
++_Win32_SupportedOS_Windows2000_
 +WINOLECTLAPI OleCreatePropertyFrameIndirect(_In_ LPOCPFIPARAMS lpParams);
 +_Win32_SupportedOS_Windows2000_
  
  
  /////////////////////////////////////////////////////////////////////////////
-@@ -433,13 +437,13 @@
+@@ -432,25 +437,30 @@ WINOLECTLAPI OleCreatePropertyFrameIndirect(LPOCPFIPARAMS lpParams);
+ WINOLECTLAPI OleTranslateColor(OLE_COLOR clr, HPALETTE hpal,
      COLORREF* lpcolorref);
  
++_Win32_SupportedOS_Windows2000_
  WINOLECTLAPI OleCreateFontIndirect(LPFONTDESC lpFontDesc, REFIID riid,
 -    LPVOID FAR* lplpvObj);
 +    _COM_Outptr_ LPVOID FAR* lplpvObj);
  
++_Win32_SupportedOS_Windows2000_
  WINOLECTLAPI OleCreatePictureIndirect(LPPICTDESC lpPictDesc, REFIID riid,
 -    BOOL fOwn, LPVOID FAR* lplpvObj);
 +    BOOL fOwn, _COM_Outptr_ LPVOID FAR* lplpvObj);
  
++_Win32_SupportedOS_Windows2000_
  WINOLECTLAPI OleLoadPicture(LPSTREAM lpstream, LONG lSize, BOOL fRunmode,
 -    REFIID riid, LPVOID FAR* lplpvObj);
 +    REFIID riid, _COM_Outptr_ LPVOID FAR* lplpvObj);
  
++_Win32_SupportedOS_Windows2000_
  WINOLECTLAPI OleLoadPictureEx(LPSTREAM lpstream, LONG lSize, BOOL fRunmode,
      REFIID riid, DWORD xSizeDesired, DWORD ySizeDesired, DWORD dwFlags,
-@@ -450,7 +454,7 @@
+     LPVOID FAR* lplpvObj);
+ 
++_Win32_SupportedOS_Windows2000_
+ WINOLECTLAPI OleLoadPicturePath(  _In_ LPOLESTR  szURLorPath,
+ 				  LPUNKNOWN punkCaller,
  				  DWORD     dwReserved,
  				  OLE_COLOR clrReserved,
  				  REFIID    riid,
@@ -65,7 +76,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/OleCtl.h b/generation/Win
  
  WINOLECTLAPI OleLoadPictureFile(VARIANT varFileName,
      LPDISPATCH* lplpdispPicture);
-@@ -460,6 +464,7 @@
+@@ -460,6 +470,7 @@ WINOLECTLAPI OleLoadPictureFileEx(VARIANT varFileName,
  
  WINOLECTLAPI OleSavePictureFile(LPDISPATCH lpdispPicture,
      BSTR bstrFileName);

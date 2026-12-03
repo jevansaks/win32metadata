@@ -1627,6 +1627,7 @@ typedef struct pollfd {
 /* Socket function prototypes */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 _Must_inspect_result_
@@ -1651,6 +1652,7 @@ SOCKET
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -1673,6 +1675,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -1691,6 +1694,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -1713,6 +1717,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -1737,6 +1742,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -1759,6 +1765,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -1781,6 +1788,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -1807,6 +1815,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 u_long
@@ -1825,6 +1834,7 @@ u_long
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 u_short
@@ -1843,6 +1853,7 @@ u_short
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("inet_pton() or InetPton()")
 WINSOCK_API_LINKAGE
@@ -1862,6 +1873,7 @@ unsigned long
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("inet_ntop() or InetNtop()")
 WINSOCK_API_LINKAGE
@@ -1964,6 +1976,7 @@ __inline double ntohd ( unsigned __int64 Value )
 #endif /* NO_EXTRA_HTON_FUNCTIONS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -1984,6 +1997,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 u_long
@@ -2002,6 +2016,7 @@ u_long
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 u_short
@@ -2020,6 +2035,7 @@ u_short
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -2044,6 +2060,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -2072,6 +2089,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -2098,6 +2116,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -2122,6 +2141,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -2150,6 +2170,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -2176,6 +2197,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -2196,6 +2218,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 _Must_inspect_result_
@@ -2222,6 +2245,7 @@ SOCKET
 /* Database function prototypes */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("getnameinfo() or GetNameInfoW()")
 WINSOCK_API_LINKAGE
@@ -2245,6 +2269,7 @@ struct hostent FAR *
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("getaddrinfo() or GetAddrInfoW()")
 WINSOCK_API_LINKAGE
@@ -2264,6 +2289,7 @@ struct hostent FAR *
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -2285,6 +2311,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -2306,6 +2333,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 struct servent FAR *
@@ -2326,6 +2354,7 @@ struct servent FAR *
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 struct servent FAR *
@@ -2346,6 +2375,7 @@ struct servent FAR *
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 struct protoent FAR *
@@ -2364,6 +2394,7 @@ struct protoent FAR *
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 struct protoent FAR *
@@ -2384,6 +2415,7 @@ struct protoent FAR *
 /* Microsoft Windows Extension function prototypes */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 _Must_inspect_result_
@@ -2406,6 +2438,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -2424,6 +2457,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 void
@@ -2442,6 +2476,7 @@ void
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 WINSOCK_API_LINKAGE
 int
 WSAAPI
@@ -2538,6 +2573,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("getservbyname()")
 WINSOCK_API_LINKAGE
@@ -2567,6 +2603,7 @@ HANDLE
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("getservbyport()")
 WINSOCK_API_LINKAGE
@@ -2596,6 +2633,7 @@ HANDLE
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("getprotobyname()")
 WINSOCK_API_LINKAGE
@@ -2623,6 +2661,7 @@ HANDLE
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("getprotobynumber()")
 WINSOCK_API_LINKAGE
@@ -2650,6 +2689,7 @@ HANDLE
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("GetAddrInfoExW()")
 WINSOCK_API_LINKAGE
@@ -2677,6 +2717,7 @@ HANDLE
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("getnameinfo() or GetNameInfoW()")
 WINSOCK_API_LINKAGE
@@ -2708,6 +2749,7 @@ HANDLE
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED
 WINSOCK_API_LINKAGE
@@ -2727,6 +2769,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("WSAEventSelect()")
 WINSOCK_API_LINKAGE
@@ -2757,6 +2800,7 @@ int
 /* WinSock 2 API new function prototypes */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 _Must_inspect_result_
@@ -2785,6 +2829,7 @@ SOCKET
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 BOOL
@@ -2803,6 +2848,7 @@ BOOL
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -2884,6 +2930,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 WSAEVENT
@@ -2902,6 +2949,7 @@ WSAEVENT
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("WSADuplicateSocketW()")
 WINSOCK_API_LINKAGE
@@ -2912,6 +2960,7 @@ WSADuplicateSocketA(
     _In_ DWORD dwProcessId,
     _Out_ LPWSAPROTOCOL_INFOA lpProtocolInfo
     );
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 
 WINSOCK_API_LINKAGE
@@ -2953,6 +3002,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -2975,6 +3025,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("WSAEnumProtocolsW()")
 WINSOCK_API_LINKAGE
@@ -2985,6 +3036,7 @@ WSAEnumProtocolsA(
     _Out_writes_bytes_to_opt_(*lpdwBufferLength,*lpdwBufferLength) LPWSAPROTOCOL_INFOA lpProtocolBuffer,
     _Inout_ LPDWORD lpdwBufferLength
     );
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 
 WINSOCK_API_LINKAGE
@@ -3026,6 +3078,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -3048,6 +3101,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 BOOL
@@ -3077,6 +3131,7 @@ BOOL
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED
 WINSOCK_API_LINKAGE
@@ -3103,6 +3158,7 @@ BOOL
 #pragma endregion
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -3125,6 +3181,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -3147,6 +3204,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -3181,6 +3239,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 SOCKET
@@ -3213,6 +3272,7 @@ SOCKET
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -3235,6 +3295,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -3257,6 +3318,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -3290,6 +3352,7 @@ int
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("WSARecv()")
 WINSOCK_API_LINKAGE
@@ -3314,6 +3377,7 @@ int
 #pragma endregion
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -3348,6 +3412,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 BOOL
@@ -3366,6 +3431,7 @@ BOOL
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -3397,6 +3463,7 @@ int
 
 #if(_WIN32_WINNT >= 0x0600)
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -3416,6 +3483,7 @@ WSASendMsg(
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("WSASend()")
 WINSOCK_API_LINKAGE
@@ -3440,6 +3508,7 @@ int
 #pragma endregion
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int
@@ -3474,6 +3543,7 @@ int
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 BOOL
@@ -3493,6 +3563,7 @@ BOOL
 
 #if INCL_WINSOCK_API_PROTOTYPES
 
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("WSASocketW()")
 WINSOCK_API_LINKAGE
@@ -3508,6 +3579,7 @@ WSASocketA(
     _In_ DWORD dwFlags
     );
 
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 _Must_inspect_result_
@@ -3561,6 +3633,7 @@ SOCKET
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 _Win32_PreserveResult_
 WINSOCK_API_LINKAGE
@@ -3589,6 +3662,7 @@ DWORD
 
 #if INCL_WINSOCK_API_PROTOTYPES
 
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("WSAAddressToStringW()")
 WINSOCK_API_LINKAGE
@@ -3601,6 +3675,7 @@ WSAAddressToStringA(
     _Out_writes_to_(*lpdwAddressStringLength,*lpdwAddressStringLength) LPSTR lpszAddressString,
     _Inout_  LPDWORD             lpdwAddressStringLength
     );
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 
 WINSOCK_API_LINKAGE
@@ -3650,6 +3725,7 @@ INT
 
 #if INCL_WINSOCK_API_PROTOTYPES
 
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("WSAStringToAddressW()")
 WINSOCK_API_LINKAGE
@@ -3662,6 +3738,7 @@ WSAStringToAddressA(
     _Out_writes_bytes_to_(*lpAddressLength,*lpAddressLength) LPSOCKADDR lpAddress,
     _Inout_ LPINT               lpAddressLength
     );
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 
 WINSOCK_API_LINKAGE
@@ -3714,6 +3791,7 @@ INT
 
 #if INCL_WINSOCK_API_PROTOTYPES
 
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("WSALookupServiceBeginW()")
 WINSOCK_API_LINKAGE
@@ -3724,6 +3802,7 @@ WSALookupServiceBeginA(
     _In_ DWORD          dwControlFlags,
     _Out_ LPHANDLE       lphLookup
     );
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 
 WINSOCK_API_LINKAGE
@@ -3767,6 +3846,7 @@ INT
 
 #if INCL_WINSOCK_API_PROTOTYPES
 
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("WSALookupServiceNextW()")
 WINSOCK_API_LINKAGE
@@ -3778,6 +3858,7 @@ WSALookupServiceNextA(
     _Inout_ LPDWORD       lpdwBufferLength,
     _Win32_ContainsInteriorPointers_ _Out_writes_bytes_to_(*lpdwBufferLength,*lpdwBufferLength) LPWSAQUERYSETA lpqsResults
     );
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 
 WINSOCK_API_LINKAGE
@@ -3824,6 +3905,7 @@ INT
 
 #if(_WIN32_WINNT >= 0x0501)
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 INT
@@ -3857,6 +3939,7 @@ INT
 #endif //(_WIN32_WINNT >= 0x0501)
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 INT
@@ -3878,6 +3961,7 @@ INT
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("WSAInstallServiceClassW()")
 WINSOCK_API_LINKAGE
@@ -3886,6 +3970,7 @@ WSAAPI
 WSAInstallServiceClassA(
     _In_  LPWSASERVICECLASSINFOA   lpServiceClassInfo
     );
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 INT
@@ -3919,6 +4004,7 @@ INT
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 INT
@@ -3942,6 +4028,7 @@ INT
 #if INCL_WINSOCK_API_PROTOTYPES
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("WSAGetServiceClassInfoW()")
 WINSOCK_API_LINKAGE
@@ -3955,6 +4042,7 @@ WSAGetServiceClassInfoA(
     );
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM) */
 #pragma endregion
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 
 WINSOCK_API_LINKAGE
@@ -4003,6 +4091,7 @@ INT
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("WSAEnumNameSpaceProvidersW()")
 WINSOCK_API_LINKAGE
@@ -4012,6 +4101,7 @@ WSAEnumNameSpaceProvidersA(
     _Inout_ LPDWORD             lpdwBufferLength,
     _Win32_ContainsInteriorPointers_ _Out_writes_bytes_to_(*lpdwBufferLength,*lpdwBufferLength) LPWSANAMESPACE_INFOA lpnspBuffer
     );
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 
 WINSOCK_API_LINKAGE
@@ -4029,6 +4119,7 @@ WSAEnumNameSpaceProvidersW(
 #endif /* !UNICODE */
 
 #if(_WIN32_WINNT >= 0x0600 )
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("WSAEnumNameSpaceProvidersW()")
 WINSOCK_API_LINKAGE
@@ -4038,6 +4129,7 @@ WSAEnumNameSpaceProvidersExA(
     _Inout_ LPDWORD             lpdwBufferLength,
     _Win32_ContainsInteriorPointers_ _Out_writes_bytes_to_(*lpdwBufferLength,*lpdwBufferLength) LPWSANAMESPACE_INFOEXA lpnspBuffer
     );
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 
 WINSOCK_API_LINKAGE
@@ -4106,6 +4198,7 @@ INT
 #if INCL_WINSOCK_API_PROTOTYPES
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("WSAGetServiceClassNameByClassIdW()")
 WINSOCK_API_LINKAGE
@@ -4118,6 +4211,7 @@ WSAGetServiceClassNameByClassIdA(
     );
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM) */
 #pragma endregion
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 
 WINSOCK_API_LINKAGE
@@ -4163,6 +4257,7 @@ INT
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("WSASetServiceW()")
 WINSOCK_API_LINKAGE
@@ -4173,6 +4268,7 @@ WSASetServiceA(
     _In_ WSAESETSERVICEOP essoperation,
     _In_ DWORD dwControlFlags
     );
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 
 WINSOCK_API_LINKAGE
@@ -4214,6 +4310,7 @@ INT
 #endif /* INCL_WINSOCK_API_TYPEDEFS */
 
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 INT
@@ -4237,6 +4334,7 @@ INT
 
 #if(_WIN32_WINNT >= 0x0600)
 #if INCL_WINSOCK_API_PROTOTYPES
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 WINSOCK_API_LINKAGE
 int

@@ -1873,6 +1873,7 @@ WinHttpOpenRequest
     IN _Win32_AssociatedEnum_(WINHTTP_OPEN_REQUEST_FLAGS) DWORD dwFlags
 );
 
+_Win32_SetLastError_
 _Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL
@@ -1916,6 +1917,7 @@ WinHttpSendRequest
     IN DWORD_PTR dwContext
 );
 
+_Win32_SetLastError_
 _Win32_SupportedOS_WindowsXP_
 WINHTTPAPI
 BOOL

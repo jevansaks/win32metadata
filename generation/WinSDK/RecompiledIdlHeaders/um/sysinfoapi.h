@@ -533,6 +533,7 @@ GetProductInfo(
 
 #if (NTDDI_VERSION >= NTDDI_WIN2K)
 
+_Win32_SupportedOS_Windows2000_
 NTSYSAPI
 ULONGLONG
 NTAPI

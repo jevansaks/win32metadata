@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h
+index 23be69c9..d9d42ba6 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  //+-------------------------------------------------------------------------
  //
  //  Microsoft Windows
-@@ -213,6 +214,7 @@
+@@ -213,6 +214,7 @@ typedef HANDLE          HCATINFO;
  typedef void (WINAPI *PFN_CDF_PARSE_ERROR_CALLBACK)(IN DWORD dwErrorArea,
                                                      IN DWORD dwLocalError,
                                                      IN WCHAR *pwszLine);
@@ -15,7 +16,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  /////////////////////////////////////////////////////////////////////////////
  //
-@@ -236,9 +238,9 @@
+@@ -236,9 +238,9 @@ typedef void (WINAPI *PFN_CDF_PARSE_ERROR_CALLBACK)(IN DWORD dwErrorArea,
  //
  
  extern HANDLE WINAPI CryptCATOpen(_In_        LPWSTR pwszFileName,
@@ -27,7 +28,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
                                    IN OPTIONAL DWORD dwEncodingType);
  
  // WOB #1496767
-@@ -254,6 +256,7 @@
+@@ -254,6 +256,7 @@ extern HANDLE WINAPI CryptCATOpen(_In_        LPWSTR pwszFileName,
  //
  extern void WINAPI
  CryptCATSetCreatePageHashesFlag( IN HANDLE hCatalog, IN BOOL newCreatePageHashesFlag );
@@ -35,7 +36,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  /////////////////////////////////////////////////////////////////////////////
  //
-@@ -266,6 +269,7 @@
+@@ -266,6 +269,7 @@ CryptCATSetCreatePageHashesFlag( IN HANDLE hCatalog, IN BOOL newCreatePageHashes
  //      ERROR_INVALID_PARAMETER:        an input parameter is incorrect
  //
  extern BOOL WINAPI CryptCATClose(IN HANDLE hCatalog);
@@ -43,7 +44,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  /////////////////////////////////////////////////////////////////////////////
  //
-@@ -280,6 +284,7 @@
+@@ -280,6 +284,7 @@ extern BOOL WINAPI CryptCATClose(IN HANDLE hCatalog);
  //      ERROR_INVALID_PARAMETER:        an input parameter is incorrect
  //
  extern CRYPTCATSTORE * WINAPI CryptCATStoreFromHandle(IN HANDLE hCatalog);
@@ -51,7 +52,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  /////////////////////////////////////////////////////////////////////////////
  //
-@@ -292,6 +297,8 @@
+@@ -292,6 +297,8 @@ extern CRYPTCATSTORE * WINAPI CryptCATStoreFromHandle(IN HANDLE hCatalog);
  //      ERROR_INVALID_PARAMETER:        an input parameter is incorrect
  //
  extern HANDLE WINAPI CryptCATHandleFromStore(IN CRYPTCATSTORE *pCatStore);
@@ -60,7 +61,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  
  /////////////////////////////////////////////////////////////////////////////
-@@ -322,6 +329,8 @@
+@@ -322,6 +329,8 @@ extern BOOL WINAPI CryptCATPersistStore(IN HANDLE hCatalog);
  //
  extern CRYPTCATATTRIBUTE * WINAPI CryptCATGetCatAttrInfo(IN HANDLE hCatalog,
                                                           _In_ LPWSTR pwszReferenceTag);
@@ -69,7 +70,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  /////////////////////////////////////////////////////////////////////////////
  //
-@@ -341,6 +350,7 @@
+@@ -341,6 +350,7 @@ extern CRYPTCATATTRIBUTE * WINAPI CryptCATPutCatAttrInfo(IN HANDLE hCatalog,
                                                           IN DWORD dwAttrTypeAndAction,
                                                           IN DWORD cbData,
                                                           IN BYTE *pbData);
@@ -77,7 +78,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  /////////////////////////////////////////////////////////////////////////////
  //
-@@ -359,6 +369,7 @@
+@@ -359,6 +369,7 @@ extern CRYPTCATATTRIBUTE * WINAPI CryptCATPutCatAttrInfo(IN HANDLE hCatalog,
  //
  extern CRYPTCATATTRIBUTE * WINAPI CryptCATEnumerateCatAttr(IN HANDLE hCatalog,
                                                             IN CRYPTCATATTRIBUTE *pPrevAttr);
@@ -85,7 +86,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  /////////////////////////////////////////////////////////////////////////////
  //
-@@ -407,6 +418,8 @@
+@@ -407,6 +418,8 @@ extern CRYPTCATMEMBER * WINAPI CryptCATAllocSortedMemberInfo(IN HANDLE hCatalog,
  //
  extern void WINAPI CryptCATFreeSortedMemberInfo(IN HANDLE hCatalog, 
                                                        IN CRYPTCATMEMBER *pCatMember);
@@ -94,7 +95,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  /////////////////////////////////////////////////////////////////////////////
  //
-@@ -421,6 +434,8 @@
+@@ -421,6 +434,8 @@ extern void WINAPI CryptCATFreeSortedMemberInfo(IN HANDLE hCatalog,
  extern CRYPTCATATTRIBUTE * WINAPI CryptCATGetAttrInfo(IN HANDLE hCatalog,
                                                        IN CRYPTCATMEMBER *pCatMember,
                                                        _In_ LPWSTR pwszReferenceTag);
@@ -103,7 +104,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  /////////////////////////////////////////////////////////////////////////////
  //
-@@ -444,6 +459,8 @@
+@@ -444,6 +459,8 @@ extern CRYPTCATMEMBER * WINAPI CryptCATPutMemberInfo(IN HANDLE hCatalog,
                                                       IN          DWORD dwCertVersion,
                                                       IN          DWORD cbSIPIndirectData,
                                                       IN          BYTE *pbSIPIndirectData);
@@ -112,7 +113,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  /////////////////////////////////////////////////////////////////////////////
  //
-@@ -464,6 +481,7 @@
+@@ -464,6 +481,7 @@ extern CRYPTCATATTRIBUTE * WINAPI CryptCATPutAttrInfo(IN HANDLE hCatalog,
                                                        IN DWORD dwAttrTypeAndAction,
                                                        IN DWORD cbData,
                                                        IN BYTE *pbData);
@@ -120,7 +121,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  /////////////////////////////////////////////////////////////////////////////
  //
-@@ -482,6 +500,7 @@
+@@ -482,6 +500,7 @@ extern CRYPTCATATTRIBUTE * WINAPI CryptCATPutAttrInfo(IN HANDLE hCatalog,
  //
  extern CRYPTCATMEMBER * WINAPI CryptCATEnumerateMember(IN HANDLE hCatalog,
                                                         IN CRYPTCATMEMBER *pPrevMember);
@@ -128,7 +129,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  /////////////////////////////////////////////////////////////////////////////
  //
-@@ -501,6 +520,7 @@
+@@ -501,6 +520,7 @@ extern CRYPTCATMEMBER * WINAPI CryptCATEnumerateMember(IN HANDLE hCatalog,
  extern CRYPTCATATTRIBUTE * WINAPI CryptCATEnumerateAttr(IN HANDLE hCatalog,
                                                          IN CRYPTCATMEMBER *pCatMember,
                                                          IN CRYPTCATATTRIBUTE *pPrevAttr);
@@ -136,7 +137,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  /////////////////////////////////////////////////////////////////////////////
  //
-@@ -515,6 +535,7 @@
+@@ -515,6 +535,7 @@ extern CRYPTCATATTRIBUTE * WINAPI CryptCATEnumerateAttr(IN HANDLE hCatalog,
  //
  extern CRYPTCATCDF * WINAPI CryptCATCDFOpen(_In_ LPWSTR pwszFilePath,
                                              _In_opt_ PFN_CDF_PARSE_ERROR_CALLBACK pfnParseError);
@@ -144,7 +145,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  
  /////////////////////////////////////////////////////////////////////////////
-@@ -528,6 +549,7 @@
+@@ -528,6 +549,7 @@ extern CRYPTCATCDF * WINAPI CryptCATCDFOpen(_In_ LPWSTR pwszFilePath,
  //      ERROR_INVALID_PARAMETER:        an input parameter is incorrect
  //
  extern BOOL WINAPI CryptCATCDFClose(IN CRYPTCATCDF *pCDF);
@@ -152,7 +153,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  /////////////////////////////////////////////////////////////////////////////
  //
-@@ -573,6 +595,7 @@
+@@ -573,6 +595,7 @@ extern CRYPTCATATTRIBUTE *WINAPI CryptCATCDFEnumAttributes(IN          CRYPTCATC
                                                             IN          CRYPTCATMEMBER *pMember,
                                                             IN          CRYPTCATATTRIBUTE *pPrevAttr,
                                                             IN OPTIONAL PFN_CDF_PARSE_ERROR_CALLBACK pfnParseError);
@@ -160,7 +161,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  //////////////////////////////////////////////////////////////////////////
  //
-@@ -594,6 +617,8 @@
+@@ -594,6 +617,8 @@ extern CRYPTCATATTRIBUTE *WINAPI CryptCATCDFEnumAttributes(IN          CRYPTCATC
  //
  extern BOOL WINAPI      IsCatalogFile(IN OPTIONAL HANDLE hFile,
                                        _In_opt_z_ WCHAR *pwszFileName);
@@ -169,7 +170,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  
  //////////////////////////////////////////////////////////////////////////
-@@ -683,6 +708,8 @@
+@@ -683,6 +708,8 @@ extern BOOL WINAPI CryptCATAdminAcquireContext(
  //
  //  
  #if (NTDDI_VERSION >= NTDDI_WIN8) 
@@ -178,7 +179,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  _Success_(return != FALSE)
  extern BOOL WINAPI CryptCATAdminAcquireContext2(
      _Out_       HCATADMIN   *phCatAdmin,
-@@ -693,6 +720,7 @@
+@@ -693,6 +720,7 @@ extern BOOL WINAPI CryptCATAdminAcquireContext2(
      _Reserved_  DWORD       dwFlags
      );
  #endif //#if (NTDDI_VERSION >= NTDDI_WIN8) 
@@ -186,7 +187,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  //////////////////////////////////////////////////////////////////////////
  //
-@@ -710,6 +738,7 @@
+@@ -710,6 +738,7 @@ extern BOOL WINAPI CryptCATAdminAcquireContext2(
  //
  extern BOOL WINAPI      CryptCATAdminReleaseContext(IN HCATADMIN hCatAdmin,
                                                      IN DWORD dwFlags);
@@ -194,7 +195,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  
  //////////////////////////////////////////////////////////////////////////
-@@ -730,6 +759,8 @@
+@@ -730,6 +759,8 @@ extern BOOL WINAPI      CryptCATAdminReleaseContext(IN HCATADMIN hCatAdmin,
  extern BOOL WINAPI CryptCATAdminReleaseCatalogContext(IN HCATADMIN hCatAdmin,
                                                        IN HCATINFO hCatInfo,
                                                        IN DWORD dwFlags);
@@ -203,7 +204,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  //////////////////////////////////////////////////////////////////////////
  //
-@@ -765,6 +796,7 @@
+@@ -765,6 +796,7 @@ extern HCATINFO WINAPI CryptCATAdminEnumCatalogFromHash(
      _In_                DWORD       cbHash,
      _Reserved_          DWORD       dwFlags,
      _Inout_opt_         HCATINFO    *phPrevCatInfo);
@@ -211,7 +212,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  //////////////////////////////////////////////////////////////////////////
  //
-@@ -828,6 +860,8 @@
+@@ -828,6 +860,8 @@ extern BOOL WINAPI CryptCATAdminCalcHashFromFileHandle(
  //      zero.
  //
  #if (NTDDI_VERSION >= NTDDI_WIN8)
@@ -220,7 +221,25 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  _Success_(return != FALSE)
  extern BOOL WINAPI CryptCATAdminCalcHashFromFileHandle2(
      _In_        HCATADMIN   hCatAdmin,
-@@ -886,6 +920,8 @@
+@@ -872,6 +906,8 @@ extern BOOL WINAPI CryptCATAdminCalcHashFromFileHandle2(
+ //
+ 
+ #if (NTDDI_VERSION < NTDDI_WINBLUE)
++_Win32_SetLastError_
++_Win32_SupportedOS_WindowsXP_
+ extern HCATINFO WINAPI CryptCATAdminAddCatalog(
+     _In_ HCATADMIN hCatAdmin,
+     _In_ PWSTR pwszCatalogFile,
+@@ -879,6 +915,8 @@ extern HCATINFO WINAPI CryptCATAdminAddCatalog(
+     _Reserved_ DWORD dwFlags
+     );
+ #else
++_Win32_SetLastError_
++_Win32_SupportedOS_WindowsXP_
+ extern HCATINFO WINAPI CryptCATAdminAddCatalog(
+     _In_ HCATADMIN hCatAdmin,
+     _In_ PWSTR pwszCatalogFile,
+@@ -886,6 +924,8 @@ extern HCATINFO WINAPI CryptCATAdminAddCatalog(
      _In_ DWORD dwFlags
      );
  #endif //#if (NTDDI_VERSION < NTDDI_WINBLUE)
@@ -229,7 +248,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  //////////////////////////////////////////////////////////////////////////
  //
-@@ -909,6 +945,8 @@
+@@ -909,6 +949,8 @@ extern HCATINFO WINAPI CryptCATAdminAddCatalog(
  extern BOOL WINAPI CryptCATAdminRemoveCatalog(IN HCATADMIN hCatAdmin,
                                                IN LPCWSTR pwszCatalogFile,
                                                IN DWORD dwFlags);
@@ -238,7 +257,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  //////////////////////////////////////////////////////////////////////////
  //
-@@ -936,6 +974,8 @@
+@@ -936,6 +978,8 @@ extern BOOL WINAPI CryptCATCatalogInfoFromContext(
      _Inout_ CATALOG_INFO *psCatInfo,
      _In_    DWORD dwFlags
      );
@@ -247,7 +266,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinS
  
  //////////////////////////////////////////////////////////////////////////
  //
-@@ -1003,3 +1043,11 @@
+@@ -1003,3 +1047,11 @@ extern BOOL WINAPI CryptCATAdminPauseServiceForBackup(IN DWORD dwFlags,
  
  #endif // MSCAT_H
  

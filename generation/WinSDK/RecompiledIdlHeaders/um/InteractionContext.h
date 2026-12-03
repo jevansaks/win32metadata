@@ -315,6 +315,7 @@ WINAPI
 CreateInteractionContext(
     _Out_writes_(1) HINTERACTIONCONTEXT *interactionContext);
 
+_Win32_SupportedOS_Windows8_
 HRESULT
 WINAPI
 DestroyInteractionContext(

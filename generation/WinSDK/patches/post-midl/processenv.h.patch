@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h b/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h
+index 1be64a94..27eedb23 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h b/generation
  /********************************************************************************
  *                                                                               *
  * ProcessEnv.h -- ApiSet Contract for api-ms-win-core-processenvironment-l1     *
-@@ -41,6 +42,7 @@
+@@ -41,6 +42,7 @@ SetEnvironmentStringsW(
  
  #pragma region PC Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_PC_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -15,7 +16,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h b/generation
  
  WINBASEAPI
  HANDLE
-@@ -75,6 +77,7 @@
+@@ -49,6 +51,7 @@ GetStdHandle(
+     _In_ DWORD nStdHandle
+     );
+ 
++_Win32_SetLastError_
+ WINBASEAPI
+ BOOL
+ WINAPI
+@@ -75,6 +78,7 @@ SetStdHandleEx(
  
  #pragma region Application Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -23,7 +32,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h b/generation
  
  WINBASEAPI
  LPSTR
-@@ -82,6 +85,7 @@
+@@ -82,6 +86,7 @@ WINAPI
  GetCommandLineA(
      VOID
      );
@@ -31,7 +40,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h b/generation
  
  WINBASEAPI
  LPWSTR
-@@ -95,6 +99,7 @@
+@@ -95,6 +100,7 @@ GetCommandLineW(
  #else
  #define GetCommandLine  GetCommandLineA
  #endif // !UNICODE
@@ -39,7 +48,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h b/generation
  
  WINBASEAPI
  _NullNull_terminated_
-@@ -103,6 +108,7 @@
+@@ -103,6 +109,7 @@ WINAPI
  GetEnvironmentStrings(
      VOID
      );
@@ -47,7 +56,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h b/generation
  
  WINBASEAPI
  _NullNull_terminated_
-@@ -117,6 +123,8 @@
+@@ -117,6 +124,8 @@ GetEnvironmentStringsW(
  #else
  #define GetEnvironmentStringsA  GetEnvironmentStrings
  #endif // !UNICODE
@@ -56,7 +65,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h b/generation
  
  WINBASEAPI
  BOOL
-@@ -124,6 +132,8 @@
+@@ -124,6 +133,8 @@ WINAPI
  FreeEnvironmentStringsA(
      _In_ _Pre_ _NullNull_terminated_ LPCH penv
      );
@@ -65,7 +74,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h b/generation
  
  WINBASEAPI
  BOOL
-@@ -137,6 +147,8 @@
+@@ -137,6 +148,8 @@ FreeEnvironmentStringsW(
  #else
  #define FreeEnvironmentStrings  FreeEnvironmentStringsA
  #endif // !UNICODE
@@ -74,7 +83,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h b/generation
  
  WINBASEAPI
  _Success_(return != 0 && return < nSize)
-@@ -147,6 +159,8 @@
+@@ -147,6 +160,8 @@ GetEnvironmentVariableA(
      _Out_writes_to_opt_(nSize,return + 1) LPSTR lpBuffer,
      _In_ DWORD nSize
      );
@@ -83,7 +92,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h b/generation
  
  WINBASEAPI
  _Success_(return != 0 && return < nSize)
-@@ -163,6 +177,8 @@
+@@ -163,6 +178,8 @@ GetEnvironmentVariableW(
  #else
  #define GetEnvironmentVariable  GetEnvironmentVariableA
  #endif // !UNICODE
@@ -92,7 +101,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h b/generation
  
  WINBASEAPI
  BOOL
-@@ -171,6 +187,8 @@
+@@ -171,6 +188,8 @@ SetEnvironmentVariableA(
      _In_ LPCSTR lpName,
      _In_opt_ LPCSTR lpValue
      );
@@ -101,7 +110,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h b/generation
  
  WINBASEAPI
  BOOL
-@@ -185,6 +203,8 @@
+@@ -185,6 +204,8 @@ SetEnvironmentVariableW(
  #else
  #define SetEnvironmentVariable  SetEnvironmentVariableA
  #endif // !UNICODE
@@ -110,7 +119,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h b/generation
  
  WINBASEAPI
  _Success_(return != 0 && return <= nSize)
-@@ -195,6 +215,8 @@
+@@ -195,6 +216,8 @@ ExpandEnvironmentStringsA(
      _Out_writes_to_opt_(nSize,return) LPSTR lpDst,
      _In_ DWORD nSize
      );
@@ -119,7 +128,39 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h b/generation
  
  WINBASEAPI
  _Success_(return != 0 && return <= nSize)
-@@ -261,6 +283,8 @@
+@@ -212,6 +235,7 @@ ExpandEnvironmentStringsW(
+ #define ExpandEnvironmentStrings  ExpandEnvironmentStringsA
+ #endif // !UNICODE
+ 
++_Win32_SetLastError_
+ WINBASEAPI
+ BOOL
+ WINAPI
+@@ -219,6 +243,7 @@ SetCurrentDirectoryA(
+     _In_ LPCSTR lpPathName
+     );
+ 
++_Win32_SetLastError_
+ WINBASEAPI
+ BOOL
+ WINAPI
+@@ -232,6 +257,7 @@ SetCurrentDirectoryW(
+ #define SetCurrentDirectory  SetCurrentDirectoryA
+ #endif // !UNICODE
+ 
++_Win32_SetLastError_
+ WINBASEAPI
+ _Success_(return != 0 && return < nBufferLength)
+ DWORD
+@@ -241,6 +267,7 @@ GetCurrentDirectoryA(
+     _Out_writes_to_opt_(nBufferLength,return + 1) LPSTR lpBuffer
+     );
+ 
++_Win32_SetLastError_
+ WINBASEAPI
+ _Success_(return != 0 && return < nBufferLength)
+ DWORD
+@@ -261,6 +288,8 @@ GetCurrentDirectoryW(
  
  #pragma region Desktop Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -128,7 +169,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h b/generation
  
  WINBASEAPI
  DWORD
-@@ -279,6 +303,8 @@
+@@ -279,6 +308,8 @@ SearchPathW(
  #else
  #define SearchPath  SearchPathA
  #endif // !UNICODE
@@ -137,7 +178,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h b/generation
  
  WINBASEAPI
  DWORD
-@@ -298,6 +324,7 @@
+@@ -298,6 +329,7 @@ SearchPathA(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
  
  #if _WIN32_WINNT >= 0x0502
@@ -145,7 +186,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/processenv.h b/generation
  
  WINBASEAPI
  BOOL
-@@ -305,6 +332,7 @@
+@@ -305,6 +337,7 @@ WINAPI
  NeedCurrentDirectoryForExePathA(
      _In_ LPCSTR ExeName
      );

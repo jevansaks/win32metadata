@@ -239,6 +239,7 @@ typedef PVALENTA PVALENT;
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -252,6 +253,7 @@ RegCloseKey(
 #pragma region Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -260,6 +262,7 @@ RegOverridePredefKey (
     _In_opt_ HKEY hNewHKey
     );
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -270,6 +273,7 @@ RegOpenUserClassesRoot(
     _Out_ PHKEY phkResult
     );
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -278,6 +282,7 @@ RegOpenCurrentUser(
     _Out_ PHKEY phkResult
     );
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -285,6 +290,7 @@ RegDisablePredefinedCache(
     VOID
     );
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -292,6 +298,7 @@ RegDisablePredefinedCacheEx(
     VOID
     );
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -300,6 +307,7 @@ RegConnectRegistryA (
     _In_ HKEY hKey,
     _Out_ PHKEY phkResult
     );
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -350,6 +358,7 @@ RegConnectRegistryExW (
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -358,6 +367,7 @@ RegCreateKeyA (
     _In_opt_ LPCSTR lpSubKey,
     _Out_ PHKEY phkResult
     );
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -372,6 +382,7 @@ RegCreateKeyW (
 #define RegCreateKey  RegCreateKeyA
 #endif // !UNICODE
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -387,6 +398,7 @@ RegCreateKeyExA(
     _Out_opt_ LPDWORD lpdwDisposition
     );
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -414,6 +426,7 @@ RegCreateKeyExW(
 #pragma region Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -430,6 +443,7 @@ RegCreateKeyTransactedA (
     _In_        HANDLE hTransaction,
     _Reserved_ PVOID  pExtendedParemeter
     );
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -458,6 +472,7 @@ RegCreateKeyTransactedW (
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -465,6 +480,7 @@ RegDeleteKeyA (
     _In_ HKEY hKey,
     _In_ LPCSTR lpSubKey
     );
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -478,6 +494,7 @@ RegDeleteKeyW (
 #define RegDeleteKey  RegDeleteKeyA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -488,6 +505,7 @@ RegDeleteKeyExA(
     _Reserved_ DWORD Reserved
     );
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -510,6 +528,7 @@ RegDeleteKeyExW(
 #pragma region Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -521,6 +540,7 @@ RegDeleteKeyTransactedA (
     _In_        HANDLE hTransaction,
     _Reserved_ PVOID  pExtendedParameter
     );
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -544,6 +564,7 @@ RegDeleteKeyTransactedW (
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LONG
 APIENTRY
@@ -551,6 +572,7 @@ RegDisableReflectionKey (
     _In_ HKEY hBase
     );
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LONG
 APIENTRY
@@ -558,6 +580,7 @@ RegEnableReflectionKey (
     _In_ HKEY hBase
     );
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LONG
 APIENTRY
@@ -572,6 +595,7 @@ RegQueryReflectionKey (
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -580,6 +604,7 @@ RegDeleteValueA(
     _In_opt_ LPCSTR lpValueName
     );
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -594,6 +619,7 @@ RegDeleteValueW(
 #define RegDeleteValue  RegDeleteValueA
 #endif // !UNICODE
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -603,6 +629,7 @@ RegEnumKeyA (
     _Out_writes_opt_(cchName) LPSTR lpName,
     _In_ DWORD cchName
     );
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -618,6 +645,7 @@ RegEnumKeyW (
 #define RegEnumKey  RegEnumKeyA
 #endif // !UNICODE
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -632,6 +660,7 @@ RegEnumKeyExA(
     _Out_opt_ PFILETIME lpftLastWriteTime
     );
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -652,6 +681,7 @@ RegEnumKeyExW(
 #define RegEnumKeyEx  RegEnumKeyExA
 #endif // !UNICODE
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -666,6 +696,7 @@ RegEnumValueA(
     _Inout_opt_ LPDWORD lpcbData
     );
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -692,6 +723,7 @@ RegEnumValueW(
 #pragma region Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -699,6 +731,7 @@ RegFlushKey(
     _In_ HKEY hKey
     );
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -709,6 +742,7 @@ RegGetKeySecurity(
     _Inout_ LPDWORD lpcbSecurityDescriptor
     );
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -718,6 +752,7 @@ RegLoadKeyA(
     _In_ LPCSTR lpFile
     );
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -733,6 +768,7 @@ RegLoadKeyW(
 #define RegLoadKey  RegLoadKeyA
 #endif // !UNICODE
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -750,6 +786,7 @@ RegNotifyChangeKeyValue(
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -758,6 +795,7 @@ RegOpenKeyA (
     _In_opt_ LPCSTR lpSubKey,
     _Out_ PHKEY phkResult
     );
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -772,6 +810,7 @@ RegOpenKeyW (
 #define RegOpenKey  RegOpenKeyA
 #endif // !UNICODE
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -783,6 +822,7 @@ RegOpenKeyExA(
     _Out_ PHKEY phkResult
     );
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -806,6 +846,7 @@ RegOpenKeyExW(
 #pragma region Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -818,6 +859,7 @@ RegOpenKeyTransactedA (
     _In_        HANDLE hTransaction,
     _Reserved_ PVOID  pExtendedParemeter
     );
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -842,6 +884,7 @@ RegOpenKeyTransactedW (
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -860,6 +903,7 @@ RegQueryInfoKeyA(
     _Out_opt_ PFILETIME lpftLastWriteTime
     );
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -890,6 +934,7 @@ RegQueryInfoKeyW(
 #pragma region Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -899,6 +944,7 @@ RegQueryValueA (
     _Out_writes_bytes_to_opt_(*lpcbData, *lpcbData) __out_data_source(REGISTRY) LPSTR lpData,
     _Inout_opt_ PLONG lpcbData
     );
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -916,6 +962,7 @@ RegQueryValueW (
 
 #if(WINVER >= 0x0400)
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -927,6 +974,7 @@ RegQueryMultipleValuesA(
     _Inout_opt_ LPDWORD ldwTotsize
     );
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -952,6 +1000,7 @@ RegQueryMultipleValuesW(
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -964,6 +1013,7 @@ RegQueryValueExA(
     _When_(lpData == NULL, _Out_opt_) _When_(lpData != NULL, _Inout_opt_) LPDWORD lpcbData
     );
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -988,6 +1038,7 @@ RegQueryValueExW(
 #pragma region Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -997,6 +1048,7 @@ RegReplaceKeyA (
     _In_ LPCSTR lpNewFile,
     _In_ LPCSTR lpOldFile
     );
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1012,6 +1064,7 @@ RegReplaceKeyW (
 #define RegReplaceKey  RegReplaceKeyA
 #endif // !UNICODE
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1021,6 +1074,7 @@ RegRestoreKeyA(
     _In_ DWORD dwFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1061,6 +1115,7 @@ RegRenameKey(
 #pragma region Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1069,6 +1124,7 @@ RegSaveKeyA (
     _In_ LPCSTR lpFile,
     _In_opt_ CONST LPSECURITY_ATTRIBUTES lpSecurityAttributes
     );
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1083,6 +1139,7 @@ RegSaveKeyW (
 #define RegSaveKey  RegSaveKeyA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1092,6 +1149,7 @@ RegSetKeySecurity(
     _In_ PSECURITY_DESCRIPTOR pSecurityDescriptor
     );
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1102,6 +1160,7 @@ RegSetValueA (
     _In_reads_bytes_opt_(cbData) LPCSTR lpData,
     _In_ DWORD cbData
     );
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1124,6 +1183,7 @@ RegSetValueW (
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1136,6 +1196,7 @@ RegSetValueExA(
     _In_ DWORD cbData
     );
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1160,6 +1221,7 @@ RegSetValueExW(
 #pragma region Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1168,6 +1230,7 @@ RegUnLoadKeyA(
     _In_opt_ LPCSTR lpSubKey
     );
 
+_Win32_SupportedOS_Windows2000_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1187,6 +1250,7 @@ RegUnLoadKeyW(
 //
 #if _WIN32_WINNT >= 0x0600
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1196,6 +1260,7 @@ RegDeleteKeyValueA(
     _In_opt_ LPCSTR lpValueName
     );
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1211,6 +1276,7 @@ RegDeleteKeyValueW(
 #define RegDeleteKeyValue  RegDeleteKeyValueA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1223,6 +1289,7 @@ RegSetKeyValueA(
     _In_ DWORD cbData
     );
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1241,6 +1308,7 @@ RegSetKeyValueW(
 #define RegSetKeyValue  RegSetKeyValueA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1249,6 +1317,7 @@ RegDeleteTreeA(
     _In_opt_ LPCSTR lpSubKey
     );
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1263,6 +1332,7 @@ RegDeleteTreeW(
 #define RegDeleteTree  RegDeleteTreeA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1279,6 +1349,7 @@ RegCopyTreeA (
 
 #if (_WIN32_WINNT >= 0x0502)
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1299,6 +1370,7 @@ RegGetValueA(
     _Inout_opt_ LPDWORD pcbData
     );
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1329,6 +1401,7 @@ RegGetValueW(
 
 #if (_WIN32_WINNT >= 0x0600)
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1342,6 +1415,7 @@ RegCopyTreeW(
 #define RegCopyTree  RegCopyTreeW
 #endif
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1355,6 +1429,7 @@ RegLoadMUIStringA(
     _In_opt_ LPCSTR pszDirectory
     );
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1374,6 +1449,7 @@ RegLoadMUIStringW(
 #define RegLoadMUIString  RegLoadMUIStringA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1385,6 +1461,7 @@ RegLoadAppKeyA(
     _Reserved_ DWORD Reserved
     );
 
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1507,6 +1584,8 @@ InitiateSystemShutdownExA(
     _In_ BOOL bRebootAfterShutdown,
     _In_ DWORD dwReason
     );
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 __drv_preferredFunction("a design alternative", "Rearchitect to avoid Reboot")
 _When_(((dwReason==0 && lpMessage==0)) || dwReason>=0xd0000000,
     __drv_reportError("Requires a valid dwReason or lpMessage"))
@@ -1561,6 +1640,7 @@ InitiateShutdownA(
     _Win32_AssociatedEnum_(SHUTDOWN_FLAGS) _In_     DWORD dwShutdownFlags,
     _In_     DWORD dwReason
     );
+_Win32_SupportedOS_WindowsVista_
 WINADVAPI
 DWORD
 APIENTRY
@@ -1591,6 +1671,7 @@ CheckForHiberboot(
 #pragma region Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 LSTATUS
 APIENTRY
@@ -1601,6 +1682,7 @@ RegSaveKeyExA(
     _Win32_AssociatedEnum_(REG_SAVE_FORMAT) _In_ DWORD Flags
     );
 
+_Win32_SupportedOS_WindowsXP_
 WINADVAPI
 LSTATUS
 APIENTRY

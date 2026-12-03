@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h
+index 637626b5..d8ba5069 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  /*++
  
  Copyright (c) 1996-1999  Microsoft Corporation
-@@ -574,6 +575,7 @@
+@@ -574,6 +575,7 @@ typedef struct ldapmodA {
  #define mod_values      mod_vals.modv_strvals
  #define mod_bvalues     mod_vals.modv_bvals
  #define NAME_ERROR(n)   ((n & 0xf0) == 0x20)
@@ -15,7 +16,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  function definitions for LDAP API
-@@ -597,13 +599,19 @@
+@@ -597,13 +599,19 @@ typedef struct ldapmodA {
  //
  
  WINLDAPAPI LDAP * LDAPAPI ldap_openW( _In_ const PWSTR HostName, ULONG PortNumber );
@@ -35,7 +36,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  when calling ldap_init, you can call ldap_connect explicitly to have the
-@@ -623,12 +631,17 @@
+@@ -623,12 +631,17 @@ WINLDAPAPI ULONG LDAPAPI ldap_connect(  LDAP *ld,
  #define ldap_sslinit ldap_sslinitW
  
  #else
@@ -53,7 +54,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  This is similar to ldap_open except it creates a connection block for
-@@ -641,6 +654,8 @@
+@@ -641,6 +654,8 @@ WINLDAPAPI LDAP * LDAPAPI ldap_sslinit( _In_ PSTR HostName, ULONG PortNumber, in
  //
  
  WINLDAPAPI LDAP * LDAPAPI cldap_openW( _In_ PWSTR HostName, ULONG PortNumber );
@@ -62,7 +63,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI LDAP * LDAPAPI cldap_openA( _In_ PSTR HostName, ULONG PortNumber );
  
  
-@@ -649,10 +664,13 @@
+@@ -649,10 +664,13 @@ WINLDAPAPI LDAP * LDAPAPI cldap_openA( _In_ PSTR HostName, ULONG PortNumber );
  #define cldap_open cldap_openW
  
  #else
@@ -76,7 +77,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  
-@@ -668,7 +686,9 @@
+@@ -668,7 +686,9 @@ WINLDAPAPI LDAP * LDAPAPI cldap_open( _In_ PSTR HostName, ULONG PortNumber );
  //
  
  WINLDAPAPI ULONG LDAPAPI ldap_unbind( LDAP *ld );
@@ -86,7 +87,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  Calls to get and set options on connection blocks... use them rather
-@@ -681,9 +701,12 @@
+@@ -681,9 +701,12 @@ WINLDAPAPI ULONG LDAPAPI ldap_unbind_s( LDAP *ld ); // calls ldap_unbind
  
  
  WINLDAPAPI ULONG LDAPAPI ldap_get_option( LDAP *ld, int option, void *outvalue );
@@ -99,7 +100,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI ULONG LDAPAPI ldap_set_optionW( LDAP *ld, int option, const void *invalue );
  
  #if LDAP_UNICODE
-@@ -894,6 +917,7 @@
+@@ -894,6 +917,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_set_optionW( LDAP *ld, int option, const void *inv
  
  #define LDAP_CHASE_SUBORDINATE_REFERRALS    0x00000020
  #define LDAP_CHASE_EXTERNAL_REFERRALS       0x00000040
@@ -107,7 +108,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  Bind is required as the first operation to v2 servers, not so for v3
-@@ -905,14 +929,22 @@
+@@ -905,14 +929,22 @@ WINLDAPAPI ULONG LDAPAPI ldap_set_optionW( LDAP *ld, int option, const void *inv
  
  
  WINLDAPAPI ULONG LDAPAPI ldap_simple_bindW( LDAP *ld, _In_opt_ PWSTR dn, _In_opt_ PWSTR passwd );
@@ -130,7 +131,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  //
-@@ -930,6 +962,7 @@
+@@ -930,6 +962,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_bind_sA( LDAP *ld, _In_opt_ PSTR dn, _In_opt_ PCHA
           PLDAPControlA *ClientCtrls,
           int *MessageNumber
           );
@@ -138,7 +139,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
   WINLDAPAPI INT LDAPAPI ldap_sasl_bindW(
           LDAP  *ExternalHandle,
-@@ -940,6 +973,7 @@
+@@ -940,6 +973,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_bind_sA( LDAP *ld, _In_opt_ PSTR dn, _In_opt_ PCHA
           PLDAPControlW *ClientCtrls,
           int *MessageNumber
           );
@@ -146,7 +147,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
   WINLDAPAPI INT LDAPAPI ldap_sasl_bind_sA(
           LDAP  *ExternalHandle,
-@@ -950,6 +984,7 @@
+@@ -950,6 +984,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_bind_sA( LDAP *ld, _In_opt_ PSTR dn, _In_opt_ PCHA
           PLDAPControlA *ClientCtrls,
           PBERVAL *ServerData
           );
@@ -154,7 +155,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
   WINLDAPAPI INT LDAPAPI ldap_sasl_bind_sW(
           LDAP  *ExternalHandle,
-@@ -974,11 +1009,15 @@
+@@ -974,11 +1009,15 @@ WINLDAPAPI ULONG LDAPAPI ldap_bind_sA( LDAP *ld, _In_opt_ PSTR dn, _In_opt_ PCHA
  #define ldap_sasl_bind_s ldap_sasl_bind_sW
  
  #else
@@ -170,7 +171,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI ULONG LDAPAPI ldap_bind_s( LDAP *ld, _In_opt_ const PSTR dn, _In_opt_ const PCHAR cred, ULONG method );
  
  #define ldap_sasl_bind ldap_sasl_bindA
-@@ -997,6 +1036,7 @@
+@@ -997,6 +1036,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_bind_s( LDAP *ld, _In_opt_ const PSTR dn, _In_opt_
  #define LDAP_SCOPE_BASE         0x00
  #define LDAP_SCOPE_ONELEVEL     0x01
  #define LDAP_SCOPE_SUBTREE      0x02
@@ -178,7 +179,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  multi-thread: ldap_search calls are not safe in that the message number
-@@ -1017,6 +1057,7 @@
+@@ -1017,6 +1057,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_searchW(
          _In_ PZPWSTR          attrs,        // pointer to an array of PCHAR attribute names
          ULONG                 attrsonly       // boolean on whether to only return attr names
      );
@@ -186,7 +187,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI ULONG LDAPAPI ldap_searchA(
          LDAP                  *ld,
          _In_opt_ const PSTR   base,     // distinguished name or ""
-@@ -1025,6 +1066,7 @@
+@@ -1025,6 +1066,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_searchA(
          _In_ PZPSTR           attrs,        // pointer to an array of PCHAR attribute names
          ULONG                 attrsonly       // boolean on whether to only return attr names
      );
@@ -194,7 +195,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_search_sW(
          LDAP                    *ld,
-@@ -1035,6 +1077,7 @@
+@@ -1035,6 +1077,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_search_sW(
          ULONG                   attrsonly,
          _Outptr_result_maybenull_ LDAPMessage     **res
      );
@@ -202,7 +203,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI ULONG LDAPAPI ldap_search_sA(
          LDAP                    *ld,
          _In_opt_ const PSTR     base,
-@@ -1044,6 +1087,7 @@
+@@ -1044,6 +1087,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_search_sA(
          ULONG                   attrsonly,
          _Outptr_result_maybenull_ LDAPMessage     **res
      );
@@ -210,7 +211,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_search_stW(
          LDAP                    *ld,
-@@ -1055,6 +1099,7 @@
+@@ -1055,6 +1099,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_search_stW(
          struct l_timeval        *timeout,
          _Outptr_result_maybenull_ PLDAPMessage     *res
      );
@@ -218,7 +219,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI ULONG LDAPAPI ldap_search_stA(
          LDAP                    *ld,
          _In_opt_ const PSTR     base,
-@@ -1065,6 +1110,7 @@
+@@ -1065,6 +1110,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_search_stA(
          struct l_timeval        *timeout,
          _Outptr_result_maybenull_ PLDAPMessage    *res
      );
@@ -226,7 +227,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  WINLDAPAPI ULONG LDAPAPI ldap_search_extW(
-@@ -1080,6 +1126,7 @@
+@@ -1080,6 +1126,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_search_extW(
          ULONG                   SizeLimit,
          ULONG                   *MessageNumber
      );
@@ -234,7 +235,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_search_extA(
          LDAP                    *ld,
-@@ -1094,6 +1141,7 @@
+@@ -1094,6 +1141,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_search_extA(
          ULONG                   SizeLimit,
          ULONG                   *MessageNumber
      );
@@ -242,7 +243,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_search_ext_sW(
          LDAP                    *ld,
-@@ -1108,6 +1156,7 @@
+@@ -1108,6 +1156,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_search_ext_sW(
          ULONG                   SizeLimit,
          _Outptr_result_maybenull_ PLDAPMessage    *res
      );
@@ -250,7 +251,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_search_ext_sA(
          LDAP                    *ld,
-@@ -1133,6 +1182,7 @@
+@@ -1133,6 +1182,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_search_ext_sA(
  #define ldap_search_ext_s ldap_search_ext_sW
  
  #else
@@ -258,7 +259,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_search(
          LDAP            *ld,
-@@ -1142,6 +1192,7 @@
+@@ -1142,6 +1192,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_search(
          _In_ PZPSTR     attrs,        // pointer to an array of PCHAR attribute names
          ULONG           attrsonly       // boolean on whether to only return attr names
      );
@@ -266,7 +267,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_search_s(
          LDAP            *ld,
-@@ -1152,6 +1203,7 @@
+@@ -1152,6 +1203,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_search_s(
          ULONG           attrsonly,
          _Outptr_result_maybenull_ PLDAPMessage    *res
      );
@@ -274,7 +275,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_search_st(
          LDAP            *ld,
-@@ -1163,6 +1215,7 @@
+@@ -1163,6 +1215,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_search_st(
          struct l_timeval  *timeout,
          _Outptr_result_maybenull_ PLDAPMessage    *res
      );
@@ -282,7 +283,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_search_ext(
          LDAP            *ld,
-@@ -1177,6 +1230,7 @@
+@@ -1177,6 +1230,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_search_ext(
          ULONG           SizeLimit,
          ULONG           *MessageNumber
      );
@@ -290,7 +291,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_search_ext_s(
          LDAP            *ld,
-@@ -1193,6 +1247,7 @@
+@@ -1193,6 +1247,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_search_ext_s(
      );
  
  #endif
@@ -298,7 +299,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  Extended API to check filter syntax.  Returns LDAP error code if syntax
-@@ -1204,6 +1259,7 @@
+@@ -1204,6 +1259,7 @@ ldap_check_filterW(
          LDAP    *ld,
          _In_ PWSTR  SearchFilter
      );
@@ -306,7 +307,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI
  ldap_check_filterA(
-@@ -1216,6 +1272,7 @@
+@@ -1216,6 +1272,7 @@ ldap_check_filterA(
  #else
  #define ldap_check_filter ldap_check_filterA
  #endif
@@ -314,7 +315,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  //
-@@ -1234,10 +1291,14 @@
+@@ -1234,10 +1291,14 @@ ldap_check_filterA(
  //
  
  WINLDAPAPI ULONG LDAPAPI ldap_modifyW( LDAP *ld, _In_ PWSTR dn, LDAPModW *mods[] );
@@ -329,7 +330,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_modify_extW(
          LDAP *ld,
-@@ -1247,6 +1308,7 @@
+@@ -1247,6 +1308,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_modify_extW(
          PLDAPControlW   *ClientControls,
          ULONG           *MessageNumber
          );
@@ -337,7 +338,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_modify_extA(
          LDAP *ld,
-@@ -1256,6 +1318,7 @@
+@@ -1256,6 +1318,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_modify_extA(
          PLDAPControlA   *ClientControls,
          ULONG           *MessageNumber
          );
@@ -345,7 +346,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_modify_ext_sW(
          LDAP *ld,
-@@ -1264,6 +1327,7 @@
+@@ -1264,6 +1327,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_modify_ext_sW(
          PLDAPControlW   *ServerControls,
          PLDAPControlW   *ClientControls
          );
@@ -353,7 +354,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_modify_ext_sA(
          LDAP *ld,
-@@ -1282,9 +1346,12 @@
+@@ -1282,9 +1346,12 @@ WINLDAPAPI ULONG LDAPAPI ldap_modify_ext_sA(
  #define ldap_modify_ext_s ldap_modify_ext_sW
  
  #else
@@ -366,7 +367,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_modify_ext(
          LDAP *ld,
-@@ -1294,6 +1361,7 @@
+@@ -1294,6 +1361,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_modify_ext(
          PLDAPControlA   *ClientControls,
          ULONG           *MessageNumber
          );
@@ -374,7 +375,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_modify_ext_s(
          LDAP *ld,
-@@ -1303,6 +1371,7 @@
+@@ -1303,6 +1371,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_modify_ext_s(
          PLDAPControlA   *ClientControls
          );
  #endif
@@ -382,7 +383,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  modrdn and modrdn2 function both as RenameObject and MoveObject.
-@@ -1346,12 +1415,14 @@
+@@ -1346,12 +1415,14 @@ WINLDAPAPI ULONG LDAPAPI ldap_modrdn2W (
      _In_ const PWSTR  NewDistinguishedName,
      INT     DeleteOldRdn
      );
@@ -397,7 +398,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  ldap_modrdn simply calls ldap_modrdn2 with a value of 1 for DeleteOldRdn.
-@@ -1362,11 +1433,13 @@
+@@ -1362,11 +1433,13 @@ WINLDAPAPI ULONG LDAPAPI ldap_modrdnW (
      _In_ const PWSTR   DistinguishedName,
      _In_ const PWSTR   NewDistinguishedName
      );
@@ -411,7 +412,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_modrdn2_sW (
      LDAP    *ExternalHandle,
-@@ -1374,18 +1447,21 @@
+@@ -1374,18 +1447,21 @@ WINLDAPAPI ULONG LDAPAPI ldap_modrdn2_sW (
      _In_ const PWSTR   NewDistinguishedName,
      INT     DeleteOldRdn
      );
@@ -433,7 +434,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI ULONG LDAPAPI ldap_modrdn_sA (
      LDAP    *ExternalHandle,
      _In_ const PSTR   DistinguishedName,
-@@ -1400,6 +1476,7 @@
+@@ -1400,6 +1476,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_modrdn_sA (
  #define ldap_modrdn_s ldap_modrdn_sW
  
  #else
@@ -441,7 +442,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_modrdn2 (
      LDAP    *ExternalHandle,
-@@ -1407,17 +1484,20 @@
+@@ -1407,17 +1484,20 @@ WINLDAPAPI ULONG LDAPAPI ldap_modrdn2 (
      _In_ const PSTR   NewDistinguishedName,
      INT     DeleteOldRdn
      );
@@ -462,7 +463,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI ULONG LDAPAPI ldap_modrdn_s (
      LDAP    *ExternalHandle,
      _In_ const PSTR   DistinguishedName,
-@@ -1425,6 +1505,7 @@
+@@ -1425,6 +1505,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_modrdn_s (
      );
  
  #endif
@@ -470,7 +471,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  Extended Rename operations.  These take controls and separate out the
-@@ -1441,6 +1522,7 @@
+@@ -1441,6 +1522,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_rename_extW(
          PLDAPControlW   *ClientControls,
          ULONG           *MessageNumber
          );
@@ -478,7 +479,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_rename_extA(
          LDAP *ld,
-@@ -1452,6 +1534,7 @@
+@@ -1452,6 +1534,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_rename_extA(
          PLDAPControlA   *ClientControls,
          ULONG           *MessageNumber
          );
@@ -486,7 +487,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_rename_ext_sW(
          LDAP *ld,
-@@ -1462,6 +1545,7 @@
+@@ -1462,6 +1545,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_rename_ext_sW(
          PLDAPControlW   *ServerControls,
          PLDAPControlW   *ClientControls
          );
@@ -494,7 +495,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_rename_ext_sA(
          LDAP *ld,
-@@ -1491,6 +1575,7 @@
+@@ -1491,6 +1575,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_rename_ext_sA(
  #define ldap_rename_ext_s ldap_rename_ext_sW
  
  #else
@@ -502,7 +503,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_rename_ext(
          LDAP *ld,
-@@ -1502,6 +1587,7 @@
+@@ -1502,6 +1587,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_rename_ext(
          PLDAPControlA   *ClientControls,
          ULONG           *MessageNumber
          );
@@ -510,7 +511,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_rename_ext_s(
          LDAP *ld,
-@@ -1513,6 +1599,7 @@
+@@ -1513,6 +1599,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_rename_ext_s(
          PLDAPControlA   *ClientControls
          );
  #endif
@@ -518,7 +519,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  Add an entry to the tree
-@@ -1530,10 +1617,14 @@
+@@ -1530,10 +1617,14 @@ WINLDAPAPI ULONG LDAPAPI ldap_rename_ext_s(
  //
  
  WINLDAPAPI ULONG LDAPAPI ldap_addW( LDAP *ld, _In_ PWSTR dn, LDAPModW *attrs[] );
@@ -533,7 +534,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_add_extW(
          LDAP *ld,
-@@ -1543,6 +1634,7 @@
+@@ -1543,6 +1634,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_add_extW(
          PLDAPControlW   *ClientControls,
          ULONG           *MessageNumber
          );
@@ -541,7 +542,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_add_extA(
          LDAP *ld,
-@@ -1552,6 +1644,7 @@
+@@ -1552,6 +1644,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_add_extA(
          PLDAPControlA   *ClientControls,
          ULONG           *MessageNumber
          );
@@ -549,7 +550,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_add_ext_sW(
          LDAP *ld,
-@@ -1560,6 +1653,7 @@
+@@ -1560,6 +1653,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_add_ext_sW(
          PLDAPControlW   *ServerControls,
          PLDAPControlW   *ClientControls
          );
@@ -557,7 +558,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_add_ext_sA(
          LDAP *ld,
-@@ -1578,9 +1672,12 @@
+@@ -1578,9 +1672,12 @@ WINLDAPAPI ULONG LDAPAPI ldap_add_ext_sA(
  #define ldap_add_ext_s ldap_add_ext_sW
  
  #else
@@ -570,7 +571,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_add_ext(
          LDAP *ld,
-@@ -1590,6 +1687,7 @@
+@@ -1590,6 +1687,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_add_ext(
          PLDAPControlA   *ClientControls,
          ULONG           *MessageNumber
          );
@@ -578,7 +579,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_add_ext_s(
          LDAP *ld,
-@@ -1600,6 +1698,7 @@
+@@ -1600,6 +1698,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_add_ext_s(
          );
  
  #endif
@@ -586,7 +587,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  //
-@@ -1619,9 +1718,12 @@
+@@ -1619,9 +1718,12 @@ WINLDAPAPI ULONG LDAPAPI ldap_add_ext_s(
  
  
  WINLDAPAPI ULONG LDAPAPI ldap_compareW( LDAP *ld, _In_ const PWSTR dn, _In_ const PWSTR attr, _In_ PWSTR value );
@@ -599,7 +600,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI ULONG LDAPAPI ldap_compare_sA( LDAP *ld, _In_ const PSTR dn, _In_ const PSTR attr, _In_ PSTR value );
  
  #if LDAP_UNICODE
-@@ -1630,11 +1732,14 @@
+@@ -1630,11 +1732,14 @@ WINLDAPAPI ULONG LDAPAPI ldap_compare_sA( LDAP *ld, _In_ const PSTR dn, _In_ con
  #define ldap_compare_s ldap_compare_sW
  
  #else
@@ -614,7 +615,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  Extended Compare operations.  These take controls and are thread safe.
-@@ -1656,6 +1761,7 @@
+@@ -1656,6 +1761,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_compare_extW(
          PLDAPControlW   *ClientControls,
          ULONG           *MessageNumber
          );
@@ -622,7 +623,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_compare_extA(
          LDAP *ld,
-@@ -1667,6 +1773,7 @@
+@@ -1667,6 +1773,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_compare_extA(
          PLDAPControlA   *ClientControls,
          ULONG           *MessageNumber
          );
@@ -630,7 +631,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_compare_ext_sW(
          LDAP *ld,
-@@ -1677,6 +1784,7 @@
+@@ -1677,6 +1784,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_compare_ext_sW(
          PLDAPControlW   *ServerControls,
          PLDAPControlW   *ClientControls
          );
@@ -638,7 +639,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_compare_ext_sA(
          LDAP *ld,
-@@ -1694,6 +1802,7 @@
+@@ -1694,6 +1802,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_compare_ext_sA(
  #define ldap_compare_ext_s ldap_compare_ext_sW
  
  #else
@@ -646,7 +647,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_compare_ext(
          LDAP *ld,
-@@ -1705,6 +1814,7 @@
+@@ -1705,6 +1814,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_compare_ext(
          PLDAPControlA   *ClientControls,
          ULONG           *MessageNumber
          );
@@ -654,7 +655,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_compare_ext_s(
          LDAP *ld,
-@@ -1716,6 +1826,7 @@
+@@ -1716,6 +1826,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_compare_ext_s(
          PLDAPControlA   *ClientControls
          );
  #endif
@@ -662,7 +663,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  //
-@@ -1735,10 +1846,14 @@
+@@ -1735,10 +1846,14 @@ WINLDAPAPI ULONG LDAPAPI ldap_compare_ext_s(
  
  
  WINLDAPAPI ULONG LDAPAPI ldap_deleteW( LDAP *ld, _In_ const PWSTR dn );
@@ -677,7 +678,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_delete_extW(
          LDAP *ld,
-@@ -1747,6 +1862,7 @@
+@@ -1747,6 +1862,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_delete_extW(
          PLDAPControlW   *ClientControls,
          ULONG           *MessageNumber
          );
@@ -685,7 +686,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_delete_extA(
          LDAP *ld,
-@@ -1755,6 +1871,7 @@
+@@ -1755,6 +1871,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_delete_extA(
          PLDAPControlA   *ClientControls,
          ULONG           *MessageNumber
          );
@@ -693,7 +694,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_delete_ext_sW(
          LDAP *ld,
-@@ -1762,6 +1879,7 @@
+@@ -1762,6 +1879,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_delete_ext_sW(
          PLDAPControlW   *ServerControls,
          PLDAPControlW   *ClientControls
          );
@@ -701,7 +702,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_delete_ext_sA(
          LDAP *ld,
-@@ -1778,9 +1896,12 @@
+@@ -1778,9 +1896,12 @@ WINLDAPAPI ULONG LDAPAPI ldap_delete_ext_sA(
  #define ldap_delete_ext_s ldap_delete_ext_sW
  
  #else
@@ -714,7 +715,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_delete_ext(
          LDAP *ld,
-@@ -1789,6 +1910,7 @@
+@@ -1789,6 +1910,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_delete_ext(
          PLDAPControlA   *ClientControls,
          ULONG           *MessageNumber
          );
@@ -722,7 +723,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_delete_ext_s(
          LDAP *ld,
-@@ -1797,6 +1919,7 @@
+@@ -1797,6 +1919,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_delete_ext_s(
          PLDAPControlA   *ClientControls
          );
  #endif
@@ -730,7 +731,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  
-@@ -1820,6 +1943,7 @@
+@@ -1820,6 +1943,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_abandon( LDAP *ld, ULONG msgid );
  #define LDAP_MSG_ONE    0
  #define LDAP_MSG_ALL    1
  #define LDAP_MSG_RECEIVED  2
@@ -738,7 +739,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  Get a response from a connection.  One enhancement here is that ld can
-@@ -1841,8 +1965,10 @@
+@@ -1841,8 +1965,10 @@ WINLDAPAPI ULONG LDAPAPI ldap_result(
          _In_opt_ PLDAP_TIMEVAL  timeout,
          _Outptr_result_maybenull_ PLDAPMessage     *res
      );
@@ -749,7 +750,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  This parses a message and returns the error code.  It optionally frees
-@@ -1856,6 +1982,7 @@
+@@ -1856,6 +1982,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_result2error(
          LDAPMessage     *res,
          ULONG           freeit      // boolean.. free the message?
      );
@@ -757,7 +758,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  //
-@@ -1876,6 +2003,7 @@
+@@ -1876,6 +2003,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_parse_resultW (
          PLDAPControlW **ServerControls,                // free with ldap_free_controlsW
          BOOLEAN Freeit
          );
@@ -765,7 +766,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_parse_resultA (
          LDAP *Connection,
-@@ -1887,6 +2015,7 @@
+@@ -1887,6 +2015,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_parse_resultA (
          PLDAPControlA **ServerControls,               // free with ldap_free_controlsA
          BOOLEAN Freeit
          );
@@ -773,7 +774,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_parse_extended_resultA (
          LDAP           *Connection,
-@@ -1895,6 +2024,7 @@
+@@ -1895,6 +2024,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_parse_extended_resultA (
          struct berval **ResultData,         // free with ldap_memfree
          BOOLEAN         Freeit              // Don't need the message anymore
          );
@@ -781,7 +782,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_parse_extended_resultW (
          LDAP           *Connection,
-@@ -1903,22 +2033,27 @@
+@@ -1903,22 +2033,27 @@ WINLDAPAPI ULONG LDAPAPI ldap_parse_extended_resultW (
          struct berval **ResultData,         // free with ldap_memfree
          BOOLEAN         Freeit              // Don't need the message anymore
          );
@@ -809,7 +810,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  // ldap_free_controls are old, use ldap_controls_free
-@@ -1927,6 +2062,7 @@
+@@ -1927,6 +2062,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_control_freeW (
  WINLDAPAPI ULONG LDAPAPI ldap_free_controlsW (
          LDAPControlW **Controls
          );
@@ -817,7 +818,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_free_controlsA (
          LDAPControlA **Controls
-@@ -1943,6 +2079,7 @@
+@@ -1943,6 +2079,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_free_controlsA (
  #else
  
  #define ldap_parse_extended_result ldap_parse_extended_resultA
@@ -825,7 +826,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_parse_result (
          LDAP *Connection,
-@@ -1954,20 +2091,24 @@
+@@ -1954,20 +2091,24 @@ WINLDAPAPI ULONG LDAPAPI ldap_parse_result (
          PLDAPControlA **ServerControls OPTIONAL,    // free with ldap_free_controls
          BOOLEAN Freeit
          );
@@ -850,7 +851,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  ldap_err2string returns a pointer to a string describing the error.  This
-@@ -1975,6 +2116,7 @@
+@@ -1975,6 +2116,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_free_controls (
  //
  
  WINLDAPAPI PWCHAR LDAPAPI ldap_err2stringW( ULONG err );
@@ -858,7 +859,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI PCHAR LDAPAPI ldap_err2stringA( ULONG err );
  
  #if LDAP_UNICODE
-@@ -1982,16 +2124,19 @@
+@@ -1982,16 +2124,19 @@ WINLDAPAPI PCHAR LDAPAPI ldap_err2stringA( ULONG err );
  #define ldap_err2string ldap_err2stringW
  
  #else
@@ -878,7 +879,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  Return the first entry of a message.  It is freed when the message is
-@@ -1999,6 +2144,7 @@
+@@ -1999,6 +2144,7 @@ WINLDAPAPI void LDAPAPI ldap_perror( LDAP *ld, _In_ const PCHAR msg );
  //
  
  WINLDAPAPI LDAPMessage *LDAPAPI ldap_first_entry( LDAP *ld, LDAPMessage *res );
@@ -886,7 +887,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  Return the next entry of a message.  It is freed when the message is
-@@ -2006,6 +2152,7 @@
+@@ -2006,6 +2152,7 @@ WINLDAPAPI LDAPMessage *LDAPAPI ldap_first_entry( LDAP *ld, LDAPMessage *res );
  //
  
  WINLDAPAPI LDAPMessage *LDAPAPI ldap_next_entry( LDAP *ld, LDAPMessage *entry );
@@ -894,7 +895,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  Count the number of search entries returned by the server in a response
-@@ -2024,6 +2171,7 @@
+@@ -2024,6 +2171,7 @@ typedef struct berelement {
                          // compatibility with reference implementation
  } BerElement;
  #define NULLBER ((BerElement *) 0)
@@ -902,7 +903,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  For a given entry, return the first attribute.  The pointer returned is
-@@ -2036,6 +2184,7 @@
+@@ -2036,6 +2184,7 @@ WINLDAPAPI PWCHAR LDAPAPI ldap_first_attributeW(
          LDAPMessage     *entry,
          BerElement      **ptr
          );
@@ -910,7 +911,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI PCHAR LDAPAPI ldap_first_attributeA(
          LDAP            *ld,
-@@ -2048,6 +2197,7 @@
+@@ -2048,6 +2197,7 @@ WINLDAPAPI PCHAR LDAPAPI ldap_first_attributeA(
  #define ldap_first_attribute ldap_first_attributeW
  
  #else
@@ -918,7 +919,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI PCHAR LDAPAPI ldap_first_attribute(
          LDAP            *ld,
-@@ -2055,6 +2205,7 @@
+@@ -2055,6 +2205,7 @@ WINLDAPAPI PCHAR LDAPAPI ldap_first_attribute(
          BerElement      **ptr
          );
  #endif
@@ -926,7 +927,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  Return the next attribute... again, the attribute pointer should not be
-@@ -2066,6 +2217,7 @@
+@@ -2066,6 +2217,7 @@ WINLDAPAPI PWCHAR LDAPAPI ldap_next_attributeW(
          LDAPMessage     *entry,
          BerElement      *ptr
          );
@@ -934,7 +935,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI PCHAR LDAPAPI ldap_next_attributeA(
          LDAP            *ld,
-@@ -2079,6 +2231,7 @@
+@@ -2079,6 +2231,7 @@ WINLDAPAPI PCHAR LDAPAPI ldap_next_attributeA(
  #define ldap_next_attribute ldap_next_attributeW
  
  #else
@@ -942,7 +943,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI PCHAR LDAPAPI ldap_next_attribute(
          LDAP            *ld,
-@@ -2086,6 +2239,7 @@
+@@ -2086,6 +2239,7 @@ WINLDAPAPI PCHAR LDAPAPI ldap_next_attribute(
          BerElement      *ptr
          );
  #endif
@@ -950,7 +951,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  Get a given attribute's list of values.  This is used during parsing of
-@@ -2104,6 +2258,7 @@
+@@ -2104,6 +2258,7 @@ WINLDAPAPI _Ret_maybenull_ PWCHAR *LDAPAPI ldap_get_valuesW(
          LDAPMessage       *entry,
          _In_ const PWSTR  attr
          );
@@ -958,7 +959,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI _Ret_maybenull_ PCHAR *LDAPAPI ldap_get_valuesA(
          LDAP            *ld,
          LDAPMessage     *entry,
-@@ -2115,6 +2270,7 @@
+@@ -2115,6 +2270,7 @@ WINLDAPAPI _Ret_maybenull_ PCHAR *LDAPAPI ldap_get_valuesA(
  #define ldap_get_values ldap_get_valuesW
  
  #else
@@ -966,7 +967,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI _Ret_maybenull_ PCHAR *LDAPAPI ldap_get_values(
          LDAP            *ld,
-@@ -2122,6 +2278,7 @@
+@@ -2122,6 +2278,7 @@ WINLDAPAPI _Ret_maybenull_ PCHAR *LDAPAPI ldap_get_values(
          _In_ const PSTR attr
          );
  #endif
@@ -974,7 +975,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  
-@@ -2143,6 +2300,7 @@
+@@ -2143,6 +2300,7 @@ WINLDAPAPI struct berval **LDAPAPI ldap_get_values_lenW (
      LDAPMessage     *Message,
      _In_ const PWSTR          attr
      );
@@ -982,7 +983,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI struct berval **LDAPAPI ldap_get_values_lenA (
      LDAP            *ExternalHandle,
      LDAPMessage     *Message,
-@@ -2154,6 +2312,7 @@
+@@ -2154,6 +2312,7 @@ WINLDAPAPI struct berval **LDAPAPI ldap_get_values_lenA (
  #define ldap_get_values_len ldap_get_values_lenW
  
  #else
@@ -990,7 +991,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI struct berval **LDAPAPI ldap_get_values_len (
      LDAP            *ExternalHandle,
-@@ -2162,6 +2321,7 @@
+@@ -2162,6 +2321,7 @@ WINLDAPAPI struct berval **LDAPAPI ldap_get_values_len (
      );
  
  #endif
@@ -998,7 +999,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  //
-@@ -2169,6 +2329,7 @@
+@@ -2169,6 +2329,7 @@ WINLDAPAPI struct berval **LDAPAPI ldap_get_values_len (
  //
  
  WINLDAPAPI ULONG LDAPAPI ldap_count_valuesW( _In_opt_z_ PWCHAR *vals );
@@ -1006,7 +1007,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI ULONG LDAPAPI ldap_count_valuesA( _In_opt_z_ PCHAR *vals );
  
  #if LDAP_UNICODE
-@@ -2176,10 +2337,12 @@
+@@ -2176,10 +2337,12 @@ WINLDAPAPI ULONG LDAPAPI ldap_count_valuesA( _In_opt_z_ PCHAR *vals );
  #define ldap_count_values ldap_count_valuesW
  
  #else
@@ -1019,7 +1020,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  
-@@ -2188,12 +2351,14 @@
+@@ -2188,12 +2351,14 @@ WINLDAPAPI ULONG LDAPAPI ldap_count_values( _In_opt_z_ PCHAR *vals );
  //
  
  WINLDAPAPI ULONG LDAPAPI ldap_count_values_len( struct berval **vals );
@@ -1034,7 +1035,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI ULONG LDAPAPI ldap_value_freeA( _In_opt_z_ PCHAR *vals );
  
  #if LDAP_UNICODE
-@@ -2201,10 +2366,12 @@
+@@ -2201,10 +2366,12 @@ WINLDAPAPI ULONG LDAPAPI ldap_value_freeA( _In_opt_z_ PCHAR *vals );
  #define ldap_value_free ldap_value_freeW
  
  #else
@@ -1047,7 +1048,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  
-@@ -2213,6 +2380,7 @@
+@@ -2213,6 +2380,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_value_free( _In_opt_z_ PCHAR *vals );
  //
  
  WINLDAPAPI ULONG LDAPAPI ldap_value_free_len( struct berval **vals );
@@ -1055,7 +1056,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  Get the distinguished name for a given search entry.  It should be freed
-@@ -2220,6 +2388,7 @@
+@@ -2220,6 +2388,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_value_free_len( struct berval **vals );
  //
  
  WINLDAPAPI PWCHAR LDAPAPI ldap_get_dnW( LDAP *ld, LDAPMessage *entry );
@@ -1063,7 +1064,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI PCHAR LDAPAPI ldap_get_dnA( LDAP *ld, LDAPMessage *entry );
  
  #if LDAP_UNICODE
-@@ -2227,10 +2396,12 @@
+@@ -2227,10 +2396,12 @@ WINLDAPAPI PCHAR LDAPAPI ldap_get_dnA( LDAP *ld, LDAPMessage *entry );
  #define ldap_get_dn ldap_get_dnW
  
  #else
@@ -1076,7 +1077,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  //
-@@ -2239,6 +2410,7 @@
+@@ -2239,6 +2410,7 @@ WINLDAPAPI PCHAR LDAPAPI ldap_get_dn( LDAP *ld, LDAPMessage *entry );
  //
  
  WINLDAPAPI PWCHAR *LDAPAPI ldap_explode_dnW( _In_ const PWSTR dn, ULONG notypes );
@@ -1084,7 +1085,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI PCHAR *LDAPAPI ldap_explode_dnA( _In_ const PSTR dn, ULONG notypes );
  
  #if LDAP_UNICODE
-@@ -2246,10 +2418,12 @@
+@@ -2246,10 +2418,12 @@ WINLDAPAPI PCHAR *LDAPAPI ldap_explode_dnA( _In_ const PSTR dn, ULONG notypes );
  #define ldap_explode_dn ldap_explode_dnW
  
  #else
@@ -1097,7 +1098,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  //
-@@ -2258,6 +2432,7 @@
+@@ -2258,6 +2432,7 @@ WINLDAPAPI PCHAR *LDAPAPI ldap_explode_dn( _In_ const PSTR dn, ULONG notypes );
  //
  
  WINLDAPAPI PWCHAR LDAPAPI ldap_dn2ufnW( _In_ const PWSTR dn );
@@ -1105,7 +1106,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI PCHAR LDAPAPI ldap_dn2ufnA( _In_ const PSTR dn );
  
  #if LDAP_UNICODE
-@@ -2265,10 +2440,12 @@
+@@ -2265,10 +2440,12 @@ WINLDAPAPI PCHAR LDAPAPI ldap_dn2ufnA( _In_ const PSTR dn );
  #define ldap_dn2ufn ldap_dn2ufnW
  
  #else
@@ -1118,15 +1119,18 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  
-@@ -2278,6 +2455,7 @@
+@@ -2278,8 +2455,10 @@ WINLDAPAPI PCHAR LDAPAPI ldap_dn2ufn( _In_ const PSTR dn );
  //
  
  WINLDAPAPI VOID LDAPAPI ldap_memfreeW( _In_ PWCHAR Block );
 +_Win32_SupportedOS_WindowsVista_
  WINLDAPAPI VOID LDAPAPI ldap_memfreeA( _In_ PCHAR Block );
  
++_Win32_SupportedOS_WindowsVista_
  WINLDAPAPI VOID LDAPAPI ber_bvfree( struct berval *bv );
-@@ -2287,10 +2465,12 @@
+ 
+ #if LDAP_UNICODE
+@@ -2287,10 +2466,12 @@ WINLDAPAPI VOID LDAPAPI ber_bvfree( struct berval *bv );
  #define ldap_memfree ldap_memfreeW
  
  #else
@@ -1139,7 +1143,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  //
-@@ -2308,6 +2488,7 @@
+@@ -2308,6 +2489,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_ufn2dnW (
      _In_ const PWSTR ufn,
      _Outptr_ PWSTR *pDn
      );
@@ -1147,7 +1151,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI ULONG LDAPAPI ldap_ufn2dnA (
      _In_ const PSTR ufn,
      _Outptr_ PSTR *pDn
-@@ -2318,6 +2499,7 @@
+@@ -2318,6 +2500,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_ufn2dnA (
  #define ldap_ufn2dn ldap_ufn2dnW
  
  #else
@@ -1155,7 +1159,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_ufn2dn (
      _In_ const PSTR ufn,
-@@ -2419,6 +2601,7 @@
+@@ -2419,6 +2602,7 @@ typedef struct ldap_apifeature_infoW {
  #define LDAPAPIFeatureInfo  LDAPAPIFeatureInfoA
  
  #endif
@@ -1163,7 +1167,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  ldap_cleanup unloads the library when the refcount of opens goes to zero.
-@@ -2429,6 +2612,7 @@
+@@ -2429,6 +2613,7 @@ typedef struct ldap_apifeature_infoW {
  WINLDAPAPI ULONG LDAPAPI ldap_cleanup (
      HANDLE hInstance
      );
@@ -1171,7 +1175,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  Extended API to support allowing opaque blobs of data in search filters.
-@@ -2464,6 +2648,7 @@
+@@ -2464,6 +2649,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_escape_filter_elementW (
     _Out_writes_bytes_opt_(destLength) PWCHAR   destFilterElement,
     ULONG   destLength
     );
@@ -1179,7 +1183,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  WINLDAPAPI ULONG LDAPAPI ldap_escape_filter_elementA (
     _In_reads_bytes_(sourceLength) PCHAR   sourceFilterElement,
     ULONG   sourceLength,
-@@ -2476,6 +2661,7 @@
+@@ -2476,6 +2662,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_escape_filter_elementA (
  #define ldap_escape_filter_element ldap_escape_filter_elementW
  
  #else
@@ -1187,7 +1191,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_escape_filter_element (
     _In_reads_bytes_(sourceLength) PCHAR   sourceFilterElement,
-@@ -2497,6 +2683,8 @@
+@@ -2497,6 +2684,8 @@ WINLDAPAPI ULONG LDAPAPI ldap_set_dbg_flags( ULONG NewFlags );
  typedef ULONG (_cdecl *DBGPRINT)( PCCH Format, ... );
  
  WINLDAPAPI VOID LDAPAPI ldap_set_dbg_routine( DBGPRINT DebugPrintRoutine );
@@ -1196,7 +1200,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  These routines are possibly useful by other modules.  Note that Win95
-@@ -2512,6 +2700,8 @@
+@@ -2512,6 +2701,8 @@ LdapUTF8ToUnicode(
      _Out_writes_(cchDest) LPWSTR lpDestStr,
      int cchDest
      );
@@ -1205,7 +1209,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI
  int LDAPAPI
-@@ -2562,6 +2752,7 @@
+@@ -2562,6 +2753,7 @@ typedef struct ldapsortkeyA {
  #define LDAPSortKey LDAPSortKeyA
  #define PLDAPSortKey PLDAPSortKeyA
  #endif
@@ -1213,7 +1217,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  This API formats a list of sort keys into a search control.  Call
-@@ -2576,6 +2767,7 @@
+@@ -2576,6 +2768,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_create_sort_controlA (
          UCHAR           IsCritical,
          PLDAPControlA  *Control
          );
@@ -1221,7 +1225,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_create_sort_controlW (
          PLDAP           ExternalHandle,
-@@ -2583,6 +2775,7 @@
+@@ -2583,6 +2776,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_create_sort_controlW (
          UCHAR           IsCritical,
          PLDAPControlW  *Control
          );
@@ -1229,7 +1233,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  This API parses the sort control returned by the server.  Use ldap_memfree
-@@ -2595,6 +2788,7 @@
+@@ -2595,6 +2789,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_parse_sort_controlA (
          ULONG          *Result,
          _Outptr_opt_result_maybenull_ PCHAR          *Attribute
          );
@@ -1237,7 +1241,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_parse_sort_controlW (
          PLDAP           ExternalHandle,
-@@ -2609,6 +2803,7 @@
+@@ -2609,6 +2804,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_parse_sort_controlW (
  #define ldap_parse_sort_control ldap_parse_sort_controlW
  
  #else
@@ -1245,7 +1249,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_create_sort_control (
          PLDAP           ExternalHandle,
-@@ -2616,6 +2811,7 @@
+@@ -2616,6 +2812,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_create_sort_control (
          UCHAR           IsCritical,
          PLDAPControlA  *Control
          );
@@ -1253,7 +1257,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_parse_sort_control (
          PLDAP           ExternalHandle,
-@@ -2624,6 +2820,7 @@
+@@ -2624,6 +2821,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_parse_sort_control (
          PCHAR          *Attribute
          );
  #endif
@@ -1261,7 +1265,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  This API formats a list of sort keys into a search control.  Call
-@@ -2640,6 +2837,7 @@
+@@ -2640,6 +2838,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_encode_sort_controlW (
          PLDAPControlW  Control,
          BOOLEAN Criticality
          );
@@ -1269,7 +1273,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_encode_sort_controlA (
          PLDAP           ExternalHandle,
-@@ -2653,6 +2851,7 @@
+@@ -2653,6 +2852,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_encode_sort_controlA (
  #define ldap_encode_sort_control ldap_encode_sort_controlW
  
  #else
@@ -1277,7 +1281,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_encode_sort_control (
          PLDAP           ExternalHandle,
-@@ -2661,6 +2860,7 @@
+@@ -2661,6 +2861,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_encode_sort_control (
          BOOLEAN Criticality
          );
  #endif
@@ -1285,7 +1289,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  LDAPv3: This is the RFC defined API for the simple paging of results
-@@ -2675,6 +2875,7 @@
+@@ -2675,6 +2876,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_create_page_controlW(
          UCHAR           IsCritical,
          PLDAPControlW  *Control
          );
@@ -1293,7 +1297,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_create_page_controlA(
          PLDAP           ExternalHandle,
-@@ -2683,6 +2884,7 @@
+@@ -2683,6 +2885,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_create_page_controlA(
          UCHAR           IsCritical,
          PLDAPControlA  *Control
          );
@@ -1301,7 +1305,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_parse_page_controlW (
          PLDAP           ExternalHandle,
-@@ -2690,6 +2892,7 @@
+@@ -2690,6 +2893,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_parse_page_controlW (
          ULONG          *TotalCount,
          struct berval  **Cookie     // Use ber_bvfree to free
          );
@@ -1309,7 +1313,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_parse_page_controlA (
          PLDAP           ExternalHandle,
-@@ -2704,6 +2907,7 @@
+@@ -2704,6 +2908,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_parse_page_controlA (
  #define ldap_parse_page_control  ldap_parse_page_controlW
  
  #else
@@ -1317,7 +1321,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_create_page_control(
          PLDAP           ExternalHandle,
-@@ -2712,6 +2916,7 @@
+@@ -2712,6 +2917,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_create_page_control(
          UCHAR           IsCritical,
          PLDAPControlA  *Control
          );
@@ -1325,7 +1329,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_parse_page_control (
          PLDAP           ExternalHandle,
-@@ -2755,6 +2960,8 @@
+@@ -2755,6 +2961,8 @@ WINLDAPAPI ULONG LDAPAPI ldap_parse_page_control (
  
  #define LDAP_PAGED_RESULT_OID_STRING "1.2.840.113556.1.4.319"
  #define LDAP_PAGED_RESULT_OID_STRING_W L"1.2.840.113556.1.4.319"
@@ -1334,7 +1338,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI PLDAPSearch LDAPAPI ldap_search_init_pageW(
          PLDAP           ExternalHandle,
-@@ -2769,6 +2976,8 @@
+@@ -2769,6 +2977,8 @@ WINLDAPAPI PLDAPSearch LDAPAPI ldap_search_init_pageW(
          ULONG           TotalSizeLimit,
          PLDAPSortKeyW  *SortKeys
      );
@@ -1343,7 +1347,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI PLDAPSearch LDAPAPI ldap_search_init_pageA(
          PLDAP           ExternalHandle,
-@@ -2789,6 +2998,8 @@
+@@ -2789,6 +2999,8 @@ WINLDAPAPI PLDAPSearch LDAPAPI ldap_search_init_pageA(
  #define ldap_search_init_page ldap_search_init_pageW
  
  #else
@@ -1352,7 +1356,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI PLDAPSearch LDAPAPI ldap_search_init_page(
          PLDAP           ExternalHandle,
-@@ -2805,6 +3016,7 @@
+@@ -2805,6 +3017,7 @@ WINLDAPAPI PLDAPSearch LDAPAPI ldap_search_init_page(
      );
  
  #endif
@@ -1360,7 +1364,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_get_next_page(
          PLDAP           ExternalHandle,
-@@ -2812,6 +3024,7 @@
+@@ -2812,6 +3025,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_get_next_page(
          ULONG           PageSize,
          ULONG          *MessageNumber
      );
@@ -1368,7 +1372,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_get_next_page_s(
          PLDAP           ExternalHandle,
-@@ -2821,6 +3034,7 @@
+@@ -2821,6 +3035,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_get_next_page_s(
          ULONG          *TotalCount,
          LDAPMessage     **Results
      );
@@ -1376,7 +1380,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_get_paged_count(
          PLDAP           ExternalHandle,
-@@ -2828,6 +3042,7 @@
+@@ -2828,6 +3043,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_get_paged_count(
          ULONG          *TotalCount,
          PLDAPMessage    Results
      );
@@ -1384,7 +1388,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_search_abandon_page(
          PLDAP           ExternalHandle,
-@@ -2870,6 +3085,7 @@
+@@ -2870,6 +3086,7 @@ typedef struct ldapvlvinfo {
      VOID      *ldvlv_extradata; // for use by application
  
  } LDAPVLVInfo, *PLDAPVLVInfo;
@@ -1392,7 +1396,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  WINLDAPAPI INT LDAPAPI ldap_create_vlv_controlW (
-@@ -2878,6 +3094,7 @@
+@@ -2878,6 +3095,7 @@ WINLDAPAPI INT LDAPAPI ldap_create_vlv_controlW (
          UCHAR             IsCritical,
          PLDAPControlW    *Control
      );
@@ -1400,7 +1404,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI INT LDAPAPI ldap_create_vlv_controlA (
          PLDAP             ExternalHandle,
-@@ -2885,6 +3102,7 @@
+@@ -2885,6 +3103,7 @@ WINLDAPAPI INT LDAPAPI ldap_create_vlv_controlA (
          UCHAR             IsCritical,
          PLDAPControlA    *Control
      );
@@ -1408,7 +1412,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI INT LDAPAPI ldap_parse_vlv_controlW (
          PLDAP            ExternalHandle,
-@@ -2894,6 +3112,7 @@
+@@ -2894,6 +3113,7 @@ WINLDAPAPI INT LDAPAPI ldap_parse_vlv_controlW (
          PBERVAL         *Context,
          PINT             ErrCode
      );
@@ -1416,7 +1420,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI INT LDAPAPI ldap_parse_vlv_controlA (
          PLDAP             ExternalHandle,
-@@ -2923,6 +3142,7 @@
+@@ -2923,6 +3143,7 @@ WINLDAPAPI INT LDAPAPI ldap_parse_vlv_controlA (
  
  #define LDAP_START_TLS_OID       "1.3.6.1.4.1.1466.20037"
  #define LDAP_START_TLS_OID_W    L"1.3.6.1.4.1.1466.20037"
@@ -1424,7 +1428,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  // This API is called by users to initiate Transport Level Security on an
-@@ -2947,6 +3167,7 @@
+@@ -2947,6 +3168,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_start_tls_sW (
      IN   PLDAPControlW  *ServerControls,
      IN   PLDAPControlW  *ClientControls
  );
@@ -1432,7 +1436,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  WINLDAPAPI ULONG LDAPAPI ldap_start_tls_sA (
-@@ -2956,6 +3177,7 @@
+@@ -2956,6 +3178,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_start_tls_sA (
      IN   PLDAPControlA  *ServerControls,
      IN   PLDAPControlA  *ClientControls
  );
@@ -1440,7 +1444,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  // This API is called by the user to stop Transport Level Security on an open
-@@ -2991,6 +3213,7 @@
+@@ -2991,6 +3214,7 @@ WINLDAPAPI BOOLEAN LDAPAPI ldap_stop_tls_s (
  
  #define LDAP_TTL_EXTENDED_OP_OID    "1.3.6.1.4.1.1466.101.119.1"
  #define LDAP_TTL_EXTENDED_OP_OID_W L"1.3.6.1.4.1.1466.101.119.1"
@@ -1448,7 +1452,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  These functions return subordinate referrals (references) that are returned
-@@ -3010,6 +3233,7 @@
+@@ -3010,6 +3234,7 @@ WINLDAPAPI BOOLEAN LDAPAPI ldap_stop_tls_s (
  //
  
  WINLDAPAPI LDAPMessage *LDAPAPI ldap_first_reference( LDAP *ld, LDAPMessage *res );
@@ -1456,7 +1460,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  Return the next entry of a message.  It is freed when the message is
-@@ -3017,6 +3241,7 @@
+@@ -3017,6 +3242,7 @@ WINLDAPAPI LDAPMessage *LDAPAPI ldap_first_reference( LDAP *ld, LDAPMessage *res
  //
  
  WINLDAPAPI LDAPMessage *LDAPAPI ldap_next_reference( LDAP *ld, LDAPMessage *entry );
@@ -1464,7 +1468,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  Count the number of subordinate references returned by the server in a
-@@ -3024,6 +3249,7 @@
+@@ -3024,6 +3250,7 @@ WINLDAPAPI LDAPMessage *LDAPAPI ldap_next_reference( LDAP *ld, LDAPMessage *entr
  //
  
  WINLDAPAPI ULONG LDAPAPI ldap_count_references( LDAP *ld, LDAPMessage *res );
@@ -1472,7 +1476,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  //
  //  We return the list of subordinate referrals in a search response message.
-@@ -3034,6 +3260,7 @@
+@@ -3034,6 +3261,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_parse_referenceW (
          LDAPMessage *ResultMessage,
          _Outptr_ PWCHAR **Referrals                   // free with ldap_value_freeW
          );
@@ -1480,7 +1484,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_parse_referenceA (
          LDAP *Connection,
-@@ -3046,6 +3273,7 @@
+@@ -3046,6 +3274,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_parse_referenceA (
  #define ldap_parse_reference ldap_parse_referenceW
  
  #else
@@ -1488,7 +1492,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_parse_reference (
          LDAP *Connection,
-@@ -3054,6 +3282,7 @@
+@@ -3054,6 +3283,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_parse_reference (
          );
  
  #endif
@@ -1496,7 +1500,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  
  //
-@@ -3074,6 +3303,7 @@
+@@ -3074,6 +3304,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_extended_operationW(
          PLDAPControlW   *ClientControls,
          ULONG           *MessageNumber
          );
@@ -1504,7 +1508,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_extended_operationA(
          LDAP *ld,
-@@ -3083,6 +3313,7 @@
+@@ -3083,6 +3314,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_extended_operationA(
          PLDAPControlA   *ClientControls,
          ULONG           *MessageNumber
          );
@@ -1512,7 +1516,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_extended_operation_sA (
          LDAP            *ExternalHandle,
-@@ -3093,6 +3324,7 @@
+@@ -3093,6 +3325,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_extended_operation_sA (
          _Outptr_ PCHAR           *ReturnedOid,
          struct berval   **ReturnedData
          );
@@ -1520,7 +1524,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_extended_operation_sW (
          LDAP            *ExternalHandle,
-@@ -3112,6 +3344,7 @@
+@@ -3112,6 +3345,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_extended_operation_sW (
  #define ldap_extended_operation_s ldap_extended_operation_sW
  
  #else
@@ -1528,7 +1532,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_extended_operation(
          LDAP *ld,
-@@ -3125,6 +3358,7 @@
+@@ -3125,6 +3359,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_extended_operation(
  #define ldap_extended_operation_s ldap_extended_operation_sA
  
  #endif
@@ -1536,7 +1540,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  
  WINLDAPAPI ULONG LDAPAPI ldap_close_extended_op(
          LDAP    *ld,
-@@ -3223,6 +3457,7 @@
+@@ -3223,6 +3458,7 @@ typedef struct LdapReferralCallback {
  //
  //  Thread Safe way to get last error code returned by LDAP API is to call
  //  LdapGetLastError();
@@ -1544,16 +1548,17 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Winldap.h b/generation/Wi
  //
  
  WINLDAPAPI ULONG LDAPAPI LdapGetLastError( VOID );
-@@ -3231,7 +3466,7 @@
+@@ -3231,7 +3467,8 @@ WINLDAPAPI ULONG LDAPAPI LdapGetLastError( VOID );
  //  Translate from LdapError to closest Win32 error code.
  //
  
 -WINLDAPAPI ULONG LDAPAPI LdapMapErrorToWin32( ULONG LdapError );
++_Win32_SupportedOS_WindowsVista_
 +WINLDAPAPI ULONG LDAPAPI LdapMapErrorToWin32( _Win32_AssociatedEnum_(LDAP_RETCODE) ULONG LdapError );
  
  //
  // This is an arrangement for specifying client certificates while establishing
-@@ -3283,6 +3518,7 @@
+@@ -3283,6 +3520,7 @@ typedef BOOLEAN (_cdecl VERIFYSERVERCERT) (
       PLDAP Connection,
       PCCERT_CONTEXT* pServerCert
       );

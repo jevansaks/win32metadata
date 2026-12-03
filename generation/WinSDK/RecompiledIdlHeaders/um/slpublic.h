@@ -1032,6 +1032,7 @@ Return Error:
     Network errors
 --*/
 
+_Win32_SupportedOS_Windows8_
 __control_entrypoint(DllExport)
 HRESULT
 WINAPI
@@ -1274,6 +1275,7 @@ Return Error:
     TODO: (ADA) more error codes here.
 --*/
 
+_Win32_SupportedOS_Windows8_
 __control_entrypoint(DllExport)
 HRESULT
 WINAPI
@@ -1375,6 +1377,7 @@ Return Error:
     
 --*/
 
+_Win32_SupportedOS_Windows8_
 __control_entrypoint(DllExport)
 HRESULT
 WINAPI

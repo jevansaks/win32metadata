@@ -170,7 +170,11 @@ GetFileVersionInfoW(
 #define GetFileVersionInfo  GetFileVersionInfoA
 #endif // !UNICODE
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 DWORD APIENTRY GetFileVersionInfoSizeExA(_Win32_AssociatedEnum_(GET_FILE_VERSION_INFO_FLAGS) _In_ DWORD dwFlags, _In_ LPCSTR lpwstrFilename, _Out_ LPDWORD lpdwHandle);
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 DWORD APIENTRY GetFileVersionInfoSizeExW(_Win32_AssociatedEnum_(GET_FILE_VERSION_INFO_FLAGS) _In_ DWORD dwFlags, _In_ LPCWSTR lpwstrFilename, _Out_ LPDWORD lpdwHandle);
 #ifdef UNICODE
 #define GetFileVersionInfoSizeEx  GetFileVersionInfoSizeExW
@@ -178,11 +182,15 @@ DWORD APIENTRY GetFileVersionInfoSizeExW(_Win32_AssociatedEnum_(GET_FILE_VERSION
 #define GetFileVersionInfoSizeEx  GetFileVersionInfoSizeExA
 #endif // !UNICODE
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 BOOL APIENTRY GetFileVersionInfoExA(_Win32_AssociatedEnum_(GET_FILE_VERSION_INFO_FLAGS) _In_ DWORD dwFlags,
                                     _In_ LPCSTR lpwstrFilename,
                                     _Reserved_ DWORD dwHandle,
                                     _In_ DWORD dwLen,
                                     _Out_writes_bytes_(dwLen) LPVOID lpData);
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsVista_
 BOOL APIENTRY GetFileVersionInfoExW(_Win32_AssociatedEnum_(GET_FILE_VERSION_INFO_FLAGS) _In_ DWORD dwFlags,
                                     _In_ LPCWSTR lpwstrFilename,
                                     _Reserved_ DWORD dwHandle,

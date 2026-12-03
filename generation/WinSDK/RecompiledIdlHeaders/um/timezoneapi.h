@@ -67,6 +67,8 @@ SystemTimeToTzSpecificLocalTime(
     _Out_ LPSYSTEMTIME lpLocalTime
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 _Success_(return != FALSE)
 BOOL
@@ -76,6 +78,7 @@ TzSpecificLocalTimeToSystemTime(
     _In_ CONST SYSTEMTIME* lpLocalTime,
     _Out_ LPSYSTEMTIME lpUniversalTime
     );
+_Win32_SupportedOS_WindowsXP_
 _Win32_SetLastError_
 
 WINBASEAPI
@@ -87,6 +90,8 @@ FileTimeToSystemTime(
     _Out_ LPSYSTEMTIME lpSystemTime
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 WINBASEAPI
 _Success_(return != FALSE)
 BOOL
@@ -95,6 +100,7 @@ SystemTimeToFileTime(
     _In_ CONST SYSTEMTIME* lpSystemTime,
     _Out_ LPFILETIME lpFileTime
     );
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 
 WINBASEAPI
@@ -104,6 +110,7 @@ WINAPI
 GetTimeZoneInformation(
     _Out_ LPTIME_ZONE_INFORMATION lpTimeZoneInformation
     );
+_Win32_SupportedOS_Windows2000_
 _Win32_SetLastError_
 
 WINBASEAPI
@@ -114,6 +121,7 @@ SetTimeZoneInformation(
     );
 
 #if (_WIN32_WINNT >= 0x0600)
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 
 WINBASEAPI
@@ -126,6 +134,7 @@ SetDynamicTimeZoneInformation(
 #endif // _WIN32_WINNT >= 0x0600
 
 #if (_WIN32_WINNT >= 0x0600)
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 
 WINBASEAPI
@@ -139,6 +148,7 @@ GetDynamicTimeZoneInformation(
 #endif // _WIN32_WINNT >= 0x0600
 
 #if (_WIN32_WINNT >= 0x0601)
+_Win32_SupportedOS_WindowsVista_
 _Win32_SetLastError_
 
 _Success_(return != FALSE)
@@ -156,6 +166,7 @@ GetTimeZoneInformationForYear(
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WIN8)
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 DWORD
@@ -165,6 +176,7 @@ EnumDynamicTimeZoneInformation(
     _Out_ PDYNAMIC_TIME_ZONE_INFORMATION lpTimeZoneInformation
     );
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 DWORD
@@ -175,6 +187,8 @@ GetDynamicTimeZoneInformationEffectiveYears(
     _Out_ LPDWORD LastYear
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows7_
 WINBASEAPI
 _Success_(return != FALSE)
 BOOL
@@ -184,6 +198,7 @@ SystemTimeToTzSpecificLocalTimeEx(
     _In_ CONST SYSTEMTIME* lpUniversalTime,
     _Out_ LPSYSTEMTIME lpLocalTime
     );
+_Win32_SupportedOS_Windows7_
 _Win32_SetLastError_
 
 WINBASEAPI

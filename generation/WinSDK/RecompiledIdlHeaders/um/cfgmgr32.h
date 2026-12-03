@@ -1389,6 +1389,7 @@ typedef __callback DWORD (CALLBACK *PCM_NOTIFY_CALLBACK)(
 // Function prototypes
 //--------------------------------------------------------------
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1399,6 +1400,7 @@ CM_Add_Empty_Log_Conf(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1419,6 +1421,7 @@ CM_Add_IDA(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1438,6 +1441,7 @@ CM_Add_ID_ExA(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1466,6 +1470,7 @@ CM_Add_Range(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1478,6 +1483,7 @@ CM_Add_Res_Des(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1499,6 +1505,7 @@ CM_Connect_MachineA(
     _Out_ PHMACHINE     phMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1584,6 +1591,7 @@ CM_Create_Range_List(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1613,6 +1621,7 @@ CM_Delete_Class_Key_Ex(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1685,6 +1694,7 @@ CM_Detect_Resource_Conflict_Ex(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1712,6 +1722,7 @@ CM_Disable_DevNode_Ex(
 
 #define CM_Disable_DevInst_Ex    CM_Disable_DevNode_Ex
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1734,6 +1745,7 @@ CM_Dup_Range_List(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1761,6 +1773,7 @@ CM_Enable_DevNode_Ex(
 
 #define CM_Enable_DevInst_Ex     CM_Enable_DevNode_Ex
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1770,6 +1783,7 @@ CM_Enumerate_Classes(
     _Win32_AssociatedEnum_(CM_ENUMERATE_FLAGS) _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1790,6 +1804,7 @@ CM_Enumerate_EnumeratorsA(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1811,6 +1826,7 @@ CM_Enumerate_Enumerators_ExA(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1854,6 +1870,7 @@ CM_First_Range(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1862,6 +1879,7 @@ CM_Free_Log_Conf(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1871,6 +1889,7 @@ CM_Free_Log_Conf_Ex(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1886,6 +1905,7 @@ CM_Free_Range_List(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1895,6 +1915,7 @@ CM_Free_Res_Des(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1905,6 +1926,7 @@ CM_Free_Res_Des_Ex(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1918,6 +1940,7 @@ CM_Free_Res_Des_Handle(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -1933,6 +1956,7 @@ CM_Get_Child(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2049,6 +2073,7 @@ CM_Get_Class_Key_Name_ExW(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2064,6 +2089,7 @@ CM_Get_Depth(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2090,6 +2116,7 @@ CM_Get_Device_IDA(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2123,6 +2150,7 @@ CM_Get_Device_ID_ExA(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2146,6 +2174,7 @@ CM_Get_Device_ID_ExW(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2156,6 +2185,7 @@ CM_Get_Device_ID_ListA(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2189,6 +2219,7 @@ CM_Get_Device_ID_List_ExA(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2212,6 +2243,7 @@ CM_Get_Device_ID_List_ExW(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2221,6 +2253,7 @@ CM_Get_Device_ID_List_SizeA(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2252,6 +2285,7 @@ CM_Get_Device_ID_List_Size_ExA(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2274,6 +2308,7 @@ CM_Get_Device_ID_List_Size_ExW(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2289,6 +2324,7 @@ CM_Get_Device_ID_Size(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2307,6 +2343,7 @@ CM_Get_Device_ID_Size_Ex(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsVista_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2329,6 +2366,7 @@ CM_Get_DevNode_PropertyW(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_10240_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2352,6 +2390,7 @@ CM_Get_DevNode_Property_ExW(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsVista_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2368,6 +2407,7 @@ CM_Get_DevNode_Property_Keys(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_10240_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2399,6 +2439,7 @@ CM_Get_DevNode_Registry_PropertyA(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2537,6 +2578,7 @@ CM_Get_DevNode_Custom_Property_ExW(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2555,6 +2597,7 @@ CM_Get_DevNode_Status(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2568,6 +2611,7 @@ CM_Get_DevNode_Status_Ex(
 
 #define CM_Get_DevInst_Status_Ex CM_Get_DevNode_Status_Ex
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2577,6 +2621,7 @@ CM_Get_First_Log_Conf(
     _Win32_AssociatedEnum_(CM_LOG_CONF) _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2658,6 +2703,7 @@ CM_Get_Hardware_Profile_Info_ExW(
 #define CM_Get_Hardware_Profile_Info_Ex   CM_Get_Hardware_Profile_Info_ExA
 #endif // UNICODE
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2668,6 +2714,7 @@ CM_Get_HW_Prof_FlagsA(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2678,6 +2725,7 @@ CM_Get_HW_Prof_FlagsW(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2689,6 +2737,7 @@ CM_Get_HW_Prof_Flags_ExA(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2719,6 +2768,7 @@ CM_Get_Device_Interface_AliasA(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2768,6 +2818,7 @@ CM_Get_Device_Interface_Alias_ExW(
 #pragma region Desktop Family, OneCore Family, or App Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_APP)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2779,6 +2830,7 @@ CM_Get_Device_Interface_ListA(
     _Win32_AssociatedEnum_(CM_GET_DEVICE_INTERFACE_LIST_FLAGS) _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2837,6 +2889,7 @@ CM_Get_Device_Interface_List_ExW(
 #pragma region Desktop Family, OneCore Family, or App Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_APP)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2847,6 +2900,7 @@ CM_Get_Device_Interface_List_SizeA(
     _Win32_AssociatedEnum_(CM_GET_DEVICE_INTERFACE_LIST_FLAGS) _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2905,6 +2959,7 @@ CM_Get_Device_Interface_List_Size_ExW(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsVista_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2927,6 +2982,7 @@ CM_Get_Device_Interface_PropertyW(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_10240_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2950,6 +3006,7 @@ CM_Get_Device_Interface_Property_ExW(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsVista_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2970,6 +3027,7 @@ CM_Get_Device_Interface_Property_KeysW(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_10240_
 CMAPI
 CONFIGRET
 WINAPI
@@ -2993,6 +3051,7 @@ CM_Get_Device_Interface_Property_Keys_ExW(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3002,6 +3061,7 @@ CM_Get_Log_Conf_Priority(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3012,6 +3072,7 @@ CM_Get_Log_Conf_Priority_Ex(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3021,6 +3082,7 @@ CM_Get_Next_Log_Conf(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3037,6 +3099,7 @@ CM_Get_Next_Log_Conf_Ex(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3052,6 +3115,7 @@ CM_Get_Parent(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3062,6 +3126,7 @@ CM_Get_Parent_Ex(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3072,6 +3137,7 @@ CM_Get_Res_Des_Data(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3083,6 +3149,7 @@ CM_Get_Res_Des_Data_Ex(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3092,6 +3159,7 @@ CM_Get_Res_Des_Data_Size(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3108,6 +3176,7 @@ CM_Get_Res_Des_Data_Size_Ex(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3123,6 +3192,7 @@ CM_Get_Sibling(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3133,6 +3203,8 @@ CM_Get_Sibling_Ex(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 CMAPI
 WORD
 WINAPI
@@ -3140,6 +3212,8 @@ CM_Get_Version(
     VOID
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 CMAPI
 WORD
 WINAPI
@@ -3148,6 +3222,7 @@ CM_Get_Version_Ex(
     );
 
 #if (WINVER >= _WIN32_WINNT_WINXP)
+_Win32_SupportedOS_WindowsXP_
 CMAPI
 BOOL
 WINAPI
@@ -3155,6 +3230,7 @@ CM_Is_Version_Available(
     _In_  WORD          wVersion
     );
 
+_Win32_SupportedOS_WindowsXP_
 CMAPI
 BOOL
 WINAPI
@@ -3190,6 +3266,7 @@ CM_Invert_Range_List(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3199,6 +3276,7 @@ CM_Locate_DevNodeA(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3233,6 +3311,7 @@ CM_Locate_DevNode_ExA(
     _In_  ULONG         ulFlags,
     _In_opt_ HMACHINE   hMachine
     );
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3263,6 +3342,7 @@ CM_Merge_Range_List(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3275,6 +3355,7 @@ CM_Modify_Res_Des(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3320,6 +3401,7 @@ CM_Next_Range(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3331,6 +3413,7 @@ CM_Get_Next_Res_Des(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3361,6 +3444,7 @@ CM_Open_Class_KeyA(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3423,6 +3507,7 @@ CM_Open_Class_Key_ExW(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3466,6 +3551,7 @@ CM_Open_DevNode_Key_Ex(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsVista_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3477,6 +3563,7 @@ CM_Open_Device_Interface_KeyA(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_WindowsVista_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3500,6 +3587,7 @@ CM_Open_Device_Interface_KeyW(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_10240_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3512,6 +3600,7 @@ CM_Open_Device_Interface_Key_ExA(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_10240_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3544,6 +3633,7 @@ CM_Delete_Device_Interface_KeyA(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_WindowsVista_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3564,6 +3654,7 @@ CM_Delete_Device_Interface_KeyW(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_10240_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3573,6 +3664,7 @@ CM_Delete_Device_Interface_Key_ExA(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_10240_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3674,6 +3766,7 @@ CM_Query_And_Remove_SubTreeA(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3709,6 +3802,7 @@ CM_Query_And_Remove_SubTree_ExA(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3750,6 +3844,7 @@ CM_Request_Device_Eject_ExA(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3761,6 +3856,7 @@ CM_Request_Device_EjectW(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3781,6 +3877,7 @@ CM_Request_Device_Eject_ExW(
 #define CM_Request_Device_Eject_Ex CM_Request_Device_Eject_ExA
 #endif // UNICODE
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3789,6 +3886,7 @@ CM_Reenumerate_DevNode(
     _Win32_AssociatedEnum_(CM_REENUMERATE_FLAGS) _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3858,6 +3956,7 @@ CM_Register_Device_Interface_ExW(
 #define CM_Register_Device_Interface_Ex CM_Register_Device_Interface_ExA
 #endif // UNICODE
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3868,6 +3967,7 @@ CM_Set_DevNode_Problem_Ex(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3966,6 +4066,7 @@ CM_Remove_SubTree_Ex(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsVista_
 CMAPI
 CONFIGRET
 WINAPI
@@ -3988,6 +4089,7 @@ CM_Set_DevNode_PropertyW(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_10240_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4024,6 +4126,7 @@ CM_Set_DevNode_Registry_PropertyA(
     _In_  ULONG         ulFlags
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4093,6 +4196,7 @@ CM_Set_DevNode_Registry_Property_ExW(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsVista_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4115,6 +4219,7 @@ CM_Set_Device_Interface_PropertyW(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_10240_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4140,6 +4245,7 @@ CM_Set_Device_Interface_Property_ExW(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4147,6 +4253,7 @@ CM_Is_Dock_Station_Present(
     _Out_ PBOOL         pbPresent
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4155,6 +4262,7 @@ CM_Is_Dock_Station_Present_Ex(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4162,6 +4270,7 @@ CM_Request_Eject_PC(
     VOID
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4225,6 +4334,7 @@ CM_Set_HW_Prof_Flags_ExW(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4268,6 +4378,7 @@ CM_Test_Range_Available(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4384,6 +4495,7 @@ CM_Set_HW_Prof_Ex(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4397,6 +4509,7 @@ CM_Query_Resource_Conflict_List(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4404,6 +4517,7 @@ CM_Free_Resource_Conflict_Handle(
     _In_  CONFLICT_LIST clConflictList
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4421,6 +4535,7 @@ CM_Get_Resource_Conflict_DetailsA(
     _Inout_ PCONFLICT_DETAILS_A pConflictDetails
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4444,6 +4559,7 @@ CM_Get_Resource_Conflict_DetailsW(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsVista_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4466,6 +4582,7 @@ CM_Get_Class_PropertyW(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_10240_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4489,6 +4606,7 @@ CM_Get_Class_Property_ExW(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsVista_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4505,6 +4623,7 @@ CM_Get_Class_Property_Keys(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_10240_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4522,6 +4641,7 @@ CM_Get_Class_Property_Keys_Ex(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsVista_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4544,6 +4664,7 @@ CM_Set_Class_PropertyW(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_10240_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4583,6 +4704,7 @@ CM_Get_Class_Registry_PropertyA(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4608,6 +4730,7 @@ CM_Set_Class_Registry_PropertyA(
     _In_opt_ HMACHINE   hMachine
     );
 
+_Win32_SupportedOS_Windows2000_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4637,6 +4760,7 @@ CM_Set_Class_Registry_PropertyW(
 #if (WINVER >= _WIN32_WINNT_WIN2K)
 #define CM_WaitNoPendingInstallEvents CMP_WaitNoPendingInstallEvents
 
+_Win32_SetLastError_
 DWORD
 WINAPI
 CM_WaitNoPendingInstallEvents(
@@ -4652,6 +4776,7 @@ CM_WaitNoPendingInstallEvents(
 
 #if (WINVER >= _WIN32_WINNT_WIN8)
 
+_Win32_SupportedOS_Windows8_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4662,6 +4787,7 @@ CM_Register_Notification(
     _Out_   PHCMNOTIFICATION        pNotifyContext
     );
 
+_Win32_SupportedOS_Windows8_
 CMAPI
 CONFIGRET
 WINAPI
@@ -4677,6 +4803,7 @@ CM_Unregister_Notification(
 // CONFIGRET to Win32 error mapping routine
 //
 
+_Win32_SupportedOS_Windows7_
 CMAPI
 DWORD
 WINAPI

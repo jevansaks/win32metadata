@@ -462,6 +462,7 @@ PowerSettingAccessCheckEx (
 
 
 #if (NTDDI_VERSION >= NTDDI_VISTA)
+_Win32_SupportedOS_WindowsVista_
 STDAPI_(DWORD)
 PowerSettingAccessCheck (
     _In_ POWER_DATA_ACCESSOR AccessFlags,

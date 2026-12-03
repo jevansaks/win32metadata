@@ -80,6 +80,7 @@ typedef struct PACKAGE_ID {
 
 // Identity Functions
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -89,6 +90,7 @@ GetCurrentPackageId(
     _Win32_ContainsInteriorPointers_ _Out_writes_bytes_opt_(*bufferLength) BYTE* buffer
     );
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -98,6 +100,7 @@ GetCurrentPackageFullName(
     _Out_writes_opt_(*packageFullNameLength) PWSTR packageFullName
     );
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -107,6 +110,7 @@ GetCurrentPackageFamilyName(
     _Out_writes_opt_(*packageFamilyNameLength) PWSTR packageFamilyName
     );
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -116,6 +120,7 @@ GetCurrentPackagePath(
     _Out_writes_opt_(*pathLength) PWSTR path
     );
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -126,6 +131,7 @@ GetPackageId(
     _Win32_ContainsInteriorPointers_ _Out_writes_bytes_opt_(*bufferLength) BYTE* buffer
     );
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -137,6 +143,7 @@ GetPackageFullName(
     );
 
 //TODO:8645770 Change 0x0101 to 0x0102 once THRESHOLD constants are available
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Check_return_
 _Success_(return == ERROR_SUCCESS)
@@ -148,6 +155,7 @@ GetPackageFullNameFromToken(
     _Out_writes_opt_(*packageFullNameLength) PWSTR packageFullName
     );
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -159,6 +167,7 @@ GetPackageFamilyName(
     );
 
 //TODO:8645770 Change 0x0101 to 0x0102 once THRESHOLD constants are available
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Check_return_
 _Success_(return == ERROR_SUCCESS)
@@ -170,6 +179,7 @@ GetPackageFamilyNameFromToken(
     _Out_writes_opt_(*packageFamilyNameLength) PWSTR packageFamilyName
     );
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -181,6 +191,7 @@ GetPackagePath(
     _Out_writes_opt_(*pathLength) PWSTR path
     );
 
+_Win32_SupportedOS_Windows81_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -191,6 +202,7 @@ GetPackagePathByFullName(
     _Out_writes_opt_(*pathLength) PWSTR path
     );
 
+_Win32_SupportedOS_Windows81_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -215,6 +227,7 @@ typedef enum PackagePathType
 #endif // NTDDI_VERSION >= NTDDI_WIN10_VB
 } PackagePathType;
 
+_Win32_SupportedOS_10240_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -226,6 +239,7 @@ GetPackagePathByFullName2(
     _Out_writes_opt_(*pathLength) PWSTR path
     );
 
+_Win32_SupportedOS_10240_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -237,6 +251,7 @@ GetStagedPackagePathByFullName2(
     _Out_writes_opt_(*pathLength) PWSTR path
     );
 
+_Win32_SupportedOS_10240_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -249,6 +264,7 @@ GetCurrentPackageInfo2(
     _Out_opt_ UINT32* count
     );
 
+_Win32_SupportedOS_10240_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -350,6 +366,7 @@ VerifyPackageRelativeApplicationId(
 
 // Conversion Functions
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Check_return_
 _Success_(return == ERROR_SUCCESS)
@@ -362,6 +379,7 @@ PackageIdFromFullName(
     _Win32_ContainsInteriorPointers_ _Out_writes_bytes_opt_(*bufferLength) BYTE* buffer
     );
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Check_return_
 _Success_(return == ERROR_SUCCESS)
@@ -373,6 +391,7 @@ PackageFullNameFromId(
     _Out_writes_opt_(*packageFullNameLength) PWSTR packageFullName
     );
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Check_return_
 _Success_(return == ERROR_SUCCESS)
@@ -384,6 +403,7 @@ PackageFamilyNameFromId(
     _Out_writes_opt_(*packageFamilyNameLength) PWSTR packageFamilyName
     );
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Check_return_
 _Success_(return == ERROR_SUCCESS)
@@ -395,6 +415,7 @@ PackageFamilyNameFromFullName(
     _Out_writes_opt_(*packageFamilyNameLength) PWSTR packageFamilyName
     );
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Check_return_
 _Success_(return == ERROR_SUCCESS)
@@ -408,6 +429,7 @@ PackageNameAndPublisherIdFromFamilyName(
     _Out_writes_opt_(*packagePublisherIdLength) PWSTR packagePublisherId
     );
 
+_Win32_SupportedOS_Windows81_
 WINBASEAPI
 _Check_return_
 _Success_(return == ERROR_SUCCESS)
@@ -420,6 +442,7 @@ FormatApplicationUserModelId(
     _Out_writes_opt_(*applicationUserModelIdLength) PWSTR applicationUserModelId
     );
 
+_Win32_SupportedOS_Windows81_
 WINBASEAPI
 _Check_return_
 _Success_(return == ERROR_SUCCESS)
@@ -484,6 +507,7 @@ typedef enum _PackageOrigin
     PackageOrigin_SignedSBOM        = 7
 } PackageOrigin;
 
+_Win32_SupportedOS_Windows81_
 WINBASEAPI
 _Check_return_
 _Success_(return == ERROR_SUCCESS)
@@ -586,6 +610,7 @@ typedef struct PACKAGE_INFO {
 
 // Dependency Functions
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -597,6 +622,7 @@ GetCurrentPackageInfo(
     _Out_opt_ UINT32* count
     );
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -620,6 +646,7 @@ OpenPackageInfoByFullNameForUser(
     _Out_ PACKAGE_INFO_REFERENCE* packageInfoReference
     );
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -628,6 +655,7 @@ ClosePackageInfo(
     _In_ PACKAGE_INFO_REFERENCE packageInfoReference
     );
 
+_Win32_SupportedOS_Windows8_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -640,6 +668,7 @@ GetPackageInfo(
     _Out_opt_ UINT32* count
     );
 
+_Win32_SupportedOS_Windows81_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG
@@ -652,6 +681,7 @@ GetPackageApplicationIds(
     );
 
 #if NTDDI_VERSION >= NTDDI_WIN10_19H1
+_Win32_SupportedOS_10240_
 WINBASEAPI
 _Success_(return == ERROR_SUCCESS)
 LONG

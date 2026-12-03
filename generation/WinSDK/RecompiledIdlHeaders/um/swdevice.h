@@ -39,6 +39,7 @@ typedef VOID (WINAPI *SW_DEVICE_CREATE_CALLBACK)(
     _In_opt_ PVOID pContext,
     _In_opt_ PCWSTR pszDeviceInstanceId);
 
+_Win32_SupportedOS_Windows8_
 _Check_return_ HRESULT WINAPI
 SwDeviceCreate(
     _In_ PCWSTR pszEnumeratorName,
@@ -50,6 +51,7 @@ SwDeviceCreate(
     _In_opt_ PVOID pContext,
     _Out_ PHSWDEVICE phSwDevice);
 
+_Win32_SupportedOS_Windows8_
 VOID WINAPI
 SwDeviceClose(
     _In_ HSWDEVICE hSwDevice);

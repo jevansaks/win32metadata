@@ -1407,14 +1407,18 @@ LWSTDAPI            ParseURLW(_In_ LPCWSTR pcszURL, _Inout_ PARSEDURLW * ppu);
 // SHDeleteEmptyKey mimics RegDeleteKey as it behaves on NT.
 // SHDeleteKey mimics RegDeleteKey as it behaves on Win95.
 
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)  SHDeleteEmptyKeyA(_In_ HKEY hkey, _In_opt_ LPCSTR pszSubKey);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)  SHDeleteEmptyKeyW(_In_ HKEY hkey, _In_opt_ LPCWSTR pszSubKey);
 #ifdef UNICODE
 #define SHDeleteEmptyKey  SHDeleteEmptyKeyW
 #else
 #define SHDeleteEmptyKey  SHDeleteEmptyKeyA
 #endif // !UNICODE
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)  SHDeleteKeyA(_In_ HKEY hkey, _In_opt_ LPCSTR pszSubKey);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)  SHDeleteKeyW(_In_ HKEY hkey, _In_opt_ LPCWSTR pszSubKey);
 #ifdef UNICODE
 #define SHDeleteKey  SHDeleteKeyW
@@ -1428,13 +1432,16 @@ LWSTDAPI_(HKEY)     SHRegDuplicateHKey(_In_ HKEY hkey);
 // These functions open the key, get/set/delete the value, then close
 // the key.
 
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)    SHDeleteValueA(_In_ HKEY hkey, _In_opt_ LPCSTR pszSubKey, _In_ LPCSTR pszValue);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)    SHDeleteValueW(_In_ HKEY hkey, _In_opt_ LPCWSTR pszSubKey, _In_ LPCWSTR pszValue);
 #ifdef UNICODE
 #define SHDeleteValue  SHDeleteValueW
 #else
 #define SHDeleteValue  SHDeleteValueA
 #endif // !UNICODE
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)    SHGetValueA(
     _In_                       HKEY hkey,
     _In_opt_                   LPCSTR  pszSubKey,
@@ -1442,6 +1449,7 @@ LWSTDAPI_(LSTATUS)    SHGetValueA(
     _Out_opt_                  DWORD    *pdwType,
     _Out_writes_bytes_opt_(*pcbData) void     *pvData,
     _Inout_opt_                DWORD    *pcbData);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)    SHGetValueW(
     _In_                       HKEY hkey,
     _In_opt_                   LPCWSTR  pszSubKey,
@@ -1682,9 +1690,11 @@ typedef int SRRF;
 //
 //      BOOL bExists = ERROR_SUCCESS == SHRegGetValue(hkey, NULL, TEXT("MyValue"), SRRF_RT_ANY, NULL, NULL, NULL)
 
+_Win32_SupportedOS_WindowsXP_
 LWSTDAPI_(LSTATUS) SHRegGetValueA(_In_ HKEY hkey, _In_opt_ LPCSTR pszSubKey, _In_opt_ LPCSTR pszValue,
     _In_ SRRF srrfFlags, _Out_opt_ DWORD *pdwType, _Out_writes_bytes_to_opt_(*pcbData,*pcbData) void *pvData,
     _Inout_opt_ DWORD *pcbData);
+_Win32_SupportedOS_WindowsXP_
 LWSTDAPI_(LSTATUS) SHRegGetValueW(_In_ HKEY hkey, _In_opt_ LPCWSTR pszSubKey, _In_opt_ LPCWSTR pszValue,
     _In_ SRRF srrfFlags, _Out_opt_ DWORD *pdwType, _Out_writes_bytes_to_opt_(*pcbData,*pcbData) void *pvData,
     _Inout_opt_ DWORD *pcbData);
@@ -1697,6 +1707,7 @@ LWSTDAPI_(LSTATUS) SHRegGetValueW(_In_ HKEY hkey, _In_opt_ LPCWSTR pszSubKey, _I
 LWSTDAPI_(LSTATUS) SHRegSetValue(_In_ HKEY    hkey, _In_opt_ LPCWSTR pszSubKey, _In_opt_ LPCWSTR pszValue, _In_ SRRF srrfFlags,
     _In_ DWORD dwType, _In_reads_bytes_opt_(cbData) LPCVOID pvData, _In_opt_ DWORD cbData);
 
+_Win32_SupportedOS_WindowsVista_
 LWSTDAPI_(LSTATUS) SHRegGetValueFromHKCUHKLM(_In_ PCWSTR pwszKey, _In_opt_ PCWSTR pwszValue, _In_ SRRF srrfFlags,
                                         _Out_opt_ DWORD* pdwType, _Out_writes_bytes_to_opt_(*pcbData,*pcbData) void* pvData,
                                         _Inout_opt_ _When_(pvData != 0, _Pre_notnull_) DWORD * pcbData);
@@ -1711,6 +1722,7 @@ STDAPI_(BOOL) SHRegGetBoolValueFromHKCUHKLM(_In_ PCWSTR pszKey, _In_opt_ PCWSTR 
 // Additionally, if the data type is REG_EXPAND_SZ these functions will
 // go ahead and expand out the string, and "massage" the returned *pdwType
 // to be REG_SZ.
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS) SHQueryValueExA(
     _In_                       HKEY      hkey,
     _In_opt_                   LPCSTR  pszValue,
@@ -1725,6 +1737,7 @@ LWSTDAPI_(LSTATUS) SHQueryValueExA(
 // Additionally, if the data type is REG_EXPAND_SZ these functions will
 // go ahead and expand out the string, and "massage" the returned *pdwType
 // to be REG_SZ.
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS) SHQueryValueExW(
     _In_                       HKEY      hkey,
     _In_opt_                   LPCWSTR  pszValue,
@@ -1740,26 +1753,38 @@ LWSTDAPI_(LSTATUS) SHQueryValueExW(
 
 // Enumeration functions support.
 
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHEnumKeyExA(_In_ HKEY hkey, _In_ DWORD dwIndex, _Out_writes_(*pcchName) LPSTR pszName, _Inout_ LPDWORD pcchName);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHEnumKeyExW(_In_ HKEY hkey, _In_ DWORD dwIndex, _Out_writes_(*pcchName) LPWSTR pszName, _Inout_ LPDWORD pcchName);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHEnumValueA(_In_ HKEY hkey, _In_ DWORD dwIndex, _Out_writes_opt_(*pcchValueName) PSTR pszValueName,
     _Inout_opt_ LPDWORD pcchValueName, _Out_opt_ LPDWORD pdwType, _Out_writes_bytes_to_opt_(*pcbData,*pcbData) void *pvData,
     _Inout_opt_ LPDWORD pcbData);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHEnumValueW(_In_ HKEY hkey, _In_ DWORD dwIndex, _Out_writes_opt_(*pcchValueName) PWSTR pszValueName,
     _Inout_opt_ LPDWORD pcchValueName, _Out_opt_ LPDWORD pdwType, _Out_writes_bytes_to_opt_(*pcbData,*pcbData) void *pvData,
     _Inout_opt_ LPDWORD pcbData);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHQueryInfoKeyA(_In_ HKEY hkey, _Out_opt_ LPDWORD pcSubKeys, _Out_opt_ LPDWORD pcchMaxSubKeyLen, _Out_opt_ LPDWORD pcValues, _Out_opt_ LPDWORD pcchMaxValueNameLen);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHQueryInfoKeyW(_In_ HKEY hkey, _Out_opt_ LPDWORD pcSubKeys, _Out_opt_ LPDWORD pcchMaxSubKeyLen, _Out_opt_ LPDWORD pcValues, _Out_opt_ LPDWORD pcchMaxValueNameLen);
 
 // recursive key copy
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHCopyKeyA(_In_ HKEY hkeySrc, _In_opt_ LPCSTR  pszSrcSubKey, _In_ HKEY hkeyDest, _Reserved_ DWORD fReserved);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHCopyKeyW(_In_ HKEY hkeySrc, _In_opt_ LPCWSTR pszSrcSubKey, _In_ HKEY hkeyDest, _Reserved_ DWORD fReserved);
 
 // Getting and setting file system paths with environment variables
 
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)    SHRegGetPathA(_In_ HKEY hKey, _In_opt_ LPCSTR pcszSubKey, _In_opt_ LPCSTR pcszValue, _Out_writes_(MAX_PATH) LPSTR pszPath, _In_ DWORD dwFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)    SHRegGetPathW(_In_ HKEY hKey, _In_opt_ LPCWSTR pcszSubKey, _In_opt_ LPCWSTR pcszValue, _Out_writes_(MAX_PATH) LPWSTR pszPath, _In_ DWORD dwFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)    SHRegSetPathA(_In_ HKEY hKey, _In_opt_ LPCSTR pcszSubKey, _In_opt_ LPCSTR pcszValue, _In_ LPCSTR pcszPath, _In_ DWORD dwFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)    SHRegSetPathW(_In_ HKEY hKey, _In_opt_ LPCWSTR pcszSubKey, _In_opt_ LPCWSTR pcszValue, _In_ LPCWSTR pcszPath, _In_ DWORD dwFlags);
 
 #ifdef UNICODE
@@ -1809,10 +1834,15 @@ typedef enum
 typedef HANDLE HUSKEY;  // HUSKEY is a Handle to a User Specific KEY.
 typedef HUSKEY *PHUSKEY;
 
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegCreateUSKeyA(_In_ LPCSTR pszPath, _In_ REGSAM samDesired, _In_opt_ HUSKEY hRelativeUSKey, _Out_ PHUSKEY phNewUSKey, _In_ DWORD dwFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegCreateUSKeyW(_In_ LPCWSTR pwzPath, _In_ REGSAM samDesired, _In_opt_ HUSKEY hRelativeUSKey, _Out_ PHUSKEY phNewUSKey, _In_ DWORD dwFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegOpenUSKeyA(_In_ LPCSTR pszPath, _In_ REGSAM samDesired, _In_opt_ HUSKEY hRelativeUSKey, _Out_ PHUSKEY phNewUSKey, _In_ BOOL fIgnoreHKCU);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegOpenUSKeyW(_In_ LPCWSTR pwzPath, _In_ REGSAM samDesired, _In_opt_ HUSKEY hRelativeUSKey, _Out_ PHUSKEY phNewUSKey, _In_ BOOL fIgnoreHKCU);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegQueryUSValueA(
     _In_                                      HUSKEY  hUSKey,
     _In_opt_                                  LPCSTR  pszValue,
@@ -1822,6 +1852,7 @@ LWSTDAPI_(LSTATUS)     SHRegQueryUSValueA(
     _In_                                      BOOL    fIgnoreHKCU,
     _In_reads_bytes_opt_(dwDefaultDataSize)        void *  pvDefaultData,
     _In_opt_                                  DWORD   dwDefaultDataSize);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegQueryUSValueW(
     _In_                                      HUSKEY  hUSKey,
     _In_opt_                                  LPCWSTR  pszValue,
@@ -1831,26 +1862,40 @@ LWSTDAPI_(LSTATUS)     SHRegQueryUSValueW(
     _In_                                      BOOL    fIgnoreHKCU,
     _In_reads_bytes_opt_(dwDefaultDataSize)        void *  pvDefaultData,
     _In_opt_                                  DWORD   dwDefaultDataSize);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegWriteUSValueA(_In_ HUSKEY hUSKey, _In_ LPCSTR pszValue, _In_ DWORD dwType, _In_reads_bytes_(cbData) const void *pvData, _In_ DWORD cbData, _In_ DWORD dwFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegWriteUSValueW(_In_ HUSKEY hUSKey, _In_ LPCWSTR pwzValue, _In_ DWORD dwType, _In_reads_bytes_(cbData) const void *pvData, _In_ DWORD cbData, _In_ DWORD dwFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegDeleteUSValueA(_In_ HUSKEY hUSKey, _In_ LPCSTR pszValue, _In_ SHREGDEL_FLAGS delRegFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegDeleteUSValueW(_In_ HUSKEY hUSKey, _In_ LPCWSTR pwzValue, _In_ SHREGDEL_FLAGS delRegFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegDeleteEmptyUSKeyW(_In_ HUSKEY hUSKey, _In_ LPCWSTR pwzSubKey, _In_ SHREGDEL_FLAGS delRegFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegDeleteEmptyUSKeyA(_In_ HUSKEY hUSKey, _In_ LPCSTR pszSubKey, _In_ SHREGDEL_FLAGS delRegFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegEnumUSKeyA(_In_ HUSKEY hUSKey, _In_ DWORD dwIndex, _Out_writes_to_(*pcchName,*pcchName) LPSTR pszName, _Inout_ LPDWORD pcchName, _In_ SHREGENUM_FLAGS enumRegFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegEnumUSKeyW(_In_ HUSKEY hUSKey, _In_ DWORD dwIndex, _Out_writes_to_(*pcchName,*pcchName) LPWSTR pwzName, _Inout_ LPDWORD pcchName, _In_ SHREGENUM_FLAGS enumRegFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegEnumUSValueA(_In_ HUSKEY hUSkey, _In_ DWORD dwIndex,
     _Out_writes_to_(*pcchValueName,*pcchValueName) LPSTR pszValueName, _Inout_ LPDWORD pcchValueName, _Out_opt_ LPDWORD pdwType,
     _Out_writes_bytes_to_opt_(*pcbData, *pcbData) void *pvData, _Inout_opt_ LPDWORD pcbData, _In_ SHREGENUM_FLAGS enumRegFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegEnumUSValueW(_In_ HUSKEY hUSkey, _In_ DWORD dwIndex,
     _Out_writes_to_(*pcchValueName,*pcchValueName) LPWSTR pszValueName, _Inout_ LPDWORD pcchValueName, _Out_opt_ LPDWORD pdwType,
     _Out_writes_bytes_to_opt_(*pcbData, *pcbData) void *pvData, _Inout_opt_ LPDWORD pcbData, _In_ SHREGENUM_FLAGS enumRegFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegQueryInfoUSKeyA(_In_ HUSKEY hUSKey, _Out_opt_ LPDWORD pcSubKeys, _Out_opt_ LPDWORD pcchMaxSubKeyLen, _Out_opt_ LPDWORD pcValues, _Out_opt_ LPDWORD pcchMaxValueNameLen, _In_ SHREGENUM_FLAGS enumRegFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegQueryInfoUSKeyW(_In_ HUSKEY hUSKey, _Out_opt_ LPDWORD pcSubKeys, _Out_opt_ LPDWORD pcchMaxSubKeyLen, _Out_opt_ LPDWORD pcValues, _Out_opt_ LPDWORD pcchMaxValueNameLen, _In_ SHREGENUM_FLAGS enumRegFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegCloseUSKey(_In_ HUSKEY hUSKey);
 
 
 // These calls are equal to an SHRegOpenUSKey, SHRegQueryUSValue, and then a SHRegCloseUSKey.
+_Win32_SupportedOS_Windows2000_
 STDAPI_(LSTATUS) SHRegGetUSValueA(
     _In_                                      LPCSTR  pszSubKey,
     _In_opt_                                  LPCSTR  pszValue,
@@ -1860,6 +1905,7 @@ STDAPI_(LSTATUS) SHRegGetUSValueA(
     _In_                                      BOOL    fIgnoreHKCU,
     _In_reads_bytes_opt_(dwDefaultDataSize)        void   *pvDefaultData,
     _In_                                      DWORD   dwDefaultDataSize);
+_Win32_SupportedOS_Windows2000_
 STDAPI_(LSTATUS) SHRegGetUSValueW(
     _In_                                      LPCWSTR  pszSubKey,
     _In_opt_                                  LPCWSTR  pszValue,
@@ -1869,8 +1915,11 @@ STDAPI_(LSTATUS) SHRegGetUSValueW(
     _In_                                      BOOL    fIgnoreHKCU,
     _In_reads_bytes_opt_(dwDefaultDataSize)        void   *pvDefaultData,
     _In_                                      DWORD   dwDefaultDataSize);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegSetUSValueA(_In_ LPCSTR pszSubKey, _In_ LPCSTR pszValue, _In_ DWORD dwType, _In_reads_bytes_opt_(cbData) const void *pvData, _In_opt_ DWORD cbData, _In_opt_ DWORD dwFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(LSTATUS)     SHRegSetUSValueW(_In_ LPCWSTR pwzSubKey, _In_ LPCWSTR pwzValue, _In_ DWORD dwType, _In_reads_bytes_opt_(cbData) const void *pvData, _In_opt_ DWORD cbData, _In_opt_ DWORD dwFlags);
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(int)         SHRegGetIntW(_In_ HKEY hk, _In_opt_ PCWSTR pwzKey, _In_ int iDefault);
 
 #ifdef UNICODE
@@ -2067,6 +2116,7 @@ DECLARE_INTERFACE_IID_( IQueryAssociations, IUnknown, "c46ca590-3c3f-11d2-bee6-0
 
 // use CLSID_QueryAssociations for clsid, object implements IQueryAssociations
 // AssocCreateForClasses() is the more functional version of this API
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI AssocCreate(_In_ CLSID clsid, _In_ REFIID riid, _COM_Outptr_ void **ppv);
 _Win32_SupportedOS_Windows8_
 
@@ -2282,7 +2332,9 @@ _Win32_SupportedOS_Windows2000_
     LWSTDAPI IUnknown_GetWindow(_In_ IUnknown* punk, _Out_ HWND* phwnd);
 _Win32_SupportedOS_Windows2000_
     LWSTDAPI IUnknown_SetSite(_In_ IUnknown *punk, _In_opt_ IUnknown *punkSite);
+    _Win32_SupportedOS_Windows2000_
     LWSTDAPI IUnknown_GetSite(_In_ IUnknown *punk, _In_ REFIID riid, _COM_Outptr_ void **ppv);
+    _Win32_SupportedOS_Windows2000_
     LWSTDAPI IUnknown_QueryService(_In_opt_ IUnknown* punk, _In_ REFGUID guidService, _In_ REFIID riid, _COM_Outptr_ void ** ppvOut);
 
 
@@ -2345,6 +2397,7 @@ LWSTDAPI IStream_Copy(_In_ IStream *pstmFrom, _In_ IStream *pstmTo, DWORD cb);
 #define SHGVSPB_USERDEFAULTS        (SHGVSPB_PERUSER | SHGVSPB_ALLFOLDERS)
 #define SHGVSPB_GLOBALDEFAULTS      (SHGVSPB_ALLUSERS | SHGVSPB_ALLFOLDERS)
 
+_Win32_SupportedOS_WindowsXP_
 LWSTDAPI SHGetViewStatePropertyBag(_In_opt_ PCIDLIST_ABSOLUTE pidl, _In_opt_ PCWSTR pszBagName, DWORD dwFlags, _In_ REFIID riid, _COM_Outptr_ void **ppv);
 #endif  // (_WIN32_IE >= 0x0600)
 
@@ -2487,6 +2540,7 @@ LWSTDAPI_(WCHAR) SHStripMneumonicW(_Inout_ LPWSTR pszMenu);
 #define OS_MEDIACENTER              35          // eHome Freestyle Project
 #define OS_APPLIANCE                36          // Windows .NET Appliance Server
 
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI_(BOOL) IsOS(_Win32_AssociatedEnum_(OS) DWORD dwOS);
 
 #endif // NO_SHLWAPI_ISOS
@@ -2747,6 +2801,7 @@ LWSTDAPI        SHGetInverseCMAP(_Out_writes_bytes_(cbMap) BYTE *pbMap, ULONG cb
 #define SHACF_AUTOAPPEND_FORCE_ON       0x40000000  // Ignore the registry default and force the feature on. (Also know as AutoComplete)
 #define SHACF_AUTOAPPEND_FORCE_OFF      0x80000000  // Ignore the registry default and force the feature off. (Also know as AutoComplete)
 
+_Win32_SupportedOS_Windows2000_
 LWSTDAPI SHAutoComplete(_In_ HWND hwndEdit, _Win32_AssociatedEnum_(SHELL_AUTOCOMPLETE_FLAGS) DWORD dwFlags);
 
 #if (_WIN32_IE >= _WIN32_IE_IE60SP2)

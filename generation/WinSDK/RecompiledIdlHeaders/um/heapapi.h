@@ -54,6 +54,7 @@ _Win32_SetLastError_
 _Win32_SupportedOS_WindowsXP_
 WINBASEAPI BOOL WINAPI HeapDestroy(_In_ HANDLE hHeap);
 #endif
+_Win32_SupportedOS_WindowsXP_
 _Win32_SetLastError_
 
 //
@@ -149,6 +150,7 @@ HeapCompact(
     _In_ DWORD dwFlags
     );
 
+_Win32_SupportedOS_WindowsXP_
 _Win32_SetLastError_
 WINBASEAPI
 BOOL

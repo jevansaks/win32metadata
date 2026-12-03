@@ -94,6 +94,7 @@ WdsCliFindFirstImage(
     _In_ HANDLE hSession,
     _Out_ PHANDLE phFindHandle );
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT
 WDSCLIAPI
 WdsCliFindNextImage(
@@ -113,6 +114,7 @@ WdsCliGetImageHandleFromFindHandle(
     _In_ HANDLE FindHandle,
     _Out_ PHANDLE phImageHandle );
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT
 WDSCLIAPI
 WdsCliGetImageHandleFromTransferHandle(
@@ -176,6 +178,7 @@ WdsCliCreateSession(
     _In_opt_ PWDS_CLI_CRED pCred,
     _Out_ PHANDLE phSession );
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT
 WDSCLIAPI
 WdsCliAuthorizeSession(
@@ -323,6 +326,7 @@ WdsCliGetImageArchitecture(
     _In_ HANDLE hIfh,
     _Out_ PDWORD pdwValue );
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT
 WDSCLIAPI
 WdsCliGetImageLastModifiedTime(
@@ -391,6 +395,7 @@ enum
 };
 
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT
 WDSCLIAPI
 WdsCliGetTransferSize(
@@ -421,6 +426,7 @@ WdsCliTransferImage(
     _In_opt_ PVOID pvUserData,
     _Out_ PHANDLE phTransfer );
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT
 WDSCLIAPI
 WdsCliTransferFile(
@@ -434,6 +440,7 @@ WdsCliTransferFile(
     _In_opt_ PVOID pvUserData,
     _Out_ PHANDLE phTransfer );
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT
 WDSCLIAPI
 WdsCliCancelTransfer(

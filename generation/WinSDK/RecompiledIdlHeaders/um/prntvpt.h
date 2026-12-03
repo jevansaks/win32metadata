@@ -85,6 +85,7 @@ PTQuerySchemaVersionSupport(
             _Out_       DWORD       *pMaxVersion
             );
 
+_Win32_SupportedOS_WindowsXP_
 HRESULT WINAPI
 PTOpenProvider( 
             _In_        PCWSTR       pszPrinterName,
@@ -102,11 +103,13 @@ PTOpenProviderEx(
             _Out_ DWORD       *pUsedVersion
             );
 
+_Win32_SupportedOS_WindowsXP_
 HRESULT WINAPI
 PTCloseProvider(
             _In_  HPTPROVIDER hProvider
             );
 
+_Win32_SupportedOS_WindowsXP_
 HRESULT WINAPI
 PTReleaseMemory(
     _In_ PVOID pBuffer

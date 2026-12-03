@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dpa_dsa.h b/generation/WinSDK/RecompiledIdlHeaders/um/dpa_dsa.h
+index 043c825a..7838afe5 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/dpa_dsa.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/dpa_dsa.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dpa_dsa.h b/generation/Wi
  
  /*****************************************************************************\
  *                                                                             *
-@@ -69,9 +70,11 @@
+@@ -69,10 +70,13 @@ typedef int (CALLBACK *PFNDACOMPARECONST)(_In_opt_ const void *p1, _In_opt_ cons
  // Dynamic structure array
  struct _DSA;
  typedef struct _DSA *HDSA;
@@ -17,9 +18,11 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dpa_dsa.h b/generation/Wi
  WINCOMMCTRLAPI HDSA   WINAPI DSA_Create(int cbItem, int cItemGrow);
 +_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI BOOL   WINAPI DSA_Destroy(_Inout_opt_ HDSA hdsa);
++_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI void   WINAPI DSA_DestroyCallback(_Inout_opt_ HDSA hdsa, _In_ PFNDAENUMCALLBACK pfnCB, _In_opt_ void *pData);
  #ifdef __cplusplus
-@@ -80,7 +83,9 @@
+ extern "C++" __inline void DSA_DestroyCallback(_Inout_opt_ HDSA hdsa, _In_ PFNDAENUMCALLBACKCONST pfnCB, _In_opt_ void *pData)
+@@ -80,8 +84,11 @@ extern "C++" __inline void DSA_DestroyCallback(_Inout_opt_ HDSA hdsa, _In_ PFNDA
      DSA_DestroyCallback(hdsa, (PFNDAENUMCALLBACK)pfnCB, pData);
  }
  #endif
@@ -27,11 +30,17 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dpa_dsa.h b/generation/Wi
  WINCOMMCTRLAPI BOOL   WINAPI DSA_DeleteItem(_Inout_ HDSA hdsa, _In_ int i);
 +_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI BOOL   WINAPI DSA_DeleteAllItems(_Inout_ HDSA hdsa);
++_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI void   WINAPI DSA_EnumCallback(_In_ HDSA hdsa, _In_ PFNDAENUMCALLBACK pfnCB, _In_opt_ void *pData);
  #ifdef __cplusplus
-@@ -91,13 +96,17 @@
+ extern "C++" __inline void DSA_EnumCallback(_In_ HDSA hdsa, _In_ PFNDAENUMCALLBACKCONST pfnCB, _In_opt_ void *pData)
+@@ -89,16 +96,23 @@ extern "C++" __inline void DSA_EnumCallback(_In_ HDSA hdsa, _In_ PFNDAENUMCALLBA
+     DSA_EnumCallback(hdsa, (PFNDAENUMCALLBACK)pfnCB, pData);
+ }
  #endif
++_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI int    WINAPI DSA_InsertItem(_Inout_ HDSA hdsa, _In_ int i, _In_ const void *pitem);
++_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI PVOID  WINAPI DSA_GetItemPtr(_In_ HDSA hdsa, _In_ int i);
 +_Win32_SupportedOS_WindowsVista_
  _Success_(return) WINCOMMCTRLAPI BOOL   WINAPI DSA_GetItem(_In_ HDSA hdsa, _In_ int i, _Out_writes_(_Inexpressible_(pdsa->cbItem)) void *pitem);
@@ -45,9 +54,11 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dpa_dsa.h b/generation/Wi
  WINCOMMCTRLAPI HDSA   WINAPI DSA_Clone(_In_ HDSA hdsa);
 +_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI ULONGLONG WINAPI DSA_GetSize(_In_opt_ HDSA hdsa);
++_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI BOOL   WINAPI DSA_Sort(_Inout_ HDSA pdsa, _In_ PFNDACOMPARE pfnCompare, _In_ LPARAM lParam);
  #ifdef __cplusplus
-@@ -119,11 +128,15 @@
+ extern "C++" __inline BOOL DSA_Sort(_Inout_ HDSA hdsa, _In_ PFNDACOMPARECONST pfnCompare, _In_ LPARAM lParam)
+@@ -119,12 +133,17 @@ extern "C++" __inline BOOL DSA_Sort(_Inout_ HDSA hdsa, _In_ PFNDACOMPARECONST pf
  // Dynamic pointer array
  struct _DPA;
  typedef struct _DPA *HDPA;
@@ -61,9 +72,11 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dpa_dsa.h b/generation/Wi
  WINCOMMCTRLAPI HDPA   WINAPI DPA_Clone(_In_ const HDPA hdpa, _Inout_opt_ HDPA hdpaNew);
 +_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI BOOL   WINAPI DPA_Destroy(_Inout_opt_ HDPA hdpa);
++_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI void   WINAPI DPA_DestroyCallback(_Inout_opt_ HDPA hdpa, _In_ PFNDAENUMCALLBACK pfnCB, _In_opt_ void *pData);
  #ifdef __cplusplus
-@@ -132,7 +145,9 @@
+ extern "C++" __inline void DPA_DestroyCallback(_In_ HDPA hdpa, _In_ PFNDAENUMCALLBACKCONST pfnCB, _In_opt_ void *pData)
+@@ -132,8 +151,11 @@ extern "C++" __inline void DPA_DestroyCallback(_In_ HDPA hdpa, _In_ PFNDAENUMCAL
      DPA_DestroyCallback(hdpa, (PFNDAENUMCALLBACK)pfnCB, pData);
  }
  #endif
@@ -71,15 +84,19 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dpa_dsa.h b/generation/Wi
  WINCOMMCTRLAPI PVOID  WINAPI DPA_DeletePtr(_Inout_ HDPA hdpa, _In_ int i);
 +_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI BOOL   WINAPI DPA_DeleteAllPtrs(_Inout_ HDPA hdpa);
++_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI void   WINAPI DPA_EnumCallback(_In_opt_ HDPA hdpa, _In_opt_ PFNDAENUMCALLBACK pfnCB, _In_opt_ void *pData);
  #ifdef __cplusplus
-@@ -141,10 +156,13 @@
+ extern "C++" __inline void DPA_EnumCallback(_In_ HDPA hdpa, _In_ PFNDAENUMCALLBACKCONST pfnCB, _In_opt_ void *pData)
+@@ -141,10 +163,15 @@ extern "C++" __inline void DPA_EnumCallback(_In_ HDPA hdpa, _In_ PFNDAENUMCALLBA
      DPA_EnumCallback(hdpa, (PFNDAENUMCALLBACK)pfnCB, pData);
  }
  #endif
 +_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI BOOL   WINAPI DPA_Grow(_Inout_ HDPA pdpa, _In_ int cp);
++_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI int    WINAPI DPA_InsertPtr(_Inout_ HDPA hdpa, _In_ int i, _In_opt_ void *p);
++_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI BOOL   WINAPI DPA_SetPtr(_Inout_ HDPA hdpa, _In_ int i, _In_opt_ void *p);
 +_Win32_SupportedOS_WindowsVista_
  WINCOMMCTRLAPI PVOID  WINAPI DPA_GetPtr(_In_ HDPA hdpa, _In_ INT_PTR i);
@@ -87,7 +104,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dpa_dsa.h b/generation/Wi
  WINCOMMCTRLAPI int    WINAPI DPA_GetPtrIndex(_In_ HDPA hdpa, _In_opt_ const void *p);
  
  #define DPA_GetPtrCount(hdpa)       (*(int *)(hdpa))
-@@ -155,6 +173,7 @@
+@@ -155,9 +182,11 @@ WINCOMMCTRLAPI int    WINAPI DPA_GetPtrIndex(_In_ HDPA hdpa, _In_opt_ const void
  #define DPA_AppendPtr(hdpa, pitem)  DPA_InsertPtr(hdpa, DA_LAST, pitem)
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -95,7 +112,11 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dpa_dsa.h b/generation/Wi
  WINCOMMCTRLAPI ULONGLONG WINAPI DPA_GetSize(_In_opt_ HDPA hdpa);
  #endif  // NTDDI_VISTA
  
-@@ -189,8 +208,10 @@
++_Win32_SupportedOS_WindowsVista_
+ WINCOMMCTRLAPI BOOL   WINAPI DPA_Sort(_Inout_ HDPA hdpa, _In_ PFNDACOMPARE pfnCompare, _In_ LPARAM lParam);
+ #ifdef __cplusplus
+ extern "C++" __inline BOOL DPA_Sort(_Inout_ HDPA hdpa, _In_ PFNDACOMPARECONST pfnCompare, _In_ LPARAM lParam)
+@@ -189,8 +218,10 @@ typedef struct _DPASTREAMINFO
  
  struct IStream;
  typedef HRESULT (CALLBACK *PFNDPASTREAM)(_In_ DPASTREAMINFO * pinfo, _In_ struct IStream * pstream, _In_opt_ void *pvInstData);
@@ -106,7 +127,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dpa_dsa.h b/generation/Wi
  WINCOMMCTRLAPI HRESULT WINAPI DPA_SaveStream(_In_ HDPA hdpa, _In_ PFNDPASTREAM pfn, _In_ struct IStream * pstream, _In_opt_ void *pvInstData);
  
  // Merge two DPAs.  This takes two (optionally) presorted arrays and merges
-@@ -223,8 +244,8 @@
+@@ -223,14 +254,15 @@ WINCOMMCTRLAPI HRESULT WINAPI DPA_SaveStream(_In_ HDPA hdpa, _In_ PFNDPASTREAM p
  // the pointer of the merged item.  It's okay to simply use pvDest
  // as the returned pointer.
  //
@@ -117,7 +138,22 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dpa_dsa.h b/generation/Wi
  
  // Messages for merge callback
  #define DPAMM_MERGE     1
-@@ -277,6 +298,7 @@
+ #define DPAMM_DELETE    2
+ #define DPAMM_INSERT    3
+ 
++_Win32_SupportedOS_WindowsVista_
+ WINCOMMCTRLAPI BOOL WINAPI DPA_Merge(_Inout_ HDPA hdpaDest, _In_ HDPA hdpaSrc, _In_ DWORD dwFlags, _In_ PFNDACOMPARE pfnCompare, _In_ PFNDPAMERGE pfnMerge, _In_ LPARAM lParam);
+ #ifdef __cplusplus
+ extern "C++" __inline BOOL DPA_Merge(_Inout_ HDPA hdpaDest, _In_ HDPA hdpaSrc, _In_ DWORD dwFlags, _In_ PFNDACOMPARECONST pfnCompare, _In_ PFNDPAMERGECONST pfnMerge, _In_ LPARAM lParam)
+@@ -257,6 +289,7 @@ extern "C++" __inline BOOL DPA_Merge(_Inout_ HDPA hdpaDest, _In_ HDPA hdpaSrc, _
+ #define DPAS_INSERTBEFORE       0x0002
+ #define DPAS_INSERTAFTER        0x0004
+ 
++_Win32_SupportedOS_WindowsVista_
+ WINCOMMCTRLAPI int WINAPI DPA_Search(_In_ HDPA hdpa, _In_opt_ void *pFind, _In_ int iStart, _In_ PFNDACOMPARE pfnCompare, _In_ LPARAM lParam, _In_ UINT options);
+ #ifdef __cplusplus
+ extern "C++" __inline int DPA_Search(_In_ HDPA hdpa, _In_opt_ const void *pFind, _In_ int iStart, _In_ PFNDACOMPARECONST pfnCompare, _In_ LPARAM lParam, _In_ UINT options)
+@@ -277,6 +310,7 @@ extern "C++" __inline int DPA_Search(_In_ HDPA hdpa, _In_opt_ const void *pFind,
  #define PFNDPACOMPARECONST          PFNDACOMPARECONST
  
  #endif // NO_COMMCTRL_DA
@@ -125,7 +161,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dpa_dsa.h b/generation/Wi
  
  
  WINCOMMCTRLAPI BOOL WINAPI Str_SetPtrW(_Inout_ LPWSTR * ppsz, _In_opt_ LPCWSTR psz);
-@@ -305,3 +327,8 @@
+@@ -305,3 +339,8 @@ WINCOMMCTRLAPI BOOL WINAPI Str_SetPtrW(_Inout_ LPWSTR * ppsz, _In_opt_ LPCWSTR p
  
  #endif  /* _INC_DPADSA */
  

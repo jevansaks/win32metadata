@@ -461,6 +461,7 @@ DRMEXPORT HRESULT UDAPICALL DRMGetSignedIssuanceLicense(
 
                                 IN      VOID*        pvContext);//Optional
 
+_Win32_SupportedOS_Windows7_
 DRMEXPORT HRESULT UDAPICALL DRMGetSignedIssuanceLicenseEx(
                                 DRMENVHANDLE                hEnv,
                                 DRMPUBHANDLE                hIssuanceLicense,
@@ -608,14 +609,17 @@ DRMEXPORT HRESULT UDAPICALL DRMGetIntervalTime(
 
 DRMEXPORT HRESULT UDAPICALL DRMRepair();
 
+_Win32_SupportedOS_WindowsVista_
 DRMEXPORT HRESULT UDAPICALL DRMRegisterProtectedWindow(
 								IN		DRMENVHANDLE hEnv,
 								IN		HWND hwnd);
 
+_Win32_SupportedOS_WindowsVista_
 DRMEXPORT HRESULT UDAPICALL DRMIsWindowProtected(
 								IN		HWND	hwnd,
 								OUT		BOOL*	pfProtected);
 
+_Win32_SupportedOS_WindowsVista_
 DRMEXPORT HRESULT UDAPICALL DRMAcquireIssuanceLicenseTemplate(
 								IN		DRMHSESSION	hClient,
 								IN		UINT uFlags,

@@ -251,6 +251,7 @@ SetConsoleTextAttribute(
     _Win32_AssociatedEnum_(CONSOLE_CHARACTER_ATTRIBUTES) _In_ WORD wAttributes
     );
 
+_Win32_SetLastError_
 WINBASEAPI
 BOOL
 WINAPI

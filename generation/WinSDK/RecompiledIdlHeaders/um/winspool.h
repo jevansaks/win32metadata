@@ -2887,6 +2887,7 @@ _In_opt_    LPCSTR     pName,
 _In_opt_    LPCSTR     pEnvironment,
 _In_        LPCSTR     pMonitorName
 );
+_Win32_SetLastError_
 BOOL
 WINAPI
 DeleteMonitorW(
@@ -2939,6 +2940,7 @@ _In_opt_    LPCSTR   pName,
 _In_        HWND      hWnd,
 _In_        LPCSTR   pMonitorName
 );
+_Win32_SetLastError_
 BOOL
 WINAPI
 AddPortW(
@@ -2982,6 +2984,7 @@ _In_opt_    LPCSTR pName,
 _In_        HWND    hWnd,
 _In_        LPCSTR pPortName
 );
+_Win32_SetLastError_
 BOOL
 WINAPI
 DeletePortW(

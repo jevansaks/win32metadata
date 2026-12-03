@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/IcmpAPI.h b/generation/WinSDK/RecompiledIdlHeaders/um/IcmpAPI.h
+index d864f1eb..7cf19212 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/IcmpAPI.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/IcmpAPI.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/IcmpAPI.h b/generation/Wi
  /*++
  
  Copyright (c) 1991-1999  Microsoft Corporation
-@@ -49,6 +50,18 @@ Notes:
+@@ -49,6 +50,19 @@ Notes:
  #ifdef __cplusplus
  extern "C" {
  #endif
@@ -21,12 +22,13 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/IcmpAPI.h b/generation/Wi
 +    _In_ HANDLE  IcmpHandle
 +    );
 +#endif
++_Win32_SupportedOS_Windows2000_
 +_Win32_RAIIFree_(IcmpCloseHandle)
 +_Win32_SetLastError_
  
  //
  // Exported Routines.
-@@ -83,6 +96,9 @@ IcmpCreateFile(
+@@ -83,6 +97,9 @@ IcmpCreateFile(
      );
  
  #if (NTDDI_VERSION >= NTDDI_WINXP)
@@ -36,7 +38,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/IcmpAPI.h b/generation/Wi
  //++
  //
  // Routine Name:
-@@ -111,6 +127,8 @@ Icmp6CreateFile(
+@@ -111,6 +128,8 @@ Icmp6CreateFile(
      VOID
      );
  #endif
@@ -45,7 +47,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/IcmpAPI.h b/generation/Wi
  
  //++
  //
-@@ -193,6 +211,8 @@ IcmpCloseHandle(
+@@ -193,6 +212,8 @@ IcmpCloseHandle(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -54,7 +56,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/IcmpAPI.h b/generation/Wi
  
  IPHLPAPI_DLL_LINKAGE
  DWORD
-@@ -203,7 +223,7 @@ IcmpSendEcho(
+@@ -203,7 +224,7 @@ IcmpSendEcho(
      _In_reads_bytes_(RequestSize)   LPVOID                   RequestData,
      _In_                       WORD                     RequestSize,
      _In_opt_                   PIP_OPTION_INFORMATION   RequestOptions,
@@ -63,7 +65,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/IcmpAPI.h b/generation/Wi
      _In_range_(>=, sizeof(ICMP_ECHO_REPLY) + RequestSize + 8)
      DWORD                    ReplySize,
      _In_                       DWORD                    Timeout
-@@ -282,6 +302,8 @@ IcmpSendEcho(
+@@ -282,6 +303,8 @@ IcmpSendEcho(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -72,7 +74,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/IcmpAPI.h b/generation/Wi
  
  IPHLPAPI_DLL_LINKAGE
  DWORD
-@@ -299,7 +321,7 @@ IcmpSendEcho2(
+@@ -299,7 +322,7 @@ IcmpSendEcho2(
      _In_reads_bytes_(RequestSize)    LPVOID                   RequestData,
      _In_                        WORD                     RequestSize,
      _In_opt_                    PIP_OPTION_INFORMATION   RequestOptions,
@@ -81,7 +83,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/IcmpAPI.h b/generation/Wi
      _In_range_(>=, sizeof(ICMP_ECHO_REPLY) + RequestSize + 8)
      DWORD                    ReplySize,
      _In_                        DWORD                    Timeout
-@@ -312,6 +334,8 @@ IcmpSendEcho2(
+@@ -312,6 +335,8 @@ IcmpSendEcho2(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
  
  #if (NTDDI_VERSION >= NTDDI_VISTASP1)
@@ -90,7 +92,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/IcmpAPI.h b/generation/Wi
  IPHLPAPI_DLL_LINKAGE
  DWORD
  WINAPI
-@@ -329,7 +353,7 @@ IcmpSendEcho2Ex(
+@@ -329,7 +354,7 @@ IcmpSendEcho2Ex(
      _In_reads_bytes_(RequestSize)   LPVOID                   RequestData,
      _In_                       WORD                     RequestSize,
      _In_opt_                   PIP_OPTION_INFORMATION   RequestOptions,
@@ -99,7 +101,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/IcmpAPI.h b/generation/Wi
      _In_range_(>=, sizeof(ICMP_ECHO_REPLY) + RequestSize + 8)
      DWORD                    ReplySize,
      _In_                       DWORD                    Timeout
-@@ -343,6 +367,8 @@ IcmpSendEcho2Ex(
+@@ -343,6 +368,8 @@ IcmpSendEcho2Ex(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
  
  #if (NTDDI_VERSION >= NTDDI_WINXP)
@@ -108,7 +110,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/IcmpAPI.h b/generation/Wi
  IPHLPAPI_DLL_LINKAGE
  DWORD
  WINAPI
-@@ -396,17 +422,21 @@ Icmp6SendEcho2(
+@@ -396,17 +423,21 @@ Icmp6SendEcho2(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)

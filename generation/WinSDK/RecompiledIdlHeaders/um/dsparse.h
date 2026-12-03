@@ -502,6 +502,7 @@ Return Value:
         All output parameters are undefined.
 
 --*/
+_Win32_SupportedOS_WindowsVista_
 _Check_return_
 _Success_(return == 0)
 DSPARSE
@@ -556,6 +557,7 @@ Return Value:
 
 --*/
 
+_Win32_SupportedOS_WindowsVista_
 DSPARSE
 BOOL
 WINAPI
@@ -632,6 +634,7 @@ Return Value:
 
 --*/
 
+_Win32_SupportedOS_WindowsVista_
 DSPARSE
 BOOL
 WINAPI
@@ -691,6 +694,7 @@ Return Value:
 
 --*/
 
+_Win32_SupportedOS_WindowsVista_
 DSPARSE
 BOOL
 WINAPI

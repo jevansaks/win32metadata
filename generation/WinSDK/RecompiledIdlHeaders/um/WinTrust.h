@@ -524,6 +524,7 @@ extern long WINAPI WinVerifyTrustEx(HWND hwnd, GUID *pgActionID, WINTRUST_DATA *
 //  This API call is exported from WINTRUST.DLL and is the recommended method
 //  of retrieving the DWORD representing the Policy Flags.
 //
+_Win32_SupportedOS_WindowsXP_
 extern void WINAPI      WintrustGetRegPolicyFlags(_Win32_AssociatedEnum_(WINTRUST_POLICY_FLAGS) DWORD *pdwPolicyFlags);
 
 //////////////////////////////////////////////////////////////////////////////
@@ -535,6 +536,7 @@ extern void WINAPI      WintrustGetRegPolicyFlags(_Win32_AssociatedEnum_(WINTRUS
 //  WintrustGetRegPolicyFlags to get the current value and or/and the value
 //  you need then call the set the flags.
 //
+_Win32_SupportedOS_WindowsXP_
 extern BOOL WINAPI      WintrustSetRegPolicyFlags(_Win32_AssociatedEnum_(WINTRUST_POLICY_FLAGS) DWORD dwPolicyFlags);
 
 
@@ -1171,6 +1173,8 @@ extern BOOL WINAPI              WintrustAddDefaultForUsage(_In_ const char *pszU
 //
 #define                             DWACTION_ALLOCANDFILL           1
 #define                             DWACTION_FREE                   2
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 extern BOOL WINAPI              WintrustGetDefaultForUsage(_Win32_AssociatedEnum_(WINTRUST_GET_DEFAULT_FOR_USAGE_ACTION) _In_ DWORD dwAction,
                                                            _In_ const char *pszUsageOID,
                                                            _Inout_ CRYPT_PROVIDER_DEFUSAGE *psUsage);
