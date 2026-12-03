@@ -129,9 +129,9 @@ extern "C" {
 
 #endif
 
-// The legacy-export LastError policy does not extend to the K32 aliases.
-#if PSAPI_VERSION <= 1
+// Both exported identities document GetLastError on failure.
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -150,8 +150,8 @@ EnumProcesses(
 #pragma region Desktop Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -165,8 +165,8 @@ EnumProcessModules(
     _Out_ LPDWORD lpcbNeeded
     );
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsVista_
 #else
 _Win32_SupportedOS_Windows7_
@@ -187,8 +187,8 @@ EnumProcessModulesEx(
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -202,8 +202,8 @@ GetModuleBaseNameA(
     _In_ DWORD nSize
     );
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -223,8 +223,8 @@ GetModuleBaseNameW(
 #define GetModuleBaseName  GetModuleBaseNameA
 #endif // !UNICODE
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -242,8 +242,8 @@ GetModuleFileNameExA(
     _In_ DWORD nSize
     );
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -273,8 +273,8 @@ typedef struct _MODULEINFO {
     LPVOID EntryPoint;
 } MODULEINFO, *LPMODULEINFO;
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -294,8 +294,8 @@ GetModuleInformation(
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -312,8 +312,8 @@ EmptyWorkingSet(
 #pragma region Desktop Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -335,8 +335,8 @@ typedef struct _PSAPI_WS_WATCH_INFORMATION_EX {
     ULONG_PTR Flags;    // Reserved
 } PSAPI_WS_WATCH_INFORMATION_EX, *PPSAPI_WS_WATCH_INFORMATION_EX;
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -349,8 +349,8 @@ GetWsChanges(
     _In_ DWORD cb
     );
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsVista_
 #else
 _Win32_SupportedOS_Windows7_
@@ -363,8 +363,8 @@ GetWsChangesEx(
     _Inout_ PDWORD cb
     );
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -378,8 +378,8 @@ GetMappedFileNameW (
     _In_ DWORD nSize
     );
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -399,8 +399,8 @@ GetMappedFileNameA (
 #define GetMappedFileName  GetMappedFileNameA
 #endif // !UNICODE
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -413,8 +413,8 @@ EnumDeviceDrivers (
     _Out_ LPDWORD lpcbNeeded
     );
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -427,8 +427,8 @@ GetDeviceDriverBaseNameA (
     _In_ DWORD nSize
     );
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -447,8 +447,8 @@ GetDeviceDriverBaseNameW (
 #define GetDeviceDriverBaseName  GetDeviceDriverBaseNameA
 #endif // !UNICODE
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -461,8 +461,8 @@ GetDeviceDriverFileNameA (
     _In_ DWORD nSize
     );
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -561,8 +561,8 @@ typedef struct _PSAPI_WORKING_SET_EX_INFORMATION {
 #pragma warning(default:4201)
 #endif
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -575,8 +575,8 @@ QueryWorkingSet(
     _In_ DWORD cb
     );
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsVista_
 #else
 _Win32_SupportedOS_Windows7_
@@ -645,8 +645,8 @@ typedef PROCESS_MEMORY_COUNTERS_EX2 *PPROCESS_MEMORY_COUNTERS_EX2;
 
 #endif
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -682,8 +682,8 @@ typedef struct _PERFORMANCE_INFORMATION {
     DWORD ThreadCount;
 } PERFORMANCE_INFORMATION, *PPERFORMANCE_INFORMATION, PERFORMACE_INFORMATION, *PPERFORMACE_INFORMATION;
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -713,8 +713,8 @@ typedef BOOL (__stdcall *PENUM_PAGE_FILE_CALLBACKW) (LPVOID pContext, PENUM_PAGE
 
 typedef BOOL (__stdcall *PENUM_PAGE_FILE_CALLBACKA) (LPVOID pContext, PENUM_PAGE_FILE_INFORMATION pPageFileInfo, LPCSTR lpFilename);
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -726,8 +726,8 @@ EnumPageFilesW (
     LPVOID pContext
     );
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -753,8 +753,8 @@ EnumPageFilesA (
 #pragma region Desktop Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_
@@ -767,8 +767,8 @@ GetProcessImageFileNameA (
     _In_ DWORD nSize
     );
 
-#if PSAPI_VERSION <= 1
 _Win32_SetLastError_
+#if PSAPI_VERSION <= 1
 _Win32_SupportedOS_WindowsXP_
 #else
 _Win32_SupportedOS_Windows7_

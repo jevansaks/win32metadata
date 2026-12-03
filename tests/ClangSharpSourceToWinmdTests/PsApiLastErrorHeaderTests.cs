@@ -50,7 +50,8 @@ namespace ClangSharpSourceToWinmdTests
                 string mode = "psapi-" + version + "-" + target + (native ? "-native" : "-legacy");
                 var result = fixture.Scrape(native ? wrapper : wrapper.Replace("_Win32_SetLastError_", ""),
                     target, sal: true, libraryPath: version == 1 ? "PSAPI.dll" : "KERNEL32.dll",
-                    extraSettings: settings + (native ? "" : "\n--with-setlasterror\n" + string.Join("\n", names)),
+                    extraSettings: settings + (native ? "" : "\n--with-setlasterror\n" +
+                        string.Join("\n", names.Select(name => version > 1 ? "K32" + name : name))),
                     headers: new Dictionary<string, string>
                     {
                         ["Psapi.h"] = native ? header : header.Replace("_Win32_SetLastError_", ""),
@@ -75,7 +76,7 @@ namespace ClangSharpSourceToWinmdTests
                     string exported = version == 1 ? name : "K32" + name;
                     var method = methods.Single(method => reader.GetString(method.Name) == exported);
                     var import = method.GetImport();
-                    Assert.AreEqual(version == 1, import.Attributes.HasFlag(MethodImportAttributes.SetLastError), exported);
+                    Assert.IsTrue(import.Attributes.HasFlag(MethodImportAttributes.SetLastError), exported);
                     Assert.AreEqual(version == 1 ? "PSAPI.dll" : "KERNEL32.dll",
                         reader.GetString(reader.GetModuleReference(import.Module).Name));
                     Assert.AreEqual(exported, reader.GetString(import.Name));
@@ -87,7 +88,7 @@ namespace ClangSharpSourceToWinmdTests
                 }
                 byte[] bytes = File.ReadAllBytes(output);
                 if (!native) expected = bytes;
-                else CollectionAssert.AreEqual(expected!, bytes, "Complete legacy/native images must be identical.");
+                else CollectionAssert.AreEqual(expected!, bytes, "Complete explicit-contract/native images must be identical.");
             }
         }
 

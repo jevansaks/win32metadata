@@ -13,12 +13,26 @@ The other 27 differences expose a native export/module identity distinction.
 `Psapi.h` uses `PSAPI_VERSION` to rename the older Psapi.dll declarations to
 K32 exports in Kernel32.dll. Those K32 exports begin with Windows 7, not the
 XP/Vista minimum of the generic Psapi.dll APIs. Each of the 27 owning prefixes
-now uses the existing conditional source selection: legacy XP/Vista with
-legacy LastError capture for `PSAPI_VERSION <= 1`, Windows 7 without that
-capture for the K32 identity. The native declarations and original capture
-policy are unchanged. The generic requirements table alone does not establish
+now uses the existing conditional source selection: legacy XP/Vista for
+`PSAPI_VERSION <= 1`, Windows 7 for the K32 identity. The native declarations
+are unchanged. The generic requirements table alone does not establish
 the K32 export minimum; see the native version-selection block and the
 [EnumProcesses remarks](https://learn.microsoft.com/en-us/windows/win32/api/psapi/nf-psapi-enumprocesses).
+
+The first repair retained the older name-selector artifact that captured
+LastError only for the legacy name; that was not evidence that K32 exports
+do not need capture. All 20 documented families, covering 27 A/W exports,
+explicitly use GetLastError on failure and describe the legacy wrapper calling
+the K32 export. Their existing capture prefixes now apply to both identities.
+The [direct inventory](source-owner-direct-retirements.csv) records the exact
+27 newly effective K32 flags and per-family documentation as separate native
+contract corrections, not extra transfers. The full-image tests compare
+explicit documented-name controls against native annotations, not against
+the known-incomplete old K32 flags. Actual OLD/NEW comparison must retain
+these intentional flag changes. QueryWorkingSetEx's legacy requirements also
+mention XP Professional x64; the previous generic Vista minimum does not
+express that architecture exception. That separate version/architecture
+modeling boundary remains explicit rather than inventing a new policy here.
 
 All three complete ingestion patches and the exact direct-row inventory are
 updated together. These are corrections to already-counted transfers, with
@@ -27,7 +41,7 @@ the two real macro/export boundaries and both module/version identities,
 including an older Vista API, on x86/x64/ARM64: all eight cases pass.
 All three complete SDK patches replay byte-exactly. Actual configured scrapes
 read back all 58 affected consumer bindings, including the exact module and
-capture policy on both sets of 27 PSAPI exports. The final ordinary candidate
+documented capture contract on both sets of 27 PSAPI exports. The final ordinary candidate
 still needs its complete unmasked output comparison; this correction is not
 a claim of availability-only parity for the larger interface regeneration.
 

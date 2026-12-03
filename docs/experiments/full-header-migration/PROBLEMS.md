@@ -23,6 +23,16 @@ new vocabulary, do not change native signatures and do not earn another
 sidecar-transfer count. The six previously observed newly effective capture
 flags remain distinct from these 29 availability findings.
 
+The inherited legacy-only PSAPI capture conditional was itself an old
+export-name modeling gap, not an authoritative native distinction. All
+20 documented PSAPI families direct GetLastError on failure for the API
+under both module/name mappings. Native prefixes now cover both names;
+the 27 newly effective K32 flags are separately inventoried source-contract
+corrections and remain visible in OLD/NEW output. No sidecar-removal credit
+is assigned. QueryWorkingSetEx's documented XP Professional x64 exception
+to the retained generic Vista availability remains a distinct unresolved
+version/architecture representation question.
+
 The interface/supplemental continuation transfers another 2,751 availability
 and 82 library rows, plus two separately counted ineffective-library cleanups.
 The exact [new row inventory](source-owner-interface-retirements.csv) leaves
