@@ -1,5 +1,28 @@
 # Working-first recovery and sidecar reduction
 
+## Native virtual-disk flag enums
+
+Nineteen `--enumMakeFlags` rows now live on their actual `virtdisk.h` enum
+definitions as standard `[[clang::flag_enum]]` attributes, using the accepted
+specification and existing compiler-fact reader. There is no new custom
+flags macro, synthetic enum, typedef, enum member, type substitution or
+reader change. The attributes are guarded for metadata Clang C++; ordinary
+C/C++ and native MIDL retain the original declaration tokens. In particular,
+the existing `__midl`/`[v1_enum]` access-mask branch is unchanged.
+
+The original header exactly matches selected SDK 10.0.28000.2705. Removing
+only the 19 attribute guards conserves all original native declaration
+bytes after newline normalization. The complete new post-MIDL patch
+replays the entire header exactly; the recipe already selects all such
+patches. `vdssys.idl` includes `virtdisk.h` and generates a normal-C++ include
+of that same owner. Its MIDL-pass copies are not additional independently
+consumed C++ enum definitions to annotate.
+
+Actual Vhd and VirtualDiskService production scrapes succeed without the
+19 emitter rows; Vhd emits all 19 native flags. This is native authoring,
+not the already-native scope cleanup below. Complete actual-image parity
+remains to be established by the ordinary candidate comparison.
+
 ## Last main-scraper module override
 
 The explicit VerifierEnumerateResource module row outside
@@ -51,7 +74,7 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 | `autoTypes.json` | 436 records; 424 `NativeTypedef`, 147 `CloseApi`, 223 invalid-value lists, 10 `AlsoUsableFor` properties | Mixed explicit nominal-projection/namespace choices and contextual lifetime semantics. Native storage/alias discovery already exists in `NativeTypedefs`; copying type-wide cleanup to borrowed and owned producers would be wrong. HMODULE from LoadLibrary and GetModuleHandle cannot share an inferred ownership claim. AlsoUsableFor requires compiler-resolved canonical-compatible aliases; matching width alone does not qualify every strict handle conversion. |
 | `enums.json` | 290 records: 266 named groups, 24 existing-enum use extensions; 1,929 explicit member records, 771 use records, 71 auto-population rules | Substantial ordinary owner authoring remains with existing enum/association vocabulary. Native member provenance, complete names, owner/include closure and legacy type-substitution versus native storage must be checked per group. These are not 290 unsupported annotations. Explicit legacy aliases such as THREAD_CREATE_RUN_IMMEDIATELY must not be invented as SDK constants. |
 | `functionPointerFixups.json` | Four alias pairs; two request pointer-level reduction | Current task generates four remaps/exclusions plus the two reductions. PTHREAD_START_ROUTINE/LPTHREAD_START_ROUTINE and the other exact pairs require whole alias/partition/public-name proof before retirement; generic callback SAL recovery alone is not that proof. No new callback annotation is needed. |
-| `emitter.settings.rsp` | 1,360 rows: 11 type imports, 12 enum additions, 79 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
+| `emitter.settings.rsp` | 1,341 rows: 11 type imports, 12 enum additions, 60 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
 | `scraper.settings.rsp` | 542 remaps, 52 type overrides, 114 exclusions, nine auto-remap exclusions, plus two configuration options | Mixed native relationships and explicit compatibility policy. Native tag discovery is per translation unit; a partial-partition match is insufficient to delete global cross-partition routing. ABI namespace flattening, DWORD_PTR/UIntPtr projection and explicit exclusions are different from a missing native typedef. Its last explicit module override moved to the real avrfsdk owner above. |
 | `ConstantsScraper.settings.rsp` | 614 rows: 15 attributes, 445 type overrides, 154 exclusions | Native constant-value/width authoring remains alongside deliberate constant-surface exclusions. HRESULT/NTSTATUS native type hints and address-family ushort overrides are concrete examples, not evidence that every row requires new syntax. |
 | Namespace and external type identity | 2,259 namespace assignments; the 11 emitter type imports above | Projector/assembly ownership, including external WinRT contract identities. Do not invent C++ namespaces or native declarations to encode them. |
