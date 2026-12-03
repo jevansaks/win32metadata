@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/PathCch.h b/generation/WinSDK/RecompiledIdlHeaders/um/PathCch.h
-index 5a48c6aa..2afea0d8 100644
+index 5a48c6aa..664e380c 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/PathCch.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/PathCch.h
 @@ -1,3 +1,4 @@
@@ -8,7 +8,20 @@ index 5a48c6aa..2afea0d8 100644
  /********************************************************************************
  *                                                                               *
  * Pathcch.h -- ApiSet Contract for api-ms-win-core-Path-l1                      *
-@@ -79,6 +80,7 @@ PathIsUNCEx(
+@@ -20,7 +21,11 @@ extern "C" {
+ #pragma region Application Family or OneCore Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
+ 
+-typedef enum PATHCCH_OPTIONS
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++PATHCCH_OPTIONS
+ {
+     PATHCCH_NONE = 0x0,
+ 
+@@ -79,6 +84,7 @@ PathIsUNCEx(
      _In_ PCWSTR pszPath,
      _Outptr_opt_ PCWSTR* ppszServer
      );
@@ -16,7 +29,7 @@ index 5a48c6aa..2afea0d8 100644
  
  WINPATHCCHAPI
  BOOL
-@@ -86,7 +88,9 @@ APIENTRY
+@@ -86,7 +92,9 @@ APIENTRY
  PathCchIsRoot(
      _In_opt_ PCWSTR pszPath
      );
@@ -26,7 +39,7 @@ index 5a48c6aa..2afea0d8 100644
  WINPATHCCHAPI
  HRESULT
  APIENTRY
-@@ -96,7 +100,9 @@ PathCchAddBackslashEx(
+@@ -96,7 +104,9 @@ PathCchAddBackslashEx(
      _Outptr_opt_result_buffer_(*pcchRemaining) PWSTR* ppszEnd,
      _Out_opt_ size_t* pcchRemaining
      );
@@ -36,7 +49,7 @@ index 5a48c6aa..2afea0d8 100644
  WINPATHCCHAPI
  HRESULT
  APIENTRY
-@@ -104,6 +110,7 @@ PathCchAddBackslash(
+@@ -104,6 +114,7 @@ PathCchAddBackslash(
      _Inout_updates_(cchPath) PWSTR pszPath,
      _In_ size_t cchPath
      );
@@ -44,7 +57,7 @@ index 5a48c6aa..2afea0d8 100644
  
  WINPATHCCHAPI
  HRESULT
-@@ -114,7 +121,9 @@ PathCchRemoveBackslashEx(
+@@ -114,7 +125,9 @@ PathCchRemoveBackslashEx(
      _Outptr_opt_result_buffer_(*pcchRemaining) PWSTR* ppszEnd,
      _Out_opt_ size_t* pcchRemaining
      );
@@ -54,7 +67,7 @@ index 5a48c6aa..2afea0d8 100644
  WINPATHCCHAPI
  HRESULT
  APIENTRY
-@@ -130,7 +139,9 @@ PathCchSkipRoot(
+@@ -130,7 +143,9 @@ PathCchSkipRoot(
      _In_ PCWSTR pszPath,
      _Outptr_ PCWSTR* ppszRootEnd
      );
@@ -64,7 +77,7 @@ index 5a48c6aa..2afea0d8 100644
  WINPATHCCHAPI
  HRESULT
  APIENTRY
-@@ -138,6 +149,7 @@ PathCchStripToRoot(
+@@ -138,6 +153,7 @@ PathCchStripToRoot(
      _Inout_updates_(_Inexpressible_(cchPath)) PWSTR pszPath,
      _In_ size_t cchPath
      );
@@ -72,7 +85,7 @@ index 5a48c6aa..2afea0d8 100644
  
  WINPATHCCHAPI
  HRESULT
-@@ -155,6 +167,7 @@ PathCchFindExtension(
+@@ -155,6 +171,7 @@ PathCchFindExtension(
      _In_ size_t cchPath,
      _Outptr_ PCWSTR* ppszExt
      );
@@ -80,7 +93,7 @@ index 5a48c6aa..2afea0d8 100644
  
  WINPATHCCHAPI
  HRESULT
-@@ -164,6 +177,7 @@ PathCchAddExtension(
+@@ -164,6 +181,7 @@ PathCchAddExtension(
      _In_ size_t cchPath,
      _In_ PCWSTR pszExt
      );
@@ -88,7 +101,7 @@ index 5a48c6aa..2afea0d8 100644
  
  WINPATHCCHAPI
  HRESULT
-@@ -173,6 +187,7 @@ PathCchRenameExtension(
+@@ -173,6 +191,7 @@ PathCchRenameExtension(
      _In_ size_t cchPath,
      _In_ PCWSTR pszExt
      );
@@ -96,7 +109,7 @@ index 5a48c6aa..2afea0d8 100644
  
  WINPATHCCHAPI
  HRESULT
-@@ -181,6 +196,7 @@ PathCchRemoveExtension(
+@@ -181,6 +200,7 @@ PathCchRemoveExtension(
      _Inout_updates_(_Inexpressible_(cchPath)) PWSTR pszPath,
      _In_ size_t cchPath
      );
@@ -104,7 +117,7 @@ index 5a48c6aa..2afea0d8 100644
  
  /* PATHCCH_OPTIONS */
  WINPATHCCHAPI
-@@ -190,9 +206,10 @@ PathCchCanonicalizeEx(
+@@ -190,9 +210,10 @@ PathCchCanonicalizeEx(
      _Out_writes_(cchPathOut) PWSTR pszPathOut,
      _In_ size_t cchPathOut,
      _In_ PCWSTR pszPathIn,
@@ -116,7 +129,7 @@ index 5a48c6aa..2afea0d8 100644
  WINPATHCCHAPI
  HRESULT
  APIENTRY
-@@ -201,6 +218,7 @@ PathCchCanonicalize(
+@@ -201,6 +222,7 @@ PathCchCanonicalize(
      _In_ size_t cchPathOut,
      _In_ PCWSTR pszPathIn
      );
@@ -124,7 +137,7 @@ index 5a48c6aa..2afea0d8 100644
  
  /* PATHCCH_OPTIONS */
  WINPATHCCHAPI
-@@ -211,9 +229,10 @@ PathCchCombineEx(
+@@ -211,9 +233,10 @@ PathCchCombineEx(
      _In_ size_t cchPathOut,
      _In_opt_ PCWSTR pszPathIn,
      _In_opt_ PCWSTR pszMore,
@@ -136,7 +149,7 @@ index 5a48c6aa..2afea0d8 100644
  WINPATHCCHAPI
  HRESULT
  APIENTRY
-@@ -223,6 +242,7 @@ PathCchCombine(
+@@ -223,6 +246,7 @@ PathCchCombine(
      _In_opt_ PCWSTR pszPathIn,
      _In_opt_ PCWSTR pszMore
      );
@@ -144,7 +157,7 @@ index 5a48c6aa..2afea0d8 100644
  
  /* PATHCCH_OPTIONS */
  WINPATHCCHAPI
-@@ -232,9 +252,10 @@ PathCchAppendEx(
+@@ -232,9 +256,10 @@ PathCchAppendEx(
      _Inout_updates_(cchPath) PWSTR pszPath,
      _In_ size_t cchPath,
      _In_opt_ PCWSTR pszMore,
@@ -156,7 +169,7 @@ index 5a48c6aa..2afea0d8 100644
  WINPATHCCHAPI
  HRESULT
  APIENTRY
-@@ -243,7 +264,9 @@ PathCchAppend(
+@@ -243,7 +268,9 @@ PathCchAppend(
      _In_ size_t cchPath,
      _In_opt_ PCWSTR pszMore
      );
@@ -166,7 +179,7 @@ index 5a48c6aa..2afea0d8 100644
  WINPATHCCHAPI
  HRESULT
  APIENTRY
-@@ -251,6 +274,7 @@ PathCchStripPrefix(
+@@ -251,6 +278,7 @@ PathCchStripPrefix(
      _Inout_updates_(cchPath) PWSTR pszPath,
      _In_ size_t cchPath
      );
@@ -174,7 +187,7 @@ index 5a48c6aa..2afea0d8 100644
  
  /* PATHCCH_OPTIONS */
  WINPATHCCHAPI
-@@ -259,9 +283,10 @@ APIENTRY
+@@ -259,9 +287,10 @@ APIENTRY
  PathAllocCombine(
      _In_opt_ PCWSTR pszPathIn,
      _In_opt_ PCWSTR pszMore,
@@ -186,7 +199,7 @@ index 5a48c6aa..2afea0d8 100644
  
  /* PATHCCH_OPTIONS */
  WINPATHCCHAPI
-@@ -269,7 +294,7 @@ HRESULT
+@@ -269,7 +298,7 @@ HRESULT
  APIENTRY
  PathAllocCanonicalize(
      _In_ PCWSTR pszPathIn,

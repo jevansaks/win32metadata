@@ -13910,7 +13910,11 @@ typedef struct _JOBOBJECT_CPU_RATE_CONTROL_INFORMATION {
 // Control flags for network rate control.
 //
 
-typedef enum JOB_OBJECT_NET_RATE_CONTROL_FLAGS {
+typedef enum
+#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
+[[clang::flag_enum]]
+#endif
+JOB_OBJECT_NET_RATE_CONTROL_FLAGS {
     JOB_OBJECT_NET_RATE_CONTROL_ENABLE = 0x1,
     JOB_OBJECT_NET_RATE_CONTROL_MAX_BANDWIDTH = 0x2,
     JOB_OBJECT_NET_RATE_CONTROL_DSCP_TAG = 0x4,
