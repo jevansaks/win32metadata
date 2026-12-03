@@ -1,5 +1,18 @@
 # Working-first recovery and sidecar reduction
 
+## Last main-scraper module override
+
+The explicit VerifierEnumerateResource module row outside
+`libMappingsManual.rsp` now moves from `scraper.settings.rsp` to the complete
+native `ULONG NTAPI` declaration in `avrfsdk.h`. The existing
+`_Win32_ImportLibrary_("verifier.dll")` vocabulary matches the
+[documented native export](https://learn.microsoft.com/en-us/windows/win32/api/avrfsdk/nf-avrfsdk-verifierenumerateresource).
+The complete pinned SDK patch replays exactly, and the actual
+ApplicationVerifier consumer still imports that exact name from
+`verifier.dll`. The default library scanner is unchanged. This is one
+additional native transfer, not a change to the 175 manual compatibility
+rows or a new import-library mechanism.
+
 ## Ineffective function-like macro availability selectors
 
 Another 941 availability rows are removed as ineffective legacy inputs, not
@@ -39,7 +52,7 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 | `enums.json` | 290 records: 266 named groups, 24 existing-enum use extensions; 1,929 explicit member records, 771 use records, 71 auto-population rules | Substantial ordinary owner authoring remains with existing enum/association vocabulary. Native member provenance, complete names, owner/include closure and legacy type-substitution versus native storage must be checked per group. These are not 290 unsupported annotations. Explicit legacy aliases such as THREAD_CREATE_RUN_IMMEDIATELY must not be invented as SDK constants. |
 | `functionPointerFixups.json` | Four alias pairs; two request pointer-level reduction | Current task generates four remaps/exclusions plus the two reductions. PTHREAD_START_ROUTINE/LPTHREAD_START_ROUTINE and the other exact pairs require whole alias/partition/public-name proof before retirement; generic callback SAL recovery alone is not that proof. No new callback annotation is needed. |
 | `emitter.settings.rsp` | 1,360 rows: 11 type imports, 12 enum additions, 79 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
-| `scraper.settings.rsp` | 542 remaps, 52 type overrides, 114 exclusions, nine auto-remap exclusions, plus three configuration/library facts | Mixed native relationships and explicit compatibility policy. Native tag discovery is per translation unit; a partial-partition match is insufficient to delete global cross-partition routing. ABI namespace flattening, DWORD_PTR/UIntPtr projection and explicit exclusions are different from a missing native typedef. |
+| `scraper.settings.rsp` | 542 remaps, 52 type overrides, 114 exclusions, nine auto-remap exclusions, plus two configuration options | Mixed native relationships and explicit compatibility policy. Native tag discovery is per translation unit; a partial-partition match is insufficient to delete global cross-partition routing. ABI namespace flattening, DWORD_PTR/UIntPtr projection and explicit exclusions are different from a missing native typedef. Its last explicit module override moved to the real avrfsdk owner above. |
 | `ConstantsScraper.settings.rsp` | 614 rows: 15 attributes, 445 type overrides, 154 exclusions | Native constant-value/width authoring remains alongside deliberate constant-surface exclusions. HRESULT/NTSTATUS native type hints and address-family ushort overrides are concrete examples, not evidence that every row requires new syntax. |
 | Namespace and external type identity | 2,259 namespace assignments; the 11 emitter type imports above | Projector/assembly ownership, including external WinRT contract identities. Do not invent C++ namespaces or native declarations to encode them. |
 | Generated library scan and documentation | 26,376 scanned module rows; 90,502 documentation mappings | Scanner output remains the default, not a header migration target. Documentation routing is outside functional WinMD equivalence. |

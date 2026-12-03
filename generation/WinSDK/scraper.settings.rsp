@@ -2,8 +2,6 @@
 exclude-empty-records
 --additional
 -DWIN32METADATA
---with-librarypath
-VerifierEnumerateResource=verifier.dll
 --with-type
 AutoSvcs_Error_Constants=uint
 MF_CAPTURE_ENGINE_SOURCE=uint

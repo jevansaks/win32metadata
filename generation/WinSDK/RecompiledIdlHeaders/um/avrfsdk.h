@@ -141,6 +141,7 @@ typedef ULONG
 #define AVRF_ENUM_RESOURCES_FLAGS_SUSPEND             0x00000001
 #define AVRF_ENUM_RESOURCES_FLAGS_DONT_RESOLVE_TRACES 0x00000002
 
+_Win32_ImportLibrary_("verifier.dll")
 ULONG NTAPI
 VerifierEnumerateResource(
     HANDLE Process,
