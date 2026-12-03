@@ -1060,6 +1060,10 @@ extern "C"{
   
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ ICreateDevEnum;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -1176,6 +1180,26 @@ EXTERN_C const IID IID_ICreateDevEnum;
 
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IBaseFilter;
+struct _Win32_SupportedOS_Windows2000_ IEnumFilters;
+struct _Win32_SupportedOS_Windows2000_ IEnumMediaTypes;
+struct _Win32_SupportedOS_Windows2000_ IEnumPins;
+struct _Win32_SupportedOS_Windows2000_ IFilterGraph;
+struct _Win32_SupportedOS_Windows2000_ IMediaFilter;
+struct _Win32_SupportedOS_Windows2000_ IMediaSample;
+struct _Win32_SupportedOS_Windows2000_ IMediaSample2;
+struct _Win32_SupportedOS_WindowsVista_ IMediaSample2Config;
+struct _Win32_SupportedOS_Windows2000_ IMediaSeeking;
+struct _Win32_SupportedOS_Windows2000_ IMemAllocator;
+struct _Win32_SupportedOS_Windows2000_ IMemAllocatorCallbackTemp;
+struct _Win32_SupportedOS_Windows2000_ IMemAllocatorNotifyCallbackTemp;
+struct _Win32_SupportedOS_Windows2000_ IMemInputPin;
+struct _Win32_SupportedOS_Windows2000_ IPin;
+struct _Win32_SupportedOS_Windows2000_ IReferenceClock;
+struct _Win32_SupportedOS_WindowsVista_ IReferenceClockTimerControl;
+#endif
 #include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Desktop Family
@@ -4661,9 +4685,91 @@ enum tagAM_MEDIAEVENT_FLAGS
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IAMAnalogVideoDecoder;
+struct _Win32_SupportedOS_Windows7_ IAMAsyncReaderTimestampScaling;
+struct _Win32_SupportedOS_Windows2000_ IAMAudioInputMixer;
+struct _Win32_SupportedOS_WindowsXP_ IAMAudioRendererStats;
+struct _Win32_SupportedOS_Windows2000_ IAMBufferNegotiation;
+struct _Win32_SupportedOS_Windows2000_ IAMCameraControl;
+struct _Win32_SupportedOS_WindowsXP_ IAMCertifiedOutputProtection;
+struct _Win32_SupportedOS_Windows2000_ IAMClockAdjust;
+struct _Win32_SupportedOS_WindowsXP_ IAMClockSlave;
+struct _Win32_SupportedOS_Windows2000_ IAMCopyCaptureFileProgress;
+struct _Win32_SupportedOS_Windows2000_ IAMCrossbar;
+struct _Win32_SupportedOS_WindowsXP_ IAMDecoderCaps;
+struct _Win32_SupportedOS_Windows2000_ IAMDeviceRemoval;
+struct _Win32_SupportedOS_Windows2000_ IAMDroppedFrames;
+struct _Win32_SupportedOS_Windows2000_ IAMExtDevice;
+struct _Win32_SupportedOS_Windows2000_ IAMExtTransport;
+struct _Win32_SupportedOS_Windows2000_ IAMFilterMiscFlags;
+struct _Win32_SupportedOS_Windows2000_ IAMGraphBuilderCallback;
+struct _Win32_SupportedOS_WindowsXP_ IAMGraphStreams;
+struct _Win32_SupportedOS_WindowsXP_ IAMLatency;
+struct _Win32_SupportedOS_Windows2000_ IAMOpenProgress;
+struct _Win32_SupportedOS_WindowsXP_ IAMOverlayFX;
+struct _Win32_SupportedOS_Windows7_ IAMPluginControl;
+struct _Win32_SupportedOS_WindowsXP_ IAMPushSource;
+struct _Win32_SupportedOS_Windows2000_ IAMResourceControl;
+struct _Win32_SupportedOS_Windows2000_ IAMStreamConfig;
+struct _Win32_SupportedOS_Windows2000_ IAMStreamControl;
+struct _Win32_SupportedOS_Windows2000_ IAMStreamSelect;
+struct _Win32_SupportedOS_Windows2000_ IAMTimecodeDisplay;
+struct _Win32_SupportedOS_Windows2000_ IAMTimecodeGenerator;
+struct _Win32_SupportedOS_Windows2000_ IAMTimecodeReader;
+struct _Win32_SupportedOS_Windows2000_ IAMTuner;
+struct _Win32_SupportedOS_Windows2000_ IAMTVAudio;
+struct _Win32_SupportedOS_Windows2000_ IAMTVTuner;
+struct _Win32_SupportedOS_Windows2000_ IAMVfwCaptureDialogs;
+struct _Win32_SupportedOS_Windows2000_ IAMVfwCompressDialogs;
+struct _Win32_SupportedOS_Windows2000_ IAMVideoCompression;
+struct _Win32_SupportedOS_Windows2000_ IAMVideoControl;
+struct _Win32_SupportedOS_WindowsXP_ IAMVideoDecimationProperties;
+struct _Win32_SupportedOS_Windows2000_ IAMVideoProcAmp;
+struct _Win32_SupportedOS_Windows2000_ IAsyncReader;
+struct _Win32_SupportedOS_Windows2000_ ICaptureGraphBuilder2;
+struct _Win32_SupportedOS_Windows2000_ IConfigAviMux;
+struct _Win32_SupportedOS_Windows2000_ IConfigInterleaving;
+struct _Win32_SupportedOS_WindowsXP_ IDecimateVideoImage;
+struct _Win32_SupportedOS_Windows2000_ IDistributorNotify;
+struct _Win32_SupportedOS_Windows2000_ IDVEnc;
+struct _Win32_SupportedOS_WindowsXP_ IDVRGB219;
+struct _Win32_SupportedOS_WindowsXP_ IDVSplitter;
+struct _Win32_SupportedOS_WindowsXP_ IEnumStreamIdMap;
+struct _Win32_SupportedOS_Windows2000_ IFileSinkFilter;
+struct _Win32_SupportedOS_Windows2000_ IFileSinkFilter2;
+struct _Win32_SupportedOS_Windows2000_ IFileSourceFilter;
+struct _Win32_SupportedOS_Windows2000_ IFilterGraph2;
+struct _Win32_SupportedOS_WindowsVista_ IFilterGraph3;
+struct _Win32_SupportedOS_Windows2000_ IFilterMapper2;
+struct _Win32_SupportedOS_WindowsXP_ IFilterMapper3;
+struct _Win32_SupportedOS_WindowsXP_ IGetCapabilitiesKey;
+struct _Win32_SupportedOS_Windows2000_ IGraphBuilder;
+struct _Win32_SupportedOS_Windows2000_ IGraphVersion;
+struct _Win32_SupportedOS_Windows2000_ IIPDVDec;
+struct _Win32_SupportedOS_Windows2000_ IMediaEventSink;
+struct _Win32_SupportedOS_Windows2000_ IMediaPropertyBag;
+struct _Win32_SupportedOS_WindowsXP_ IMpeg2Demultiplexer;
+struct _Win32_SupportedOS_WindowsXP_ IMPEG2StreamIdMap;
+struct _Win32_SupportedOS_Windows2000_ IOverlay;
+struct _Win32_SupportedOS_Windows2000_ IOverlayNotify;
+struct _Win32_SupportedOS_Windows2000_ IOverlayNotify2;
+struct _Win32_SupportedOS_Windows2000_ IPersistMediaPropertyBag;
+struct _Win32_SupportedOS_Windows2000_ IQualityControl;
+struct _Win32_SupportedOS_WindowsXP_ IRegisterServiceProvider;
+struct _Win32_SupportedOS_Windows2000_ IResourceConsumer;
+struct _Win32_SupportedOS_Windows2000_ ISeekingPassThru;
+struct _Win32_SupportedOS_Windows2000_ IStreamBuilder;
+struct _Win32_SupportedOS_WindowsXP_ IVideoFrameStep;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ ICodecAPI;
+#endif
 #include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Application Family
@@ -19914,6 +20020,14 @@ EXTERN_C const IID IID_IAMPluginControl;
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IFilterChain;
+struct _Win32_SupportedOS_WindowsXP_ IGraphConfig;
+struct _Win32_SupportedOS_WindowsXP_ IGraphConfigCallback;
+struct _Win32_SupportedOS_WindowsXP_ IPinConnection;
+struct _Win32_SupportedOS_WindowsXP_ IPinFlowControl;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -20664,6 +20778,25 @@ EXTERN_C const IID IID_IFilterChain;
 
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IVMRAspectRatioControl;
+struct _Win32_SupportedOS_WindowsXP_ IVMRDeinterlaceControl;
+struct _Win32_SupportedOS_WindowsXP_ IVMRFilterConfig;
+struct _Win32_SupportedOS_WindowsXP_ IVMRImageCompositor;
+struct _Win32_SupportedOS_WindowsXP_ IVMRImagePresenter;
+struct _Win32_SupportedOS_WindowsXP_ IVMRImagePresenterConfig;
+struct _Win32_SupportedOS_WindowsXP_ IVMRImagePresenterExclModeConfig;
+struct _Win32_SupportedOS_WindowsXP_ IVMRMixerBitmap;
+struct _Win32_SupportedOS_WindowsXP_ IVMRMixerControl;
+struct _Win32_SupportedOS_WindowsXP_ IVMRMonitorConfig;
+struct _Win32_SupportedOS_WindowsXP_ IVMRSurface;
+struct _Win32_SupportedOS_WindowsXP_ IVMRSurfaceAllocator;
+struct _Win32_SupportedOS_WindowsXP_ IVMRSurfaceAllocatorNotify;
+struct _Win32_SupportedOS_WindowsXP_ IVMRVideoStreamControl;
+struct _Win32_SupportedOS_WindowsXP_ IVMRWindowlessControl;
+struct _Win32_SupportedOS_WindowsXP_ IVPManager;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -23411,6 +23544,16 @@ EXTERN_C const IID IID_IVPManager;
 #pragma endregion
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IDDrawExclModeVideo;
+struct _Win32_SupportedOS_Windows2000_ IDDrawExclModeVideoCallback;
+struct _Win32_SupportedOS_WindowsXP_ IDvdCmd;
+struct _Win32_SupportedOS_WindowsXP_ IDvdControl2;
+struct _Win32_SupportedOS_Windows2000_ IDvdGraphBuilder;
+struct _Win32_SupportedOS_WindowsXP_ IDvdInfo2;
+struct _Win32_SupportedOS_WindowsXP_ IDvdState;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)

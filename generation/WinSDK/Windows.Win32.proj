@@ -270,6 +270,13 @@
     <SdkHeaderPatch Include="patches\post-midl\dwrite_1.h.patch"/>
     <SdkHeaderPatch Include="patches\post-midl\dwrite_2.h.patch"/>
     <SdkHeaderPatch Include="patches\post-midl\dwrite_3.h.patch"/>
+    <SdkHeaderPatch Include="patches\pre-midl\devenum.idl.patch"/>
+    <SdkHeaderPatch Include="patches\pre-midl\dvdif.idl.patch"/>
+    <SdkHeaderPatch Include="patches\pre-midl\vdscmmn.idl.patch"/>
+    <SdkHeaderPatch Include="patches\pre-midl\vdshp.idl.patch"/>
+    <SdkHeaderPatch Include="patches\pre-midl\vdssp.idl.patch"/>
+    <SdkHeaderPatch Include="patches\pre-midl\vdsvd.idl.patch"/>
+    <SdkHeaderPatch Include="patches\pre-midl\vmrender.idl.patch"/>
     <ScraperRsp Include="scraper.settings.rsp"/>
     <ScraperRsp Include="libMappings.rsp"/>
     <ScraperRsp Include="libMappingsManual.rsp"/>

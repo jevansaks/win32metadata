@@ -12,6 +12,17 @@ RECOVERY.md. A rejected trial is not migrated coverage.
 
 ## Current source-owner batches: classify the residue before proposing readers
 
+Following the actual DirectShow/VDS `#include` graphs finds another 171
+supported native interface owners that a same-basename IDL/header lookup
+misses. These now move through ten authoritative fragments and their two
+real generated roots, leaving 3,344 availability rows. This is a source
+inventory/authoring gap, not missing annotation syntax or reader support.
+Native declaration bytes are conserved; DirectShow's only additional
+transitive change is the already-qualified ICodecAPI preamble. The generic
+IResourceManager row remains for incomplete multiidentity coverage, rather
+than treating its DirectShow occurrence as the entire native identity.
+The exact transfers and retained row are in the existing interface inventory.
+
 Actual direct-checkpoint output review found two additional migration-input
 mistakes, not reader limitations: availability intended for DMLCreateDevice
 and SHGetKnownFolderIDList instead prefixed adjacent enum-operator macros.

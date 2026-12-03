@@ -1,14 +1,24 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dyngraph.idl b/generation/WinSDK/RecompiledIdlHeaders/um/dyngraph.idl
+index 48a14002..0103a793 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/dyngraph.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/dyngraph.idl
-@@ -1,3 +1,5 @@
+@@ -1,3 +1,14 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IFilterChain;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IGraphConfig;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IGraphConfigCallback;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IPinConnection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IPinFlowControl;")
++cpp_quote("#endif")
++
 +cpp_quote("#include <win32metadata_annotations.h>")
 +#include <win32metadata_annotations.h>
  //------------------------------------------------------------------------------
  // File: DynGraph.idl
  //
-@@ -42,6 +44,7 @@
+@@ -42,6 +53,7 @@ interface IPinConnection : IUnknown {
  
      HRESULT DynamicDisconnect();
  };

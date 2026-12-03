@@ -1,4 +1,25 @@
 cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IBaseFilter;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumFilters;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumMediaTypes;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumPins;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IFilterGraph;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMediaFilter;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMediaSample;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMediaSample2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMediaSample2Config;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMediaSeeking;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMemAllocator;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMemAllocatorCallbackTemp;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMemAllocatorNotifyCallbackTemp;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMemInputPin;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPin;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IReferenceClock;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IReferenceClockTimerControl;")
+cpp_quote("#endif")
+
+cpp_quote("#include <win32metadata_annotations.h>")
 #include <win32metadata_annotations.h>
 //------------------------------------------------------------------------------
 // File: AXCore.idl

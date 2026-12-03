@@ -580,6 +580,14 @@ struct _Win32_SupportedOS_WindowsVista_ IVdsVolumeShrink;
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IEnumVdsObject;
+struct _Win32_SupportedOS_WindowsVista_ IVdsAdviseSink;
+struct _Win32_SupportedOS_WindowsVista_ IVdsAsync;
+struct _Win32_SupportedOS_WindowsVista_ IVdsProvider;
+struct _Win32_SupportedOS_WindowsVista_ IVdsProviderSupport;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -1785,6 +1793,24 @@ EXTERN_C const IID IID_IVdsProviderSupport;
 #endif
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IVdsAdvancedDisk;
+struct _Win32_SupportedOS_WindowsVista_ IVdsAdvancedDisk2;
+struct _Win32_SupportedOS_WindowsVista_ IVdsCreatePartitionEx;
+struct _Win32_SupportedOS_WindowsVista_ IVdsDisk;
+struct _Win32_SupportedOS_WindowsVista_ IVdsDisk2;
+struct _Win32_SupportedOS_Windows7_ IVdsDisk3;
+struct _Win32_SupportedOS_WindowsVista_ IVdsDiskOnline;
+struct _Win32_SupportedOS_WindowsVista_ IVdsPack;
+struct _Win32_SupportedOS_WindowsVista_ IVdsPack2;
+struct _Win32_SupportedOS_WindowsVista_ IVdsRemovable;
+struct _Win32_SupportedOS_WindowsVista_ IVdsSwProvider;
+struct _Win32_SupportedOS_WindowsVista_ IVdsVolume;
+struct _Win32_SupportedOS_Windows7_ IVdsVolume2;
+struct _Win32_SupportedOS_WindowsVista_ IVdsVolumeOnline;
+struct _Win32_SupportedOS_WindowsVista_ IVdsVolumePlex;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -4441,6 +4467,36 @@ EXTERN_C const IID IID_IVdsDisk3;
 #endif
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IVdsController;
+struct _Win32_SupportedOS_WindowsVista_ IVdsControllerControllerPort;
+struct _Win32_SupportedOS_WindowsVista_ IVdsControllerPort;
+struct _Win32_SupportedOS_WindowsVista_ IVdsDrive;
+struct _Win32_SupportedOS_Windows7_ IVdsDrive2;
+struct _Win32_SupportedOS_WindowsVista_ IVdsHwProvider;
+struct _Win32_SupportedOS_Windows7_ IVdsHwProviderStoragePools;
+struct _Win32_SupportedOS_WindowsVista_ IVdsHwProviderType;
+struct _Win32_SupportedOS_Windows7_ IVdsHwProviderType2;
+struct _Win32_SupportedOS_WindowsVista_ IVdsIscsiPortal;
+struct _Win32_SupportedOS_WindowsVista_ IVdsIscsiPortalGroup;
+struct _Win32_SupportedOS_WindowsVista_ IVdsIscsiTarget;
+struct _Win32_SupportedOS_WindowsVista_ IVdsLun;
+struct _Win32_SupportedOS_Windows7_ IVdsLun2;
+struct _Win32_SupportedOS_WindowsVista_ IVdsLunControllerPorts;
+struct _Win32_SupportedOS_WindowsVista_ IVdsLunIscsi;
+struct _Win32_SupportedOS_WindowsVista_ IVdsLunMpio;
+struct _Win32_SupportedOS_WindowsVista_ IVdsLunNaming;
+struct _Win32_SupportedOS_Windows7_ IVdsLunNumber;
+struct _Win32_SupportedOS_WindowsVista_ IVdsLunPlex;
+struct _Win32_SupportedOS_WindowsVista_ IVdsMaintenance;
+struct _Win32_SupportedOS_Windows7_ IVdsStoragePool;
+struct _Win32_SupportedOS_WindowsVista_ IVdsSubSystem;
+struct _Win32_SupportedOS_Windows7_ IVdsSubSystem2;
+struct _Win32_SupportedOS_Windows7_ IVdsSubSystemInterconnect;
+struct _Win32_SupportedOS_WindowsVista_ IVdsSubSystemIscsi;
+struct _Win32_SupportedOS_WindowsVista_ IVdsSubSystemNaming;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -8956,6 +9012,12 @@ EXTERN_C const IID IID_IVdsMaintenance;
 #endif
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IVdsOpenVDisk;
+struct _Win32_SupportedOS_Windows7_ IVdsVDisk;
+struct _Win32_SupportedOS_Windows7_ IVdsVdProvider;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)

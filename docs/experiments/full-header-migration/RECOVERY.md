@@ -1,5 +1,41 @@
 # Working-first recovery and sidecar reduction
 
+## Composite DirectShow and VDS source owners
+
+Above `24b7f69e84de79482559e2633f2bb37c8277ffff`, another 171 availability
+rows move to their complete native IDL definitions: 121 DirectShow and 50 VDS.
+These are ordinary supported authoring, not new reader capability. Their
+ten IDL fragments generate `strmif.h` and `vds.h` through actual `#include`
+composition; assuming each fragment generates a same-basename header misses
+these owners. The existing guarded annotated native forward declarations
+retain every control GUID and exact previous OS payload.
+
+The [row inventory](source-owner-interface-retirements.csv) records 75
+`axextend`, 17 `axcore`, one `devenum`, seven `dvdif`, five `dyngraph`, 16
+`vmrender`, five `vdscmmn`, 15 `vdssp`, 27 `vdshp` and three `vdsvd` transfers.
+Their complete pre-MIDL patches, seven newly needed recipe selections,
+regenerated real root headers and exact RSP removals change together.
+All ten patches replay exactly. Both real roots compile after converting
+their 29 import/include dependencies. Removing only the new preambles
+conserves the complete previous VDS header; DirectShow additionally carries
+the already-qualified ICodecAPI preamble from its included native owner.
+Removing that exact existing preamble conserves every remaining byte too.
+There is no native SAL, signature, layout or constant change in this group,
+and no extra credit for that transitive ICodecAPI fact.
+
+The actual configured `Media.DShow` and `VirtualDiskService` scrapes succeed;
+all 171 generated bindings retain their exact GUID and availability payload.
+This source/readback proof does not replace the ordinary final-image comparison.
+The generic IResourceManager row remains because these roots do not cover
+all actual native identities; no partial transfer is counted.
+
+Current remaining rows are six LastError, 3,344 availability and 175 manual
+libraries. Cumulative interface/supplemental/composite transfers above the
+direct checkpoint are 2,922 availability and 82 module rows, plus the same
+two separately counted ineffective-library cleanups. Other ordinary
+supported authoring remains; these three counts are not a minimal
+non-header residue.
+
 ## Native export availability repairs
 
 The actual `986ec` to `b475` WinMD comparison contains 35 differences, not
