@@ -1,5 +1,36 @@
 # Working-first recovery and sidecar reduction
 
+## Native export availability repairs
+
+The actual `986ec` to `b475` WinMD comparison contains 35 differences, not
+only the six newly effective LastError flags. Two availability losses are
+migration placement errors: DMLCreateDevice and SHGetKnownFolderIDList had
+their prefixes before `DEFINE_ENUM_FLAG_OPERATORS`, attaching them to the
+operators instead of the following exported declarations. The prefixes now
+immediately precede the complete native `STDAPI` prototypes.
+
+The other 27 differences expose a native export/module identity distinction.
+`Psapi.h` uses `PSAPI_VERSION` to rename the older Psapi.dll declarations to
+K32 exports in Kernel32.dll. Those K32 exports begin with Windows 7, not the
+XP/Vista minimum of the generic Psapi.dll APIs. Each of the 27 owning prefixes
+now uses the existing conditional source selection: legacy XP/Vista with
+legacy LastError capture for `PSAPI_VERSION <= 1`, Windows 7 without that
+capture for the K32 identity. The native declarations and original capture
+policy are unchanged. The generic requirements table alone does not establish
+the K32 export minimum; see the native version-selection block and the
+[EnumProcesses remarks](https://learn.microsoft.com/en-us/windows/win32/api/psapi/nf-psapi-enumprocesses).
+
+All three complete ingestion patches and the exact direct-row inventory are
+updated together. These are corrections to already-counted transfers, with
+no additional retirement credit or restored sidecars. Focused coverage checks
+the two real macro/export boundaries and both module/version identities,
+including an older Vista API, on x86/x64/ARM64: all eight cases pass.
+All three complete SDK patches replay byte-exactly. Actual configured scrapes
+read back all 58 affected consumer bindings, including the exact module and
+capture policy on both sets of 27 PSAPI exports. The final ordinary candidate
+still needs its complete unmasked output comparison; this correction is not
+a claim of availability-only parity for the larger interface regeneration.
+
 ## Current interface and supplemental-source continuation
 
 The next coherent group retires 2,833 existing-vocabulary facts above

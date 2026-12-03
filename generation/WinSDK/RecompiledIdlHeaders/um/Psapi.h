@@ -132,8 +132,10 @@ extern "C" {
 // The legacy-export LastError policy does not extend to the K32 aliases.
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 BOOL
 WINAPI
 EnumProcesses(
@@ -150,8 +152,10 @@ EnumProcesses(
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 BOOL
 WINAPI
 EnumProcessModules(
@@ -163,8 +167,10 @@ EnumProcessModules(
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsVista_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 BOOL
 WINAPI
 EnumProcessModulesEx(
@@ -183,8 +189,10 @@ EnumProcessModulesEx(
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 DWORD
 WINAPI
 GetModuleBaseNameA(
@@ -196,8 +204,10 @@ GetModuleBaseNameA(
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 DWORD
 WINAPI
 GetModuleBaseNameW(
@@ -215,8 +225,10 @@ GetModuleBaseNameW(
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 _Success_(return != 0)
 _Ret_range_(1, nSize)
 DWORD
@@ -232,8 +244,10 @@ GetModuleFileNameExA(
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 _Success_(return != 0)
 _Ret_range_(1, nSize)
 DWORD
@@ -261,8 +275,10 @@ typedef struct _MODULEINFO {
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 BOOL
 WINAPI
 GetModuleInformation(
@@ -280,8 +296,10 @@ GetModuleInformation(
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 BOOL
 WINAPI
 EmptyWorkingSet(
@@ -296,8 +314,10 @@ EmptyWorkingSet(
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 BOOL
 WINAPI
 InitializeProcessForWsWatch(
@@ -317,8 +337,10 @@ typedef struct _PSAPI_WS_WATCH_INFORMATION_EX {
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 BOOL
 WINAPI
 GetWsChanges(
@@ -329,8 +351,10 @@ GetWsChanges(
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsVista_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 BOOL
 WINAPI
 GetWsChangesEx(
@@ -341,8 +365,10 @@ GetWsChangesEx(
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 DWORD
 WINAPI
 GetMappedFileNameW (
@@ -354,8 +380,10 @@ GetMappedFileNameW (
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 DWORD
 WINAPI
 GetMappedFileNameA (
@@ -373,8 +401,10 @@ GetMappedFileNameA (
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 BOOL
 WINAPI
 EnumDeviceDrivers (
@@ -385,8 +415,10 @@ EnumDeviceDrivers (
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 DWORD
 WINAPI
 GetDeviceDriverBaseNameA (
@@ -397,8 +429,10 @@ GetDeviceDriverBaseNameA (
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 DWORD
 WINAPI
 GetDeviceDriverBaseNameW (
@@ -415,8 +449,10 @@ GetDeviceDriverBaseNameW (
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 DWORD
 WINAPI
 GetDeviceDriverFileNameA (
@@ -427,8 +463,10 @@ GetDeviceDriverFileNameA (
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 DWORD
 WINAPI
 GetDeviceDriverFileNameW (
@@ -525,8 +563,10 @@ typedef struct _PSAPI_WORKING_SET_EX_INFORMATION {
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 BOOL
 WINAPI
 QueryWorkingSet(
@@ -537,8 +577,10 @@ QueryWorkingSet(
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsVista_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 BOOL
 WINAPI
 QueryWorkingSetEx(
@@ -605,8 +647,10 @@ typedef PROCESS_MEMORY_COUNTERS_EX2 *PPROCESS_MEMORY_COUNTERS_EX2;
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 BOOL
 WINAPI
 GetProcessMemoryInfo (
@@ -640,8 +684,10 @@ typedef struct _PERFORMANCE_INFORMATION {
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 BOOL
 WINAPI
 GetPerformanceInfo (
@@ -669,8 +715,10 @@ typedef BOOL (__stdcall *PENUM_PAGE_FILE_CALLBACKA) (LPVOID pContext, PENUM_PAGE
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 BOOL
 WINAPI
 EnumPageFilesW (
@@ -680,8 +728,10 @@ EnumPageFilesW (
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 BOOL
 WINAPI
 EnumPageFilesA (
@@ -705,8 +755,10 @@ EnumPageFilesA (
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 DWORD
 WINAPI
 GetProcessImageFileNameA (
@@ -717,8 +769,10 @@ GetProcessImageFileNameA (
 
 #if PSAPI_VERSION <= 1
 _Win32_SetLastError_
-#endif
 _Win32_SupportedOS_WindowsXP_
+#else
+_Win32_SupportedOS_Windows7_
+#endif
 DWORD
 WINAPI
 GetProcessImageFileNameW (

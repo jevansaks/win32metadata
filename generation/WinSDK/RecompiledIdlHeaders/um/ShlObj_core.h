@@ -1100,9 +1100,9 @@ typedef enum
 } KNOWN_FOLDER_FLAG;
 
 
-_Win32_SupportedOS_WindowsVista_
 DEFINE_ENUM_FLAG_OPERATORS(KNOWN_FOLDER_FLAG)
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI SHGetKnownFolderIDList(_In_ REFKNOWNFOLDERID rfid,
                               _In_ DWORD /* KNOWN_FOLDER_FLAG */ dwFlags,
                               _In_opt_ HANDLE hToken,

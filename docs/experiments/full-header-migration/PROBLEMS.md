@@ -12,6 +12,17 @@ RECOVERY.md. A rejected trial is not migrated coverage.
 
 ## Current source-owner batches: classify the residue before proposing readers
 
+Actual direct-checkpoint output review found two additional migration-input
+mistakes, not reader limitations: availability intended for DMLCreateDevice
+and SHGetKnownFolderIDList instead prefixed adjacent enum-operator macros.
+Their complete native export prototypes now own the prefixes. It also found
+27 incorrectly propagated K32 minima. PSAPI's existing version/name/module
+selection now keeps the older XP/Vista Psapi.dll fact separate from the
+Windows 7 Kernel32.dll export fact. These source-backed corrections add no
+new vocabulary, do not change native signatures and do not earn another
+sidecar-transfer count. The six previously observed newly effective capture
+flags remain distinct from these 29 availability findings.
+
 The interface/supplemental continuation transfers another 2,751 availability
 and 82 library rows, plus two separately counted ineffective-library cleanups.
 The exact [new row inventory](source-owner-interface-retirements.csv) leaves

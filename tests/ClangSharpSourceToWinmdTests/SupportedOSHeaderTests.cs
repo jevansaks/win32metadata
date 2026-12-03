@@ -442,7 +442,45 @@ int __stdcall Unannotated(void);
             Assert.AreEqual("Interface", reader.GetString(reader.GetTypeDefinition(interfaceMethod.GetDeclaringType()).Name));
         }
 
-        private static string? Platform(MetadataReader reader, CustomAttributeHandle[] attributes)
+        [DataTestMethod]
+        [DataRow("DirectML.h", "DML_CREATE_DEVICE_FLAGS", "DMLCreateDevice", "windows10.0.10240")]
+        [DataRow("ShlObj_core.h", "KNOWN_FOLDER_FLAG", "SHGetKnownFolderIDList", "windows6.0.6000")]
+        public void NativeEnumOperatorBoundary_LeavesAvailabilityOnTheFollowingExport(
+            string owner, string flags, string name, string version)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string headers = Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um");
+            string header = File.ReadAllText(Path.Combine(headers, owner));
+            var following = Regex.Match(header, @"DEFINE_ENUM_FLAG_OPERATORS\(" + flags + @"\)([^;]+;)");
+            Assert.IsTrue(following.Success, "Missing complete native export after enum operators.");
+            StringAssert.Contains(following.Groups[1].Value, name + "(");
+            string sdk = Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0");
+            var compilerInclude = LastErrorHeaderTests.Run("pwsh", "-NoProfile", "-NonInteractive", "-Command",
+                ". '" + Path.Combine(root, "scripts", "CommonUtils.ps1").Replace("'", "''") +
+                "'; [IO.Path]::GetFullPath((Join-Path (Get-VcDirPath -Arch x64 -HostArch x64) '..\\..\\..\\include'))");
+            Assert.AreEqual(0, compilerInclude.ExitCode, compilerInclude.Output);
+            string settings = "--include-directory\n" + string.Join("\n",
+                new[] { "um", "shared", "ucrt", "winrt" }.Select(folder => Path.Combine(sdk, folder))) +
+                "\n" + compilerInclude.Output.Trim() +
+                "\n--remap\nHANDLE__=void\n--additional\n-DWINVER=0x0A00\n-D_WIN32_WINNT=0x0A00\n-DNTDDI_VERSION=0x0A00000C";
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape("#include <windows.h>\n#include \"" + owner + "\"\n" +
+                following.Groups[1].Value, sal: true, extraSettings: settings,
+                headers: new Dictionary<string, string>
+                {
+                    [owner] = header,
+                    ["winnt.h"] = File.ReadAllText(Path.Combine(headers, "winnt.h")),
+                });
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            string generated = File.ReadAllText(fixture.GeneratedSource);
+            int declaration = generated.IndexOf(" " + name + "(", StringComparison.Ordinal);
+            Assert.IsTrue(declaration >= 0, "The native exported declaration must be generated.");
+            int start = generated.LastIndexOf("\n\n", declaration, StringComparison.Ordinal);
+            StringAssert.Contains(generated.Substring(start < 0 ? 0 : start,
+                declaration - (start < 0 ? 0 : start)), "SupportedOSPlatform(\"" + version + "\")");
+        }
+
+        internal static string? Platform(MetadataReader reader, CustomAttributeHandle[] attributes)
         {
             var values = attributes.Select(reader.GetCustomAttribute).Where(attribute =>
             {

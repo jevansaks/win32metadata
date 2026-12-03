@@ -27,9 +27,10 @@ namespace ClangSharpSourceToWinmdTests
             string include = Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0");
             string header = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "Psapi.h"));
             string winnt = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "winnt.h"));
-            string[] names = { "EnumProcesses", "EmptyWorkingSet", "QueryWorkingSet" };
+            string[] names = { "EnumProcesses", "EmptyWorkingSet", "QueryWorkingSet", "QueryWorkingSetEx" };
             var declarations = Regex.Matches(header,
-                @"(?m)^(?:#if PSAPI_VERSION <= 1\r?\n)?(?:_Win32_SetLastError_\r?\n)?(?:#endif\r?\n)?BOOL\r?\nWINAPI\r?\n(?:EnumProcesses|EmptyWorkingSet|QueryWorkingSet)\s*\([^;]*\);")
+                @"(?m)^(?:(?:#(?:if|else|endif)[^\r\n]*|_Win32_(?:SetLastError|SupportedOS_\w+)_)\r?\n)*" +
+                @"BOOL\r?\nWINAPI\r?\n(?:EnumProcesses|EmptyWorkingSet|QueryWorkingSet|QueryWorkingSetEx)\s*\([^;]*\);")
                 .Cast<Match>().Select(match => match.Value).ToArray();
             Assert.AreEqual(names.Length, declarations.Length);
             string wrapper = "#include <windows.h>\n#include \"Psapi.h\"\n" + string.Join("\n", declarations);
@@ -78,6 +79,9 @@ namespace ClangSharpSourceToWinmdTests
                     Assert.AreEqual(version == 1 ? "PSAPI.dll" : "KERNEL32.dll",
                         reader.GetString(reader.GetModuleReference(import.Module).Name));
                     Assert.AreEqual(exported, reader.GetString(import.Name));
+                    Assert.AreEqual(version > 1 ? "windows6.1" :
+                        name == "QueryWorkingSetEx" ? "windows6.0.6000" : "windows5.1.2600",
+                        SupportedOSHeaderTests.Platform(reader, method.GetCustomAttributes().ToArray()), exported);
                     Assert.AreEqual(name == "EmptyWorkingSet" ? 1 : 3,
                         method.GetParameters().Count(parameter => reader.GetParameter(parameter).SequenceNumber != 0));
                 }
