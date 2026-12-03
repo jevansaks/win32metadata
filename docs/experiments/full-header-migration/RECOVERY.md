@@ -1,5 +1,23 @@
 # Working-first recovery and sidecar reduction
 
+## Already-native enum scope bridges
+
+Sixteen emitter rows for 15 DXCore/MLOperator types are redundant: their
+actual SDK declarations are already `enum class`, and the existing reader
+emits `ScopedEnum` from the compiler's `IsScoped` fact. These rows, including
+the duplicate DXCoreHardwareTypeFilterFlags bridge, are removed without
+inventing an annotation or changing a native declaration. They are recorded
+as already-native redundancy, not another 16 header transfers.
+Actual DXCore/MachineLearning consumers still generate all 15 scope facts.
+The existing three-architecture whole-image native/matching-legacy test
+passes; its retired real duplicate input remains an explicit compatibility
+control rather than depending on its continued production presence.
+
+The emitter now has 1,360 rows: 11 type imports, 12 enum additions, 79 flag
+requests and 1,258 member remaps. The other 13 `ScopedEnum` records are not
+silently treated as compiler facts; their native scope/projection intent
+still needs individual review.
+
 ## Composite DirectShow and VDS source owners
 
 Above `24b7f69e84de79482559e2633f2bb37c8277ffff`, another 171 availability

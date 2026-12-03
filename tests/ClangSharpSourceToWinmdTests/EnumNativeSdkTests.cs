@@ -2286,8 +2286,19 @@ typedef const unsigned short* PCWSTR;
                 @"enum class (?<name>DXCore\w+) : uint32_t\s*\{[^}]+\};").Cast<Match>().ToArray();
             Assert.AreEqual(10, declarations.Length);
             string source = "typedef unsigned int uint32_t;\n" + string.Join("\n", declarations.Select(match => match.Value));
-            string sidecar = File.ReadAllText(Path.Combine(LastErrorHeaderTests.RepositoryRoot(),
-                "generation", "WinSDK", "emitter.settings.rsp"));
+            // Preserve the retired production bridge, including its real duplicate, as the legacy control.
+            string sidecar = string.Join("\n", new[]
+            {
+                "DXCoreAdapterPreference=[ScopedEnum]",
+                "DXCoreAdapterProperty=[ScopedEnum]",
+                "DXCoreHardwareTypeFilterFlags=[ScopedEnum]",
+                "DXCoreHardwareTypeFilterFlags=[ScopedEnum]",
+                "DXCoreMemoryType=[ScopedEnum]",
+                "DXCoreNotificationType=[ScopedEnum]",
+                "DXCoreRuntimeFilterFlags=[ScopedEnum]",
+                "DXCoreSegmentGroup=[ScopedEnum]",
+                "DXCoreWorkload=[ScopedEnum]",
+            });
             var remaps = declarations.Select(match => match.Groups["name"].Value).ToDictionary(name => name, name =>
                 string.Concat(Regex.Matches(sidecar, @"(?m)^" + name + @"=(?<value>[^\r\n]+)")
                     .Cast<Match>().Select(match => match.Groups["value"].Value)));
