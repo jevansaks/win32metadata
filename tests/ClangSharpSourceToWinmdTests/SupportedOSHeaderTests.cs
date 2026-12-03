@@ -85,6 +85,37 @@ namespace ClangSharpSourceToWinmdTests
             Assert.IsFalse(File.Exists(fixture.GeneratedSource));
         }
 
+        [TestMethod]
+        public void NativeInlineConstCallbackOverload_RetainsExactLegacyAvailabilityFallback()
+        {
+            string path = Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK",
+                "RecompiledIdlHeaders", "um", "dpa_dsa.h");
+            string owner = File.ReadAllText(path);
+            string callbacks = Regex.Match(owner,
+                @"typedef int \(CALLBACK \*PFNDAENUMCALLBACK\).*?;\s*" +
+                @"typedef int \(CALLBACK \*PFNDAENUMCALLBACKCONST\).*?;").Value;
+            string handle = Regex.Match(owner, @"struct _DSA;\s*typedef struct _DSA \*HDSA;").Value;
+            string declaration = Regex.Match(owner,
+                @"WINCOMMCTRLAPI void\s+WINAPI DSA_DestroyCallback\([^;]+;").Value;
+            string overload = Regex.Match(owner,
+                @"extern ""C\+\+"" __inline void DSA_DestroyCallback\([^{]+\{[^}]+\}").Value;
+            foreach (string part in new[] { callbacks, handle, declaration, overload })
+                Assert.IsFalse(string.IsNullOrEmpty(part), "Missing complete native DSA owner.");
+            string prefix = "#define CALLBACK __stdcall\n#define WINAPI __stdcall\n" +
+                "#define WINCOMMCTRLAPI\n" + callbacks + "\n" + handle + "\n";
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var legacy = fixture.Scrape(prefix + declaration + "\n" + overload, sal: true,
+                extraSettings: "--with-attribute\nDSA_DestroyCallback=SupportedOSPlatform(\"windows6.0.6000\")");
+            Assert.AreEqual(0, legacy.ExitCode, legacy.Output);
+            StringAssert.Contains(File.ReadAllText(fixture.GeneratedSource),
+                "SupportedOSPlatform(\"windows6.0.6000\")");
+            var native = fixture.Scrape(prefix + "_Win32_SupportedOS_WindowsVista_\n" +
+                declaration + "\n" + overload, sal: true);
+            Assert.AreNotEqual(0, native.ExitCode, native.Output);
+            StringAssert.Contains(native.Output, "overload");
+            Assert.IsFalse(File.Exists(fixture.GeneratedSource));
+        }
+
         [DataTestMethod]
         [DataRow(false)]
         [DataRow(true)]

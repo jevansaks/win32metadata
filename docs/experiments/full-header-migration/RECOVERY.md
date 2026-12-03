@@ -4,24 +4,25 @@
 
 The control is published `986ec0555991a9b1ce3a28393e8277bf18d4d3f1`,
 ordinary run [46591395691](https://github.com/jevansaks/win32metadata/actions/runs/46591395691).
-This continuation moves 1,809 existing-vocabulary facts through their actual
+This continuation moves 1,791 existing-vocabulary facts through their actual
 native owners. The [row-level inventory](source-owner-direct-retirements.csv)
-records every retired selector, original row, annotation and owning input.
+records every moved, cleaned-up or retained selector, original row, annotation
+and owning input.
 
 | Input | Control | Header/IDL transfers | Separately counted ineffective cleanup | Residual |
 | --- | ---: | ---: | ---: | ---: |
 | `WithSetLastError.rsp` | 144 | 128 | 10 | 6 |
-| `supportedOS.rsp` | 7,883 | 1,635 | 0 | 6,248 |
+| `supportedOS.rsp` | 7,883 | 1,617 | 0 | 6,266 |
 | `libMappingsManual.rsp` | 358 | 46 | 53 | 259 |
 
-The direct group conserves every pre-existing byte in 145 directly consumed
+The direct group conserves every pre-existing byte in 144 directly consumed
 shipped headers and updates their complete SDK-10.0.28000.2705 post-MIDL
 patches. OleAcc's four LastError and 17 function-availability facts instead
 belong to complete `cpp_quote` prototypes in `OleAcc.idl`; its authoritative
 pre-MIDL patch and actual generated header are updated together. Production
 `/sal /sal_local` regeneration uses all eight import/include IDL dependencies.
 After removing exactly the 21 new annotation lines, every original OleAcc
-header byte is identical. All 145 final direct patches replay byte-exactly
+header byte is identical. All 144 final direct patches replay byte-exactly
 through the production generated-header ownership checks.
 
 The error setter deliberately retains `_Win32_SetLastError_`: the P/Invoke
@@ -51,8 +52,10 @@ strict. Earlier failures and the corrected unquoted-library trial are retained
 as investigation evidence, not product-reader gaps or passing coverage.
 
 Most untouched availability is still ordinary owner work. A follow-up
-inventory identifies 2,595 effective rows in 225 current-SDK IDL owners,
-verified against actual interface GUIDs and the production MIDL-output catalog.
+inventory identifies 2,591 candidate rows in 224 current-SDK IDL owners,
+matching actual interface GUIDs and the production MIDL-output catalog.
+Duplicate-name coverage must still include IRangeException's additional
+WindowsSync identity; four conditional MSXML6 namespace cases remain separate.
 It reuses the already-tested annotated forward-declaration pattern in
 ObjIdlbase.Idl, not a new type carrier. Namespaced WinRT lookalikes are excluded.
 Some absent-selected-SDK functions have existing authoritative AdditionalHeaders
@@ -60,6 +63,23 @@ inputs; those must be distinguished from genuinely restored p2p/AllJoyn
 compatibility surfaces. None of these follow-up rows has transfer credit here.
 All JSON, enum, emitter, namespace, reader, helper, CI and timeout inputs remain
 unchanged in this checkpoint.
+
+Ordinary run [47192459974](https://github.com/jevansaks/win32metadata/actions/runs/47192459974)
+at `7b0fe119` exposed two distinct problems before emission. Three prefixes
+had been mechanically inserted into continued macros in Uxtheme.h/Vfw.h;
+they now precede the complete native declarations, with every original
+macro/declaration byte preserved. Separately, 18 exported names have distinct
+global inline C++ overloads: eight DPA/DSA callbacks, three Direct2D creation
+functions, three PathCch const/nonconst helpers and four PropVariant/Variant
+32-bit conversion helpers. The current availability reader rejects these
+native overload groups even though the helper bodies are not projected.
+Their exact 18 legacy rows remain in supportedOS.rsp,
+are marked `retained-sidecar-reader-overload` in the inventory, and receive
+no migration credit. No reader behavior or assertion is weakened.
+Both d2d1_1 exports are in this retained set; that complete header again
+matches the SDK byte-for-byte, so its now-empty patch is removed.
+The failed run has no candidate WinMD and cannot establish the expected
+six-flag output delta.
 
 The incremental OLD is the actual control `winmd` artifact 15463493202:
 WinMD `8F33A5C6815110D8E781E47DB6C40A4F51948E020CBA114F3269FD034E685977`,

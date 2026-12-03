@@ -12,13 +12,26 @@ RECOVERY.md. A rejected trial is not migrated coverage.
 
 ## Current source-owner batches: classify the residue before proposing readers
 
-The direct-owner checkpoint transfers 128 LastError, 1,635 function-availability
+The direct-owner checkpoint transfers 128 LastError, 1,617 function-availability
 and 46 manual-library rows. It separately removes 10 ineffective LastError and
 53 ineffective library selectors. Exact rows and owners are in
 [source-owner-direct-retirements.csv](source-owner-direct-retirements.csv);
-the remaining inputs are 6 / 6,248 / 259 respectively.
+the remaining inputs are 6 / 6,266 / 259 respectively.
 
-Existing vocabulary handles the selected owners. The remaining six LastError
+Ordinary run 47192459974 found a real availability-reader boundary. The
+native-owner audit identifies 18 affected exports: eight DPA/DSA callback
+functions, three Direct2D creation functions, three PathCch const/nonconst
+helpers and four PropVariant/Variant 32-bit conversion helpers. The reader
+counts their distinct global C++ overloads and rejects explicit availability
+even though the inline helpers are not projected. These 18 exact OS rows
+remain sidecars; mutually exclusive native bodies and namespace lookalikes
+are not included.
+Three separate macro-continuation placement mistakes in Uxtheme.h/Vfw.h
+were malformed migration inputs, not reader limitations; their prefixes
+are moved before the complete prototypes without changing native macros.
+The failed run did not emit a candidate, so it has no output-comparison credit.
+
+Existing vocabulary handles the other selected owners. The remaining six LastError
 rows are AllJoyn compatibility exports, not six demonstrated annotation-reader
 failures. The retained library set includes restored p2p functions, private
 supplemental declarations and generated-header/IDL ownership cases. An existing
@@ -27,8 +40,10 @@ ineffective selector is not equivalent to an unsupported retained contract.
 Generated library scanning is still the default and is not a migration target.
 
 Availability on COM interfaces already has a working, tested native
-forward-declaration path. Matching actual GUIDs finds 2,595 effective rows in
-225 queued current-SDK IDL owners for subsequent source authoring. These are
+forward-declaration path. Matching actual GUIDs finds 2,591 candidate rows in
+224 queued current-SDK IDL owners for subsequent source authoring. An additional
+WindowsSync IRangeException identity still needs complete duplicate-name
+coverage, and four conditional MSXML6 namespace cases remain separate. These are
 ordinary migration work, not a proposed carrier or broad reader gap. A minimal
 record probe that emitted no availability in either its legacy or native form
 was an invalid baseline, not evidence against that proven COM mechanism.

@@ -363,9 +363,9 @@ OpenThemeData(
 #define OTD_FORCE_RECT_SIZING   0x00000001          // make all parts size to rect
 #define OTD_NONCLIENT           0x00000002          // set if hTheme to be used for nonclient area
 #define OTD_VALIDBITS           (OTD_FORCE_RECT_SIZING | \
-                                 _Win32_SupportedOS_15063_
                                  OTD_NONCLIENT)
 
+_Win32_SupportedOS_15063_
 THEMEAPI_(HTHEME)
 OpenThemeDataForDpi(
     _In_opt_ HWND hwnd,
@@ -1656,11 +1656,11 @@ typedef struct _WTA_OPTIONS
 #define WTNCA_NOSYSMENU           0x00000004    // don't expose the system menu icon functionality
 #define WTNCA_NOMIRRORHELP        0x00000008    // don't mirror the question mark, even in RTL layout
 #define WTNCA_VALIDBITS           (WTNCA_NODRAWCAPTION | \
-                                   _Win32_SupportedOS_WindowsVista_
                                    WTNCA_NODRAWICON | \
                                    WTNCA_NOSYSMENU | \
                                    WTNCA_NOMIRRORHELP)
 
+_Win32_SupportedOS_WindowsVista_
 THEMEAPI
 SetWindowThemeAttribute(
     _In_ HWND hwnd,

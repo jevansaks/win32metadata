@@ -158,9 +158,7 @@ _Win32_SupportedOS_WindowsXP_
 PSSTDAPI             PropVariantToInt16(_In_ REFPROPVARIANT propvarIn, _Out_ SHORT *piRet);
 _Win32_SupportedOS_WindowsXP_
 PSSTDAPI             PropVariantToUInt16(_In_ REFPROPVARIANT propvarIn, _Out_ USHORT *puiRet);
-_Win32_SupportedOS_WindowsXP_
 PSSTDAPI             PropVariantToInt32(_In_ REFPROPVARIANT propvarIn, _Out_ LONG *plRet);
-_Win32_SupportedOS_WindowsXP_
 PSSTDAPI             PropVariantToUInt32(_In_ REFPROPVARIANT propvarIn, _Out_ ULONG *pulRet);
 _Win32_SupportedOS_WindowsXP_
 PSSTDAPI             PropVariantToInt64(_In_ REFPROPVARIANT propvarIn, _Out_ LONGLONG *pllRet);
@@ -446,9 +444,7 @@ _Win32_SupportedOS_WindowsXP_
 PSSTDAPI              VariantToInt16(_In_ REFVARIANT varIn, _Out_ SHORT *piRet);
 _Win32_SupportedOS_WindowsXP_
 PSSTDAPI              VariantToUInt16(_In_ REFVARIANT varIn, _Out_ USHORT *puiRet);
-_Win32_SupportedOS_WindowsXP_
 PSSTDAPI              VariantToInt32(_In_ REFVARIANT varIn, _Out_ LONG *plRet);
-_Win32_SupportedOS_WindowsXP_
 PSSTDAPI              VariantToUInt32(_In_ REFVARIANT varIn, _Out_ ULONG *pulRet);
 _Win32_SupportedOS_WindowsXP_
 PSSTDAPI              VariantToInt64(_In_ REFVARIANT varIn, _Out_ LONGLONG *pllRet);

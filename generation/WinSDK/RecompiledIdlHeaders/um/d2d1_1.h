@@ -2445,7 +2445,6 @@ extern "C"
 {
 #endif
 
-    _Win32_SupportedOS_Windows8_
     HRESULT WINAPI 
     D2D1CreateDevice(
         _In_ IDXGIDevice *dxgiDevice,
@@ -2453,7 +2452,6 @@ extern "C"
         _Outptr_ ID2D1Device **d2dDevice
         ); 
         
-    _Win32_SupportedOS_Windows8_
     HRESULT WINAPI 
     D2D1CreateDeviceContext(
         _In_ IDXGISurface *dxgiSurface,

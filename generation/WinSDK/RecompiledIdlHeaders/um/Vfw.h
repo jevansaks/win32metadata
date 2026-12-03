@@ -1170,9 +1170,9 @@ helper routines for DrawDib and MCIAVI...
     ICLocate(fccType, fccHandler, lpbiIn, lpbiOut, ICMODE_DECOMPRESS)
 
 #define ICDrawOpen(fccType, fccHandler, lpbiIn) \
-    _Win32_SupportedOS_Windows2000_
     ICLocate(fccType, fccHandler, lpbiIn, NULL, ICMODE_DRAW)
 
+_Win32_SupportedOS_Windows2000_
 HIC
 VFWAPI
 ICLocate(

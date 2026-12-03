@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Vfw.h b/generation/WinSDK/RecompiledIdlHeaders/um/Vfw.h
-index bdfa6417..078cabc6 100644
+index bdfa6417..25eb70eb 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/Vfw.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/Vfw.h
 @@ -1,3 +1,4 @@
@@ -104,14 +104,14 @@ index bdfa6417..078cabc6 100644
  
  DWORD
  VFWAPIV
-@@ -1157,6 +1170,7 @@ helper routines for DrawDib and MCIAVI...
-     ICLocate(fccType, fccHandler, lpbiIn, lpbiOut, ICMODE_DECOMPRESS)
- 
+@@ -1159,6 +1172,7 @@ helper routines for DrawDib and MCIAVI...
  #define ICDrawOpen(fccType, fccHandler, lpbiIn) \
-+    _Win32_SupportedOS_Windows2000_
      ICLocate(fccType, fccHandler, lpbiIn, NULL, ICMODE_DRAW)
  
++_Win32_SupportedOS_Windows2000_
  HIC
+ VFWAPI
+ ICLocate(
 @@ -1168,6 +1182,7 @@ ICLocate(
      _In_opt_ LPBITMAPINFOHEADER lpbiOut,
      _In_     WORD wFlags
