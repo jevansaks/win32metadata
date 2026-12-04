@@ -1,3 +1,26 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ ID2D1Bitmap1;
+struct _Win32_SupportedOS_Windows8_ ID2D1BitmapBrush1;
+struct _Win32_SupportedOS_Windows8_ ID2D1ColorContext;
+struct _Win32_SupportedOS_Windows8_ ID2D1CommandList;
+struct _Win32_SupportedOS_Windows8_ ID2D1CommandSink;
+struct _Win32_SupportedOS_Windows8_ ID2D1Device;
+struct _Win32_SupportedOS_Windows8_ ID2D1DeviceContext;
+struct _Win32_SupportedOS_Windows8_ ID2D1DrawingStateBlock1;
+struct _Win32_SupportedOS_Windows8_ ID2D1Effect;
+struct _Win32_SupportedOS_Windows8_ ID2D1Factory1;
+struct _Win32_SupportedOS_Windows8_ ID2D1GdiMetafile;
+struct _Win32_SupportedOS_Windows8_ ID2D1GdiMetafileSink;
+struct _Win32_SupportedOS_Windows8_ ID2D1GradientStopCollection1;
+struct _Win32_SupportedOS_Windows8_ ID2D1ImageBrush;
+struct _Win32_SupportedOS_Windows8_ ID2D1Multithread;
+struct _Win32_SupportedOS_Windows8_ ID2D1PathGeometry1;
+struct _Win32_SupportedOS_Windows8_ ID2D1PrintControl;
+struct _Win32_SupportedOS_Windows8_ ID2D1Properties;
+struct _Win32_SupportedOS_Windows8_ ID2D1StrokeStyle1;
+#endif
+
 //---------------------------------------------------------------------------
 // Copyright (c) Microsoft Corporation.  All rights reserved.
 //

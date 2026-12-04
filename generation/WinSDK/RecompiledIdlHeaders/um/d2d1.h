@@ -1,4 +1,37 @@
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ ID2D1Bitmap;
+struct _Win32_SupportedOS_Windows7_ ID2D1BitmapBrush;
+struct _Win32_SupportedOS_Windows7_ ID2D1BitmapRenderTarget;
+struct _Win32_SupportedOS_Windows7_ ID2D1Brush;
+struct _Win32_SupportedOS_Windows7_ ID2D1DCRenderTarget;
+struct _Win32_SupportedOS_Windows7_ ID2D1DrawingStateBlock;
+struct _Win32_SupportedOS_Windows7_ ID2D1EllipseGeometry;
+struct _Win32_SupportedOS_Windows7_ ID2D1Factory;
+struct _Win32_SupportedOS_Windows7_ ID2D1GdiInteropRenderTarget;
+struct _Win32_SupportedOS_Windows7_ ID2D1Geometry;
+struct _Win32_SupportedOS_Windows7_ ID2D1GeometryGroup;
+struct _Win32_SupportedOS_Windows7_ ID2D1GeometrySink;
+struct _Win32_SupportedOS_Windows7_ ID2D1GradientStopCollection;
+struct _Win32_SupportedOS_Windows7_ ID2D1HwndRenderTarget;
+struct _Win32_SupportedOS_Windows8_ ID2D1Image;
+struct _Win32_SupportedOS_Windows7_ ID2D1Layer;
+struct _Win32_SupportedOS_Windows7_ ID2D1LinearGradientBrush;
+struct _Win32_SupportedOS_Windows7_ ID2D1Mesh;
+struct _Win32_SupportedOS_Windows7_ ID2D1PathGeometry;
+struct _Win32_SupportedOS_Windows7_ ID2D1RadialGradientBrush;
+struct _Win32_SupportedOS_Windows7_ ID2D1RectangleGeometry;
+struct _Win32_SupportedOS_Windows7_ ID2D1RenderTarget;
+struct _Win32_SupportedOS_Windows7_ ID2D1Resource;
+struct _Win32_SupportedOS_Windows7_ ID2D1RoundedRectangleGeometry;
+struct _Win32_SupportedOS_Windows7_ ID2D1SimplifiedGeometrySink;
+struct _Win32_SupportedOS_Windows7_ ID2D1SolidColorBrush;
+struct _Win32_SupportedOS_Windows7_ ID2D1StrokeStyle;
+struct _Win32_SupportedOS_Windows7_ ID2D1TessellationSink;
+struct _Win32_SupportedOS_Windows7_ ID2D1TransformedGeometry;
+#endif
+
+#include <win32metadata_annotations.h>
 //---------------------------------------------------------------------------
 // Copyright (c) Microsoft Corporation.  All rights reserved.
 //

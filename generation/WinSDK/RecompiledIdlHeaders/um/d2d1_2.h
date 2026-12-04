@@ -1,3 +1,12 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows81_ ID2D1CommandSink1;
+struct _Win32_SupportedOS_Windows81_ ID2D1Device1;
+struct _Win32_SupportedOS_Windows81_ ID2D1DeviceContext1;
+struct _Win32_SupportedOS_Windows81_ ID2D1Factory2;
+struct _Win32_SupportedOS_Windows81_ ID2D1GeometryRealization;
+#endif
+
 //---------------------------------------------------------------------------
 // Copyright (c) Microsoft Corporation.  All rights reserved.
 //

@@ -235,18 +235,23 @@ IUnknown {
             CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
         }
 
-        [TestMethod]
-        public void AnnotatedForwardDeclaration_ReachesFinalInterface()
+        [DataTestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void AnnotatedForwardDeclaration_ReachesFinalInterface(bool repeatInclude)
         {
             using var fixture = new LastErrorHeaderTests.Fixture();
             var result = fixture.Scrape(@"
 struct _Win32_SupportedOS_Windows2000_ IMalloc;
+#ifndef FIXTURE_INTERFACES_DEFINED
+#define FIXTURE_INTERFACES_DEFINED
 struct __declspec(uuid(""00000000-0000-0000-C000-000000000046"")) IUnknown {
     virtual int __stdcall Query(void) = 0;
 };
 struct __declspec(uuid(""00000002-0000-0000-C000-000000000046"")) IMalloc : public IUnknown {
     virtual int __stdcall Method(void) = 0;
-};", sal: true, extraSettings: "--config\ngenerate-native-inheritance-attribute");
+};
+#endif", sal: true, repeatInclude: repeatInclude, extraSettings: "--config\ngenerate-native-inheritance-attribute");
             Assert.AreEqual(0, result.ExitCode, result.Output);
             using var pe = new PEReader(File.OpenRead(fixture.Emit()));
             var reader = pe.GetMetadataReader();

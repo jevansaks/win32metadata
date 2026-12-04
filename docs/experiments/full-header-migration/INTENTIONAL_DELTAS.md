@@ -4,6 +4,38 @@ This journal records source-backed semantic corrections separately from
 annotation transfers. Entries do not claim hosted qualification until the
 published head's ordinary CI and actual output have been accepted.
 
+## Seven source-correct aliases in actual 3f45
+
+The actual `3f45d266` image exposes seven additional public Int32 constants:
+
+| Constant | Original expression | Value | Owning input |
+| --- | --- | ---: | --- |
+| `ASN_RFC1157_GETREQUEST` | `SNMP_PDU_GET` | 160 | Selected SDK `um\snmp.h` |
+| `ASN_RFC1157_GETNEXTREQUEST` | `SNMP_PDU_GETNEXT` | 161 | Selected SDK `um\snmp.h` |
+| `ASN_RFC1157_GETRESPONSE` | `SNMP_PDU_RESPONSE` | 162 | Selected SDK `um\snmp.h` |
+| `ASN_RFC1157_SETREQUEST` | `SNMP_PDU_SET` | 163 | Selected SDK `um\snmp.h` |
+| `SNMP_EXTENSION_GET_BULK` | `SNMP_PDU_GETBULK` | 165 | Selected SDK `um\snmp.h` |
+| `NCRYPT_RNG_OPERATION` | `BCRYPT_RNG_OPERATION` | 32 | Selected SDK `um\ncrypt.h`, backed by `shared\bcrypt.h` |
+| `CARD_BLOCK_PADDING` | `BCRYPT_BLOCK_PADDING` | 1 | Existing `AdditionalHeaders\cpdk\cardmod.h`, backed by selected SDK `shared\bcrypt.h` |
+
+All seven names and expressions are pre-existing public native macros.
+Native MSVC compilation against the selected SDK and the actual supplemental
+card header proves every exact value and `int` expression type; the actual
+published image emits the corresponding Int32 fields.
+The six SDK aliases are source-correct SDK coverage additions.
+CARD_BLOCK_PADDING is explicitly **not** a selected-SDK-header fact:
+neither selected `um\cardmod.h` nor `um\cpdk\cardmod.h` exists. Its already
+consumed supplemental source and copied `um\cpdk\cardmod.h` are byte-identical
+and unchanged between b475 and 3f45. No new compatibility header, selection
+or SDK resurrection is introduced. Its newly visible constant is accounted
+as a source-correct addition from that existing supplemental surface.
+None of these seven additions is suppressed merely to preserve old omissions.
+
+Actual run `47256611340` retains all 342 incremental b475-to-77348 comparison
+records, plus 21: fourteen expected declaration-use/association records and
+these seven globals. This remains emitted but CI-unqualified: the unchanged
+40-minute SDK-patch job timed out, so the migration aggregate failed closed.
+
 ## GDI mapping-mode boundary aliases
 
 The native `HDC_MAP_MODE` transfer exposes three original public `wingdi.h`

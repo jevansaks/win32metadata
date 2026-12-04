@@ -419,7 +419,7 @@ three native groups, 33 SDK members and six use sites; seventeen focused
 mechanism cases pass. The three newly exposed source-correct globals are
 separately journaled in [intentional deltas](INTENTIONAL_DELTAS.md), pending
 the actual ordinary image. Including the twelve original-IDL exports below,
-the continuation has 630 whole native-input transfers, plus the separate
+that checkpoint has 630 whole native-input transfers, plus the separate
 mixed font transfer; redundancy and ineffective-input counts are unchanged.
 
 ### Actual emitted 77348 checkpoint
@@ -591,7 +591,7 @@ generic rows preserves all effective native versions and imported libraries
 in the actual Audio, Multimedia and Rpc consumers (200 binding occurrences).
 These are already-native redundancies, not newly authored facts.
 
-The current three RSP residues are **6 LastError / 1,370 availability /
+The current three RSP residues are **6 LastError / 1,166 availability /
 175 manual libraries**. This cleanup is separate from the 171 composite-IDL
 transfers and 16 already-native enum-scope redundancies below.
 
@@ -611,7 +611,7 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 | Namespace and external type identity | 2,259 namespace assignments; the 11 emitter type imports above | Projector/assembly ownership, including external WinRT contract identities. Do not invent C++ namespaces or native declarations to encode them. |
 | Generated library scan and documentation | 26,376 scanned module rows; 90,502 documentation mappings | Scanner output remains the default, not a header migration target. Documentation routing is outside functional WinMD equivalence. |
 
-Within the 1,370 availability rows, the 18 demonstrated exported-name/C++
+Within the 1,166 availability rows, the 18 demonstrated exported-name/C++
 overload cases, partial IRangeException/IResourceManager identities, missing
 upstream generator sources and four conditional MSXML6 namespace cases
 remain separate review categories. Missing IDL or a generated banner alone
@@ -622,6 +622,64 @@ rows remain 145 p2p, 27 CLR and three OPMXbox compatibility cases. The six
 LastError entries are the explicit AllJoyn compatibility hold.
 Unfinished supported authoring remains, so this is not a claim that the
 remaining totals are the final minimal non-header set.
+
+## Direct shipped generated-header owners
+
+The complete copied-input production MIDL queue contains 407 actual outputs.
+None of `azroles.h`, `CertAdm.h`, `certenroll.h`, `d2d1.h`, `d2d1_1.h`,
+`d2d1_2.h`, `d2d1_3.h` or `d2d1effectauthor.h` is one of them.
+These are genuinely selected-SDK shipped headers consumed directly by
+Authorization/Authorization.UI, Certificates and Direct2D, not restored
+compatibility copies or AdditionalHeaders. Applying the existing
+[ingestion rule](../../sdk_patches.md#patch-format-and-validation), their
+generated banners do not forbid direct SDK-ingestion patches.
+Missing upstream generator sources remain porting-provenance notes:
+no absent OS XML/IDL generator is claimed to have been edited.
+
+This group retires 204 exact availability rows: 34 Azroles, seven CertAdm,
+86 CertEnroll and 77 D2D. Every prior effective version and qualified
+interface GUID is covered. Guarded C++ annotated forward declarations
+retain every prior native-header byte; all eight complete pinned patches
+replay byte-exactly under the actual production queue. The existing
+post-MIDL wildcard already selects them; the project recipe is unchanged.
+Actual configured consumer modes produce 204 exact native GUID/version
+bindings. Matching repeated preprocessing carriers remain one final fact;
+the existing forward-declaration fixture now covers repeated inclusion
+outside the native interface guard. All 134 availability mechanism cases
+pass. No new vocabulary or production tooling is introduced.
+
+The continuation now contains 834 whole native-input transfers, 74 native
+redundancies and 1,534 ineffective-input retirements, plus the mixed font
+transfer. Availability has 1,166 rows. The refreshed original 713
+generated-owner cohort consists of the 127 Azroles/certificate facts just
+moved and 586 further admissible direct-header facts still requiring
+authoring and actual-consumer qualification. Across the complete retained
+typed-owner matrix, 601 rows in 54 owners are admissible, eight require
+actual queued/composite-IDL identity review, and 26 lack complete native
+identity/owner evidence. These are unfinished work and distinct evidence
+categories, not 635 proven reader limitations.
+
+## Actual emitted 3f45 checkpoint
+
+Run `47256611340` emitted WinMD artifact `15810782090`, SHA256
+`5E30743B40807DA4881B53991EC1C1B39C2FB68F01E863DF9877E866C24E818D`.
+The complete hosted API SHA256 is
+`A9558CFF26FF19109B0A97FE96199FD755AC48DEE345495A38C8AC7A5A11B486`;
+its Actions comparison revision is
+`3f4f15044138c3f320114a7fe9ca01007f879ba1`, source head
+`3f45d2663ff7a6d5896caa449d6bf03164a2b881`.
+The unmasked actual b475 comparison has 363 records: every previous
+342 is retained with multiplicity, plus fourteen expected use/association
+records and seven source-correct public aliases journaled separately.
+CARD_BLOCK_PADDING belongs to the unchanged supplemental card header,
+not the selected SDK.
+
+Tooling/workflow tests, all architecture scrapes, build/test/package and API
+comparison succeeded. The SDK-patch check annotation explicitly reports
+`The job has exceeded the maximum execution time of 40m0s`; its job log
+and final SDK TRX are unavailable. The migration aggregate correctly failed
+closed. No head supersession, code failure, passing aggregate or unexplained
+SDK-test result is inferred. No retry, timeout increase or CI change was made.
 
 ## Remaining original-IDL export availability
 
@@ -642,7 +700,7 @@ error-capture settings after the corresponding RSP rows are removed.
 The scanner-selected modules remain the default; no library rows or tooling
 are changed. Whole ordinary-image comparison is still pending.
 
-With the subsequent HDC source review above, the continuation now has
+With the subsequent HDC source review above, that checkpoint contained
 630 whole native-input transfers, 74 already-native
 redundancies and 1,534 ineffective-input retirements, plus the separately
 counted mixed font-clip transfer. The three RSP residues are
