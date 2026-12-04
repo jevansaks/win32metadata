@@ -1116,5 +1116,10 @@ cpp_quote("//;end_internal")
 
 };  // SHDocVw library
 
+cpp_quote("_Win32_AnnotateParameter_(IShellWindows::FindWindowSW, swClass, _Win32_AssociatedEnum_(ShellWindowTypeConstants));")
+cpp_quote("_Win32_AnnotateParameter_(IShellWindows::Register, swClass, _Win32_AssociatedEnum_(ShellWindowTypeConstants));")
+cpp_quote("_Win32_AnnotateParameter_(IShellWindows::RegisterPending, swClass, _Win32_AssociatedEnum_(ShellWindowTypeConstants));")
+cpp_quote("_Win32_AnnotateParameter_(IShellWindows::FindWindowSW, swfwOptions, _Win32_AssociatedEnum_(ShellWindowFindWindowOptions));")
+
 cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */")
 #pragma endregion

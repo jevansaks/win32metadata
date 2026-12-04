@@ -29,6 +29,26 @@ the earlier signedness review cases. The final `PDU_type` pointer extension
 is subsequent to published `3f45d266`; that checkpoint has only the first
 two corrections.
 
+## Native COM and ASF unsigned output-pointer associations
+
+Two further exact native uses remove signed-enum pointer substitutions:
+
+| Existing group | Exact native use | Previous declaration storage | Native declaration storage and annotation |
+| --- | --- | --- | --- |
+| `OLEMISC` | `IOleObject::GetMiscStatus::pdwStatus` | Int32 enum pointer | `DWORD *`: UInt32 pointer with `AssociatedEnum("OLEMISC")` |
+| `ASF_STATUSFLAGS` | `IMFASFSplitter::GetNextSample::pdwStatusFlags` | Int32 enum pointer | `DWORD *`: UInt32 pointer with `AssociatedEnum("ASF_STATUSFLAGS")` |
+
+Original `OleIdl.Idl` and `Wmcontainer.idl` supply the exact native
+declarations. The latter explicitly documents the ASF_STATUSFLAGS
+association. Both existing enum definitions retain their actual b475
+Int32 representation, complete members and values; only the use-site
+storage changes signedness, preserving width and pointer depth.
+Exact original-IDL/SDK patch replay, whole-header native-byte conservation
+and actual common Ole/all-three-architecture ASF scraper readback pass.
+These are separate from the three WinSNMP corrections and the earlier
+nine signedness review cases. Final ordinary-image confirmation remains
+pending; no full-image parity is claimed.
+
 ## 2026-11-27: WSAGetLastError must retrieve the existing error
 
 **Delta:** remove `SetLastError=true` from `WS2_32.dll!WSAGetLastError`.

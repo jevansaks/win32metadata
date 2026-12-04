@@ -1075,5 +1075,10 @@ library COMAdmin
     } COMAdminErrorCodes;
 }
 
+cpp_quote("_Win32_AnnotateParameter_(ICOMAdminCatalog::InstallApplication, lOptions, _Win32_AssociatedEnum_(COMAdminApplicationInstallOptions));")
+cpp_quote("_Win32_AnnotateParameter_(ICOMAdminCatalog::ExportApplication, lOptions, _Win32_AssociatedEnum_(COMAdminApplicationExportOptions));")
+cpp_quote("_Win32_AnnotateParameter_(ICOMAdminCatalog2::InstallPartition, lOptions, _Win32_AssociatedEnum_(COMAdminApplicationInstallOptions));")
+cpp_quote("_Win32_AnnotateParameter_(ICOMAdminCatalog2::ExportPartition, lOptions, _Win32_AssociatedEnum_(COMAdminApplicationExportOptions));")
+
 cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */")
 #pragma endregion

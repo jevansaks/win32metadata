@@ -527,6 +527,7 @@ interface IOleObject : IUnknown
     );
 }
 _Win32_AnnotateParameter_(IOleObject::Close, dwSaveOption, _Win32_AssociatedEnum_(OLECLOSE))
+cpp_quote("_Win32_AnnotateParameter_(IOleObject::GetMiscStatus, pdwStatus, _Win32_AssociatedEnum_(OLEMISC));")
 _Win32_AnnotateParameter_(IOleObject::SetMoniker, dwWhichMoniker, _Win32_AssociatedEnum_(OLEWHICHMK))
 _Win32_AnnotateParameter_(IOleObject::GetMoniker, dwAssign, _Win32_AssociatedEnum_(OLEGETMONIKER))
 _Win32_AnnotateParameter_(IOleObject::GetMoniker, dwWhichMoniker, _Win32_AssociatedEnum_(OLEWHICHMK))

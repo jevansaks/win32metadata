@@ -750,6 +750,9 @@ typedef struct tagCUSTDATA {
 
 }
 
+cpp_quote("_Win32_AnnotateField_(VARDESC::wVarFlags, _Win32_AssociatedEnum_(VARFLAGS));")
+cpp_quote("_Win32_AnnotateField_(FUNCDESC::wFuncFlags, _Win32_AssociatedEnum_(FUNCFLAGS));")
+
 cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */")
 #pragma endregion
 

@@ -978,6 +978,8 @@ extern RPC_IF_HANDLE IOleAutomationTypes_v1_0_s_ifspec;
 /* interface __MIDL_itf_oaidl_0000_0001 */
 /* [local] */ 
 
+_Win32_AnnotateField_(VARDESC::wVarFlags, _Win32_AssociatedEnum_(VARFLAGS));
+_Win32_AnnotateField_(FUNCDESC::wFuncFlags, _Win32_AssociatedEnum_(FUNCFLAGS));
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */
 #pragma endregion
 #pragma region Desktop Family or OneCore Family

@@ -327,6 +327,81 @@ exclusions and the four JSON use substitutions. Those controls are retained
 together; no transparent-record unwrapping rule, modified native enum width
 or unsupported-reader claim is invented.
 
+### Remaining existing SDK enum uses
+
+Ten further whole JSON records now move twelve precise uses to original
+`ComAdmin.Idl`, `ExDisp.Idl`, `oaidl.Idl`, `OleIdl.Idl` and
+`Wmcontainer.idl`. Four COMAdmin option parameters and four ShellWindows
+class/option parameters retain native Int32 storage. `FUNCDESC.wFuncFlags`
+and `VARDESC.wVarFlags` retain native UInt16 storage and their existing enum
+representation overrides. `IOleObject.GetMiscStatus.pdwStatus` and
+`IMFASFSplitter.GetNextSample.pdwStatusFlags` retain native DWORD pointers:
+their former signed-enum pointer substitutions become UInt32 pointers with
+associations. Those two source-backed signedness corrections, with unchanged
+enum definitions, are separately recorded in the correction journal.
+
+All five complete original-IDL patches replay against the pinned SDK.
+Real MIDL with 27 converted import/include dependencies conserves every
+complete header byte after removing only the twelve exact carriers and
+normalizing CRLF. Four actual production scrape commands and strict readback
+qualify 22 binding occurrences, plus the two genuinely inherited COMAdmin
+InstallApplication/ExportApplication bindings. Inherited copies are not
+extra authored inputs. Final ordinary-image comparison remains pending.
+The continuation now has 615 native transfers, 74 already-native
+redundancies and 1,534 ineffective macro/helper retirements. JSON retains
+272 records, 1,893 members and 727 uses.
+
+The initial wider trial did not qualify 23 uses. Its regex-shaped partition
+filter selected no partitions despite successful command exits; exact
+semicolon-separated partition names and strict output readback exposed that
+validation mistake. The real selection then rejected a
+`FILE_FLAGS_AND_ATTRIBUTES` association because its producer still exists
+only in manual C#, not as a native enum/group in the translation unit.
+The eleven dependent tentative uses of that group, `PROCESS_CREATION_FLAGS`,
+`REG_VALUE_TYPE`, `R2_MODE` and `STGM` were withdrawn; all six original
+dependent JSON records remain intact. No partial retirement or supported
+header transport is claimed for them.
+
+These are not five newly discovered unsupported annotations. R2_MODE
+producer authoring is unfinished. The historical FILE/registry/process
+dependent-constant integration trials and STGM documentation-import repro
+below remain the more specific evidence for those complete closures.
+Five cross-namespace legacy substitutions within the retained FILE/registry/
+STGM records also need projection-contract qualification, not an invented
+C++ namespace or presumed reader failure. The four Cloud Files wrapper
+records remain the separate native-record boundary described above.
+
+### Actual emitted 77348 checkpoint
+
+Ordinary run `47249379569`, source head
+`77348d635b906963a5cbaee1991153e564dedf68`, produced WinMD artifact
+`15805099978` from Actions merge
+`187aae15593d8999c6aa7e81d67e3c49a1fe0c28`. Its image SHA256 is
+`F33A06B43FB747DE87D61AE7F958D61FE37BE6346AF7E497AE53EE5990AF4B81`;
+the unchanged-tool complete API dump SHA256 is
+`540878AC1858AE2166BE8E126964BE145B5B442290C265B57A67C0C4B80534D9`.
+Build/test/package succeeded, but SDK/tooling cancellations made the ordinary
+run unqualified and the migration aggregate fail closed.
+
+The existing unmasked actual b475-to-77348 comparison has 342 records:
+290 Optional additions, 23 other native SAL direction/count changes,
+27 K32 version/error-capture corrections, and two availability restorations
+(DMLCreateDevice and SHGetKnownFolderIDList). It reports no type/member
+changes. Complete API dumps and the hosted patch retain attribute-ordering
+differences; the metadata comparison is not whole-image byte identity.
+
+Seven Search Optional additions map exactly to the fourteen previously
+reviewed native-unique transport lines, two C++/C-vtable copies per actual
+parameter. Original selected-SDK `SearchCrawlScopeManager.idl` lines 173/247
+declare both Next.pceltFetched parameters `[in, out, unique]`.
+`SearchQuery.idl` lines 138/148/160/170 declare the content-properties,
+select-columns, where-restrictions and sorting property setters
+`[in, string, unique]`; line 194 declares WriteProperties.pftGatherModifiedTime
+`[in, unique]`. These are existing native nullable caller-storage contracts,
+not new custom Optional annotations, returned-pointee optionality or
+direction changes. The coordinator retains cumulative parent-to-candidate
+accounting; this is the incremental actual-image evidence only.
+
 ## Native virtual-disk flag enums
 
 Nineteen `--enumMakeFlags` rows now live on their actual `virtdisk.h` enum
@@ -477,7 +552,7 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 | Input | Current retained inventory | Classification and concrete boundary |
 | --- | --- | --- |
 | `autoTypes.json` | 436 records; 424 `NativeTypedef`, 147 `CloseApi`, 223 invalid-value lists, 10 `AlsoUsableFor` properties | Mixed explicit nominal-projection/namespace choices and contextual lifetime semantics. Native storage/alias discovery already exists in `NativeTypedefs`; copying type-wide cleanup to borrowed and owned producers would be wrong. HMODULE from LoadLibrary and GetModuleHandle cannot share an inferred ownership claim. AlsoUsableFor requires compiler-resolved canonical-compatible aliases; matching width alone does not qualify every strict handle conversion. |
-| `enums.json` | 282 records: 262 named groups, 20 existing-enum use extensions; 1,893 explicit member records, 739 use records, 71 auto-population rules | Substantial ordinary owner authoring remains with existing enum/association vocabulary. Native member provenance, complete names, owner/include closure and legacy type-substitution versus native storage must be checked per group. These are not 282 unsupported annotations. Explicit legacy aliases such as THREAD_CREATE_RUN_IMMEDIATELY must not be invented as SDK constants. |
+| `enums.json` | 272 records: 262 named groups, ten existing-enum use extensions; 1,893 explicit member records, 727 use records, 71 auto-population rules | Substantial ordinary owner authoring remains with existing enum/association vocabulary. Native member provenance, complete names, owner/include closure and legacy type-substitution versus native storage must be checked per group. The extensions comprise six records backed by five still-manual enum producers and four Cloud Files record-wrapper projections; these are not 272 unsupported annotations. Explicit legacy aliases such as THREAD_CREATE_RUN_IMMEDIATELY must not be invented as SDK constants. |
 | `functionPointerFixups.json` | Four alias pairs; two request pointer-level reduction | Current task generates four remaps/exclusions plus the two reductions. PTHREAD_START_ROUTINE/LPTHREAD_START_ROUTINE and the other exact pairs require whole alias/partition/public-name proof before retirement; generic callback SAL recovery alone is not that proof. No new callback annotation is needed. |
 | `emitter.settings.rsp` | 1,305 rows: 11 type imports, 12 enum additions, 24 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
 | `scraper.settings.rsp` | 542 remaps, 52 type overrides, 114 exclusions, nine auto-remap exclusions, plus two configuration options | Mixed native relationships and explicit compatibility policy. Native tag discovery is per translation unit; a partial-partition match is insufficient to delete global cross-partition routing. ABI namespace flattening, DWORD_PTR/UIntPtr projection and explicit exclusions are different from a missing native typedef. Its last explicit module override moved to the real avrfsdk owner above. |

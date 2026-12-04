@@ -1774,6 +1774,7 @@ EXTERN_C const IID IID_IOleObject;
 /* [local] */ 
 
 _WIN32META_ANNOTATE_PARAMETER_(IOleObject::Close, dwSaveOption, _Win32_AssociatedEnum_(OLECLOSE));
+_Win32_AnnotateParameter_(IOleObject::GetMiscStatus, pdwStatus, _Win32_AssociatedEnum_(OLEMISC));
 _WIN32META_ANNOTATE_PARAMETER_(IOleObject::SetMoniker, dwWhichMoniker, _Win32_AssociatedEnum_(OLEWHICHMK));
 _WIN32META_ANNOTATE_PARAMETER_(IOleObject::GetMoniker, dwAssign, _Win32_AssociatedEnum_(OLEGETMONIKER));
 _WIN32META_ANNOTATE_PARAMETER_(IOleObject::GetMoniker, dwWhichMoniker, _Win32_AssociatedEnum_(OLEWHICHMK));

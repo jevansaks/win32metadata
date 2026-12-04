@@ -2358,6 +2358,7 @@ EXTERN_C const IID IID_IMFASFSplitter;
 /* interface __MIDL_itf_wmcontainer_0000_0007 */
 /* [local] */ 
 
+_Win32_AnnotateParameter_(IMFASFSplitter::GetNextSample, pdwStatusFlags, _Win32_AssociatedEnum_(ASF_STATUSFLAGS));
 _Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateASFSplitter( 
         /* out */     IMFASFSplitter        **ppISplitter);

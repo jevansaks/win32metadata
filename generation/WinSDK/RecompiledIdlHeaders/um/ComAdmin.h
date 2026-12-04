@@ -2741,6 +2741,10 @@ COMAdminCatalogCollection;
 /* interface __MIDL_itf_comadmin_0000_0005 */
 /* [local] */ 
 
+_Win32_AnnotateParameter_(ICOMAdminCatalog::InstallApplication, lOptions, _Win32_AssociatedEnum_(COMAdminApplicationInstallOptions));
+_Win32_AnnotateParameter_(ICOMAdminCatalog::ExportApplication, lOptions, _Win32_AssociatedEnum_(COMAdminApplicationExportOptions));
+_Win32_AnnotateParameter_(ICOMAdminCatalog2::InstallPartition, lOptions, _Win32_AssociatedEnum_(COMAdminApplicationInstallOptions));
+_Win32_AnnotateParameter_(ICOMAdminCatalog2::ExportPartition, lOptions, _Win32_AssociatedEnum_(COMAdminApplicationExportOptions));
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
 

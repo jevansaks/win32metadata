@@ -534,6 +534,8 @@ interface IMFASFSplitter : IUnknown
 
 };
 
+cpp_quote("_Win32_AnnotateParameter_(IMFASFSplitter::GetNextSample, pdwStatusFlags, _Win32_AssociatedEnum_(ASF_STATUSFLAGS));")
+
 cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("STDAPI MFCreateASFSplitter( ")
 cpp_quote("        /* out */     IMFASFSplitter        **ppISplitter);")

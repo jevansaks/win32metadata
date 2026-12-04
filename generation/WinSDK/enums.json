@@ -2623,17 +2623,6 @@
     ]
   },
   {
-    "addUsesTo": "COMAdminApplicationInstallOptions",
-    "members": [],
-    "uses": [
-      {
-        "interface": "ICOMAdminCatalog",
-        "method": "InstallApplication",
-        "parameter": "lOptions"
-      }
-    ]
-  },
-  {
     "name": "CVRC_COLUMN",
     "type": "int",
     "members": [
@@ -3424,17 +3413,6 @@
         "interface": "IEnroll4",
         "method": "enumPendingRequestWStr",
         "parameter": "lDesiredProperty"
-      }
-    ]
-  },
-  {
-    "addUsesTo": "COMAdminApplicationExportOptions",
-    "members": [],
-    "uses": [
-      {
-        "interface": "ICOMAdminCatalog",
-        "method": "ExportApplication",
-        "parameter": "lOptions"
       }
     ]
   },
@@ -5237,17 +5215,6 @@
     ]
   },
   {
-    "addUsesTo": "ASF_STATUSFLAGS",
-    "members": [],
-    "uses": [
-      {
-        "interface": "IMFASFSplitter",
-        "method": "GetNextSample",
-        "parameter": "pdwStatusFlags"
-      }
-    ]
-  },
-  {
     "name": "GET_TEXT_AND_PROPERTY_UPDATES_FLAGS",
     "flags": true,
     "members": [
@@ -5306,17 +5273,6 @@
       {
         "method": "SetROP2",
         "parameter": "rop2"
-      }
-    ]
-  },
-  {
-    "addUsesTo": "COMAdminApplicationInstallOptions",
-    "members": [],
-    "uses": [
-      {
-        "interface": "ICOMAdminCatalog2",
-        "method": "InstallPartition",
-        "parameter": "lOptions"
       }
     ]
   },
@@ -5519,18 +5475,6 @@
       {
         "method": "NotifyServiceStatusChangeW",
         "parameter": "dwNotifyMask"
-      }
-    ]
-  },
-  {
-    "addUsesTo": "COMAdminApplicationExportOptions",
-    "flags": true,
-    "members": [],
-    "uses": [
-      {
-        "interface": "ICOMAdminCatalog2",
-        "method": "ExportPartition",
-        "parameter": "lOptions"
       }
     ]
   },
@@ -8701,17 +8645,6 @@
     ]
   },
   {
-    "addUsesTo": "OLEMISC",
-    "members": [],
-    "uses": [
-      {
-        "interface": "IOleObject",
-        "method": "GetMiscStatus",
-        "parameter": "pdwStatus"
-      }
-    ]
-  },
-  {
     "addUsesTo": "STGM",
     "flags": true,
     "members": [],
@@ -8752,17 +8685,6 @@
         "interface": "IOleControlSite",
         "method": "TranslateAccelerator",
         "parameter": "grfModifiers"
-      }
-    ]
-  },
-  {
-    "addUsesTo": "VARFLAGS",
-    "flags": true,
-    "members": [],
-    "uses": [
-      {
-        "struct": "VARDESC",
-        "field": "wVarFlags"
       }
     ]
   },
@@ -11303,15 +11225,6 @@
     ]
   },
   {
-    "addUsesTo": "FUNCFLAGS",
-    "uses": [
-      {
-        "struct": "FUNCDESC",
-        "field": "wFuncFlags"
-      }
-    ]
-  },
-  {
     "name": "DNS_TYPE",
     "type": "ushort",
     "autoPopulate": {
@@ -11518,38 +11431,6 @@
       {
         "name": "WTS_SECURITY_ALL_ACCESS",
         "value": "(0x000F0000 | WTS_SECURITY_QUERY_INFORMATION | WTS_SECURITY_SET_INFORMATION | WTS_SECURITY_RESET | WTS_SECURITY_VIRTUAL_CHANNELS | WTS_SECURITY_REMOTE_CONTROL | WTS_SECURITY_LOGON | WTS_SECURITY_MESSAGE | WTS_SECURITY_CONNECT | WTS_SECURITY_DISCONNECT)"
-      }
-    ]
-  },
-  {
-    "addUsesTo": "ShellWindowTypeConstants",
-    "members": [],
-    "uses": [
-      {
-        "interface": "IShellWindows",
-        "method": "FindWindowSW",
-        "parameter": "swClass"
-      },
-      {
-        "interface": "IShellWindows",
-        "method": "Register",
-        "parameter": "swClass"
-      },
-      {
-        "interface": "IShellWindows",
-        "method": "RegisterPending",
-        "parameter": "swClass"
-      }
-    ]
-  },
-  {
-    "addUsesTo": "ShellWindowFindWindowOptions",
-    "members": [],
-    "uses": [
-      {
-        "interface": "IShellWindows",
-        "method": "FindWindowSW",
-        "parameter": "swfwOptions"
       }
     ]
   },

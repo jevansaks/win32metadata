@@ -11420,6 +11420,10 @@ CScriptErrorList;
 /* interface __MIDL_itf_exdisp_0000_0001 */
 /* [local] */ 
 
+_Win32_AnnotateParameter_(IShellWindows::FindWindowSW, swClass, _Win32_AssociatedEnum_(ShellWindowTypeConstants));
+_Win32_AnnotateParameter_(IShellWindows::Register, swClass, _Win32_AssociatedEnum_(ShellWindowTypeConstants));
+_Win32_AnnotateParameter_(IShellWindows::RegisterPending, swClass, _Win32_AssociatedEnum_(ShellWindowTypeConstants));
+_Win32_AnnotateParameter_(IShellWindows::FindWindowSW, swfwOptions, _Win32_AssociatedEnum_(ShellWindowFindWindowOptions));
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
 
