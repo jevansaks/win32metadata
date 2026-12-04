@@ -939,6 +939,19 @@ extern "C"{
 /* interface __MIDL_itf_msxml6_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+#ifdef __USE_MSXML6_NAMESPACE__
+namespace MSXML6 {
+#endif
+struct _Win32_SupportedOS_Windows8_ IXMLHTTPRequest2;
+struct _Win32_SupportedOS_Windows8_ IXMLHTTPRequest2Callback;
+struct _Win32_SupportedOS_Windows81_ IXMLHTTPRequest3;
+struct _Win32_SupportedOS_Windows81_ IXMLHTTPRequest3Callback;
+#ifdef __USE_MSXML6_NAMESPACE__
+}
+#endif
+#endif
 #include <winapifamily.h>
 //+-------------------------------------------------------------------------
 //
@@ -1087,11 +1100,11 @@ EXTERN_C const IID IID_IXMLDOMNode;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_nodeName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_nodeValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value) = 0;
+            _Out_  VARIANT *value) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_nodeValue( 
             /* [annotation][in] */ 
@@ -1099,35 +1112,35 @@ EXTERN_C const IID IID_IXMLDOMNode;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_nodeType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DOMNodeType *type) = 0;
+            _Out_  DOMNodeType *type) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_parentNode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **parent) = 0;
+            _Out_  IXMLDOMNode **parent) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_childNodes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **childList) = 0;
+            _Out_  IXMLDOMNodeList **childList) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_firstChild( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **firstChild) = 0;
+            _Out_  IXMLDOMNode **firstChild) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_lastChild( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **lastChild) = 0;
+            _Out_  IXMLDOMNode **lastChild) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_previousSibling( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **previousSibling) = 0;
+            _Out_  IXMLDOMNode **previousSibling) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_nextSibling( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextSibling) = 0;
+            _Out_  IXMLDOMNode **nextSibling) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_attributes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **attributeMap) = 0;
+            _Out_  IXMLDOMNamedNodeMap **attributeMap) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE insertBefore( 
             /* [annotation][in] */ 
@@ -1135,7 +1148,7 @@ EXTERN_C const IID IID_IXMLDOMNode;
             /* [annotation][in] */ 
             _In_  VARIANT refChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild) = 0;
+            _Out_  IXMLDOMNode **outNewChild) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE replaceChild( 
             /* [annotation][in] */ 
@@ -1143,41 +1156,41 @@ EXTERN_C const IID IID_IXMLDOMNode;
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *oldChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outOldChild) = 0;
+            _Out_  IXMLDOMNode **outOldChild) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE removeChild( 
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *childNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **oldChild) = 0;
+            _Out_  IXMLDOMNode **oldChild) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE appendChild( 
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild) = 0;
+            _Out_  IXMLDOMNode **outNewChild) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE hasChildNodes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasChild) = 0;
+            _Out_  VARIANT_BOOL *hasChild) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ownerDocument( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **XMLDOMDocument) = 0;
+            _Out_  IXMLDOMDocument **XMLDOMDocument) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE cloneNode( 
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **cloneRoot) = 0;
+            _Out_  IXMLDOMNode **cloneRoot) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_nodeTypeString( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nodeType) = 0;
+            _Out_  BSTR *nodeType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_text( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *text) = 0;
+            _Out_  BSTR *text) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_text( 
             /* [annotation][in] */ 
@@ -1185,15 +1198,15 @@ EXTERN_C const IID IID_IXMLDOMNode;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_specified( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSpecified) = 0;
+            _Out_  VARIANT_BOOL *isSpecified) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_definition( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **definitionNode) = 0;
+            _Out_  IXMLDOMNode **definitionNode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_nodeTypedValue( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *typedValue) = 0;
+            _Out_  VARIANT *typedValue) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_nodeTypedValue( 
             /* [annotation][in] */ 
@@ -1201,7 +1214,7 @@ EXTERN_C const IID IID_IXMLDOMNode;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_dataType( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *dataTypeName) = 0;
+            _Out_  VARIANT *dataTypeName) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_dataType( 
             /* [annotation][in] */ 
@@ -1209,41 +1222,41 @@ EXTERN_C const IID IID_IXMLDOMNode;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_xml( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString) = 0;
+            _Out_  BSTR *xmlString) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE transformNode( 
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString) = 0;
+            _Out_  BSTR *xmlString) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE selectNodes( 
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList) = 0;
+            _Out_  IXMLDOMNodeList **resultList) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE selectSingleNode( 
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **resultNode) = 0;
+            _Out_  IXMLDOMNode **resultNode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_parsed( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isParsed) = 0;
+            _Out_  VARIANT_BOOL *isParsed) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_namespaceURI( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *namespaceURI) = 0;
+            _Out_  BSTR *namespaceURI) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_prefix( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *prefixString) = 0;
+            _Out_  BSTR *prefixString) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_baseName( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nameString) = 0;
+            _Out_  BSTR *nameString) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE transformNodeToObject( 
             /* [annotation][in] */ 
@@ -1262,7 +1275,7 @@ EXTERN_C const IID IID_IXMLDOMNode;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1270,21 +1283,21 @@ EXTERN_C const IID IID_IXMLDOMNode;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMNode * This);
+            __RPC__in IXMLDOMNode * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMNode * This);
+            __RPC__in IXMLDOMNode * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -1294,12 +1307,12 @@ EXTERN_C const IID IID_IXMLDOMNode;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -1307,7 +1320,7 @@ EXTERN_C const IID IID_IXMLDOMNode;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1327,237 +1340,237 @@ EXTERN_C const IID IID_IXMLDOMNode;
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeName )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeValue )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeValue )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][in] */ 
             _In_  VARIANT value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeType )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DOMNodeType *type);
+            _Out_  DOMNodeType *type);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parentNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parentNode )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **parent);
+            _Out_  IXMLDOMNode **parent);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_childNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_childNodes )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **childList);
+            _Out_  IXMLDOMNodeList **childList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_firstChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_firstChild )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **firstChild);
+            _Out_  IXMLDOMNode **firstChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_lastChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lastChild )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **lastChild);
+            _Out_  IXMLDOMNode **lastChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_previousSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_previousSibling )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **previousSibling);
+            _Out_  IXMLDOMNode **previousSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nextSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextSibling )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextSibling);
+            _Out_  IXMLDOMNode **nextSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **attributeMap);
+            _Out_  IXMLDOMNamedNodeMap **attributeMap);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, insertBefore)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertBefore )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  VARIANT refChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, replaceChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceChild )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *oldChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outOldChild);
+            _Out_  IXMLDOMNode **outOldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, removeChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeChild )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *childNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **oldChild);
+            _Out_  IXMLDOMNode **oldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, appendChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendChild )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, hasChildNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *hasChildNodes )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasChild);
+            _Out_  VARIANT_BOOL *hasChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_ownerDocument)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ownerDocument )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **XMLDOMDocument);
+            _Out_  IXMLDOMDocument **XMLDOMDocument);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, cloneNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *cloneNode )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **cloneRoot);
+            _Out_  IXMLDOMNode **cloneRoot);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypeString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypeString )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nodeType);
+            _Out_  BSTR *nodeType);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_text)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_text)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][in] */ 
             _In_  BSTR text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_specified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_specified )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSpecified);
+            _Out_  VARIANT_BOOL *isSpecified);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_definition)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_definition )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **definitionNode);
+            _Out_  IXMLDOMNode **definitionNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypedValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypedValue )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *typedValue);
+            _Out_  VARIANT *typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeTypedValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeTypedValue )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][in] */ 
             _In_  VARIANT typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_dataType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dataType )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *dataTypeName);
+            _Out_  VARIANT *dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_dataType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dataType )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][in] */ 
             _In_  BSTR dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_xml)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_xml )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNode )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectNodes )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectSingleNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectSingleNode )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **resultNode);
+            _Out_  IXMLDOMNode **resultNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parsed)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parsed )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isParsed);
+            _Out_  VARIANT_BOOL *isParsed);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_prefix)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_prefix )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *prefixString);
+            _Out_  BSTR *prefixString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_baseName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_baseName )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nameString);
+            _Out_  BSTR *nameString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNodeToObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNodeToObject )( 
-            IXMLDOMNode * This,
+            __RPC__in IXMLDOMNode * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][in] */ 
@@ -1735,15 +1748,15 @@ EXTERN_C const IID IID_IXMLDOMDocument;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_doctype( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocumentType **documentType) = 0;
+            _Out_  IXMLDOMDocumentType **documentType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_implementation( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMImplementation **impl) = 0;
+            _Out_  IXMLDOMImplementation **impl) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_documentElement( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMElement **DOMElement) = 0;
+            _Out_  IXMLDOMElement **DOMElement) = 0;
         
         virtual /* [helpstring][id][propputref] */ HRESULT STDMETHODCALLTYPE putref_documentElement( 
             /* [annotation][in] */ 
@@ -1753,29 +1766,29 @@ EXTERN_C const IID IID_IXMLDOMDocument;
             /* [annotation][in] */ 
             _In_  BSTR tagName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMElement **element) = 0;
+            _Out_  IXMLDOMElement **element) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE createDocumentFragment( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocumentFragment **docFrag) = 0;
+            _Out_  IXMLDOMDocumentFragment **docFrag) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE createTextNode( 
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMText **text) = 0;
+            _Out_  IXMLDOMText **text) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE createComment( 
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMComment **comment) = 0;
+            _Out_  IXMLDOMComment **comment) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE createCDATASection( 
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMCDATASection **cdata) = 0;
+            _Out_  IXMLDOMCDATASection **cdata) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE createProcessingInstruction( 
             /* [annotation][in] */ 
@@ -1783,25 +1796,25 @@ EXTERN_C const IID IID_IXMLDOMDocument;
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMProcessingInstruction **pi) = 0;
+            _Out_  IXMLDOMProcessingInstruction **pi) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE createAttribute( 
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMAttribute **attribute) = 0;
+            _Out_  IXMLDOMAttribute **attribute) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE createEntityReference( 
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMEntityReference **entityRef) = 0;
+            _Out_  IXMLDOMEntityReference **entityRef) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE getElementsByTagName( 
             /* [annotation][in] */ 
             _In_  BSTR tagName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList) = 0;
+            _Out_  IXMLDOMNodeList **resultList) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE createNode( 
             /* [annotation][in] */ 
@@ -1811,35 +1824,35 @@ EXTERN_C const IID IID_IXMLDOMDocument;
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **node) = 0;
+            _Out_  IXMLDOMNode **node) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE nodeFromID( 
             /* [annotation][in] */ 
             _In_  BSTR idString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **node) = 0;
+            _Out_  IXMLDOMNode **node) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE load( 
             /* [annotation][in] */ 
             _In_  VARIANT xmlSource,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSuccessful) = 0;
+            _Out_  VARIANT_BOOL *isSuccessful) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_readyState( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *value) = 0;
+            _Out_  long *value) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_parseError( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMParseError **errorObj) = 0;
+            _Out_  IXMLDOMParseError **errorObj) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_url( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *urlString) = 0;
+            _Out_  BSTR *urlString) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_async( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isAsync) = 0;
+            _Out_  VARIANT_BOOL *isAsync) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_async( 
             /* [annotation][in] */ 
@@ -1851,7 +1864,7 @@ EXTERN_C const IID IID_IXMLDOMDocument;
             /* [annotation][in] */ 
             _In_  BSTR bstrXML,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSuccessful) = 0;
+            _Out_  VARIANT_BOOL *isSuccessful) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE save( 
             /* [annotation][in] */ 
@@ -1859,7 +1872,7 @@ EXTERN_C const IID IID_IXMLDOMDocument;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_validateOnParse( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isValidating) = 0;
+            _Out_  VARIANT_BOOL *isValidating) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_validateOnParse( 
             /* [annotation][in] */ 
@@ -1867,7 +1880,7 @@ EXTERN_C const IID IID_IXMLDOMDocument;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_resolveExternals( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isResolving) = 0;
+            _Out_  VARIANT_BOOL *isResolving) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_resolveExternals( 
             /* [annotation][in] */ 
@@ -1875,7 +1888,7 @@ EXTERN_C const IID IID_IXMLDOMDocument;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_preserveWhiteSpace( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isPreserving) = 0;
+            _Out_  VARIANT_BOOL *isPreserving) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_preserveWhiteSpace( 
             /* [annotation][in] */ 
@@ -1904,7 +1917,7 @@ EXTERN_C const IID IID_IXMLDOMDocument;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1912,21 +1925,21 @@ EXTERN_C const IID IID_IXMLDOMDocument;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMDocument * This);
+            __RPC__in IXMLDOMDocument * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMDocument * This);
+            __RPC__in IXMLDOMDocument * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -1936,12 +1949,12 @@ EXTERN_C const IID IID_IXMLDOMDocument;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -1949,7 +1962,7 @@ EXTERN_C const IID IID_IXMLDOMDocument;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1969,237 +1982,237 @@ EXTERN_C const IID IID_IXMLDOMDocument;
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeName )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeValue )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeValue )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  VARIANT value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeType )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DOMNodeType *type);
+            _Out_  DOMNodeType *type);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parentNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parentNode )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **parent);
+            _Out_  IXMLDOMNode **parent);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_childNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_childNodes )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **childList);
+            _Out_  IXMLDOMNodeList **childList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_firstChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_firstChild )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **firstChild);
+            _Out_  IXMLDOMNode **firstChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_lastChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lastChild )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **lastChild);
+            _Out_  IXMLDOMNode **lastChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_previousSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_previousSibling )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **previousSibling);
+            _Out_  IXMLDOMNode **previousSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nextSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextSibling )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextSibling);
+            _Out_  IXMLDOMNode **nextSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **attributeMap);
+            _Out_  IXMLDOMNamedNodeMap **attributeMap);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, insertBefore)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertBefore )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  VARIANT refChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, replaceChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceChild )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *oldChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outOldChild);
+            _Out_  IXMLDOMNode **outOldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, removeChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeChild )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *childNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **oldChild);
+            _Out_  IXMLDOMNode **oldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, appendChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendChild )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, hasChildNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *hasChildNodes )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasChild);
+            _Out_  VARIANT_BOOL *hasChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_ownerDocument)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ownerDocument )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **XMLDOMDocument);
+            _Out_  IXMLDOMDocument **XMLDOMDocument);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, cloneNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *cloneNode )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **cloneRoot);
+            _Out_  IXMLDOMNode **cloneRoot);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypeString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypeString )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nodeType);
+            _Out_  BSTR *nodeType);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_text)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_text)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  BSTR text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_specified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_specified )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSpecified);
+            _Out_  VARIANT_BOOL *isSpecified);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_definition)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_definition )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **definitionNode);
+            _Out_  IXMLDOMNode **definitionNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypedValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypedValue )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *typedValue);
+            _Out_  VARIANT *typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeTypedValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeTypedValue )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  VARIANT typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_dataType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dataType )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *dataTypeName);
+            _Out_  VARIANT *dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_dataType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dataType )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  BSTR dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_xml)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_xml )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNode )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectNodes )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectSingleNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectSingleNode )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **resultNode);
+            _Out_  IXMLDOMNode **resultNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parsed)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parsed )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isParsed);
+            _Out_  VARIANT_BOOL *isParsed);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_prefix)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_prefix )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *prefixString);
+            _Out_  BSTR *prefixString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_baseName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_baseName )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nameString);
+            _Out_  BSTR *nameString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNodeToObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNodeToObject )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][in] */ 
@@ -2207,103 +2220,103 @@ EXTERN_C const IID IID_IXMLDOMDocument;
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_doctype)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_doctype )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocumentType **documentType);
+            _Out_  IXMLDOMDocumentType **documentType);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_implementation)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_implementation )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMImplementation **impl);
+            _Out_  IXMLDOMImplementation **impl);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_documentElement)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_documentElement )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMElement **DOMElement);
+            _Out_  IXMLDOMElement **DOMElement);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, putref_documentElement)
         /* [helpstring][id][propputref] */ HRESULT ( STDMETHODCALLTYPE *putref_documentElement )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMElement *DOMElement);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createElement)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createElement )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  BSTR tagName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMElement **element);
+            _Out_  IXMLDOMElement **element);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createDocumentFragment)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createDocumentFragment )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocumentFragment **docFrag);
+            _Out_  IXMLDOMDocumentFragment **docFrag);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createTextNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createTextNode )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMText **text);
+            _Out_  IXMLDOMText **text);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createComment)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createComment )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMComment **comment);
+            _Out_  IXMLDOMComment **comment);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createCDATASection)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createCDATASection )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMCDATASection **cdata);
+            _Out_  IXMLDOMCDATASection **cdata);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createProcessingInstruction)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createProcessingInstruction )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  BSTR target,
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMProcessingInstruction **pi);
+            _Out_  IXMLDOMProcessingInstruction **pi);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createAttribute)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createAttribute )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMAttribute **attribute);
+            _Out_  IXMLDOMAttribute **attribute);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createEntityReference)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createEntityReference )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMEntityReference **entityRef);
+            _Out_  IXMLDOMEntityReference **entityRef);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, getElementsByTagName)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getElementsByTagName )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  BSTR tagName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createNode )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  VARIANT Type,
             /* [annotation][in] */ 
@@ -2311,123 +2324,123 @@ EXTERN_C const IID IID_IXMLDOMDocument;
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **node);
+            _Out_  IXMLDOMNode **node);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, nodeFromID)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *nodeFromID )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  BSTR idString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **node);
+            _Out_  IXMLDOMNode **node);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, load)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *load )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  VARIANT xmlSource,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSuccessful);
+            _Out_  VARIANT_BOOL *isSuccessful);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_readyState)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_readyState )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *value);
+            _Out_  long *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_parseError)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parseError )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMParseError **errorObj);
+            _Out_  IXMLDOMParseError **errorObj);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_url)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_url )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *urlString);
+            _Out_  BSTR *urlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_async)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_async )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isAsync);
+            _Out_  VARIANT_BOOL *isAsync);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_async)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_async )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL isAsync);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, abort)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *abort )( 
-            IXMLDOMDocument * This);
+            __RPC__in IXMLDOMDocument * This);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, loadXML)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *loadXML )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  BSTR bstrXML,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSuccessful);
+            _Out_  VARIANT_BOOL *isSuccessful);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, save)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *save )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  VARIANT destination);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_validateOnParse)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_validateOnParse )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isValidating);
+            _Out_  VARIANT_BOOL *isValidating);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_validateOnParse)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_validateOnParse )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL isValidating);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_resolveExternals)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_resolveExternals )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isResolving);
+            _Out_  VARIANT_BOOL *isResolving);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_resolveExternals)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_resolveExternals )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL isResolving);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_preserveWhiteSpace)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_preserveWhiteSpace )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isPreserving);
+            _Out_  VARIANT_BOOL *isPreserving);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_preserveWhiteSpace)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_preserveWhiteSpace )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL isPreserving);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_onreadystatechange)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_onreadystatechange )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  VARIANT readystatechangeSink);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_ondataavailable)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ondataavailable )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  VARIANT ondataavailableSink);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_ontransformnode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ontransformnode )( 
-            IXMLDOMDocument * This,
+            __RPC__in IXMLDOMDocument * This,
             /* [annotation][in] */ 
             _In_  VARIANT ontransformnodeSink);
         
@@ -2703,11 +2716,11 @@ EXTERN_C const IID IID_IXMLDOMDocument2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_namespaces( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMSchemaCollection **namespaceCollection) = 0;
+            _Out_  IXMLDOMSchemaCollection **namespaceCollection) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_schemas( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *otherCollection) = 0;
+            _Out_  VARIANT *otherCollection) = 0;
         
         virtual /* [helpstring][id][propputref] */ HRESULT STDMETHODCALLTYPE putref_schemas( 
             /* [annotation][in] */ 
@@ -2715,7 +2728,7 @@ EXTERN_C const IID IID_IXMLDOMDocument2;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE validate( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMParseError **errorObj) = 0;
+            _Out_  IXMLDOMParseError **errorObj) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE setProperty( 
             /* [annotation][in] */ 
@@ -2727,7 +2740,7 @@ EXTERN_C const IID IID_IXMLDOMDocument2;
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value) = 0;
+            _Out_  VARIANT *value) = 0;
         
     };
     
@@ -2740,7 +2753,7 @@ EXTERN_C const IID IID_IXMLDOMDocument2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2748,21 +2761,21 @@ EXTERN_C const IID IID_IXMLDOMDocument2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMDocument2 * This);
+            __RPC__in IXMLDOMDocument2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMDocument2 * This);
+            __RPC__in IXMLDOMDocument2 * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -2772,12 +2785,12 @@ EXTERN_C const IID IID_IXMLDOMDocument2;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -2785,7 +2798,7 @@ EXTERN_C const IID IID_IXMLDOMDocument2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2805,237 +2818,237 @@ EXTERN_C const IID IID_IXMLDOMDocument2;
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeName )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeValue )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeValue )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  VARIANT value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeType )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DOMNodeType *type);
+            _Out_  DOMNodeType *type);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parentNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parentNode )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **parent);
+            _Out_  IXMLDOMNode **parent);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_childNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_childNodes )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **childList);
+            _Out_  IXMLDOMNodeList **childList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_firstChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_firstChild )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **firstChild);
+            _Out_  IXMLDOMNode **firstChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_lastChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lastChild )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **lastChild);
+            _Out_  IXMLDOMNode **lastChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_previousSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_previousSibling )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **previousSibling);
+            _Out_  IXMLDOMNode **previousSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nextSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextSibling )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextSibling);
+            _Out_  IXMLDOMNode **nextSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **attributeMap);
+            _Out_  IXMLDOMNamedNodeMap **attributeMap);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, insertBefore)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertBefore )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  VARIANT refChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, replaceChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceChild )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *oldChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outOldChild);
+            _Out_  IXMLDOMNode **outOldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, removeChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeChild )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *childNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **oldChild);
+            _Out_  IXMLDOMNode **oldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, appendChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendChild )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, hasChildNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *hasChildNodes )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasChild);
+            _Out_  VARIANT_BOOL *hasChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_ownerDocument)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ownerDocument )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **XMLDOMDocument);
+            _Out_  IXMLDOMDocument **XMLDOMDocument);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, cloneNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *cloneNode )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **cloneRoot);
+            _Out_  IXMLDOMNode **cloneRoot);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypeString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypeString )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nodeType);
+            _Out_  BSTR *nodeType);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_text)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_text)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  BSTR text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_specified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_specified )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSpecified);
+            _Out_  VARIANT_BOOL *isSpecified);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_definition)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_definition )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **definitionNode);
+            _Out_  IXMLDOMNode **definitionNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypedValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypedValue )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *typedValue);
+            _Out_  VARIANT *typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeTypedValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeTypedValue )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  VARIANT typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_dataType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dataType )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *dataTypeName);
+            _Out_  VARIANT *dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_dataType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dataType )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  BSTR dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_xml)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_xml )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNode )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectNodes )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectSingleNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectSingleNode )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **resultNode);
+            _Out_  IXMLDOMNode **resultNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parsed)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parsed )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isParsed);
+            _Out_  VARIANT_BOOL *isParsed);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_prefix)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_prefix )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *prefixString);
+            _Out_  BSTR *prefixString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_baseName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_baseName )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nameString);
+            _Out_  BSTR *nameString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNodeToObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNodeToObject )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][in] */ 
@@ -3043,103 +3056,103 @@ EXTERN_C const IID IID_IXMLDOMDocument2;
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_doctype)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_doctype )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocumentType **documentType);
+            _Out_  IXMLDOMDocumentType **documentType);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_implementation)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_implementation )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMImplementation **impl);
+            _Out_  IXMLDOMImplementation **impl);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_documentElement)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_documentElement )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMElement **DOMElement);
+            _Out_  IXMLDOMElement **DOMElement);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, putref_documentElement)
         /* [helpstring][id][propputref] */ HRESULT ( STDMETHODCALLTYPE *putref_documentElement )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMElement *DOMElement);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createElement)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createElement )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  BSTR tagName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMElement **element);
+            _Out_  IXMLDOMElement **element);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createDocumentFragment)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createDocumentFragment )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocumentFragment **docFrag);
+            _Out_  IXMLDOMDocumentFragment **docFrag);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createTextNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createTextNode )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMText **text);
+            _Out_  IXMLDOMText **text);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createComment)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createComment )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMComment **comment);
+            _Out_  IXMLDOMComment **comment);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createCDATASection)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createCDATASection )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMCDATASection **cdata);
+            _Out_  IXMLDOMCDATASection **cdata);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createProcessingInstruction)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createProcessingInstruction )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  BSTR target,
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMProcessingInstruction **pi);
+            _Out_  IXMLDOMProcessingInstruction **pi);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createAttribute)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createAttribute )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMAttribute **attribute);
+            _Out_  IXMLDOMAttribute **attribute);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createEntityReference)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createEntityReference )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMEntityReference **entityRef);
+            _Out_  IXMLDOMEntityReference **entityRef);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, getElementsByTagName)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getElementsByTagName )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  BSTR tagName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createNode )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  VARIANT Type,
             /* [annotation][in] */ 
@@ -3147,153 +3160,153 @@ EXTERN_C const IID IID_IXMLDOMDocument2;
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **node);
+            _Out_  IXMLDOMNode **node);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, nodeFromID)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *nodeFromID )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  BSTR idString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **node);
+            _Out_  IXMLDOMNode **node);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, load)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *load )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  VARIANT xmlSource,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSuccessful);
+            _Out_  VARIANT_BOOL *isSuccessful);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_readyState)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_readyState )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *value);
+            _Out_  long *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_parseError)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parseError )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMParseError **errorObj);
+            _Out_  IXMLDOMParseError **errorObj);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_url)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_url )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *urlString);
+            _Out_  BSTR *urlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_async)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_async )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isAsync);
+            _Out_  VARIANT_BOOL *isAsync);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_async)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_async )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL isAsync);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, abort)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *abort )( 
-            IXMLDOMDocument2 * This);
+            __RPC__in IXMLDOMDocument2 * This);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, loadXML)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *loadXML )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  BSTR bstrXML,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSuccessful);
+            _Out_  VARIANT_BOOL *isSuccessful);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, save)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *save )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  VARIANT destination);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_validateOnParse)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_validateOnParse )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isValidating);
+            _Out_  VARIANT_BOOL *isValidating);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_validateOnParse)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_validateOnParse )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL isValidating);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_resolveExternals)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_resolveExternals )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isResolving);
+            _Out_  VARIANT_BOOL *isResolving);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_resolveExternals)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_resolveExternals )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL isResolving);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_preserveWhiteSpace)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_preserveWhiteSpace )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isPreserving);
+            _Out_  VARIANT_BOOL *isPreserving);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_preserveWhiteSpace)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_preserveWhiteSpace )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL isPreserving);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_onreadystatechange)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_onreadystatechange )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  VARIANT readystatechangeSink);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_ondataavailable)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ondataavailable )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  VARIANT ondataavailableSink);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_ontransformnode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ontransformnode )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  VARIANT ontransformnodeSink);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument2, get_namespaces)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaces )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMSchemaCollection **namespaceCollection);
+            _Out_  IXMLDOMSchemaCollection **namespaceCollection);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument2, get_schemas)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_schemas )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *otherCollection);
+            _Out_  VARIANT *otherCollection);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument2, putref_schemas)
         /* [helpstring][id][propputref] */ HRESULT ( STDMETHODCALLTYPE *putref_schemas )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  VARIANT otherCollection);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument2, validate)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *validate )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMParseError **errorObj);
+            _Out_  IXMLDOMParseError **errorObj);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument2, setProperty)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *setProperty )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][in] */ 
@@ -3301,11 +3314,11 @@ EXTERN_C const IID IID_IXMLDOMDocument2;
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument2, getProperty)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getProperty )( 
-            IXMLDOMDocument2 * This,
+            __RPC__in IXMLDOMDocument2 * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         END_INTERFACE
     } IXMLDOMDocument2Vtbl;
@@ -3600,7 +3613,7 @@ EXTERN_C const IID IID_IXMLDOMDocument3;
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *node,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMParseError **errorObj) = 0;
+            _Out_  IXMLDOMParseError **errorObj) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE importNode( 
             /* [annotation][in] */ 
@@ -3608,7 +3621,7 @@ EXTERN_C const IID IID_IXMLDOMDocument3;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **clone) = 0;
+            _Out_  IXMLDOMNode **clone) = 0;
         
     };
     
@@ -3621,7 +3634,7 @@ EXTERN_C const IID IID_IXMLDOMDocument3;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3629,21 +3642,21 @@ EXTERN_C const IID IID_IXMLDOMDocument3;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMDocument3 * This);
+            __RPC__in IXMLDOMDocument3 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMDocument3 * This);
+            __RPC__in IXMLDOMDocument3 * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -3653,12 +3666,12 @@ EXTERN_C const IID IID_IXMLDOMDocument3;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -3666,7 +3679,7 @@ EXTERN_C const IID IID_IXMLDOMDocument3;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3686,237 +3699,237 @@ EXTERN_C const IID IID_IXMLDOMDocument3;
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeName )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeValue )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeValue )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  VARIANT value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeType )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DOMNodeType *type);
+            _Out_  DOMNodeType *type);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parentNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parentNode )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **parent);
+            _Out_  IXMLDOMNode **parent);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_childNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_childNodes )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **childList);
+            _Out_  IXMLDOMNodeList **childList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_firstChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_firstChild )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **firstChild);
+            _Out_  IXMLDOMNode **firstChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_lastChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lastChild )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **lastChild);
+            _Out_  IXMLDOMNode **lastChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_previousSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_previousSibling )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **previousSibling);
+            _Out_  IXMLDOMNode **previousSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nextSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextSibling )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextSibling);
+            _Out_  IXMLDOMNode **nextSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **attributeMap);
+            _Out_  IXMLDOMNamedNodeMap **attributeMap);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, insertBefore)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertBefore )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  VARIANT refChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, replaceChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceChild )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *oldChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outOldChild);
+            _Out_  IXMLDOMNode **outOldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, removeChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeChild )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *childNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **oldChild);
+            _Out_  IXMLDOMNode **oldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, appendChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendChild )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, hasChildNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *hasChildNodes )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasChild);
+            _Out_  VARIANT_BOOL *hasChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_ownerDocument)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ownerDocument )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **XMLDOMDocument);
+            _Out_  IXMLDOMDocument **XMLDOMDocument);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, cloneNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *cloneNode )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **cloneRoot);
+            _Out_  IXMLDOMNode **cloneRoot);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypeString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypeString )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nodeType);
+            _Out_  BSTR *nodeType);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_text)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_text)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  BSTR text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_specified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_specified )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSpecified);
+            _Out_  VARIANT_BOOL *isSpecified);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_definition)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_definition )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **definitionNode);
+            _Out_  IXMLDOMNode **definitionNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypedValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypedValue )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *typedValue);
+            _Out_  VARIANT *typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeTypedValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeTypedValue )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  VARIANT typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_dataType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dataType )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *dataTypeName);
+            _Out_  VARIANT *dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_dataType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dataType )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  BSTR dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_xml)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_xml )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNode )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectNodes )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectSingleNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectSingleNode )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **resultNode);
+            _Out_  IXMLDOMNode **resultNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parsed)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parsed )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isParsed);
+            _Out_  VARIANT_BOOL *isParsed);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_prefix)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_prefix )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *prefixString);
+            _Out_  BSTR *prefixString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_baseName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_baseName )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nameString);
+            _Out_  BSTR *nameString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNodeToObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNodeToObject )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][in] */ 
@@ -3924,103 +3937,103 @@ EXTERN_C const IID IID_IXMLDOMDocument3;
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_doctype)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_doctype )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocumentType **documentType);
+            _Out_  IXMLDOMDocumentType **documentType);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_implementation)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_implementation )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMImplementation **impl);
+            _Out_  IXMLDOMImplementation **impl);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_documentElement)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_documentElement )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMElement **DOMElement);
+            _Out_  IXMLDOMElement **DOMElement);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, putref_documentElement)
         /* [helpstring][id][propputref] */ HRESULT ( STDMETHODCALLTYPE *putref_documentElement )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMElement *DOMElement);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createElement)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createElement )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  BSTR tagName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMElement **element);
+            _Out_  IXMLDOMElement **element);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createDocumentFragment)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createDocumentFragment )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocumentFragment **docFrag);
+            _Out_  IXMLDOMDocumentFragment **docFrag);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createTextNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createTextNode )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMText **text);
+            _Out_  IXMLDOMText **text);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createComment)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createComment )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMComment **comment);
+            _Out_  IXMLDOMComment **comment);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createCDATASection)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createCDATASection )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMCDATASection **cdata);
+            _Out_  IXMLDOMCDATASection **cdata);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createProcessingInstruction)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createProcessingInstruction )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  BSTR target,
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMProcessingInstruction **pi);
+            _Out_  IXMLDOMProcessingInstruction **pi);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createAttribute)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createAttribute )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMAttribute **attribute);
+            _Out_  IXMLDOMAttribute **attribute);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createEntityReference)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createEntityReference )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMEntityReference **entityRef);
+            _Out_  IXMLDOMEntityReference **entityRef);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, getElementsByTagName)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getElementsByTagName )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  BSTR tagName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, createNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createNode )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  VARIANT Type,
             /* [annotation][in] */ 
@@ -4028,153 +4041,153 @@ EXTERN_C const IID IID_IXMLDOMDocument3;
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **node);
+            _Out_  IXMLDOMNode **node);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, nodeFromID)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *nodeFromID )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  BSTR idString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **node);
+            _Out_  IXMLDOMNode **node);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, load)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *load )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  VARIANT xmlSource,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSuccessful);
+            _Out_  VARIANT_BOOL *isSuccessful);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_readyState)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_readyState )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *value);
+            _Out_  long *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_parseError)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parseError )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMParseError **errorObj);
+            _Out_  IXMLDOMParseError **errorObj);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_url)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_url )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *urlString);
+            _Out_  BSTR *urlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_async)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_async )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isAsync);
+            _Out_  VARIANT_BOOL *isAsync);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_async)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_async )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL isAsync);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, abort)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *abort )( 
-            IXMLDOMDocument3 * This);
+            __RPC__in IXMLDOMDocument3 * This);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, loadXML)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *loadXML )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  BSTR bstrXML,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSuccessful);
+            _Out_  VARIANT_BOOL *isSuccessful);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, save)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *save )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  VARIANT destination);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_validateOnParse)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_validateOnParse )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isValidating);
+            _Out_  VARIANT_BOOL *isValidating);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_validateOnParse)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_validateOnParse )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL isValidating);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_resolveExternals)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_resolveExternals )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isResolving);
+            _Out_  VARIANT_BOOL *isResolving);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_resolveExternals)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_resolveExternals )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL isResolving);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, get_preserveWhiteSpace)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_preserveWhiteSpace )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isPreserving);
+            _Out_  VARIANT_BOOL *isPreserving);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_preserveWhiteSpace)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_preserveWhiteSpace )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL isPreserving);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_onreadystatechange)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_onreadystatechange )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  VARIANT readystatechangeSink);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_ondataavailable)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ondataavailable )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  VARIANT ondataavailableSink);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument, put_ontransformnode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ontransformnode )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  VARIANT ontransformnodeSink);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument2, get_namespaces)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaces )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMSchemaCollection **namespaceCollection);
+            _Out_  IXMLDOMSchemaCollection **namespaceCollection);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument2, get_schemas)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_schemas )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *otherCollection);
+            _Out_  VARIANT *otherCollection);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument2, putref_schemas)
         /* [helpstring][id][propputref] */ HRESULT ( STDMETHODCALLTYPE *putref_schemas )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  VARIANT otherCollection);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument2, validate)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *validate )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMParseError **errorObj);
+            _Out_  IXMLDOMParseError **errorObj);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument2, setProperty)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *setProperty )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][in] */ 
@@ -4182,29 +4195,29 @@ EXTERN_C const IID IID_IXMLDOMDocument3;
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument2, getProperty)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getProperty )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument3, validateNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *validateNode )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *node,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMParseError **errorObj);
+            _Out_  IXMLDOMParseError **errorObj);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocument3, importNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *importNode )( 
-            IXMLDOMDocument3 * This,
+            __RPC__in IXMLDOMDocument3 * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *node,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **clone);
+            _Out_  IXMLDOMNode **clone);
         
         END_INTERFACE
     } IXMLDOMDocument3Vtbl;
@@ -4512,7 +4525,7 @@ EXTERN_C const IID IID_IXMLDOMSchemaCollection;
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **schemaNode) = 0;
+            _Out_  IXMLDOMNode **schemaNode) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE remove( 
             /* [annotation][in] */ 
@@ -4520,13 +4533,13 @@ EXTERN_C const IID IID_IXMLDOMSchemaCollection;
         
         virtual /* [propget][helpstring][id] */ HRESULT STDMETHODCALLTYPE get_length( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *length) = 0;
+            _Out_  long *length) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_namespaceURI( 
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *length) = 0;
+            _Out_  BSTR *length) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE addCollection( 
             /* [annotation][in] */ 
@@ -4534,7 +4547,7 @@ EXTERN_C const IID IID_IXMLDOMSchemaCollection;
         
         virtual /* [id][hidden][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__newEnum( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  IUnknown **ppUnk) = 0;
+            _Out_  IUnknown **ppUnk) = 0;
         
     };
     
@@ -4547,7 +4560,7 @@ EXTERN_C const IID IID_IXMLDOMSchemaCollection;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMSchemaCollection * This,
+            __RPC__in IXMLDOMSchemaCollection * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4555,21 +4568,21 @@ EXTERN_C const IID IID_IXMLDOMSchemaCollection;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMSchemaCollection * This);
+            __RPC__in IXMLDOMSchemaCollection * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMSchemaCollection * This);
+            __RPC__in IXMLDOMSchemaCollection * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMSchemaCollection * This,
+            __RPC__in IXMLDOMSchemaCollection * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMSchemaCollection * This,
+            __RPC__in IXMLDOMSchemaCollection * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -4579,12 +4592,12 @@ EXTERN_C const IID IID_IXMLDOMSchemaCollection;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMSchemaCollection * This,
+            __RPC__in IXMLDOMSchemaCollection * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -4592,7 +4605,7 @@ EXTERN_C const IID IID_IXMLDOMSchemaCollection;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMSchemaCollection * This,
+            __RPC__in IXMLDOMSchemaCollection * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -4612,7 +4625,7 @@ EXTERN_C const IID IID_IXMLDOMSchemaCollection;
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection, add)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *add )( 
-            IXMLDOMSchemaCollection * This,
+            __RPC__in IXMLDOMSchemaCollection * This,
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][in] */ 
@@ -4620,43 +4633,43 @@ EXTERN_C const IID IID_IXMLDOMSchemaCollection;
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection, get)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *get )( 
-            IXMLDOMSchemaCollection * This,
+            __RPC__in IXMLDOMSchemaCollection * This,
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **schemaNode);
+            _Out_  IXMLDOMNode **schemaNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection, remove)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *remove )( 
-            IXMLDOMSchemaCollection * This,
+            __RPC__in IXMLDOMSchemaCollection * This,
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection, get_length)
         /* [propget][helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *get_length )( 
-            IXMLDOMSchemaCollection * This,
+            __RPC__in IXMLDOMSchemaCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *length);
+            _Out_  long *length);
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXMLDOMSchemaCollection * This,
+            __RPC__in IXMLDOMSchemaCollection * This,
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *length);
+            _Out_  BSTR *length);
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection, addCollection)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *addCollection )( 
-            IXMLDOMSchemaCollection * This,
+            __RPC__in IXMLDOMSchemaCollection * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMSchemaCollection *otherCollection);
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection, get__newEnum)
         /* [id][hidden][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__newEnum )( 
-            IXMLDOMSchemaCollection * This,
+            __RPC__in IXMLDOMSchemaCollection * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IUnknown **ppUnk);
+            _Out_  IUnknown **ppUnk);
         
         END_INTERFACE
     } IXMLDOMSchemaCollectionVtbl;
@@ -4745,21 +4758,21 @@ EXTERN_C const IID IID_IXMLDOMNodeList;
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **listItem) = 0;
+            _Out_  IXMLDOMNode **listItem) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_length( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *listLength) = 0;
+            _Out_  long *listLength) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE nextNode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextItem) = 0;
+            _Out_  IXMLDOMNode **nextItem) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE reset( void) = 0;
         
         virtual /* [id][hidden][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__newEnum( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  IUnknown **ppUnk) = 0;
+            _Out_  IUnknown **ppUnk) = 0;
         
     };
     
@@ -4772,7 +4785,7 @@ EXTERN_C const IID IID_IXMLDOMNodeList;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMNodeList * This,
+            __RPC__in IXMLDOMNodeList * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4780,21 +4793,21 @@ EXTERN_C const IID IID_IXMLDOMNodeList;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMNodeList * This);
+            __RPC__in IXMLDOMNodeList * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMNodeList * This);
+            __RPC__in IXMLDOMNodeList * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMNodeList * This,
+            __RPC__in IXMLDOMNodeList * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMNodeList * This,
+            __RPC__in IXMLDOMNodeList * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -4804,12 +4817,12 @@ EXTERN_C const IID IID_IXMLDOMNodeList;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMNodeList * This,
+            __RPC__in IXMLDOMNodeList * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -4817,7 +4830,7 @@ EXTERN_C const IID IID_IXMLDOMNodeList;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMNodeList * This,
+            __RPC__in IXMLDOMNodeList * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -4837,33 +4850,33 @@ EXTERN_C const IID IID_IXMLDOMNodeList;
         
         DECLSPEC_XFGVIRT(IXMLDOMNodeList, get_item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_item )( 
-            IXMLDOMNodeList * This,
+            __RPC__in IXMLDOMNodeList * This,
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **listItem);
+            _Out_  IXMLDOMNode **listItem);
         
         DECLSPEC_XFGVIRT(IXMLDOMNodeList, get_length)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_length )( 
-            IXMLDOMNodeList * This,
+            __RPC__in IXMLDOMNodeList * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *listLength);
+            _Out_  long *listLength);
         
         DECLSPEC_XFGVIRT(IXMLDOMNodeList, nextNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *nextNode )( 
-            IXMLDOMNodeList * This,
+            __RPC__in IXMLDOMNodeList * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextItem);
+            _Out_  IXMLDOMNode **nextItem);
         
         DECLSPEC_XFGVIRT(IXMLDOMNodeList, reset)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *reset )( 
-            IXMLDOMNodeList * This);
+            __RPC__in IXMLDOMNodeList * This);
         
         DECLSPEC_XFGVIRT(IXMLDOMNodeList, get__newEnum)
         /* [id][hidden][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__newEnum )( 
-            IXMLDOMNodeList * This,
+            __RPC__in IXMLDOMNodeList * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IUnknown **ppUnk);
+            _Out_  IUnknown **ppUnk);
         
         END_INTERFACE
     } IXMLDOMNodeListVtbl;
@@ -4944,7 +4957,7 @@ EXTERN_C const IID IID_IXMLDOMSelection;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_expr( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *expression) = 0;
+            _Out_  BSTR *expression) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_expr( 
             /* [annotation][in] */ 
@@ -4952,7 +4965,7 @@ EXTERN_C const IID IID_IXMLDOMSelection;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_context( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **ppNode) = 0;
+            _Out_  IXMLDOMNode **ppNode) = 0;
         
         virtual /* [helpstring][id][propputref] */ HRESULT STDMETHODCALLTYPE putref_context( 
             /* [annotation][in] */ 
@@ -4960,29 +4973,29 @@ EXTERN_C const IID IID_IXMLDOMSelection;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE peekNode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **ppNode) = 0;
+            _Out_  IXMLDOMNode **ppNode) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE matches( 
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *pNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **ppNode) = 0;
+            _Out_  IXMLDOMNode **ppNode) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE removeNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **ppNode) = 0;
+            _Out_  IXMLDOMNode **ppNode) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE removeAll( void) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMSelection **ppNode) = 0;
+            _Out_  IXMLDOMSelection **ppNode) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE getProperty( 
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value) = 0;
+            _Out_  VARIANT *value) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE setProperty( 
             /* [annotation][in] */ 
@@ -5001,7 +5014,7 @@ EXTERN_C const IID IID_IXMLDOMSelection;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5009,21 +5022,21 @@ EXTERN_C const IID IID_IXMLDOMSelection;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMSelection * This);
+            __RPC__in IXMLDOMSelection * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMSelection * This);
+            __RPC__in IXMLDOMSelection * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -5033,12 +5046,12 @@ EXTERN_C const IID IID_IXMLDOMSelection;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -5046,7 +5059,7 @@ EXTERN_C const IID IID_IXMLDOMSelection;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5066,99 +5079,99 @@ EXTERN_C const IID IID_IXMLDOMSelection;
         
         DECLSPEC_XFGVIRT(IXMLDOMNodeList, get_item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_item )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **listItem);
+            _Out_  IXMLDOMNode **listItem);
         
         DECLSPEC_XFGVIRT(IXMLDOMNodeList, get_length)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_length )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *listLength);
+            _Out_  long *listLength);
         
         DECLSPEC_XFGVIRT(IXMLDOMNodeList, nextNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *nextNode )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextItem);
+            _Out_  IXMLDOMNode **nextItem);
         
         DECLSPEC_XFGVIRT(IXMLDOMNodeList, reset)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *reset )( 
-            IXMLDOMSelection * This);
+            __RPC__in IXMLDOMSelection * This);
         
         DECLSPEC_XFGVIRT(IXMLDOMNodeList, get__newEnum)
         /* [id][hidden][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__newEnum )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IUnknown **ppUnk);
+            _Out_  IUnknown **ppUnk);
         
         DECLSPEC_XFGVIRT(IXMLDOMSelection, get_expr)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_expr )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *expression);
+            _Out_  BSTR *expression);
         
         DECLSPEC_XFGVIRT(IXMLDOMSelection, put_expr)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_expr )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][in] */ 
             _In_  BSTR expression);
         
         DECLSPEC_XFGVIRT(IXMLDOMSelection, get_context)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_context )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **ppNode);
+            _Out_  IXMLDOMNode **ppNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMSelection, putref_context)
         /* [helpstring][id][propputref] */ HRESULT ( STDMETHODCALLTYPE *putref_context )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *pNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMSelection, peekNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *peekNode )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **ppNode);
+            _Out_  IXMLDOMNode **ppNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMSelection, matches)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *matches )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *pNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **ppNode);
+            _Out_  IXMLDOMNode **ppNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMSelection, removeNext)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeNext )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **ppNode);
+            _Out_  IXMLDOMNode **ppNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMSelection, removeAll)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeAll )( 
-            IXMLDOMSelection * This);
+            __RPC__in IXMLDOMSelection * This);
         
         DECLSPEC_XFGVIRT(IXMLDOMSelection, clone)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *clone )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMSelection **ppNode);
+            _Out_  IXMLDOMSelection **ppNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMSelection, getProperty)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getProperty )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMSelection, setProperty)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *setProperty )( 
-            IXMLDOMSelection * This,
+            __RPC__in IXMLDOMSelection * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][in] */ 
@@ -5279,29 +5292,29 @@ EXTERN_C const IID IID_IXMLDOMNamedNodeMap;
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **namedItem) = 0;
+            _Out_  IXMLDOMNode **namedItem) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE setNamedItem( 
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newItem,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nameItem) = 0;
+            _Out_  IXMLDOMNode **nameItem) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE removeNamedItem( 
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **namedItem) = 0;
+            _Out_  IXMLDOMNode **namedItem) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_item( 
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **listItem) = 0;
+            _Out_  IXMLDOMNode **listItem) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_length( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *listLength) = 0;
+            _Out_  long *listLength) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE getQualifiedItem( 
             /* [annotation][in] */ 
@@ -5309,7 +5322,7 @@ EXTERN_C const IID IID_IXMLDOMNamedNodeMap;
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **qualifiedItem) = 0;
+            _Out_  IXMLDOMNode **qualifiedItem) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE removeQualifiedItem( 
             /* [annotation][in] */ 
@@ -5317,17 +5330,17 @@ EXTERN_C const IID IID_IXMLDOMNamedNodeMap;
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **qualifiedItem) = 0;
+            _Out_  IXMLDOMNode **qualifiedItem) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE nextNode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextItem) = 0;
+            _Out_  IXMLDOMNode **nextItem) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE reset( void) = 0;
         
         virtual /* [id][hidden][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__newEnum( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  IUnknown **ppUnk) = 0;
+            _Out_  IUnknown **ppUnk) = 0;
         
     };
     
@@ -5340,7 +5353,7 @@ EXTERN_C const IID IID_IXMLDOMNamedNodeMap;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMNamedNodeMap * This,
+            __RPC__in IXMLDOMNamedNodeMap * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5348,21 +5361,21 @@ EXTERN_C const IID IID_IXMLDOMNamedNodeMap;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMNamedNodeMap * This);
+            __RPC__in IXMLDOMNamedNodeMap * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMNamedNodeMap * This);
+            __RPC__in IXMLDOMNamedNodeMap * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMNamedNodeMap * This,
+            __RPC__in IXMLDOMNamedNodeMap * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMNamedNodeMap * This,
+            __RPC__in IXMLDOMNamedNodeMap * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -5372,12 +5385,12 @@ EXTERN_C const IID IID_IXMLDOMNamedNodeMap;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMNamedNodeMap * This,
+            __RPC__in IXMLDOMNamedNodeMap * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -5385,7 +5398,7 @@ EXTERN_C const IID IID_IXMLDOMNamedNodeMap;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMNamedNodeMap * This,
+            __RPC__in IXMLDOMNamedNodeMap * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5405,77 +5418,77 @@ EXTERN_C const IID IID_IXMLDOMNamedNodeMap;
         
         DECLSPEC_XFGVIRT(IXMLDOMNamedNodeMap, getNamedItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getNamedItem )( 
-            IXMLDOMNamedNodeMap * This,
+            __RPC__in IXMLDOMNamedNodeMap * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **namedItem);
+            _Out_  IXMLDOMNode **namedItem);
         
         DECLSPEC_XFGVIRT(IXMLDOMNamedNodeMap, setNamedItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *setNamedItem )( 
-            IXMLDOMNamedNodeMap * This,
+            __RPC__in IXMLDOMNamedNodeMap * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newItem,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nameItem);
+            _Out_  IXMLDOMNode **nameItem);
         
         DECLSPEC_XFGVIRT(IXMLDOMNamedNodeMap, removeNamedItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeNamedItem )( 
-            IXMLDOMNamedNodeMap * This,
+            __RPC__in IXMLDOMNamedNodeMap * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **namedItem);
+            _Out_  IXMLDOMNode **namedItem);
         
         DECLSPEC_XFGVIRT(IXMLDOMNamedNodeMap, get_item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_item )( 
-            IXMLDOMNamedNodeMap * This,
+            __RPC__in IXMLDOMNamedNodeMap * This,
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **listItem);
+            _Out_  IXMLDOMNode **listItem);
         
         DECLSPEC_XFGVIRT(IXMLDOMNamedNodeMap, get_length)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_length )( 
-            IXMLDOMNamedNodeMap * This,
+            __RPC__in IXMLDOMNamedNodeMap * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *listLength);
+            _Out_  long *listLength);
         
         DECLSPEC_XFGVIRT(IXMLDOMNamedNodeMap, getQualifiedItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getQualifiedItem )( 
-            IXMLDOMNamedNodeMap * This,
+            __RPC__in IXMLDOMNamedNodeMap * This,
             /* [annotation][in] */ 
             _In_  BSTR baseName,
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **qualifiedItem);
+            _Out_  IXMLDOMNode **qualifiedItem);
         
         DECLSPEC_XFGVIRT(IXMLDOMNamedNodeMap, removeQualifiedItem)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeQualifiedItem )( 
-            IXMLDOMNamedNodeMap * This,
+            __RPC__in IXMLDOMNamedNodeMap * This,
             /* [annotation][in] */ 
             _In_  BSTR baseName,
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **qualifiedItem);
+            _Out_  IXMLDOMNode **qualifiedItem);
         
         DECLSPEC_XFGVIRT(IXMLDOMNamedNodeMap, nextNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *nextNode )( 
-            IXMLDOMNamedNodeMap * This,
+            __RPC__in IXMLDOMNamedNodeMap * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextItem);
+            _Out_  IXMLDOMNode **nextItem);
         
         DECLSPEC_XFGVIRT(IXMLDOMNamedNodeMap, reset)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *reset )( 
-            IXMLDOMNamedNodeMap * This);
+            __RPC__in IXMLDOMNamedNodeMap * This);
         
         DECLSPEC_XFGVIRT(IXMLDOMNamedNodeMap, get__newEnum)
         /* [id][hidden][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__newEnum )( 
-            IXMLDOMNamedNodeMap * This,
+            __RPC__in IXMLDOMNamedNodeMap * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IUnknown **ppUnk);
+            _Out_  IUnknown **ppUnk);
         
         END_INTERFACE
     } IXMLDOMNamedNodeMapVtbl;
@@ -5580,7 +5593,7 @@ EXTERN_C const IID IID_IXMLDOMDocumentFragment;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5588,21 +5601,21 @@ EXTERN_C const IID IID_IXMLDOMDocumentFragment;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMDocumentFragment * This);
+            __RPC__in IXMLDOMDocumentFragment * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMDocumentFragment * This);
+            __RPC__in IXMLDOMDocumentFragment * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -5612,12 +5625,12 @@ EXTERN_C const IID IID_IXMLDOMDocumentFragment;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -5625,7 +5638,7 @@ EXTERN_C const IID IID_IXMLDOMDocumentFragment;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5645,237 +5658,237 @@ EXTERN_C const IID IID_IXMLDOMDocumentFragment;
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeName )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeValue )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeValue )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][in] */ 
             _In_  VARIANT value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeType )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DOMNodeType *type);
+            _Out_  DOMNodeType *type);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parentNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parentNode )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **parent);
+            _Out_  IXMLDOMNode **parent);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_childNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_childNodes )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **childList);
+            _Out_  IXMLDOMNodeList **childList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_firstChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_firstChild )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **firstChild);
+            _Out_  IXMLDOMNode **firstChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_lastChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lastChild )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **lastChild);
+            _Out_  IXMLDOMNode **lastChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_previousSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_previousSibling )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **previousSibling);
+            _Out_  IXMLDOMNode **previousSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nextSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextSibling )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextSibling);
+            _Out_  IXMLDOMNode **nextSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **attributeMap);
+            _Out_  IXMLDOMNamedNodeMap **attributeMap);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, insertBefore)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertBefore )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  VARIANT refChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, replaceChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceChild )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *oldChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outOldChild);
+            _Out_  IXMLDOMNode **outOldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, removeChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeChild )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *childNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **oldChild);
+            _Out_  IXMLDOMNode **oldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, appendChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendChild )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, hasChildNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *hasChildNodes )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasChild);
+            _Out_  VARIANT_BOOL *hasChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_ownerDocument)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ownerDocument )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **XMLDOMDocument);
+            _Out_  IXMLDOMDocument **XMLDOMDocument);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, cloneNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *cloneNode )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **cloneRoot);
+            _Out_  IXMLDOMNode **cloneRoot);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypeString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypeString )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nodeType);
+            _Out_  BSTR *nodeType);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_text)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_text)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][in] */ 
             _In_  BSTR text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_specified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_specified )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSpecified);
+            _Out_  VARIANT_BOOL *isSpecified);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_definition)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_definition )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **definitionNode);
+            _Out_  IXMLDOMNode **definitionNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypedValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypedValue )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *typedValue);
+            _Out_  VARIANT *typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeTypedValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeTypedValue )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][in] */ 
             _In_  VARIANT typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_dataType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dataType )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *dataTypeName);
+            _Out_  VARIANT *dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_dataType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dataType )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][in] */ 
             _In_  BSTR dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_xml)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_xml )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNode )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectNodes )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectSingleNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectSingleNode )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **resultNode);
+            _Out_  IXMLDOMNode **resultNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parsed)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parsed )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isParsed);
+            _Out_  VARIANT_BOOL *isParsed);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_prefix)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_prefix )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *prefixString);
+            _Out_  BSTR *prefixString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_baseName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_baseName )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nameString);
+            _Out_  BSTR *nameString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNodeToObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNodeToObject )( 
-            IXMLDOMDocumentFragment * This,
+            __RPC__in IXMLDOMDocumentFragment * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][in] */ 
@@ -6054,7 +6067,7 @@ EXTERN_C const IID IID_IXMLDOMCharacterData;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_data( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *data) = 0;
+            _Out_  BSTR *data) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_data( 
             /* [annotation][in] */ 
@@ -6062,7 +6075,7 @@ EXTERN_C const IID IID_IXMLDOMCharacterData;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_length( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *dataLength) = 0;
+            _Out_  long *dataLength) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE substringData( 
             /* [annotation][in] */ 
@@ -6070,7 +6083,7 @@ EXTERN_C const IID IID_IXMLDOMCharacterData;
             /* [annotation][in] */ 
             _In_  long count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *data) = 0;
+            _Out_  BSTR *data) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE appendData( 
             /* [annotation][in] */ 
@@ -6107,7 +6120,7 @@ EXTERN_C const IID IID_IXMLDOMCharacterData;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6115,21 +6128,21 @@ EXTERN_C const IID IID_IXMLDOMCharacterData;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMCharacterData * This);
+            __RPC__in IXMLDOMCharacterData * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMCharacterData * This);
+            __RPC__in IXMLDOMCharacterData * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -6139,12 +6152,12 @@ EXTERN_C const IID IID_IXMLDOMCharacterData;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -6152,7 +6165,7 @@ EXTERN_C const IID IID_IXMLDOMCharacterData;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -6172,237 +6185,237 @@ EXTERN_C const IID IID_IXMLDOMCharacterData;
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeName )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeValue )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeValue )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  VARIANT value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeType )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DOMNodeType *type);
+            _Out_  DOMNodeType *type);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parentNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parentNode )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **parent);
+            _Out_  IXMLDOMNode **parent);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_childNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_childNodes )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **childList);
+            _Out_  IXMLDOMNodeList **childList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_firstChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_firstChild )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **firstChild);
+            _Out_  IXMLDOMNode **firstChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_lastChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lastChild )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **lastChild);
+            _Out_  IXMLDOMNode **lastChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_previousSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_previousSibling )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **previousSibling);
+            _Out_  IXMLDOMNode **previousSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nextSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextSibling )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextSibling);
+            _Out_  IXMLDOMNode **nextSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **attributeMap);
+            _Out_  IXMLDOMNamedNodeMap **attributeMap);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, insertBefore)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertBefore )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  VARIANT refChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, replaceChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceChild )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *oldChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outOldChild);
+            _Out_  IXMLDOMNode **outOldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, removeChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeChild )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *childNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **oldChild);
+            _Out_  IXMLDOMNode **oldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, appendChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendChild )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, hasChildNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *hasChildNodes )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasChild);
+            _Out_  VARIANT_BOOL *hasChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_ownerDocument)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ownerDocument )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **XMLDOMDocument);
+            _Out_  IXMLDOMDocument **XMLDOMDocument);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, cloneNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *cloneNode )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **cloneRoot);
+            _Out_  IXMLDOMNode **cloneRoot);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypeString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypeString )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nodeType);
+            _Out_  BSTR *nodeType);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_text)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_text)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  BSTR text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_specified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_specified )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSpecified);
+            _Out_  VARIANT_BOOL *isSpecified);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_definition)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_definition )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **definitionNode);
+            _Out_  IXMLDOMNode **definitionNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypedValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypedValue )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *typedValue);
+            _Out_  VARIANT *typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeTypedValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeTypedValue )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  VARIANT typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_dataType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dataType )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *dataTypeName);
+            _Out_  VARIANT *dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_dataType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dataType )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  BSTR dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_xml)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_xml )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNode )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectNodes )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectSingleNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectSingleNode )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **resultNode);
+            _Out_  IXMLDOMNode **resultNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parsed)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parsed )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isParsed);
+            _Out_  VARIANT_BOOL *isParsed);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_prefix)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_prefix )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *prefixString);
+            _Out_  BSTR *prefixString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_baseName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_baseName )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nameString);
+            _Out_  BSTR *nameString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNodeToObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNodeToObject )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][in] */ 
@@ -6410,41 +6423,41 @@ EXTERN_C const IID IID_IXMLDOMCharacterData;
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, get_data)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_data )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *data);
+            _Out_  BSTR *data);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, put_data)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_data )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  BSTR data);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, get_length)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_length )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *dataLength);
+            _Out_  long *dataLength);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, substringData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *substringData )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][in] */ 
             _In_  long count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *data);
+            _Out_  BSTR *data);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, appendData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendData )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  BSTR data);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, insertData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertData )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][in] */ 
@@ -6452,7 +6465,7 @@ EXTERN_C const IID IID_IXMLDOMCharacterData;
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, deleteData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *deleteData )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][in] */ 
@@ -6460,7 +6473,7 @@ EXTERN_C const IID IID_IXMLDOMCharacterData;
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, replaceData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceData )( 
-            IXMLDOMCharacterData * This,
+            __RPC__in IXMLDOMCharacterData * This,
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][in] */ 
@@ -6665,11 +6678,11 @@ EXTERN_C const IID IID_IXMLDOMAttribute;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *attributeName) = 0;
+            _Out_  BSTR *attributeName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_value( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *attributeValue) = 0;
+            _Out_  VARIANT *attributeValue) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_value( 
             /* [annotation][in] */ 
@@ -6686,7 +6699,7 @@ EXTERN_C const IID IID_IXMLDOMAttribute;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6694,21 +6707,21 @@ EXTERN_C const IID IID_IXMLDOMAttribute;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMAttribute * This);
+            __RPC__in IXMLDOMAttribute * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMAttribute * This);
+            __RPC__in IXMLDOMAttribute * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -6718,12 +6731,12 @@ EXTERN_C const IID IID_IXMLDOMAttribute;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -6731,7 +6744,7 @@ EXTERN_C const IID IID_IXMLDOMAttribute;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -6751,237 +6764,237 @@ EXTERN_C const IID IID_IXMLDOMAttribute;
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeName )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeValue )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeValue )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][in] */ 
             _In_  VARIANT value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeType )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DOMNodeType *type);
+            _Out_  DOMNodeType *type);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parentNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parentNode )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **parent);
+            _Out_  IXMLDOMNode **parent);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_childNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_childNodes )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **childList);
+            _Out_  IXMLDOMNodeList **childList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_firstChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_firstChild )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **firstChild);
+            _Out_  IXMLDOMNode **firstChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_lastChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lastChild )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **lastChild);
+            _Out_  IXMLDOMNode **lastChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_previousSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_previousSibling )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **previousSibling);
+            _Out_  IXMLDOMNode **previousSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nextSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextSibling )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextSibling);
+            _Out_  IXMLDOMNode **nextSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **attributeMap);
+            _Out_  IXMLDOMNamedNodeMap **attributeMap);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, insertBefore)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertBefore )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  VARIANT refChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, replaceChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceChild )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *oldChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outOldChild);
+            _Out_  IXMLDOMNode **outOldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, removeChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeChild )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *childNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **oldChild);
+            _Out_  IXMLDOMNode **oldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, appendChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendChild )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, hasChildNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *hasChildNodes )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasChild);
+            _Out_  VARIANT_BOOL *hasChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_ownerDocument)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ownerDocument )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **XMLDOMDocument);
+            _Out_  IXMLDOMDocument **XMLDOMDocument);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, cloneNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *cloneNode )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **cloneRoot);
+            _Out_  IXMLDOMNode **cloneRoot);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypeString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypeString )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nodeType);
+            _Out_  BSTR *nodeType);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_text)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_text)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][in] */ 
             _In_  BSTR text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_specified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_specified )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSpecified);
+            _Out_  VARIANT_BOOL *isSpecified);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_definition)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_definition )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **definitionNode);
+            _Out_  IXMLDOMNode **definitionNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypedValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypedValue )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *typedValue);
+            _Out_  VARIANT *typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeTypedValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeTypedValue )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][in] */ 
             _In_  VARIANT typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_dataType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dataType )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *dataTypeName);
+            _Out_  VARIANT *dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_dataType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dataType )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][in] */ 
             _In_  BSTR dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_xml)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_xml )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNode )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectNodes )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectSingleNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectSingleNode )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **resultNode);
+            _Out_  IXMLDOMNode **resultNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parsed)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parsed )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isParsed);
+            _Out_  VARIANT_BOOL *isParsed);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_prefix)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_prefix )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *prefixString);
+            _Out_  BSTR *prefixString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_baseName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_baseName )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nameString);
+            _Out_  BSTR *nameString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNodeToObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNodeToObject )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][in] */ 
@@ -6989,19 +7002,19 @@ EXTERN_C const IID IID_IXMLDOMAttribute;
         
         DECLSPEC_XFGVIRT(IXMLDOMAttribute, get_name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_name )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *attributeName);
+            _Out_  BSTR *attributeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMAttribute, get_value)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_value )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *attributeValue);
+            _Out_  VARIANT *attributeValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMAttribute, put_value)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_value )( 
-            IXMLDOMAttribute * This,
+            __RPC__in IXMLDOMAttribute * This,
             /* [annotation][in] */ 
             _In_  VARIANT attributeValue);
         
@@ -7187,13 +7200,13 @@ EXTERN_C const IID IID_IXMLDOMElement;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_tagName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *tagName) = 0;
+            _Out_  BSTR *tagName) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE getAttribute( 
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value) = 0;
+            _Out_  VARIANT *value) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE setAttribute( 
             /* [annotation][in] */ 
@@ -7209,25 +7222,25 @@ EXTERN_C const IID IID_IXMLDOMElement;
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMAttribute **attributeNode) = 0;
+            _Out_  IXMLDOMAttribute **attributeNode) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE setAttributeNode( 
             /* [annotation][in] */ 
             _In_  IXMLDOMAttribute *DOMAttribute,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMAttribute **attributeNode) = 0;
+            _Out_  IXMLDOMAttribute **attributeNode) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE removeAttributeNode( 
             /* [annotation][in] */ 
             _In_  IXMLDOMAttribute *DOMAttribute,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMAttribute **attributeNode) = 0;
+            _Out_  IXMLDOMAttribute **attributeNode) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE getElementsByTagName( 
             /* [annotation][in] */ 
             _In_  BSTR tagName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList) = 0;
+            _Out_  IXMLDOMNodeList **resultList) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE normalize( void) = 0;
         
@@ -7242,7 +7255,7 @@ EXTERN_C const IID IID_IXMLDOMElement;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -7250,21 +7263,21 @@ EXTERN_C const IID IID_IXMLDOMElement;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMElement * This);
+            __RPC__in IXMLDOMElement * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMElement * This);
+            __RPC__in IXMLDOMElement * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -7274,12 +7287,12 @@ EXTERN_C const IID IID_IXMLDOMElement;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -7287,7 +7300,7 @@ EXTERN_C const IID IID_IXMLDOMElement;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -7307,237 +7320,237 @@ EXTERN_C const IID IID_IXMLDOMElement;
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeName )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeValue )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeValue )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  VARIANT value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeType )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DOMNodeType *type);
+            _Out_  DOMNodeType *type);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parentNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parentNode )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **parent);
+            _Out_  IXMLDOMNode **parent);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_childNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_childNodes )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **childList);
+            _Out_  IXMLDOMNodeList **childList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_firstChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_firstChild )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **firstChild);
+            _Out_  IXMLDOMNode **firstChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_lastChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lastChild )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **lastChild);
+            _Out_  IXMLDOMNode **lastChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_previousSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_previousSibling )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **previousSibling);
+            _Out_  IXMLDOMNode **previousSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nextSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextSibling )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextSibling);
+            _Out_  IXMLDOMNode **nextSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **attributeMap);
+            _Out_  IXMLDOMNamedNodeMap **attributeMap);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, insertBefore)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertBefore )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  VARIANT refChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, replaceChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceChild )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *oldChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outOldChild);
+            _Out_  IXMLDOMNode **outOldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, removeChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeChild )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *childNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **oldChild);
+            _Out_  IXMLDOMNode **oldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, appendChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendChild )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, hasChildNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *hasChildNodes )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasChild);
+            _Out_  VARIANT_BOOL *hasChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_ownerDocument)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ownerDocument )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **XMLDOMDocument);
+            _Out_  IXMLDOMDocument **XMLDOMDocument);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, cloneNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *cloneNode )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **cloneRoot);
+            _Out_  IXMLDOMNode **cloneRoot);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypeString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypeString )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nodeType);
+            _Out_  BSTR *nodeType);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_text)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_text)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  BSTR text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_specified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_specified )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSpecified);
+            _Out_  VARIANT_BOOL *isSpecified);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_definition)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_definition )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **definitionNode);
+            _Out_  IXMLDOMNode **definitionNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypedValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypedValue )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *typedValue);
+            _Out_  VARIANT *typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeTypedValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeTypedValue )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  VARIANT typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_dataType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dataType )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *dataTypeName);
+            _Out_  VARIANT *dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_dataType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dataType )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  BSTR dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_xml)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_xml )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNode )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectNodes )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectSingleNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectSingleNode )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **resultNode);
+            _Out_  IXMLDOMNode **resultNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parsed)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parsed )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isParsed);
+            _Out_  VARIANT_BOOL *isParsed);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_prefix)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_prefix )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *prefixString);
+            _Out_  BSTR *prefixString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_baseName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_baseName )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nameString);
+            _Out_  BSTR *nameString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNodeToObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNodeToObject )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][in] */ 
@@ -7545,21 +7558,21 @@ EXTERN_C const IID IID_IXMLDOMElement;
         
         DECLSPEC_XFGVIRT(IXMLDOMElement, get_tagName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_tagName )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *tagName);
+            _Out_  BSTR *tagName);
         
         DECLSPEC_XFGVIRT(IXMLDOMElement, getAttribute)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getAttribute )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMElement, setAttribute)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *setAttribute )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][in] */ 
@@ -7567,45 +7580,45 @@ EXTERN_C const IID IID_IXMLDOMElement;
         
         DECLSPEC_XFGVIRT(IXMLDOMElement, removeAttribute)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeAttribute )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  BSTR name);
         
         DECLSPEC_XFGVIRT(IXMLDOMElement, getAttributeNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getAttributeNode )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMAttribute **attributeNode);
+            _Out_  IXMLDOMAttribute **attributeNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMElement, setAttributeNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *setAttributeNode )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMAttribute *DOMAttribute,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMAttribute **attributeNode);
+            _Out_  IXMLDOMAttribute **attributeNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMElement, removeAttributeNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeAttributeNode )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMAttribute *DOMAttribute,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMAttribute **attributeNode);
+            _Out_  IXMLDOMAttribute **attributeNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMElement, getElementsByTagName)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getElementsByTagName )( 
-            IXMLDOMElement * This,
+            __RPC__in IXMLDOMElement * This,
             /* [annotation][in] */ 
             _In_  BSTR tagName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMElement, normalize)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *normalize )( 
-            IXMLDOMElement * This);
+            __RPC__in IXMLDOMElement * This);
         
         END_INTERFACE
     } IXMLDOMElementVtbl;
@@ -7809,7 +7822,7 @@ EXTERN_C const IID IID_IXMLDOMText;
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMText **rightHandTextNode) = 0;
+            _Out_  IXMLDOMText **rightHandTextNode) = 0;
         
     };
     
@@ -7822,7 +7835,7 @@ EXTERN_C const IID IID_IXMLDOMText;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -7830,21 +7843,21 @@ EXTERN_C const IID IID_IXMLDOMText;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMText * This);
+            __RPC__in IXMLDOMText * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMText * This);
+            __RPC__in IXMLDOMText * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -7854,12 +7867,12 @@ EXTERN_C const IID IID_IXMLDOMText;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -7867,7 +7880,7 @@ EXTERN_C const IID IID_IXMLDOMText;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -7887,237 +7900,237 @@ EXTERN_C const IID IID_IXMLDOMText;
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeName )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeValue )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeValue )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  VARIANT value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeType )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DOMNodeType *type);
+            _Out_  DOMNodeType *type);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parentNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parentNode )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **parent);
+            _Out_  IXMLDOMNode **parent);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_childNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_childNodes )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **childList);
+            _Out_  IXMLDOMNodeList **childList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_firstChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_firstChild )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **firstChild);
+            _Out_  IXMLDOMNode **firstChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_lastChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lastChild )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **lastChild);
+            _Out_  IXMLDOMNode **lastChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_previousSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_previousSibling )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **previousSibling);
+            _Out_  IXMLDOMNode **previousSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nextSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextSibling )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextSibling);
+            _Out_  IXMLDOMNode **nextSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **attributeMap);
+            _Out_  IXMLDOMNamedNodeMap **attributeMap);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, insertBefore)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertBefore )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  VARIANT refChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, replaceChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceChild )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *oldChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outOldChild);
+            _Out_  IXMLDOMNode **outOldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, removeChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeChild )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *childNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **oldChild);
+            _Out_  IXMLDOMNode **oldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, appendChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendChild )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, hasChildNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *hasChildNodes )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasChild);
+            _Out_  VARIANT_BOOL *hasChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_ownerDocument)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ownerDocument )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **XMLDOMDocument);
+            _Out_  IXMLDOMDocument **XMLDOMDocument);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, cloneNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *cloneNode )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **cloneRoot);
+            _Out_  IXMLDOMNode **cloneRoot);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypeString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypeString )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nodeType);
+            _Out_  BSTR *nodeType);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_text)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_text)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  BSTR text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_specified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_specified )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSpecified);
+            _Out_  VARIANT_BOOL *isSpecified);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_definition)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_definition )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **definitionNode);
+            _Out_  IXMLDOMNode **definitionNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypedValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypedValue )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *typedValue);
+            _Out_  VARIANT *typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeTypedValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeTypedValue )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  VARIANT typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_dataType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dataType )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *dataTypeName);
+            _Out_  VARIANT *dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_dataType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dataType )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  BSTR dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_xml)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_xml )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNode )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectNodes )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectSingleNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectSingleNode )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **resultNode);
+            _Out_  IXMLDOMNode **resultNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parsed)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parsed )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isParsed);
+            _Out_  VARIANT_BOOL *isParsed);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_prefix)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_prefix )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *prefixString);
+            _Out_  BSTR *prefixString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_baseName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_baseName )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nameString);
+            _Out_  BSTR *nameString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNodeToObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNodeToObject )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][in] */ 
@@ -8125,41 +8138,41 @@ EXTERN_C const IID IID_IXMLDOMText;
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, get_data)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_data )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *data);
+            _Out_  BSTR *data);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, put_data)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_data )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  BSTR data);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, get_length)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_length )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *dataLength);
+            _Out_  long *dataLength);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, substringData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *substringData )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][in] */ 
             _In_  long count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *data);
+            _Out_  BSTR *data);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, appendData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendData )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  BSTR data);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, insertData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertData )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][in] */ 
@@ -8167,7 +8180,7 @@ EXTERN_C const IID IID_IXMLDOMText;
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, deleteData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *deleteData )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][in] */ 
@@ -8175,7 +8188,7 @@ EXTERN_C const IID IID_IXMLDOMText;
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, replaceData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceData )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][in] */ 
@@ -8185,11 +8198,11 @@ EXTERN_C const IID IID_IXMLDOMText;
         
         DECLSPEC_XFGVIRT(IXMLDOMText, splitText)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *splitText )( 
-            IXMLDOMText * This,
+            __RPC__in IXMLDOMText * This,
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMText **rightHandTextNode);
+            _Out_  IXMLDOMText **rightHandTextNode);
         
         END_INTERFACE
     } IXMLDOMTextVtbl;
@@ -8401,7 +8414,7 @@ EXTERN_C const IID IID_IXMLDOMComment;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -8409,21 +8422,21 @@ EXTERN_C const IID IID_IXMLDOMComment;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMComment * This);
+            __RPC__in IXMLDOMComment * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMComment * This);
+            __RPC__in IXMLDOMComment * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -8433,12 +8446,12 @@ EXTERN_C const IID IID_IXMLDOMComment;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -8446,7 +8459,7 @@ EXTERN_C const IID IID_IXMLDOMComment;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -8466,237 +8479,237 @@ EXTERN_C const IID IID_IXMLDOMComment;
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeName )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeValue )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeValue )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  VARIANT value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeType )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DOMNodeType *type);
+            _Out_  DOMNodeType *type);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parentNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parentNode )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **parent);
+            _Out_  IXMLDOMNode **parent);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_childNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_childNodes )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **childList);
+            _Out_  IXMLDOMNodeList **childList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_firstChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_firstChild )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **firstChild);
+            _Out_  IXMLDOMNode **firstChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_lastChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lastChild )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **lastChild);
+            _Out_  IXMLDOMNode **lastChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_previousSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_previousSibling )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **previousSibling);
+            _Out_  IXMLDOMNode **previousSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nextSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextSibling )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextSibling);
+            _Out_  IXMLDOMNode **nextSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **attributeMap);
+            _Out_  IXMLDOMNamedNodeMap **attributeMap);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, insertBefore)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertBefore )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  VARIANT refChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, replaceChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceChild )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *oldChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outOldChild);
+            _Out_  IXMLDOMNode **outOldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, removeChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeChild )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *childNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **oldChild);
+            _Out_  IXMLDOMNode **oldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, appendChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendChild )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, hasChildNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *hasChildNodes )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasChild);
+            _Out_  VARIANT_BOOL *hasChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_ownerDocument)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ownerDocument )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **XMLDOMDocument);
+            _Out_  IXMLDOMDocument **XMLDOMDocument);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, cloneNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *cloneNode )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **cloneRoot);
+            _Out_  IXMLDOMNode **cloneRoot);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypeString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypeString )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nodeType);
+            _Out_  BSTR *nodeType);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_text)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_text)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  BSTR text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_specified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_specified )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSpecified);
+            _Out_  VARIANT_BOOL *isSpecified);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_definition)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_definition )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **definitionNode);
+            _Out_  IXMLDOMNode **definitionNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypedValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypedValue )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *typedValue);
+            _Out_  VARIANT *typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeTypedValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeTypedValue )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  VARIANT typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_dataType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dataType )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *dataTypeName);
+            _Out_  VARIANT *dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_dataType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dataType )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  BSTR dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_xml)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_xml )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNode )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectNodes )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectSingleNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectSingleNode )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **resultNode);
+            _Out_  IXMLDOMNode **resultNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parsed)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parsed )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isParsed);
+            _Out_  VARIANT_BOOL *isParsed);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_prefix)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_prefix )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *prefixString);
+            _Out_  BSTR *prefixString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_baseName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_baseName )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nameString);
+            _Out_  BSTR *nameString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNodeToObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNodeToObject )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][in] */ 
@@ -8704,41 +8717,41 @@ EXTERN_C const IID IID_IXMLDOMComment;
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, get_data)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_data )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *data);
+            _Out_  BSTR *data);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, put_data)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_data )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  BSTR data);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, get_length)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_length )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *dataLength);
+            _Out_  long *dataLength);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, substringData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *substringData )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][in] */ 
             _In_  long count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *data);
+            _Out_  BSTR *data);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, appendData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendData )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  BSTR data);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, insertData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertData )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][in] */ 
@@ -8746,7 +8759,7 @@ EXTERN_C const IID IID_IXMLDOMComment;
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, deleteData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *deleteData )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][in] */ 
@@ -8754,7 +8767,7 @@ EXTERN_C const IID IID_IXMLDOMComment;
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, replaceData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceData )( 
-            IXMLDOMComment * This,
+            __RPC__in IXMLDOMComment * This,
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][in] */ 
@@ -8960,11 +8973,11 @@ EXTERN_C const IID IID_IXMLDOMProcessingInstruction;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_target( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_data( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value) = 0;
+            _Out_  BSTR *value) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_data( 
             /* [annotation][in] */ 
@@ -8981,7 +8994,7 @@ EXTERN_C const IID IID_IXMLDOMProcessingInstruction;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -8989,21 +9002,21 @@ EXTERN_C const IID IID_IXMLDOMProcessingInstruction;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMProcessingInstruction * This);
+            __RPC__in IXMLDOMProcessingInstruction * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMProcessingInstruction * This);
+            __RPC__in IXMLDOMProcessingInstruction * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -9013,12 +9026,12 @@ EXTERN_C const IID IID_IXMLDOMProcessingInstruction;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -9026,7 +9039,7 @@ EXTERN_C const IID IID_IXMLDOMProcessingInstruction;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -9046,237 +9059,237 @@ EXTERN_C const IID IID_IXMLDOMProcessingInstruction;
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeName )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeValue )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeValue )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][in] */ 
             _In_  VARIANT value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeType )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DOMNodeType *type);
+            _Out_  DOMNodeType *type);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parentNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parentNode )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **parent);
+            _Out_  IXMLDOMNode **parent);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_childNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_childNodes )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **childList);
+            _Out_  IXMLDOMNodeList **childList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_firstChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_firstChild )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **firstChild);
+            _Out_  IXMLDOMNode **firstChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_lastChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lastChild )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **lastChild);
+            _Out_  IXMLDOMNode **lastChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_previousSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_previousSibling )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **previousSibling);
+            _Out_  IXMLDOMNode **previousSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nextSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextSibling )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextSibling);
+            _Out_  IXMLDOMNode **nextSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **attributeMap);
+            _Out_  IXMLDOMNamedNodeMap **attributeMap);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, insertBefore)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertBefore )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  VARIANT refChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, replaceChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceChild )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *oldChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outOldChild);
+            _Out_  IXMLDOMNode **outOldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, removeChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeChild )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *childNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **oldChild);
+            _Out_  IXMLDOMNode **oldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, appendChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendChild )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, hasChildNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *hasChildNodes )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasChild);
+            _Out_  VARIANT_BOOL *hasChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_ownerDocument)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ownerDocument )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **XMLDOMDocument);
+            _Out_  IXMLDOMDocument **XMLDOMDocument);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, cloneNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *cloneNode )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **cloneRoot);
+            _Out_  IXMLDOMNode **cloneRoot);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypeString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypeString )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nodeType);
+            _Out_  BSTR *nodeType);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_text)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_text)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][in] */ 
             _In_  BSTR text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_specified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_specified )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSpecified);
+            _Out_  VARIANT_BOOL *isSpecified);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_definition)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_definition )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **definitionNode);
+            _Out_  IXMLDOMNode **definitionNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypedValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypedValue )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *typedValue);
+            _Out_  VARIANT *typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeTypedValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeTypedValue )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][in] */ 
             _In_  VARIANT typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_dataType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dataType )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *dataTypeName);
+            _Out_  VARIANT *dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_dataType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dataType )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][in] */ 
             _In_  BSTR dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_xml)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_xml )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNode )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectNodes )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectSingleNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectSingleNode )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **resultNode);
+            _Out_  IXMLDOMNode **resultNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parsed)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parsed )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isParsed);
+            _Out_  VARIANT_BOOL *isParsed);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_prefix)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_prefix )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *prefixString);
+            _Out_  BSTR *prefixString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_baseName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_baseName )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nameString);
+            _Out_  BSTR *nameString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNodeToObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNodeToObject )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][in] */ 
@@ -9284,19 +9297,19 @@ EXTERN_C const IID IID_IXMLDOMProcessingInstruction;
         
         DECLSPEC_XFGVIRT(IXMLDOMProcessingInstruction, get_target)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_target )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IXMLDOMProcessingInstruction, get_data)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_data )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *value);
+            _Out_  BSTR *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMProcessingInstruction, put_data)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_data )( 
-            IXMLDOMProcessingInstruction * This,
+            __RPC__in IXMLDOMProcessingInstruction * This,
             /* [annotation][in] */ 
             _In_  BSTR value);
         
@@ -9491,7 +9504,7 @@ EXTERN_C const IID IID_IXMLDOMCDATASection;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -9499,21 +9512,21 @@ EXTERN_C const IID IID_IXMLDOMCDATASection;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMCDATASection * This);
+            __RPC__in IXMLDOMCDATASection * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMCDATASection * This);
+            __RPC__in IXMLDOMCDATASection * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -9523,12 +9536,12 @@ EXTERN_C const IID IID_IXMLDOMCDATASection;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -9536,7 +9549,7 @@ EXTERN_C const IID IID_IXMLDOMCDATASection;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -9556,237 +9569,237 @@ EXTERN_C const IID IID_IXMLDOMCDATASection;
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeName )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeValue )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeValue )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  VARIANT value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeType )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DOMNodeType *type);
+            _Out_  DOMNodeType *type);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parentNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parentNode )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **parent);
+            _Out_  IXMLDOMNode **parent);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_childNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_childNodes )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **childList);
+            _Out_  IXMLDOMNodeList **childList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_firstChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_firstChild )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **firstChild);
+            _Out_  IXMLDOMNode **firstChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_lastChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lastChild )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **lastChild);
+            _Out_  IXMLDOMNode **lastChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_previousSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_previousSibling )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **previousSibling);
+            _Out_  IXMLDOMNode **previousSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nextSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextSibling )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextSibling);
+            _Out_  IXMLDOMNode **nextSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **attributeMap);
+            _Out_  IXMLDOMNamedNodeMap **attributeMap);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, insertBefore)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertBefore )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  VARIANT refChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, replaceChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceChild )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *oldChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outOldChild);
+            _Out_  IXMLDOMNode **outOldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, removeChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeChild )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *childNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **oldChild);
+            _Out_  IXMLDOMNode **oldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, appendChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendChild )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, hasChildNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *hasChildNodes )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasChild);
+            _Out_  VARIANT_BOOL *hasChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_ownerDocument)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ownerDocument )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **XMLDOMDocument);
+            _Out_  IXMLDOMDocument **XMLDOMDocument);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, cloneNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *cloneNode )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **cloneRoot);
+            _Out_  IXMLDOMNode **cloneRoot);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypeString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypeString )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nodeType);
+            _Out_  BSTR *nodeType);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_text)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_text)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  BSTR text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_specified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_specified )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSpecified);
+            _Out_  VARIANT_BOOL *isSpecified);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_definition)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_definition )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **definitionNode);
+            _Out_  IXMLDOMNode **definitionNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypedValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypedValue )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *typedValue);
+            _Out_  VARIANT *typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeTypedValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeTypedValue )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  VARIANT typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_dataType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dataType )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *dataTypeName);
+            _Out_  VARIANT *dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_dataType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dataType )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  BSTR dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_xml)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_xml )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNode )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectNodes )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectSingleNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectSingleNode )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **resultNode);
+            _Out_  IXMLDOMNode **resultNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parsed)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parsed )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isParsed);
+            _Out_  VARIANT_BOOL *isParsed);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_prefix)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_prefix )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *prefixString);
+            _Out_  BSTR *prefixString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_baseName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_baseName )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nameString);
+            _Out_  BSTR *nameString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNodeToObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNodeToObject )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][in] */ 
@@ -9794,41 +9807,41 @@ EXTERN_C const IID IID_IXMLDOMCDATASection;
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, get_data)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_data )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *data);
+            _Out_  BSTR *data);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, put_data)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_data )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  BSTR data);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, get_length)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_length )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *dataLength);
+            _Out_  long *dataLength);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, substringData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *substringData )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][in] */ 
             _In_  long count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *data);
+            _Out_  BSTR *data);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, appendData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendData )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  BSTR data);
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, insertData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertData )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][in] */ 
@@ -9836,7 +9849,7 @@ EXTERN_C const IID IID_IXMLDOMCDATASection;
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, deleteData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *deleteData )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][in] */ 
@@ -9844,7 +9857,7 @@ EXTERN_C const IID IID_IXMLDOMCDATASection;
         
         DECLSPEC_XFGVIRT(IXMLDOMCharacterData, replaceData)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceData )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][in] */ 
@@ -9854,11 +9867,11 @@ EXTERN_C const IID IID_IXMLDOMCDATASection;
         
         DECLSPEC_XFGVIRT(IXMLDOMText, splitText)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *splitText )( 
-            IXMLDOMCDATASection * This,
+            __RPC__in IXMLDOMCDATASection * This,
             /* [annotation][in] */ 
             _In_  long offset,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMText **rightHandTextNode);
+            _Out_  IXMLDOMText **rightHandTextNode);
         
         END_INTERFACE
     } IXMLDOMCDATASectionVtbl;
@@ -10062,15 +10075,15 @@ EXTERN_C const IID IID_IXMLDOMDocumentType;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *rootName) = 0;
+            _Out_  BSTR *rootName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_entities( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **entityMap) = 0;
+            _Out_  IXMLDOMNamedNodeMap **entityMap) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_notations( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **notationMap) = 0;
+            _Out_  IXMLDOMNamedNodeMap **notationMap) = 0;
         
     };
     
@@ -10083,7 +10096,7 @@ EXTERN_C const IID IID_IXMLDOMDocumentType;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -10091,21 +10104,21 @@ EXTERN_C const IID IID_IXMLDOMDocumentType;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMDocumentType * This);
+            __RPC__in IXMLDOMDocumentType * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMDocumentType * This);
+            __RPC__in IXMLDOMDocumentType * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -10115,12 +10128,12 @@ EXTERN_C const IID IID_IXMLDOMDocumentType;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -10128,7 +10141,7 @@ EXTERN_C const IID IID_IXMLDOMDocumentType;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -10148,237 +10161,237 @@ EXTERN_C const IID IID_IXMLDOMDocumentType;
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeName )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeValue )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeValue )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][in] */ 
             _In_  VARIANT value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeType )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DOMNodeType *type);
+            _Out_  DOMNodeType *type);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parentNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parentNode )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **parent);
+            _Out_  IXMLDOMNode **parent);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_childNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_childNodes )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **childList);
+            _Out_  IXMLDOMNodeList **childList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_firstChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_firstChild )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **firstChild);
+            _Out_  IXMLDOMNode **firstChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_lastChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lastChild )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **lastChild);
+            _Out_  IXMLDOMNode **lastChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_previousSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_previousSibling )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **previousSibling);
+            _Out_  IXMLDOMNode **previousSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nextSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextSibling )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextSibling);
+            _Out_  IXMLDOMNode **nextSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **attributeMap);
+            _Out_  IXMLDOMNamedNodeMap **attributeMap);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, insertBefore)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertBefore )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  VARIANT refChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, replaceChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceChild )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *oldChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outOldChild);
+            _Out_  IXMLDOMNode **outOldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, removeChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeChild )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *childNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **oldChild);
+            _Out_  IXMLDOMNode **oldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, appendChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendChild )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, hasChildNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *hasChildNodes )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasChild);
+            _Out_  VARIANT_BOOL *hasChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_ownerDocument)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ownerDocument )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **XMLDOMDocument);
+            _Out_  IXMLDOMDocument **XMLDOMDocument);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, cloneNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *cloneNode )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **cloneRoot);
+            _Out_  IXMLDOMNode **cloneRoot);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypeString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypeString )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nodeType);
+            _Out_  BSTR *nodeType);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_text)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_text)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][in] */ 
             _In_  BSTR text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_specified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_specified )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSpecified);
+            _Out_  VARIANT_BOOL *isSpecified);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_definition)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_definition )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **definitionNode);
+            _Out_  IXMLDOMNode **definitionNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypedValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypedValue )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *typedValue);
+            _Out_  VARIANT *typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeTypedValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeTypedValue )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][in] */ 
             _In_  VARIANT typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_dataType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dataType )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *dataTypeName);
+            _Out_  VARIANT *dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_dataType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dataType )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][in] */ 
             _In_  BSTR dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_xml)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_xml )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNode )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectNodes )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectSingleNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectSingleNode )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **resultNode);
+            _Out_  IXMLDOMNode **resultNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parsed)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parsed )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isParsed);
+            _Out_  VARIANT_BOOL *isParsed);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_prefix)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_prefix )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *prefixString);
+            _Out_  BSTR *prefixString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_baseName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_baseName )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nameString);
+            _Out_  BSTR *nameString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNodeToObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNodeToObject )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][in] */ 
@@ -10386,21 +10399,21 @@ EXTERN_C const IID IID_IXMLDOMDocumentType;
         
         DECLSPEC_XFGVIRT(IXMLDOMDocumentType, get_name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_name )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *rootName);
+            _Out_  BSTR *rootName);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocumentType, get_entities)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_entities )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **entityMap);
+            _Out_  IXMLDOMNamedNodeMap **entityMap);
         
         DECLSPEC_XFGVIRT(IXMLDOMDocumentType, get_notations)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_notations )( 
-            IXMLDOMDocumentType * This,
+            __RPC__in IXMLDOMDocumentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **notationMap);
+            _Out_  IXMLDOMNamedNodeMap **notationMap);
         
         END_INTERFACE
     } IXMLDOMDocumentTypeVtbl;
@@ -10584,11 +10597,11 @@ EXTERN_C const IID IID_IXMLDOMNotation;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_publicId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *publicID) = 0;
+            _Out_  VARIANT *publicID) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_systemId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *systemID) = 0;
+            _Out_  VARIANT *systemID) = 0;
         
     };
     
@@ -10601,7 +10614,7 @@ EXTERN_C const IID IID_IXMLDOMNotation;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -10609,21 +10622,21 @@ EXTERN_C const IID IID_IXMLDOMNotation;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMNotation * This);
+            __RPC__in IXMLDOMNotation * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMNotation * This);
+            __RPC__in IXMLDOMNotation * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -10633,12 +10646,12 @@ EXTERN_C const IID IID_IXMLDOMNotation;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -10646,7 +10659,7 @@ EXTERN_C const IID IID_IXMLDOMNotation;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -10666,237 +10679,237 @@ EXTERN_C const IID IID_IXMLDOMNotation;
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeName )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeValue )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeValue )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][in] */ 
             _In_  VARIANT value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeType )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DOMNodeType *type);
+            _Out_  DOMNodeType *type);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parentNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parentNode )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **parent);
+            _Out_  IXMLDOMNode **parent);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_childNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_childNodes )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **childList);
+            _Out_  IXMLDOMNodeList **childList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_firstChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_firstChild )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **firstChild);
+            _Out_  IXMLDOMNode **firstChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_lastChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lastChild )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **lastChild);
+            _Out_  IXMLDOMNode **lastChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_previousSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_previousSibling )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **previousSibling);
+            _Out_  IXMLDOMNode **previousSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nextSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextSibling )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextSibling);
+            _Out_  IXMLDOMNode **nextSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **attributeMap);
+            _Out_  IXMLDOMNamedNodeMap **attributeMap);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, insertBefore)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertBefore )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  VARIANT refChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, replaceChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceChild )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *oldChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outOldChild);
+            _Out_  IXMLDOMNode **outOldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, removeChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeChild )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *childNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **oldChild);
+            _Out_  IXMLDOMNode **oldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, appendChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendChild )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, hasChildNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *hasChildNodes )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasChild);
+            _Out_  VARIANT_BOOL *hasChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_ownerDocument)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ownerDocument )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **XMLDOMDocument);
+            _Out_  IXMLDOMDocument **XMLDOMDocument);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, cloneNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *cloneNode )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **cloneRoot);
+            _Out_  IXMLDOMNode **cloneRoot);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypeString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypeString )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nodeType);
+            _Out_  BSTR *nodeType);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_text)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_text)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][in] */ 
             _In_  BSTR text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_specified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_specified )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSpecified);
+            _Out_  VARIANT_BOOL *isSpecified);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_definition)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_definition )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **definitionNode);
+            _Out_  IXMLDOMNode **definitionNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypedValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypedValue )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *typedValue);
+            _Out_  VARIANT *typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeTypedValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeTypedValue )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][in] */ 
             _In_  VARIANT typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_dataType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dataType )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *dataTypeName);
+            _Out_  VARIANT *dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_dataType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dataType )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][in] */ 
             _In_  BSTR dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_xml)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_xml )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNode )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectNodes )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectSingleNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectSingleNode )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **resultNode);
+            _Out_  IXMLDOMNode **resultNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parsed)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parsed )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isParsed);
+            _Out_  VARIANT_BOOL *isParsed);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_prefix)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_prefix )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *prefixString);
+            _Out_  BSTR *prefixString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_baseName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_baseName )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nameString);
+            _Out_  BSTR *nameString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNodeToObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNodeToObject )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][in] */ 
@@ -10904,15 +10917,15 @@ EXTERN_C const IID IID_IXMLDOMNotation;
         
         DECLSPEC_XFGVIRT(IXMLDOMNotation, get_publicId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_publicId )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *publicID);
+            _Out_  VARIANT *publicID);
         
         DECLSPEC_XFGVIRT(IXMLDOMNotation, get_systemId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_systemId )( 
-            IXMLDOMNotation * This,
+            __RPC__in IXMLDOMNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *systemID);
+            _Out_  VARIANT *systemID);
         
         END_INTERFACE
     } IXMLDOMNotationVtbl;
@@ -11093,15 +11106,15 @@ EXTERN_C const IID IID_IXMLDOMEntity;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_publicId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *publicID) = 0;
+            _Out_  VARIANT *publicID) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_systemId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *systemID) = 0;
+            _Out_  VARIANT *systemID) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_notationName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
     };
     
@@ -11114,7 +11127,7 @@ EXTERN_C const IID IID_IXMLDOMEntity;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11122,21 +11135,21 @@ EXTERN_C const IID IID_IXMLDOMEntity;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMEntity * This);
+            __RPC__in IXMLDOMEntity * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMEntity * This);
+            __RPC__in IXMLDOMEntity * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -11146,12 +11159,12 @@ EXTERN_C const IID IID_IXMLDOMEntity;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -11159,7 +11172,7 @@ EXTERN_C const IID IID_IXMLDOMEntity;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -11179,237 +11192,237 @@ EXTERN_C const IID IID_IXMLDOMEntity;
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeName )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeValue )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeValue )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][in] */ 
             _In_  VARIANT value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeType )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DOMNodeType *type);
+            _Out_  DOMNodeType *type);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parentNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parentNode )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **parent);
+            _Out_  IXMLDOMNode **parent);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_childNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_childNodes )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **childList);
+            _Out_  IXMLDOMNodeList **childList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_firstChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_firstChild )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **firstChild);
+            _Out_  IXMLDOMNode **firstChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_lastChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lastChild )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **lastChild);
+            _Out_  IXMLDOMNode **lastChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_previousSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_previousSibling )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **previousSibling);
+            _Out_  IXMLDOMNode **previousSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nextSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextSibling )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextSibling);
+            _Out_  IXMLDOMNode **nextSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **attributeMap);
+            _Out_  IXMLDOMNamedNodeMap **attributeMap);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, insertBefore)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertBefore )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  VARIANT refChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, replaceChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceChild )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *oldChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outOldChild);
+            _Out_  IXMLDOMNode **outOldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, removeChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeChild )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *childNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **oldChild);
+            _Out_  IXMLDOMNode **oldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, appendChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendChild )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, hasChildNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *hasChildNodes )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasChild);
+            _Out_  VARIANT_BOOL *hasChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_ownerDocument)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ownerDocument )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **XMLDOMDocument);
+            _Out_  IXMLDOMDocument **XMLDOMDocument);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, cloneNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *cloneNode )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **cloneRoot);
+            _Out_  IXMLDOMNode **cloneRoot);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypeString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypeString )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nodeType);
+            _Out_  BSTR *nodeType);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_text)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_text)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][in] */ 
             _In_  BSTR text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_specified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_specified )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSpecified);
+            _Out_  VARIANT_BOOL *isSpecified);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_definition)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_definition )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **definitionNode);
+            _Out_  IXMLDOMNode **definitionNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypedValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypedValue )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *typedValue);
+            _Out_  VARIANT *typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeTypedValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeTypedValue )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][in] */ 
             _In_  VARIANT typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_dataType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dataType )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *dataTypeName);
+            _Out_  VARIANT *dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_dataType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dataType )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][in] */ 
             _In_  BSTR dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_xml)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_xml )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNode )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectNodes )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectSingleNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectSingleNode )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **resultNode);
+            _Out_  IXMLDOMNode **resultNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parsed)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parsed )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isParsed);
+            _Out_  VARIANT_BOOL *isParsed);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_prefix)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_prefix )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *prefixString);
+            _Out_  BSTR *prefixString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_baseName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_baseName )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nameString);
+            _Out_  BSTR *nameString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNodeToObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNodeToObject )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][in] */ 
@@ -11417,21 +11430,21 @@ EXTERN_C const IID IID_IXMLDOMEntity;
         
         DECLSPEC_XFGVIRT(IXMLDOMEntity, get_publicId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_publicId )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *publicID);
+            _Out_  VARIANT *publicID);
         
         DECLSPEC_XFGVIRT(IXMLDOMEntity, get_systemId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_systemId )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *systemID);
+            _Out_  VARIANT *systemID);
         
         DECLSPEC_XFGVIRT(IXMLDOMEntity, get_notationName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_notationName )( 
-            IXMLDOMEntity * This,
+            __RPC__in IXMLDOMEntity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         END_INTERFACE
     } IXMLDOMEntityVtbl;
@@ -11624,7 +11637,7 @@ EXTERN_C const IID IID_IXMLDOMEntityReference;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11632,21 +11645,21 @@ EXTERN_C const IID IID_IXMLDOMEntityReference;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMEntityReference * This);
+            __RPC__in IXMLDOMEntityReference * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMEntityReference * This);
+            __RPC__in IXMLDOMEntityReference * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -11656,12 +11669,12 @@ EXTERN_C const IID IID_IXMLDOMEntityReference;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -11669,7 +11682,7 @@ EXTERN_C const IID IID_IXMLDOMEntityReference;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -11689,237 +11702,237 @@ EXTERN_C const IID IID_IXMLDOMEntityReference;
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeName )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeValue )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeValue )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][in] */ 
             _In_  VARIANT value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeType )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DOMNodeType *type);
+            _Out_  DOMNodeType *type);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parentNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parentNode )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **parent);
+            _Out_  IXMLDOMNode **parent);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_childNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_childNodes )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **childList);
+            _Out_  IXMLDOMNodeList **childList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_firstChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_firstChild )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **firstChild);
+            _Out_  IXMLDOMNode **firstChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_lastChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lastChild )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **lastChild);
+            _Out_  IXMLDOMNode **lastChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_previousSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_previousSibling )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **previousSibling);
+            _Out_  IXMLDOMNode **previousSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nextSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextSibling )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextSibling);
+            _Out_  IXMLDOMNode **nextSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **attributeMap);
+            _Out_  IXMLDOMNamedNodeMap **attributeMap);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, insertBefore)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertBefore )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  VARIANT refChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, replaceChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceChild )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *oldChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outOldChild);
+            _Out_  IXMLDOMNode **outOldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, removeChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeChild )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *childNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **oldChild);
+            _Out_  IXMLDOMNode **oldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, appendChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendChild )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, hasChildNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *hasChildNodes )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasChild);
+            _Out_  VARIANT_BOOL *hasChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_ownerDocument)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ownerDocument )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **XMLDOMDocument);
+            _Out_  IXMLDOMDocument **XMLDOMDocument);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, cloneNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *cloneNode )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **cloneRoot);
+            _Out_  IXMLDOMNode **cloneRoot);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypeString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypeString )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nodeType);
+            _Out_  BSTR *nodeType);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_text)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_text)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][in] */ 
             _In_  BSTR text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_specified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_specified )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSpecified);
+            _Out_  VARIANT_BOOL *isSpecified);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_definition)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_definition )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **definitionNode);
+            _Out_  IXMLDOMNode **definitionNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypedValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypedValue )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *typedValue);
+            _Out_  VARIANT *typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeTypedValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeTypedValue )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][in] */ 
             _In_  VARIANT typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_dataType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dataType )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *dataTypeName);
+            _Out_  VARIANT *dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_dataType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dataType )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][in] */ 
             _In_  BSTR dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_xml)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_xml )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNode )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectNodes )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectSingleNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectSingleNode )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **resultNode);
+            _Out_  IXMLDOMNode **resultNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parsed)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parsed )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isParsed);
+            _Out_  VARIANT_BOOL *isParsed);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_prefix)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_prefix )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *prefixString);
+            _Out_  BSTR *prefixString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_baseName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_baseName )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nameString);
+            _Out_  BSTR *nameString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNodeToObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNodeToObject )( 
-            IXMLDOMEntityReference * This,
+            __RPC__in IXMLDOMEntityReference * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][in] */ 
@@ -12102,7 +12115,7 @@ EXTERN_C const IID IID_IXMLDOMImplementation;
             /* [annotation][in] */ 
             _In_  BSTR version,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasFeature) = 0;
+            _Out_  VARIANT_BOOL *hasFeature) = 0;
         
     };
     
@@ -12115,7 +12128,7 @@ EXTERN_C const IID IID_IXMLDOMImplementation;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMImplementation * This,
+            __RPC__in IXMLDOMImplementation * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -12123,21 +12136,21 @@ EXTERN_C const IID IID_IXMLDOMImplementation;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMImplementation * This);
+            __RPC__in IXMLDOMImplementation * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMImplementation * This);
+            __RPC__in IXMLDOMImplementation * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMImplementation * This,
+            __RPC__in IXMLDOMImplementation * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMImplementation * This,
+            __RPC__in IXMLDOMImplementation * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -12147,12 +12160,12 @@ EXTERN_C const IID IID_IXMLDOMImplementation;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMImplementation * This,
+            __RPC__in IXMLDOMImplementation * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -12160,7 +12173,7 @@ EXTERN_C const IID IID_IXMLDOMImplementation;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMImplementation * This,
+            __RPC__in IXMLDOMImplementation * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -12180,13 +12193,13 @@ EXTERN_C const IID IID_IXMLDOMImplementation;
         
         DECLSPEC_XFGVIRT(IXMLDOMImplementation, hasFeature)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *hasFeature )( 
-            IXMLDOMImplementation * This,
+            __RPC__in IXMLDOMImplementation * This,
             /* [annotation][in] */ 
             _In_  BSTR feature,
             /* [annotation][in] */ 
             _In_  BSTR version,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasFeature);
+            _Out_  VARIANT_BOOL *hasFeature);
         
         END_INTERFACE
     } IXMLDOMImplementationVtbl;
@@ -12257,19 +12270,19 @@ EXTERN_C const IID IID_IXTLRuntime;
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *pNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pID) = 0;
+            _Out_  long *pID) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE depth( 
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *pNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pDepth) = 0;
+            _Out_  long *pDepth) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE childNumber( 
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *pNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pNumber) = 0;
+            _Out_  long *pNumber) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ancestorChildNumber( 
             /* [annotation][in] */ 
@@ -12277,13 +12290,13 @@ EXTERN_C const IID IID_IXTLRuntime;
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *pNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pNumber) = 0;
+            _Out_  long *pNumber) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE absoluteChildNumber( 
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *pNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pNumber) = 0;
+            _Out_  long *pNumber) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE formatIndex( 
             /* [annotation][in] */ 
@@ -12291,7 +12304,7 @@ EXTERN_C const IID IID_IXTLRuntime;
             /* [annotation][in] */ 
             _In_  BSTR bstrFormat,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrFormattedString) = 0;
+            _Out_  BSTR *pbstrFormattedString) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE formatNumber( 
             /* [annotation][in] */ 
@@ -12299,7 +12312,7 @@ EXTERN_C const IID IID_IXTLRuntime;
             /* [annotation][in] */ 
             _In_  BSTR bstrFormat,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrFormattedString) = 0;
+            _Out_  BSTR *pbstrFormattedString) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE formatDate( 
             /* [annotation][in] */ 
@@ -12308,7 +12321,7 @@ EXTERN_C const IID IID_IXTLRuntime;
             _In_  BSTR bstrFormat,
             /* [optional][in] */ VARIANT varDestLocale,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrFormattedString) = 0;
+            _Out_  BSTR *pbstrFormattedString) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE formatTime( 
             /* [annotation][in] */ 
@@ -12317,7 +12330,7 @@ EXTERN_C const IID IID_IXTLRuntime;
             _In_  BSTR bstrFormat,
             /* [optional][in] */ VARIANT varDestLocale,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrFormattedString) = 0;
+            _Out_  BSTR *pbstrFormattedString) = 0;
         
     };
     
@@ -12330,7 +12343,7 @@ EXTERN_C const IID IID_IXTLRuntime;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -12338,21 +12351,21 @@ EXTERN_C const IID IID_IXTLRuntime;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXTLRuntime * This);
+            __RPC__in IXTLRuntime * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXTLRuntime * This);
+            __RPC__in IXTLRuntime * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -12362,12 +12375,12 @@ EXTERN_C const IID IID_IXTLRuntime;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -12375,7 +12388,7 @@ EXTERN_C const IID IID_IXTLRuntime;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -12395,237 +12408,237 @@ EXTERN_C const IID IID_IXTLRuntime;
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeName )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeValue )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeValue )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  VARIANT value);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeType )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DOMNodeType *type);
+            _Out_  DOMNodeType *type);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parentNode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parentNode )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **parent);
+            _Out_  IXMLDOMNode **parent);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_childNodes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_childNodes )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNodeList **childList);
+            _Out_  IXMLDOMNodeList **childList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_firstChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_firstChild )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **firstChild);
+            _Out_  IXMLDOMNode **firstChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_lastChild)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lastChild )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **lastChild);
+            _Out_  IXMLDOMNode **lastChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_previousSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_previousSibling )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **previousSibling);
+            _Out_  IXMLDOMNode **previousSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nextSibling)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nextSibling )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **nextSibling);
+            _Out_  IXMLDOMNode **nextSibling);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_attributes)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNamedNodeMap **attributeMap);
+            _Out_  IXMLDOMNamedNodeMap **attributeMap);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, insertBefore)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *insertBefore )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  VARIANT refChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, replaceChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *replaceChild )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *oldChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outOldChild);
+            _Out_  IXMLDOMNode **outOldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, removeChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeChild )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *childNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **oldChild);
+            _Out_  IXMLDOMNode **oldChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, appendChild)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *appendChild )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *newChild,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **outNewChild);
+            _Out_  IXMLDOMNode **outNewChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, hasChildNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *hasChildNodes )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *hasChild);
+            _Out_  VARIANT_BOOL *hasChild);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_ownerDocument)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ownerDocument )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **XMLDOMDocument);
+            _Out_  IXMLDOMDocument **XMLDOMDocument);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, cloneNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *cloneNode )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL deep,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **cloneRoot);
+            _Out_  IXMLDOMNode **cloneRoot);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypeString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypeString )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nodeType);
+            _Out_  BSTR *nodeType);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_text)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *text);
+            _Out_  BSTR *text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_text)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  BSTR text);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_specified)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_specified )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSpecified);
+            _Out_  VARIANT_BOOL *isSpecified);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_definition)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_definition )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **definitionNode);
+            _Out_  IXMLDOMNode **definitionNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_nodeTypedValue)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nodeTypedValue )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *typedValue);
+            _Out_  VARIANT *typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_nodeTypedValue)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_nodeTypedValue )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  VARIANT typedValue);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_dataType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dataType )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT *dataTypeName);
+            _Out_  VARIANT *dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, put_dataType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_dataType )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  BSTR dataTypeName);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_xml)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_xml )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNode )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *xmlString);
+            _Out_  BSTR *xmlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectNodes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectNodes )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNodeList **resultList);
+            _Out_  IXMLDOMNodeList **resultList);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, selectSingleNode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *selectSingleNode )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  BSTR queryString,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IXMLDOMNode **resultNode);
+            _Out_  IXMLDOMNode **resultNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_parsed)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parsed )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  VARIANT_BOOL *isParsed);
+            _Out_  VARIANT_BOOL *isParsed);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_prefix)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_prefix )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *prefixString);
+            _Out_  BSTR *prefixString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, get_baseName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_baseName )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *nameString);
+            _Out_  BSTR *nameString);
         
         DECLSPEC_XFGVIRT(IXMLDOMNode, transformNodeToObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transformNodeToObject )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet,
             /* [annotation][in] */ 
@@ -12633,87 +12646,87 @@ EXTERN_C const IID IID_IXTLRuntime;
         
         DECLSPEC_XFGVIRT(IXTLRuntime, uniqueID)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *uniqueID )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *pNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pID);
+            _Out_  long *pID);
         
         DECLSPEC_XFGVIRT(IXTLRuntime, depth)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *depth )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *pNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pDepth);
+            _Out_  long *pDepth);
         
         DECLSPEC_XFGVIRT(IXTLRuntime, childNumber)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *childNumber )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *pNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pNumber);
+            _Out_  long *pNumber);
         
         DECLSPEC_XFGVIRT(IXTLRuntime, ancestorChildNumber)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ancestorChildNumber )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  BSTR bstrNodeName,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *pNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pNumber);
+            _Out_  long *pNumber);
         
         DECLSPEC_XFGVIRT(IXTLRuntime, absoluteChildNumber)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *absoluteChildNumber )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *pNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pNumber);
+            _Out_  long *pNumber);
         
         DECLSPEC_XFGVIRT(IXTLRuntime, formatIndex)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *formatIndex )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  long lIndex,
             /* [annotation][in] */ 
             _In_  BSTR bstrFormat,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrFormattedString);
+            _Out_  BSTR *pbstrFormattedString);
         
         DECLSPEC_XFGVIRT(IXTLRuntime, formatNumber)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *formatNumber )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  double dblNumber,
             /* [annotation][in] */ 
             _In_  BSTR bstrFormat,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrFormattedString);
+            _Out_  BSTR *pbstrFormattedString);
         
         DECLSPEC_XFGVIRT(IXTLRuntime, formatDate)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *formatDate )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  VARIANT varDate,
             /* [annotation][in] */ 
             _In_  BSTR bstrFormat,
             /* [optional][in] */ VARIANT varDestLocale,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrFormattedString);
+            _Out_  BSTR *pbstrFormattedString);
         
         DECLSPEC_XFGVIRT(IXTLRuntime, formatTime)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *formatTime )( 
-            IXTLRuntime * This,
+            __RPC__in IXTLRuntime * This,
             /* [annotation][in] */ 
             _In_  VARIANT varTime,
             /* [annotation][in] */ 
             _In_  BSTR bstrFormat,
             /* [optional][in] */ VARIANT varDestLocale,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrFormattedString);
+            _Out_  BSTR *pbstrFormattedString);
         
         END_INTERFACE
     } IXTLRuntimeVtbl;
@@ -12915,31 +12928,31 @@ EXTERN_C const IID IID_IXMLDOMParseError;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_errorCode( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *errorCode) = 0;
+            _Out_  long *errorCode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_url( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *urlString) = 0;
+            _Out_  BSTR *urlString) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_reason( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *reasonString) = 0;
+            _Out_  BSTR *reasonString) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_srcText( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *sourceString) = 0;
+            _Out_  BSTR *sourceString) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_line( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *lineNumber) = 0;
+            _Out_  long *lineNumber) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_linepos( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *linePosition) = 0;
+            _Out_  long *linePosition) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_filepos( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *filePosition) = 0;
+            _Out_  long *filePosition) = 0;
         
     };
     
@@ -12952,7 +12965,7 @@ EXTERN_C const IID IID_IXMLDOMParseError;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMParseError * This,
+            __RPC__in IXMLDOMParseError * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -12960,21 +12973,21 @@ EXTERN_C const IID IID_IXMLDOMParseError;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMParseError * This);
+            __RPC__in IXMLDOMParseError * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMParseError * This);
+            __RPC__in IXMLDOMParseError * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMParseError * This,
+            __RPC__in IXMLDOMParseError * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMParseError * This,
+            __RPC__in IXMLDOMParseError * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -12984,12 +12997,12 @@ EXTERN_C const IID IID_IXMLDOMParseError;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMParseError * This,
+            __RPC__in IXMLDOMParseError * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -12997,7 +13010,7 @@ EXTERN_C const IID IID_IXMLDOMParseError;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMParseError * This,
+            __RPC__in IXMLDOMParseError * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -13017,45 +13030,45 @@ EXTERN_C const IID IID_IXMLDOMParseError;
         
         DECLSPEC_XFGVIRT(IXMLDOMParseError, get_errorCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_errorCode )( 
-            IXMLDOMParseError * This,
+            __RPC__in IXMLDOMParseError * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *errorCode);
+            _Out_  long *errorCode);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseError, get_url)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_url )( 
-            IXMLDOMParseError * This,
+            __RPC__in IXMLDOMParseError * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *urlString);
+            _Out_  BSTR *urlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseError, get_reason)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_reason )( 
-            IXMLDOMParseError * This,
+            __RPC__in IXMLDOMParseError * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *reasonString);
+            _Out_  BSTR *reasonString);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseError, get_srcText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_srcText )( 
-            IXMLDOMParseError * This,
+            __RPC__in IXMLDOMParseError * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *sourceString);
+            _Out_  BSTR *sourceString);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseError, get_line)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_line )( 
-            IXMLDOMParseError * This,
+            __RPC__in IXMLDOMParseError * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *lineNumber);
+            _Out_  long *lineNumber);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseError, get_linepos)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_linepos )( 
-            IXMLDOMParseError * This,
+            __RPC__in IXMLDOMParseError * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *linePosition);
+            _Out_  long *linePosition);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseError, get_filepos)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_filepos )( 
-            IXMLDOMParseError * This,
+            __RPC__in IXMLDOMParseError * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *filePosition);
+            _Out_  long *filePosition);
         
         END_INTERFACE
     } IXMLDOMParseErrorVtbl;
@@ -13142,21 +13155,21 @@ EXTERN_C const IID IID_IXMLDOMParseError2;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_errorXPath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *xpathexpr) = 0;
+            _Out_  BSTR *xpathexpr) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_allErrors( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMParseErrorCollection **allErrors) = 0;
+            _Out_  IXMLDOMParseErrorCollection **allErrors) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE errorParameters( 
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *param) = 0;
+            _Out_  BSTR *param) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_errorParametersCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *count) = 0;
+            _Out_  long *count) = 0;
         
     };
     
@@ -13169,7 +13182,7 @@ EXTERN_C const IID IID_IXMLDOMParseError2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMParseError2 * This,
+            __RPC__in IXMLDOMParseError2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -13177,21 +13190,21 @@ EXTERN_C const IID IID_IXMLDOMParseError2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMParseError2 * This);
+            __RPC__in IXMLDOMParseError2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMParseError2 * This);
+            __RPC__in IXMLDOMParseError2 * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMParseError2 * This,
+            __RPC__in IXMLDOMParseError2 * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMParseError2 * This,
+            __RPC__in IXMLDOMParseError2 * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -13201,12 +13214,12 @@ EXTERN_C const IID IID_IXMLDOMParseError2;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMParseError2 * This,
+            __RPC__in IXMLDOMParseError2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -13214,7 +13227,7 @@ EXTERN_C const IID IID_IXMLDOMParseError2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMParseError2 * This,
+            __RPC__in IXMLDOMParseError2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -13234,71 +13247,71 @@ EXTERN_C const IID IID_IXMLDOMParseError2;
         
         DECLSPEC_XFGVIRT(IXMLDOMParseError, get_errorCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_errorCode )( 
-            IXMLDOMParseError2 * This,
+            __RPC__in IXMLDOMParseError2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *errorCode);
+            _Out_  long *errorCode);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseError, get_url)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_url )( 
-            IXMLDOMParseError2 * This,
+            __RPC__in IXMLDOMParseError2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *urlString);
+            _Out_  BSTR *urlString);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseError, get_reason)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_reason )( 
-            IXMLDOMParseError2 * This,
+            __RPC__in IXMLDOMParseError2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *reasonString);
+            _Out_  BSTR *reasonString);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseError, get_srcText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_srcText )( 
-            IXMLDOMParseError2 * This,
+            __RPC__in IXMLDOMParseError2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  BSTR *sourceString);
+            _Out_  BSTR *sourceString);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseError, get_line)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_line )( 
-            IXMLDOMParseError2 * This,
+            __RPC__in IXMLDOMParseError2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *lineNumber);
+            _Out_  long *lineNumber);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseError, get_linepos)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_linepos )( 
-            IXMLDOMParseError2 * This,
+            __RPC__in IXMLDOMParseError2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *linePosition);
+            _Out_  long *linePosition);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseError, get_filepos)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_filepos )( 
-            IXMLDOMParseError2 * This,
+            __RPC__in IXMLDOMParseError2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  long *filePosition);
+            _Out_  long *filePosition);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseError2, get_errorXPath)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_errorXPath )( 
-            IXMLDOMParseError2 * This,
+            __RPC__in IXMLDOMParseError2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *xpathexpr);
+            _Out_  BSTR *xpathexpr);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseError2, get_allErrors)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_allErrors )( 
-            IXMLDOMParseError2 * This,
+            __RPC__in IXMLDOMParseError2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMParseErrorCollection **allErrors);
+            _Out_  IXMLDOMParseErrorCollection **allErrors);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseError2, errorParameters)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *errorParameters )( 
-            IXMLDOMParseError2 * This,
+            __RPC__in IXMLDOMParseError2 * This,
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *param);
+            _Out_  BSTR *param);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseError2, get_errorParametersCount)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_errorParametersCount )( 
-            IXMLDOMParseError2 * This,
+            __RPC__in IXMLDOMParseError2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *count);
+            _Out_  long *count);
         
         END_INTERFACE
     } IXMLDOMParseError2Vtbl;
@@ -13400,21 +13413,21 @@ EXTERN_C const IID IID_IXMLDOMParseErrorCollection;
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMParseError2 **error) = 0;
+            _Out_  IXMLDOMParseError2 **error) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_length( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *length) = 0;
+            _Out_  long *length) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_next( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMParseError2 **error) = 0;
+            _Out_  IXMLDOMParseError2 **error) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE reset( void) = 0;
         
         virtual /* [propget][restricted][hidden][id] */ HRESULT STDMETHODCALLTYPE get__newEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppunk) = 0;
+            _Out_  IUnknown **ppunk) = 0;
         
     };
     
@@ -13427,7 +13440,7 @@ EXTERN_C const IID IID_IXMLDOMParseErrorCollection;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMParseErrorCollection * This,
+            __RPC__in IXMLDOMParseErrorCollection * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -13435,21 +13448,21 @@ EXTERN_C const IID IID_IXMLDOMParseErrorCollection;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMParseErrorCollection * This);
+            __RPC__in IXMLDOMParseErrorCollection * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMParseErrorCollection * This);
+            __RPC__in IXMLDOMParseErrorCollection * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMParseErrorCollection * This,
+            __RPC__in IXMLDOMParseErrorCollection * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMParseErrorCollection * This,
+            __RPC__in IXMLDOMParseErrorCollection * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -13459,12 +13472,12 @@ EXTERN_C const IID IID_IXMLDOMParseErrorCollection;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMParseErrorCollection * This,
+            __RPC__in IXMLDOMParseErrorCollection * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -13472,7 +13485,7 @@ EXTERN_C const IID IID_IXMLDOMParseErrorCollection;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMParseErrorCollection * This,
+            __RPC__in IXMLDOMParseErrorCollection * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -13492,33 +13505,33 @@ EXTERN_C const IID IID_IXMLDOMParseErrorCollection;
         
         DECLSPEC_XFGVIRT(IXMLDOMParseErrorCollection, get_item)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_item )( 
-            IXMLDOMParseErrorCollection * This,
+            __RPC__in IXMLDOMParseErrorCollection * This,
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMParseError2 **error);
+            _Out_  IXMLDOMParseError2 **error);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseErrorCollection, get_length)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_length )( 
-            IXMLDOMParseErrorCollection * This,
+            __RPC__in IXMLDOMParseErrorCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *length);
+            _Out_  long *length);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseErrorCollection, get_next)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_next )( 
-            IXMLDOMParseErrorCollection * This,
+            __RPC__in IXMLDOMParseErrorCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMParseError2 **error);
+            _Out_  IXMLDOMParseError2 **error);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseErrorCollection, reset)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *reset )( 
-            IXMLDOMParseErrorCollection * This);
+            __RPC__in IXMLDOMParseErrorCollection * This);
         
         DECLSPEC_XFGVIRT(IXMLDOMParseErrorCollection, get__newEnum)
         /* [propget][restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *get__newEnum )( 
-            IXMLDOMParseErrorCollection * This,
+            __RPC__in IXMLDOMParseErrorCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppunk);
+            _Out_  IUnknown **ppunk);
         
         END_INTERFACE
     } IXMLDOMParseErrorCollectionVtbl;
@@ -13603,11 +13616,11 @@ EXTERN_C const IID IID_IXSLProcessor;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_input( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVar) = 0;
+            _Out_  VARIANT *pVar) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ownerTemplate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXSLTemplate **ppTemplate) = 0;
+            _Out_  IXSLTemplate **ppTemplate) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE setStartMode( 
             /* [annotation][in] */ 
@@ -13617,11 +13630,11 @@ EXTERN_C const IID IID_IXSLProcessor;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_startMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mode) = 0;
+            _Out_  BSTR *mode) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_startModeURI( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *namespaceURI) = 0;
+            _Out_  BSTR *namespaceURI) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_output( 
             /* [annotation][in] */ 
@@ -13629,17 +13642,17 @@ EXTERN_C const IID IID_IXSLProcessor;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_output( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pOutput) = 0;
+            _Out_  VARIANT *pOutput) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE transform( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pDone) = 0;
+            _Out_  VARIANT_BOOL *pDone) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE reset( void) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_readyState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pReadyState) = 0;
+            _Out_  long *pReadyState) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE addParameter( 
             /* [annotation][in] */ 
@@ -13657,7 +13670,7 @@ EXTERN_C const IID IID_IXSLProcessor;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_stylesheet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **stylesheet) = 0;
+            _Out_  IXMLDOMNode **stylesheet) = 0;
         
     };
     
@@ -13670,7 +13683,7 @@ EXTERN_C const IID IID_IXSLProcessor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXSLProcessor * This,
+            __RPC__in IXSLProcessor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -13678,21 +13691,21 @@ EXTERN_C const IID IID_IXSLProcessor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXSLProcessor * This);
+            __RPC__in IXSLProcessor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXSLProcessor * This);
+            __RPC__in IXSLProcessor * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXSLProcessor * This,
+            __RPC__in IXSLProcessor * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXSLProcessor * This,
+            __RPC__in IXSLProcessor * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -13702,12 +13715,12 @@ EXTERN_C const IID IID_IXSLProcessor;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXSLProcessor * This,
+            __RPC__in IXSLProcessor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -13715,7 +13728,7 @@ EXTERN_C const IID IID_IXSLProcessor;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXSLProcessor * This,
+            __RPC__in IXSLProcessor * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -13735,25 +13748,25 @@ EXTERN_C const IID IID_IXSLProcessor;
         
         DECLSPEC_XFGVIRT(IXSLProcessor, put_input)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_input )( 
-            IXSLProcessor * This,
+            __RPC__in IXSLProcessor * This,
             /* [annotation][in] */ 
             _In_  VARIANT var);
         
         DECLSPEC_XFGVIRT(IXSLProcessor, get_input)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_input )( 
-            IXSLProcessor * This,
+            __RPC__in IXSLProcessor * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVar);
+            _Out_  VARIANT *pVar);
         
         DECLSPEC_XFGVIRT(IXSLProcessor, get_ownerTemplate)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ownerTemplate )( 
-            IXSLProcessor * This,
+            __RPC__in IXSLProcessor * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXSLTemplate **ppTemplate);
+            _Out_  IXSLTemplate **ppTemplate);
         
         DECLSPEC_XFGVIRT(IXSLProcessor, setStartMode)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *setStartMode )( 
-            IXSLProcessor * This,
+            __RPC__in IXSLProcessor * This,
             /* [annotation][in] */ 
             _In_  BSTR mode,
             /* [annotation][defaultvalue][in] */ 
@@ -13761,47 +13774,47 @@ EXTERN_C const IID IID_IXSLProcessor;
         
         DECLSPEC_XFGVIRT(IXSLProcessor, get_startMode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_startMode )( 
-            IXSLProcessor * This,
+            __RPC__in IXSLProcessor * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mode);
+            _Out_  BSTR *mode);
         
         DECLSPEC_XFGVIRT(IXSLProcessor, get_startModeURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_startModeURI )( 
-            IXSLProcessor * This,
+            __RPC__in IXSLProcessor * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(IXSLProcessor, put_output)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_output )( 
-            IXSLProcessor * This,
+            __RPC__in IXSLProcessor * This,
             /* [annotation][in] */ 
             _In_  VARIANT output);
         
         DECLSPEC_XFGVIRT(IXSLProcessor, get_output)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_output )( 
-            IXSLProcessor * This,
+            __RPC__in IXSLProcessor * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pOutput);
+            _Out_  VARIANT *pOutput);
         
         DECLSPEC_XFGVIRT(IXSLProcessor, transform)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *transform )( 
-            IXSLProcessor * This,
+            __RPC__in IXSLProcessor * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pDone);
+            _Out_  VARIANT_BOOL *pDone);
         
         DECLSPEC_XFGVIRT(IXSLProcessor, reset)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *reset )( 
-            IXSLProcessor * This);
+            __RPC__in IXSLProcessor * This);
         
         DECLSPEC_XFGVIRT(IXSLProcessor, get_readyState)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_readyState )( 
-            IXSLProcessor * This,
+            __RPC__in IXSLProcessor * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pReadyState);
+            _Out_  long *pReadyState);
         
         DECLSPEC_XFGVIRT(IXSLProcessor, addParameter)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *addParameter )( 
-            IXSLProcessor * This,
+            __RPC__in IXSLProcessor * This,
             /* [annotation][in] */ 
             _In_  BSTR baseName,
             /* [annotation][in] */ 
@@ -13811,7 +13824,7 @@ EXTERN_C const IID IID_IXSLProcessor;
         
         DECLSPEC_XFGVIRT(IXSLProcessor, addObject)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *addObject )( 
-            IXSLProcessor * This,
+            __RPC__in IXSLProcessor * This,
             /* [annotation][in] */ 
             _In_  IDispatch *obj,
             /* [annotation][in] */ 
@@ -13819,9 +13832,9 @@ EXTERN_C const IID IID_IXSLProcessor;
         
         DECLSPEC_XFGVIRT(IXSLProcessor, get_stylesheet)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_stylesheet )( 
-            IXSLProcessor * This,
+            __RPC__in IXSLProcessor * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **stylesheet);
+            _Out_  IXMLDOMNode **stylesheet);
         
         END_INTERFACE
     } IXSLProcessorVtbl;
@@ -13933,11 +13946,11 @@ EXTERN_C const IID IID_IXSLTemplate;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_stylesheet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **stylesheet) = 0;
+            _Out_  IXMLDOMNode **stylesheet) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE createProcessor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXSLProcessor **ppProcessor) = 0;
+            _Out_  IXSLProcessor **ppProcessor) = 0;
         
     };
     
@@ -13950,7 +13963,7 @@ EXTERN_C const IID IID_IXSLTemplate;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXSLTemplate * This,
+            __RPC__in IXSLTemplate * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -13958,21 +13971,21 @@ EXTERN_C const IID IID_IXSLTemplate;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXSLTemplate * This);
+            __RPC__in IXSLTemplate * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXSLTemplate * This);
+            __RPC__in IXSLTemplate * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXSLTemplate * This,
+            __RPC__in IXSLTemplate * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXSLTemplate * This,
+            __RPC__in IXSLTemplate * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -13982,12 +13995,12 @@ EXTERN_C const IID IID_IXSLTemplate;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXSLTemplate * This,
+            __RPC__in IXSLTemplate * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -13995,7 +14008,7 @@ EXTERN_C const IID IID_IXSLTemplate;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXSLTemplate * This,
+            __RPC__in IXSLTemplate * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -14015,21 +14028,21 @@ EXTERN_C const IID IID_IXSLTemplate;
         
         DECLSPEC_XFGVIRT(IXSLTemplate, putref_stylesheet)
         /* [helpstring][id][propputref] */ HRESULT ( STDMETHODCALLTYPE *putref_stylesheet )( 
-            IXSLTemplate * This,
+            __RPC__in IXSLTemplate * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *stylesheet);
         
         DECLSPEC_XFGVIRT(IXSLTemplate, get_stylesheet)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_stylesheet )( 
-            IXSLTemplate * This,
+            __RPC__in IXSLTemplate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **stylesheet);
+            _Out_  IXMLDOMNode **stylesheet);
         
         DECLSPEC_XFGVIRT(IXSLTemplate, createProcessor)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *createProcessor )( 
-            IXSLTemplate * This,
+            __RPC__in IXSLTemplate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXSLProcessor **ppProcessor);
+            _Out_  IXSLProcessor **ppProcessor);
         
         END_INTERFACE
     } IXSLTemplateVtbl;
@@ -14121,11 +14134,11 @@ EXTERN_C const IID IID_IXMLHTTPRequest;
             /* [annotation][in] */ 
             _In_  BSTR bstrHeader,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValue) = 0;
+            _Out_  BSTR *pbstrValue) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE getAllResponseHeaders( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrHeaders) = 0;
+            _Out_  BSTR *pbstrHeaders) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE send( 
             /* [optional][in] */ VARIANT varBody) = 0;
@@ -14134,31 +14147,31 @@ EXTERN_C const IID IID_IXMLHTTPRequest;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_status( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatus) = 0;
+            _Out_  long *plStatus) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_statusText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatus) = 0;
+            _Out_  BSTR *pbstrStatus) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_responseXML( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppBody) = 0;
+            _Out_  IDispatch **ppBody) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_responseText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrBody) = 0;
+            _Out_  BSTR *pbstrBody) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_responseBody( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarBody) = 0;
+            _Out_  VARIANT *pvarBody) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_responseStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarBody) = 0;
+            _Out_  VARIANT *pvarBody) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_readyState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plState) = 0;
+            _Out_  long *plState) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_onreadystatechange( 
             /* [annotation][in] */ 
@@ -14220,7 +14233,7 @@ EXTERN_C const IID IID_IXMLHTTPRequest;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLHTTPRequest * This,
+            __RPC__in IXMLHTTPRequest * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -14263,13 +14276,13 @@ EXTERN_C const IID IID_IXMLHTTPRequest;
             /* [annotation][in] */ 
             _In_  BSTR bstrHeader,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValue);
+            _Out_  BSTR *pbstrValue);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, getAllResponseHeaders)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getAllResponseHeaders )( 
             __RPC__in IXMLHTTPRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrHeaders);
+            _Out_  BSTR *pbstrHeaders);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, send)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *send )( 
@@ -14284,43 +14297,43 @@ EXTERN_C const IID IID_IXMLHTTPRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_status )( 
             __RPC__in IXMLHTTPRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatus);
+            _Out_  long *plStatus);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, get_statusText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_statusText )( 
             __RPC__in IXMLHTTPRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatus);
+            _Out_  BSTR *pbstrStatus);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, get_responseXML)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_responseXML )( 
             __RPC__in IXMLHTTPRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppBody);
+            _Out_  IDispatch **ppBody);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, get_responseText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_responseText )( 
             __RPC__in IXMLHTTPRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrBody);
+            _Out_  BSTR *pbstrBody);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, get_responseBody)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_responseBody )( 
             __RPC__in IXMLHTTPRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarBody);
+            _Out_  VARIANT *pvarBody);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, get_responseStream)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_responseStream )( 
             __RPC__in IXMLHTTPRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarBody);
+            _Out_  VARIANT *pvarBody);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, get_readyState)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_readyState )( 
             __RPC__in IXMLHTTPRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plState);
+            _Out_  long *plState);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, put_onreadystatechange)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_onreadystatechange )( 
@@ -14493,13 +14506,13 @@ EXTERN_C const IID IID_IServerXMLHTTPRequest;
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE waitForResponse( 
             /* [optional][in] */ VARIANT timeoutInSeconds,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSuccessful) = 0;
+            _Out_  VARIANT_BOOL *isSuccessful) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE getOption( 
             /* [annotation][in] */ 
             _In_  SERVERXMLHTTP_OPTION option,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value) = 0;
+            _Out_  VARIANT *value) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE setOption( 
             /* [annotation][in] */ 
@@ -14563,7 +14576,7 @@ EXTERN_C const IID IID_IServerXMLHTTPRequest;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IServerXMLHTTPRequest * This,
+            __RPC__in IServerXMLHTTPRequest * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -14606,13 +14619,13 @@ EXTERN_C const IID IID_IServerXMLHTTPRequest;
             /* [annotation][in] */ 
             _In_  BSTR bstrHeader,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValue);
+            _Out_  BSTR *pbstrValue);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, getAllResponseHeaders)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getAllResponseHeaders )( 
             __RPC__in IServerXMLHTTPRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrHeaders);
+            _Out_  BSTR *pbstrHeaders);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, send)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *send )( 
@@ -14627,43 +14640,43 @@ EXTERN_C const IID IID_IServerXMLHTTPRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_status )( 
             __RPC__in IServerXMLHTTPRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatus);
+            _Out_  long *plStatus);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, get_statusText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_statusText )( 
             __RPC__in IServerXMLHTTPRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatus);
+            _Out_  BSTR *pbstrStatus);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, get_responseXML)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_responseXML )( 
             __RPC__in IServerXMLHTTPRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppBody);
+            _Out_  IDispatch **ppBody);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, get_responseText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_responseText )( 
             __RPC__in IServerXMLHTTPRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrBody);
+            _Out_  BSTR *pbstrBody);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, get_responseBody)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_responseBody )( 
             __RPC__in IServerXMLHTTPRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarBody);
+            _Out_  VARIANT *pvarBody);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, get_responseStream)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_responseStream )( 
             __RPC__in IServerXMLHTTPRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarBody);
+            _Out_  VARIANT *pvarBody);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, get_readyState)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_readyState )( 
             __RPC__in IServerXMLHTTPRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plState);
+            _Out_  long *plState);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, put_onreadystatechange)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_onreadystatechange )( 
@@ -14688,7 +14701,7 @@ EXTERN_C const IID IID_IServerXMLHTTPRequest;
             __RPC__in IServerXMLHTTPRequest * This,
             /* [optional][in] */ VARIANT timeoutInSeconds,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSuccessful);
+            _Out_  VARIANT_BOOL *isSuccessful);
         
         DECLSPEC_XFGVIRT(IServerXMLHTTPRequest, getOption)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getOption )( 
@@ -14696,7 +14709,7 @@ EXTERN_C const IID IID_IServerXMLHTTPRequest;
             /* [annotation][in] */ 
             _In_  SERVERXMLHTTP_OPTION option,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IServerXMLHTTPRequest, setOption)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *setOption )( 
@@ -14891,7 +14904,7 @@ EXTERN_C const IID IID_IServerXMLHTTPRequest2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IServerXMLHTTPRequest2 * This,
+            __RPC__in IServerXMLHTTPRequest2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -14934,13 +14947,13 @@ EXTERN_C const IID IID_IServerXMLHTTPRequest2;
             /* [annotation][in] */ 
             _In_  BSTR bstrHeader,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrValue);
+            _Out_  BSTR *pbstrValue);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, getAllResponseHeaders)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getAllResponseHeaders )( 
             __RPC__in IServerXMLHTTPRequest2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrHeaders);
+            _Out_  BSTR *pbstrHeaders);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, send)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *send )( 
@@ -14955,43 +14968,43 @@ EXTERN_C const IID IID_IServerXMLHTTPRequest2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_status )( 
             __RPC__in IServerXMLHTTPRequest2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plStatus);
+            _Out_  long *plStatus);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, get_statusText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_statusText )( 
             __RPC__in IServerXMLHTTPRequest2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrStatus);
+            _Out_  BSTR *pbstrStatus);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, get_responseXML)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_responseXML )( 
             __RPC__in IServerXMLHTTPRequest2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppBody);
+            _Out_  IDispatch **ppBody);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, get_responseText)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_responseText )( 
             __RPC__in IServerXMLHTTPRequest2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrBody);
+            _Out_  BSTR *pbstrBody);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, get_responseBody)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_responseBody )( 
             __RPC__in IServerXMLHTTPRequest2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarBody);
+            _Out_  VARIANT *pvarBody);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, get_responseStream)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_responseStream )( 
             __RPC__in IServerXMLHTTPRequest2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarBody);
+            _Out_  VARIANT *pvarBody);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, get_readyState)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_readyState )( 
             __RPC__in IServerXMLHTTPRequest2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *plState);
+            _Out_  long *plState);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest, put_onreadystatechange)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_onreadystatechange )( 
@@ -15016,7 +15029,7 @@ EXTERN_C const IID IID_IServerXMLHTTPRequest2;
             __RPC__in IServerXMLHTTPRequest2 * This,
             /* [optional][in] */ VARIANT timeoutInSeconds,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isSuccessful);
+            _Out_  VARIANT_BOOL *isSuccessful);
         
         DECLSPEC_XFGVIRT(IServerXMLHTTPRequest, getOption)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getOption )( 
@@ -15024,7 +15037,7 @@ EXTERN_C const IID IID_IServerXMLHTTPRequest2;
             /* [annotation][in] */ 
             _In_  SERVERXMLHTTP_OPTION option,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *value);
+            _Out_  VARIANT *value);
         
         DECLSPEC_XFGVIRT(IServerXMLHTTPRequest, setOption)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *setOption )( 
@@ -15178,7 +15191,7 @@ EXTERN_C const IID IID_ISAXXMLReader;
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvfValue) = 0;
+            _Out_  VARIANT_BOOL *pvfValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE putFeature( 
             /* [annotation][in] */ 
@@ -15190,7 +15203,7 @@ EXTERN_C const IID IID_ISAXXMLReader;
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarValue) = 0;
+            _Out_  VARIANT *pvarValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE putProperty( 
             /* [annotation][in] */ 
@@ -15200,7 +15213,7 @@ EXTERN_C const IID IID_ISAXXMLReader;
         
         virtual HRESULT STDMETHODCALLTYPE getEntityResolver( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISAXEntityResolver **ppResolver) = 0;
+            _Out_  ISAXEntityResolver **ppResolver) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE putEntityResolver( 
             /* [annotation][in] */ 
@@ -15208,7 +15221,7 @@ EXTERN_C const IID IID_ISAXXMLReader;
         
         virtual HRESULT STDMETHODCALLTYPE getContentHandler( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISAXContentHandler **ppHandler) = 0;
+            _Out_  ISAXContentHandler **ppHandler) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE putContentHandler( 
             /* [annotation][in] */ 
@@ -15216,7 +15229,7 @@ EXTERN_C const IID IID_ISAXXMLReader;
         
         virtual HRESULT STDMETHODCALLTYPE getDTDHandler( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISAXDTDHandler **ppHandler) = 0;
+            _Out_  ISAXDTDHandler **ppHandler) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE putDTDHandler( 
             /* [annotation][in] */ 
@@ -15224,7 +15237,7 @@ EXTERN_C const IID IID_ISAXXMLReader;
         
         virtual HRESULT STDMETHODCALLTYPE getErrorHandler( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISAXErrorHandler **ppHandler) = 0;
+            _Out_  ISAXErrorHandler **ppHandler) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE putErrorHandler( 
             /* [annotation][in] */ 
@@ -15232,7 +15245,7 @@ EXTERN_C const IID IID_ISAXXMLReader;
         
         virtual HRESULT STDMETHODCALLTYPE getBaseURL( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  const wchar_t **ppwchBaseUrl) = 0;
+            _Out_  const wchar_t **ppwchBaseUrl) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE putBaseURL( 
             /* [annotation][in] */ 
@@ -15240,7 +15253,7 @@ EXTERN_C const IID IID_ISAXXMLReader;
         
         virtual HRESULT STDMETHODCALLTYPE getSecureBaseURL( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  const wchar_t **ppwchSecureBaseUrl) = 0;
+            _Out_  const wchar_t **ppwchSecureBaseUrl) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE putSecureBaseURL( 
             /* [annotation][in] */ 
@@ -15264,7 +15277,7 @@ EXTERN_C const IID IID_ISAXXMLReader;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -15272,23 +15285,23 @@ EXTERN_C const IID IID_ISAXXMLReader;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISAXXMLReader * This);
+            __RPC__in ISAXXMLReader * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISAXXMLReader * This);
+            __RPC__in ISAXXMLReader * This);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, getFeature)
         HRESULT ( STDMETHODCALLTYPE *getFeature )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvfValue);
+            _Out_  VARIANT_BOOL *pvfValue);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, putFeature)
         HRESULT ( STDMETHODCALLTYPE *putFeature )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][in] */ 
@@ -15296,15 +15309,15 @@ EXTERN_C const IID IID_ISAXXMLReader;
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, getProperty)
         HRESULT ( STDMETHODCALLTYPE *getProperty )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarValue);
+            _Out_  VARIANT *pvarValue);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, putProperty)
         HRESULT ( STDMETHODCALLTYPE *putProperty )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][in] */ 
@@ -15312,84 +15325,84 @@ EXTERN_C const IID IID_ISAXXMLReader;
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, getEntityResolver)
         HRESULT ( STDMETHODCALLTYPE *getEntityResolver )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISAXEntityResolver **ppResolver);
+            _Out_  ISAXEntityResolver **ppResolver);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, putEntityResolver)
         HRESULT ( STDMETHODCALLTYPE *putEntityResolver )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  ISAXEntityResolver *pResolver);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, getContentHandler)
         HRESULT ( STDMETHODCALLTYPE *getContentHandler )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISAXContentHandler **ppHandler);
+            _Out_  ISAXContentHandler **ppHandler);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, putContentHandler)
         HRESULT ( STDMETHODCALLTYPE *putContentHandler )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  ISAXContentHandler *pHandler);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, getDTDHandler)
         HRESULT ( STDMETHODCALLTYPE *getDTDHandler )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISAXDTDHandler **ppHandler);
+            _Out_  ISAXDTDHandler **ppHandler);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, putDTDHandler)
         HRESULT ( STDMETHODCALLTYPE *putDTDHandler )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  ISAXDTDHandler *pHandler);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, getErrorHandler)
         HRESULT ( STDMETHODCALLTYPE *getErrorHandler )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISAXErrorHandler **ppHandler);
+            _Out_  ISAXErrorHandler **ppHandler);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, putErrorHandler)
         HRESULT ( STDMETHODCALLTYPE *putErrorHandler )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  ISAXErrorHandler *pHandler);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, getBaseURL)
         HRESULT ( STDMETHODCALLTYPE *getBaseURL )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  const wchar_t **ppwchBaseUrl);
+            _Out_  const wchar_t **ppwchBaseUrl);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, putBaseURL)
         HRESULT ( STDMETHODCALLTYPE *putBaseURL )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchBaseUrl);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, getSecureBaseURL)
         HRESULT ( STDMETHODCALLTYPE *getSecureBaseURL )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  const wchar_t **ppwchSecureBaseUrl);
+            _Out_  const wchar_t **ppwchSecureBaseUrl);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, putSecureBaseURL)
         HRESULT ( STDMETHODCALLTYPE *putSecureBaseURL )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchSecureBaseUrl);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, parse)
         HRESULT ( STDMETHODCALLTYPE *parse )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [optional][in] */ VARIANT varInput);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, parseURL)
         HRESULT ( STDMETHODCALLTYPE *parseURL )( 
-            ISAXXMLReader * This,
+            __RPC__in ISAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchUrl);
         
@@ -15498,7 +15511,7 @@ EXTERN_C const IID IID_ISAXXMLFilter;
     public:
         virtual HRESULT STDMETHODCALLTYPE getParent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISAXXMLReader **ppReader) = 0;
+            _Out_  ISAXXMLReader **ppReader) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE putParent( 
             /* [annotation][in] */ 
@@ -15515,7 +15528,7 @@ EXTERN_C const IID IID_ISAXXMLFilter;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -15523,23 +15536,23 @@ EXTERN_C const IID IID_ISAXXMLFilter;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISAXXMLFilter * This);
+            __RPC__in ISAXXMLFilter * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISAXXMLFilter * This);
+            __RPC__in ISAXXMLFilter * This);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, getFeature)
         HRESULT ( STDMETHODCALLTYPE *getFeature )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pvfValue);
+            _Out_  VARIANT_BOOL *pvfValue);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, putFeature)
         HRESULT ( STDMETHODCALLTYPE *putFeature )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][in] */ 
@@ -15547,15 +15560,15 @@ EXTERN_C const IID IID_ISAXXMLFilter;
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, getProperty)
         HRESULT ( STDMETHODCALLTYPE *getProperty )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarValue);
+            _Out_  VARIANT *pvarValue);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, putProperty)
         HRESULT ( STDMETHODCALLTYPE *putProperty )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][in] */ 
@@ -15563,96 +15576,96 @@ EXTERN_C const IID IID_ISAXXMLFilter;
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, getEntityResolver)
         HRESULT ( STDMETHODCALLTYPE *getEntityResolver )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISAXEntityResolver **ppResolver);
+            _Out_  ISAXEntityResolver **ppResolver);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, putEntityResolver)
         HRESULT ( STDMETHODCALLTYPE *putEntityResolver )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  ISAXEntityResolver *pResolver);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, getContentHandler)
         HRESULT ( STDMETHODCALLTYPE *getContentHandler )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISAXContentHandler **ppHandler);
+            _Out_  ISAXContentHandler **ppHandler);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, putContentHandler)
         HRESULT ( STDMETHODCALLTYPE *putContentHandler )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  ISAXContentHandler *pHandler);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, getDTDHandler)
         HRESULT ( STDMETHODCALLTYPE *getDTDHandler )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISAXDTDHandler **ppHandler);
+            _Out_  ISAXDTDHandler **ppHandler);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, putDTDHandler)
         HRESULT ( STDMETHODCALLTYPE *putDTDHandler )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  ISAXDTDHandler *pHandler);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, getErrorHandler)
         HRESULT ( STDMETHODCALLTYPE *getErrorHandler )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISAXErrorHandler **ppHandler);
+            _Out_  ISAXErrorHandler **ppHandler);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, putErrorHandler)
         HRESULT ( STDMETHODCALLTYPE *putErrorHandler )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  ISAXErrorHandler *pHandler);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, getBaseURL)
         HRESULT ( STDMETHODCALLTYPE *getBaseURL )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  const wchar_t **ppwchBaseUrl);
+            _Out_  const wchar_t **ppwchBaseUrl);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, putBaseURL)
         HRESULT ( STDMETHODCALLTYPE *putBaseURL )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchBaseUrl);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, getSecureBaseURL)
         HRESULT ( STDMETHODCALLTYPE *getSecureBaseURL )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  const wchar_t **ppwchSecureBaseUrl);
+            _Out_  const wchar_t **ppwchSecureBaseUrl);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, putSecureBaseURL)
         HRESULT ( STDMETHODCALLTYPE *putSecureBaseURL )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchSecureBaseUrl);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, parse)
         HRESULT ( STDMETHODCALLTYPE *parse )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [optional][in] */ VARIANT varInput);
         
         DECLSPEC_XFGVIRT(ISAXXMLReader, parseURL)
         HRESULT ( STDMETHODCALLTYPE *parseURL )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchUrl);
         
         DECLSPEC_XFGVIRT(ISAXXMLFilter, getParent)
         HRESULT ( STDMETHODCALLTYPE *getParent )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISAXXMLReader **ppReader);
+            _Out_  ISAXXMLReader **ppReader);
         
         DECLSPEC_XFGVIRT(ISAXXMLFilter, putParent)
         HRESULT ( STDMETHODCALLTYPE *putParent )( 
-            ISAXXMLFilter * This,
+            __RPC__in ISAXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  ISAXXMLReader *pReader);
         
@@ -15768,19 +15781,19 @@ EXTERN_C const IID IID_ISAXLocator;
     public:
         virtual HRESULT STDMETHODCALLTYPE getColumnNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pnColumn) = 0;
+            _Out_  int *pnColumn) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE getLineNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pnLine) = 0;
+            _Out_  int *pnLine) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE getPublicId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  const wchar_t **ppwchPublicId) = 0;
+            _Out_  const wchar_t **ppwchPublicId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE getSystemId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  const wchar_t **ppwchSystemId) = 0;
+            _Out_  const wchar_t **ppwchSystemId) = 0;
         
     };
     
@@ -15793,7 +15806,7 @@ EXTERN_C const IID IID_ISAXLocator;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISAXLocator * This,
+            __RPC__in ISAXLocator * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -15801,35 +15814,35 @@ EXTERN_C const IID IID_ISAXLocator;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISAXLocator * This);
+            __RPC__in ISAXLocator * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISAXLocator * This);
+            __RPC__in ISAXLocator * This);
         
         DECLSPEC_XFGVIRT(ISAXLocator, getColumnNumber)
         HRESULT ( STDMETHODCALLTYPE *getColumnNumber )( 
-            ISAXLocator * This,
+            __RPC__in ISAXLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pnColumn);
+            _Out_  int *pnColumn);
         
         DECLSPEC_XFGVIRT(ISAXLocator, getLineNumber)
         HRESULT ( STDMETHODCALLTYPE *getLineNumber )( 
-            ISAXLocator * This,
+            __RPC__in ISAXLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pnLine);
+            _Out_  int *pnLine);
         
         DECLSPEC_XFGVIRT(ISAXLocator, getPublicId)
         HRESULT ( STDMETHODCALLTYPE *getPublicId )( 
-            ISAXLocator * This,
+            __RPC__in ISAXLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  const wchar_t **ppwchPublicId);
+            _Out_  const wchar_t **ppwchPublicId);
         
         DECLSPEC_XFGVIRT(ISAXLocator, getSystemId)
         HRESULT ( STDMETHODCALLTYPE *getSystemId )( 
-            ISAXLocator * This,
+            __RPC__in ISAXLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  const wchar_t **ppwchSystemId);
+            _Out_  const wchar_t **ppwchSystemId);
         
         END_INTERFACE
     } ISAXLocatorVtbl;
@@ -15898,7 +15911,7 @@ EXTERN_C const IID IID_ISAXEntityResolver;
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchSystemId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarInput) = 0;
+            _Out_  VARIANT *pvarInput) = 0;
         
     };
     
@@ -15911,7 +15924,7 @@ EXTERN_C const IID IID_ISAXEntityResolver;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISAXEntityResolver * This,
+            __RPC__in ISAXEntityResolver * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -15919,21 +15932,21 @@ EXTERN_C const IID IID_ISAXEntityResolver;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISAXEntityResolver * This);
+            __RPC__in ISAXEntityResolver * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISAXEntityResolver * This);
+            __RPC__in ISAXEntityResolver * This);
         
         DECLSPEC_XFGVIRT(ISAXEntityResolver, resolveEntity)
         HRESULT ( STDMETHODCALLTYPE *resolveEntity )( 
-            ISAXEntityResolver * This,
+            __RPC__in ISAXEntityResolver * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchPublicId,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchSystemId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarInput);
+            _Out_  VARIANT *pvarInput);
         
         END_INTERFACE
     } ISAXEntityResolverVtbl;
@@ -16080,7 +16093,7 @@ EXTERN_C const IID IID_ISAXContentHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISAXContentHandler * This,
+            __RPC__in ISAXContentHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -16088,29 +16101,29 @@ EXTERN_C const IID IID_ISAXContentHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISAXContentHandler * This);
+            __RPC__in ISAXContentHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISAXContentHandler * This);
+            __RPC__in ISAXContentHandler * This);
         
         DECLSPEC_XFGVIRT(ISAXContentHandler, putDocumentLocator)
         HRESULT ( STDMETHODCALLTYPE *putDocumentLocator )( 
-            ISAXContentHandler * This,
+            __RPC__in ISAXContentHandler * This,
             /* [annotation][in] */ 
             _In_  ISAXLocator *pLocator);
         
         DECLSPEC_XFGVIRT(ISAXContentHandler, startDocument)
         HRESULT ( STDMETHODCALLTYPE *startDocument )( 
-            ISAXContentHandler * This);
+            __RPC__in ISAXContentHandler * This);
         
         DECLSPEC_XFGVIRT(ISAXContentHandler, endDocument)
         HRESULT ( STDMETHODCALLTYPE *endDocument )( 
-            ISAXContentHandler * This);
+            __RPC__in ISAXContentHandler * This);
         
         DECLSPEC_XFGVIRT(ISAXContentHandler, startPrefixMapping)
         HRESULT ( STDMETHODCALLTYPE *startPrefixMapping )( 
-            ISAXContentHandler * This,
+            __RPC__in ISAXContentHandler * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchPrefix,
             /* [annotation][in] */ 
@@ -16122,7 +16135,7 @@ EXTERN_C const IID IID_ISAXContentHandler;
         
         DECLSPEC_XFGVIRT(ISAXContentHandler, endPrefixMapping)
         HRESULT ( STDMETHODCALLTYPE *endPrefixMapping )( 
-            ISAXContentHandler * This,
+            __RPC__in ISAXContentHandler * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchPrefix,
             /* [annotation][in] */ 
@@ -16130,7 +16143,7 @@ EXTERN_C const IID IID_ISAXContentHandler;
         
         DECLSPEC_XFGVIRT(ISAXContentHandler, startElement)
         HRESULT ( STDMETHODCALLTYPE *startElement )( 
-            ISAXContentHandler * This,
+            __RPC__in ISAXContentHandler * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchNamespaceUri,
             /* [annotation][in] */ 
@@ -16148,7 +16161,7 @@ EXTERN_C const IID IID_ISAXContentHandler;
         
         DECLSPEC_XFGVIRT(ISAXContentHandler, endElement)
         HRESULT ( STDMETHODCALLTYPE *endElement )( 
-            ISAXContentHandler * This,
+            __RPC__in ISAXContentHandler * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchNamespaceUri,
             /* [annotation][in] */ 
@@ -16164,7 +16177,7 @@ EXTERN_C const IID IID_ISAXContentHandler;
         
         DECLSPEC_XFGVIRT(ISAXContentHandler, characters)
         HRESULT ( STDMETHODCALLTYPE *characters )( 
-            ISAXContentHandler * This,
+            __RPC__in ISAXContentHandler * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchChars,
             /* [annotation][in] */ 
@@ -16172,7 +16185,7 @@ EXTERN_C const IID IID_ISAXContentHandler;
         
         DECLSPEC_XFGVIRT(ISAXContentHandler, ignorableWhitespace)
         HRESULT ( STDMETHODCALLTYPE *ignorableWhitespace )( 
-            ISAXContentHandler * This,
+            __RPC__in ISAXContentHandler * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchChars,
             /* [annotation][in] */ 
@@ -16180,7 +16193,7 @@ EXTERN_C const IID IID_ISAXContentHandler;
         
         DECLSPEC_XFGVIRT(ISAXContentHandler, processingInstruction)
         HRESULT ( STDMETHODCALLTYPE *processingInstruction )( 
-            ISAXContentHandler * This,
+            __RPC__in ISAXContentHandler * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchTarget,
             /* [annotation][in] */ 
@@ -16192,7 +16205,7 @@ EXTERN_C const IID IID_ISAXContentHandler;
         
         DECLSPEC_XFGVIRT(ISAXContentHandler, skippedEntity)
         HRESULT ( STDMETHODCALLTYPE *skippedEntity )( 
-            ISAXContentHandler * This,
+            __RPC__in ISAXContentHandler * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][in] */ 
@@ -16323,7 +16336,7 @@ EXTERN_C const IID IID_ISAXDTDHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISAXDTDHandler * This,
+            __RPC__in ISAXDTDHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -16331,15 +16344,15 @@ EXTERN_C const IID IID_ISAXDTDHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISAXDTDHandler * This);
+            __RPC__in ISAXDTDHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISAXDTDHandler * This);
+            __RPC__in ISAXDTDHandler * This);
         
         DECLSPEC_XFGVIRT(ISAXDTDHandler, notationDecl)
         HRESULT ( STDMETHODCALLTYPE *notationDecl )( 
-            ISAXDTDHandler * This,
+            __RPC__in ISAXDTDHandler * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][in] */ 
@@ -16355,7 +16368,7 @@ EXTERN_C const IID IID_ISAXDTDHandler;
         
         DECLSPEC_XFGVIRT(ISAXDTDHandler, unparsedEntityDecl)
         HRESULT ( STDMETHODCALLTYPE *unparsedEntityDecl )( 
-            ISAXDTDHandler * This,
+            __RPC__in ISAXDTDHandler * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][in] */ 
@@ -16463,7 +16476,7 @@ EXTERN_C const IID IID_ISAXErrorHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISAXErrorHandler * This,
+            __RPC__in ISAXErrorHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -16471,15 +16484,15 @@ EXTERN_C const IID IID_ISAXErrorHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISAXErrorHandler * This);
+            __RPC__in ISAXErrorHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISAXErrorHandler * This);
+            __RPC__in ISAXErrorHandler * This);
         
         DECLSPEC_XFGVIRT(ISAXErrorHandler, error)
         HRESULT ( STDMETHODCALLTYPE *error )( 
-            ISAXErrorHandler * This,
+            __RPC__in ISAXErrorHandler * This,
             /* [annotation][in] */ 
             _In_  ISAXLocator *pLocator,
             /* [annotation][in] */ 
@@ -16489,7 +16502,7 @@ EXTERN_C const IID IID_ISAXErrorHandler;
         
         DECLSPEC_XFGVIRT(ISAXErrorHandler, fatalError)
         HRESULT ( STDMETHODCALLTYPE *fatalError )( 
-            ISAXErrorHandler * This,
+            __RPC__in ISAXErrorHandler * This,
             /* [annotation][in] */ 
             _In_  ISAXLocator *pLocator,
             /* [annotation][in] */ 
@@ -16499,7 +16512,7 @@ EXTERN_C const IID IID_ISAXErrorHandler;
         
         DECLSPEC_XFGVIRT(ISAXErrorHandler, ignorableWarning)
         HRESULT ( STDMETHODCALLTYPE *ignorableWarning )( 
-            ISAXErrorHandler * This,
+            __RPC__in ISAXErrorHandler * This,
             /* [annotation][in] */ 
             _In_  ISAXLocator *pLocator,
             /* [annotation][in] */ 
@@ -16614,7 +16627,7 @@ EXTERN_C const IID IID_ISAXLexicalHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISAXLexicalHandler * This,
+            __RPC__in ISAXLexicalHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -16622,15 +16635,15 @@ EXTERN_C const IID IID_ISAXLexicalHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISAXLexicalHandler * This);
+            __RPC__in ISAXLexicalHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISAXLexicalHandler * This);
+            __RPC__in ISAXLexicalHandler * This);
         
         DECLSPEC_XFGVIRT(ISAXLexicalHandler, startDTD)
         HRESULT ( STDMETHODCALLTYPE *startDTD )( 
-            ISAXLexicalHandler * This,
+            __RPC__in ISAXLexicalHandler * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][in] */ 
@@ -16646,11 +16659,11 @@ EXTERN_C const IID IID_ISAXLexicalHandler;
         
         DECLSPEC_XFGVIRT(ISAXLexicalHandler, endDTD)
         HRESULT ( STDMETHODCALLTYPE *endDTD )( 
-            ISAXLexicalHandler * This);
+            __RPC__in ISAXLexicalHandler * This);
         
         DECLSPEC_XFGVIRT(ISAXLexicalHandler, startEntity)
         HRESULT ( STDMETHODCALLTYPE *startEntity )( 
-            ISAXLexicalHandler * This,
+            __RPC__in ISAXLexicalHandler * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][in] */ 
@@ -16658,7 +16671,7 @@ EXTERN_C const IID IID_ISAXLexicalHandler;
         
         DECLSPEC_XFGVIRT(ISAXLexicalHandler, endEntity)
         HRESULT ( STDMETHODCALLTYPE *endEntity )( 
-            ISAXLexicalHandler * This,
+            __RPC__in ISAXLexicalHandler * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][in] */ 
@@ -16666,15 +16679,15 @@ EXTERN_C const IID IID_ISAXLexicalHandler;
         
         DECLSPEC_XFGVIRT(ISAXLexicalHandler, startCDATA)
         HRESULT ( STDMETHODCALLTYPE *startCDATA )( 
-            ISAXLexicalHandler * This);
+            __RPC__in ISAXLexicalHandler * This);
         
         DECLSPEC_XFGVIRT(ISAXLexicalHandler, endCDATA)
         HRESULT ( STDMETHODCALLTYPE *endCDATA )( 
-            ISAXLexicalHandler * This);
+            __RPC__in ISAXLexicalHandler * This);
         
         DECLSPEC_XFGVIRT(ISAXLexicalHandler, comment)
         HRESULT ( STDMETHODCALLTYPE *comment )( 
-            ISAXLexicalHandler * This,
+            __RPC__in ISAXLexicalHandler * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchChars,
             /* [annotation][in] */ 
@@ -16817,7 +16830,7 @@ EXTERN_C const IID IID_ISAXDeclHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISAXDeclHandler * This,
+            __RPC__in ISAXDeclHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -16825,15 +16838,15 @@ EXTERN_C const IID IID_ISAXDeclHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISAXDeclHandler * This);
+            __RPC__in ISAXDeclHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISAXDeclHandler * This);
+            __RPC__in ISAXDeclHandler * This);
         
         DECLSPEC_XFGVIRT(ISAXDeclHandler, elementDecl)
         HRESULT ( STDMETHODCALLTYPE *elementDecl )( 
-            ISAXDeclHandler * This,
+            __RPC__in ISAXDeclHandler * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][in] */ 
@@ -16845,7 +16858,7 @@ EXTERN_C const IID IID_ISAXDeclHandler;
         
         DECLSPEC_XFGVIRT(ISAXDeclHandler, attributeDecl)
         HRESULT ( STDMETHODCALLTYPE *attributeDecl )( 
-            ISAXDeclHandler * This,
+            __RPC__in ISAXDeclHandler * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchElementName,
             /* [annotation][in] */ 
@@ -16869,7 +16882,7 @@ EXTERN_C const IID IID_ISAXDeclHandler;
         
         DECLSPEC_XFGVIRT(ISAXDeclHandler, internalEntityDecl)
         HRESULT ( STDMETHODCALLTYPE *internalEntityDecl )( 
-            ISAXDeclHandler * This,
+            __RPC__in ISAXDeclHandler * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][in] */ 
@@ -16881,7 +16894,7 @@ EXTERN_C const IID IID_ISAXDeclHandler;
         
         DECLSPEC_XFGVIRT(ISAXDeclHandler, externalEntityDecl)
         HRESULT ( STDMETHODCALLTYPE *externalEntityDecl )( 
-            ISAXDeclHandler * This,
+            __RPC__in ISAXDeclHandler * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchName,
             /* [annotation][in] */ 
@@ -16958,7 +16971,7 @@ EXTERN_C const IID IID_ISAXAttributes;
     public:
         virtual HRESULT STDMETHODCALLTYPE getLength( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pnLength) = 0;
+            _Out_  int *pnLength) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE getURI( 
             /* [annotation][in] */ 
@@ -17010,7 +17023,7 @@ EXTERN_C const IID IID_ISAXAttributes;
             /* [annotation][in] */ 
             _In_  int cchLocalName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pnIndex) = 0;
+            _Out_  int *pnIndex) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE getIndexFromQName( 
             /* [annotation][in] */ 
@@ -17018,7 +17031,7 @@ EXTERN_C const IID IID_ISAXAttributes;
             /* [annotation][in] */ 
             _In_  int cchQName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pnIndex) = 0;
+            _Out_  int *pnIndex) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE getType( 
             /* [annotation][in] */ 
@@ -17095,7 +17108,7 @@ EXTERN_C const IID IID_ISAXAttributes;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISAXAttributes * This,
+            __RPC__in ISAXAttributes * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -17103,21 +17116,21 @@ EXTERN_C const IID IID_ISAXAttributes;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISAXAttributes * This);
+            __RPC__in ISAXAttributes * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISAXAttributes * This);
+            __RPC__in ISAXAttributes * This);
         
         DECLSPEC_XFGVIRT(ISAXAttributes, getLength)
         HRESULT ( STDMETHODCALLTYPE *getLength )( 
-            ISAXAttributes * This,
+            __RPC__in ISAXAttributes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pnLength);
+            _Out_  int *pnLength);
         
         DECLSPEC_XFGVIRT(ISAXAttributes, getURI)
         HRESULT ( STDMETHODCALLTYPE *getURI )( 
-            ISAXAttributes * This,
+            __RPC__in ISAXAttributes * This,
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][out] */ 
@@ -17127,7 +17140,7 @@ EXTERN_C const IID IID_ISAXAttributes;
         
         DECLSPEC_XFGVIRT(ISAXAttributes, getLocalName)
         HRESULT ( STDMETHODCALLTYPE *getLocalName )( 
-            ISAXAttributes * This,
+            __RPC__in ISAXAttributes * This,
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][out] */ 
@@ -17137,7 +17150,7 @@ EXTERN_C const IID IID_ISAXAttributes;
         
         DECLSPEC_XFGVIRT(ISAXAttributes, getQName)
         HRESULT ( STDMETHODCALLTYPE *getQName )( 
-            ISAXAttributes * This,
+            __RPC__in ISAXAttributes * This,
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][out] */ 
@@ -17147,7 +17160,7 @@ EXTERN_C const IID IID_ISAXAttributes;
         
         DECLSPEC_XFGVIRT(ISAXAttributes, getName)
         HRESULT ( STDMETHODCALLTYPE *getName )( 
-            ISAXAttributes * This,
+            __RPC__in ISAXAttributes * This,
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][out] */ 
@@ -17165,7 +17178,7 @@ EXTERN_C const IID IID_ISAXAttributes;
         
         DECLSPEC_XFGVIRT(ISAXAttributes, getIndexFromName)
         HRESULT ( STDMETHODCALLTYPE *getIndexFromName )( 
-            ISAXAttributes * This,
+            __RPC__in ISAXAttributes * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchUri,
             /* [annotation][in] */ 
@@ -17175,21 +17188,21 @@ EXTERN_C const IID IID_ISAXAttributes;
             /* [annotation][in] */ 
             _In_  int cchLocalName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pnIndex);
+            _Out_  int *pnIndex);
         
         DECLSPEC_XFGVIRT(ISAXAttributes, getIndexFromQName)
         HRESULT ( STDMETHODCALLTYPE *getIndexFromQName )( 
-            ISAXAttributes * This,
+            __RPC__in ISAXAttributes * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchQName,
             /* [annotation][in] */ 
             _In_  int cchQName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *pnIndex);
+            _Out_  int *pnIndex);
         
         DECLSPEC_XFGVIRT(ISAXAttributes, getType)
         HRESULT ( STDMETHODCALLTYPE *getType )( 
-            ISAXAttributes * This,
+            __RPC__in ISAXAttributes * This,
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][out] */ 
@@ -17199,7 +17212,7 @@ EXTERN_C const IID IID_ISAXAttributes;
         
         DECLSPEC_XFGVIRT(ISAXAttributes, getTypeFromName)
         HRESULT ( STDMETHODCALLTYPE *getTypeFromName )( 
-            ISAXAttributes * This,
+            __RPC__in ISAXAttributes * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchUri,
             /* [annotation][in] */ 
@@ -17215,7 +17228,7 @@ EXTERN_C const IID IID_ISAXAttributes;
         
         DECLSPEC_XFGVIRT(ISAXAttributes, getTypeFromQName)
         HRESULT ( STDMETHODCALLTYPE *getTypeFromQName )( 
-            ISAXAttributes * This,
+            __RPC__in ISAXAttributes * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchQName,
             /* [annotation][in] */ 
@@ -17227,7 +17240,7 @@ EXTERN_C const IID IID_ISAXAttributes;
         
         DECLSPEC_XFGVIRT(ISAXAttributes, getValue)
         HRESULT ( STDMETHODCALLTYPE *getValue )( 
-            ISAXAttributes * This,
+            __RPC__in ISAXAttributes * This,
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][out] */ 
@@ -17237,7 +17250,7 @@ EXTERN_C const IID IID_ISAXAttributes;
         
         DECLSPEC_XFGVIRT(ISAXAttributes, getValueFromName)
         HRESULT ( STDMETHODCALLTYPE *getValueFromName )( 
-            ISAXAttributes * This,
+            __RPC__in ISAXAttributes * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchUri,
             /* [annotation][in] */ 
@@ -17253,7 +17266,7 @@ EXTERN_C const IID IID_ISAXAttributes;
         
         DECLSPEC_XFGVIRT(ISAXAttributes, getValueFromQName)
         HRESULT ( STDMETHODCALLTYPE *getValueFromQName )( 
-            ISAXAttributes * This,
+            __RPC__in ISAXAttributes * This,
             /* [annotation][in] */ 
             _In_  const wchar_t *pwchQName,
             /* [annotation][in] */ 
@@ -17355,7 +17368,7 @@ EXTERN_C const IID IID_IVBSAXXMLReader;
             /* [annotation][in] */ 
             _In_  BSTR strName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fValue) = 0;
+            _Out_  VARIANT_BOOL *fValue) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE putFeature( 
             /* [annotation][in] */ 
@@ -17367,7 +17380,7 @@ EXTERN_C const IID IID_IVBSAXXMLReader;
             /* [annotation][in] */ 
             _In_  BSTR strName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varValue) = 0;
+            _Out_  VARIANT *varValue) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE putProperty( 
             /* [annotation][in] */ 
@@ -17377,7 +17390,7 @@ EXTERN_C const IID IID_IVBSAXXMLReader;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_entityResolver( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXEntityResolver **oResolver) = 0;
+            _Out_  IVBSAXEntityResolver **oResolver) = 0;
         
         virtual /* [helpstring][id][propputref] */ HRESULT STDMETHODCALLTYPE putref_entityResolver( 
             /* [annotation][in] */ 
@@ -17385,7 +17398,7 @@ EXTERN_C const IID IID_IVBSAXXMLReader;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_contentHandler( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXContentHandler **oHandler) = 0;
+            _Out_  IVBSAXContentHandler **oHandler) = 0;
         
         virtual /* [helpstring][id][propputref] */ HRESULT STDMETHODCALLTYPE putref_contentHandler( 
             /* [annotation][in] */ 
@@ -17393,7 +17406,7 @@ EXTERN_C const IID IID_IVBSAXXMLReader;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_dtdHandler( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXDTDHandler **oHandler) = 0;
+            _Out_  IVBSAXDTDHandler **oHandler) = 0;
         
         virtual /* [helpstring][id][propputref] */ HRESULT STDMETHODCALLTYPE putref_dtdHandler( 
             /* [annotation][in] */ 
@@ -17401,7 +17414,7 @@ EXTERN_C const IID IID_IVBSAXXMLReader;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_errorHandler( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXErrorHandler **oHandler) = 0;
+            _Out_  IVBSAXErrorHandler **oHandler) = 0;
         
         virtual /* [helpstring][id][propputref] */ HRESULT STDMETHODCALLTYPE putref_errorHandler( 
             /* [annotation][in] */ 
@@ -17409,7 +17422,7 @@ EXTERN_C const IID IID_IVBSAXXMLReader;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_baseURL( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strBaseURL) = 0;
+            _Out_  BSTR *strBaseURL) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_baseURL( 
             /* [annotation][in] */ 
@@ -17417,7 +17430,7 @@ EXTERN_C const IID IID_IVBSAXXMLReader;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_secureBaseURL( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strSecureBaseURL) = 0;
+            _Out_  BSTR *strSecureBaseURL) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_secureBaseURL( 
             /* [annotation][in] */ 
@@ -17441,7 +17454,7 @@ EXTERN_C const IID IID_IVBSAXXMLReader;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -17449,21 +17462,21 @@ EXTERN_C const IID IID_IVBSAXXMLReader;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IVBSAXXMLReader * This);
+            __RPC__in IVBSAXXMLReader * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IVBSAXXMLReader * This);
+            __RPC__in IVBSAXXMLReader * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -17473,12 +17486,12 @@ EXTERN_C const IID IID_IVBSAXXMLReader;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -17486,7 +17499,7 @@ EXTERN_C const IID IID_IVBSAXXMLReader;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -17506,15 +17519,15 @@ EXTERN_C const IID IID_IVBSAXXMLReader;
         
         DECLSPEC_XFGVIRT(IVBSAXXMLReader, getFeature)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getFeature )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  BSTR strName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fValue);
+            _Out_  VARIANT_BOOL *fValue);
         
         DECLSPEC_XFGVIRT(IVBSAXXMLReader, putFeature)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *putFeature )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  BSTR strName,
             /* [annotation][in] */ 
@@ -17522,15 +17535,15 @@ EXTERN_C const IID IID_IVBSAXXMLReader;
         
         DECLSPEC_XFGVIRT(IVBSAXXMLReader, getProperty)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getProperty )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  BSTR strName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varValue);
+            _Out_  VARIANT *varValue);
         
         DECLSPEC_XFGVIRT(IVBSAXXMLReader, putProperty)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *putProperty )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  BSTR strName,
             /* [annotation][in] */ 
@@ -17538,84 +17551,84 @@ EXTERN_C const IID IID_IVBSAXXMLReader;
         
         DECLSPEC_XFGVIRT(IVBSAXXMLReader, get_entityResolver)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_entityResolver )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXEntityResolver **oResolver);
+            _Out_  IVBSAXEntityResolver **oResolver);
         
         DECLSPEC_XFGVIRT(IVBSAXXMLReader, putref_entityResolver)
         /* [helpstring][id][propputref] */ HRESULT ( STDMETHODCALLTYPE *putref_entityResolver )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  IVBSAXEntityResolver *oResolver);
         
         DECLSPEC_XFGVIRT(IVBSAXXMLReader, get_contentHandler)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_contentHandler )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXContentHandler **oHandler);
+            _Out_  IVBSAXContentHandler **oHandler);
         
         DECLSPEC_XFGVIRT(IVBSAXXMLReader, putref_contentHandler)
         /* [helpstring][id][propputref] */ HRESULT ( STDMETHODCALLTYPE *putref_contentHandler )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  IVBSAXContentHandler *oHandler);
         
         DECLSPEC_XFGVIRT(IVBSAXXMLReader, get_dtdHandler)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_dtdHandler )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXDTDHandler **oHandler);
+            _Out_  IVBSAXDTDHandler **oHandler);
         
         DECLSPEC_XFGVIRT(IVBSAXXMLReader, putref_dtdHandler)
         /* [helpstring][id][propputref] */ HRESULT ( STDMETHODCALLTYPE *putref_dtdHandler )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  IVBSAXDTDHandler *oHandler);
         
         DECLSPEC_XFGVIRT(IVBSAXXMLReader, get_errorHandler)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_errorHandler )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXErrorHandler **oHandler);
+            _Out_  IVBSAXErrorHandler **oHandler);
         
         DECLSPEC_XFGVIRT(IVBSAXXMLReader, putref_errorHandler)
         /* [helpstring][id][propputref] */ HRESULT ( STDMETHODCALLTYPE *putref_errorHandler )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  IVBSAXErrorHandler *oHandler);
         
         DECLSPEC_XFGVIRT(IVBSAXXMLReader, get_baseURL)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_baseURL )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strBaseURL);
+            _Out_  BSTR *strBaseURL);
         
         DECLSPEC_XFGVIRT(IVBSAXXMLReader, put_baseURL)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_baseURL )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  BSTR strBaseURL);
         
         DECLSPEC_XFGVIRT(IVBSAXXMLReader, get_secureBaseURL)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_secureBaseURL )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strSecureBaseURL);
+            _Out_  BSTR *strSecureBaseURL);
         
         DECLSPEC_XFGVIRT(IVBSAXXMLReader, put_secureBaseURL)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_secureBaseURL )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  BSTR strSecureBaseURL);
         
         DECLSPEC_XFGVIRT(IVBSAXXMLReader, parse)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *parse )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [optional][in] */ VARIANT varInput);
         
         DECLSPEC_XFGVIRT(IVBSAXXMLReader, parseURL)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *parseURL )( 
-            IVBSAXXMLReader * This,
+            __RPC__in IVBSAXXMLReader * This,
             /* [annotation][in] */ 
             _In_  BSTR strURL);
         
@@ -17737,7 +17750,7 @@ EXTERN_C const IID IID_IVBSAXXMLFilter;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_parent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXXMLReader **oReader) = 0;
+            _Out_  IVBSAXXMLReader **oReader) = 0;
         
         virtual /* [helpstring][id][propputref] */ HRESULT STDMETHODCALLTYPE putref_parent( 
             /* [annotation][in] */ 
@@ -17754,7 +17767,7 @@ EXTERN_C const IID IID_IVBSAXXMLFilter;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IVBSAXXMLFilter * This,
+            __RPC__in IVBSAXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -17762,21 +17775,21 @@ EXTERN_C const IID IID_IVBSAXXMLFilter;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IVBSAXXMLFilter * This);
+            __RPC__in IVBSAXXMLFilter * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IVBSAXXMLFilter * This);
+            __RPC__in IVBSAXXMLFilter * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IVBSAXXMLFilter * This,
+            __RPC__in IVBSAXXMLFilter * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IVBSAXXMLFilter * This,
+            __RPC__in IVBSAXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -17786,12 +17799,12 @@ EXTERN_C const IID IID_IVBSAXXMLFilter;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IVBSAXXMLFilter * This,
+            __RPC__in IVBSAXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -17799,7 +17812,7 @@ EXTERN_C const IID IID_IVBSAXXMLFilter;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IVBSAXXMLFilter * This,
+            __RPC__in IVBSAXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -17819,13 +17832,13 @@ EXTERN_C const IID IID_IVBSAXXMLFilter;
         
         DECLSPEC_XFGVIRT(IVBSAXXMLFilter, get_parent)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_parent )( 
-            IVBSAXXMLFilter * This,
+            __RPC__in IVBSAXXMLFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXXMLReader **oReader);
+            _Out_  IVBSAXXMLReader **oReader);
         
         DECLSPEC_XFGVIRT(IVBSAXXMLFilter, putref_parent)
         /* [helpstring][id][propputref] */ HRESULT ( STDMETHODCALLTYPE *putref_parent )( 
-            IVBSAXXMLFilter * This,
+            __RPC__in IVBSAXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  IVBSAXXMLReader *oReader);
         
@@ -17899,19 +17912,19 @@ EXTERN_C const IID IID_IVBSAXLocator;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_columnNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *nColumn) = 0;
+            _Out_  int *nColumn) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_lineNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *nLine) = 0;
+            _Out_  int *nLine) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_publicId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strPublicId) = 0;
+            _Out_  BSTR *strPublicId) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_systemId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strSystemId) = 0;
+            _Out_  BSTR *strSystemId) = 0;
         
     };
     
@@ -17924,7 +17937,7 @@ EXTERN_C const IID IID_IVBSAXLocator;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IVBSAXLocator * This,
+            __RPC__in IVBSAXLocator * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -17932,21 +17945,21 @@ EXTERN_C const IID IID_IVBSAXLocator;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IVBSAXLocator * This);
+            __RPC__in IVBSAXLocator * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IVBSAXLocator * This);
+            __RPC__in IVBSAXLocator * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IVBSAXLocator * This,
+            __RPC__in IVBSAXLocator * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IVBSAXLocator * This,
+            __RPC__in IVBSAXLocator * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -17956,12 +17969,12 @@ EXTERN_C const IID IID_IVBSAXLocator;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IVBSAXLocator * This,
+            __RPC__in IVBSAXLocator * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -17969,7 +17982,7 @@ EXTERN_C const IID IID_IVBSAXLocator;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IVBSAXLocator * This,
+            __RPC__in IVBSAXLocator * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -17989,27 +18002,27 @@ EXTERN_C const IID IID_IVBSAXLocator;
         
         DECLSPEC_XFGVIRT(IVBSAXLocator, get_columnNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_columnNumber )( 
-            IVBSAXLocator * This,
+            __RPC__in IVBSAXLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *nColumn);
+            _Out_  int *nColumn);
         
         DECLSPEC_XFGVIRT(IVBSAXLocator, get_lineNumber)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lineNumber )( 
-            IVBSAXLocator * This,
+            __RPC__in IVBSAXLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *nLine);
+            _Out_  int *nLine);
         
         DECLSPEC_XFGVIRT(IVBSAXLocator, get_publicId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_publicId )( 
-            IVBSAXLocator * This,
+            __RPC__in IVBSAXLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strPublicId);
+            _Out_  BSTR *strPublicId);
         
         DECLSPEC_XFGVIRT(IVBSAXLocator, get_systemId)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_systemId )( 
-            IVBSAXLocator * This,
+            __RPC__in IVBSAXLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strSystemId);
+            _Out_  BSTR *strSystemId);
         
         END_INTERFACE
     } IVBSAXLocatorVtbl;
@@ -18091,7 +18104,7 @@ EXTERN_C const IID IID_IVBSAXEntityResolver;
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strSystemId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varInput) = 0;
+            _Out_  VARIANT *varInput) = 0;
         
     };
     
@@ -18104,7 +18117,7 @@ EXTERN_C const IID IID_IVBSAXEntityResolver;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IVBSAXEntityResolver * This,
+            __RPC__in IVBSAXEntityResolver * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -18112,21 +18125,21 @@ EXTERN_C const IID IID_IVBSAXEntityResolver;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IVBSAXEntityResolver * This);
+            __RPC__in IVBSAXEntityResolver * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IVBSAXEntityResolver * This);
+            __RPC__in IVBSAXEntityResolver * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IVBSAXEntityResolver * This,
+            __RPC__in IVBSAXEntityResolver * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IVBSAXEntityResolver * This,
+            __RPC__in IVBSAXEntityResolver * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -18136,12 +18149,12 @@ EXTERN_C const IID IID_IVBSAXEntityResolver;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IVBSAXEntityResolver * This,
+            __RPC__in IVBSAXEntityResolver * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -18149,7 +18162,7 @@ EXTERN_C const IID IID_IVBSAXEntityResolver;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IVBSAXEntityResolver * This,
+            __RPC__in IVBSAXEntityResolver * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -18169,13 +18182,13 @@ EXTERN_C const IID IID_IVBSAXEntityResolver;
         
         DECLSPEC_XFGVIRT(IVBSAXEntityResolver, resolveEntity)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *resolveEntity )( 
-            IVBSAXEntityResolver * This,
+            __RPC__in IVBSAXEntityResolver * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strPublicId,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strSystemId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varInput);
+            _Out_  VARIANT *varInput);
         
         END_INTERFACE
     } IVBSAXEntityResolverVtbl;
@@ -18307,7 +18320,7 @@ EXTERN_C const IID IID_IVBSAXContentHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IVBSAXContentHandler * This,
+            __RPC__in IVBSAXContentHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -18315,21 +18328,21 @@ EXTERN_C const IID IID_IVBSAXContentHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IVBSAXContentHandler * This);
+            __RPC__in IVBSAXContentHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IVBSAXContentHandler * This);
+            __RPC__in IVBSAXContentHandler * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IVBSAXContentHandler * This,
+            __RPC__in IVBSAXContentHandler * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IVBSAXContentHandler * This,
+            __RPC__in IVBSAXContentHandler * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -18339,12 +18352,12 @@ EXTERN_C const IID IID_IVBSAXContentHandler;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IVBSAXContentHandler * This,
+            __RPC__in IVBSAXContentHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -18352,7 +18365,7 @@ EXTERN_C const IID IID_IVBSAXContentHandler;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IVBSAXContentHandler * This,
+            __RPC__in IVBSAXContentHandler * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -18372,21 +18385,21 @@ EXTERN_C const IID IID_IVBSAXContentHandler;
         
         DECLSPEC_XFGVIRT(IVBSAXContentHandler, putref_documentLocator)
         /* [helpstring][id][propputref] */ HRESULT ( STDMETHODCALLTYPE *putref_documentLocator )( 
-            IVBSAXContentHandler * This,
+            __RPC__in IVBSAXContentHandler * This,
             /* [annotation][in] */ 
             _In_  IVBSAXLocator *oLocator);
         
         DECLSPEC_XFGVIRT(IVBSAXContentHandler, startDocument)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *startDocument )( 
-            IVBSAXContentHandler * This);
+            __RPC__in IVBSAXContentHandler * This);
         
         DECLSPEC_XFGVIRT(IVBSAXContentHandler, endDocument)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *endDocument )( 
-            IVBSAXContentHandler * This);
+            __RPC__in IVBSAXContentHandler * This);
         
         DECLSPEC_XFGVIRT(IVBSAXContentHandler, startPrefixMapping)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *startPrefixMapping )( 
-            IVBSAXContentHandler * This,
+            __RPC__in IVBSAXContentHandler * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strPrefix,
             /* [annotation][out][in] */ 
@@ -18394,13 +18407,13 @@ EXTERN_C const IID IID_IVBSAXContentHandler;
         
         DECLSPEC_XFGVIRT(IVBSAXContentHandler, endPrefixMapping)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *endPrefixMapping )( 
-            IVBSAXContentHandler * This,
+            __RPC__in IVBSAXContentHandler * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strPrefix);
         
         DECLSPEC_XFGVIRT(IVBSAXContentHandler, startElement)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *startElement )( 
-            IVBSAXContentHandler * This,
+            __RPC__in IVBSAXContentHandler * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strNamespaceURI,
             /* [annotation][out][in] */ 
@@ -18412,7 +18425,7 @@ EXTERN_C const IID IID_IVBSAXContentHandler;
         
         DECLSPEC_XFGVIRT(IVBSAXContentHandler, endElement)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *endElement )( 
-            IVBSAXContentHandler * This,
+            __RPC__in IVBSAXContentHandler * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strNamespaceURI,
             /* [annotation][out][in] */ 
@@ -18422,19 +18435,19 @@ EXTERN_C const IID IID_IVBSAXContentHandler;
         
         DECLSPEC_XFGVIRT(IVBSAXContentHandler, characters)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *characters )( 
-            IVBSAXContentHandler * This,
+            __RPC__in IVBSAXContentHandler * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strChars);
         
         DECLSPEC_XFGVIRT(IVBSAXContentHandler, ignorableWhitespace)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ignorableWhitespace )( 
-            IVBSAXContentHandler * This,
+            __RPC__in IVBSAXContentHandler * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strChars);
         
         DECLSPEC_XFGVIRT(IVBSAXContentHandler, processingInstruction)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *processingInstruction )( 
-            IVBSAXContentHandler * This,
+            __RPC__in IVBSAXContentHandler * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strTarget,
             /* [annotation][out][in] */ 
@@ -18442,7 +18455,7 @@ EXTERN_C const IID IID_IVBSAXContentHandler;
         
         DECLSPEC_XFGVIRT(IVBSAXContentHandler, skippedEntity)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *skippedEntity )( 
-            IVBSAXContentHandler * This,
+            __RPC__in IVBSAXContentHandler * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strName);
         
@@ -18570,7 +18583,7 @@ EXTERN_C const IID IID_IVBSAXDTDHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IVBSAXDTDHandler * This,
+            __RPC__in IVBSAXDTDHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -18578,21 +18591,21 @@ EXTERN_C const IID IID_IVBSAXDTDHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IVBSAXDTDHandler * This);
+            __RPC__in IVBSAXDTDHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IVBSAXDTDHandler * This);
+            __RPC__in IVBSAXDTDHandler * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IVBSAXDTDHandler * This,
+            __RPC__in IVBSAXDTDHandler * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IVBSAXDTDHandler * This,
+            __RPC__in IVBSAXDTDHandler * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -18602,12 +18615,12 @@ EXTERN_C const IID IID_IVBSAXDTDHandler;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IVBSAXDTDHandler * This,
+            __RPC__in IVBSAXDTDHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -18615,7 +18628,7 @@ EXTERN_C const IID IID_IVBSAXDTDHandler;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IVBSAXDTDHandler * This,
+            __RPC__in IVBSAXDTDHandler * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -18635,7 +18648,7 @@ EXTERN_C const IID IID_IVBSAXDTDHandler;
         
         DECLSPEC_XFGVIRT(IVBSAXDTDHandler, notationDecl)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *notationDecl )( 
-            IVBSAXDTDHandler * This,
+            __RPC__in IVBSAXDTDHandler * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strName,
             /* [annotation][out][in] */ 
@@ -18645,7 +18658,7 @@ EXTERN_C const IID IID_IVBSAXDTDHandler;
         
         DECLSPEC_XFGVIRT(IVBSAXDTDHandler, unparsedEntityDecl)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *unparsedEntityDecl )( 
-            IVBSAXDTDHandler * This,
+            __RPC__in IVBSAXDTDHandler * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strName,
             /* [annotation][out][in] */ 
@@ -18758,7 +18771,7 @@ EXTERN_C const IID IID_IVBSAXErrorHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IVBSAXErrorHandler * This,
+            __RPC__in IVBSAXErrorHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -18766,21 +18779,21 @@ EXTERN_C const IID IID_IVBSAXErrorHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IVBSAXErrorHandler * This);
+            __RPC__in IVBSAXErrorHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IVBSAXErrorHandler * This);
+            __RPC__in IVBSAXErrorHandler * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IVBSAXErrorHandler * This,
+            __RPC__in IVBSAXErrorHandler * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IVBSAXErrorHandler * This,
+            __RPC__in IVBSAXErrorHandler * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -18790,12 +18803,12 @@ EXTERN_C const IID IID_IVBSAXErrorHandler;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IVBSAXErrorHandler * This,
+            __RPC__in IVBSAXErrorHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -18803,7 +18816,7 @@ EXTERN_C const IID IID_IVBSAXErrorHandler;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IVBSAXErrorHandler * This,
+            __RPC__in IVBSAXErrorHandler * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -18823,7 +18836,7 @@ EXTERN_C const IID IID_IVBSAXErrorHandler;
         
         DECLSPEC_XFGVIRT(IVBSAXErrorHandler, error)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *error )( 
-            IVBSAXErrorHandler * This,
+            __RPC__in IVBSAXErrorHandler * This,
             /* [annotation][in] */ 
             _In_  IVBSAXLocator *oLocator,
             /* [annotation][out][in] */ 
@@ -18833,7 +18846,7 @@ EXTERN_C const IID IID_IVBSAXErrorHandler;
         
         DECLSPEC_XFGVIRT(IVBSAXErrorHandler, fatalError)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *fatalError )( 
-            IVBSAXErrorHandler * This,
+            __RPC__in IVBSAXErrorHandler * This,
             /* [annotation][in] */ 
             _In_  IVBSAXLocator *oLocator,
             /* [annotation][out][in] */ 
@@ -18843,7 +18856,7 @@ EXTERN_C const IID IID_IVBSAXErrorHandler;
         
         DECLSPEC_XFGVIRT(IVBSAXErrorHandler, ignorableWarning)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ignorableWarning )( 
-            IVBSAXErrorHandler * This,
+            __RPC__in IVBSAXErrorHandler * This,
             /* [annotation][in] */ 
             _In_  IVBSAXLocator *oLocator,
             /* [annotation][out][in] */ 
@@ -18959,7 +18972,7 @@ EXTERN_C const IID IID_IVBSAXLexicalHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IVBSAXLexicalHandler * This,
+            __RPC__in IVBSAXLexicalHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -18967,21 +18980,21 @@ EXTERN_C const IID IID_IVBSAXLexicalHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IVBSAXLexicalHandler * This);
+            __RPC__in IVBSAXLexicalHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IVBSAXLexicalHandler * This);
+            __RPC__in IVBSAXLexicalHandler * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IVBSAXLexicalHandler * This,
+            __RPC__in IVBSAXLexicalHandler * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IVBSAXLexicalHandler * This,
+            __RPC__in IVBSAXLexicalHandler * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -18991,12 +19004,12 @@ EXTERN_C const IID IID_IVBSAXLexicalHandler;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IVBSAXLexicalHandler * This,
+            __RPC__in IVBSAXLexicalHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -19004,7 +19017,7 @@ EXTERN_C const IID IID_IVBSAXLexicalHandler;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IVBSAXLexicalHandler * This,
+            __RPC__in IVBSAXLexicalHandler * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -19024,7 +19037,7 @@ EXTERN_C const IID IID_IVBSAXLexicalHandler;
         
         DECLSPEC_XFGVIRT(IVBSAXLexicalHandler, startDTD)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *startDTD )( 
-            IVBSAXLexicalHandler * This,
+            __RPC__in IVBSAXLexicalHandler * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strName,
             /* [annotation][out][in] */ 
@@ -19034,31 +19047,31 @@ EXTERN_C const IID IID_IVBSAXLexicalHandler;
         
         DECLSPEC_XFGVIRT(IVBSAXLexicalHandler, endDTD)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *endDTD )( 
-            IVBSAXLexicalHandler * This);
+            __RPC__in IVBSAXLexicalHandler * This);
         
         DECLSPEC_XFGVIRT(IVBSAXLexicalHandler, startEntity)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *startEntity )( 
-            IVBSAXLexicalHandler * This,
+            __RPC__in IVBSAXLexicalHandler * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strName);
         
         DECLSPEC_XFGVIRT(IVBSAXLexicalHandler, endEntity)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *endEntity )( 
-            IVBSAXLexicalHandler * This,
+            __RPC__in IVBSAXLexicalHandler * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strName);
         
         DECLSPEC_XFGVIRT(IVBSAXLexicalHandler, startCDATA)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *startCDATA )( 
-            IVBSAXLexicalHandler * This);
+            __RPC__in IVBSAXLexicalHandler * This);
         
         DECLSPEC_XFGVIRT(IVBSAXLexicalHandler, endCDATA)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *endCDATA )( 
-            IVBSAXLexicalHandler * This);
+            __RPC__in IVBSAXLexicalHandler * This);
         
         DECLSPEC_XFGVIRT(IVBSAXLexicalHandler, comment)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *comment )( 
-            IVBSAXLexicalHandler * This,
+            __RPC__in IVBSAXLexicalHandler * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strChars);
         
@@ -19188,7 +19201,7 @@ EXTERN_C const IID IID_IVBSAXDeclHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IVBSAXDeclHandler * This,
+            __RPC__in IVBSAXDeclHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -19196,21 +19209,21 @@ EXTERN_C const IID IID_IVBSAXDeclHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IVBSAXDeclHandler * This);
+            __RPC__in IVBSAXDeclHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IVBSAXDeclHandler * This);
+            __RPC__in IVBSAXDeclHandler * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IVBSAXDeclHandler * This,
+            __RPC__in IVBSAXDeclHandler * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IVBSAXDeclHandler * This,
+            __RPC__in IVBSAXDeclHandler * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -19220,12 +19233,12 @@ EXTERN_C const IID IID_IVBSAXDeclHandler;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IVBSAXDeclHandler * This,
+            __RPC__in IVBSAXDeclHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -19233,7 +19246,7 @@ EXTERN_C const IID IID_IVBSAXDeclHandler;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IVBSAXDeclHandler * This,
+            __RPC__in IVBSAXDeclHandler * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -19253,7 +19266,7 @@ EXTERN_C const IID IID_IVBSAXDeclHandler;
         
         DECLSPEC_XFGVIRT(IVBSAXDeclHandler, elementDecl)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *elementDecl )( 
-            IVBSAXDeclHandler * This,
+            __RPC__in IVBSAXDeclHandler * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strName,
             /* [annotation][out][in] */ 
@@ -19261,7 +19274,7 @@ EXTERN_C const IID IID_IVBSAXDeclHandler;
         
         DECLSPEC_XFGVIRT(IVBSAXDeclHandler, attributeDecl)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *attributeDecl )( 
-            IVBSAXDeclHandler * This,
+            __RPC__in IVBSAXDeclHandler * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strElementName,
             /* [annotation][out][in] */ 
@@ -19275,7 +19288,7 @@ EXTERN_C const IID IID_IVBSAXDeclHandler;
         
         DECLSPEC_XFGVIRT(IVBSAXDeclHandler, internalEntityDecl)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *internalEntityDecl )( 
-            IVBSAXDeclHandler * This,
+            __RPC__in IVBSAXDeclHandler * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strName,
             /* [annotation][out][in] */ 
@@ -19283,7 +19296,7 @@ EXTERN_C const IID IID_IVBSAXDeclHandler;
         
         DECLSPEC_XFGVIRT(IVBSAXDeclHandler, externalEntityDecl)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *externalEntityDecl )( 
-            IVBSAXDeclHandler * This,
+            __RPC__in IVBSAXDeclHandler * This,
             /* [annotation][out][in] */ 
             _Inout_  BSTR *strName,
             /* [annotation][out][in] */ 
@@ -19367,25 +19380,25 @@ EXTERN_C const IID IID_IVBSAXAttributes;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_length( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *nLength) = 0;
+            _Out_  int *nLength) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE getURI( 
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strURI) = 0;
+            _Out_  BSTR *strURI) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE getLocalName( 
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strLocalName) = 0;
+            _Out_  BSTR *strLocalName) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE getQName( 
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strQName) = 0;
+            _Out_  BSTR *strQName) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE getIndexFromName( 
             /* [annotation][in] */ 
@@ -19393,19 +19406,19 @@ EXTERN_C const IID IID_IVBSAXAttributes;
             /* [annotation][in] */ 
             _In_  BSTR strLocalName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *nIndex) = 0;
+            _Out_  int *nIndex) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE getIndexFromQName( 
             /* [annotation][in] */ 
             _In_  BSTR strQName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *nIndex) = 0;
+            _Out_  int *nIndex) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE getType( 
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strType) = 0;
+            _Out_  BSTR *strType) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE getTypeFromName( 
             /* [annotation][in] */ 
@@ -19413,19 +19426,19 @@ EXTERN_C const IID IID_IVBSAXAttributes;
             /* [annotation][in] */ 
             _In_  BSTR strLocalName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strType) = 0;
+            _Out_  BSTR *strType) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE getTypeFromQName( 
             /* [annotation][in] */ 
             _In_  BSTR strQName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strType) = 0;
+            _Out_  BSTR *strType) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE getValue( 
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strValue) = 0;
+            _Out_  BSTR *strValue) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE getValueFromName( 
             /* [annotation][in] */ 
@@ -19433,13 +19446,13 @@ EXTERN_C const IID IID_IVBSAXAttributes;
             /* [annotation][in] */ 
             _In_  BSTR strLocalName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strValue) = 0;
+            _Out_  BSTR *strValue) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE getValueFromQName( 
             /* [annotation][in] */ 
             _In_  BSTR strQName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strValue) = 0;
+            _Out_  BSTR *strValue) = 0;
         
     };
     
@@ -19452,7 +19465,7 @@ EXTERN_C const IID IID_IVBSAXAttributes;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IVBSAXAttributes * This,
+            __RPC__in IVBSAXAttributes * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -19460,21 +19473,21 @@ EXTERN_C const IID IID_IVBSAXAttributes;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IVBSAXAttributes * This);
+            __RPC__in IVBSAXAttributes * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IVBSAXAttributes * This);
+            __RPC__in IVBSAXAttributes * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IVBSAXAttributes * This,
+            __RPC__in IVBSAXAttributes * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IVBSAXAttributes * This,
+            __RPC__in IVBSAXAttributes * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -19484,12 +19497,12 @@ EXTERN_C const IID IID_IVBSAXAttributes;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IVBSAXAttributes * This,
+            __RPC__in IVBSAXAttributes * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -19497,7 +19510,7 @@ EXTERN_C const IID IID_IVBSAXAttributes;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IVBSAXAttributes * This,
+            __RPC__in IVBSAXAttributes * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -19517,103 +19530,103 @@ EXTERN_C const IID IID_IVBSAXAttributes;
         
         DECLSPEC_XFGVIRT(IVBSAXAttributes, get_length)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_length )( 
-            IVBSAXAttributes * This,
+            __RPC__in IVBSAXAttributes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *nLength);
+            _Out_  int *nLength);
         
         DECLSPEC_XFGVIRT(IVBSAXAttributes, getURI)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getURI )( 
-            IVBSAXAttributes * This,
+            __RPC__in IVBSAXAttributes * This,
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strURI);
+            _Out_  BSTR *strURI);
         
         DECLSPEC_XFGVIRT(IVBSAXAttributes, getLocalName)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getLocalName )( 
-            IVBSAXAttributes * This,
+            __RPC__in IVBSAXAttributes * This,
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strLocalName);
+            _Out_  BSTR *strLocalName);
         
         DECLSPEC_XFGVIRT(IVBSAXAttributes, getQName)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getQName )( 
-            IVBSAXAttributes * This,
+            __RPC__in IVBSAXAttributes * This,
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strQName);
+            _Out_  BSTR *strQName);
         
         DECLSPEC_XFGVIRT(IVBSAXAttributes, getIndexFromName)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getIndexFromName )( 
-            IVBSAXAttributes * This,
+            __RPC__in IVBSAXAttributes * This,
             /* [annotation][in] */ 
             _In_  BSTR strURI,
             /* [annotation][in] */ 
             _In_  BSTR strLocalName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *nIndex);
+            _Out_  int *nIndex);
         
         DECLSPEC_XFGVIRT(IVBSAXAttributes, getIndexFromQName)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getIndexFromQName )( 
-            IVBSAXAttributes * This,
+            __RPC__in IVBSAXAttributes * This,
             /* [annotation][in] */ 
             _In_  BSTR strQName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *nIndex);
+            _Out_  int *nIndex);
         
         DECLSPEC_XFGVIRT(IVBSAXAttributes, getType)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getType )( 
-            IVBSAXAttributes * This,
+            __RPC__in IVBSAXAttributes * This,
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strType);
+            _Out_  BSTR *strType);
         
         DECLSPEC_XFGVIRT(IVBSAXAttributes, getTypeFromName)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getTypeFromName )( 
-            IVBSAXAttributes * This,
+            __RPC__in IVBSAXAttributes * This,
             /* [annotation][in] */ 
             _In_  BSTR strURI,
             /* [annotation][in] */ 
             _In_  BSTR strLocalName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strType);
+            _Out_  BSTR *strType);
         
         DECLSPEC_XFGVIRT(IVBSAXAttributes, getTypeFromQName)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getTypeFromQName )( 
-            IVBSAXAttributes * This,
+            __RPC__in IVBSAXAttributes * This,
             /* [annotation][in] */ 
             _In_  BSTR strQName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strType);
+            _Out_  BSTR *strType);
         
         DECLSPEC_XFGVIRT(IVBSAXAttributes, getValue)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getValue )( 
-            IVBSAXAttributes * This,
+            __RPC__in IVBSAXAttributes * This,
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strValue);
+            _Out_  BSTR *strValue);
         
         DECLSPEC_XFGVIRT(IVBSAXAttributes, getValueFromName)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getValueFromName )( 
-            IVBSAXAttributes * This,
+            __RPC__in IVBSAXAttributes * This,
             /* [annotation][in] */ 
             _In_  BSTR strURI,
             /* [annotation][in] */ 
             _In_  BSTR strLocalName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strValue);
+            _Out_  BSTR *strValue);
         
         DECLSPEC_XFGVIRT(IVBSAXAttributes, getValueFromQName)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *getValueFromQName )( 
-            IVBSAXAttributes * This,
+            __RPC__in IVBSAXAttributes * This,
             /* [annotation][in] */ 
             _In_  BSTR strQName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strValue);
+            _Out_  BSTR *strValue);
         
         END_INTERFACE
     } IVBSAXAttributesVtbl;
@@ -19719,7 +19732,7 @@ EXTERN_C const IID IID_IMXWriter;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_output( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varDestination) = 0;
+            _Out_  VARIANT *varDestination) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_encoding( 
             /* [annotation][in] */ 
@@ -19727,7 +19740,7 @@ EXTERN_C const IID IID_IMXWriter;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_encoding( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strEncoding) = 0;
+            _Out_  BSTR *strEncoding) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_byteOrderMark( 
             /* [annotation][in] */ 
@@ -19735,7 +19748,7 @@ EXTERN_C const IID IID_IMXWriter;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_byteOrderMark( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fWriteByteOrderMark) = 0;
+            _Out_  VARIANT_BOOL *fWriteByteOrderMark) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_indent( 
             /* [annotation][in] */ 
@@ -19743,7 +19756,7 @@ EXTERN_C const IID IID_IMXWriter;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_indent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fIndentMode) = 0;
+            _Out_  VARIANT_BOOL *fIndentMode) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_standalone( 
             /* [annotation][in] */ 
@@ -19751,7 +19764,7 @@ EXTERN_C const IID IID_IMXWriter;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_standalone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fValue) = 0;
+            _Out_  VARIANT_BOOL *fValue) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_omitXMLDeclaration( 
             /* [annotation][in] */ 
@@ -19759,7 +19772,7 @@ EXTERN_C const IID IID_IMXWriter;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_omitXMLDeclaration( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fValue) = 0;
+            _Out_  VARIANT_BOOL *fValue) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_version( 
             /* [annotation][in] */ 
@@ -19767,7 +19780,7 @@ EXTERN_C const IID IID_IMXWriter;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_version( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strVersion) = 0;
+            _Out_  BSTR *strVersion) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_disableOutputEscaping( 
             /* [annotation][in] */ 
@@ -19775,7 +19788,7 @@ EXTERN_C const IID IID_IMXWriter;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_disableOutputEscaping( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fValue) = 0;
+            _Out_  VARIANT_BOOL *fValue) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE flush( void) = 0;
         
@@ -19790,7 +19803,7 @@ EXTERN_C const IID IID_IMXWriter;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -19798,21 +19811,21 @@ EXTERN_C const IID IID_IMXWriter;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IMXWriter * This);
+            __RPC__in IMXWriter * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IMXWriter * This);
+            __RPC__in IMXWriter * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -19822,12 +19835,12 @@ EXTERN_C const IID IID_IMXWriter;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -19835,7 +19848,7 @@ EXTERN_C const IID IID_IMXWriter;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -19855,103 +19868,103 @@ EXTERN_C const IID IID_IMXWriter;
         
         DECLSPEC_XFGVIRT(IMXWriter, put_output)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_output )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][in] */ 
             _In_  VARIANT varDestination);
         
         DECLSPEC_XFGVIRT(IMXWriter, get_output)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_output )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varDestination);
+            _Out_  VARIANT *varDestination);
         
         DECLSPEC_XFGVIRT(IMXWriter, put_encoding)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_encoding )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][in] */ 
             _In_  BSTR strEncoding);
         
         DECLSPEC_XFGVIRT(IMXWriter, get_encoding)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_encoding )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strEncoding);
+            _Out_  BSTR *strEncoding);
         
         DECLSPEC_XFGVIRT(IMXWriter, put_byteOrderMark)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_byteOrderMark )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fWriteByteOrderMark);
         
         DECLSPEC_XFGVIRT(IMXWriter, get_byteOrderMark)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_byteOrderMark )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fWriteByteOrderMark);
+            _Out_  VARIANT_BOOL *fWriteByteOrderMark);
         
         DECLSPEC_XFGVIRT(IMXWriter, put_indent)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_indent )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fIndentMode);
         
         DECLSPEC_XFGVIRT(IMXWriter, get_indent)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_indent )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fIndentMode);
+            _Out_  VARIANT_BOOL *fIndentMode);
         
         DECLSPEC_XFGVIRT(IMXWriter, put_standalone)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_standalone )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fValue);
         
         DECLSPEC_XFGVIRT(IMXWriter, get_standalone)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_standalone )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fValue);
+            _Out_  VARIANT_BOOL *fValue);
         
         DECLSPEC_XFGVIRT(IMXWriter, put_omitXMLDeclaration)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_omitXMLDeclaration )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fValue);
         
         DECLSPEC_XFGVIRT(IMXWriter, get_omitXMLDeclaration)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_omitXMLDeclaration )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fValue);
+            _Out_  VARIANT_BOOL *fValue);
         
         DECLSPEC_XFGVIRT(IMXWriter, put_version)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_version )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][in] */ 
             _In_  BSTR strVersion);
         
         DECLSPEC_XFGVIRT(IMXWriter, get_version)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_version )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *strVersion);
+            _Out_  BSTR *strVersion);
         
         DECLSPEC_XFGVIRT(IMXWriter, put_disableOutputEscaping)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_disableOutputEscaping )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fValue);
         
         DECLSPEC_XFGVIRT(IMXWriter, get_disableOutputEscaping)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_disableOutputEscaping )( 
-            IMXWriter * This,
+            __RPC__in IMXWriter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fValue);
+            _Out_  VARIANT_BOOL *fValue);
         
         DECLSPEC_XFGVIRT(IMXWriter, flush)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *flush )( 
-            IMXWriter * This);
+            __RPC__in IMXWriter * This);
         
         END_INTERFACE
     } IMXWriterVtbl;
@@ -20149,7 +20162,7 @@ EXTERN_C const IID IID_IMXAttributes;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IMXAttributes * This,
+            __RPC__in IMXAttributes * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -20157,21 +20170,21 @@ EXTERN_C const IID IID_IMXAttributes;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IMXAttributes * This);
+            __RPC__in IMXAttributes * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IMXAttributes * This);
+            __RPC__in IMXAttributes * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IMXAttributes * This,
+            __RPC__in IMXAttributes * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IMXAttributes * This,
+            __RPC__in IMXAttributes * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -20181,12 +20194,12 @@ EXTERN_C const IID IID_IMXAttributes;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IMXAttributes * This,
+            __RPC__in IMXAttributes * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -20194,7 +20207,7 @@ EXTERN_C const IID IID_IMXAttributes;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IMXAttributes * This,
+            __RPC__in IMXAttributes * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -20214,7 +20227,7 @@ EXTERN_C const IID IID_IMXAttributes;
         
         DECLSPEC_XFGVIRT(IMXAttributes, addAttribute)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *addAttribute )( 
-            IMXAttributes * This,
+            __RPC__in IMXAttributes * This,
             /* [annotation][in] */ 
             _In_  BSTR strURI,
             /* [annotation][in] */ 
@@ -20228,7 +20241,7 @@ EXTERN_C const IID IID_IMXAttributes;
         
         DECLSPEC_XFGVIRT(IMXAttributes, addAttributeFromIndex)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *addAttributeFromIndex )( 
-            IMXAttributes * This,
+            __RPC__in IMXAttributes * This,
             /* [annotation][in] */ 
             _In_  VARIANT varAtts,
             /* [annotation][in] */ 
@@ -20236,17 +20249,17 @@ EXTERN_C const IID IID_IMXAttributes;
         
         DECLSPEC_XFGVIRT(IMXAttributes, clear)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *clear )( 
-            IMXAttributes * This);
+            __RPC__in IMXAttributes * This);
         
         DECLSPEC_XFGVIRT(IMXAttributes, removeAttribute)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *removeAttribute )( 
-            IMXAttributes * This,
+            __RPC__in IMXAttributes * This,
             /* [annotation][in] */ 
             _In_  int nIndex);
         
         DECLSPEC_XFGVIRT(IMXAttributes, setAttribute)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *setAttribute )( 
-            IMXAttributes * This,
+            __RPC__in IMXAttributes * This,
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][in] */ 
@@ -20262,13 +20275,13 @@ EXTERN_C const IID IID_IMXAttributes;
         
         DECLSPEC_XFGVIRT(IMXAttributes, setAttributes)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *setAttributes )( 
-            IMXAttributes * This,
+            __RPC__in IMXAttributes * This,
             /* [annotation][in] */ 
             _In_  VARIANT varAtts);
         
         DECLSPEC_XFGVIRT(IMXAttributes, setLocalName)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *setLocalName )( 
-            IMXAttributes * This,
+            __RPC__in IMXAttributes * This,
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][in] */ 
@@ -20276,7 +20289,7 @@ EXTERN_C const IID IID_IMXAttributes;
         
         DECLSPEC_XFGVIRT(IMXAttributes, setQName)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *setQName )( 
-            IMXAttributes * This,
+            __RPC__in IMXAttributes * This,
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][in] */ 
@@ -20284,7 +20297,7 @@ EXTERN_C const IID IID_IMXAttributes;
         
         DECLSPEC_XFGVIRT(IMXAttributes, setType)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *setType )( 
-            IMXAttributes * This,
+            __RPC__in IMXAttributes * This,
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][in] */ 
@@ -20292,7 +20305,7 @@ EXTERN_C const IID IID_IMXAttributes;
         
         DECLSPEC_XFGVIRT(IMXAttributes, setURI)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *setURI )( 
-            IMXAttributes * This,
+            __RPC__in IMXAttributes * This,
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][in] */ 
@@ -20300,7 +20313,7 @@ EXTERN_C const IID IID_IMXAttributes;
         
         DECLSPEC_XFGVIRT(IMXAttributes, setValue)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *setValue )( 
-            IMXAttributes * This,
+            __RPC__in IMXAttributes * This,
             /* [annotation][in] */ 
             _In_  int nIndex,
             /* [annotation][in] */ 
@@ -20418,7 +20431,7 @@ EXTERN_C const IID IID_IMXReaderControl;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IMXReaderControl * This,
+            __RPC__in IMXReaderControl * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -20426,21 +20439,21 @@ EXTERN_C const IID IID_IMXReaderControl;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IMXReaderControl * This);
+            __RPC__in IMXReaderControl * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IMXReaderControl * This);
+            __RPC__in IMXReaderControl * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IMXReaderControl * This,
+            __RPC__in IMXReaderControl * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IMXReaderControl * This,
+            __RPC__in IMXReaderControl * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -20450,12 +20463,12 @@ EXTERN_C const IID IID_IMXReaderControl;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IMXReaderControl * This,
+            __RPC__in IMXReaderControl * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -20463,7 +20476,7 @@ EXTERN_C const IID IID_IMXReaderControl;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IMXReaderControl * This,
+            __RPC__in IMXReaderControl * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -20483,15 +20496,15 @@ EXTERN_C const IID IID_IMXReaderControl;
         
         DECLSPEC_XFGVIRT(IMXReaderControl, abort)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *abort )( 
-            IMXReaderControl * This);
+            __RPC__in IMXReaderControl * This);
         
         DECLSPEC_XFGVIRT(IMXReaderControl, resume)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *resume )( 
-            IMXReaderControl * This);
+            __RPC__in IMXReaderControl * This);
         
         DECLSPEC_XFGVIRT(IMXReaderControl, suspend)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *suspend )( 
-            IMXReaderControl * This);
+            __RPC__in IMXReaderControl * This);
         
         END_INTERFACE
     } IMXReaderControlVtbl;
@@ -20579,7 +20592,7 @@ EXTERN_C const IID IID_IMXSchemaDeclHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IMXSchemaDeclHandler * This,
+            __RPC__in IMXSchemaDeclHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -20587,21 +20600,21 @@ EXTERN_C const IID IID_IMXSchemaDeclHandler;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IMXSchemaDeclHandler * This);
+            __RPC__in IMXSchemaDeclHandler * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IMXSchemaDeclHandler * This);
+            __RPC__in IMXSchemaDeclHandler * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IMXSchemaDeclHandler * This,
+            __RPC__in IMXSchemaDeclHandler * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IMXSchemaDeclHandler * This,
+            __RPC__in IMXSchemaDeclHandler * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -20611,12 +20624,12 @@ EXTERN_C const IID IID_IMXSchemaDeclHandler;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IMXSchemaDeclHandler * This,
+            __RPC__in IMXSchemaDeclHandler * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -20624,7 +20637,7 @@ EXTERN_C const IID IID_IMXSchemaDeclHandler;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IMXSchemaDeclHandler * This,
+            __RPC__in IMXSchemaDeclHandler * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -20644,7 +20657,7 @@ EXTERN_C const IID IID_IMXSchemaDeclHandler;
         
         DECLSPEC_XFGVIRT(IMXSchemaDeclHandler, schemaElementDecl)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *schemaElementDecl )( 
-            IMXSchemaDeclHandler * This,
+            __RPC__in IMXSchemaDeclHandler * This,
             /* [annotation][in] */ 
             _In_  ISchemaElement *oSchemaElement);
         
@@ -20717,15 +20730,15 @@ EXTERN_C const IID IID_IMXNamespacePrefixes;
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *prefix) = 0;
+            _Out_  BSTR *prefix) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_length( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *length) = 0;
+            _Out_  long *length) = 0;
         
         virtual /* [id][hidden][restricted][propget] */ HRESULT STDMETHODCALLTYPE get__newEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk) = 0;
+            _Out_  IUnknown **ppUnk) = 0;
         
     };
     
@@ -20738,7 +20751,7 @@ EXTERN_C const IID IID_IMXNamespacePrefixes;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IMXNamespacePrefixes * This,
+            __RPC__in IMXNamespacePrefixes * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -20746,21 +20759,21 @@ EXTERN_C const IID IID_IMXNamespacePrefixes;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IMXNamespacePrefixes * This);
+            __RPC__in IMXNamespacePrefixes * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IMXNamespacePrefixes * This);
+            __RPC__in IMXNamespacePrefixes * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IMXNamespacePrefixes * This,
+            __RPC__in IMXNamespacePrefixes * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IMXNamespacePrefixes * This,
+            __RPC__in IMXNamespacePrefixes * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -20770,12 +20783,12 @@ EXTERN_C const IID IID_IMXNamespacePrefixes;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IMXNamespacePrefixes * This,
+            __RPC__in IMXNamespacePrefixes * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -20783,7 +20796,7 @@ EXTERN_C const IID IID_IMXNamespacePrefixes;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IMXNamespacePrefixes * This,
+            __RPC__in IMXNamespacePrefixes * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -20803,23 +20816,23 @@ EXTERN_C const IID IID_IMXNamespacePrefixes;
         
         DECLSPEC_XFGVIRT(IMXNamespacePrefixes, get_item)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_item )( 
-            IMXNamespacePrefixes * This,
+            __RPC__in IMXNamespacePrefixes * This,
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *prefix);
+            _Out_  BSTR *prefix);
         
         DECLSPEC_XFGVIRT(IMXNamespacePrefixes, get_length)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_length )( 
-            IMXNamespacePrefixes * This,
+            __RPC__in IMXNamespacePrefixes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *length);
+            _Out_  long *length);
         
         DECLSPEC_XFGVIRT(IMXNamespacePrefixes, get__newEnum)
         /* [id][hidden][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__newEnum )( 
-            IMXNamespacePrefixes * This,
+            __RPC__in IMXNamespacePrefixes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppUnk);
+            _Out_  IUnknown **ppUnk);
         
         END_INTERFACE
     } IMXNamespacePrefixesVtbl;
@@ -20898,7 +20911,7 @@ EXTERN_C const IID IID_IVBMXNamespaceManager;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_allowOverride( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fOverride) = 0;
+            _Out_  VARIANT_BOOL *fOverride) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE reset( void) = 0;
         
@@ -20920,19 +20933,19 @@ EXTERN_C const IID IID_IVBMXNamespaceManager;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE getDeclaredPrefixes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMXNamespacePrefixes **prefixes) = 0;
+            _Out_  IMXNamespacePrefixes **prefixes) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE getPrefixes( 
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMXNamespacePrefixes **prefixes) = 0;
+            _Out_  IMXNamespacePrefixes **prefixes) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE getURI( 
             /* [annotation][in] */ 
             _In_  BSTR prefix,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *uri) = 0;
+            _Out_  VARIANT *uri) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE getURIFromNode( 
             /* [annotation][in] */ 
@@ -20940,7 +20953,7 @@ EXTERN_C const IID IID_IVBMXNamespaceManager;
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *contextNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *uri) = 0;
+            _Out_  VARIANT *uri) = 0;
         
     };
     
@@ -20953,7 +20966,7 @@ EXTERN_C const IID IID_IVBMXNamespaceManager;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IVBMXNamespaceManager * This,
+            __RPC__in IVBMXNamespaceManager * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -20961,21 +20974,21 @@ EXTERN_C const IID IID_IVBMXNamespaceManager;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IVBMXNamespaceManager * This);
+            __RPC__in IVBMXNamespaceManager * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IVBMXNamespaceManager * This);
+            __RPC__in IVBMXNamespaceManager * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IVBMXNamespaceManager * This,
+            __RPC__in IVBMXNamespaceManager * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IVBMXNamespaceManager * This,
+            __RPC__in IVBMXNamespaceManager * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -20985,12 +20998,12 @@ EXTERN_C const IID IID_IVBMXNamespaceManager;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IVBMXNamespaceManager * This,
+            __RPC__in IVBMXNamespaceManager * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -20998,7 +21011,7 @@ EXTERN_C const IID IID_IVBMXNamespaceManager;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IVBMXNamespaceManager * This,
+            __RPC__in IVBMXNamespaceManager * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -21018,27 +21031,27 @@ EXTERN_C const IID IID_IVBMXNamespaceManager;
         
         DECLSPEC_XFGVIRT(IVBMXNamespaceManager, put_allowOverride)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_allowOverride )( 
-            IVBMXNamespaceManager * This,
+            __RPC__in IVBMXNamespaceManager * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fOverride);
         
         DECLSPEC_XFGVIRT(IVBMXNamespaceManager, get_allowOverride)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_allowOverride )( 
-            IVBMXNamespaceManager * This,
+            __RPC__in IVBMXNamespaceManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fOverride);
+            _Out_  VARIANT_BOOL *fOverride);
         
         DECLSPEC_XFGVIRT(IVBMXNamespaceManager, reset)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *reset )( 
-            IVBMXNamespaceManager * This);
+            __RPC__in IVBMXNamespaceManager * This);
         
         DECLSPEC_XFGVIRT(IVBMXNamespaceManager, pushContext)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *pushContext )( 
-            IVBMXNamespaceManager * This);
+            __RPC__in IVBMXNamespaceManager * This);
         
         DECLSPEC_XFGVIRT(IVBMXNamespaceManager, pushNodeContext)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *pushNodeContext )( 
-            IVBMXNamespaceManager * This,
+            __RPC__in IVBMXNamespaceManager * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *contextNode,
             /* [annotation][defaultvalue][in] */ 
@@ -21046,11 +21059,11 @@ EXTERN_C const IID IID_IVBMXNamespaceManager;
         
         DECLSPEC_XFGVIRT(IVBMXNamespaceManager, popContext)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *popContext )( 
-            IVBMXNamespaceManager * This);
+            __RPC__in IVBMXNamespaceManager * This);
         
         DECLSPEC_XFGVIRT(IVBMXNamespaceManager, declarePrefix)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *declarePrefix )( 
-            IVBMXNamespaceManager * This,
+            __RPC__in IVBMXNamespaceManager * This,
             /* [annotation][in] */ 
             _In_  BSTR prefix,
             /* [annotation][in] */ 
@@ -21058,35 +21071,35 @@ EXTERN_C const IID IID_IVBMXNamespaceManager;
         
         DECLSPEC_XFGVIRT(IVBMXNamespaceManager, getDeclaredPrefixes)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *getDeclaredPrefixes )( 
-            IVBMXNamespaceManager * This,
+            __RPC__in IVBMXNamespaceManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMXNamespacePrefixes **prefixes);
+            _Out_  IMXNamespacePrefixes **prefixes);
         
         DECLSPEC_XFGVIRT(IVBMXNamespaceManager, getPrefixes)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *getPrefixes )( 
-            IVBMXNamespaceManager * This,
+            __RPC__in IVBMXNamespaceManager * This,
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMXNamespacePrefixes **prefixes);
+            _Out_  IMXNamespacePrefixes **prefixes);
         
         DECLSPEC_XFGVIRT(IVBMXNamespaceManager, getURI)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *getURI )( 
-            IVBMXNamespaceManager * This,
+            __RPC__in IVBMXNamespaceManager * This,
             /* [annotation][in] */ 
             _In_  BSTR prefix,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *uri);
+            _Out_  VARIANT *uri);
         
         DECLSPEC_XFGVIRT(IVBMXNamespaceManager, getURIFromNode)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *getURIFromNode )( 
-            IVBMXNamespaceManager * This,
+            __RPC__in IVBMXNamespaceManager * This,
             /* [annotation][in] */ 
             _In_  BSTR strPrefix,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *contextNode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *uri);
+            _Out_  VARIANT *uri);
         
         END_INTERFACE
     } IVBMXNamespaceManagerVtbl;
@@ -21189,7 +21202,7 @@ EXTERN_C const IID IID_IMXNamespaceManager;
         
         virtual HRESULT STDMETHODCALLTYPE getAllowOverride( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fOverride) = 0;
+            _Out_  VARIANT_BOOL *fOverride) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE reset( void) = 0;
         
@@ -21248,7 +21261,7 @@ EXTERN_C const IID IID_IMXNamespaceManager;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IMXNamespaceManager * This,
+            __RPC__in IMXNamespaceManager * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -21256,35 +21269,35 @@ EXTERN_C const IID IID_IMXNamespaceManager;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IMXNamespaceManager * This);
+            __RPC__in IMXNamespaceManager * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IMXNamespaceManager * This);
+            __RPC__in IMXNamespaceManager * This);
         
         DECLSPEC_XFGVIRT(IMXNamespaceManager, putAllowOverride)
         HRESULT ( STDMETHODCALLTYPE *putAllowOverride )( 
-            IMXNamespaceManager * This,
+            __RPC__in IMXNamespaceManager * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fOverride);
         
         DECLSPEC_XFGVIRT(IMXNamespaceManager, getAllowOverride)
         HRESULT ( STDMETHODCALLTYPE *getAllowOverride )( 
-            IMXNamespaceManager * This,
+            __RPC__in IMXNamespaceManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fOverride);
+            _Out_  VARIANT_BOOL *fOverride);
         
         DECLSPEC_XFGVIRT(IMXNamespaceManager, reset)
         HRESULT ( STDMETHODCALLTYPE *reset )( 
-            IMXNamespaceManager * This);
+            __RPC__in IMXNamespaceManager * This);
         
         DECLSPEC_XFGVIRT(IMXNamespaceManager, pushContext)
         HRESULT ( STDMETHODCALLTYPE *pushContext )( 
-            IMXNamespaceManager * This);
+            __RPC__in IMXNamespaceManager * This);
         
         DECLSPEC_XFGVIRT(IMXNamespaceManager, pushNodeContext)
         HRESULT ( STDMETHODCALLTYPE *pushNodeContext )( 
-            IMXNamespaceManager * This,
+            __RPC__in IMXNamespaceManager * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *contextNode,
             /* [annotation][in] */ 
@@ -21292,11 +21305,11 @@ EXTERN_C const IID IID_IMXNamespaceManager;
         
         DECLSPEC_XFGVIRT(IMXNamespaceManager, popContext)
         HRESULT ( STDMETHODCALLTYPE *popContext )( 
-            IMXNamespaceManager * This);
+            __RPC__in IMXNamespaceManager * This);
         
         DECLSPEC_XFGVIRT(IMXNamespaceManager, declarePrefix)
         HRESULT ( STDMETHODCALLTYPE *declarePrefix )( 
-            IMXNamespaceManager * This,
+            __RPC__in IMXNamespaceManager * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR prefix,
             /* [annotation][in] */ 
@@ -21304,7 +21317,7 @@ EXTERN_C const IID IID_IMXNamespaceManager;
         
         DECLSPEC_XFGVIRT(IMXNamespaceManager, getDeclaredPrefix)
         HRESULT ( STDMETHODCALLTYPE *getDeclaredPrefix )( 
-            IMXNamespaceManager * This,
+            __RPC__in IMXNamespaceManager * This,
             /* [annotation][in] */ 
             _In_  long nIndex,
             /* [annotation][out][in] */ 
@@ -21314,7 +21327,7 @@ EXTERN_C const IID IID_IMXNamespaceManager;
         
         DECLSPEC_XFGVIRT(IMXNamespaceManager, getPrefix)
         HRESULT ( STDMETHODCALLTYPE *getPrefix )( 
-            IMXNamespaceManager * This,
+            __RPC__in IMXNamespaceManager * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwszNamespaceURI,
             /* [annotation][in] */ 
@@ -21326,7 +21339,7 @@ EXTERN_C const IID IID_IMXNamespaceManager;
         
         DECLSPEC_XFGVIRT(IMXNamespaceManager, getURI)
         HRESULT ( STDMETHODCALLTYPE *getURI )( 
-            IMXNamespaceManager * This,
+            __RPC__in IMXNamespaceManager * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwchPrefix,
             /* [annotation][in] */ 
@@ -21419,7 +21432,7 @@ EXTERN_C const IID IID_IMXXMLFilter;
             /* [annotation][in] */ 
             _In_  BSTR strName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fValue) = 0;
+            _Out_  VARIANT_BOOL *fValue) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE putFeature( 
             /* [annotation][in] */ 
@@ -21431,7 +21444,7 @@ EXTERN_C const IID IID_IMXXMLFilter;
             /* [annotation][in] */ 
             _In_  BSTR strName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varValue) = 0;
+            _Out_  VARIANT *varValue) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE putProperty( 
             /* [annotation][in] */ 
@@ -21441,7 +21454,7 @@ EXTERN_C const IID IID_IMXXMLFilter;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_entityResolver( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **oResolver) = 0;
+            _Out_  IUnknown **oResolver) = 0;
         
         virtual /* [propputref][id] */ HRESULT STDMETHODCALLTYPE putref_entityResolver( 
             /* [annotation][in] */ 
@@ -21449,7 +21462,7 @@ EXTERN_C const IID IID_IMXXMLFilter;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_contentHandler( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **oHandler) = 0;
+            _Out_  IUnknown **oHandler) = 0;
         
         virtual /* [propputref][id] */ HRESULT STDMETHODCALLTYPE putref_contentHandler( 
             /* [annotation][in] */ 
@@ -21457,7 +21470,7 @@ EXTERN_C const IID IID_IMXXMLFilter;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_dtdHandler( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **oHandler) = 0;
+            _Out_  IUnknown **oHandler) = 0;
         
         virtual /* [propputref][id] */ HRESULT STDMETHODCALLTYPE putref_dtdHandler( 
             /* [annotation][in] */ 
@@ -21465,7 +21478,7 @@ EXTERN_C const IID IID_IMXXMLFilter;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_errorHandler( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **oHandler) = 0;
+            _Out_  IUnknown **oHandler) = 0;
         
         virtual /* [propputref][id] */ HRESULT STDMETHODCALLTYPE putref_errorHandler( 
             /* [annotation][in] */ 
@@ -21482,7 +21495,7 @@ EXTERN_C const IID IID_IMXXMLFilter;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IMXXMLFilter * This,
+            __RPC__in IMXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -21490,21 +21503,21 @@ EXTERN_C const IID IID_IMXXMLFilter;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IMXXMLFilter * This);
+            __RPC__in IMXXMLFilter * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IMXXMLFilter * This);
+            __RPC__in IMXXMLFilter * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IMXXMLFilter * This,
+            __RPC__in IMXXMLFilter * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IMXXMLFilter * This,
+            __RPC__in IMXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -21514,12 +21527,12 @@ EXTERN_C const IID IID_IMXXMLFilter;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IMXXMLFilter * This,
+            __RPC__in IMXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -21527,7 +21540,7 @@ EXTERN_C const IID IID_IMXXMLFilter;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IMXXMLFilter * This,
+            __RPC__in IMXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -21547,15 +21560,15 @@ EXTERN_C const IID IID_IMXXMLFilter;
         
         DECLSPEC_XFGVIRT(IMXXMLFilter, getFeature)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *getFeature )( 
-            IMXXMLFilter * This,
+            __RPC__in IMXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  BSTR strName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *fValue);
+            _Out_  VARIANT_BOOL *fValue);
         
         DECLSPEC_XFGVIRT(IMXXMLFilter, putFeature)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *putFeature )( 
-            IMXXMLFilter * This,
+            __RPC__in IMXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  BSTR strName,
             /* [annotation][in] */ 
@@ -21563,15 +21576,15 @@ EXTERN_C const IID IID_IMXXMLFilter;
         
         DECLSPEC_XFGVIRT(IMXXMLFilter, getProperty)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *getProperty )( 
-            IMXXMLFilter * This,
+            __RPC__in IMXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  BSTR strName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *varValue);
+            _Out_  VARIANT *varValue);
         
         DECLSPEC_XFGVIRT(IMXXMLFilter, putProperty)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *putProperty )( 
-            IMXXMLFilter * This,
+            __RPC__in IMXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  BSTR strName,
             /* [annotation][in] */ 
@@ -21579,49 +21592,49 @@ EXTERN_C const IID IID_IMXXMLFilter;
         
         DECLSPEC_XFGVIRT(IMXXMLFilter, get_entityResolver)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_entityResolver )( 
-            IMXXMLFilter * This,
+            __RPC__in IMXXMLFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **oResolver);
+            _Out_  IUnknown **oResolver);
         
         DECLSPEC_XFGVIRT(IMXXMLFilter, putref_entityResolver)
         /* [propputref][id] */ HRESULT ( STDMETHODCALLTYPE *putref_entityResolver )( 
-            IMXXMLFilter * This,
+            __RPC__in IMXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  IUnknown *oResolver);
         
         DECLSPEC_XFGVIRT(IMXXMLFilter, get_contentHandler)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_contentHandler )( 
-            IMXXMLFilter * This,
+            __RPC__in IMXXMLFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **oHandler);
+            _Out_  IUnknown **oHandler);
         
         DECLSPEC_XFGVIRT(IMXXMLFilter, putref_contentHandler)
         /* [propputref][id] */ HRESULT ( STDMETHODCALLTYPE *putref_contentHandler )( 
-            IMXXMLFilter * This,
+            __RPC__in IMXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  IUnknown *oHandler);
         
         DECLSPEC_XFGVIRT(IMXXMLFilter, get_dtdHandler)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_dtdHandler )( 
-            IMXXMLFilter * This,
+            __RPC__in IMXXMLFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **oHandler);
+            _Out_  IUnknown **oHandler);
         
         DECLSPEC_XFGVIRT(IMXXMLFilter, putref_dtdHandler)
         /* [propputref][id] */ HRESULT ( STDMETHODCALLTYPE *putref_dtdHandler )( 
-            IMXXMLFilter * This,
+            __RPC__in IMXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  IUnknown *oHandler);
         
         DECLSPEC_XFGVIRT(IMXXMLFilter, get_errorHandler)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_errorHandler )( 
-            IMXXMLFilter * This,
+            __RPC__in IMXXMLFilter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **oHandler);
+            _Out_  IUnknown **oHandler);
         
         DECLSPEC_XFGVIRT(IMXXMLFilter, putref_errorHandler)
         /* [propputref][id] */ HRESULT ( STDMETHODCALLTYPE *putref_errorHandler )( 
-            IMXXMLFilter * This,
+            __RPC__in IMXXMLFilter * This,
             /* [annotation][in] */ 
             _In_  IUnknown *oHandler);
         
@@ -21885,19 +21898,19 @@ EXTERN_C const IID IID_IXMLDOMSchemaCollection2;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_validateOnLoad( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *validateOnLoad) = 0;
+            _Out_  VARIANT_BOOL *validateOnLoad) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE getSchema( 
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchema **schema) = 0;
+            _Out_  ISchema **schema) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE getDeclaration( 
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *node,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItem **item) = 0;
+            _Out_  ISchemaItem **item) = 0;
         
     };
     
@@ -21910,7 +21923,7 @@ EXTERN_C const IID IID_IXMLDOMSchemaCollection2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXMLDOMSchemaCollection2 * This,
+            __RPC__in IXMLDOMSchemaCollection2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -21918,21 +21931,21 @@ EXTERN_C const IID IID_IXMLDOMSchemaCollection2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXMLDOMSchemaCollection2 * This);
+            __RPC__in IXMLDOMSchemaCollection2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXMLDOMSchemaCollection2 * This);
+            __RPC__in IXMLDOMSchemaCollection2 * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            IXMLDOMSchemaCollection2 * This,
+            __RPC__in IXMLDOMSchemaCollection2 * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            IXMLDOMSchemaCollection2 * This,
+            __RPC__in IXMLDOMSchemaCollection2 * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -21942,12 +21955,12 @@ EXTERN_C const IID IID_IXMLDOMSchemaCollection2;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            IXMLDOMSchemaCollection2 * This,
+            __RPC__in IXMLDOMSchemaCollection2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -21955,7 +21968,7 @@ EXTERN_C const IID IID_IXMLDOMSchemaCollection2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IXMLDOMSchemaCollection2 * This,
+            __RPC__in IXMLDOMSchemaCollection2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -21975,7 +21988,7 @@ EXTERN_C const IID IID_IXMLDOMSchemaCollection2;
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection, add)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *add )( 
-            IXMLDOMSchemaCollection2 * This,
+            __RPC__in IXMLDOMSchemaCollection2 * This,
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][in] */ 
@@ -21983,75 +21996,75 @@ EXTERN_C const IID IID_IXMLDOMSchemaCollection2;
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection, get)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *get )( 
-            IXMLDOMSchemaCollection2 * This,
+            __RPC__in IXMLDOMSchemaCollection2 * This,
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMNode **schemaNode);
+            _Out_  IXMLDOMNode **schemaNode);
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection, remove)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *remove )( 
-            IXMLDOMSchemaCollection2 * This,
+            __RPC__in IXMLDOMSchemaCollection2 * This,
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI);
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection, get_length)
         /* [propget][helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *get_length )( 
-            IXMLDOMSchemaCollection2 * This,
+            __RPC__in IXMLDOMSchemaCollection2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *length);
+            _Out_  long *length);
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection, get_namespaceURI)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            IXMLDOMSchemaCollection2 * This,
+            __RPC__in IXMLDOMSchemaCollection2 * This,
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *length);
+            _Out_  BSTR *length);
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection, addCollection)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *addCollection )( 
-            IXMLDOMSchemaCollection2 * This,
+            __RPC__in IXMLDOMSchemaCollection2 * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMSchemaCollection *otherCollection);
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection, get__newEnum)
         /* [id][hidden][restricted][propget] */ HRESULT ( STDMETHODCALLTYPE *get__newEnum )( 
-            IXMLDOMSchemaCollection2 * This,
+            __RPC__in IXMLDOMSchemaCollection2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  IUnknown **ppUnk);
+            _Out_  IUnknown **ppUnk);
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection2, validate)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *validate )( 
-            IXMLDOMSchemaCollection2 * This);
+            __RPC__in IXMLDOMSchemaCollection2 * This);
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection2, put_validateOnLoad)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_validateOnLoad )( 
-            IXMLDOMSchemaCollection2 * This,
+            __RPC__in IXMLDOMSchemaCollection2 * This,
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL validateOnLoad);
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection2, get_validateOnLoad)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_validateOnLoad )( 
-            IXMLDOMSchemaCollection2 * This,
+            __RPC__in IXMLDOMSchemaCollection2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *validateOnLoad);
+            _Out_  VARIANT_BOOL *validateOnLoad);
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection2, getSchema)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *getSchema )( 
-            IXMLDOMSchemaCollection2 * This,
+            __RPC__in IXMLDOMSchemaCollection2 * This,
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchema **schema);
+            _Out_  ISchema **schema);
         
         DECLSPEC_XFGVIRT(IXMLDOMSchemaCollection2, getDeclaration)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *getDeclaration )( 
-            IXMLDOMSchemaCollection2 * This,
+            __RPC__in IXMLDOMSchemaCollection2 * This,
             /* [annotation][in] */ 
             _In_  IXMLDOMNode *node,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItem **item);
+            _Out_  ISchemaItem **item);
         
         END_INTERFACE
     } IXMLDOMSchemaCollection2Vtbl;
@@ -22156,15 +22169,15 @@ EXTERN_C const IID IID_ISchemaStringCollection;
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstr) = 0;
+            _Out_  BSTR *bstr) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_length( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *length) = 0;
+            _Out_  long *length) = 0;
         
         virtual /* [propget][restricted][hidden][id] */ HRESULT STDMETHODCALLTYPE get__newEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppunk) = 0;
+            _Out_  IUnknown **ppunk) = 0;
         
     };
     
@@ -22177,7 +22190,7 @@ EXTERN_C const IID IID_ISchemaStringCollection;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISchemaStringCollection * This,
+            __RPC__in ISchemaStringCollection * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -22185,21 +22198,21 @@ EXTERN_C const IID IID_ISchemaStringCollection;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISchemaStringCollection * This);
+            __RPC__in ISchemaStringCollection * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISchemaStringCollection * This);
+            __RPC__in ISchemaStringCollection * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            ISchemaStringCollection * This,
+            __RPC__in ISchemaStringCollection * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            ISchemaStringCollection * This,
+            __RPC__in ISchemaStringCollection * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -22209,12 +22222,12 @@ EXTERN_C const IID IID_ISchemaStringCollection;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            ISchemaStringCollection * This,
+            __RPC__in ISchemaStringCollection * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -22222,7 +22235,7 @@ EXTERN_C const IID IID_ISchemaStringCollection;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISchemaStringCollection * This,
+            __RPC__in ISchemaStringCollection * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -22242,23 +22255,23 @@ EXTERN_C const IID IID_ISchemaStringCollection;
         
         DECLSPEC_XFGVIRT(ISchemaStringCollection, get_item)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_item )( 
-            ISchemaStringCollection * This,
+            __RPC__in ISchemaStringCollection * This,
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstr);
+            _Out_  BSTR *bstr);
         
         DECLSPEC_XFGVIRT(ISchemaStringCollection, get_length)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_length )( 
-            ISchemaStringCollection * This,
+            __RPC__in ISchemaStringCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *length);
+            _Out_  long *length);
         
         DECLSPEC_XFGVIRT(ISchemaStringCollection, get__newEnum)
         /* [propget][restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *get__newEnum )( 
-            ISchemaStringCollection * This,
+            __RPC__in ISchemaStringCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppunk);
+            _Out_  IUnknown **ppunk);
         
         END_INTERFACE
     } ISchemaStringCollectionVtbl;
@@ -22335,13 +22348,13 @@ EXTERN_C const IID IID_ISchemaItemCollection;
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItem **item) = 0;
+            _Out_  ISchemaItem **item) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE itemByName( 
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItem **item) = 0;
+            _Out_  ISchemaItem **item) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE itemByQName( 
             /* [annotation][in] */ 
@@ -22349,15 +22362,15 @@ EXTERN_C const IID IID_ISchemaItemCollection;
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItem **item) = 0;
+            _Out_  ISchemaItem **item) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_length( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *length) = 0;
+            _Out_  long *length) = 0;
         
         virtual /* [propget][restricted][hidden][id] */ HRESULT STDMETHODCALLTYPE get__newEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppunk) = 0;
+            _Out_  IUnknown **ppunk) = 0;
         
     };
     
@@ -22370,7 +22383,7 @@ EXTERN_C const IID IID_ISchemaItemCollection;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISchemaItemCollection * This,
+            __RPC__in ISchemaItemCollection * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -22378,21 +22391,21 @@ EXTERN_C const IID IID_ISchemaItemCollection;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISchemaItemCollection * This);
+            __RPC__in ISchemaItemCollection * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISchemaItemCollection * This);
+            __RPC__in ISchemaItemCollection * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            ISchemaItemCollection * This,
+            __RPC__in ISchemaItemCollection * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            ISchemaItemCollection * This,
+            __RPC__in ISchemaItemCollection * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -22402,12 +22415,12 @@ EXTERN_C const IID IID_ISchemaItemCollection;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            ISchemaItemCollection * This,
+            __RPC__in ISchemaItemCollection * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -22415,7 +22428,7 @@ EXTERN_C const IID IID_ISchemaItemCollection;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISchemaItemCollection * This,
+            __RPC__in ISchemaItemCollection * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -22435,41 +22448,41 @@ EXTERN_C const IID IID_ISchemaItemCollection;
         
         DECLSPEC_XFGVIRT(ISchemaItemCollection, get_item)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_item )( 
-            ISchemaItemCollection * This,
+            __RPC__in ISchemaItemCollection * This,
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItem **item);
+            _Out_  ISchemaItem **item);
         
         DECLSPEC_XFGVIRT(ISchemaItemCollection, itemByName)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *itemByName )( 
-            ISchemaItemCollection * This,
+            __RPC__in ISchemaItemCollection * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItem **item);
+            _Out_  ISchemaItem **item);
         
         DECLSPEC_XFGVIRT(ISchemaItemCollection, itemByQName)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *itemByQName )( 
-            ISchemaItemCollection * This,
+            __RPC__in ISchemaItemCollection * This,
             /* [annotation][in] */ 
             _In_  BSTR name,
             /* [annotation][in] */ 
             _In_  BSTR namespaceURI,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItem **item);
+            _Out_  ISchemaItem **item);
         
         DECLSPEC_XFGVIRT(ISchemaItemCollection, get_length)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_length )( 
-            ISchemaItemCollection * This,
+            __RPC__in ISchemaItemCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *length);
+            _Out_  long *length);
         
         DECLSPEC_XFGVIRT(ISchemaItemCollection, get__newEnum)
         /* [propget][restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *get__newEnum )( 
-            ISchemaItemCollection * This,
+            __RPC__in ISchemaItemCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppunk);
+            _Out_  IUnknown **ppunk);
         
         END_INTERFACE
     } ISchemaItemCollectionVtbl;
@@ -22550,33 +22563,33 @@ EXTERN_C const IID IID_ISchemaItem;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_namespaceURI( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *namespaceURI) = 0;
+            _Out_  BSTR *namespaceURI) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_schema( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchema **schema) = 0;
+            _Out_  ISchema **schema) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_id( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *id) = 0;
+            _Out_  BSTR *id) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_itemType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SOMITEMTYPE *itemType) = 0;
+            _Out_  SOMITEMTYPE *itemType) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_unhandledAttributes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXAttributes **attributes) = 0;
+            _Out_  IVBSAXAttributes **attributes) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE writeAnnotation( 
             /* [annotation][in] */ 
             _In_  IUnknown *annotationSink,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isWritten) = 0;
+            _Out_  VARIANT_BOOL *isWritten) = 0;
         
     };
     
@@ -22589,7 +22602,7 @@ EXTERN_C const IID IID_ISchemaItem;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISchemaItem * This,
+            __RPC__in ISchemaItem * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -22597,21 +22610,21 @@ EXTERN_C const IID IID_ISchemaItem;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISchemaItem * This);
+            __RPC__in ISchemaItem * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISchemaItem * This);
+            __RPC__in ISchemaItem * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            ISchemaItem * This,
+            __RPC__in ISchemaItem * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            ISchemaItem * This,
+            __RPC__in ISchemaItem * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -22621,12 +22634,12 @@ EXTERN_C const IID IID_ISchemaItem;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            ISchemaItem * This,
+            __RPC__in ISchemaItem * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -22634,7 +22647,7 @@ EXTERN_C const IID IID_ISchemaItem;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISchemaItem * This,
+            __RPC__in ISchemaItem * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -22654,47 +22667,47 @@ EXTERN_C const IID IID_ISchemaItem;
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_name)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_name )( 
-            ISchemaItem * This,
+            __RPC__in ISchemaItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_namespaceURI)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            ISchemaItem * This,
+            __RPC__in ISchemaItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_schema)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_schema )( 
-            ISchemaItem * This,
+            __RPC__in ISchemaItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchema **schema);
+            _Out_  ISchema **schema);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_id)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_id )( 
-            ISchemaItem * This,
+            __RPC__in ISchemaItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *id);
+            _Out_  BSTR *id);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_itemType)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_itemType )( 
-            ISchemaItem * This,
+            __RPC__in ISchemaItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SOMITEMTYPE *itemType);
+            _Out_  SOMITEMTYPE *itemType);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_unhandledAttributes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_unhandledAttributes )( 
-            ISchemaItem * This,
+            __RPC__in ISchemaItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXAttributes **attributes);
+            _Out_  IVBSAXAttributes **attributes);
         
         DECLSPEC_XFGVIRT(ISchemaItem, writeAnnotation)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *writeAnnotation )( 
-            ISchemaItem * This,
+            __RPC__in ISchemaItem * This,
             /* [annotation][in] */ 
             _In_  IUnknown *annotationSink,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isWritten);
+            _Out_  VARIANT_BOOL *isWritten);
         
         END_INTERFACE
     } ISchemaItemVtbl;
@@ -22781,39 +22794,39 @@ EXTERN_C const IID IID_ISchema;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_targetNamespace( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *targetNamespace) = 0;
+            _Out_  BSTR *targetNamespace) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_version( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *version) = 0;
+            _Out_  BSTR *version) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_types( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **types) = 0;
+            _Out_  ISchemaItemCollection **types) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_elements( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **elements) = 0;
+            _Out_  ISchemaItemCollection **elements) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_attributes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **attributes) = 0;
+            _Out_  ISchemaItemCollection **attributes) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_attributeGroups( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **attributeGroups) = 0;
+            _Out_  ISchemaItemCollection **attributeGroups) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_modelGroups( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **modelGroups) = 0;
+            _Out_  ISchemaItemCollection **modelGroups) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_notations( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **notations) = 0;
+            _Out_  ISchemaItemCollection **notations) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_schemaLocations( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaStringCollection **schemaLocations) = 0;
+            _Out_  ISchemaStringCollection **schemaLocations) = 0;
         
     };
     
@@ -22826,7 +22839,7 @@ EXTERN_C const IID IID_ISchema;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -22834,21 +22847,21 @@ EXTERN_C const IID IID_ISchema;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISchema * This);
+            __RPC__in ISchema * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISchema * This);
+            __RPC__in ISchema * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -22858,12 +22871,12 @@ EXTERN_C const IID IID_ISchema;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -22871,7 +22884,7 @@ EXTERN_C const IID IID_ISchema;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -22891,101 +22904,101 @@ EXTERN_C const IID IID_ISchema;
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_name)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_name )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_namespaceURI)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_schema)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_schema )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchema **schema);
+            _Out_  ISchema **schema);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_id)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_id )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *id);
+            _Out_  BSTR *id);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_itemType)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_itemType )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SOMITEMTYPE *itemType);
+            _Out_  SOMITEMTYPE *itemType);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_unhandledAttributes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_unhandledAttributes )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXAttributes **attributes);
+            _Out_  IVBSAXAttributes **attributes);
         
         DECLSPEC_XFGVIRT(ISchemaItem, writeAnnotation)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *writeAnnotation )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][in] */ 
             _In_  IUnknown *annotationSink,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isWritten);
+            _Out_  VARIANT_BOOL *isWritten);
         
         DECLSPEC_XFGVIRT(ISchema, get_targetNamespace)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_targetNamespace )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *targetNamespace);
+            _Out_  BSTR *targetNamespace);
         
         DECLSPEC_XFGVIRT(ISchema, get_version)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_version )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *version);
+            _Out_  BSTR *version);
         
         DECLSPEC_XFGVIRT(ISchema, get_types)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_types )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **types);
+            _Out_  ISchemaItemCollection **types);
         
         DECLSPEC_XFGVIRT(ISchema, get_elements)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_elements )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **elements);
+            _Out_  ISchemaItemCollection **elements);
         
         DECLSPEC_XFGVIRT(ISchema, get_attributes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **attributes);
+            _Out_  ISchemaItemCollection **attributes);
         
         DECLSPEC_XFGVIRT(ISchema, get_attributeGroups)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_attributeGroups )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **attributeGroups);
+            _Out_  ISchemaItemCollection **attributeGroups);
         
         DECLSPEC_XFGVIRT(ISchema, get_modelGroups)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_modelGroups )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **modelGroups);
+            _Out_  ISchemaItemCollection **modelGroups);
         
         DECLSPEC_XFGVIRT(ISchema, get_notations)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_notations )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **notations);
+            _Out_  ISchemaItemCollection **notations);
         
         DECLSPEC_XFGVIRT(ISchema, get_schemaLocations)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_schemaLocations )( 
-            ISchema * This,
+            __RPC__in ISchema * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaStringCollection **schemaLocations);
+            _Out_  ISchemaStringCollection **schemaLocations);
         
         END_INTERFACE
     } ISchemaVtbl;
@@ -23100,11 +23113,11 @@ EXTERN_C const IID IID_ISchemaParticle;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_minOccurs( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *minOccurs) = 0;
+            _Out_  VARIANT *minOccurs) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_maxOccurs( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *maxOccurs) = 0;
+            _Out_  VARIANT *maxOccurs) = 0;
         
     };
     
@@ -23117,7 +23130,7 @@ EXTERN_C const IID IID_ISchemaParticle;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISchemaParticle * This,
+            __RPC__in ISchemaParticle * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -23125,21 +23138,21 @@ EXTERN_C const IID IID_ISchemaParticle;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISchemaParticle * This);
+            __RPC__in ISchemaParticle * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISchemaParticle * This);
+            __RPC__in ISchemaParticle * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            ISchemaParticle * This,
+            __RPC__in ISchemaParticle * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            ISchemaParticle * This,
+            __RPC__in ISchemaParticle * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -23149,12 +23162,12 @@ EXTERN_C const IID IID_ISchemaParticle;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            ISchemaParticle * This,
+            __RPC__in ISchemaParticle * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -23162,7 +23175,7 @@ EXTERN_C const IID IID_ISchemaParticle;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISchemaParticle * This,
+            __RPC__in ISchemaParticle * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -23182,59 +23195,59 @@ EXTERN_C const IID IID_ISchemaParticle;
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_name)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_name )( 
-            ISchemaParticle * This,
+            __RPC__in ISchemaParticle * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_namespaceURI)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            ISchemaParticle * This,
+            __RPC__in ISchemaParticle * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_schema)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_schema )( 
-            ISchemaParticle * This,
+            __RPC__in ISchemaParticle * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchema **schema);
+            _Out_  ISchema **schema);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_id)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_id )( 
-            ISchemaParticle * This,
+            __RPC__in ISchemaParticle * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *id);
+            _Out_  BSTR *id);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_itemType)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_itemType )( 
-            ISchemaParticle * This,
+            __RPC__in ISchemaParticle * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SOMITEMTYPE *itemType);
+            _Out_  SOMITEMTYPE *itemType);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_unhandledAttributes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_unhandledAttributes )( 
-            ISchemaParticle * This,
+            __RPC__in ISchemaParticle * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXAttributes **attributes);
+            _Out_  IVBSAXAttributes **attributes);
         
         DECLSPEC_XFGVIRT(ISchemaItem, writeAnnotation)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *writeAnnotation )( 
-            ISchemaParticle * This,
+            __RPC__in ISchemaParticle * This,
             /* [annotation][in] */ 
             _In_  IUnknown *annotationSink,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isWritten);
+            _Out_  VARIANT_BOOL *isWritten);
         
         DECLSPEC_XFGVIRT(ISchemaParticle, get_minOccurs)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_minOccurs )( 
-            ISchemaParticle * This,
+            __RPC__in ISchemaParticle * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *minOccurs);
+            _Out_  VARIANT *minOccurs);
         
         DECLSPEC_XFGVIRT(ISchemaParticle, get_maxOccurs)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_maxOccurs )( 
-            ISchemaParticle * This,
+            __RPC__in ISchemaParticle * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *maxOccurs);
+            _Out_  VARIANT *maxOccurs);
         
         END_INTERFACE
     } ISchemaParticleVtbl;
@@ -23328,27 +23341,27 @@ EXTERN_C const IID IID_ISchemaAttribute;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaType **type) = 0;
+            _Out_  ISchemaType **type) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_scope( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaComplexType **scope) = 0;
+            _Out_  ISchemaComplexType **scope) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_defaultValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *defaultValue) = 0;
+            _Out_  BSTR *defaultValue) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_fixedValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *fixedValue) = 0;
+            _Out_  BSTR *fixedValue) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_use( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMAUSE *use) = 0;
+            _Out_  SCHEMAUSE *use) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_isReference( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *reference) = 0;
+            _Out_  VARIANT_BOOL *reference) = 0;
         
     };
     
@@ -23361,7 +23374,7 @@ EXTERN_C const IID IID_ISchemaAttribute;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISchemaAttribute * This,
+            __RPC__in ISchemaAttribute * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -23369,21 +23382,21 @@ EXTERN_C const IID IID_ISchemaAttribute;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISchemaAttribute * This);
+            __RPC__in ISchemaAttribute * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISchemaAttribute * This);
+            __RPC__in ISchemaAttribute * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            ISchemaAttribute * This,
+            __RPC__in ISchemaAttribute * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            ISchemaAttribute * This,
+            __RPC__in ISchemaAttribute * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -23393,12 +23406,12 @@ EXTERN_C const IID IID_ISchemaAttribute;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            ISchemaAttribute * This,
+            __RPC__in ISchemaAttribute * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -23406,7 +23419,7 @@ EXTERN_C const IID IID_ISchemaAttribute;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISchemaAttribute * This,
+            __RPC__in ISchemaAttribute * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -23426,83 +23439,83 @@ EXTERN_C const IID IID_ISchemaAttribute;
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_name)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_name )( 
-            ISchemaAttribute * This,
+            __RPC__in ISchemaAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_namespaceURI)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            ISchemaAttribute * This,
+            __RPC__in ISchemaAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_schema)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_schema )( 
-            ISchemaAttribute * This,
+            __RPC__in ISchemaAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchema **schema);
+            _Out_  ISchema **schema);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_id)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_id )( 
-            ISchemaAttribute * This,
+            __RPC__in ISchemaAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *id);
+            _Out_  BSTR *id);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_itemType)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_itemType )( 
-            ISchemaAttribute * This,
+            __RPC__in ISchemaAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SOMITEMTYPE *itemType);
+            _Out_  SOMITEMTYPE *itemType);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_unhandledAttributes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_unhandledAttributes )( 
-            ISchemaAttribute * This,
+            __RPC__in ISchemaAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXAttributes **attributes);
+            _Out_  IVBSAXAttributes **attributes);
         
         DECLSPEC_XFGVIRT(ISchemaItem, writeAnnotation)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *writeAnnotation )( 
-            ISchemaAttribute * This,
+            __RPC__in ISchemaAttribute * This,
             /* [annotation][in] */ 
             _In_  IUnknown *annotationSink,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isWritten);
+            _Out_  VARIANT_BOOL *isWritten);
         
         DECLSPEC_XFGVIRT(ISchemaAttribute, get_type)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_type )( 
-            ISchemaAttribute * This,
+            __RPC__in ISchemaAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaType **type);
+            _Out_  ISchemaType **type);
         
         DECLSPEC_XFGVIRT(ISchemaAttribute, get_scope)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_scope )( 
-            ISchemaAttribute * This,
+            __RPC__in ISchemaAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaComplexType **scope);
+            _Out_  ISchemaComplexType **scope);
         
         DECLSPEC_XFGVIRT(ISchemaAttribute, get_defaultValue)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_defaultValue )( 
-            ISchemaAttribute * This,
+            __RPC__in ISchemaAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *defaultValue);
+            _Out_  BSTR *defaultValue);
         
         DECLSPEC_XFGVIRT(ISchemaAttribute, get_fixedValue)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_fixedValue )( 
-            ISchemaAttribute * This,
+            __RPC__in ISchemaAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *fixedValue);
+            _Out_  BSTR *fixedValue);
         
         DECLSPEC_XFGVIRT(ISchemaAttribute, get_use)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_use )( 
-            ISchemaAttribute * This,
+            __RPC__in ISchemaAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMAUSE *use);
+            _Out_  SCHEMAUSE *use);
         
         DECLSPEC_XFGVIRT(ISchemaAttribute, get_isReference)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_isReference )( 
-            ISchemaAttribute * This,
+            __RPC__in ISchemaAttribute * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *reference);
+            _Out_  VARIANT_BOOL *reference);
         
         END_INTERFACE
     } ISchemaAttributeVtbl;
@@ -23608,47 +23621,47 @@ EXTERN_C const IID IID_ISchemaElement;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaType **type) = 0;
+            _Out_  ISchemaType **type) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_scope( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaComplexType **scope) = 0;
+            _Out_  ISchemaComplexType **scope) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_defaultValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *defaultValue) = 0;
+            _Out_  BSTR *defaultValue) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_fixedValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *fixedValue) = 0;
+            _Out_  BSTR *fixedValue) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_isNillable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *nillable) = 0;
+            _Out_  VARIANT_BOOL *nillable) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_identityConstraints( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **constraints) = 0;
+            _Out_  ISchemaItemCollection **constraints) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_substitutionGroup( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaElement **element) = 0;
+            _Out_  ISchemaElement **element) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_substitutionGroupExclusions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMADERIVATIONMETHOD *exclusions) = 0;
+            _Out_  SCHEMADERIVATIONMETHOD *exclusions) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_disallowedSubstitutions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMADERIVATIONMETHOD *disallowed) = 0;
+            _Out_  SCHEMADERIVATIONMETHOD *disallowed) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_isAbstract( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *abstract) = 0;
+            _Out_  VARIANT_BOOL *abstract) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_isReference( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *reference) = 0;
+            _Out_  VARIANT_BOOL *reference) = 0;
         
     };
     
@@ -23661,7 +23674,7 @@ EXTERN_C const IID IID_ISchemaElement;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -23669,21 +23682,21 @@ EXTERN_C const IID IID_ISchemaElement;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISchemaElement * This);
+            __RPC__in ISchemaElement * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISchemaElement * This);
+            __RPC__in ISchemaElement * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -23693,12 +23706,12 @@ EXTERN_C const IID IID_ISchemaElement;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -23706,7 +23719,7 @@ EXTERN_C const IID IID_ISchemaElement;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -23726,125 +23739,125 @@ EXTERN_C const IID IID_ISchemaElement;
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_name)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_name )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_namespaceURI)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_schema)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_schema )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchema **schema);
+            _Out_  ISchema **schema);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_id)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_id )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *id);
+            _Out_  BSTR *id);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_itemType)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_itemType )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SOMITEMTYPE *itemType);
+            _Out_  SOMITEMTYPE *itemType);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_unhandledAttributes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_unhandledAttributes )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXAttributes **attributes);
+            _Out_  IVBSAXAttributes **attributes);
         
         DECLSPEC_XFGVIRT(ISchemaItem, writeAnnotation)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *writeAnnotation )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][in] */ 
             _In_  IUnknown *annotationSink,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isWritten);
+            _Out_  VARIANT_BOOL *isWritten);
         
         DECLSPEC_XFGVIRT(ISchemaParticle, get_minOccurs)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_minOccurs )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *minOccurs);
+            _Out_  VARIANT *minOccurs);
         
         DECLSPEC_XFGVIRT(ISchemaParticle, get_maxOccurs)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_maxOccurs )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *maxOccurs);
+            _Out_  VARIANT *maxOccurs);
         
         DECLSPEC_XFGVIRT(ISchemaElement, get_type)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_type )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaType **type);
+            _Out_  ISchemaType **type);
         
         DECLSPEC_XFGVIRT(ISchemaElement, get_scope)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_scope )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaComplexType **scope);
+            _Out_  ISchemaComplexType **scope);
         
         DECLSPEC_XFGVIRT(ISchemaElement, get_defaultValue)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_defaultValue )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *defaultValue);
+            _Out_  BSTR *defaultValue);
         
         DECLSPEC_XFGVIRT(ISchemaElement, get_fixedValue)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_fixedValue )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *fixedValue);
+            _Out_  BSTR *fixedValue);
         
         DECLSPEC_XFGVIRT(ISchemaElement, get_isNillable)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_isNillable )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *nillable);
+            _Out_  VARIANT_BOOL *nillable);
         
         DECLSPEC_XFGVIRT(ISchemaElement, get_identityConstraints)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_identityConstraints )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **constraints);
+            _Out_  ISchemaItemCollection **constraints);
         
         DECLSPEC_XFGVIRT(ISchemaElement, get_substitutionGroup)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_substitutionGroup )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaElement **element);
+            _Out_  ISchemaElement **element);
         
         DECLSPEC_XFGVIRT(ISchemaElement, get_substitutionGroupExclusions)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_substitutionGroupExclusions )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMADERIVATIONMETHOD *exclusions);
+            _Out_  SCHEMADERIVATIONMETHOD *exclusions);
         
         DECLSPEC_XFGVIRT(ISchemaElement, get_disallowedSubstitutions)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_disallowedSubstitutions )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMADERIVATIONMETHOD *disallowed);
+            _Out_  SCHEMADERIVATIONMETHOD *disallowed);
         
         DECLSPEC_XFGVIRT(ISchemaElement, get_isAbstract)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_isAbstract )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *abstract);
+            _Out_  VARIANT_BOOL *abstract);
         
         DECLSPEC_XFGVIRT(ISchemaElement, get_isReference)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_isReference )( 
-            ISchemaElement * This,
+            __RPC__in ISchemaElement * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *reference);
+            _Out_  VARIANT_BOOL *reference);
         
         END_INTERFACE
     } ISchemaElementVtbl;
@@ -23972,73 +23985,73 @@ EXTERN_C const IID IID_ISchemaType;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_baseTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **baseTypes) = 0;
+            _Out_  ISchemaItemCollection **baseTypes) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_final( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMADERIVATIONMETHOD *final) = 0;
+            _Out_  SCHEMADERIVATIONMETHOD *final) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_variety( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMATYPEVARIETY *variety) = 0;
+            _Out_  SCHEMATYPEVARIETY *variety) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_derivedBy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMADERIVATIONMETHOD *derivedBy) = 0;
+            _Out_  SCHEMADERIVATIONMETHOD *derivedBy) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE isValid( 
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *valid) = 0;
+            _Out_  VARIANT_BOOL *valid) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_minExclusive( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *minExclusive) = 0;
+            _Out_  BSTR *minExclusive) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_minInclusive( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *minInclusive) = 0;
+            _Out_  BSTR *minInclusive) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_maxExclusive( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *maxExclusive) = 0;
+            _Out_  BSTR *maxExclusive) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_maxInclusive( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *maxInclusive) = 0;
+            _Out_  BSTR *maxInclusive) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_totalDigits( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *totalDigits) = 0;
+            _Out_  VARIANT *totalDigits) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_fractionDigits( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *fractionDigits) = 0;
+            _Out_  VARIANT *fractionDigits) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_length( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *length) = 0;
+            _Out_  VARIANT *length) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_minLength( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *minLength) = 0;
+            _Out_  VARIANT *minLength) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_maxLength( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *maxLength) = 0;
+            _Out_  VARIANT *maxLength) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_enumeration( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaStringCollection **enumeration) = 0;
+            _Out_  ISchemaStringCollection **enumeration) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_whitespace( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMAWHITESPACE *whitespace) = 0;
+            _Out_  SCHEMAWHITESPACE *whitespace) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_patterns( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaStringCollection **patterns) = 0;
+            _Out_  ISchemaStringCollection **patterns) = 0;
         
     };
     
@@ -24051,7 +24064,7 @@ EXTERN_C const IID IID_ISchemaType;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -24059,21 +24072,21 @@ EXTERN_C const IID IID_ISchemaType;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISchemaType * This);
+            __RPC__in ISchemaType * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISchemaType * This);
+            __RPC__in ISchemaType * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -24083,12 +24096,12 @@ EXTERN_C const IID IID_ISchemaType;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -24096,7 +24109,7 @@ EXTERN_C const IID IID_ISchemaType;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -24116,151 +24129,151 @@ EXTERN_C const IID IID_ISchemaType;
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_name)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_name )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_namespaceURI)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_schema)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_schema )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchema **schema);
+            _Out_  ISchema **schema);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_id)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_id )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *id);
+            _Out_  BSTR *id);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_itemType)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_itemType )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SOMITEMTYPE *itemType);
+            _Out_  SOMITEMTYPE *itemType);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_unhandledAttributes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_unhandledAttributes )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXAttributes **attributes);
+            _Out_  IVBSAXAttributes **attributes);
         
         DECLSPEC_XFGVIRT(ISchemaItem, writeAnnotation)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *writeAnnotation )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][in] */ 
             _In_  IUnknown *annotationSink,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isWritten);
+            _Out_  VARIANT_BOOL *isWritten);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_baseTypes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_baseTypes )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **baseTypes);
+            _Out_  ISchemaItemCollection **baseTypes);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_final)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_final )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMADERIVATIONMETHOD *final);
+            _Out_  SCHEMADERIVATIONMETHOD *final);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_variety)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_variety )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMATYPEVARIETY *variety);
+            _Out_  SCHEMATYPEVARIETY *variety);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_derivedBy)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_derivedBy )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMADERIVATIONMETHOD *derivedBy);
+            _Out_  SCHEMADERIVATIONMETHOD *derivedBy);
         
         DECLSPEC_XFGVIRT(ISchemaType, isValid)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *isValid )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *valid);
+            _Out_  VARIANT_BOOL *valid);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_minExclusive)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_minExclusive )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *minExclusive);
+            _Out_  BSTR *minExclusive);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_minInclusive)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_minInclusive )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *minInclusive);
+            _Out_  BSTR *minInclusive);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_maxExclusive)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_maxExclusive )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *maxExclusive);
+            _Out_  BSTR *maxExclusive);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_maxInclusive)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_maxInclusive )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *maxInclusive);
+            _Out_  BSTR *maxInclusive);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_totalDigits)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_totalDigits )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *totalDigits);
+            _Out_  VARIANT *totalDigits);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_fractionDigits)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_fractionDigits )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *fractionDigits);
+            _Out_  VARIANT *fractionDigits);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_length)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_length )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *length);
+            _Out_  VARIANT *length);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_minLength)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_minLength )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *minLength);
+            _Out_  VARIANT *minLength);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_maxLength)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_maxLength )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *maxLength);
+            _Out_  VARIANT *maxLength);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_enumeration)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_enumeration )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaStringCollection **enumeration);
+            _Out_  ISchemaStringCollection **enumeration);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_whitespace)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_whitespace )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMAWHITESPACE *whitespace);
+            _Out_  SCHEMAWHITESPACE *whitespace);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_patterns)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_patterns )( 
-            ISchemaType * This,
+            __RPC__in ISchemaType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaStringCollection **patterns);
+            _Out_  ISchemaStringCollection **patterns);
         
         END_INTERFACE
     } ISchemaTypeVtbl;
@@ -24399,27 +24412,27 @@ EXTERN_C const IID IID_ISchemaComplexType;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_isAbstract( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *abstract) = 0;
+            _Out_  VARIANT_BOOL *abstract) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_anyAttribute( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaAny **anyAttribute) = 0;
+            _Out_  ISchemaAny **anyAttribute) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_attributes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **attributes) = 0;
+            _Out_  ISchemaItemCollection **attributes) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_contentType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMACONTENTTYPE *contentType) = 0;
+            _Out_  SCHEMACONTENTTYPE *contentType) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_contentModel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaModelGroup **contentModel) = 0;
+            _Out_  ISchemaModelGroup **contentModel) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_prohibitedSubstitutions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMADERIVATIONMETHOD *prohibited) = 0;
+            _Out_  SCHEMADERIVATIONMETHOD *prohibited) = 0;
         
     };
     
@@ -24432,7 +24445,7 @@ EXTERN_C const IID IID_ISchemaComplexType;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -24440,21 +24453,21 @@ EXTERN_C const IID IID_ISchemaComplexType;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISchemaComplexType * This);
+            __RPC__in ISchemaComplexType * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISchemaComplexType * This);
+            __RPC__in ISchemaComplexType * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -24464,12 +24477,12 @@ EXTERN_C const IID IID_ISchemaComplexType;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -24477,7 +24490,7 @@ EXTERN_C const IID IID_ISchemaComplexType;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -24497,187 +24510,187 @@ EXTERN_C const IID IID_ISchemaComplexType;
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_name)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_name )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_namespaceURI)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_schema)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_schema )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchema **schema);
+            _Out_  ISchema **schema);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_id)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_id )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *id);
+            _Out_  BSTR *id);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_itemType)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_itemType )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SOMITEMTYPE *itemType);
+            _Out_  SOMITEMTYPE *itemType);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_unhandledAttributes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_unhandledAttributes )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXAttributes **attributes);
+            _Out_  IVBSAXAttributes **attributes);
         
         DECLSPEC_XFGVIRT(ISchemaItem, writeAnnotation)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *writeAnnotation )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][in] */ 
             _In_  IUnknown *annotationSink,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isWritten);
+            _Out_  VARIANT_BOOL *isWritten);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_baseTypes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_baseTypes )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **baseTypes);
+            _Out_  ISchemaItemCollection **baseTypes);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_final)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_final )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMADERIVATIONMETHOD *final);
+            _Out_  SCHEMADERIVATIONMETHOD *final);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_variety)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_variety )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMATYPEVARIETY *variety);
+            _Out_  SCHEMATYPEVARIETY *variety);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_derivedBy)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_derivedBy )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMADERIVATIONMETHOD *derivedBy);
+            _Out_  SCHEMADERIVATIONMETHOD *derivedBy);
         
         DECLSPEC_XFGVIRT(ISchemaType, isValid)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *isValid )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][in] */ 
             _In_  BSTR data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *valid);
+            _Out_  VARIANT_BOOL *valid);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_minExclusive)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_minExclusive )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *minExclusive);
+            _Out_  BSTR *minExclusive);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_minInclusive)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_minInclusive )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *minInclusive);
+            _Out_  BSTR *minInclusive);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_maxExclusive)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_maxExclusive )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *maxExclusive);
+            _Out_  BSTR *maxExclusive);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_maxInclusive)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_maxInclusive )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *maxInclusive);
+            _Out_  BSTR *maxInclusive);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_totalDigits)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_totalDigits )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *totalDigits);
+            _Out_  VARIANT *totalDigits);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_fractionDigits)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_fractionDigits )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *fractionDigits);
+            _Out_  VARIANT *fractionDigits);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_length)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_length )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *length);
+            _Out_  VARIANT *length);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_minLength)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_minLength )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *minLength);
+            _Out_  VARIANT *minLength);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_maxLength)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_maxLength )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *maxLength);
+            _Out_  VARIANT *maxLength);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_enumeration)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_enumeration )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaStringCollection **enumeration);
+            _Out_  ISchemaStringCollection **enumeration);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_whitespace)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_whitespace )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMAWHITESPACE *whitespace);
+            _Out_  SCHEMAWHITESPACE *whitespace);
         
         DECLSPEC_XFGVIRT(ISchemaType, get_patterns)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_patterns )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaStringCollection **patterns);
+            _Out_  ISchemaStringCollection **patterns);
         
         DECLSPEC_XFGVIRT(ISchemaComplexType, get_isAbstract)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_isAbstract )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *abstract);
+            _Out_  VARIANT_BOOL *abstract);
         
         DECLSPEC_XFGVIRT(ISchemaComplexType, get_anyAttribute)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_anyAttribute )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaAny **anyAttribute);
+            _Out_  ISchemaAny **anyAttribute);
         
         DECLSPEC_XFGVIRT(ISchemaComplexType, get_attributes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **attributes);
+            _Out_  ISchemaItemCollection **attributes);
         
         DECLSPEC_XFGVIRT(ISchemaComplexType, get_contentType)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_contentType )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMACONTENTTYPE *contentType);
+            _Out_  SCHEMACONTENTTYPE *contentType);
         
         DECLSPEC_XFGVIRT(ISchemaComplexType, get_contentModel)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_contentModel )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaModelGroup **contentModel);
+            _Out_  ISchemaModelGroup **contentModel);
         
         DECLSPEC_XFGVIRT(ISchemaComplexType, get_prohibitedSubstitutions)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_prohibitedSubstitutions )( 
-            ISchemaComplexType * This,
+            __RPC__in ISchemaComplexType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMADERIVATIONMETHOD *prohibited);
+            _Out_  SCHEMADERIVATIONMETHOD *prohibited);
         
         END_INTERFACE
     } ISchemaComplexTypeVtbl;
@@ -24835,11 +24848,11 @@ EXTERN_C const IID IID_ISchemaAttributeGroup;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_anyAttribute( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaAny **anyAttribute) = 0;
+            _Out_  ISchemaAny **anyAttribute) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_attributes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **attributes) = 0;
+            _Out_  ISchemaItemCollection **attributes) = 0;
         
     };
     
@@ -24852,7 +24865,7 @@ EXTERN_C const IID IID_ISchemaAttributeGroup;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISchemaAttributeGroup * This,
+            __RPC__in ISchemaAttributeGroup * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -24860,21 +24873,21 @@ EXTERN_C const IID IID_ISchemaAttributeGroup;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISchemaAttributeGroup * This);
+            __RPC__in ISchemaAttributeGroup * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISchemaAttributeGroup * This);
+            __RPC__in ISchemaAttributeGroup * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            ISchemaAttributeGroup * This,
+            __RPC__in ISchemaAttributeGroup * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            ISchemaAttributeGroup * This,
+            __RPC__in ISchemaAttributeGroup * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -24884,12 +24897,12 @@ EXTERN_C const IID IID_ISchemaAttributeGroup;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            ISchemaAttributeGroup * This,
+            __RPC__in ISchemaAttributeGroup * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -24897,7 +24910,7 @@ EXTERN_C const IID IID_ISchemaAttributeGroup;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISchemaAttributeGroup * This,
+            __RPC__in ISchemaAttributeGroup * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -24917,59 +24930,59 @@ EXTERN_C const IID IID_ISchemaAttributeGroup;
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_name)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_name )( 
-            ISchemaAttributeGroup * This,
+            __RPC__in ISchemaAttributeGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_namespaceURI)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            ISchemaAttributeGroup * This,
+            __RPC__in ISchemaAttributeGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_schema)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_schema )( 
-            ISchemaAttributeGroup * This,
+            __RPC__in ISchemaAttributeGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchema **schema);
+            _Out_  ISchema **schema);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_id)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_id )( 
-            ISchemaAttributeGroup * This,
+            __RPC__in ISchemaAttributeGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *id);
+            _Out_  BSTR *id);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_itemType)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_itemType )( 
-            ISchemaAttributeGroup * This,
+            __RPC__in ISchemaAttributeGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SOMITEMTYPE *itemType);
+            _Out_  SOMITEMTYPE *itemType);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_unhandledAttributes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_unhandledAttributes )( 
-            ISchemaAttributeGroup * This,
+            __RPC__in ISchemaAttributeGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXAttributes **attributes);
+            _Out_  IVBSAXAttributes **attributes);
         
         DECLSPEC_XFGVIRT(ISchemaItem, writeAnnotation)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *writeAnnotation )( 
-            ISchemaAttributeGroup * This,
+            __RPC__in ISchemaAttributeGroup * This,
             /* [annotation][in] */ 
             _In_  IUnknown *annotationSink,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isWritten);
+            _Out_  VARIANT_BOOL *isWritten);
         
         DECLSPEC_XFGVIRT(ISchemaAttributeGroup, get_anyAttribute)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_anyAttribute )( 
-            ISchemaAttributeGroup * This,
+            __RPC__in ISchemaAttributeGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaAny **anyAttribute);
+            _Out_  ISchemaAny **anyAttribute);
         
         DECLSPEC_XFGVIRT(ISchemaAttributeGroup, get_attributes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_attributes )( 
-            ISchemaAttributeGroup * This,
+            __RPC__in ISchemaAttributeGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **attributes);
+            _Out_  ISchemaItemCollection **attributes);
         
         END_INTERFACE
     } ISchemaAttributeGroupVtbl;
@@ -25063,7 +25076,7 @@ EXTERN_C const IID IID_ISchemaModelGroup;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_particles( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **particles) = 0;
+            _Out_  ISchemaItemCollection **particles) = 0;
         
     };
     
@@ -25076,7 +25089,7 @@ EXTERN_C const IID IID_ISchemaModelGroup;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISchemaModelGroup * This,
+            __RPC__in ISchemaModelGroup * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -25084,21 +25097,21 @@ EXTERN_C const IID IID_ISchemaModelGroup;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISchemaModelGroup * This);
+            __RPC__in ISchemaModelGroup * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISchemaModelGroup * This);
+            __RPC__in ISchemaModelGroup * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            ISchemaModelGroup * This,
+            __RPC__in ISchemaModelGroup * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            ISchemaModelGroup * This,
+            __RPC__in ISchemaModelGroup * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -25108,12 +25121,12 @@ EXTERN_C const IID IID_ISchemaModelGroup;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            ISchemaModelGroup * This,
+            __RPC__in ISchemaModelGroup * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -25121,7 +25134,7 @@ EXTERN_C const IID IID_ISchemaModelGroup;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISchemaModelGroup * This,
+            __RPC__in ISchemaModelGroup * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -25141,65 +25154,65 @@ EXTERN_C const IID IID_ISchemaModelGroup;
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_name)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_name )( 
-            ISchemaModelGroup * This,
+            __RPC__in ISchemaModelGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_namespaceURI)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            ISchemaModelGroup * This,
+            __RPC__in ISchemaModelGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_schema)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_schema )( 
-            ISchemaModelGroup * This,
+            __RPC__in ISchemaModelGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchema **schema);
+            _Out_  ISchema **schema);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_id)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_id )( 
-            ISchemaModelGroup * This,
+            __RPC__in ISchemaModelGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *id);
+            _Out_  BSTR *id);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_itemType)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_itemType )( 
-            ISchemaModelGroup * This,
+            __RPC__in ISchemaModelGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SOMITEMTYPE *itemType);
+            _Out_  SOMITEMTYPE *itemType);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_unhandledAttributes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_unhandledAttributes )( 
-            ISchemaModelGroup * This,
+            __RPC__in ISchemaModelGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXAttributes **attributes);
+            _Out_  IVBSAXAttributes **attributes);
         
         DECLSPEC_XFGVIRT(ISchemaItem, writeAnnotation)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *writeAnnotation )( 
-            ISchemaModelGroup * This,
+            __RPC__in ISchemaModelGroup * This,
             /* [annotation][in] */ 
             _In_  IUnknown *annotationSink,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isWritten);
+            _Out_  VARIANT_BOOL *isWritten);
         
         DECLSPEC_XFGVIRT(ISchemaParticle, get_minOccurs)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_minOccurs )( 
-            ISchemaModelGroup * This,
+            __RPC__in ISchemaModelGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *minOccurs);
+            _Out_  VARIANT *minOccurs);
         
         DECLSPEC_XFGVIRT(ISchemaParticle, get_maxOccurs)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_maxOccurs )( 
-            ISchemaModelGroup * This,
+            __RPC__in ISchemaModelGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *maxOccurs);
+            _Out_  VARIANT *maxOccurs);
         
         DECLSPEC_XFGVIRT(ISchemaModelGroup, get_particles)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_particles )( 
-            ISchemaModelGroup * This,
+            __RPC__in ISchemaModelGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaItemCollection **particles);
+            _Out_  ISchemaItemCollection **particles);
         
         END_INTERFACE
     } ISchemaModelGroupVtbl;
@@ -25297,11 +25310,11 @@ EXTERN_C const IID IID_ISchemaAny;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_namespaces( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaStringCollection **namespaces) = 0;
+            _Out_  ISchemaStringCollection **namespaces) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_processContents( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMAPROCESSCONTENTS *processContents) = 0;
+            _Out_  SCHEMAPROCESSCONTENTS *processContents) = 0;
         
     };
     
@@ -25314,7 +25327,7 @@ EXTERN_C const IID IID_ISchemaAny;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISchemaAny * This,
+            __RPC__in ISchemaAny * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -25322,21 +25335,21 @@ EXTERN_C const IID IID_ISchemaAny;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISchemaAny * This);
+            __RPC__in ISchemaAny * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISchemaAny * This);
+            __RPC__in ISchemaAny * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            ISchemaAny * This,
+            __RPC__in ISchemaAny * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            ISchemaAny * This,
+            __RPC__in ISchemaAny * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -25346,12 +25359,12 @@ EXTERN_C const IID IID_ISchemaAny;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            ISchemaAny * This,
+            __RPC__in ISchemaAny * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -25359,7 +25372,7 @@ EXTERN_C const IID IID_ISchemaAny;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISchemaAny * This,
+            __RPC__in ISchemaAny * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -25379,71 +25392,71 @@ EXTERN_C const IID IID_ISchemaAny;
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_name)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_name )( 
-            ISchemaAny * This,
+            __RPC__in ISchemaAny * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_namespaceURI)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            ISchemaAny * This,
+            __RPC__in ISchemaAny * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_schema)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_schema )( 
-            ISchemaAny * This,
+            __RPC__in ISchemaAny * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchema **schema);
+            _Out_  ISchema **schema);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_id)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_id )( 
-            ISchemaAny * This,
+            __RPC__in ISchemaAny * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *id);
+            _Out_  BSTR *id);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_itemType)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_itemType )( 
-            ISchemaAny * This,
+            __RPC__in ISchemaAny * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SOMITEMTYPE *itemType);
+            _Out_  SOMITEMTYPE *itemType);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_unhandledAttributes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_unhandledAttributes )( 
-            ISchemaAny * This,
+            __RPC__in ISchemaAny * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXAttributes **attributes);
+            _Out_  IVBSAXAttributes **attributes);
         
         DECLSPEC_XFGVIRT(ISchemaItem, writeAnnotation)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *writeAnnotation )( 
-            ISchemaAny * This,
+            __RPC__in ISchemaAny * This,
             /* [annotation][in] */ 
             _In_  IUnknown *annotationSink,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isWritten);
+            _Out_  VARIANT_BOOL *isWritten);
         
         DECLSPEC_XFGVIRT(ISchemaParticle, get_minOccurs)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_minOccurs )( 
-            ISchemaAny * This,
+            __RPC__in ISchemaAny * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *minOccurs);
+            _Out_  VARIANT *minOccurs);
         
         DECLSPEC_XFGVIRT(ISchemaParticle, get_maxOccurs)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_maxOccurs )( 
-            ISchemaAny * This,
+            __RPC__in ISchemaAny * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *maxOccurs);
+            _Out_  VARIANT *maxOccurs);
         
         DECLSPEC_XFGVIRT(ISchemaAny, get_namespaces)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_namespaces )( 
-            ISchemaAny * This,
+            __RPC__in ISchemaAny * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaStringCollection **namespaces);
+            _Out_  ISchemaStringCollection **namespaces);
         
         DECLSPEC_XFGVIRT(ISchemaAny, get_processContents)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_processContents )( 
-            ISchemaAny * This,
+            __RPC__in ISchemaAny * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SCHEMAPROCESSCONTENTS *processContents);
+            _Out_  SCHEMAPROCESSCONTENTS *processContents);
         
         END_INTERFACE
     } ISchemaAnyVtbl;
@@ -25544,15 +25557,15 @@ EXTERN_C const IID IID_ISchemaIdentityConstraint;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_selector( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *selector) = 0;
+            _Out_  BSTR *selector) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_fields( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaStringCollection **fields) = 0;
+            _Out_  ISchemaStringCollection **fields) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_referencedKey( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaIdentityConstraint **key) = 0;
+            _Out_  ISchemaIdentityConstraint **key) = 0;
         
     };
     
@@ -25565,7 +25578,7 @@ EXTERN_C const IID IID_ISchemaIdentityConstraint;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISchemaIdentityConstraint * This,
+            __RPC__in ISchemaIdentityConstraint * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -25573,21 +25586,21 @@ EXTERN_C const IID IID_ISchemaIdentityConstraint;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISchemaIdentityConstraint * This);
+            __RPC__in ISchemaIdentityConstraint * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISchemaIdentityConstraint * This);
+            __RPC__in ISchemaIdentityConstraint * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            ISchemaIdentityConstraint * This,
+            __RPC__in ISchemaIdentityConstraint * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            ISchemaIdentityConstraint * This,
+            __RPC__in ISchemaIdentityConstraint * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -25597,12 +25610,12 @@ EXTERN_C const IID IID_ISchemaIdentityConstraint;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            ISchemaIdentityConstraint * This,
+            __RPC__in ISchemaIdentityConstraint * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -25610,7 +25623,7 @@ EXTERN_C const IID IID_ISchemaIdentityConstraint;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISchemaIdentityConstraint * This,
+            __RPC__in ISchemaIdentityConstraint * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -25630,65 +25643,65 @@ EXTERN_C const IID IID_ISchemaIdentityConstraint;
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_name)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_name )( 
-            ISchemaIdentityConstraint * This,
+            __RPC__in ISchemaIdentityConstraint * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_namespaceURI)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            ISchemaIdentityConstraint * This,
+            __RPC__in ISchemaIdentityConstraint * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_schema)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_schema )( 
-            ISchemaIdentityConstraint * This,
+            __RPC__in ISchemaIdentityConstraint * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchema **schema);
+            _Out_  ISchema **schema);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_id)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_id )( 
-            ISchemaIdentityConstraint * This,
+            __RPC__in ISchemaIdentityConstraint * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *id);
+            _Out_  BSTR *id);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_itemType)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_itemType )( 
-            ISchemaIdentityConstraint * This,
+            __RPC__in ISchemaIdentityConstraint * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SOMITEMTYPE *itemType);
+            _Out_  SOMITEMTYPE *itemType);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_unhandledAttributes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_unhandledAttributes )( 
-            ISchemaIdentityConstraint * This,
+            __RPC__in ISchemaIdentityConstraint * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXAttributes **attributes);
+            _Out_  IVBSAXAttributes **attributes);
         
         DECLSPEC_XFGVIRT(ISchemaItem, writeAnnotation)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *writeAnnotation )( 
-            ISchemaIdentityConstraint * This,
+            __RPC__in ISchemaIdentityConstraint * This,
             /* [annotation][in] */ 
             _In_  IUnknown *annotationSink,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isWritten);
+            _Out_  VARIANT_BOOL *isWritten);
         
         DECLSPEC_XFGVIRT(ISchemaIdentityConstraint, get_selector)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_selector )( 
-            ISchemaIdentityConstraint * This,
+            __RPC__in ISchemaIdentityConstraint * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *selector);
+            _Out_  BSTR *selector);
         
         DECLSPEC_XFGVIRT(ISchemaIdentityConstraint, get_fields)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_fields )( 
-            ISchemaIdentityConstraint * This,
+            __RPC__in ISchemaIdentityConstraint * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaStringCollection **fields);
+            _Out_  ISchemaStringCollection **fields);
         
         DECLSPEC_XFGVIRT(ISchemaIdentityConstraint, get_referencedKey)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_referencedKey )( 
-            ISchemaIdentityConstraint * This,
+            __RPC__in ISchemaIdentityConstraint * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchemaIdentityConstraint **key);
+            _Out_  ISchemaIdentityConstraint **key);
         
         END_INTERFACE
     } ISchemaIdentityConstraintVtbl;
@@ -25785,11 +25798,11 @@ EXTERN_C const IID IID_ISchemaNotation;
     public:
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_systemIdentifier( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *uri) = 0;
+            _Out_  BSTR *uri) = 0;
         
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_publicIdentifier( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *uri) = 0;
+            _Out_  BSTR *uri) = 0;
         
     };
     
@@ -25802,7 +25815,7 @@ EXTERN_C const IID IID_ISchemaNotation;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISchemaNotation * This,
+            __RPC__in ISchemaNotation * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -25810,21 +25823,21 @@ EXTERN_C const IID IID_ISchemaNotation;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISchemaNotation * This);
+            __RPC__in ISchemaNotation * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISchemaNotation * This);
+            __RPC__in ISchemaNotation * This);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
-            ISchemaNotation * This,
+            __RPC__in ISchemaNotation * This,
             /* [annotation][out] */ 
             _Out_  UINT *pctinfo);
         
         DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
-            ISchemaNotation * This,
+            __RPC__in ISchemaNotation * This,
             /* [annotation][in] */ 
             _In_  UINT iTInfo,
             /* [annotation][in] */ 
@@ -25834,12 +25847,12 @@ EXTERN_C const IID IID_ISchemaNotation;
         
         DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
         HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
-            ISchemaNotation * This,
+            __RPC__in ISchemaNotation * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][size_is][in] */ 
             _In_reads_(cNames)  LPOLESTR *rgszNames,
-            /* [range][in] */ UINT cNames,
+            /* [range][in] */ __RPC__in_range(0,16384) UINT cNames,
             /* [annotation][in] */ 
             _In_  LCID lcid,
             /* [annotation][size_is][out] */ 
@@ -25847,7 +25860,7 @@ EXTERN_C const IID IID_ISchemaNotation;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ISchemaNotation * This,
+            __RPC__in ISchemaNotation * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -25867,59 +25880,59 @@ EXTERN_C const IID IID_ISchemaNotation;
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_name)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_name )( 
-            ISchemaNotation * This,
+            __RPC__in ISchemaNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_namespaceURI)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_namespaceURI )( 
-            ISchemaNotation * This,
+            __RPC__in ISchemaNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *namespaceURI);
+            _Out_  BSTR *namespaceURI);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_schema)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_schema )( 
-            ISchemaNotation * This,
+            __RPC__in ISchemaNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISchema **schema);
+            _Out_  ISchema **schema);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_id)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_id )( 
-            ISchemaNotation * This,
+            __RPC__in ISchemaNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *id);
+            _Out_  BSTR *id);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_itemType)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_itemType )( 
-            ISchemaNotation * This,
+            __RPC__in ISchemaNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SOMITEMTYPE *itemType);
+            _Out_  SOMITEMTYPE *itemType);
         
         DECLSPEC_XFGVIRT(ISchemaItem, get_unhandledAttributes)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_unhandledAttributes )( 
-            ISchemaNotation * This,
+            __RPC__in ISchemaNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IVBSAXAttributes **attributes);
+            _Out_  IVBSAXAttributes **attributes);
         
         DECLSPEC_XFGVIRT(ISchemaItem, writeAnnotation)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *writeAnnotation )( 
-            ISchemaNotation * This,
+            __RPC__in ISchemaNotation * This,
             /* [annotation][in] */ 
             _In_  IUnknown *annotationSink,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *isWritten);
+            _Out_  VARIANT_BOOL *isWritten);
         
         DECLSPEC_XFGVIRT(ISchemaNotation, get_systemIdentifier)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_systemIdentifier )( 
-            ISchemaNotation * This,
+            __RPC__in ISchemaNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *uri);
+            _Out_  BSTR *uri);
         
         DECLSPEC_XFGVIRT(ISchemaNotation, get_publicIdentifier)
         /* [propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_publicIdentifier )( 
-            ISchemaNotation * This,
+            __RPC__in ISchemaNotation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *uri);
+            _Out_  BSTR *uri);
         
         END_INTERFACE
     } ISchemaNotationVtbl;
@@ -26146,7 +26159,7 @@ EXTERN_C const IID DIID_XMLDOMDocumentEvents;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            XMLDOMDocumentEvents * This,
+            __RPC__in XMLDOMDocumentEvents * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -26603,17 +26616,17 @@ EXTERN_C const IID IID_IXMLHTTPRequest2;
             /* [annotation][in] */ 
             _In_  IXMLHTTPRequest2Callback *pStatusCallback,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pwszUserName,
+            _In_opt_  const WCHAR *pwszUserName,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pwszPassword,
+            _In_opt_  const WCHAR *pwszPassword,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pwszProxyUserName,
+            _In_opt_  const WCHAR *pwszProxyUserName,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pwszProxyPassword) = 0;
+            _In_opt_  const WCHAR *pwszProxyPassword) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Send( 
             /* [annotation][unique][in] */ 
-            _In_  ISequentialStream *pBody,
+            _In_opt_  ISequentialStream *pBody,
             /* [annotation][in] */ 
             _In_  ULONGLONG cbBody) = 0;
         
@@ -26637,7 +26650,7 @@ EXTERN_C const IID IID_IXMLHTTPRequest2;
         virtual HRESULT STDMETHODCALLTYPE SetRequestHeader( 
             /* [ref][string][in] */ __RPC__in_string const WCHAR *pwszHeader,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pwszValue) = 0;
+            _In_opt_  const WCHAR *pwszValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAllResponseHeaders( 
             /* [annotation][string][out] */ 
@@ -26646,7 +26659,7 @@ EXTERN_C const IID IID_IXMLHTTPRequest2;
         virtual HRESULT STDMETHODCALLTYPE GetCookie( 
             /* [string][ref][in] */ __RPC__in_string const WCHAR *pwszUrl,
             /* [annotation][string][unique][in] */ 
-            _In_  const WCHAR *pwszName,
+            _In_opt_  const WCHAR *pwszName,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][out] */ 
@@ -26692,19 +26705,19 @@ EXTERN_C const IID IID_IXMLHTTPRequest2;
             /* [annotation][in] */ 
             _In_  IXMLHTTPRequest2Callback *pStatusCallback,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pwszUserName,
+            _In_opt_  const WCHAR *pwszUserName,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pwszPassword,
+            _In_opt_  const WCHAR *pwszPassword,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pwszProxyUserName,
+            _In_opt_  const WCHAR *pwszProxyUserName,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pwszProxyPassword);
+            _In_opt_  const WCHAR *pwszProxyPassword);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest2, Send)
         HRESULT ( STDMETHODCALLTYPE *Send )( 
             __RPC__in IXMLHTTPRequest2 * This,
             /* [annotation][unique][in] */ 
-            _In_  ISequentialStream *pBody,
+            _In_opt_  ISequentialStream *pBody,
             /* [annotation][in] */ 
             _In_  ULONGLONG cbBody);
         
@@ -26738,7 +26751,7 @@ EXTERN_C const IID IID_IXMLHTTPRequest2;
             __RPC__in IXMLHTTPRequest2 * This,
             /* [ref][string][in] */ __RPC__in_string const WCHAR *pwszHeader,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pwszValue);
+            _In_opt_  const WCHAR *pwszValue);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest2, GetAllResponseHeaders)
         HRESULT ( STDMETHODCALLTYPE *GetAllResponseHeaders )( 
@@ -26751,7 +26764,7 @@ EXTERN_C const IID IID_IXMLHTTPRequest2;
             __RPC__in IXMLHTTPRequest2 * This,
             /* [string][ref][in] */ __RPC__in_string const WCHAR *pwszUrl,
             /* [annotation][string][unique][in] */ 
-            _In_  const WCHAR *pwszName,
+            _In_opt_  const WCHAR *pwszName,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][out] */ 
@@ -26868,7 +26881,7 @@ EXTERN_C const IID IID_IXMLHTTPRequest3Callback;
             /* [annotation][in] */ 
             _In_  DWORD cServerCertificateChain,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cServerCertificateChain)  const XHR_CERT *rgServerCertificateChain) = 0;
+            _In_reads_opt_(cServerCertificateChain)  const XHR_CERT *rgServerCertificateChain) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE OnClientCertificateRequested( 
             /* [annotation][in] */ 
@@ -26876,7 +26889,7 @@ EXTERN_C const IID IID_IXMLHTTPRequest3Callback;
             /* [annotation][in] */ 
             _In_  DWORD cIssuerList,
             /* [annotation][size_is][unique][string][in] */ 
-            _In_reads_(cIssuerList)  const WCHAR **rgpwszIssuerList) = 0;
+            _In_reads_opt_(cIssuerList)  const WCHAR **rgpwszIssuerList) = 0;
         
     };
     
@@ -26955,7 +26968,7 @@ EXTERN_C const IID IID_IXMLHTTPRequest3Callback;
             /* [annotation][in] */ 
             _In_  DWORD cServerCertificateChain,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cServerCertificateChain)  const XHR_CERT *rgServerCertificateChain);
+            _In_reads_opt_(cServerCertificateChain)  const XHR_CERT *rgServerCertificateChain);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest3Callback, OnClientCertificateRequested)
         HRESULT ( STDMETHODCALLTYPE *OnClientCertificateRequested )( 
@@ -26965,7 +26978,7 @@ EXTERN_C const IID IID_IXMLHTTPRequest3Callback;
             /* [annotation][in] */ 
             _In_  DWORD cIssuerList,
             /* [annotation][size_is][unique][string][in] */ 
-            _In_reads_(cIssuerList)  const WCHAR **rgpwszIssuerList);
+            _In_reads_opt_(cIssuerList)  const WCHAR **rgpwszIssuerList);
         
         END_INTERFACE
     } IXMLHTTPRequest3CallbackVtbl;
@@ -27042,9 +27055,9 @@ EXTERN_C const IID IID_IXMLHTTPRequest3;
             /* [annotation][in] */ 
             _In_  DWORD cbClientCertificateHash,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbClientCertificateHash)  const BYTE *pbClientCertificateHash,
+            _In_reads_opt_(cbClientCertificateHash)  const BYTE *pbClientCertificateHash,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pwszPin) = 0;
+            _In_opt_  const WCHAR *pwszPin) = 0;
         
     };
     
@@ -27079,19 +27092,19 @@ EXTERN_C const IID IID_IXMLHTTPRequest3;
             /* [annotation][in] */ 
             _In_  IXMLHTTPRequest2Callback *pStatusCallback,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pwszUserName,
+            _In_opt_  const WCHAR *pwszUserName,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pwszPassword,
+            _In_opt_  const WCHAR *pwszPassword,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pwszProxyUserName,
+            _In_opt_  const WCHAR *pwszProxyUserName,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pwszProxyPassword);
+            _In_opt_  const WCHAR *pwszProxyPassword);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest2, Send)
         HRESULT ( STDMETHODCALLTYPE *Send )( 
             __RPC__in IXMLHTTPRequest3 * This,
             /* [annotation][unique][in] */ 
-            _In_  ISequentialStream *pBody,
+            _In_opt_  ISequentialStream *pBody,
             /* [annotation][in] */ 
             _In_  ULONGLONG cbBody);
         
@@ -27125,7 +27138,7 @@ EXTERN_C const IID IID_IXMLHTTPRequest3;
             __RPC__in IXMLHTTPRequest3 * This,
             /* [ref][string][in] */ __RPC__in_string const WCHAR *pwszHeader,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pwszValue);
+            _In_opt_  const WCHAR *pwszValue);
         
         DECLSPEC_XFGVIRT(IXMLHTTPRequest2, GetAllResponseHeaders)
         HRESULT ( STDMETHODCALLTYPE *GetAllResponseHeaders )( 
@@ -27138,7 +27151,7 @@ EXTERN_C const IID IID_IXMLHTTPRequest3;
             __RPC__in IXMLHTTPRequest3 * This,
             /* [string][ref][in] */ __RPC__in_string const WCHAR *pwszUrl,
             /* [annotation][string][unique][in] */ 
-            _In_  const WCHAR *pwszName,
+            _In_opt_  const WCHAR *pwszName,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][out] */ 
@@ -27159,9 +27172,9 @@ EXTERN_C const IID IID_IXMLHTTPRequest3;
             /* [annotation][in] */ 
             _In_  DWORD cbClientCertificateHash,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbClientCertificateHash)  const BYTE *pbClientCertificateHash,
+            _In_reads_opt_(cbClientCertificateHash)  const BYTE *pbClientCertificateHash,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *pwszPin);
+            _In_opt_  const WCHAR *pwszPin);
         
         END_INTERFACE
     } IXMLHTTPRequest3Vtbl;

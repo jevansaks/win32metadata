@@ -1,3 +1,17 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("#ifdef __USE_MSXML6_NAMESPACE__")
+cpp_quote("namespace MSXML6 {")
+cpp_quote("#endif")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IXMLHTTPRequest2;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IXMLHTTPRequest2Callback;")
+cpp_quote("struct _Win32_SupportedOS_Windows81_ IXMLHTTPRequest3;")
+cpp_quote("struct _Win32_SupportedOS_Windows81_ IXMLHTTPRequest3Callback;")
+cpp_quote("#ifdef __USE_MSXML6_NAMESPACE__")
+cpp_quote("}")
+cpp_quote("#endif")
+cpp_quote("#endif")
+
 cpp_quote("#include <winapifamily.h>")
 
 //+-------------------------------------------------------------------------

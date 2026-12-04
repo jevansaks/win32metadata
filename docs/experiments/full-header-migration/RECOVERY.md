@@ -739,6 +739,66 @@ storage and all eight ordered native names/values 0 through 7. Original
 failing hosted evidence is retained. The published head remains unqualified,
 and no full SDK generation, extra gate or reader redesign was introduced.
 
+## Queued XML owner and manual VDS boundary
+
+Four further availability facts now belong to their actual queued
+`MsXml6.Idl` owner: `IXMLHTTPRequest2`/`2Callback` retain Windows 8 and
+`IXMLHTTPRequest3`/`3Callback` retain Windows 8.1. The guarded forward
+declarations preserve the header's optional `MSXML6` namespace. The complete
+pinned pre-MIDL patch replays exactly; both import and `#include` IDL
+dependencies are converted. The captured 407-output queue has only one
+affected XML output, `MsXml6.h`. Actual production readback verifies all
+four GUID/version identities after removing their RSP entries.
+
+Regeneration is not described as byte-equivalent. All 3,104 changed physical
+lines are classified: 1,293 replace nonstock `_Out_retval_` with stock `_Out_`
+while preserving authoritative native `[retval]` comments; 1,723 add MIDL
+C-vtable `This` input annotations; 59 expose the existing native IDispatch
+`cNames` range; and 29 transport explicit native `[unique]` input optionality.
+The existing six C/C++/three-target final-WinMD guards and an actual paired
+comment/SAL scrape retain canonical retval facts. These native regeneration
+effects are not additional annotation-transfer credit; ordinary-image
+comparison must still expose their actual output.
+
+The paired VDS attempt instead exposes a consumer/ownership boundary.
+`VirtualDiskService/main.cpp` includes `vds.h` and explicitly excludes
+`vdshwprv.h`; listing the latter in `--traverse` does not include it.
+`IVdsAdmin`, `IVdsHwProviderPrivate`, `IVdsHwProviderPrivateMpio` and
+`IVdsProviderPrivate` come from retained `manual/VirtualDiskService.cs`.
+Their exact GUIDs and Windows Vista versions are already authored there
+and appear once in the retained actual metadata. Their four redundant RSP
+entries are removed as **manual-input redundancies**, not native transfers.
+Their attempted native IDL/patch/header edits are removed from publication
+and retained as a failed-transfer repro; the four manual declarations remain
+unchanged. Native adoption requires admitting that separate header without
+duplicating the public VDS surface, not new annotation vocabulary.
+
+The captured queue/include audit visits 550 IDL sources with no unresolved
+IDL imports/includes: the three private VDS fragments affect only
+`vdshwprv.h`. Its 50 native-unique SAL changes and 32 previously authored
+availability forwards are retained with the unpublished repro, not claimed
+as this change's output or credit.
+
+The continuation now has **1,440 whole native-input transfers**, 74 native
+redundancies, **4 manual-input redundancies**, and 1,534 ineffective-input
+retirements, plus the separate mixed font transfer. RSP residue is
+**6 / 557 / 175**. The wider residue still includes unfinished supported
+authoring; this is not a minimal-residue or completed-continuation claim.
+
+Run `47273072417` has now finished unqualified. Its emitted build-WinMD
+artifact is `15813884896`, SHA256
+`AF5EC787A6B9E9705B85C99CE894A9DCA136428429FC9C0FC9483D67CB2150A1`;
+the unchanged-tool complete API dump SHA256 is
+`C11B795C91B4F429A58D4038125E39CB85F974DEE42E65E01821E374BCF5241F`.
+Both retained tooling cohorts have the same sole D2D guard failure
+(1,093/1,094 emitter cases; 17/17 utility and 63/63 scraper cases).
+No later integrity/package or hosted API-comparison result is claimed.
+The actual image confirms the missing D2D enum and eight added loose globals.
+All previous cumulative changes remain; the other new output consists of
+43 reviewed native-use changes, 43 corresponding associations and the three
+source-reviewed map-mode aliases. The SDK-patch job is cancelled with no
+passing TRX. No retry, timeout change or CI repair is included.
+
 ## Actual emitted 3f45 checkpoint
 
 Run `47256611340` emitted WinMD artifact `15810782090`, SHA256
