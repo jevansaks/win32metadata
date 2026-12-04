@@ -148,6 +148,58 @@ namespace ClangSharpSourceToWinmdTests
         }
 
         [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void ShippedGdiMappingModes_ExposeNativeBoundaryAliases(string target)
+        {
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            string owner = File.ReadAllText(Path.Combine(LastErrorHeaderTests.RepositoryRoot(),
+                "generation", "WinSDK", "RecompiledIdlHeaders", "um", "wingdi.h"));
+            string group = Regex.Match(owner, @"_Win32_Enum_\(HDC_MAP_MODE,[^\r\n]+").Value;
+            Assert.IsFalse(string.IsNullOrEmpty(group));
+            string defines = Regex.Match(owner,
+                @"(?m)^#define MM_TEXT\s+1[\s\S]*?^#define MM_MAX_FIXEDSCALE\s+MM_TWIPS[^\r\n]*").Value;
+            Assert.IsFalse(string.IsNullOrEmpty(defines));
+            string[] aliases = { "MM_MIN", "MM_MAX", "MM_MAX_FIXEDSCALE" };
+            int[] values = { 1, 8, 6 };
+            string nativeChecks = string.Join("\n", aliases.Select((name, index) =>
+                $"static_assert(__is_same(decltype({name}), int) && {name} == {values[index]}, \"{name}\");"));
+            var result = fixture.Scrape(defines + "\n" + nativeChecks + "\n" + group,
+                target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            fixture.ScrapeConstants();
+            using var pe = new PEReader(File.OpenRead(fixture.Emit()));
+            var reader = pe.GetMetadataReader();
+            var type = NativeTypedefHeaderTests.Type(reader, "HDC_MAP_MODE");
+            var fields = type.GetFields().Select(reader.GetFieldDefinition).ToArray();
+            EnumAssociationHeaderTests.AssertSignature(reader,
+                fields.Single(field => reader.GetString(field.Name) == "value__").Signature,
+                0, SignatureTypeCode.Int32);
+            var members = fields.Where(field => !field.GetDefaultValue().IsNil).ToArray();
+            CollectionAssert.AreEqual(new[] { "MM_ANISOTROPIC", "MM_HIENGLISH", "MM_HIMETRIC",
+                "MM_ISOTROPIC", "MM_LOENGLISH", "MM_LOMETRIC", "MM_TEXT", "MM_TWIPS" },
+                members.Select(field => reader.GetString(field.Name)).ToArray());
+            CollectionAssert.AreEqual(new[] { 8, 5, 3, 7, 4, 2, 1, 6 },
+                members.Select(field => reader.GetBlobReader(
+                    reader.GetConstant(field.GetDefaultValue()).Value).ReadInt32()).ToArray());
+            Assert.AreEqual(0, type.GetCustomAttributes().Count);
+            var globals = NativeTypedefHeaderTests.Type(reader, "Apis")
+                .GetFields().Select(reader.GetFieldDefinition).ToArray();
+            CollectionAssert.AreEquivalent(aliases, globals.Select(field => reader.GetString(field.Name)).ToArray());
+            for (int i = 0; i < aliases.Length; i++)
+            {
+                var field = globals.Single(field => reader.GetString(field.Name) == aliases[i]);
+                Assert.AreEqual(System.Reflection.FieldAttributes.Public | System.Reflection.FieldAttributes.Static |
+                    System.Reflection.FieldAttributes.Literal | System.Reflection.FieldAttributes.HasDefault, field.Attributes);
+                EnumAssociationHeaderTests.AssertSignature(reader, field.Signature, 0, SignatureTypeCode.Int32);
+                var constant = reader.GetConstant(field.GetDefaultValue());
+                Assert.AreEqual(ConstantTypeCode.Int32, constant.TypeCode);
+                Assert.AreEqual(values[i], reader.GetBlobReader(constant.Value).ReadInt32());
+            }
+        }
+
+        [DataTestMethod]
         [DataRow("signed char", "sbyte", "-128", SignatureTypeCode.SByte, "-128")]
         [DataRow("unsigned char", "byte", "255", SignatureTypeCode.Byte, "255")]
         [DataRow("short", "short", "-32768", SignatureTypeCode.Int16, "-32768")]

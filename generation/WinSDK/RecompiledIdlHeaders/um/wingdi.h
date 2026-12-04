@@ -1950,6 +1950,11 @@ typedef LPEXTLOGFONTA LPEXTLOGFONT;
 #define MM_MAX              MM_ANISOTROPIC
 #define MM_MAX_FIXEDSCALE   MM_TWIPS
 
+#ifndef _WIN32METADATA_WINGDI_MAP_MODE_GROUP_
+#define _WIN32METADATA_WINGDI_MAP_MODE_GROUP_
+_Win32_Enum_(HDC_MAP_MODE, int, MM_ANISOTROPIC, MM_HIENGLISH, MM_HIMETRIC, MM_ISOTROPIC, MM_LOENGLISH, MM_LOMETRIC, MM_TEXT, MM_TWIPS);
+#endif
+
 /* Coordinate Modes */
 #define ABSOLUTE            1
 #define RELATIVE            2
@@ -4402,7 +4407,7 @@ _Win32_SupportedOS_Windows2000_
 
 WINGDIAPI int   WINAPI GetGraphicsMode( _In_ HDC hdc);
 _Win32_SupportedOS_Windows2000_
-WINGDIAPI int   WINAPI GetMapMode( _In_ HDC hdc);
+_Win32_AssociatedEnum_(HDC_MAP_MODE) WINGDIAPI int   WINAPI GetMapMode( _In_ HDC hdc);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI UINT  WINAPI GetMetaFileBitsEx(_In_ HMETAFILE hMF, _In_ UINT cbBuffer, _Out_writes_bytes_opt_(cbBuffer) LPVOID lpData);
 WINGDIAPI HMETAFILE   WINAPI GetMetaFileA( _In_ LPCSTR lpName);
@@ -4950,7 +4955,7 @@ WINGDIAPI int   WINAPI SetDIBits(_In_opt_ HDC hdc, _In_ HBITMAP hbm, _In_ UINT s
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI int   WINAPI SetGraphicsMode(_In_ HDC hdc, _Win32_AssociatedEnum_(GRAPHICS_MODE) _In_ int iMode);
  _Win32_SupportedOS_Windows2000_
- WINGDIAPI int   WINAPI SetMapMode(_In_ HDC hdc, _In_ int iMode);
+ WINGDIAPI int   WINAPI SetMapMode(_In_ HDC hdc, _Win32_AssociatedEnum_(HDC_MAP_MODE) _In_ int iMode);
 
 #if(WINVER >= 0x0500)
  _Win32_SupportedOS_Windows2000_

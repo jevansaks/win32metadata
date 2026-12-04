@@ -4,6 +4,28 @@ This journal records source-backed semantic corrections separately from
 annotation transfers. Entries do not claim hosted qualification until the
 published head's ordinary CI and actual output have been accepted.
 
+## GDI mapping-mode boundary aliases
+
+The native `HDC_MAP_MODE` transfer exposes three original public `wingdi.h`
+macros that the legacy enum path omitted:
+
+| Public constant in `Windows.Win32.Graphics.Gdi` | Original SDK expression | Native and emitted type | Value |
+| --- | --- | --- | ---: |
+| `MM_MIN` | `MM_TEXT` | Int32 | 1 |
+| `MM_MAX` | `MM_ANISOTROPIC` | Int32 | 8 |
+| `MM_MAX_FIXEDSCALE` | `MM_TWIPS` | Int32 | 6 |
+
+These are source-correct additions, not invented enum members or a reader
+fix. The eight-member HDC_MAP_MODE enum retains its exact values, order,
+Int32 storage and non-Flags/unscoped representation; GetMapMode and SetMapMode
+retain their native signed-int signatures and gain the existing association.
+The selected SDK definitions are unchanged. Compiler static assertions and
+final emitted-field type/value/public-identity checks pass on x86/x64/ARM64.
+Complete pinned patch replay and actual common GDI consumer readback pass.
+The original legacy-pass/native-fail zero-new-alias repro and paired TRX
+remain intact as evidence of the difference, not proof it is a defect.
+Actual full ordinary-image confirmation remains pending.
+
 ## WinSNMP native signed-storage associations
 
 The two WinSNMP group transfers and final use extension expose three

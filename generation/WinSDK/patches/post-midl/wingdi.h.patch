@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wingdi.h b/generation/WinSDK/RecompiledIdlHeaders/um/wingdi.h
-index 9cc979f2..4044b3ef 100644
+index 9cc979f2..afb51cd1 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/wingdi.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/wingdi.h
 @@ -1,3 +1,4 @@
@@ -135,7 +135,19 @@ index 9cc979f2..4044b3ef 100644
  
  #define ELF_VENDOR_SIZE     4
  
-@@ -2217,8 +2265,8 @@ typedef struct _devicemodeA {
+@@ -1902,6 +1950,11 @@ typedef LPEXTLOGFONTA LPEXTLOGFONT;
+ #define MM_MAX              MM_ANISOTROPIC
+ #define MM_MAX_FIXEDSCALE   MM_TWIPS
+ 
++#ifndef _WIN32METADATA_WINGDI_MAP_MODE_GROUP_
++#define _WIN32METADATA_WINGDI_MAP_MODE_GROUP_
++_Win32_Enum_(HDC_MAP_MODE, int, MM_ANISOTROPIC, MM_HIENGLISH, MM_HIMETRIC, MM_ISOTROPIC, MM_LOENGLISH, MM_LOMETRIC, MM_TEXT, MM_TWIPS);
++#endif
++
+ /* Coordinate Modes */
+ #define ABSOLUTE            1
+ #define RELATIVE            2
+@@ -2217,8 +2270,8 @@ typedef struct _devicemodeA {
        /* display only fields */
        struct {
          POINTL dmPosition;
@@ -146,7 +158,7 @@ index 9cc979f2..4044b3ef 100644
        } DUMMYSTRUCTNAME2;
      } DUMMYUNIONNAME;
      short dmColor;
-@@ -2271,8 +2319,8 @@ typedef struct _devicemodeW {
+@@ -2271,8 +2324,8 @@ typedef struct _devicemodeW {
        /* display only fields */
        struct {
          POINTL dmPosition;
@@ -157,7 +169,7 @@ index 9cc979f2..4044b3ef 100644
        } DUMMYSTRUCTNAME2;
      } DUMMYUNIONNAME;
      short dmColor;
-@@ -2670,11 +2718,13 @@ typedef LPDEVMODEA LPDEVMODE;
+@@ -2670,11 +2723,13 @@ typedef LPDEVMODEA LPDEVMODE;
  #define DMDO_90         1
  #define DMDO_180        2
  #define DMDO_270        3
@@ -171,7 +183,7 @@ index 9cc979f2..4044b3ef 100644
  #endif /* WINVER >= 0x0501 */
  
  /* DEVMODE dmDisplayFlags flags */
-@@ -3850,105 +3900,160 @@ typedef FARPROC LINEDDAPROC;
+@@ -3850,105 +3905,160 @@ typedef FARPROC LINEDDAPROC;
  
  #pragma region Desktop Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -344,7 +356,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI int  WINAPI DescribePixelFormat(  _In_ HDC hdc,
                                              _In_ int iPixelFormat,
                                              _In_ UINT nBytes,
-@@ -4044,6 +4149,7 @@ typedef DWORD  (CALLBACK* LPFNDEVCAPS)(LPSTR, LPSTR, UINT, LPSTR, LPDEVMODE);
+@@ -4044,6 +4154,7 @@ typedef DWORD  (CALLBACK* LPFNDEVCAPS)(LPSTR, LPSTR, UINT, LPSTR, LPDEVMODE);
  
  #pragma region Desktop Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -352,7 +364,7 @@ index 9cc979f2..4044b3ef 100644
  
  WINSPOOLAPI
  int
-@@ -4051,17 +4157,18 @@ WINAPI
+@@ -4051,17 +4162,18 @@ WINAPI
  DeviceCapabilitiesA(
      _In_                LPCSTR         pDevice,
      _In_opt_            LPCSTR         pPort,
@@ -373,7 +385,7 @@ index 9cc979f2..4044b3ef 100644
      _Out_writes_opt_(_Inexpressible_(1)) LPWSTR          pOutput,
      _In_opt_            CONST DEVMODEW   *pDevMode
      );
-@@ -4070,16 +4177,20 @@ DeviceCapabilitiesW(
+@@ -4070,16 +4182,20 @@ DeviceCapabilitiesW(
  #else
  #define DeviceCapabilities  DeviceCapabilitiesA
  #endif // !UNICODE
@@ -394,7 +406,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI int  WINAPI EnumFontFamiliesExW( _In_ HDC hdc, _In_ LPLOGFONTW lpLogfont, _In_ FONTENUMPROCW lpProc, _In_ LPARAM lParam, _In_ DWORD dwFlags);
  #ifdef UNICODE
  #define EnumFontFamiliesEx  EnumFontFamiliesExW
-@@ -4087,15 +4198,19 @@ WINGDIAPI int  WINAPI EnumFontFamiliesExW( _In_ HDC hdc, _In_ LPLOGFONTW lpLogfo
+@@ -4087,15 +4203,19 @@ WINGDIAPI int  WINAPI EnumFontFamiliesExW( _In_ HDC hdc, _In_ LPLOGFONTW lpLogfo
  #define EnumFontFamiliesEx  EnumFontFamiliesExA
  #endif // !UNICODE
  #endif /* WINVER >= 0x0400 */
@@ -414,7 +426,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI int  WINAPI EnumFontsW( _In_ HDC hdc, _In_opt_ LPCWSTR lpLogfont,  _In_ FONTENUMPROCW lpProc, _In_ LPARAM lParam);
  #ifdef UNICODE
  #define EnumFonts  EnumFontsW
-@@ -4104,45 +4219,65 @@ WINGDIAPI int  WINAPI EnumFontsW( _In_ HDC hdc, _In_opt_ LPCWSTR lpLogfont,  _In
+@@ -4104,45 +4224,65 @@ WINGDIAPI int  WINAPI EnumFontsW( _In_ HDC hdc, _In_opt_ LPCWSTR lpLogfont,  _In
  #endif // !UNICODE
  
  #ifdef STRICT
@@ -482,7 +494,7 @@ index 9cc979f2..4044b3ef 100644
  
  WINGDIAPI
  LONG
-@@ -4152,38 +4287,49 @@ GetBitmapBits(
+@@ -4152,38 +4292,49 @@ GetBitmapBits(
      _In_ LONG cb,
      _Out_writes_bytes_(cb) LPVOID lpvBits
      );
@@ -532,7 +544,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI BOOL  APIENTRY GetCharABCWidthsW( _In_ HDC hdc,
                                              _In_ UINT wFirst,
                                              _In_ UINT wLast,
-@@ -4193,23 +4339,34 @@ WINGDIAPI BOOL  APIENTRY GetCharABCWidthsW( _In_ HDC hdc,
+@@ -4193,23 +4344,34 @@ WINGDIAPI BOOL  APIENTRY GetCharABCWidthsW( _In_ HDC hdc,
  #else
  #define GetCharABCWidths  GetCharABCWidthsA
  #endif // !UNICODE
@@ -569,7 +581,7 @@ index 9cc979f2..4044b3ef 100644
  _Success_(return != GDI_ERROR)
  WINGDIAPI DWORD WINAPI GetFontData (    _In_ HDC     hdc,
                                          _In_ DWORD   dwTable,
-@@ -4217,18 +4374,20 @@ WINGDIAPI DWORD WINAPI GetFontData (    _In_ HDC     hdc,
+@@ -4217,18 +4379,20 @@ WINGDIAPI DWORD WINAPI GetFontData (    _In_ HDC     hdc,
                                          _Out_writes_bytes_to_opt_(cjBuffer, return) PVOID pvBuffer,
                                          _In_ DWORD   cjBuffer
                                          );
@@ -592,20 +604,21 @@ index 9cc979f2..4044b3ef 100644
                                              _Out_ LPGLYPHMETRICS lpgm,
                                              _In_ DWORD cjBuffer,
                                              _Out_writes_bytes_opt_(cjBuffer) LPVOID pvBuffer,
-@@ -4239,9 +4398,12 @@ WINGDIAPI DWORD WINAPI GetGlyphOutlineW(    _In_ HDC hdc,
+@@ -4239,9 +4403,12 @@ WINGDIAPI DWORD WINAPI GetGlyphOutlineW(    _In_ HDC hdc,
  #else
  #define GetGlyphOutline  GetGlyphOutlineA
  #endif // !UNICODE
 +_Win32_SupportedOS_Windows2000_
  
  WINGDIAPI int   WINAPI GetGraphicsMode( _In_ HDC hdc);
+-WINGDIAPI int   WINAPI GetMapMode( _In_ HDC hdc);
 +_Win32_SupportedOS_Windows2000_
- WINGDIAPI int   WINAPI GetMapMode( _In_ HDC hdc);
++_Win32_AssociatedEnum_(HDC_MAP_MODE) WINGDIAPI int   WINAPI GetMapMode( _In_ HDC hdc);
 +_Win32_SupportedOS_Windows2000_
  WINGDIAPI UINT  WINAPI GetMetaFileBitsEx(_In_ HMETAFILE hMF, _In_ UINT cbBuffer, _Out_writes_bytes_opt_(cbBuffer) LPVOID lpData);
  WINGDIAPI HMETAFILE   WINAPI GetMetaFileA( _In_ LPCSTR lpName);
  WINGDIAPI HMETAFILE   WINAPI GetMetaFileW( _In_ LPCWSTR lpName);
-@@ -4250,16 +4412,21 @@ WINGDIAPI HMETAFILE   WINAPI GetMetaFileW( _In_ LPCWSTR lpName);
+@@ -4250,16 +4417,21 @@ WINGDIAPI HMETAFILE   WINAPI GetMetaFileW( _In_ LPCWSTR lpName);
  #else
  #define GetMetaFile  GetMetaFileA
  #endif // !UNICODE
@@ -627,7 +640,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI UINT APIENTRY GetOutlineTextMetricsW( _In_ HDC hdc,
                                                  _In_ UINT cjCopy,
                                                  _Out_writes_bytes_opt_(cjCopy) LPOUTLINETEXTMETRICW potm);
-@@ -4270,25 +4437,38 @@ WINGDIAPI UINT APIENTRY GetOutlineTextMetricsW( _In_ HDC hdc,
+@@ -4270,25 +4442,38 @@ WINGDIAPI UINT APIENTRY GetOutlineTextMetricsW( _In_ HDC hdc,
  #endif // !UNICODE
  
  #endif /* NOTEXTMETRIC */
@@ -667,7 +680,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI
  UINT
  WINAPI
-@@ -4298,11 +4478,17 @@ GetSystemPaletteEntries(
+@@ -4298,11 +4483,17 @@ GetSystemPaletteEntries(
      _In_ UINT cEntries,
      _Out_writes_opt_(cEntries) LPPALETTEENTRY pPalEntries
      );
@@ -685,7 +698,7 @@ index 9cc979f2..4044b3ef 100644
  
  WINGDIAPI
  BOOL
-@@ -4313,6 +4499,7 @@ GetTextExtentPointA(
+@@ -4313,6 +4504,7 @@ GetTextExtentPointA(
      _In_ int c,
      _Out_ LPSIZE lpsz
      );
@@ -693,7 +706,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI
  BOOL
  APIENTRY
-@@ -4327,6 +4514,7 @@ GetTextExtentPointW(
+@@ -4327,6 +4519,7 @@ GetTextExtentPointW(
  #else
  #define GetTextExtentPoint  GetTextExtentPointA
  #endif // !UNICODE
@@ -701,7 +714,7 @@ index 9cc979f2..4044b3ef 100644
  
  WINGDIAPI
  BOOL
-@@ -4337,6 +4525,7 @@ GetTextExtentPoint32A(
+@@ -4337,6 +4530,7 @@ GetTextExtentPoint32A(
      _In_ int c,
      _Out_ LPSIZE psizl
      );
@@ -709,7 +722,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI
  BOOL
  APIENTRY
-@@ -4351,6 +4540,7 @@ GetTextExtentPoint32W(
+@@ -4351,6 +4545,7 @@ GetTextExtentPoint32W(
  #else
  #define GetTextExtentPoint32  GetTextExtentPoint32A
  #endif // !UNICODE
@@ -717,7 +730,7 @@ index 9cc979f2..4044b3ef 100644
  
  WINGDIAPI
  BOOL
-@@ -4364,6 +4554,7 @@ GetTextExtentExPointA(
+@@ -4364,6 +4559,7 @@ GetTextExtentExPointA(
      _Out_writes_to_opt_ (cchString, *lpnFit) LPINT lpnDx,
      _Out_ LPSIZE lpSize
      );
@@ -725,7 +738,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI
  BOOL
  APIENTRY
-@@ -4383,12 +4574,19 @@ GetTextExtentExPointW(
+@@ -4383,12 +4579,19 @@ GetTextExtentExPointW(
  #endif // !UNICODE
  
  #if(WINVER >= 0x0400)
@@ -748,7 +761,7 @@ index 9cc979f2..4044b3ef 100644
  #ifdef UNICODE
  #define GetCharacterPlacement  GetCharacterPlacementW
  #else
-@@ -4427,16 +4625,21 @@ typedef struct tagGLYPHSET
+@@ -4427,16 +4630,21 @@ typedef struct tagGLYPHSET
  /* flags for GetGlyphIndices */
  
  #define GGI_MARK_NONEXISTING_GLYPHS  0X0001
@@ -770,7 +783,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI BOOL  WINAPI GetTextExtentExPointI (  _In_ HDC hdc,
                                                  _In_reads_(cwchString) LPWORD lpwszString,
                                                  _In_ int cwchString,
-@@ -4445,6 +4648,7 @@ WINGDIAPI BOOL  WINAPI GetTextExtentExPointI (  _In_ HDC hdc,
+@@ -4445,6 +4653,7 @@ WINGDIAPI BOOL  WINAPI GetTextExtentExPointI (  _In_ HDC hdc,
                                                  _Out_writes_to_opt_(cwchString, *lpnFit) LPINT lpnDx,
                                                  _Out_ LPSIZE lpSize
                                                  );
@@ -778,7 +791,7 @@ index 9cc979f2..4044b3ef 100644
  
  WINGDIAPI BOOL  WINAPI GetCharWidthI(   _In_ HDC hdc,
                                          _In_ UINT giFirst,
-@@ -4452,6 +4656,7 @@ WINGDIAPI BOOL  WINAPI GetCharWidthI(   _In_ HDC hdc,
+@@ -4452,6 +4661,7 @@ WINGDIAPI BOOL  WINAPI GetCharWidthI(   _In_ HDC hdc,
                                          _In_reads_opt_(cgi) LPWORD pgi,
                                          _Out_writes_(cgi) LPINT piWidths
                                          );
@@ -786,7 +799,7 @@ index 9cc979f2..4044b3ef 100644
  
  WINGDIAPI BOOL  WINAPI GetCharABCWidthsI(   _In_ HDC    hdc,
                                              _In_ UINT   giFirst,
-@@ -4476,24 +4681,30 @@ typedef struct tagDESIGNVECTOR
+@@ -4476,24 +4686,30 @@ typedef struct tagDESIGNVECTOR
      LONG   dvValues[MM_MAX_NUMAXES];
  } DESIGNVECTOR, *PDESIGNVECTOR, FAR *LPDESIGNVECTOR;
  
@@ -819,7 +832,7 @@ index 9cc979f2..4044b3ef 100644
  
  WINGDIAPI BOOL WINAPI RemoveFontMemResourceEx( _In_ HANDLE h);
  #define FR_PRIVATE     0x10
-@@ -4572,8 +4783,10 @@ typedef ENUMLOGFONTEXDVA ENUMLOGFONTEXDV;
+@@ -4572,8 +4788,10 @@ typedef ENUMLOGFONTEXDVA ENUMLOGFONTEXDV;
  typedef PENUMLOGFONTEXDVA PENUMLOGFONTEXDV;
  typedef LPENUMLOGFONTEXDVA LPENUMLOGFONTEXDV;
  #endif // UNICODE
@@ -830,7 +843,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI HFONT  WINAPI CreateFontIndirectExW( _In_ CONST ENUMLOGFONTEXDVW *);
  #ifdef UNICODE
  #define CreateFontIndirectEx  CreateFontIndirectExW
-@@ -4610,66 +4823,113 @@ typedef LPENUMTEXTMETRICA LPENUMTEXTMETRIC;
+@@ -4610,66 +4828,113 @@ typedef LPENUMTEXTMETRICA LPENUMTEXTMETRIC;
  
  #pragma region Desktop Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -947,7 +960,7 @@ index 9cc979f2..4044b3ef 100644
  
  WINGDIAPI
  LONG WINAPI
-@@ -4678,39 +4938,66 @@ SetBitmapBits(
+@@ -4678,39 +4943,66 @@ SetBitmapBits(
      _In_ DWORD cb,
      _In_reads_bytes_(cb) CONST VOID *pvBits);
  
@@ -964,10 +977,11 @@ index 9cc979f2..4044b3ef 100644
 + _Win32_SupportedOS_Windows2000_
   WINGDIAPI DWORD WINAPI SetMapperFlags(_In_ HDC hdc, _In_ DWORD flags);
 -WINGDIAPI int   WINAPI SetGraphicsMode(_In_ HDC hdc, _In_ int iMode);
+- WINGDIAPI int   WINAPI SetMapMode(_In_ HDC hdc, _In_ int iMode);
 +_Win32_SupportedOS_Windows2000_
 +WINGDIAPI int   WINAPI SetGraphicsMode(_In_ HDC hdc, _Win32_AssociatedEnum_(GRAPHICS_MODE) _In_ int iMode);
 + _Win32_SupportedOS_Windows2000_
-  WINGDIAPI int   WINAPI SetMapMode(_In_ HDC hdc, _In_ int iMode);
++ WINGDIAPI int   WINAPI SetMapMode(_In_ HDC hdc, _Win32_AssociatedEnum_(HDC_MAP_MODE) _In_ int iMode);
  
  #if(WINVER >= 0x0500)
 - WINGDIAPI DWORD WINAPI SetLayout(_In_ HDC hdc, _In_ DWORD l);
@@ -1026,7 +1040,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI BOOL  WINAPI UpdateColors(_In_ HDC hdc);
  
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
-@@ -4825,6 +5112,7 @@ typedef struct _BLENDFUNCTION
+@@ -4825,6 +5117,7 @@ typedef struct _BLENDFUNCTION
  //
  
  #define AC_SRC_ALPHA                0x01
@@ -1034,7 +1048,7 @@ index 9cc979f2..4044b3ef 100644
  
  WINGDIAPI BOOL WINAPI AlphaBlend(
      _In_ HDC hdcDest,
-@@ -4838,6 +5126,7 @@ WINGDIAPI BOOL WINAPI AlphaBlend(
+@@ -4838,6 +5131,7 @@ WINGDIAPI BOOL WINAPI AlphaBlend(
      _In_ int wSrc,
      _In_ int hSrc,
      _In_ BLENDFUNCTION ftn);
@@ -1042,7 +1056,7 @@ index 9cc979f2..4044b3ef 100644
  
  WINGDIAPI BOOL WINAPI TransparentBlt(
      _In_ HDC hdcDest,
-@@ -4861,6 +5150,7 @@ WINGDIAPI BOOL WINAPI TransparentBlt(
+@@ -4861,6 +5155,7 @@ WINGDIAPI BOOL WINAPI TransparentBlt(
  #define GRADIENT_FILL_RECT_V    0x00000001
  #define GRADIENT_FILL_TRIANGLE  0x00000002
  #define GRADIENT_FILL_OP_FLAG   0x000000ff
@@ -1050,7 +1064,7 @@ index 9cc979f2..4044b3ef 100644
  
  WINGDIAPI
  BOOL
-@@ -4871,7 +5161,7 @@ GradientFill(
+@@ -4871,7 +5166,7 @@ GradientFill(
      _In_ ULONG nVertex,
      _In_ PVOID pMesh,
      _In_ ULONG nMesh,
@@ -1059,7 +1073,7 @@ index 9cc979f2..4044b3ef 100644
      );
  
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
-@@ -4883,25 +5173,29 @@ GradientFill(
+@@ -4883,25 +5178,29 @@ GradientFill(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
  
  #if (_WIN32_WINNT >= _WIN32_WINNT_WIN2K)
@@ -1090,7 +1104,7 @@ index 9cc979f2..4044b3ef 100644
  
  WINGDIAPI BOOL  WINAPI PlayMetaFileRecord(  _In_ HDC hdc,
                                              _In_reads_(noObjs) LPHANDLETABLE lpHandleTable,
-@@ -4909,43 +5203,56 @@ WINGDIAPI BOOL  WINAPI PlayMetaFileRecord(  _In_ HDC hdc,
+@@ -4909,43 +5208,56 @@ WINGDIAPI BOOL  WINAPI PlayMetaFileRecord(  _In_ HDC hdc,
                                              _In_ UINT noObjs);
  
  typedef int (CALLBACK* MFENUMPROC)( _In_ HDC hdc, _In_reads_(nObj) HANDLETABLE FAR* lpht, _In_ METARECORD FAR* lpMR, _In_ int nObj, _In_opt_ LPARAM param);
@@ -1147,7 +1161,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI UINT  WINAPI GetEnhMetaFileDescriptionW(  _In_ HENHMETAFILE hemf,
                                                      _In_ UINT cchBuffer,
                                                      _Out_writes_opt_(cchBuffer) LPWSTR lpDescription);
-@@ -4954,41 +5261,53 @@ WINGDIAPI UINT  WINAPI GetEnhMetaFileDescriptionW(  _In_ HENHMETAFILE hemf,
+@@ -4954,41 +5266,53 @@ WINGDIAPI UINT  WINAPI GetEnhMetaFileDescriptionW(  _In_ HENHMETAFILE hemf,
  #else
  #define GetEnhMetaFileDescription  GetEnhMetaFileDescriptionA
  #endif // !UNICODE
@@ -1201,7 +1215,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI BOOL WINAPI GetTextMetricsW( _In_ HDC hdc, _Out_ LPTEXTMETRICW lptm);
  #ifdef UNICODE
  #define GetTextMetrics  GetTextMetricsW
-@@ -5027,29 +5346,38 @@ typedef struct tagDIBSECTION {
+@@ -5027,29 +5351,38 @@ typedef struct tagDIBSECTION {
      HANDLE              dshSection;
      DWORD               dsOffset;
  } DIBSECTION, FAR *LPDIBSECTION, *PDIBSECTION;
@@ -1242,7 +1256,7 @@ index 9cc979f2..4044b3ef 100644
  
  
  _Ret_range_(0,cEntries)
-@@ -5057,6 +5385,7 @@ WINGDIAPI UINT WINAPI GetDIBColorTable( _In_ HDC  hdc,
+@@ -5057,6 +5390,7 @@ WINGDIAPI UINT WINAPI GetDIBColorTable( _In_ HDC  hdc,
                                          _In_ UINT iStart,
                                          _In_ UINT cEntries,
                                          _Out_writes_to_(cEntries,return) RGBQUAD *prgbq);
@@ -1250,7 +1264,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI UINT WINAPI SetDIBColorTable( _In_ HDC  hdc,
                                          _In_ UINT iStart,
                                          _In_ UINT cEntries,
-@@ -5111,9 +5440,12 @@ typedef struct  tagCOLORADJUSTMENT {
+@@ -5111,9 +5445,12 @@ typedef struct  tagCOLORADJUSTMENT {
      SHORT  caColorfulness;
      SHORT  caRedGreenTint;
  } COLORADJUSTMENT, *PCOLORADJUSTMENT, FAR *LPCOLORADJUSTMENT;
@@ -1263,7 +1277,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI HPALETTE WINAPI CreateHalftonePalette( _In_opt_ HDC hdc);
  
  #ifdef STRICT
-@@ -5152,45 +5484,72 @@ typedef LPDOCINFOA LPDOCINFO;
+@@ -5152,45 +5489,72 @@ typedef LPDOCINFOA LPDOCINFO;
  #define DI_APPBANDING               0x00000001
  #define DI_ROPS_READ_DESTINATION    0x00000002
  #endif /* WINVER >= 0x0400 */
@@ -1339,7 +1353,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI int   WINAPI GetObjectW(_In_ HANDLE h, _In_ int c, _Out_writes_bytes_opt_(c) LPVOID pv);
  #ifdef UNICODE
  #define GetObject  GetObjectW
-@@ -5218,56 +5577,83 @@ GetObject(
+@@ -5218,56 +5582,83 @@ GetObject(
          );
  }
  #endif  /* _M_CEE */
@@ -1426,7 +1440,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI int   WINAPI GetTextFaceW( _In_ HDC hdc, _In_ int c, _Out_writes_to_opt_(c, return)  LPWSTR lpName);
  #ifdef UNICODE
  #define GetTextFace  GetTextFaceW
-@@ -5282,10 +5668,12 @@ typedef struct tagKERNINGPAIR {
+@@ -5282,10 +5673,12 @@ typedef struct tagKERNINGPAIR {
     WORD wSecond;
     int  iKernAmount;
  } KERNINGPAIR, *LPKERNINGPAIR;
@@ -1439,7 +1453,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI DWORD WINAPI GetKerningPairsW(    _In_ HDC hdc,
                                              _In_ DWORD nPairs,
                                              _Out_writes_to_opt_(nPairs, return) LPKERNINGPAIR   lpKernPair);
-@@ -5294,14 +5682,19 @@ WINGDIAPI DWORD WINAPI GetKerningPairsW(    _In_ HDC hdc,
+@@ -5294,14 +5687,19 @@ WINGDIAPI DWORD WINAPI GetKerningPairsW(    _In_ HDC hdc,
  #else
  #define GetKerningPairs  GetKerningPairsA
  #endif // !UNICODE
@@ -1459,7 +1473,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI DWORD WINAPI GdiGetBatchLimit(void);
  
  #if(WINVER >= 0x0400)
-@@ -5319,16 +5712,21 @@ typedef int (CALLBACK* ICMENUMPROCW)(LPWSTR, LPARAM);
+@@ -5319,16 +5717,21 @@ typedef int (CALLBACK* ICMENUMPROCW)(LPWSTR, LPARAM);
  #define ICMENUMPROC  ICMENUMPROCA
  #endif // !UNICODE
  
@@ -1482,7 +1496,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI BOOL        WINAPI GetLogColorSpaceW( _In_ HCOLORSPACE hColorSpace,
                                                  _Out_writes_bytes_(nSize) LPLOGCOLORSPACEW lpBuffer,
                                                  _In_ DWORD nSize);
-@@ -5337,19 +5735,25 @@ WINGDIAPI BOOL        WINAPI GetLogColorSpaceW( _In_ HCOLORSPACE hColorSpace,
+@@ -5337,19 +5740,25 @@ WINGDIAPI BOOL        WINAPI GetLogColorSpaceW( _In_ HCOLORSPACE hColorSpace,
  #else
  #define GetLogColorSpace  GetLogColorSpaceA
  #endif // !UNICODE
@@ -1508,7 +1522,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI BOOL        WINAPI GetICMProfileW(    _In_ HDC hdc,
                                                  _Inout_ LPDWORD pBufSize,
                                                  _Out_writes_opt_(*pBufSize) LPWSTR pszFilename);
-@@ -5358,18 +5762,25 @@ WINGDIAPI BOOL        WINAPI GetICMProfileW(    _In_ HDC hdc,
+@@ -5358,18 +5767,25 @@ WINGDIAPI BOOL        WINAPI GetICMProfileW(    _In_ HDC hdc,
  #else
  #define GetICMProfile  GetICMProfileA
  #endif // !UNICODE
@@ -1535,7 +1549,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI int         WINAPI EnumICMProfilesW( _In_ HDC hdc, _In_ ICMENUMPROCW proc, _In_opt_ LPARAM param);
  #ifdef UNICODE
  #define EnumICMProfiles  EnumICMProfilesW
-@@ -5377,9 +5788,11 @@ WINGDIAPI int         WINAPI EnumICMProfilesW( _In_ HDC hdc, _In_ ICMENUMPROCW p
+@@ -5377,9 +5793,11 @@ WINGDIAPI int         WINAPI EnumICMProfilesW( _In_ HDC hdc, _In_ ICMENUMPROCW p
  #define EnumICMProfiles  EnumICMProfilesA
  #endif // !UNICODE
  // The Win95 update API UpdateICMRegKeyA is deprecated to set last error to ERROR_NOT_SUPPORTED and return FALSE
@@ -1549,7 +1563,7 @@ index 9cc979f2..4044b3ef 100644
  #ifdef UNICODE
  #define UpdateICMRegKey  UpdateICMRegKeyW
  #else
-@@ -5394,6 +5807,7 @@ WINGDIAPI BOOL        WINAPI UpdateICMRegKeyW( _Reserved_ DWORD reserved, _In_ L
+@@ -5394,6 +5812,7 @@ WINGDIAPI BOOL        WINAPI UpdateICMRegKeyW( _Reserved_ DWORD reserved, _In_ L
  #endif /* WINVER >= 0x0400 */
  
  #if (WINVER >= 0x0500)
@@ -1557,7 +1571,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI BOOL        WINAPI ColorCorrectPalette( _In_ HDC hdc, _In_ HPALETTE hPal, _In_ DWORD deFirst, _In_ DWORD num);
  #endif
  
-@@ -5757,7 +6171,7 @@ typedef struct tagEMRMODIFYWORLDTRANSFORM
+@@ -5757,7 +6176,7 @@ typedef struct tagEMRMODIFYWORLDTRANSFORM
  {
      EMR     emr;
      XFORM   xform;
@@ -1566,7 +1580,7 @@ index 9cc979f2..4044b3ef 100644
  } EMRMODIFYWORLDTRANSFORM, *PEMRMODIFYWORLDTRANSFORM;
  
  typedef struct tagEMRSETPIXELV
-@@ -6323,26 +6737,48 @@ typedef struct tagEMRTRANSPARENTBLT
+@@ -6323,26 +6742,48 @@ typedef struct tagEMRTRANSPARENTBLT
  #define GDICOMMENT_UNICODE_END          0x00000080
  
  #endif  /* NOMETAFILE */
@@ -1615,7 +1629,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI BOOL  WINAPI SwapBuffers(HDC);
  
  typedef struct _POINTFLOAT {
-@@ -6360,8 +6796,12 @@ typedef struct _GLYPHMETRICSFLOAT {
+@@ -6360,8 +6801,12 @@ typedef struct _GLYPHMETRICSFLOAT {
  
  #define WGL_FONT_LINES      0
  #define WGL_FONT_POLYGONS   1
@@ -1628,7 +1642,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI BOOL  WINAPI wglUseFontOutlinesW(HDC, DWORD, DWORD, DWORD, FLOAT,
                                             FLOAT, int, LPGLYPHMETRICSFLOAT);
  #ifdef UNICODE
-@@ -6445,14 +6885,23 @@ typedef struct tagLAYERPLANEDESCRIPTOR { // lpd
+@@ -6445,14 +6890,23 @@ typedef struct tagLAYERPLANEDESCRIPTOR { // lpd
  #define WGL_SWAP_UNDERLAY13     0x10000000
  #define WGL_SWAP_UNDERLAY14     0x20000000
  #define WGL_SWAP_UNDERLAY15     0x40000000
@@ -1652,7 +1666,7 @@ index 9cc979f2..4044b3ef 100644
  WINGDIAPI BOOL  WINAPI wglSwapLayerBuffers(HDC, UINT);
  
  #if (WINVER >= 0x0500)
-@@ -6489,5 +6938,110 @@ WINGDIAPI DWORD WINAPI wglSwapMultipleBuffers(UINT, CONST WGLSWAP *);
+@@ -6489,5 +6943,110 @@ WINGDIAPI DWORD WINAPI wglSwapMultipleBuffers(UINT, CONST WGLSWAP *);
  #pragma warning(pop)
  #endif
  

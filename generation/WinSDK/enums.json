@@ -5868,46 +5868,6 @@
     ]
   },
   {
-    "name": "HDC_MAP_MODE",
-    "type": "int",
-    "members": [
-      {
-        "name": "MM_ANISOTROPIC"
-      },
-      {
-        "name": "MM_HIENGLISH"
-      },
-      {
-        "name": "MM_HIMETRIC"
-      },
-      {
-        "name": "MM_ISOTROPIC"
-      },
-      {
-        "name": "MM_LOENGLISH"
-      },
-      {
-        "name": "MM_LOMETRIC"
-      },
-      {
-        "name": "MM_TEXT"
-      },
-      {
-        "name": "MM_TWIPS"
-      }
-    ],
-    "uses": [
-      {
-        "method": "SetMapMode",
-        "parameter": "iMode"
-      },
-      {
-        "method": "GetMapMode",
-        "parameter": "return"
-      }
-    ]
-  },
-  {
     "name": "IMAGE_LIST_ITEM_FLAGS",
     "namespace": "Windows.Win32.UI.Controls",
     "members": [

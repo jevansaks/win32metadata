@@ -371,7 +371,7 @@ STGM records also need projection-contract qualification, not an invented
 C++ namespace or presumed reader failure. The four Cloud Files wrapper
 records remain the separate native-record boundary described above.
 
-### GDI raster/font owners and retained map-mode closure
+### GDI raster/font owners and source-correct mapping aliases
 
 `wingdi.h` now owns `R2_MODE` through its seventeen original SDK macros,
 with exact GetROP2 return and SetROP2 parameter associations. Its manual C#
@@ -395,16 +395,32 @@ transfer: **617 native transfers / 74 native redundancies / 1,534 ineffective
 helper retirements**. Two JSON rows were physically removed; the font alias
 is now one retained RSP row, not an eliminated compatibility fact.
 
-The independent `HDC_MAP_MODE` trial was withdrawn after reproducing the
-historical dependent-constant problem with the current reader and actual SDK
-macros. The unchanged legacy JSON control passes a zero-loose-alias assertion;
+The independent `HDC_MAP_MODE` trial initially reproduced a dependent-constant
+difference with the current reader and actual SDK macros.
+The unchanged legacy JSON control passes a zero-loose-alias assertion;
 the native group fails it with three new globals, `MM_MIN`, `MM_MAX` and
 `MM_MAX_FIXEDSCALE`. None exists in the actual 77348 control API. The failing
 assertion, complete paired TRX and fixture are retained in the session's
-`owner-continuation` artifacts, not disabled or masked. The entire original
-eight-member/two-use JSON record is restored and both tentative use markers
-and its producer block are removed. This is a concrete dependent-constant
-closure hold, not a failure of native enum storage or association syntax.
+`owner-continuation` artifacts, not disabled or masked. That proves a
+difference, not that the added output is wrong.
+
+The bounded native review resolves the provisional hold: the selected SDK
+defines those public aliases as MM_TEXT=1, MM_ANISOTROPIC=8 and MM_TWIPS=6.
+All three target compilers prove their expressions have native `int` type;
+all three final-image fixtures prove the exact three public Int32 constants
+and their values. The native producer and GetMapMode/SetMapMode associations
+are therefore readmitted, retiring the complete eight-member/two-use JSON
+record. The eight enum members retain their values, order, Int32 storage and
+unscoped/non-Flags representation. No alias is invented or suppressed to
+preserve the old omission, and no reader fix is claimed.
+
+Complete SDK patch replay and the actual common GDI readback pass for all
+three native groups, 33 SDK members and six use sites; seventeen focused
+mechanism cases pass. The three newly exposed source-correct globals are
+separately journaled in [intentional deltas](INTENTIONAL_DELTAS.md), pending
+the actual ordinary image. Including the twelve original-IDL exports below,
+the continuation has 630 whole native-input transfers, plus the separate
+mixed font transfer; redundancy and ineffective-input counts are unchanged.
 
 ### Actual emitted 77348 checkpoint
 
@@ -587,7 +603,7 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 | Input | Current retained inventory | Classification and concrete boundary |
 | --- | --- | --- |
 | `autoTypes.json` | 436 records; 424 `NativeTypedef`, 147 `CloseApi`, 223 invalid-value lists, 10 `AlsoUsableFor` properties | Mixed explicit nominal-projection/namespace choices and contextual lifetime semantics. Native storage/alias discovery already exists in `NativeTypedefs`; copying type-wide cleanup to borrowed and owned producers would be wrong. HMODULE from LoadLibrary and GetModuleHandle cannot share an inferred ownership claim. AlsoUsableFor requires compiler-resolved canonical-compatible aliases; matching width alone does not qualify every strict handle conversion. |
-| `enums.json` | 270 records: 261 named groups, nine existing-enum use extensions; 1,884 explicit member records, 723 use records, 70 auto-population rules | Ordinary owner authoring remains with existing enum/association vocabulary, alongside specific closure/projection holds. The extensions comprise five records backed by four still-manual enum producers and four Cloud Files record-wrapper projections; these are not 270 unsupported annotations. The complete HDC_MAP_MODE JSON is retained after the paired three-global dependent-alias repro above. FONT_CLIP_PRECISION is separately mixed: its native members/uses moved, but its non-SDK compatibility alias remains an emitter addition. Native member provenance, owner/include closure and native storage must be checked per group; explicit legacy aliases must not be invented as SDK constants. |
+| `enums.json` | 269 records: 260 named groups, nine existing-enum use extensions; 1,876 explicit member records, 721 use records, 70 auto-population rules | Ordinary owner authoring remains with existing enum/association vocabulary, alongside specific closure/projection holds. The extensions comprise five records backed by four still-manual enum producers and four Cloud Files record-wrapper projections; these are not 269 unsupported annotations. HDC_MAP_MODE moved after source review proved its three newly exposed public aliases correct; the raw parity-failure repro remains. FONT_CLIP_PRECISION is separately mixed: its native members/uses moved, but its non-SDK compatibility alias remains an emitter addition. Native member provenance, owner/include closure and native storage must be checked per group; explicit legacy aliases must not be invented as SDK constants. |
 | `functionPointerFixups.json` | Four alias pairs; two request pointer-level reduction | Current task generates four remaps/exclusions plus the two reductions. PTHREAD_START_ROUTINE/LPTHREAD_START_ROUTINE and the other exact pairs require whole alias/partition/public-name proof before retirement; generic callback SAL recovery alone is not that proof. No new callback annotation is needed. |
 | `emitter.settings.rsp` | 1,306 rows: 11 type imports, 13 enum additions, 24 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions, including the exact non-SDK CLIP_DFA_OVERRIDE alias. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
 | `scraper.settings.rsp` | 542 remaps, 52 type overrides, 114 exclusions, nine auto-remap exclusions, plus two configuration options | Mixed native relationships and explicit compatibility policy. Native tag discovery is per translation unit; a partial-partition match is insufficient to delete global cross-partition routing. ABI namespace flattening, DWORD_PTR/UIntPtr projection and explicit exclusions are different from a missing native typedef. Its last explicit module override moved to the real avrfsdk owner above. |
@@ -626,7 +642,8 @@ error-capture settings after the corresponding RSP rows are removed.
 The scanner-selected modules remain the default; no library rows or tooling
 are changed. Whole ordinary-image comparison is still pending.
 
-The continuation now has 629 whole native-input transfers, 74 already-native
+With the subsequent HDC source review above, the continuation now has
+630 whole native-input transfers, 74 already-native
 redundancies and 1,534 ineffective-input retirements, plus the separately
 counted mixed font-clip transfer. The three RSP residues are
 6 LastError / 1,370 availability / 175 manual libraries.
