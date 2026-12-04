@@ -286,14 +286,17 @@ EXTERN_C const IID IID_IMFReadWriteClassFactory;
 /* [local] */ 
 
 EXTERN_GUID(CLSID_MFSourceReader, 0x1777133c, 0x0881, 0x411b, 0xa5, 0x77, 0xad, 0x54, 0x5f, 0x07, 0x14, 0xc4);
+_Win32_SupportedOS_Windows7_
 STDAPI MFCreateSourceReaderFromURL(
     _In_ LPCWSTR pwszURL,
     _In_opt_ IMFAttributes *pAttributes,
     _Out_ IMFSourceReader **ppSourceReader );
+_Win32_SupportedOS_Windows7_
 STDAPI MFCreateSourceReaderFromByteStream(
     _In_ IMFByteStream *pByteStream,
     _In_opt_ IMFAttributes *pAttributes,
     _Out_ IMFSourceReader **ppSourceReader );
+_Win32_SupportedOS_Windows7_
 STDAPI MFCreateSourceReaderFromMediaSource(
     _In_ IMFMediaSource *pMediaSource,
     _In_opt_ IMFAttributes *pAttributes,
@@ -1208,11 +1211,13 @@ EXTERN_C const IID IID_IMFSourceReaderCallback2;
 /* [local] */ 
 
 EXTERN_GUID(CLSID_MFSinkWriter, 0xa3bbfb17, 0x8273, 0x4e52, 0x9e, 0x0e, 0x97, 0x39, 0xdc, 0x88, 0x79, 0x90);
+_Win32_SupportedOS_Windows7_
 STDAPI MFCreateSinkWriterFromURL(
     _In_opt_ LPCWSTR pwszOutputURL,
     _In_opt_ IMFByteStream *pByteStream,
     _In_opt_ IMFAttributes *pAttributes,
     _Out_ IMFSinkWriter **ppSinkWriter );
+_Win32_SupportedOS_Windows7_
 STDAPI MFCreateSinkWriterFromMediaSink(
     _In_ IMFMediaSink *pMediaSink,
     _In_opt_ IMFAttributes *pAttributes,

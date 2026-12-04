@@ -6193,6 +6193,7 @@ EXTERN_C const IID IID_IMFClock;
 /* interface __MIDL_itf_mfidl_0000_0022 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI_(MFTIME) 
 MFGetSystemTime(
     );

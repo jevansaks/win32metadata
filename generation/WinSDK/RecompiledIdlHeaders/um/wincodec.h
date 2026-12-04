@@ -10002,11 +10002,13 @@ EXTERN_C const IID IID_IWICImagingFactory3;
 /* [local] */ 
 
 #endif
+_Win32_SupportedOS_WindowsXP_
 HRESULT WINAPI WICConvertBitmapSource(
      _In_ REFWICPixelFormatGUID dstFormat, // Destination pixel format
      _In_ IWICBitmapSource  *pISrc,    // Source bitmap
      _Outptr_ IWICBitmapSource **ppIDst   // Destination bitmap, a copy or addrefed source
      );
+_Win32_SupportedOS_WindowsXP_
 HRESULT WINAPI WICCreateBitmapFromSection(
      _In_ UINT width,
      _In_ UINT height,
@@ -10016,6 +10018,7 @@ HRESULT WINAPI WICCreateBitmapFromSection(
      _In_ UINT offset,
      _Outptr_ IWICBitmap **ppIBitmap
      );
+_Win32_SupportedOS_Windows7_
 HRESULT WINAPI WICCreateBitmapFromSectionEx(
      _In_ UINT width,
      _In_ UINT height,
@@ -10026,16 +10029,19 @@ HRESULT WINAPI WICCreateBitmapFromSectionEx(
      _In_ WICSectionAccessLevel desiredAccessLevel,
      _Outptr_ IWICBitmap **ppIBitmap
      );
+_Win32_SupportedOS_WindowsXP_
 HRESULT WINAPI WICMapGuidToShortName(
     _In_ REFGUID guid,
     _In_ UINT cchName,
     _Inout_updates_opt_(cchName) WCHAR *wzName,
     _Out_ UINT *pcchActual
    );
+_Win32_SupportedOS_WindowsXP_
 HRESULT WINAPI WICMapShortNameToGuid(
     _In_ PCWSTR wzName,
     _Out_ GUID *pguid
    );
+_Win32_SupportedOS_WindowsXP_
 HRESULT WINAPI WICMapSchemaToName(
     _In_ REFGUID guidMetadataFormat,
     _In_ LPWSTR pwzSchema,

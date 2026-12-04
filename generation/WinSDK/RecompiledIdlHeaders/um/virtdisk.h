@@ -213,6 +213,7 @@ _OPEN_VIRTUAL_DISK_FLAG
 DEFINE_ENUM_FLAG_OPERATORS(OPEN_VIRTUAL_DISK_FLAG);
 #endif
 
+_Win32_SupportedOS_Windows7_
 DWORD
 WINAPI
 OpenVirtualDisk(
@@ -406,6 +407,7 @@ DEFINE_ENUM_FLAG_OPERATORS(CREATE_VIRTUAL_DISK_FLAG);
 #endif
 
 
+_Win32_SupportedOS_Windows7_
 DWORD
 WINAPI
 CreateVirtualDisk(
@@ -512,6 +514,7 @@ _ATTACH_VIRTUAL_DISK_FLAG
 DEFINE_ENUM_FLAG_OPERATORS(ATTACH_VIRTUAL_DISK_FLAG);
 #endif
 
+_Win32_SupportedOS_Windows7_
 DWORD
 WINAPI
 AttachVirtualDisk(
@@ -548,6 +551,7 @@ _DETACH_VIRTUAL_DISK_FLAG
 DEFINE_ENUM_FLAG_OPERATORS(DETACH_VIRTUAL_DISK_FLAG);
 #endif
 
+_Win32_SupportedOS_Windows7_
 DWORD
 WINAPI
 DetachVirtualDisk(
@@ -562,6 +566,7 @@ DetachVirtualDisk(
 // GetVirtualDiskPhysicalPath
 //
 
+_Win32_SupportedOS_Windows7_
 DWORD
 WINAPI
 GetVirtualDiskPhysicalPath(
@@ -741,6 +746,7 @@ DEFINE_ENUM_FLAG_OPERATORS(GET_STORAGE_DEPENDENCY_FLAG);
 
 #if !defined(VIRTDISK_DEFINE_FLAGS)
 
+_Win32_SupportedOS_Windows7_
 DWORD
 WINAPI
 GetStorageDependencyInformation(
@@ -844,6 +850,7 @@ typedef struct _GET_VIRTUAL_DISK_INFO
 #define VIRTUAL_DISK_MAXIMUM_CHANGE_TRACKING_ID_LENGTH 256
 
 _Success_(return == ERROR_SUCCESS)
+_Win32_SupportedOS_Windows7_
 DWORD
 WINAPI
 GetVirtualDiskInformation(
@@ -907,6 +914,7 @@ typedef struct _SET_VIRTUAL_DISK_INFO
 } SET_VIRTUAL_DISK_INFO, *PSET_VIRTUAL_DISK_INFO;
 
 
+_Win32_SupportedOS_Windows7_
 DWORD
 WINAPI
 SetVirtualDiskInformation(
@@ -917,6 +925,7 @@ SetVirtualDiskInformation(
 
 #if (NTDDI_VERSION >= NTDDI_WIN8)
 
+_Win32_SupportedOS_Windows8_
 DWORD
 WINAPI
 EnumerateVirtualDiskMetadata(
@@ -926,6 +935,7 @@ EnumerateVirtualDiskMetadata(
     );
 
 
+_Win32_SupportedOS_Windows8_
 DWORD
 WINAPI
 GetVirtualDiskMetadata(
@@ -936,6 +946,7 @@ GetVirtualDiskMetadata(
     );
 
 
+_Win32_SupportedOS_Windows8_
 DWORD
 WINAPI
 SetVirtualDiskMetadata(
@@ -946,6 +957,7 @@ SetVirtualDiskMetadata(
     );
 
 
+_Win32_SupportedOS_Windows8_
 DWORD
 WINAPI
 DeleteVirtualDiskMetadata(
@@ -968,6 +980,7 @@ typedef struct _VIRTUAL_DISK_PROGRESS
 } VIRTUAL_DISK_PROGRESS, *PVIRTUAL_DISK_PROGRESS;
 
 
+_Win32_SupportedOS_Windows7_
 DWORD WINAPI
 GetVirtualDiskOperationProgress(
     _In_      HANDLE                 VirtualDiskHandle,
@@ -1022,6 +1035,7 @@ _COMPACT_VIRTUAL_DISK_FLAG
 DEFINE_ENUM_FLAG_OPERATORS(COMPACT_VIRTUAL_DISK_FLAG);
 #endif
 
+_Win32_SupportedOS_Windows7_
 DWORD
 WINAPI
 CompactVirtualDisk(
@@ -1085,6 +1099,7 @@ _MERGE_VIRTUAL_DISK_FLAG
 DEFINE_ENUM_FLAG_OPERATORS(MERGE_VIRTUAL_DISK_FLAG);
 #endif
 
+_Win32_SupportedOS_Windows7_
 DWORD
 WINAPI
 MergeVirtualDisk(
@@ -1140,6 +1155,7 @@ _EXPAND_VIRTUAL_DISK_FLAG
 DEFINE_ENUM_FLAG_OPERATORS(EXPAND_VIRTUAL_DISK_FLAG);
 #endif
 
+_Win32_SupportedOS_Windows7_
 DWORD
 WINAPI
 ExpandVirtualDisk(
@@ -1205,6 +1221,7 @@ DEFINE_ENUM_FLAG_OPERATORS(RESIZE_VIRTUAL_DISK_FLAG);
 
 #if (NTDDI_VERSION >= NTDDI_WIN8)
 
+_Win32_SupportedOS_Windows8_
 DWORD
 WINAPI
 ResizeVirtualDisk(
@@ -1265,6 +1282,7 @@ DEFINE_ENUM_FLAG_OPERATORS(MIRROR_VIRTUAL_DISK_FLAG);
 
 #if (NTDDI_VERSION >= NTDDI_WIN8)
 
+_Win32_SupportedOS_Windows8_
 DWORD
 WINAPI
 MirrorVirtualDisk(
@@ -1283,6 +1301,7 @@ MirrorVirtualDisk(
 
 #if (NTDDI_VERSION >= NTDDI_WIN8)
 
+_Win32_SupportedOS_Windows8_
 DWORD
 WINAPI
 BreakMirrorVirtualDisk(
@@ -1297,6 +1316,7 @@ BreakMirrorVirtualDisk(
 
 #if (NTDDI_VERSION >= NTDDI_WIN8)
 
+_Win32_SupportedOS_Windows8_
 DWORD
 WINAPI
 AddVirtualDiskParent(
@@ -1546,6 +1566,7 @@ typedef struct _RAW_SCSI_VIRTUAL_DISK_RESPONSE
 
 #if (NTDDI_VERSION >= NTDDI_WINTHRESHOLD)
 
+_Win32_SupportedOS_10240_
 DWORD
 WINAPI
 QueryChangesVirtualDisk (
@@ -1559,6 +1580,7 @@ QueryChangesVirtualDisk (
     _Out_ PULONG64 ProcessedLength
     );
 
+_Win32_SupportedOS_10240_
 DWORD
 WINAPI
 TakeSnapshotVhdSet (
@@ -1567,6 +1589,7 @@ TakeSnapshotVhdSet (
     _In_ TAKE_SNAPSHOT_VHDSET_FLAG Flags
     );
 
+_Win32_SupportedOS_10240_
 DWORD
 WINAPI
 DeleteSnapshotVhdSet (
@@ -1575,6 +1598,7 @@ DeleteSnapshotVhdSet (
     _In_ DELETE_SNAPSHOT_VHDSET_FLAG Flags
     );
 
+_Win32_SupportedOS_10240_
 DWORD
 WINAPI
 ModifyVhdSet (
@@ -1583,6 +1607,7 @@ ModifyVhdSet (
     _In_ MODIFY_VHDSET_FLAG Flags
     );
 
+_Win32_SupportedOS_10240_
 DWORD
 WINAPI
 ApplySnapshotVhdSet (
@@ -1591,6 +1616,7 @@ ApplySnapshotVhdSet (
     _In_ APPLY_SNAPSHOT_VHDSET_FLAG Flags
     );
 
+_Win32_SupportedOS_10240_
 DWORD
 WINAPI
 RawSCSIVirtualDisk(

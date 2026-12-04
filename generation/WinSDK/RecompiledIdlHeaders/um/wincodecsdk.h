@@ -2770,18 +2770,21 @@ EXTERN_C const IID IID_IWICComponentFactory;
 /* interface __MIDL_itf_wincodecsdk_0000_0010 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsXP_
 HRESULT WINAPI WICMatchMetadataContent(
     _In_ REFGUID guidContainerFormat,
     _In_opt_  const GUID *pguidVendor,
     _In_  IStream *pIStream,
     _Out_ GUID *pguidMetadataFormat
     );
+_Win32_SupportedOS_WindowsXP_
 HRESULT WINAPI WICSerializeMetadataContent(
     _In_ REFGUID guidContainerFormat,
     _In_ IWICMetadataWriter *pIWriter,
     _In_ DWORD dwPersistOptions,
     _In_ IStream *pIStream
     );
+_Win32_SupportedOS_WindowsXP_
 HRESULT WINAPI WICGetMetadataContentSize(
     _In_ REFGUID guidContainerFormat,
     _In_ IWICMetadataWriter *pIWriter,

@@ -1967,19 +1967,30 @@ cpp_quote( "#define WM_MAX_STREAMS                  0x3f" )
 //
 // This function examines a file and determines whether or not it is DRM protected.
 //
+cpp_quote("_Win32_SupportedOS_Windows2000_")
 cpp_quote( "HRESULT STDMETHODCALLTYPE WMIsContentProtected( const WCHAR *pwszFileName, BOOL *pfIsProtected );" )
 ///////////////////////////////////////////////////////////////////////////////
 
+cpp_quote("_Win32_SupportedOS_Windows2000_")
 cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateWriter( IUnknown* pUnkCert, IWMWriter **ppWriter );" )
+cpp_quote("_Win32_SupportedOS_Windows2000_")
 cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateReader( IUnknown* pUnkCert, DWORD dwRights, IWMReader **ppReader );" )
+cpp_quote("_Win32_SupportedOS_Windows2000_")
 cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateSyncReader( IUnknown* pUnkCert, DWORD dwRights, IWMSyncReader **ppSyncReader );" )
+cpp_quote("_Win32_SupportedOS_Windows2000_")
 cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateEditor( IWMMetadataEditor **ppEditor );" )
+cpp_quote("_Win32_SupportedOS_Windows2000_")
 cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateIndexer( IWMIndexer **ppIndexer );" )
+cpp_quote("_Win32_SupportedOS_Windows2000_")
 cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateBackupRestorer( IUnknown *pCallback, IWMLicenseBackup **ppBackup );" )
 
+cpp_quote("_Win32_SupportedOS_Windows2000_")
 cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateProfileManager( IWMProfileManager **ppProfileManager );" )
+cpp_quote("_Win32_SupportedOS_Windows2000_")
 cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateWriterFileSink( IWMWriterFileSink **ppSink );" )
+cpp_quote("_Win32_SupportedOS_Windows2000_")
 cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateWriterNetworkSink( IWMWriterNetworkSink **ppSink );" )
+cpp_quote("_Win32_SupportedOS_Windows2000_")
 cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateWriterPushSink( IWMWriterPushSink **ppSink );" )
 cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateDeviceRegistration( IWMDeviceRegistration **ppDevReg );" )
 cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateDRMTranscryptor( IWMDRMTranscryptor **ppTranscryptor );" )

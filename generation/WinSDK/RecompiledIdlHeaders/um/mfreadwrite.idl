@@ -97,6 +97,7 @@ cpp_quote( "EXTERN_GUID(CLSID_MFSourceReader, 0x1777133c, 0x0881, 0x411b, 0xa5, 
 ///     This function is synchronous and performs I/O that can
 ///     block the calling thread.
 /// </remarks>
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote( "STDAPI MFCreateSourceReaderFromURL(" )
 cpp_quote( "    _In_ LPCWSTR pwszURL," )
 cpp_quote( "    _In_opt_ IMFAttributes *pAttributes," )
@@ -121,6 +122,7 @@ cpp_quote( "    _Out_ IMFSourceReader **ppSourceReader );" )
 ///     This function is synchronous and performs I/O that can
 ///     block the calling thread.
 /// </remarks>
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote( "STDAPI MFCreateSourceReaderFromByteStream(" )
 cpp_quote( "    _In_ IMFByteStream *pByteStream," )
 cpp_quote( "    _In_opt_ IMFAttributes *pAttributes," )
@@ -141,6 +143,7 @@ cpp_quote( "    _Out_ IMFSourceReader **ppSourceReader );" )
 ///     Specifies a pointer to a variable where the source reader object
 ///     will be stored.
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote( "STDAPI MFCreateSourceReaderFromMediaSource(" )
 cpp_quote( "    _In_ IMFMediaSource *pMediaSource," )
 cpp_quote( "    _In_opt_ IMFAttributes *pAttributes," )
@@ -831,6 +834,7 @@ cpp_quote( "EXTERN_GUID(CLSID_MFSinkWriter, 0xa3bbfb17, 0x8273, 0x4e52, 0x9e, 0x
 //     - pAttributes specifies container or media sink encoding parameters.
 //     - ppSinkWriter receives an instance of the MF Sink Writer
 //
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote( "STDAPI MFCreateSinkWriterFromURL(" )
 cpp_quote( "    _In_opt_ LPCWSTR pwszOutputURL," )
 cpp_quote( "    _In_opt_ IMFByteStream *pByteStream," )
@@ -844,6 +848,7 @@ cpp_quote( "    _Out_ IMFSinkWriter **ppSinkWriter );" )
 //     - pAttributes specifies container or media sink encoding parameters.
 //     - ppSinkWriter receives an instance of the MF Sink Writer
 //
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote( "STDAPI MFCreateSinkWriterFromMediaSink(" )
 cpp_quote( "    _In_ IMFMediaSink *pMediaSink," )
 cpp_quote( "    _In_opt_ IMFAttributes *pAttributes," )

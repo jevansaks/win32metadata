@@ -600,6 +600,7 @@ interface IWICComponentFactory : IWICImagingFactory
     APIs
 \*=========================================================================*/
 
+cpp_quote("_Win32_SupportedOS_WindowsXP_")
 cpp_quote("HRESULT WINAPI WICMatchMetadataContent(" )
 cpp_quote("    _In_ REFGUID guidContainerFormat,")
 cpp_quote("    _In_opt_  const GUID *pguidVendor,")
@@ -607,6 +608,7 @@ cpp_quote("    _In_  IStream *pIStream,")
 cpp_quote("    _Out_ GUID *pguidMetadataFormat")
 cpp_quote("    );" )
 
+cpp_quote("_Win32_SupportedOS_WindowsXP_")
 cpp_quote("HRESULT WINAPI WICSerializeMetadataContent(" )
 cpp_quote("    _In_ REFGUID guidContainerFormat,")
 cpp_quote("    _In_ IWICMetadataWriter *pIWriter,")
@@ -614,6 +616,7 @@ cpp_quote("    _In_ DWORD dwPersistOptions,")
 cpp_quote("    _In_ IStream *pIStream")
 cpp_quote("    );" )
 
+cpp_quote("_Win32_SupportedOS_WindowsXP_")
 cpp_quote("HRESULT WINAPI WICGetMetadataContentSize(" )
 cpp_quote("    _In_ REFGUID guidContainerFormat,")
 cpp_quote("    _In_ IWICMetadataWriter *pIWriter,")

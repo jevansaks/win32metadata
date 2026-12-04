@@ -2425,8 +2425,11 @@ EXTERN_C const IID IID_IStreamUnbufferedInfo;
 
 #if (_WIN32_IE >= _WIN32_IE_IE70)
 SHSTDAPI SHRemovePersonalPropertyValues(_In_ IShellItemArray *psia);
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHAddDefaultPropertiesByExt(_In_ PCWSTR pszExt, _In_ IPropertyStore *pPropStore);
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHCreateDefaultPropertiesOp(_In_ IShellItem *psi, _Outptr_ IFileOperation **ppFileOp);
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHSetDefaultProperties(_In_opt_ HWND hwnd, _In_ IShellItem *psi, DWORD dwFileOpFlags, _In_opt_ IFileOperationProgressSink *pfops);
 #endif  // (_WIN32_IE >= _WIN32_IE_IE70)
 #if (NTDDI_VERSION >= NTDDI_WIN2K)

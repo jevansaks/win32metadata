@@ -3841,6 +3841,7 @@ interface IMFClock : IUnknown
 /// <returns>
 ///     Return value is the current MF system time in 100ns units
 /// </returns>
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI_(MFTIME) " )
 cpp_quote( "MFGetSystemTime(" )
 cpp_quote( "    );" )

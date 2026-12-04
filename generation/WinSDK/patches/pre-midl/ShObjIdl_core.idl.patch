@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl_core.idl b/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl_core.idl
-index 3c159c27..971a9411 100644
+index 3c159c27..7defc1be 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl_core.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl_core.idl
 @@ -1,3 +1,190 @@
@@ -248,7 +248,12 @@ index 3c159c27..971a9411 100644
  
  cpp_quote("#if (NTDDI_VERSION >= NTDDI_VISTA) || (_WIN32_IE >= _WIN32_IE_IE70)")
  
-@@ -2743,22 +2942,22 @@ cpp_quote("SHSTDAPI_(PIDLIST_ABSOLUTE) SHSimpleIDListFromPath(_In_ PCWSTR pszPat
+@@ -2739,26 +2938,37 @@ midl_pragma warning( default: 2495 ) // annotation() only allowed on local metho
+ }
+ //cpp_quote("#endif  // NTDDI_WINXP")
+ 
++cpp_quote("_Win32_SupportedOS_Windows2000_")
+ cpp_quote("SHSTDAPI_(PIDLIST_ABSOLUTE) SHSimpleIDListFromPath(_In_ PCWSTR pszPath);")
  
  cpp_quote("#if (_WIN32_IE >= _WIN32_IE_IE70)")
  cpp_quote("// CLSID_ShellItem create and init helper APIs. produce IShellItem derived interfaces from these different expressions of an item")
@@ -256,30 +261,40 @@ index 3c159c27..971a9411 100644
 -cpp_quote("SHSTDAPI SHCreateItemFromParsingName(_In_ PCWSTR pszPath, _In_opt_ IBindCtx *pbc, _In_ REFIID riid, _Outptr_ void **ppv);")
 -cpp_quote("SHSTDAPI SHCreateItemWithParent(_In_opt_ PCIDLIST_ABSOLUTE pidlParent, _In_opt_ IShellFolder *psfParent, _In_ PCUITEMID_CHILD pidl, _In_ REFIID riid, _Outptr_ void **ppvItem);")
 -cpp_quote("SHSTDAPI SHCreateItemFromRelativeName(_In_ IShellItem *psiParent, _In_ PCWSTR pszName, _In_opt_ IBindCtx* pbc, _In_ REFIID riid, _Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHCreateItemFromIDList(_In_ PCIDLIST_ABSOLUTE pidl, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHCreateItemFromParsingName(_In_ PCWSTR pszPath, _In_opt_ IBindCtx *pbc, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHCreateItemWithParent(_In_opt_ PCIDLIST_ABSOLUTE pidlParent, _In_opt_ IShellFolder *psfParent, _In_ PCUITEMID_CHILD pidl, _In_ REFIID riid, _COM_Outptr_ void **ppvItem);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHCreateItemFromRelativeName(_In_ IShellItem *psiParent, _In_ PCWSTR pszName, _In_opt_ IBindCtx* pbc, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
  cpp_quote("#endif  // (_WIN32_IE >= _WIN32_IE_IE70)")
  
  cpp_quote("#if (NTDDI_VERSION >= NTDDI_VISTA)")
 -cpp_quote("SHSTDAPI SHCreateItemInKnownFolder(_In_ REFKNOWNFOLDERID kfid, DWORD dwKFFlags, _In_opt_ PCWSTR pszItem, _In_ REFIID riid, _Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHCreateItemInKnownFolder(_In_ REFKNOWNFOLDERID kfid, DWORD dwKFFlags, _In_opt_ PCWSTR pszItem, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
  cpp_quote("// get the IDList expression from an object, works with objects that support IPersistIDlist or IPersistIDlist like CLSID_ShellItem and most shell folders")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
  cpp_quote("SHSTDAPI SHGetIDListFromObject(_In_ IUnknown *punk, _Outptr_ PIDLIST_ABSOLUTE *ppidl);")
  cpp_quote("// similar to SHGetIDListFromObject but returns an IShellItem-based object (preferred for performance if the IDList is already bound to a folder)")
 -cpp_quote("SHSTDAPI SHGetItemFromObject(_In_ IUnknown *punk, _In_ REFIID riid, _Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_Windows7_")
 +cpp_quote("SHSTDAPI SHGetItemFromObject(_In_ IUnknown *punk, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
  
  cpp_quote("// these APIs return object that support IPropertyStore or related interfaces")
 -cpp_quote("SHSTDAPI SHGetPropertyStoreFromIDList(_In_ PCIDLIST_ABSOLUTE pidl, _In_ GETPROPERTYSTOREFLAGS flags, _In_ REFIID riid, _Outptr_ void **ppv);")
 -cpp_quote("SHSTDAPI SHGetPropertyStoreFromParsingName(_In_ PCWSTR pszPath, _In_opt_ IBindCtx *pbc, _In_ GETPROPERTYSTOREFLAGS flags, _In_ REFIID riid, _Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHGetPropertyStoreFromIDList(_In_ PCIDLIST_ABSOLUTE pidl, _In_ GETPROPERTYSTOREFLAGS flags, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHGetPropertyStoreFromParsingName(_In_ PCWSTR pszPath, _In_opt_ IBindCtx *pbc, _In_ GETPROPERTYSTOREFLAGS flags, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
  cpp_quote("SHSTDAPI SHGetNameFromIDList(_In_ PCIDLIST_ABSOLUTE pidl, _In_ SIGDN sigdnName, _Outptr_ PWSTR *ppszName);")
  
  cpp_quote("#endif // (NTDDI_VERSION >= NTDDI_VISTA)")
-@@ -2774,7 +2973,8 @@ typedef [v1_enum] enum DATAOBJ_GET_ITEM_FLAGS
+@@ -2774,7 +2984,8 @@ typedef [v1_enum] enum DATAOBJ_GET_ITEM_FLAGS
  } DATAOBJ_GET_ITEM_FLAGS;
  cpp_quote("DEFINE_ENUM_FLAG_OPERATORS(DATAOBJ_GET_ITEM_FLAGS)")
  // returns IShellItem and other interfaces that CLSID_ShellItem implements
@@ -289,7 +304,7 @@ index 3c159c27..971a9411 100644
  cpp_quote("#endif // (NTDDI_VERSION >= NTDDI_WIN7)")
  
  // New for Vista, but used by downlevel code
-@@ -3174,7 +3374,7 @@ interface ITransferSource : IUnknown
+@@ -3174,7 +3385,7 @@ interface ITransferSource : IUnknown
          [in, annotation("_In_")] IShellItem *psi,
          [in, annotation("_In_")] TRANSFER_SOURCE_FLAGS flags,
          [in, annotation("_In_")] REFIID riid,
@@ -298,7 +313,7 @@ index 3c159c27..971a9411 100644
  
      // Move the item within the volume/namespace, returning the shell item
      // in its new location.
-@@ -3387,10 +3587,10 @@ interface ITransferDestination : IUnknown
+@@ -3387,10 +3598,10 @@ interface ITransferDestination : IUnknown
          [in, annotation("_In_")] TRANSFER_SOURCE_FLAGS flags,
          // ppvItem should be an IShellItem or derived interface
          [in, annotation("_In_")] REFIID riidItem,
@@ -311,19 +326,24 @@ index 3c159c27..971a9411 100644
  }
  
  cpp_quote("#if (_WIN32_IE >= _WIN32_IE_IE70)")
-@@ -3528,9 +3728,9 @@ interface IShellItemArray : IUnknown
+@@ -3527,10 +3738,14 @@ interface IShellItemArray : IUnknown
+ //cpp_quote("#endif  // NTDDI_VISTA")
  
  cpp_quote("#if (_WIN32_IE >= _WIN32_IE_IE70)")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
  cpp_quote("SHSTDAPI SHCreateShellItemArray(_In_opt_ PCIDLIST_ABSOLUTE pidlParent, _In_opt_ IShellFolder *psf, _In_ UINT cidl, _In_reads_opt_(cidl) PCUITEMID_CHILD_ARRAY ppidl, _Outptr_ IShellItemArray **ppsiItemArray);")
 -cpp_quote("SHSTDAPI SHCreateShellItemArrayFromDataObject(_In_ IDataObject *pdo, _In_ REFIID riid, _Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHCreateShellItemArrayFromDataObject(_In_ IDataObject *pdo, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
  cpp_quote("SHSTDAPI SHCreateShellItemArrayFromIDLists(_In_ UINT cidl, _In_reads_(cidl) PCIDLIST_ABSOLUTE_ARRAY rgpidl, _Outptr_ IShellItemArray **ppsiItemArray);")
 -cpp_quote("SHSTDAPI SHCreateShellItemArrayFromShellItem(_In_ IShellItem *psi, _In_ REFIID riid, _Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHCreateShellItemArrayFromShellItem(_In_ IShellItem *psi, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
  cpp_quote("#endif  // (_WIN32_IE >= _WIN32_IE_IE70)")
  
  [
-@@ -3997,6 +4197,8 @@ interface IShellLinkA : IUnknown
+@@ -3997,6 +4212,8 @@ interface IShellLinkA : IUnknown
      HRESULT SetPath(
          [in, string] LPCSTR pszFile);
  }
@@ -332,7 +352,7 @@ index 3c159c27..971a9411 100644
  
  [
      uuid(000214F9-0000-0000-C000-000000000046),
-@@ -4070,6 +4272,8 @@ interface IShellLinkW : IUnknown
+@@ -4070,6 +4287,8 @@ interface IShellLinkW : IUnknown
      HRESULT SetPath(
          [in, string] LPCWSTR pszFile);
  }
@@ -341,16 +361,17 @@ index 3c159c27..971a9411 100644
  [
      uuid(45e2b4ae-b1c3-11d0-b92f-00a0c90312e1),
      object,
-@@ -6212,7 +6416,7 @@ interface IApplicationAssociationRegistration : IUnknown
+@@ -6212,7 +6431,8 @@ interface IApplicationAssociationRegistration : IUnknown
  }
  
  // SHCreateAssociationRegistration can be used to create an IApplicationAssociationRegistration
 -cpp_quote("SHSTDAPI SHCreateAssociationRegistration(_In_ REFIID riid, _Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHCreateAssociationRegistration(_In_ REFIID riid, _COM_Outptr_ void **ppv);")
  
  cpp_quote("#endif  // NTDDI_VISTA")
  
-@@ -6696,7 +6900,7 @@ interface IShellMenu : IUnknown
+@@ -6696,7 +6916,7 @@ interface IShellMenu : IUnknown
          [out, annotation("_Out_")] DWORD* pdwFlags,
          [out, annotation("_Outptr_")] PIDLIST_ABSOLUTE* ppidl,
          [in] REFIID riid,
@@ -359,7 +380,7 @@ index 3c159c27..971a9411 100644
  
      HRESULT SetMenu(
          [in, unique, annotation("_In_opt_")] HMENU hmenu,
-@@ -7528,7 +7732,8 @@ interface IDefaultExtractIconInit : IUnknown
+@@ -7528,7 +7748,8 @@ interface IDefaultExtractIconInit : IUnknown
  }
  
  // "Default" IExtractIcon implementation useful for implementation of ::GetUIObjectOf(IID_IExtractIcon)
@@ -369,7 +390,7 @@ index 3c159c27..971a9411 100644
  
  interface IEnumExplorerCommand;
  
-@@ -7587,6 +7792,8 @@ interface IExplorerCommand : IUnknown
+@@ -7587,6 +7808,8 @@ interface IExplorerCommand : IUnknown
      // If GetFlags() returned ECF_HASSUBCOMMANDS this will be used to discover the sub commands.
      HRESULT EnumSubCommands([out] IEnumExplorerCommand **ppEnum);
  }
@@ -378,7 +399,7 @@ index 3c159c27..971a9411 100644
  
  [
      uuid(bddacb60-7657-47ae-8445-d23e1acf82ae),
-@@ -7648,6 +7855,7 @@ interface IEnumExplorerCommand : IUnknown
+@@ -7648,6 +7871,7 @@ interface IEnumExplorerCommand : IUnknown
  
      HRESULT Clone([out] IEnumExplorerCommand **ppenum);
  }
@@ -386,7 +407,30 @@ index 3c159c27..971a9411 100644
  
  [
      uuid(64961751-0835-43c0-8ffe-d57686530e64),
-@@ -8403,7 +8611,9 @@ typedef [v1_enum] enum LIBRARYMANAGEDIALOGOPTIONS
+@@ -7867,10 +8091,12 @@ interface IUpdateIDList : IUnknown
+ }
+ 
+ // Sets the User Model AppID for the current process, enabling Windows to retrieve this ID
++cpp_quote("_Win32_SupportedOS_Windows7_")
+ cpp_quote("SHSTDAPI SetCurrentProcessExplicitAppUserModelID(_In_ PCWSTR AppID);")
+ 
+ // Retrieves the User Model AppID that has been explicitly set for the current process via
+ // SetCurrentProcessExplicitAppUserModelID
++cpp_quote("_Win32_SupportedOS_Windows7_")
+ cpp_quote("SHSTDAPI GetCurrentProcessExplicitAppUserModelID(_Outptr_ PWSTR *AppID);")
+ 
+ cpp_quote("#endif // NTDDI_WIN7")
+@@ -8387,7 +8613,9 @@ library ShellCoreObjects
+ };
+ 
+ cpp_quote("#if (NTDDI_VERSION >= NTDDI_VISTA)")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote("SHSTDAPI SHGetTemporaryPropertyForItem(_In_ IShellItem *psi, _In_ REFPROPERTYKEY propkey, _Out_ PROPVARIANT *ppropvar);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote("SHSTDAPI SHSetTemporaryPropertyForItem(_In_ IShellItem *psi, _In_ REFPROPERTYKEY propkey, _In_ REFPROPVARIANT propvar);")
+ cpp_quote("#endif  // NTDDI_VISTA")
+ 
+@@ -8403,7 +8631,9 @@ typedef [v1_enum] enum LIBRARYMANAGEDIALOGOPTIONS
  
  cpp_quote("DEFINE_ENUM_FLAG_OPERATORS(LIBRARYMANAGEDIALOGOPTIONS)")
  
@@ -396,7 +440,7 @@ index 3c159c27..971a9411 100644
  cpp_quote("STDAPI SHResolveLibrary(_In_ IShellItem *psiLibrary);")
  cpp_quote("#if defined(__cplusplus) && !defined(CINTERFACE)")
  cpp_quote("")
-@@ -8588,6 +8798,7 @@ interface IAssocHandler : IUnknown
+@@ -8588,6 +8818,7 @@ interface IAssocHandler : IUnknown
          [in, annotation("_In_")] IDataObject *pdo,
          [out, annotation("_Outptr_")] IAssocHandlerInvoker **ppInvoker);
  }
@@ -404,11 +448,17 @@ index 3c159c27..971a9411 100644
  
  // Enumerate handlers
  [
-@@ -8615,7 +8826,7 @@ cpp_quote("SHSTDAPI SHAssocEnumHandlers(_In_ PCWSTR pszExtra, _In_ ASSOC_FILTER
+@@ -8611,11 +8842,13 @@ typedef enum ASSOC_FILTER
+ } ASSOC_FILTER;
+ cpp_quote("DEFINE_ENUM_FLAG_OPERATORS(ASSOC_FILTER)")
+ 
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote("SHSTDAPI SHAssocEnumHandlers(_In_ PCWSTR pszExtra, _In_ ASSOC_FILTER afFilter, _Outptr_ IEnumAssocHandlers **ppEnumHandler);")
  cpp_quote("#endif  // NTDDI_VISTA")
  
  cpp_quote("#if (NTDDI_VERSION >= NTDDI_WIN7)")
 -cpp_quote("SHSTDAPI SHAssocEnumHandlersForProtocolByApplication(_In_ PCWSTR protocol, _In_ REFIID riid, _Outptr_ void **enumHandlers);")
++cpp_quote("_Win32_SupportedOS_Windows7_")
 +cpp_quote("SHSTDAPI SHAssocEnumHandlersForProtocolByApplication(_In_ PCWSTR protocol, _In_ REFIID riid, _COM_Outptr_ void **enumHandlers);")
  cpp_quote("#endif  // NTDDI_WIN7")
  

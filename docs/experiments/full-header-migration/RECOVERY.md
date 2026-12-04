@@ -66,6 +66,27 @@ retain exactly one matching version and the same imported library on all
 rows are removed. These are native transfers, not ineffective-row cleanup.
 Final ordinary-image accounting is still required.
 
+Another 77 effective export versions now move through the same existing
+vocabulary: 25 Shell exports in `ShObjIdl_core.idl` / `ShObjIdl.idl`,
+11 Windows Media Format exports, nine WIC exports, six more Media Foundation
+exports and 26 virtual-disk exports. The IDL authoring covers the actual
+`SHSTDAPI`, typed return and `HRESULT STDMETHODCALLTYPE` / `WINAPI` quoted
+prototype forms; none required a reader change. Real MIDL regeneration of
+all seven affected roots with 35 converted import/include dependencies
+changes only the 51 selected availability prefixes.
+
+The virtual-disk declarations belong to the directly consumed `virtdisk.h`.
+The conditional `VDS_MIDL_PASS` copies in `vdssys.idl` are not independently
+consumed normal-C++ exports: that branch includes the actual native header.
+Removing only the 26 new prefixes conserves every previous native byte,
+including the nineteen native flag attributes already transferred above.
+All eight complete pinned SDK ingestion patches replay exactly. Actual
+Mf, Shell, Wic, WmFormat, Vhd and VirtualDiskService consumer scrapes pass;
+the 77 effective versions and imported libraries are unchanged across
+x86/x64/ARM64 and shared bindings (139 distinct binding occurrences).
+The inventory records all 77 as native transfers, not dead-row cleanup.
+Final ordinary-image accounting remains pending.
+
 ## Native virtual-disk flag enums
 
 Nineteen `--enumMakeFlags` rows now live on their actual `virtdisk.h` enum
@@ -142,6 +163,15 @@ historical audit pass. These fixture repairs receive no transfer credit.
 Current production source remains subject to SDK patch replay, actual
 consumer readback and the unmasked ordinary image comparison.
 
+The later ordinary tooling run also exposed three architecture rows of the
+PathOptions fixture whose extraction regex still expected an unguarded
+`typedef enum`. The fixture now slices the exact guarded native declaration
+and additionally checks one Flags attribute and no ScopedEnum attribute.
+Its existing complete member count, native integer association, matching
+sidecar byte-idempotence and conflicting substitution assertions remain.
+All three targeted architecture cases pass; this is a fixture repair with
+no sidecar-transfer credit.
+
 ## Last main-scraper module override
 
 The explicit VerifierEnumerateResource module row outside
@@ -179,7 +209,7 @@ not presumed ineffective. Actual Controls x86/x64/ARM64 and Multimedia
 consumer scrapes still succeed; final-image parity remains an ordinary-CI
 comparison requirement.
 
-The current three RSP residues are **6 LastError / 2,268 availability /
+The current three RSP residues are **6 LastError / 2,191 availability /
 175 manual libraries**. This cleanup is separate from the 171 composite-IDL
 transfers and 16 already-native enum-scope redundancies below.
 
@@ -199,7 +229,7 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 | Namespace and external type identity | 2,259 namespace assignments; the 11 emitter type imports above | Projector/assembly ownership, including external WinRT contract identities. Do not invent C++ namespaces or native declarations to encode them. |
 | Generated library scan and documentation | 26,376 scanned module rows; 90,502 documentation mappings | Scanner output remains the default, not a header migration target. Documentation routing is outside functional WinMD equivalence. |
 
-Within the 2,268 availability rows, the 18 demonstrated exported-name/C++
+Within the 2,191 availability rows, the 18 demonstrated exported-name/C++
 overload cases, partial IRangeException/IResourceManager identities, missing
 authoritative IDL for always-generated headers and four conditional MSXML6
 namespace cases remain concrete, separate boundaries. The 175 manual-module
