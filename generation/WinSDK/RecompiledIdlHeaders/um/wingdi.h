@@ -80,6 +80,11 @@ extern "C" {
 #define R2_WHITE            16  /*  1       */
 #define R2_LAST             16
 
+#ifndef _WIN32METADATA_WINGDI_R2_MODE_GROUP_
+#define _WIN32METADATA_WINGDI_R2_MODE_GROUP_
+_Win32_Enum_(R2_MODE, int, R2_BLACK, R2_NOTMERGEPEN, R2_MASKNOTPEN, R2_NOTCOPYPEN, R2_MASKPENNOT, R2_NOT, R2_XORPEN, R2_NOTMASKPEN, R2_MASKPEN, R2_NOTXORPEN, R2_NOP, R2_MERGENOTPEN, R2_COPYPEN, R2_MERGEPENNOT, R2_MERGEPEN, R2_WHITE, R2_LAST);
+#endif
+
 /* Ternary raster operations */
 #define SRCCOPY             (DWORD)0x00CC0020 /* dest = source                   */
 #define SRCPAINT            (DWORD)0x00EE0086 /* dest = source OR dest           */
@@ -1467,7 +1472,7 @@ typedef struct tagLOGFONTA
     BYTE      lfStrikeOut;
     BYTE      lfCharSet;
     BYTE      lfOutPrecision;
-    BYTE      lfClipPrecision;
+    _Win32_AssociatedEnum_(FONT_CLIP_PRECISION) BYTE      lfClipPrecision;
     BYTE      lfQuality;
     BYTE      lfPitchAndFamily;
     CHAR      lfFaceName[LF_FACESIZE];
@@ -1484,7 +1489,7 @@ typedef struct tagLOGFONTW
     BYTE      lfStrikeOut;
     BYTE      lfCharSet;
     BYTE      lfOutPrecision;
-    BYTE      lfClipPrecision;
+    _Win32_AssociatedEnum_(FONT_CLIP_PRECISION) BYTE      lfClipPrecision;
     BYTE      lfQuality;
     BYTE      lfPitchAndFamily;
     WCHAR     lfFaceName[LF_FACESIZE];
@@ -1580,6 +1585,11 @@ typedef LPENUMLOGFONTEXA LPENUMLOGFONTEX;
 #define CLIP_DFA_DISABLE        (4<<4)
 #endif // (_WIN32_WINNT >= _WIN32_WINNT_LONGHORN)
 #define CLIP_EMBEDDED           (8<<4)
+
+#ifndef _WIN32METADATA_WINGDI_CLIP_PRECISION_GROUP_
+#define _WIN32METADATA_WINGDI_CLIP_PRECISION_GROUP_
+_Win32_FlagsEnum_(FONT_CLIP_PRECISION, unsigned char, CLIP_DEFAULT_PRECIS, CLIP_CHARACTER_PRECIS, CLIP_STROKE_PRECIS, CLIP_MASK, CLIP_LH_ANGLES, CLIP_TT_ALWAYS, CLIP_DFA_DISABLE, CLIP_EMBEDDED);
+#endif
 
 #define DEFAULT_QUALITY         0
 #define DRAFT_QUALITY           1
@@ -4246,7 +4256,7 @@ _Win32_SupportedOS_Windows2000_
 _Win32_SupportedOS_Windows2000_
  WINGDIAPI BOOL WINAPI FrameRgn( _In_ HDC hdc, _In_ HRGN hrgn, _In_ HBRUSH hbr, _In_ int w, _In_ int h);
 _Win32_SupportedOS_Windows2000_
-WINGDIAPI int  WINAPI GetROP2( _In_ HDC hdc);
+_Win32_AssociatedEnum_(R2_MODE) WINGDIAPI int  WINAPI GetROP2( _In_ HDC hdc);
 _Win32_SupportedOS_Windows2000_
 WINGDIAPI BOOL WINAPI GetAspectRatioFilterEx( _In_ HDC hdc, _Out_ LPSIZE lpsize);
 _Win32_SupportedOS_Windows2000_
@@ -4974,7 +4984,7 @@ _Win32_SupportedOS_Windows2000_
  WINGDIAPI int   WINAPI StretchDIBits(_In_ HDC hdc, _In_ int xDest, _In_ int yDest, _In_ int DestWidth, _In_ int DestHeight, _In_ int xSrc, _In_ int ySrc, _In_ int SrcWidth, _In_ int SrcHeight,
         _In_opt_ CONST VOID * lpBits, _In_ CONST BITMAPINFO * lpbmi, _Win32_AssociatedEnum_(DIB_USAGE) _In_ UINT iUsage, _Win32_AssociatedEnum_(ROP_CODE) _In_ DWORD rop);
  _Win32_SupportedOS_Windows2000_
- WINGDIAPI int   WINAPI SetROP2(_In_ HDC hdc, _In_ int rop2);
+ WINGDIAPI int   WINAPI SetROP2(_In_ HDC hdc, _Win32_AssociatedEnum_(R2_MODE) _In_ int rop2);
  _Win32_SupportedOS_Windows2000_
  WINGDIAPI int   WINAPI SetStretchBltMode(_In_ HDC hdc, _Win32_AssociatedEnum_(STRETCH_BLT_MODE) _In_ int mode);
 _Win32_SupportedOS_Windows2000_

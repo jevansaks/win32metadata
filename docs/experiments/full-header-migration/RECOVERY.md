@@ -371,6 +371,41 @@ STGM records also need projection-contract qualification, not an invented
 C++ namespace or presumed reader failure. The four Cloud Files wrapper
 records remain the separate native-record boundary described above.
 
+### GDI raster/font owners and retained map-mode closure
+
+`wingdi.h` now owns `R2_MODE` through its seventeen original SDK macros,
+with exact GetROP2 return and SetROP2 parameter associations. Its manual C#
+definition and complete JSON use/auto-population record are retired together.
+The eight native `FONT_CLIP_PRECISION` macros and two LOGFONTA/W BYTE field
+associations also move to that owner. The former ninth member,
+`CLIP_DFA_OVERRIDE`, is not an SDK macro: its exact compatibility value remains
+in the existing `--enumAddition` syntax as an alias of `CLIP_DFA_DISABLE`.
+No native constant was invented. This is a mixed native/compatibility
+transfer, not a fully header-owned font contract.
+
+The complete pinned SDK patch replays. The real common GDI consumer preserves
+all twenty-five SDK member values/order, both enum storage types, Flags and
+four exact use sites; every unrelated native/manual/config byte is conserved
+apart from CRLF normalization. Fourteen focused mechanism cases pass, including
+three final-image targets proving the retained ninth font member's byte
+storage, value/order, Flags and field association. Full ordinary-candidate
+readback remains pending. Attribution is two further whole input transfers
+(one JSON use record and one manual definition), plus the separate mixed font
+transfer: **617 native transfers / 74 native redundancies / 1,534 ineffective
+helper retirements**. Two JSON rows were physically removed; the font alias
+is now one retained RSP row, not an eliminated compatibility fact.
+
+The independent `HDC_MAP_MODE` trial was withdrawn after reproducing the
+historical dependent-constant problem with the current reader and actual SDK
+macros. The unchanged legacy JSON control passes a zero-loose-alias assertion;
+the native group fails it with three new globals, `MM_MIN`, `MM_MAX` and
+`MM_MAX_FIXEDSCALE`. None exists in the actual 77348 control API. The failing
+assertion, complete paired TRX and fixture are retained in the session's
+`owner-continuation` artifacts, not disabled or masked. The entire original
+eight-member/two-use JSON record is restored and both tentative use markers
+and its producer block are removed. This is a concrete dependent-constant
+closure hold, not a failure of native enum storage or association syntax.
+
 ### Actual emitted 77348 checkpoint
 
 Ordinary run `47249379569`, source head
@@ -552,9 +587,9 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 | Input | Current retained inventory | Classification and concrete boundary |
 | --- | --- | --- |
 | `autoTypes.json` | 436 records; 424 `NativeTypedef`, 147 `CloseApi`, 223 invalid-value lists, 10 `AlsoUsableFor` properties | Mixed explicit nominal-projection/namespace choices and contextual lifetime semantics. Native storage/alias discovery already exists in `NativeTypedefs`; copying type-wide cleanup to borrowed and owned producers would be wrong. HMODULE from LoadLibrary and GetModuleHandle cannot share an inferred ownership claim. AlsoUsableFor requires compiler-resolved canonical-compatible aliases; matching width alone does not qualify every strict handle conversion. |
-| `enums.json` | 272 records: 262 named groups, ten existing-enum use extensions; 1,893 explicit member records, 727 use records, 71 auto-population rules | Substantial ordinary owner authoring remains with existing enum/association vocabulary. Native member provenance, complete names, owner/include closure and legacy type-substitution versus native storage must be checked per group. The extensions comprise six records backed by five still-manual enum producers and four Cloud Files record-wrapper projections; these are not 272 unsupported annotations. Explicit legacy aliases such as THREAD_CREATE_RUN_IMMEDIATELY must not be invented as SDK constants. |
+| `enums.json` | 270 records: 261 named groups, nine existing-enum use extensions; 1,884 explicit member records, 723 use records, 70 auto-population rules | Ordinary owner authoring remains with existing enum/association vocabulary, alongside specific closure/projection holds. The extensions comprise five records backed by four still-manual enum producers and four Cloud Files record-wrapper projections; these are not 270 unsupported annotations. The complete HDC_MAP_MODE JSON is retained after the paired three-global dependent-alias repro above. FONT_CLIP_PRECISION is separately mixed: its native members/uses moved, but its non-SDK compatibility alias remains an emitter addition. Native member provenance, owner/include closure and native storage must be checked per group; explicit legacy aliases must not be invented as SDK constants. |
 | `functionPointerFixups.json` | Four alias pairs; two request pointer-level reduction | Current task generates four remaps/exclusions plus the two reductions. PTHREAD_START_ROUTINE/LPTHREAD_START_ROUTINE and the other exact pairs require whole alias/partition/public-name proof before retirement; generic callback SAL recovery alone is not that proof. No new callback annotation is needed. |
-| `emitter.settings.rsp` | 1,305 rows: 11 type imports, 12 enum additions, 24 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
+| `emitter.settings.rsp` | 1,306 rows: 11 type imports, 13 enum additions, 24 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions, including the exact non-SDK CLIP_DFA_OVERRIDE alias. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
 | `scraper.settings.rsp` | 542 remaps, 52 type overrides, 114 exclusions, nine auto-remap exclusions, plus two configuration options | Mixed native relationships and explicit compatibility policy. Native tag discovery is per translation unit; a partial-partition match is insufficient to delete global cross-partition routing. ABI namespace flattening, DWORD_PTR/UIntPtr projection and explicit exclusions are different from a missing native typedef. Its last explicit module override moved to the real avrfsdk owner above. |
 | `ConstantsScraper.settings.rsp` | 614 rows: 15 attributes, 445 type overrides, 154 exclusions | Native constant-value/width authoring remains alongside deliberate constant-surface exclusions. HRESULT/NTSTATUS native type hints and address-family ushort overrides are concrete examples, not evidence that every row requires new syntax. |
 | Namespace and external type identity | 2,259 namespace assignments; the 11 emitter type imports above | Projector/assembly ownership, including external WinRT contract identities. Do not invent C++ namespaces or native declarations to encode them. |

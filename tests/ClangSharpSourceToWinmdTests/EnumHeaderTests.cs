@@ -99,6 +99,55 @@ namespace ClangSharpSourceToWinmdTests
         }
 
         [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void ShippedGdiClipGroup_RetainsNonNativeCompatibilityAlias(string target)
+        {
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            string owner = File.ReadAllText(Path.Combine(LastErrorHeaderTests.RepositoryRoot(),
+                "generation", "WinSDK", "RecompiledIdlHeaders", "um", "wingdi.h"));
+            string group = Regex.Match(owner, @"_Win32_FlagsEnum_\(FONT_CLIP_PRECISION,[^\r\n]+").Value;
+            string[] members = Regex.Matches(group, @"\bCLIP_[A-Z_]+\b").Select(match => match.Value).ToArray();
+            Assert.AreEqual(8, members.Length);
+            string defines = string.Join("\n", members.Select(member =>
+                Regex.Match(owner, @"(?m)^#define " + member + @"\s+[^\r\n]*").Value));
+            var result = fixture.Scrape(defines + "\n" + group +
+                "\nstruct ExampleRecord { _Win32_AssociatedEnum_(FONT_CLIP_PRECISION) unsigned char option; };",
+                target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            fixture.ScrapeConstants();
+            using var pe = new PEReader(File.OpenRead(fixture.Emit(enumAdditions:
+                new Dictionary<string, Dictionary<string, string>>
+                {
+                    ["FONT_CLIP_PRECISION"] = new() { ["CLIP_DFA_OVERRIDE"] = "CLIP_DFA_DISABLE" },
+                })));
+            var reader = pe.GetMetadataReader();
+            var type = reader.TypeDefinitions.Select(reader.GetTypeDefinition)
+                .Single(type => reader.GetString(type.Name) == "FONT_CLIP_PRECISION");
+            var fields = type.GetFields().Select(reader.GetFieldDefinition).ToArray();
+            var storage = reader.GetBlobReader(fields.Single(field => reader.GetString(field.Name) == "value__").Signature);
+            storage.ReadSignatureHeader();
+            Assert.AreEqual(SignatureTypeCode.Byte, storage.ReadSignatureTypeCode());
+            var constants = fields.Where(field => !field.GetDefaultValue().IsNil).ToArray();
+            CollectionAssert.AreEqual(members.Append("CLIP_DFA_OVERRIDE").ToArray(),
+                constants.Select(field => reader.GetString(field.Name)).ToArray());
+            CollectionAssert.AreEqual(new byte[] { 0, 1, 2, 15, 16, 32, 64, 128, 64 },
+                constants.Select(field => reader.GetBlobReader(
+                    reader.GetConstant(field.GetDefaultValue()).Value).ReadByte()).ToArray());
+            Assert.AreEqual("FlagsAttribute", AttributeName(reader,
+                reader.GetCustomAttribute(type.GetCustomAttributes().Single())));
+            var record = reader.TypeDefinitions.Select(reader.GetTypeDefinition)
+                .Single(type => reader.GetString(type.Name) == "ExampleRecord");
+            var field = reader.GetFieldDefinition(record.GetFields().Single());
+            var signature = reader.GetBlobReader(field.Signature);
+            signature.ReadSignatureHeader();
+            Assert.AreEqual(SignatureTypeCode.Byte, signature.ReadSignatureTypeCode());
+            CollectionAssert.AreEqual(new[] { "FONT_CLIP_PRECISION" },
+                EnumAssociationHeaderTests.StringAttributes(reader, field.GetCustomAttributes(), "AssociatedEnumAttribute"));
+        }
+
+        [DataTestMethod]
         [DataRow("signed char", "sbyte", "-128", SignatureTypeCode.SByte, "-128")]
         [DataRow("unsigned char", "byte", "255", SignatureTypeCode.Byte, "255")]
         [DataRow("short", "short", "-32768", SignatureTypeCode.Int16, "-32768")]

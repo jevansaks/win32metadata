@@ -434,12 +434,12 @@ generate-cpp-attributes
             }
 
             public string Emit(Dictionary<string, string>? memberRemaps = null, Dictionary<string, string>? requiredNamespaces = null,
-                HashSet<string>? reducePointerLevels = null)
+                HashSet<string>? reducePointerLevels = null, Dictionary<string, Dictionary<string, string>>? enumAdditions = null)
             {
                 reducePointerLevels ??= new HashSet<string>();
                 var compilation = ClangSharpSourceCompilation.Create(
                     Path.GetDirectoryName(this.GeneratedSource), "crossarch",
-                    memberRemaps ?? new Dictionary<string, string>(), new Dictionary<string, Dictionary<string, string>>(),
+                    memberRemaps ?? new Dictionary<string, string>(), enumAdditions ?? new Dictionary<string, Dictionary<string, string>>(),
                     Array.Empty<string>(), new Dictionary<string, string>(), requiredNamespaces ?? new Dictionary<string, string>(),
                     reducePointerLevels, Array.Empty<string>(), new Dictionary<string, string>(), new Dictionary<string, string>());
                 var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();

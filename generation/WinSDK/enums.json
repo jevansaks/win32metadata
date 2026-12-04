@@ -2546,59 +2546,6 @@
     ]
   },
   {
-    "name": "FONT_CLIP_PRECISION",
-    "type": "byte",
-    "flags": true,
-    "members": [
-      {
-        "name": "CLIP_DEFAULT_PRECIS",
-        "value": "0"
-      },
-      {
-        "name": "CLIP_CHARACTER_PRECIS",
-        "value": "1"
-      },
-      {
-        "name": "CLIP_STROKE_PRECIS",
-        "value": "2"
-      },
-      {
-        "name": "CLIP_MASK",
-        "value": "0xf"
-      },
-      {
-        "name": "CLIP_LH_ANGLES",
-        "value": "(1<<4)"
-      },
-      {
-        "name": "CLIP_TT_ALWAYS",
-        "value": "(2<<4)"
-      },
-      {
-        "name": "CLIP_DFA_DISABLE",
-        "value": "(4<<4)"
-      },
-      {
-        "name": "CLIP_EMBEDDED",
-        "value": "(8<<4)"
-      },
-      {
-        "name": "CLIP_DFA_OVERRIDE",
-        "value": "(CLIP_DFA_DISABLE)"
-      }
-    ],
-    "uses": [
-      {
-        "struct": "LOGFONTW",
-        "field": "lfClipPrecision"
-      },
-      {
-        "struct": "LOGFONTA",
-        "field": "lfClipPrecision"
-      }
-    ]
-  },
-  {
     "name": "SCE_LOG_ERR_LEVEL",
     "type": "int",
     "members": [
@@ -5255,24 +5202,6 @@
         "interface": "ITextHost",
         "method": "TxGetSysColor",
         "parameter": "nIndex"
-      }
-    ]
-  },
-  {
-    "addUsesTo": "R2_MODE",
-    "autoPopulate": {
-      "filter": "R2_",
-      "header": "wingdi.h"
-    },
-    "members": [],
-    "uses": [
-      {
-        "method": "GetROP2",
-        "parameter": "return"
-      },
-      {
-        "method": "SetROP2",
-        "parameter": "rop2"
       }
     ]
   },
