@@ -1,5 +1,6 @@
 #include <win32metadata_annotations.h>
 #if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IRangeException;
 struct _Win32_SupportedOS_Windows7_ IAsynchronousDataRetriever;
 struct _Win32_SupportedOS_Windows7_ IChangeConflict;
 struct _Win32_SupportedOS_Windows7_ IChangeUnitException;

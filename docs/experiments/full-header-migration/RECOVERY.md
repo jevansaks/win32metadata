@@ -854,6 +854,56 @@ and authoring. This is neither a minimal-residue nor completed-continuation
 claim. Focused source/consumer qualification is complete for this cohort;
 its actual ordinary emitted image and cumulative API effects remain pending.
 
+## Queued and distinct qualified interface owners
+
+Three more complete availability selectors now cover **five qualified types**,
+with **four newly authored native facts** and one already-native fact preserved.
+Bare-name coverage was not treated as sufficient:
+
+| Selector | Exact native identity and owner | Effective version |
+|---|---|---|
+| `IAMFilterGraphCallback` | DirectShow, `IUnknown` base; native `EXTERN_GUID` `56a868fd-0ad4-11ce-b0a3-0020af0ba770`; CPP-quoted definition in `axextend.idl` | `windows5.0` |
+| `IResourceManager` | DirectShow, `IUnknown` base, `56a868ac-0ad4-11ce-b03a-0020af0ba770`, `axextend.idl` | `windows5.0` |
+| `IResourceManager` | DistributedTransactionCoordinator, `IUnknown` base, `13741d21-87eb-11ce-8081-0080c758527e`, shipped `TxDtc.h` | `windows5.0` |
+| `IRangeException` | WindowsSync, `IUnknown` base, `75ae8777-6848-49f7-956c-a3a92f5096e8`, shipped `winsync.h` | `windows6.1` |
+| `IRangeException` | MsHtml, **`IDispatch`** base, `3051072d-98b5-11cf-bb82-00aa00bdce0b`, existing native `MsHTML` owner unchanged | `windows6.1` |
+
+Two forwards are authored in the existing original-IDL prefix of `axextend.idl`.
+Actual production MIDL regeneration uses **one root, `strmif.idl`**, and 22
+converted import/include dependencies. Removing only those two exact new
+forward lines restores the complete prior `strmif.h` byte-for-byte; this cohort
+introduces no additional SAL regeneration changes. `TxDtc.h` and `winsync.h`
+are shipped direct consumers outside the captured production regeneration
+queue, so their existing complete post-MIDL patches remain the ingestion
+owners. No upstream generator-source edit is claimed. All three complete
+SDK-version-pinned patches replay exactly.
+
+Actual crossarch, x86, x64 and ARM64 consumer configurations pass. Native-only
+readback verifies all five namespace/GUID/base/version identities across four
+complete generated files without a matching legacy date on any target.
+`IAMFilterGraphCallback` retains its existing native GUID constant rather
+than acquiring a synthetic record GUID attribute; its native calling
+conventions are unchanged. All pre-existing native declaration bytes survive.
+
+The complete generated-source comparison separately retains four physical
+`strmif.h` anonymous-record coordinates: `5659:36 -> 5661:36`,
+`5661:24 -> 5663:24`, `5666:24 -> 5668:24` and
+`23997:5 -> 23999:5`. Original declaration bytes, CLR identities and storage
+are unchanged, and no retained positional remap refers to these locations.
+`DTC.cs` drops one now-unused `System.Runtime.Versioning` using. These are
+classified source differences, not an ordinary WinMD/API comparison mask.
+
+The continuation now has **1,461 whole native-input row transfers**, 74 native
+redundancies, 4 manual-input redundancies and 1,534 ineffective-input
+retirements, plus the separate mixed font transfer. RSP residue is
+**6 / 536 / 175**. The seven remaining typed date rows lack availability in
+the prior actual output but still require final-owner review: raw scraped C#
+does contain legacy dates for `IUnknown` and the three shader-reflection
+types. They are not established scraper gaps or automatically safe native
+date transfers. The other 529 availability rows and other categories retain
+unfinished authoring. This cohort is locally source/consumer-qualified;
+ordinary emitted-image and cumulative API qualification remain pending.
+
 ## Actual emitted 3f45 checkpoint
 
 Run `47256611340` emitted WinMD artifact `15810782090`, SHA256

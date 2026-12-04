@@ -1,5 +1,7 @@
 cpp_quote("#include <win32metadata_annotations.h>")
 cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMFilterGraphCallback;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IResourceManager;")
 cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMAnalogVideoDecoder;")
 cpp_quote("struct _Win32_SupportedOS_Windows7_ IAMAsyncReaderTimestampScaling;")
 cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMAudioInputMixer;")

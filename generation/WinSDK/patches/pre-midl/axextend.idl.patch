@@ -1,11 +1,13 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/axextend.idl b/generation/WinSDK/RecompiledIdlHeaders/um/axextend.idl
-index ce058111..1525f38b 100644
+index ce058111..a87a1388 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/axextend.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/axextend.idl
-@@ -1,3 +1,84 @@
+@@ -1 +1,84 @@
 +cpp_quote("#include <win32metadata_annotations.h>")
 +cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMFilterGraphCallback;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IResourceManager;")
 +cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMAnalogVideoDecoder;")
 +cpp_quote("struct _Win32_SupportedOS_Windows7_ IAMAsyncReaderTimestampScaling;")
 +cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMAudioInputMixer;")
@@ -86,31 +88,17 @@ index ce058111..1525f38b 100644
 +cpp_quote("#include <win32metadata_annotations.h>")
 +#include <win32metadata_annotations.h>
  //------------------------------------------------------------------------------
- // File: AXExtend.idl
- //
-@@ -136,6 +217,7 @@ interface IEnumRegFilters : IUnknown {
-         [out AM_ANNOTATION("_Out_")] IEnumRegFilters **ppEnum
-     );
+@@ -138,2 +221,3 @@ interface IEnumRegFilters : IUnknown {
  }
 +_Win32_AnnotateMethod_(IEnumRegFilters::Next, _Win32_PreserveResult_)
  
- 
- typedef IEnumRegFilters *PENUMREGFILTERS;
-@@ -986,7 +1068,7 @@ interface ICaptureGraphBuilder : IUnknown {
-     [in, unique AM_ANNOTATION("_In_opt_")] const GUID *pCategory, // can be NULL for all pins
-     [in] IBaseFilter *pf,
+@@ -988,3 +1072,3 @@ interface ICaptureGraphBuilder : IUnknown {
      [in] REFIID riid,
 -    [out AM_ANNOTATION("_Out_")] void **ppint);
 +    [out AM_ANNOTATION("_COM_Outptr_")] void **ppint);
      [call_as(FindInterface)] HRESULT RemoteFindInterface(
-     [in, unique AM_ANNOTATION("_In_opt_")] const GUID *pCategory, // can be NULL for all pins
-     [in] IBaseFilter *pf,
-@@ -1108,7 +1190,7 @@ interface ICaptureGraphBuilder2 : IUnknown {
-     [in AM_ANNOTATION("_In_opt_")] const GUID *pType,     // Audio/Video/??? or NULL (don't care)
-     [in] IBaseFilter *pf,
+@@ -1110,3 +1194,3 @@ interface ICaptureGraphBuilder2 : IUnknown {
      [in] REFIID riid,
 -    [out AM_ANNOTATION("_Out_")] void **ppint);
 +    [out AM_ANNOTATION("_COM_Outptr_")] void **ppint);
      [call_as(FindInterface)] HRESULT RemoteFindInterface(
-     [in AM_ANNOTATION("_In_opt_")] const GUID *pCategory, // can be NULL for all pins
-     [in AM_ANNOTATION("_In_opt_")] const GUID *pType,     // Audio/Video/??? or NULL (don't care)

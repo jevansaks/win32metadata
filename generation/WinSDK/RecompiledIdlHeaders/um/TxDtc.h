@@ -19,6 +19,7 @@
 #endif
 
 #include "rpc.h"
+#include <win32metadata_annotations.h>
 #include "rpcndr.h"
 
 #ifndef __RPCNDR_H_VERSION__
@@ -695,7 +696,7 @@ EXTERN_C const IID IID_IResourceManager;
 #if defined(__cplusplus) && !defined(CINTERFACE)
     
     MIDL_INTERFACE("13741d21-87eb-11ce-8081-0080c758527e")
-    IResourceManager : public IUnknown
+    _Win32_SupportedOS_Windows2000_ IResourceManager : public IUnknown
     {
     public:
         virtual HRESULT STDMETHODCALLTYPE Enlist( 

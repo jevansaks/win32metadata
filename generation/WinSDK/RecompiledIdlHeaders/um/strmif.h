@@ -4686,6 +4686,8 @@ enum tagAM_MEDIAEVENT_FLAGS
 #pragma endregion
 #include <win32metadata_annotations.h>
 #if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IAMFilterGraphCallback;
+struct _Win32_SupportedOS_Windows2000_ IResourceManager;
 struct _Win32_SupportedOS_Windows2000_ IAMAnalogVideoDecoder;
 struct _Win32_SupportedOS_Windows7_ IAMAsyncReaderTimestampScaling;
 struct _Win32_SupportedOS_Windows2000_ IAMAudioInputMixer;
