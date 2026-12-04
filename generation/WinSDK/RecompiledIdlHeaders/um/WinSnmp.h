@@ -468,7 +468,7 @@ _Win32_SupportedOS_Windows2000_
 
 SNMPAPI_STATUS SNMPAPI_CALL   SnmpGetPduData
                               (IN HSNMP_PDU PDU,
-                              OUT smiLPINT PDU_type,
+                              _Win32_AssociatedEnum_(SNMP_PDU_TYPE) OUT smiLPINT PDU_type,
                               OUT smiLPINT32 request_id,
                               _Win32_AssociatedEnum_(SNMP_ERROR) OUT smiLPINT error_status,
                               OUT smiLPINT error_index,

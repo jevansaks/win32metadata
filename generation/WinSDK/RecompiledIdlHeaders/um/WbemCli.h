@@ -5344,6 +5344,30 @@ extern RPC_IF_HANDLE __MIDL_itf_wbemcli_0000_0016_v0_0_s_ifspec;
 /* interface __MIDL_itf_wbemcli_0000_0022 */
 /* [local] */ 
 
+_Win32_AnnotateParameter_(IWbemServices::CreateClassEnumAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::CreateInstanceEnumAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::DeleteClassAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::DeleteInstanceAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::ExecMethodAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::ExecNotificationQueryAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::ExecQueryAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::GetObjectAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::PutClassAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::PutInstanceAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::CreateClassEnum, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::CreateInstanceEnum, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::DeleteClass, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::DeleteInstance, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::ExecMethod, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::ExecNotificationQuery, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::ExecQuery, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::GetObject, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::OpenNamespace, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::PutClass, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::PutInstance, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemServices::QueryObjectSink, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemClassObject::GetNames, lFlags, _Win32_AssociatedEnum_(WBEM_CONDITION_FLAG_TYPE));
+_Win32_AnnotateParameter_(IWbemClassObject::CompareTo, lFlags, _Win32_AssociatedEnum_(WBEM_COMPARISON_FLAG));
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_PKG_WINMGMT) */
 #pragma endregion
 

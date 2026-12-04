@@ -6,24 +6,28 @@ published head's ordinary CI and actual output have been accepted.
 
 ## WinSNMP native signed-storage associations
 
-The final two WinSNMP group transfers expose two pre-existing enum-storage
-substitutions. Neither enum's own UInt32 representation, member set, order
+The two WinSNMP group transfers and final use extension expose three
+pre-existing enum-storage substitutions. Neither enum's own UInt32
+representation, member set, order
 or values changes.
 
 | Existing group | Exact native use | Previous declaration storage | Native declaration storage and annotation |
 | --- | --- | --- | --- |
 | `SNMP_PDU_TYPE` | `SnmpCreatePdu::PDU_type` | UInt32 enum | `smiINT`: signed Int32 scalar with `AssociatedEnum("SNMP_PDU_TYPE")` |
 | `SNMP_ERROR` | `SnmpGetPduData::error_status` | UInt32 enum pointer | `smiLPINT`: signed Int32 pointer with `AssociatedEnum("SNMP_ERROR")` |
+| `SNMP_PDU_TYPE` | `SnmpGetPduData::PDU_type` | UInt32 enum pointer | `smiLPINT`: signed Int32 pointer with `AssociatedEnum("SNMP_PDU_TYPE")` |
 
 The authoritative, directly shipped `WinSnmp.h` declares `smiINT` as
-signed Windows `long` and `smiLPINT` as its pointer. Only the exact two
+signed Windows `long` and `smiLPINT` as its pointer. Only the exact three
 existing JSON uses are annotated; native `IN`/`OUT`, pointer depth and all
 other declaration bytes are conserved. The unchanged actual `b475` image
 supplies the previous enum representations and 25 member values. Complete
 pinned SDK patch replay, raw-byte conservation and real x86/x64/ARM64
 scraper readback pass. The final ordinary-image comparison remains pending;
-these two source-proven corrections are not parity transfers or part of
-the earlier signedness review cases.
+these three source-proven corrections are not parity transfers or part of
+the earlier signedness review cases. The final `PDU_type` pointer extension
+is subsequent to published `3f45d266`; that checkpoint has only the first
+two corrections.
 
 ## 2026-11-27: WSAGetLastError must retrieve the existing error
 

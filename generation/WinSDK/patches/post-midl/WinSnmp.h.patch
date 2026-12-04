@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h b/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h
-index 010b18f7..4280eed1 100644
+index 010b18f7..50592728 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h
 @@ -1,3 +1,4 @@
@@ -252,7 +252,8 @@ index 010b18f7..4280eed1 100644
  
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpGetPduData
                                (IN HSNMP_PDU PDU,
-                               OUT smiLPINT PDU_type,
+-                              OUT smiLPINT PDU_type,
++                              _Win32_AssociatedEnum_(SNMP_PDU_TYPE) OUT smiLPINT PDU_type,
                                OUT smiLPINT32 request_id,
 -                              OUT smiLPINT error_status,
 +                              _Win32_AssociatedEnum_(SNMP_ERROR) OUT smiLPINT error_status,

@@ -286,6 +286,47 @@ enum records, 1,893 member assignments and 764 uses. The cross-header
 declared unsupported; their combined member/producer closure still needs
 coherent authoring and qualification.
 
+## Native existing-enum use extensions
+
+Four more JSON records move to their actual native owners without defining
+or changing any enum. The final `SNMP_PDU_TYPE` use extension now annotates
+`SnmpGetPduData::PDU_type` in `WinSnmp.h`: its native `smiLPINT` is a signed
+Int32 pointer, not a UInt32 enum pointer. This is the third exact WinSNMP
+signed-storage correction; published `3f45d266` includes only the first two.
+All three corrections and the unchanged UInt32 enum representations are
+separately recorded in [the correction journal](INTENTIONAL_DELTAS.md).
+
+The other three records cover 24 exact `lFlags` uses: 22 `IWbemServices`
+methods using `WBEM_GENERIC_FLAG_TYPE`, and `IWbemClassObject::GetNames`
+and `CompareTo` using `WBEM_CONDITION_FLAG_TYPE` and
+`WBEM_COMPARISON_FLAG`. Existing parameter carriers are authored after the
+complete interfaces in original `WbemCli.Idl`, inside its native family
+guard. Their signed native `long` remains Int32 with an association rather
+than enum substitution; width and signedness do not change. Actual
+`IWbemObjectAccess` inherited GetNames/CompareTo bindings also carry those
+base facts; these are not two extra authored inputs.
+
+The original-IDL patch and complete direct-header patch replay. Real MIDL
+with the retained thirty converted import/include dependencies changes only
+the 24 selected carrier lines in the complete header after CRLF
+normalization. Raw source audits conserve all other bytes. All four scrape
+commands succeed; the actual WMI common consumer has all 24 explicit uses
+plus the two inherited bindings, and all three WinSNMP architecture
+consumers have the precise signed-pointer extension. Final ordinary-image
+accounting remains pending. The continuation now has 605 native transfers,
+74 already-native redundancies and 1,534 ineffective macro/helper
+retirements; JSON retains 282 records, 1,893 members and 739 uses.
+
+The four Cloud Files policy use extensions remain an explicit projection
+boundary, not four presumed missing integral annotations. In actual
+`cfapi.h`, C++ `DEFINE_USHORT_ENUM` creates real `*_USHORT` wrapper structs
+with a `USHORT us` field, constructors and enum conversions; the policy
+fields use those records, not integer typedefs. Current metadata instead
+exposes the enums through four deliberate enum-width overrides, four wrapper
+exclusions and the four JSON use substitutions. Those controls are retained
+together; no transparent-record unwrapping rule, modified native enum width
+or unsupported-reader claim is invented.
+
 ## Native virtual-disk flag enums
 
 Nineteen `--enumMakeFlags` rows now live on their actual `virtdisk.h` enum
@@ -436,7 +477,7 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 | Input | Current retained inventory | Classification and concrete boundary |
 | --- | --- | --- |
 | `autoTypes.json` | 436 records; 424 `NativeTypedef`, 147 `CloseApi`, 223 invalid-value lists, 10 `AlsoUsableFor` properties | Mixed explicit nominal-projection/namespace choices and contextual lifetime semantics. Native storage/alias discovery already exists in `NativeTypedefs`; copying type-wide cleanup to borrowed and owned producers would be wrong. HMODULE from LoadLibrary and GetModuleHandle cannot share an inferred ownership claim. AlsoUsableFor requires compiler-resolved canonical-compatible aliases; matching width alone does not qualify every strict handle conversion. |
-| `enums.json` | 286 records: 262 named groups, 24 existing-enum use extensions; 1,893 explicit member records, 764 use records, 71 auto-population rules | Substantial ordinary owner authoring remains with existing enum/association vocabulary. Native member provenance, complete names, owner/include closure and legacy type-substitution versus native storage must be checked per group. These are not 286 unsupported annotations. Explicit legacy aliases such as THREAD_CREATE_RUN_IMMEDIATELY must not be invented as SDK constants. |
+| `enums.json` | 282 records: 262 named groups, 20 existing-enum use extensions; 1,893 explicit member records, 739 use records, 71 auto-population rules | Substantial ordinary owner authoring remains with existing enum/association vocabulary. Native member provenance, complete names, owner/include closure and legacy type-substitution versus native storage must be checked per group. These are not 282 unsupported annotations. Explicit legacy aliases such as THREAD_CREATE_RUN_IMMEDIATELY must not be invented as SDK constants. |
 | `functionPointerFixups.json` | Four alias pairs; two request pointer-level reduction | Current task generates four remaps/exclusions plus the two reductions. PTHREAD_START_ROUTINE/LPTHREAD_START_ROUTINE and the other exact pairs require whole alias/partition/public-name proof before retirement; generic callback SAL recovery alone is not that proof. No new callback annotation is needed. |
 | `emitter.settings.rsp` | 1,305 rows: 11 type imports, 12 enum additions, 24 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
 | `scraper.settings.rsp` | 542 remaps, 52 type overrides, 114 exclusions, nine auto-remap exclusions, plus two configuration options | Mixed native relationships and explicit compatibility policy. Native tag discovery is per translation unit; a partial-partition match is insufficient to delete global cross-partition routing. ABI namespace flattening, DWORD_PTR/UIntPtr projection and explicit exclusions are different from a missing native typedef. Its last explicit module override moved to the real avrfsdk owner above. |
