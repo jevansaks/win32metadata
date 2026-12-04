@@ -195,7 +195,7 @@ pointer_default(unique)
 ]
 interface IDirectDrawMediaSampleAllocator : IUnknown
 {
-        HRESULT GetDirectDraw(IDirectDraw **ppDirectDraw);
+        HRESULT GetDirectDraw([out] IDirectDraw **ppDirectDraw);
 };
 
 

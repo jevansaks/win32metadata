@@ -988,7 +988,8 @@ EXTERN_C const IID IID_IDirectDrawMediaSampleAllocator;
     {
     public:
         virtual HRESULT STDMETHODCALLTYPE GetDirectDraw( 
-            __RPC__deref_in_opt IDirectDraw **ppDirectDraw) = 0;
+            /* [annotation][out] */ 
+            _Out_  IDirectDraw **ppDirectDraw) = 0;
         
     };
     
@@ -1018,7 +1019,8 @@ EXTERN_C const IID IID_IDirectDrawMediaSampleAllocator;
         DECLSPEC_XFGVIRT(IDirectDrawMediaSampleAllocator, GetDirectDraw)
         HRESULT ( STDMETHODCALLTYPE *GetDirectDraw )( 
             __RPC__in IDirectDrawMediaSampleAllocator * This,
-            __RPC__deref_in_opt IDirectDraw **ppDirectDraw);
+            /* [annotation][out] */ 
+            _Out_  IDirectDraw **ppDirectDraw);
         
         END_INTERFACE
     } IDirectDrawMediaSampleAllocatorVtbl;

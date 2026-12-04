@@ -964,13 +964,17 @@ EXTERN_C const IID IID_IEAPProviderConfig2;
             __RPC__in HWND hWnd,
             __RPC__in const BYTE *pConfigDataIn,
             DWORD dwSizeOfConfigDataIn,
-            __RPC__deref_in_opt BYTE **ppConfigDataOut,
-            __RPC__in DWORD *pdwSizeOfConfigDataOut) = 0;
+            /* [annotation][out] */ 
+            _Out_  BYTE **ppConfigDataOut,
+            /* [annotation][out] */ 
+            _Out_  DWORD *pdwSizeOfConfigDataOut) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetGlobalConfig( 
             DWORD dwEapTypeId,
-            __RPC__deref_in_opt BYTE **ppConfigDataOut,
-            __RPC__in DWORD *pdwSizeOfConfigDataOut) = 0;
+            /* [annotation][out] */ 
+            _Out_  BYTE **ppConfigDataOut,
+            /* [annotation][out] */ 
+            _Out_  DWORD *pdwSizeOfConfigDataOut) = 0;
         
     };
     
@@ -1081,15 +1085,19 @@ EXTERN_C const IID IID_IEAPProviderConfig2;
             __RPC__in HWND hWnd,
             __RPC__in const BYTE *pConfigDataIn,
             DWORD dwSizeOfConfigDataIn,
-            __RPC__deref_in_opt BYTE **ppConfigDataOut,
-            __RPC__in DWORD *pdwSizeOfConfigDataOut);
+            /* [annotation][out] */ 
+            _Out_  BYTE **ppConfigDataOut,
+            /* [annotation][out] */ 
+            _Out_  DWORD *pdwSizeOfConfigDataOut);
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig2, GetGlobalConfig)
         HRESULT ( STDMETHODCALLTYPE *GetGlobalConfig )( 
             __RPC__in IEAPProviderConfig2 * This,
             DWORD dwEapTypeId,
-            __RPC__deref_in_opt BYTE **ppConfigDataOut,
-            __RPC__in DWORD *pdwSizeOfConfigDataOut);
+            /* [annotation][out] */ 
+            _Out_  BYTE **ppConfigDataOut,
+            /* [annotation][out] */ 
+            _Out_  DWORD *pdwSizeOfConfigDataOut);
         
         END_INTERFACE
     } IEAPProviderConfig2Vtbl;
@@ -1168,8 +1176,10 @@ EXTERN_C const IID IID_IEAPProviderConfig3;
             __RPC__in HWND hWnd,
             __RPC__in const BYTE *pConfigDataIn,
             DWORD dwSizeOfConfigDataIn,
-            __RPC__deref_in_opt BYTE **ppConfigDataOut,
-            __RPC__in DWORD *pdwSizeOfConfigDataOut,
+            /* [annotation][out] */ 
+            _Out_  BYTE **ppConfigDataOut,
+            /* [annotation][out] */ 
+            _Out_  DWORD *pdwSizeOfConfigDataOut,
             ULONG_PTR uReserved) = 0;
         
     };
@@ -1281,15 +1291,19 @@ EXTERN_C const IID IID_IEAPProviderConfig3;
             __RPC__in HWND hWnd,
             __RPC__in const BYTE *pConfigDataIn,
             DWORD dwSizeOfConfigDataIn,
-            __RPC__deref_in_opt BYTE **ppConfigDataOut,
-            __RPC__in DWORD *pdwSizeOfConfigDataOut);
+            /* [annotation][out] */ 
+            _Out_  BYTE **ppConfigDataOut,
+            /* [annotation][out] */ 
+            _Out_  DWORD *pdwSizeOfConfigDataOut);
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig2, GetGlobalConfig)
         HRESULT ( STDMETHODCALLTYPE *GetGlobalConfig )( 
             __RPC__in IEAPProviderConfig3 * This,
             DWORD dwEapTypeId,
-            __RPC__deref_in_opt BYTE **ppConfigDataOut,
-            __RPC__in DWORD *pdwSizeOfConfigDataOut);
+            /* [annotation][out] */ 
+            _Out_  BYTE **ppConfigDataOut,
+            /* [annotation][out] */ 
+            _Out_  DWORD *pdwSizeOfConfigDataOut);
         
         DECLSPEC_XFGVIRT(IEAPProviderConfig3, ServerInvokeCertificateConfigUI)
         HRESULT ( STDMETHODCALLTYPE *ServerInvokeCertificateConfigUI )( 
@@ -1299,8 +1313,10 @@ EXTERN_C const IID IID_IEAPProviderConfig3;
             __RPC__in HWND hWnd,
             __RPC__in const BYTE *pConfigDataIn,
             DWORD dwSizeOfConfigDataIn,
-            __RPC__deref_in_opt BYTE **ppConfigDataOut,
-            __RPC__in DWORD *pdwSizeOfConfigDataOut,
+            /* [annotation][out] */ 
+            _Out_  BYTE **ppConfigDataOut,
+            /* [annotation][out] */ 
+            _Out_  DWORD *pdwSizeOfConfigDataOut,
             ULONG_PTR uReserved);
         
         END_INTERFACE

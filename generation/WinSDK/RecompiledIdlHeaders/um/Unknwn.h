@@ -89,6 +89,10 @@ extern "C"{
 #pragma once
 #endif
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IClassFactory;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)

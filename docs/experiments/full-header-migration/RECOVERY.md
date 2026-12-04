@@ -1,5 +1,51 @@
 # Working-first recovery and sidecar reduction
 
+## Actual-image direction and composite-owner corrections
+
+The unmasked actual `b475` to emitted `24b7` comparison has 338 records,
+including 307 parameter-attribute changes: 283 Optional additions and 24
+other direction/count changes. The comparator's introductory line is not
+another record. `24b7` is emitted evidence, not CI-qualified: its tooling
+and full-test jobs failed the four historical audits described below.
+
+All 24 non-Optional changes were checked against actual native contracts,
+not merely attributed to regeneration:
+
+| Actual parameter changes | Native evidence and disposition |
+| --- | --- |
+| Audio callback `OnNotify.pNotify` and hardware `GetEngineFormat` / `SetEngineDeviceFormat` (3) | `endpointvolume.idl` explicitly documents an input notification; `AudioEngineEndpoint.idl` declares output format / input device format. Keep the newly effective native directions. |
+| ASF indexer optional outputs / stream-config extension buffer (3) | Native `wmcontainer.h` declares two `[optional][out]` parameters and the `[out][size_is]` buffer. Keep Out and its actual count; do not infer caller optionality from MIDL `[optional]`. |
+| NDES VerifyRequest inputs and issued-certificate notification (3) | `CertPol.Idl` declares `[in, ref]` and describes incoming certificate/request blobs. Keep In only. |
+| `SetSIDs`, APPX block hash, context callback and OLE QueryStatus array (4) | `sbe.idl` has `[in, size_is(cSIDs)]`; `AppxPackaging.idl` has `[out, size_is(, *bufferSize), retval]`; `ctxtcall.idl` supplies the native callback prototype/default input; `DocObj.Idl` has `[size_is(cCmds)][in, out]`. Keep those native direction/count facts. |
+| DirectDraw media-sample allocator output (1) | `amstream.idl` omitted direction entirely, contradicting the documented output. Add native `[out]`; the new In-only result was not an API correction. |
+| ISDB shared/individual EMM message length and buffer (4) | `DvbSiParser.idl` literally commented out the four `[out]` tokens. Restore them. Microsoft's method documentation also specifies Out; do not preserve the old blanket In/Out inference. |
+| EAP config2/config3 result buffers and sizes (6) | `RrasCfg.Idl` left them unqualified despite separate input-buffer/output-result signatures, the existing base output conventions, and GetGlobalConfig's explicit instruction to write the output size. Author `[out]` on these six result parameters. |
+
+The [DirectDraw contract](https://learn.microsoft.com/en-us/previous-versions/ms785045(v=vs.85))
+explicitly calls its result `[out]`. The pinned Microsoft documentation
+sources for [shared EMM messages](https://github.com/MicrosoftDocs/sdk-api/blob/656e9656bfaef34dd29cd7ee9e1146aec17e924c/sdk-api-src/content/dvbsiparser/nf-dvbsiparser-iisdb_emm-getsharedemmmessage.md)
+and [individual EMM messages](https://github.com/MicrosoftDocs/sdk-api/blob/656e9656bfaef34dd29cd7ee9e1146aec17e924c/sdk-api-src/content/dvbsiparser/nf-dvbsiparser-iisdb_emm-getindividualemmmessage.md)
+specify Out on both results. A third-party projection mirror says In/Out
+and is not the native semantic authority.
+
+The three owning IDL patches replay in full against the selected SDK.
+Actual `/sal /sal_local` regeneration changes only 26 selected C++/inherited
+C-vtable annotation sites across their three headers; all other generated
+native bytes are identical. These eleven parameter corrections receive no
+sidecar-transfer credit and intentionally differ from the old In/Out
+heuristic where the native output contract is more precise.
+
+The two lost availability facts had incomplete composite regeneration,
+not unsupported availability syntax. The earlier DirectShow composite
+regeneration already carries `ICodecAPI`'s existing Windows XP fact into
+`strmif.h`. Regenerating `Unknwn.Idl` with its complete converted import
+and `#include` closure now carries the existing Windows 2000
+`IClassFactory` preamble from `Unknwnbase.Idl` into `Unknwn.h`; every other
+byte of that header is unchanged. Actual Com, Media.DShow, Eap and MsTv
+scrapes retain both OS payloads and stock Out on all eleven corrected
+parameters. This readback is not a substitute for final actual-image
+comparison or ordinary CI.
+
 ## Native virtual-disk flag enums
 
 Nineteen `--enumMakeFlags` rows now live on their actual `virtdisk.h` enum

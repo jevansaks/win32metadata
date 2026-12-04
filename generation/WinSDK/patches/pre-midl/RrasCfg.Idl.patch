@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/RrasCfg.Idl b/generation/WinSDK/RecompiledIdlHeaders/um/RrasCfg.Idl
-index c77ec8de..ee90a85b 100644
+index c77ec8de..c3c95d57 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/RrasCfg.Idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/RrasCfg.Idl
 @@ -1,3 +1,8 @@
@@ -12,3 +12,36 @@ index c77ec8de..ee90a85b 100644
  //+---------------------------------------------------------------------------
  //
  //  (C) Copyright 1998 Microsoft Corporation. All Rights Reserved.
+@@ -274,8 +279,8 @@ interface IEAPProviderConfig2 : IEAPProviderConfig
+               HWND hWnd,
+               const BYTE* pConfigDataIn,
+               DWORD dwSizeOfConfigDataIn,
+-              BYTE** ppConfigDataOut,
+-              DWORD* pdwSizeOfConfigDataOut
++              [out] BYTE** ppConfigDataOut,
++              [out] DWORD* pdwSizeOfConfigDataOut
+               );
+ 
+    // Called during upgrade to retrieve the EAP type's global config, so that
+@@ -287,8 +292,8 @@ interface IEAPProviderConfig2 : IEAPProviderConfig
+    // will not first call Initialize or later call Uninitialize.
+    HRESULT GetGlobalConfig(
+               DWORD dwEapTypeId,
+-              BYTE** ppConfigDataOut,
+-              DWORD* pdwSizeOfConfigDataOut
++              [out] BYTE** ppConfigDataOut,
++              [out] DWORD* pdwSizeOfConfigDataOut
+               );
+ };
+ 
+@@ -306,8 +311,8 @@ interface IEAPProviderConfig3 : IEAPProviderConfig2
+               HWND hWnd,
+               const BYTE* pConfigDataIn,
+               DWORD dwSizeOfConfigDataIn,
+-              BYTE** ppConfigDataOut,
+-              DWORD* pdwSizeOfConfigDataOut,
++              [out] BYTE** ppConfigDataOut,
++              [out] DWORD* pdwSizeOfConfigDataOut,
+               ULONG_PTR uReserved
+               );
+ };

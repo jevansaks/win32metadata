@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/amstream.idl b/generation/WinSDK/RecompiledIdlHeaders/um/amstream.idl
-index 69cde55c..43e0ba34 100644
+index 69cde55c..4689714b 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/amstream.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/amstream.idl
 @@ -1,3 +1,9 @@
@@ -13,3 +13,12 @@ index 69cde55c..43e0ba34 100644
  //------------------------------------------------------------------------------
  // File: AMStream.idl
  //
+@@ -189,7 +195,7 @@ pointer_default(unique)
+ ]
+ interface IDirectDrawMediaSampleAllocator : IUnknown
+ {
+-        HRESULT GetDirectDraw(IDirectDraw **ppDirectDraw);
++        HRESULT GetDirectDraw([out] IDirectDraw **ppDirectDraw);
+ };
+ 
+ 

@@ -6168,13 +6168,17 @@ EXTERN_C const IID IID_IISDB_EMM;
             _Out_  BYTE *pbBuffer) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSharedEmmMessage( 
-            __RPC__in WORD *pwLength,
-            __RPC__deref_in_opt BYTE **ppbMessage) = 0;
+            /* [annotation][out] */ 
+            _Out_  WORD *pwLength,
+            /* [annotation][out] */ 
+            _Out_  BYTE **ppbMessage) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetIndividualEmmMessage( 
             __RPC__in_opt IUnknown *pUnknown,
-            __RPC__in WORD *pwLength,
-            __RPC__deref_in_opt BYTE **ppbMessage) = 0;
+            /* [annotation][out] */ 
+            _Out_  WORD *pwLength,
+            /* [annotation][out] */ 
+            _Out_  BYTE **ppbMessage) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetVersionHash( 
             /* [annotation][out] */ 
@@ -6236,15 +6240,19 @@ EXTERN_C const IID IID_IISDB_EMM;
         DECLSPEC_XFGVIRT(IISDB_EMM, GetSharedEmmMessage)
         HRESULT ( STDMETHODCALLTYPE *GetSharedEmmMessage )( 
             __RPC__in IISDB_EMM * This,
-            __RPC__in WORD *pwLength,
-            __RPC__deref_in_opt BYTE **ppbMessage);
+            /* [annotation][out] */ 
+            _Out_  WORD *pwLength,
+            /* [annotation][out] */ 
+            _Out_  BYTE **ppbMessage);
         
         DECLSPEC_XFGVIRT(IISDB_EMM, GetIndividualEmmMessage)
         HRESULT ( STDMETHODCALLTYPE *GetIndividualEmmMessage )( 
             __RPC__in IISDB_EMM * This,
             __RPC__in_opt IUnknown *pUnknown,
-            __RPC__in WORD *pwLength,
-            __RPC__deref_in_opt BYTE **ppbMessage);
+            /* [annotation][out] */ 
+            _Out_  WORD *pwLength,
+            /* [annotation][out] */ 
+            _Out_  BYTE **ppbMessage);
         
         DECLSPEC_XFGVIRT(IISDB_EMM, GetVersionHash)
         HRESULT ( STDMETHODCALLTYPE *GetVersionHash )( 

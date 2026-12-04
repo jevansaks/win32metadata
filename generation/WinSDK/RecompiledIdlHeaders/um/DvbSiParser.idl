@@ -1062,13 +1062,13 @@ interface IISDB_EMM;
         );
 
         HRESULT GetSharedEmmMessage(
-            /*[out]*/ WORD * pwLength,
-            /*[out]*/ BYTE ** ppbMessage);      // If this method succeeds, the client must release by CoTaskMemFree 
+            [out] WORD * pwLength,
+            [out] BYTE ** ppbMessage);      // If this method succeeds, the client must release by CoTaskMemFree
 
         HRESULT GetIndividualEmmMessage(
             /*[in]*/  IUnknown * pUnknown,
-            /*[out]*/ WORD * pwLength,
-            /*[out]*/ BYTE ** ppbMessage);      // If this method succeeds, the client must release by CoTaskMemFree
+            [out] WORD * pwLength,
+            [out] BYTE ** ppbMessage);      // If this method succeeds, the client must release by CoTaskMemFree
 
         HRESULT GetVersionHash([out] DWORD * pdwVersionHash);
     };
