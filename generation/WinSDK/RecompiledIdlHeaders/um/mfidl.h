@@ -1497,6 +1497,7 @@ EXTERN_GUID( MF_SESSION_SERVER_CONTEXT, 0xafe5b291, 0x50fa, 0x46e8, 0xb9, 0xbe, 
 EXTERN_GUID( MF_SESSION_REMOTE_SOURCE_MODE, 0xf4033ef4, 0x9bb3, 0x4378, 0x94, 0x1f, 0x85, 0xa0, 0x85, 0x6b, 0xc2, 0x44);
 EXTERN_GUID( MF_SESSION_APPROX_EVENT_OCCURRENCE_TIME, 0x190e852f, 0x6238, 0x42d1, 0xb5, 0xaf, 0x69, 0xea, 0x33, 0x8e, 0xf8, 0x50);
 EXTERN_GUID( MF_PMP_SERVER_CONTEXT, 0x2f00c910, 0xd2cf, 0x4278, 0x8b, 0x6a, 0xd0, 0x77, 0xfa, 0xc3, 0xa2, 0x5f);
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateMediaSession(
     IMFAttributes* pConfiguration,
     _Outptr_ IMFMediaSession** ppMediaSession
@@ -1505,6 +1506,7 @@ STDAPI MFCreateMediaSession(
 #pragma endregion
 #pragma region PC Application Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_PC_APP)
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreatePMPMediaSession(
     DWORD dwCreationFlags,
     IMFAttributes *pConfiguration,
@@ -1909,16 +1911,20 @@ void __RPC_STUB IMFSourceResolver_RemoteEndCreateObjectFromByteStream_Stub(
 /* interface __MIDL_itf_mfidl_0000_0002 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateSourceResolver( 
         /* out */     _Outptr_ IMFSourceResolver     **ppISourceResolver);
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_GAMES) */
 #pragma endregion
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_GAMES)
+_Win32_SupportedOS_WindowsVista_
 STDAPI CreatePropertyStore( 
         /* out */     _Outptr_ IPropertyStore        **ppStore);
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFGetSupportedSchemes(                      
        _Out_ PROPVARIANT* pPropVarSchemeArray  );  
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFGetSupportedMimeTypes(                      
        _Out_ PROPVARIANT* pPropVarMimeTypeArray  );  
 EXTERN_C const DECLSPEC_SELECTANY PROPERTYKEY MFPKEY_SourceOpenMonitor = { { 0x074d4637, 0xb5ae, 0x465d, 0xaf, 0x17, 0x1a, 0x53, 0x8d, 0x28, 0x59, 0xdd}, 0x02 }; 
@@ -5124,6 +5130,7 @@ EXTERN_GUID( MF_LOCAL_PLUGIN_CONTROL_POLICY, 0xd91b0085, 0xc86d, 0x4f81, 0x88, 0
 #endif // (WINVER >= _WIN32_WINNT_WIN8) 
 #pragma region PC Application Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_PC_APP)
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateTopology(
     _Outptr_ IMFTopology ** ppTopo );
 typedef 
@@ -5850,6 +5857,7 @@ EXTERN_GUID( MF_TOPONODE_PRIMARYOUTPUT, 0x6304ef99, 0x16b2, 0x4ebe, 0x9d, 0x67, 
 #pragma endregion
 #pragma region PC Application Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_PC_APP)
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateTopologyNode(
     MF_TOPOLOGY_TYPE NodeType,
     _Outptr_ IMFTopologyNode ** ppNode );
@@ -5858,6 +5866,7 @@ STDAPI MFCreateTopologyNode(
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 #if (WINVER >= _WIN32_WINNT_WIN7) 
+_Win32_SupportedOS_Windows7_
 STDAPI MFGetTopoNodeCurrentType(
     IMFTopologyNode* pNode,
     DWORD dwStreamIndex,
@@ -5971,6 +5980,7 @@ EXTERN_C const IID IID_IMFGetService;
 /* interface __MIDL_itf_mfidl_0000_0021 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFGetService(
     IUnknown* punkObject,
     REFGUID guidService,
@@ -6423,6 +6433,7 @@ EXTERN_C const IID IID_IMFPresentationClock;
 #pragma endregion
 #pragma region PC Application Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_PC_APP)
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreatePresentationClock(
     _Outptr_ IMFPresentationClock** ppPresentationClock
     );
@@ -6577,6 +6588,7 @@ EXTERN_C const IID IID_IMFPresentationTimeSource;
 /* interface __MIDL_itf_mfidl_0000_0024 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI
 MFCreateSystemTimeSource(
     _Outptr_ IMFPresentationTimeSource** ppSystemTimeSource
@@ -7211,6 +7223,7 @@ EXTERN_C const IID IID_IMFPresentationDescriptor;
 /* interface __MIDL_itf_mfidl_0000_0026 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreatePresentationDescriptor(
     DWORD cStreamDescriptors,
     _In_reads_opt_( cStreamDescriptors ) IMFStreamDescriptor** apStreamDescriptors,
@@ -7226,11 +7239,13 @@ STDAPI MFRequireProtectedEnvironment(
      _In_ IMFPresentationDescriptor* pPresentationDescriptor
      );
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFSerializePresentationDescriptor(
     _In_ IMFPresentationDescriptor * pPD,
     _Out_ DWORD * pcbData,
     _Outptr_result_bytebuffer_to_(*pcbData, *pcbData) BYTE ** ppbData);
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFDeserializePresentationDescriptor(
     _In_ DWORD cbData,
     _In_reads_( cbData ) BYTE * pbData,
@@ -7648,6 +7663,7 @@ EXTERN_C const IID IID_IMFStreamDescriptor;
 /* interface __MIDL_itf_mfidl_0000_0027 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateStreamDescriptor(
     DWORD dwStreamIdentifier,
     DWORD cMediaTypes,
@@ -7893,6 +7909,7 @@ void __RPC_STUB IMFMediaTypeHandler_RemoteGetCurrentMediaType_Stub(
 #pragma endregion
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateSimpleTypeHandler(
     _Outptr_ IMFMediaTypeHandler ** ppHandler );
 typedef 
@@ -8162,9 +8179,11 @@ EXTERN_C const IID IID_IMFShutdown;
 #pragma endregion
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
+_Win32_SupportedOS_WindowsVista_
 STDAPI 
 MFShutdownObject(
     IUnknown * pUnk );
+_Win32_SupportedOS_WindowsVista_
 STDAPI
 MFCreateAudioRenderer(
     IMFAttributes* pAudioAttributes,
@@ -8174,6 +8193,7 @@ MFCreateAudioRenderer(
 #pragma endregion
 #pragma region PC Application Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_PC_APP)
+_Win32_SupportedOS_WindowsVista_
 STDAPI
 MFCreateAudioRendererActivate( 
     _Outptr_ IMFActivate ** ppActivate 
@@ -8192,12 +8212,14 @@ EXTERN_GUID( MF_AUDIO_RENDERER_ATTRIBUTE_SESSION_ID, 0xede4b5e3, 0xf805, 0x4d6c,
 EXTERN_GUID( MF_AUDIO_RENDERER_ATTRIBUTE_ENDPOINT_ID, 0xb10aaec3, 0xef71, 0x4cc3, 0xb8, 0x73, 0x5, 0xa9, 0xa0, 0x8b, 0x9f, 0x8e);
 EXTERN_GUID( MF_AUDIO_RENDERER_ATTRIBUTE_ENDPOINT_ROLE, 0x6ba644ff, 0x27c5, 0x4d02, 0x98, 0x87, 0xc2, 0x86, 0x19, 0xfd, 0xb9, 0x1b);
 EXTERN_GUID( MF_AUDIO_RENDERER_ATTRIBUTE_STREAM_CATEGORY, 0xa9770471, 0x92ec, 0x4df4, 0x94, 0xfe, 0x81, 0xc3, 0x6f, 0xc, 0x3a, 0x7a);
+_Win32_SupportedOS_WindowsVista_
 STDAPI
 MFCreateVideoRendererActivate(
     _In_ HWND hwndVideo, 
     _Outptr_ IMFActivate ** ppActivate 
     );
 #if (WINVER >= _WIN32_WINNT_WIN7) 
+_Win32_SupportedOS_Windows7_
 STDAPI
 MFCreateMPEG4MediaSink(
     _In_ IMFByteStream* pIByteStream, 
@@ -8205,6 +8227,7 @@ MFCreateMPEG4MediaSink(
     _In_opt_ IMFMediaType* pAudioMediaType, 
     _Outptr_ IMFMediaSink** ppIMediaSink 
     );
+_Win32_SupportedOS_Windows7_
 STDAPI
 MFCreate3GPMediaSink(
     _In_ IMFByteStream* pIByteStream, 
@@ -8212,6 +8235,7 @@ MFCreate3GPMediaSink(
     _In_opt_ IMFMediaType* pAudioMediaType, 
     _Outptr_ IMFMediaSink** ppIMediaSink 
     );
+_Win32_SupportedOS_Windows7_
 STDAPI
 MFCreateMP3MediaSink(
     _In_ IMFByteStream* pTargetByteStream, 
@@ -8219,18 +8243,21 @@ MFCreateMP3MediaSink(
     );
 #endif // (WINVER >= _WIN32_WINNT_WIN7) 
 #if (WINVER >= _WIN32_WINNT_WIN8) 
+_Win32_SupportedOS_Windows8_
 STDAPI
 MFCreateAC3MediaSink(
     _In_ IMFByteStream* pTargetByteStream, 
     _In_ IMFMediaType* pAudioMediaType, 
      _Outptr_ IMFMediaSink** ppMediaSink 
     );
+_Win32_SupportedOS_Windows8_
 STDAPI
 MFCreateADTSMediaSink(
     _In_ IMFByteStream* pTargetByteStream, 
     _In_ IMFMediaType* pAudioMediaType, 
      _Outptr_ IMFMediaSink** ppMediaSink 
     );
+_Win32_SupportedOS_Windows8_
 STDAPI
 MFCreateMuxSink(
     _In_ GUID guidOutputSubType, 
@@ -8238,6 +8265,7 @@ MFCreateMuxSink(
     _In_opt_ IMFByteStream* pOutputByteStream, 
     _Outptr_ IMFMediaSink** ppMuxSink 
     );
+_Win32_SupportedOS_Windows8_
 STDAPI
 MFCreateFMPEG4MediaSink(
     _In_ IMFByteStream* pIByteStream, 
@@ -8247,6 +8275,7 @@ MFCreateFMPEG4MediaSink(
     );
 #endif // (WINVER >= _WIN32_WINNT_WIN8) 
 #if (WINVER >= _WIN32_WINNT_WINBLUE) 
+_Win32_SupportedOS_Windows81_
 STDAPI
 MFCreateAVIMediaSink(
     _In_ IMFByteStream* pIByteStream, 
@@ -8256,6 +8285,7 @@ MFCreateAVIMediaSink(
     );
 #endif // (WINVER >= _WIN32_WINNT_WINBLUE) 
 #if (WINVER >= _WIN32_WINNT_WINBLUE) 
+_Win32_SupportedOS_Windows81_
 STDAPI
 MFCreateWAVEMediaSink(
     _In_ IMFByteStream* pTargetByteStream, 
@@ -8366,6 +8396,7 @@ EXTERN_C const IID IID_IMFTopoLoader;
 /* interface __MIDL_itf_mfidl_0000_0031 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateTopoLoader(
     _Outptr_ IMFTopoLoader ** ppObj );
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
@@ -10309,6 +10340,7 @@ EXTERN_C const IID IID_IMFSampleGrabberSinkCallback;
 /* interface __MIDL_itf_mfidl_0000_0043 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI
 MFCreateSampleGrabberSinkActivate(
     IMFMediaType *pIMFMediaType,
@@ -11475,6 +11507,7 @@ EXTERN_C const IID IID_IMFQualityManager;
 /* interface __MIDL_itf_mfidl_0000_0047 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateStandardQualityManager(
     _Outptr_ IMFQualityManager **ppQualityManager );
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
@@ -12335,10 +12368,12 @@ EXTERN_C const IID IID_IMFSequencerSource;
 /* [local] */ 
 
 EXTERN_GUID( MF_TIME_FORMAT_SEGMENT_OFFSET, 0xc8b8be77, 0x869c, 0x431d, 0x81, 0x2e, 0x16, 0x96, 0x93, 0xf6, 0x5a, 0x39 );
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateSequencerSource(
     IUnknown *pReserved,
     _Outptr_ IMFSequencerSource **ppSequencerSource
     );
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateSequencerSegmentOffset(
     MFSequencerElementId dwId,
     MFTIME hnsOffset,
@@ -12349,6 +12384,7 @@ STDAPI MFCreateSequencerSegmentOffset(
 #pragma region Application Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP)
 #if (WINVER >= _WIN32_WINNT_WIN7) 
+_Win32_SupportedOS_Windows7_
 STDAPI MFCreateAggregateSource(
     _In_ IMFCollection *pSourceCollection,
     _Outptr_ IMFMediaSource **ppAggSource
@@ -13661,6 +13697,7 @@ EXTERN_C const IID IID_IMFNetCredentialCache;
 /* interface __MIDL_itf_mfidl_0000_0063 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI 
 MFCreateCredentialCache(
     _Outptr_ IMFNetCredentialCache ** ppCache);
@@ -14221,6 +14258,7 @@ EXTERN_C const IID IID_IMFNetProxyLocator;
 /* interface __MIDL_itf_mfidl_0000_0067 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateProxyLocator(
     LPCWSTR pszProtocol,
     IPropertyStore* pProxyConfig, 
@@ -14586,6 +14624,7 @@ EXTERN_C const IID IID_IMFNetSchemeHandlerConfig;
 /* interface __MIDL_itf_mfidl_0000_0070 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateNetSchemePlugin(
     REFIID riid, 
     _COM_Outptr_ LPVOID *ppvHandler );
@@ -17899,6 +17938,7 @@ EXTERN_C const IID IID_IMFPMPServer;
 /* interface __MIDL_itf_mfidl_0000_0088 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreatePMPServer(
     DWORD dwCreationFlags,
     _Outptr_ IMFPMPServer** ppPMPServer
@@ -17998,8 +18038,10 @@ EXTERN_C const IID IID_IMFRemoteDesktopPlugin;
 /* interface __MIDL_itf_mfidl_0000_0089 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateRemoteDesktopPlugin(
     _Outptr_ IMFRemoteDesktopPlugin** ppPlugin );
+_Win32_SupportedOS_WindowsVista_
 EXTERN_C HRESULT STDAPICALLTYPE CreateNamedPropertyStore(
         _Outptr_ INamedPropertyStore **ppStore
         );
@@ -18376,9 +18418,11 @@ EXTERN_GUID( MF_XVP_CALLER_ALLOCATES_OUTPUT, 0x4a2cabc, 0xcab, 0x40b1, 0xa1, 0xb
 EXTERN_GUID(CLSID_VideoProcessorMFT, 0x88753b26, 0x5b24, 0x49bd, 0xb2, 0xe7, 0xc, 0x44, 0x5c, 0x78, 0xc9, 0x82);
 #endif // (WINVER < _WIN32_WINNT_WINTHRESHOLD) 
 #endif // (WINVER >= _WIN32_WINNT_WINBLUE) 
+_Win32_SupportedOS_Windows7_
 STDAPI MFCreateTranscodeProfile(
     _Outptr_ IMFTranscodeProfile** ppTranscodeProfile
     );
+_Win32_SupportedOS_Windows7_
 STDAPI MFCreateTranscodeTopology(
     _In_ IMFMediaSource* pSrc,
     _In_ LPCWSTR pwszOutputFilePath,
@@ -18390,6 +18434,7 @@ STDAPI MFCreateTranscodeTopology(
 #if (WINVER >= _WIN32_WINNT_WIN8) 
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
+_Win32_SupportedOS_Windows8_
 STDAPI MFCreateTranscodeTopologyFromByteStream(
     _In_ IMFMediaSource* pSrc,
     _In_ IMFByteStream* pOutputStream,
@@ -18401,6 +18446,7 @@ STDAPI MFCreateTranscodeTopologyFromByteStream(
 #endif // (WINVER >= _WIN32_WINNT_WIN8) 
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
+_Win32_SupportedOS_Windows7_
 STDAPI MFTranscodeGetAudioOutputAvailableTypes(
  _In_ REFGUID guidSubType,
  _In_ DWORD dwMFTFlags,
@@ -18548,6 +18594,7 @@ EXTERN_C const IID IID_IMFTranscodeSinkInfoProvider;
 /* interface __MIDL_itf_mfidl_0000_0092 */
 /* [local] */ 
 
+_Win32_SupportedOS_Windows7_
  STDAPI MFCreateTranscodeSinkActivate( 
  _Outptr_ IMFActivate** ppActivate ); 
 
@@ -19282,15 +19329,18 @@ EXTERN_C const IID IID_IMFTrackedSample;
 /* interface __MIDL_itf_mfidl_0000_0099 */
 /* [local] */ 
 
+_Win32_SupportedOS_Windows8_
 STDAPI MFCreateTrackedSample(
     _Outptr_ IMFTrackedSample** ppMFSample);
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_GAMES) */
 #pragma endregion
 #pragma region Desktop or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_GAMES)
+_Win32_SupportedOS_Windows7_
 STDAPI MFCreateMFByteStreamOnStream(
     IStream*        pStream,
     _Outptr_ IMFByteStream** ppByteStream);
+_Win32_SupportedOS_Windows8_
 STDAPI MFCreateStreamOnMFByteStream(
     _In_ IMFByteStream* pByteStream,
     _Outptr_ IStream** ppStream);
@@ -19298,16 +19348,20 @@ STDAPI MFCreateStreamOnMFByteStream(
 #pragma endregion
 #pragma region Application Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP)
+_Win32_SupportedOS_Windows8_
 STDAPI MFCreateMFByteStreamOnStreamEx(
     _In_ IUnknown* punkStream,
     _Outptr_ IMFByteStream** ppByteStream );
+_Win32_SupportedOS_Windows8_
 STDAPI MFCreateStreamOnMFByteStreamEx(
     _In_ IMFByteStream* pByteStream,
     _In_ REFIID riid,
     _COM_Outptr_ void **ppv );
+_Win32_SupportedOS_Windows8_
 STDAPI MFCreateMediaTypeFromProperties(
     _In_ IUnknown* punkStream,
     _Outptr_ IMFMediaType** ppMediaType );
+_Win32_SupportedOS_Windows8_
 STDAPI MFCreatePropertiesFromMediaType(
     _In_ IMFMediaType* pMediaType,
     _In_ REFIID riid,
@@ -19332,15 +19386,18 @@ EXTERN_GUID(CLSID_NetSchemePlugin, 0xe9f4ebab, 0xd97b, 0x463e, 0xa2, 0xb1, 0xc5,
 #pragma endregion
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
+_Win32_SupportedOS_Windows7_
 STDAPI MFEnumDeviceSources(
     _In_                IMFAttributes*                      pAttributes,
     _Outptr_result_buffer_(*pcSourceActivate) IMFActivate***    pppSourceActivate,
     _Out_               UINT32*                             pcSourceActivate
 );
+_Win32_SupportedOS_Windows7_
 STDAPI MFCreateDeviceSource(
     _In_  IMFAttributes*   pAttributes,
     _Outptr_ IMFMediaSource** ppSource
 );
+_Win32_SupportedOS_Windows7_
 STDAPI MFCreateDeviceSourceActivate( 
     _In_  IMFAttributes*   pAttributes,
     _Outptr_ IMFActivate**   ppActivate
@@ -19726,16 +19783,20 @@ EXTERN_C const IID IID_IMFSystemId;
 /* interface __MIDL_itf_mfidl_0000_0102 */
 /* [local] */ 
 
+_Win32_SupportedOS_Windows8_
 STDAPI MFCreateProtectedEnvironmentAccess( 
     _Outptr_ IMFProtectedEnvironmentAccess**   ppAccess
 );
+_Win32_SupportedOS_Windows8_
 STDAPI MFLoadSignedLibrary( 
     _In_ LPCWSTR pszName,
     _Outptr_ IMFSignedLibrary**   ppLib
 );
+_Win32_SupportedOS_Windows8_
 STDAPI MFGetSystemId( 
     _Outptr_ IMFSystemId** ppId
 );
+_Win32_SupportedOS_Windows8_
 STDAPI MFGetLocalId( 
     _In_reads_bytes_(size) const BYTE *verifier,
     _In_ UINT32 size,
@@ -19903,6 +19964,7 @@ EXTERN_C const IID IID_IMFContentProtectionDevice;
 /* interface __MIDL_itf_mfidl_0000_0103 */
 /* [local] */ 
 
+_Win32_SupportedOS_10240_
 STDAPI MFCreateContentProtectionDevice( 
    _In_ REFGUID ProtectionSystemId, 
    _Outptr_ IMFContentProtectionDevice **ContentProtectionDevice); 
@@ -20015,6 +20077,7 @@ EXTERN_C const IID IID_IMFContentDecryptorContext;
 
 EXTERN_GUID( MF_CONTENT_DECRYPTOR_SERVICE, 0x68a72927, 0xfc7b, 0x44ee, 0x85, 0xf4, 0x7c, 0x51, 0xbd, 0x55, 0xa6, 0x59);
 EXTERN_GUID( MF_CONTENT_PROTECTION_DEVICE_SERVICE, 0xff58436f, 0x76a0, 0x41fe, 0xb5, 0x66, 0x10, 0xcc, 0x53, 0x96, 0x2e, 0xdd);
+_Win32_SupportedOS_10240_
 STDAPI MFCreateContentDecryptorContext( 
    _In_ REFGUID guidMediaProtectionSystemId, 
    _In_opt_ IMFDXGIDeviceManager *pD3DManager, 
@@ -22240,12 +22303,14 @@ EXTERN_C const IID IID_IMFSensorTransformFactory;
 /* interface __MIDL_itf_mfidl_0000_0114 */
 /* [local] */ 
 
+_Win32_SupportedOS_14393_
 STDAPI
 MFCreateSensorGroup(
     _In_z_ LPCWSTR SensorGroupSymbolicLink,
     _COM_Outptr_ IMFSensorGroup** ppSensorGroup
     );
 
+_Win32_SupportedOS_15063_
 STDAPI
 MFCreateSensorStream(
     _In_ DWORD StreamId,
@@ -22563,6 +22628,7 @@ EXTERN_C const IID IID_IMFSensorProfileCollection;
 /* interface __MIDL_itf_mfidl_0000_0116 */
 /* [local] */ 
 
+_Win32_SupportedOS_17134_
 STDAPI
 MFCreateSensorProfile(
     _In_ REFGUID ProfileType,
@@ -22570,6 +22636,7 @@ MFCreateSensorProfile(
     _In_opt_z_ LPCWSTR Constraints,
     _COM_Outptr_ IMFSensorProfile** ppProfile
     );
+_Win32_SupportedOS_15063_
 STDAPI
 MFCreateSensorProfileCollection(
     _COM_Outptr_ IMFSensorProfileCollection** ppSensorProfile
@@ -24179,6 +24246,7 @@ EXTERN_C const IID IID_IMFRelativePanelWatcher;
 /* [local] */ 
 
 
+_Win32_SupportedOS_19041_
 STDAPI
 MFCreateRelativePanelWatcher(
     _In_ PCWSTR videoDeviceId,
