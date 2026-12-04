@@ -156,7 +156,7 @@ interface IFilter : IUnknown
     [local]
     SCODE BindRegion([in] FILTERREGION origPos,
                      [in] REFIID riid,
-                     [out] void ** ppunk );
+                     [out, annotation("_COM_Outptr_")] void ** ppunk );
 
 }
 

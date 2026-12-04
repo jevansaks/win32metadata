@@ -232,7 +232,7 @@ EXTERN_C const IID IID_IFilter;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _Out_  void **ppunk) = 0;
+            _COM_Outptr_  void **ppunk) = 0;
         
     };
     
@@ -299,7 +299,7 @@ EXTERN_C const IID IID_IFilter;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _Out_  void **ppunk);
+            _COM_Outptr_  void **ppunk);
         
         END_INTERFACE
     } IFilterVtbl;
@@ -459,7 +459,7 @@ EXTERN_C const IID IID_IPixelFilter;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _Out_  void **ppunk);
+            _COM_Outptr_  void **ppunk);
         
         DECLSPEC_XFGVIRT(IPixelFilter, GetImageInfo)
         HRESULT ( STDMETHODCALLTYPE *GetImageInfo )( 

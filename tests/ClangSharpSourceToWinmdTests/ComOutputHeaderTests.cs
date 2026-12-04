@@ -343,6 +343,111 @@ typedef const wchar_t* LPCWSTR;
         [DataRow("i686-pc-windows-msvc")]
         [DataRow("x86_64-pc-windows-msvc")]
         [DataRow("aarch64-pc-windows-msvc")]
+        public void FilterAndDisplaySdkOwners_HeaderOnlyPreservesEveryFinalMetadataByte(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string headers = Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um");
+            string Before(string owner) => System.Text.Encoding.Latin1.GetString(
+                PropertyComOutputHeaderTests.ReadOriginalBytes("RecompiledIdlHeaders/um/" + owner,
+                    "f7dfc8858f17ef86116fd09922fc1dffda0f16b0"));
+            string filter = File.ReadAllText(Path.Combine(headers, "Filter.h"));
+            string display = File.ReadAllText(Path.Combine(headers, "DSClient.h"));
+            string idl = File.ReadAllText(Path.Combine(headers, "Filter.idl"));
+            StringAssert.Contains(idl, "[out, annotation(\"_COM_Outptr_\")] void ** ppunk");
+            const string filterPattern = @"virtual[^;{}]*\bBindRegion\s*\([^;]+?=\s*0;";
+            const string slotPattern = @"SCODE\s*\(\s*STDMETHODCALLTYPE\s*\*BindRegion\s*\)\s*\([^;]+;";
+            const string displayPattern = @"STDMETHOD\(GetDisplaySpecifier\)\s*\(THIS_[^;]+?PURE;";
+            string oldFilter = Regex.Match(Before("Filter.h"), filterPattern).Value;
+            string newFilter = Regex.Match(filter, filterPattern).Value;
+            string oldDisplay = Regex.Match(Before("DSClient.h"), displayPattern).Value;
+            string newDisplay = Regex.Match(display, displayPattern).Value;
+            Assert.IsTrue(oldFilter.Length > 0 && oldDisplay.Length > 0);
+            Assert.AreEqual(oldFilter.Replace("_Out_  void **ppunk", "_COM_Outptr_  void **ppunk"), newFilter);
+            Assert.AreEqual(oldDisplay.Replace("void **ppv", "_COM_Outptr_ void **ppv"), newDisplay);
+            var oldSlots = Regex.Matches(Before("Filter.h"), slotPattern);
+            var newSlots = Regex.Matches(filter, slotPattern);
+            Assert.AreEqual(2, oldSlots.Count);
+            Assert.AreEqual(2, newSlots.Count);
+            for (int i = 0; i < oldSlots.Count; i++)
+                Assert.AreEqual(oldSlots[i].Value.Replace("_Out_  void **ppunk", "_COM_Outptr_  void **ppunk"),
+                    newSlots[i].Value, "Both IFilter and inherited IPixelFilter slots retain the same contract.");
+            string[] selectors = { "IFilter::BindRegion::ppunk", "IDsDisplaySpecifier::GetDisplaySpecifier::ppv" };
+            string sidecars = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "emitter.settings.rsp"));
+            foreach (string selector in selectors)
+                Assert.IsFalse(sidecars.Contains(selector + "=", StringComparison.Ordinal), selector);
+            const string prefix = @"
+#define STDMETHODCALLTYPE __stdcall
+#define STDMETHOD(name) virtual HRESULT __stdcall name
+#define THIS_
+#define PURE = 0
+typedef long HRESULT;
+typedef long SCODE;
+typedef unsigned long ULONG;
+typedef unsigned int UINT;
+typedef unsigned char BYTE;
+typedef float FLOAT;
+typedef const wchar_t* LPCWSTR;
+struct RECT { long left, top, right, bottom; };
+struct GUID { unsigned long Data1; unsigned short Data2, Data3; unsigned char Data4[8]; };
+typedef const GUID& REFIID;
+struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID riid, _COM_Outptr_ void** output) = 0; };
+";
+            string region = Regex.Match(filter, @"typedef struct tagFILTERREGION\s*\{[^}]+\}\s*FILTERREGION;").Value;
+            Assert.IsTrue(region.Length > 0);
+            string imageTypes = Regex.Match(filter,
+                @"typedef\s+enum IMAGE_PIXELFORMAT\s*\{[^}]+\}\s*IMAGE_PIXELFORMAT;\s*typedef struct IMAGE_INFO\s*\{[^}]+\}\s*IMAGE_INFO;").Value;
+            string pixelMethods = Regex.Match(filter,
+                @"virtual HRESULT STDMETHODCALLTYPE GetImageInfo\s*\([^{}]+?GetPixelsForImage\s*\([^{}]+?=\s*0;").Value;
+            Assert.IsTrue(imageTypes.Length > 0 && pixelMethods.Length > 0);
+            const string filterOwner = "struct __declspec(uuid(\"89bcb740-6119-101a-bcb7-00dd010655af\")) IFilter : IUnknown { ";
+            const string pixelOwner = "struct __declspec(uuid(\"3d7df9a7-8da6-4fbf-a45b-7592f06d93a9\")) IPixelFilter : IFilter { ";
+            const string displayOwner = "struct __declspec(uuid(\"1ab4a8c0-6a0b-11d2-ad49-00c04fa31a86\")) IDsDisplaySpecifier : IUnknown { ";
+            string Declarations(string method, string macro) => prefix + region + "\n" + imageTypes + "\n" +
+                filterOwner + method + " };\n" + pixelOwner + pixelMethods + " };\n" + displayOwner + macro + " };\n";
+            var remaps = selectors.ToDictionary(selector => selector, _ => "[ComOutPtr]", StringComparer.Ordinal);
+            const string inheritance = "--config\ngenerate-native-inheritance-attribute";
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(Declarations(oldFilter, oldDisplay), target, sal: true, extraSettings: inheritance);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            byte[] expected = File.ReadAllBytes(fixture.Emit(remaps));
+            result = fixture.Scrape(Declarations(newFilter, newDisplay), target, sal: true, extraSettings: inheritance);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            string output = fixture.Emit();
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(remaps)));
+            using var pe = new PEReader(File.OpenRead(output));
+            var reader = pe.GetMetadataReader();
+            var pixel = reader.TypeDefinitions.Select(reader.GetTypeDefinition)
+                .Single(type => reader.GetString(type.Name) == "IPixelFilter");
+            Assert.AreEqual(1, pixel.GetInterfaceImplementations().Count,
+                "Production inheritance keeps inherited BindRegion on IFilter, not a flattened IPixelFilter copy.");
+            CollectionAssert.AreEqual(new[] { "GetImageInfo", "GetPixelsForImage" },
+                pixel.GetMethods().Select(reader.GetMethodDefinition).Select(method => reader.GetString(method.Name)).ToArray());
+            foreach (string selector in selectors)
+            {
+                string[] parts = selector.Split("::");
+                var type = reader.TypeDefinitions.Select(reader.GetTypeDefinition)
+                    .Single(type => reader.GetString(type.Name) == parts[0]);
+                var method = type.GetMethods().Select(reader.GetMethodDefinition)
+                    .Single(method => reader.GetString(method.Name) == parts[1]);
+                var parameter = reader.GetParameter(method.GetParameters().Last());
+                Assert.AreEqual(parts[2], reader.GetString(parameter.Name));
+                Assert.AreEqual(ParameterAttributes.Out, parameter.Attributes);
+                ParameterHeaderTests.AssertAttribute(reader, parameter, "ComOutPtrAttribute");
+                if (parts[0] == "IFilter")
+                {
+                    var signature = reader.GetBlobReader(method.Signature);
+                    signature.ReadSignatureHeader();
+                    Assert.AreEqual(3, signature.ReadCompressedInteger());
+                    Assert.AreEqual(SignatureTypeCode.Int32, signature.ReadSignatureTypeCode(), "Native SCODE stays Int32.");
+                }
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
         public void PrintingDirectSdkOwners_HeaderOnlyPreservesEveryFinalMetadataByte(string target)
         {
             string root = LastErrorHeaderTests.RepositoryRoot();

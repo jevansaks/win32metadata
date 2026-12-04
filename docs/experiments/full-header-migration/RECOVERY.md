@@ -1,5 +1,77 @@
 # Working-first recovery and sidecar reduction
 
+## Filter and display COM-output owners after qualified f7df
+
+Two more existing `[ComOutPtr]` rows now use stock `_COM_Outptr_` on their
+actual selected-SDK owners:
+
+| Retired selector | Authoritative input and physical closure |
+| --- | --- |
+| `IFilter::BindRegion::ppunk` | Queued `Filter.idl`; generated C++ method, IFilter C-vtable and inherited IPixelFilter C-vtable |
+| `IDsDisplaySpecifier::GetDisplaySpecifier::ppv` | Directly consumed `DSClient.h`; native STDMETHOD declaration |
+
+These are **two logical input-row transfers and four physical SAL sites**.
+The SDK has no DSClient IDL or queued output; its existing
+`DECLARE_INTERFACE_IID_` is already in the original SDK, not a transformation
+introduced here. Both complete pinned patches replay from SDK
+10.0.28000.2705 through the existing production selection rules. Inverting
+only the selected annotations and two complete RSP removals restores every
+qualified-f7df owner/RSP byte, including EOLs.
+
+The genuine Filter reverse MIDL closure contains three outputs. Both sides
+use all **118 catalogued, converted import/include inputs**, with no raw
+fallback, and actual `/sal /sal_local` flags. All three freshly regenerated
+controls match their retained headers byte-for-byte. The candidate Filter
+header changes only its three selected SAL sites; `filtereg.h` and
+`SearchApi.h` remain completely identical and are not incorporated.
+
+The missing-annotation fixture fails on all three targets. An intermediate
+fixture then exposed an extra ComOutPtr on a flattened IPixelFilter copy:
+it had omitted production's `generate-native-inheritance-attribute` setting.
+Adding the real derived methods alone did not fix that mismatch. Using the
+existing production setting does, without a reader change or extra legacy
+selector. The complete legacy/header-only/matching-legacy WinMD comparisons
+remain strict; final readback checks Out/ComOutPtr, native SCODE as Int32,
+one IPixelFilter base interface and only its two genuine declared methods.
+All **87** filtered COM-output cases pass, including the three new cases.
+
+Actual owner-header MSVC C/C++ probes pass all **18** architecture/mode
+combinations and conserve every COFF byte except timestamps. Typed calls and
+member/function pointers cover both IFilter and inherited IPixelFilter;
+C-vtable slot offsets remain seven, and the display method remains slot five.
+The native harness includes the same `shlobj_core.h` prerequisite as the
+real ActiveDirectory main; an initial missing-prerequisite failure also
+occurred with the unchanged control and is not a migration failure.
+
+The physical include closure covers **ActiveDirectory, IndexSrv, Search and
+Lwef**. Four requested production scan modes produce twelve before/after
+captures covering six distinct complete generated files. All six selected
+bindings gain only the expected stock output SAL: two display
+delegate/method copies and four base/inherited Filter delegate/method copies.
+Every other byte, including input SAL and native return types, is conserved.
+Search's three architecture files and Lwef remain wholly byte-identical:
+their inclusion of the header does not make it a selected declaration owner.
+The successful first crossarch control already produced six outputs, not
+four; the collector's mistaken cardinality was corrected and those untouched
+outputs reused rather than rerunning that scan.
+
+The scoped crossarch/x86 warnings name ActiveDirectory's discovered
+`IN_ADDR`, `SOCKADDR` and `TIMEVAL` aliases versus the retained WinSock x86
+declarations. The complete warning sets are identical with the frozen
+f7df and candidate headers; x64/ARM64 have none. This is controlled evidence
+that these two SAL changes introduce no warning, not a claim that arbitrary
+WinSock warnings are harmless or a reason to alter that unrelated owner.
+
+The locally qualified native-input-row ledger is **1,517**; the independently
+ordinary-qualified control remains **1,515 at f7df** until this new head's
+ordinary candidate is measured. Retained emitter input is **1,265** rows:
+thirteen additions, no Flags, **1,241** member remaps and eleven imports,
+including **22** ComOutPtr occurrences. Other category counts are unchanged.
+MsHtmHst's unchanged-replay drift, Netcfgx Optional, the four noreturn
+selectors, compatibility sources, held policies and Identity2 remain outside
+this batch. This is another ordinary source-owner cohort, not an exhausted
+or minimal-residue claim.
+
 ## Quoted callback COM-output owners after qualified 8d55
 
 Five existing `[ComOutPtr]` rows now use stock `_COM_Outptr_` on their
@@ -58,9 +130,27 @@ Retained emitter input is **1,267** rows: thirteen additions, no Flags,
 **1,243** member remaps and eleven imports, including **24** ComOutPtr
 occurrences. Other categories are unchanged. Netcfgx's actual Optional
 contract, the four noreturn selectors, compatibility sources, Identity2 and
-other policy holds remain separate. This is scoped qualification, not an
-exhausted/minimal-residue claim. Exact-head full-candidate qualification
-still belongs to ordinary CI and independent actual-image accounting.
+other policy holds remain separate. This is not an exhausted/minimal-residue
+claim.
+
+The callback checkpoint is independently qualified at
+`f7dfc8858f17ef86116fd09922fc1dffda0f16b0`, ordinary run `47375534775`
+attempt 1, all ten jobs successful. Actual hosted SDK 175/175, standalone
+emitter/utility/scraper 1,115/17/63 and full 1,115/17/63/54 suites all
+execute and pass, including the three quoted-callback identities and actual
+NoSuggestedRemappings method. Final/build images 15870666402/15867489596
+are identical, SHA256
+`7954DED86D062197811C79216F238E9BA1C43FF691B462965B28B792BB0F5388`.
+The complete API SHA256 remains
+`174D53A77548F285D0DA0E4FD99D8C6CCFE5295303093402DBF1171C0A9CA919`;
+the incremental API patch is empty and the complete OLD comparison retains
+all 4,301 records/4,261 unique with every multiplicity and category. The
+fresh 8d55-to-f7df proof finds exactly 22 changed identity bytes: four COFF
+timestamp, one Assembly build, two revision and fifteen MVID bytes. Every
+other image byte and stream/table layout is identical. This pair-specific
+proof does not reclassify dfab-to-a3's TypeRef/layout discrepancy.
+Actual Actions checkout f3b8b5329018ee60d556288c0edc7e96943605da uses the
+unchanged synthetic comparison base; the PR parent remains 4390.
 
 ## Printing direct SDK COM-output owners after qualified 349
 
