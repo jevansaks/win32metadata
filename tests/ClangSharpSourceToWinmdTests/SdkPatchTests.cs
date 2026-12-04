@@ -2191,7 +2191,8 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
         public void AudioOutput_RealSdkPatchesAndMidlReplayEveryPhysicalOwner()
         {
             using var fixture = new Fixture();
-            var idls = AudioComOutputHeaderTests.Idls.Concat(new[] { "axcore.idl", "axextend.idl", "dyngraph.idl", "icodecapi.idl" })
+            var idls = AudioComOutputHeaderTests.Idls.Concat(new[] { "axcore.idl", "axextend.idl", "dyngraph.idl",
+                "icodecapi.idl", "devenum.idl", "vmrender.idl" })
                 .Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
             string sdk = LastErrorHeaderTests.SdkPackagePath();
             string include = Path.Combine(sdk, "c", "include", "10.0.28000.0");

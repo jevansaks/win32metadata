@@ -1096,6 +1096,19 @@ imports**. The scraper has **718 active rows**, including 51 type overrides,
 inputs. These are local source/consumer and focused final-metadata proofs;
 they do not claim a green ordinary CI run or full SDK/API equivalence.
 
+The dependent Audio SDK replay initially fails its unchanged complete-byte
+`strmif.h` assertion: its selected patch inputs omit `devenum.idl` and
+`vmrender.idl`, although both already belong to its 33-source import/include
+closure. Falling back to stock SDK copies drops the existing availability
+prefixes for `ICreateDevEnum` and sixteen VMR interfaces: exactly 23 physical
+lines. The new Flags forwards are identical. Selecting these two original-IDL
+patches repairs the source-coupled fixture without changing production inputs,
+native declarations, the 33-source closure gate or complete-header/ABI checks.
+The repaired Audio case passes in 74.471 seconds; the other two bounded
+dependent SDK cases already passed (MediaFoundation, 91.418 seconds; shipped
+proofs, 3.942 seconds). This is not a full SDK-suite result and does not
+diagnose or resolve the separate hosted execution-limit blocker.
+
 ## Actual emitted 3f45 checkpoint
 
 Run `47256611340` emitted WinMD artifact `15810782090`, SHA256
