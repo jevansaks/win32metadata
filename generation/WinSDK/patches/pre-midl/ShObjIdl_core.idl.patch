@@ -1,9 +1,20 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl_core.idl b/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl_core.idl
-index 3c159c27..7defc1be 100644
+index 3c159c27..7ed43355 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl_core.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl_core.idl
-@@ -1,3 +1,190 @@
+@@ -1,3 +1,201 @@
++cpp_quote("#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)")
++cpp_quote("enum [[clang::flag_enum]] SYNC_TRANSFER_STATUS;")
++cpp_quote("enum [[clang::flag_enum]] PLACEHOLDER_STATES;")
++cpp_quote("enum [[clang::flag_enum]] _EXPCMDSTATE;")
++cpp_quote("enum [[clang::flag_enum]] _EXPCMDFLAGS;")
++cpp_quote("enum [[clang::flag_enum]] _FILEOPENDIALOGOPTIONS;")
++cpp_quote("enum [[clang::flag_enum]] _PROPERTYUI_FLAGS;")
++cpp_quote("enum [[clang::flag_enum]] _PROPERTYUI_FORMAT_FLAGS;")
++cpp_quote("enum [[clang::flag_enum]] _PROPERTYUI_NAME_FLAGS;")
++cpp_quote("#endif")
++
 +cpp_quote("#include <win32metadata_annotations.h>")
 +cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
 +cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IInitializeNetworkFolder;")
@@ -194,7 +205,7 @@ index 3c159c27..7defc1be 100644
  //
  //  Microsoft Windows
  //  Copyright (c) Microsoft Corporation. All rights reserved.
-@@ -340,6 +527,7 @@ interface IContextMenu : IUnknown
+@@ -340,6 +538,7 @@ interface IContextMenu : IUnknown
          [in] UINT cchMax);
  #endif
  }
@@ -202,7 +213,7 @@ index 3c159c27..7defc1be 100644
  
  typedef IContextMenu *LPCONTEXTMENU;
  
-@@ -705,6 +893,10 @@ interface IEnumIDList : IUnknown
+@@ -705,6 +904,10 @@ interface IEnumIDList : IUnknown
  
      HRESULT Clone([out] IEnumIDList **ppenum);
  }
@@ -213,7 +224,7 @@ index 3c159c27..7defc1be 100644
  
  typedef IEnumIDList *LPENUMIDLIST;
  
-@@ -733,6 +925,7 @@ interface IEnumFullIDList : IUnknown
+@@ -733,6 +936,7 @@ interface IEnumFullIDList : IUnknown
  
      HRESULT Clone([out] IEnumFullIDList **ppenum);
  }
@@ -221,7 +232,7 @@ index 3c159c27..7defc1be 100644
  
  // IShellFolder::GetDisplayNameOf/SetNameOf uFlags
  [v1_enum] enum _SHGDNF
-@@ -1279,6 +1472,8 @@ midl_pragma warning (default: 2495)
+@@ -1279,6 +1483,8 @@ midl_pragma warning (default: 2495)
          [in] SHGDNF uFlags,
          [out] PITEMID_CHILD *ppidlOut);
  }
@@ -230,7 +241,7 @@ index 3c159c27..7defc1be 100644
  typedef IShellFolder * LPSHELLFOLDER;
  
  
-@@ -1646,6 +1841,8 @@ interface IShellView : IOleWindow
+@@ -1646,6 +1852,8 @@ interface IShellView : IOleWindow
  
  typedef IShellView *LPSHELLVIEW;
  }
@@ -239,7 +250,7 @@ index 3c159c27..7defc1be 100644
  
  [
      uuid(88E39E80-3578-11CF-AE69-08002B2E1262),
-@@ -1759,6 +1956,8 @@ interface IFolderView : IUnknown
+@@ -1759,6 +1967,8 @@ interface IFolderView : IUnknown
          [in] DWORD /* SVSIF */ dwFlags);
  }
  cpp_quote("#define SID_SFolderView IID_IFolderView    // folder view, usually IFolderView")
@@ -248,7 +259,7 @@ index 3c159c27..7defc1be 100644
  
  cpp_quote("#if (NTDDI_VERSION >= NTDDI_VISTA) || (_WIN32_IE >= _WIN32_IE_IE70)")
  
-@@ -2739,26 +2938,37 @@ midl_pragma warning( default: 2495 ) // annotation() only allowed on local metho
+@@ -2739,26 +2949,37 @@ midl_pragma warning( default: 2495 ) // annotation() only allowed on local metho
  }
  //cpp_quote("#endif  // NTDDI_WINXP")
  
@@ -294,7 +305,7 @@ index 3c159c27..7defc1be 100644
  cpp_quote("SHSTDAPI SHGetNameFromIDList(_In_ PCIDLIST_ABSOLUTE pidl, _In_ SIGDN sigdnName, _Outptr_ PWSTR *ppszName);")
  
  cpp_quote("#endif // (NTDDI_VERSION >= NTDDI_VISTA)")
-@@ -2774,7 +2984,8 @@ typedef [v1_enum] enum DATAOBJ_GET_ITEM_FLAGS
+@@ -2774,7 +2995,8 @@ typedef [v1_enum] enum DATAOBJ_GET_ITEM_FLAGS
  } DATAOBJ_GET_ITEM_FLAGS;
  cpp_quote("DEFINE_ENUM_FLAG_OPERATORS(DATAOBJ_GET_ITEM_FLAGS)")
  // returns IShellItem and other interfaces that CLSID_ShellItem implements
@@ -304,7 +315,7 @@ index 3c159c27..7defc1be 100644
  cpp_quote("#endif // (NTDDI_VERSION >= NTDDI_WIN7)")
  
  // New for Vista, but used by downlevel code
-@@ -3174,7 +3385,7 @@ interface ITransferSource : IUnknown
+@@ -3174,7 +3396,7 @@ interface ITransferSource : IUnknown
          [in, annotation("_In_")] IShellItem *psi,
          [in, annotation("_In_")] TRANSFER_SOURCE_FLAGS flags,
          [in, annotation("_In_")] REFIID riid,
@@ -313,7 +324,7 @@ index 3c159c27..7defc1be 100644
  
      // Move the item within the volume/namespace, returning the shell item
      // in its new location.
-@@ -3387,10 +3598,10 @@ interface ITransferDestination : IUnknown
+@@ -3387,10 +3609,10 @@ interface ITransferDestination : IUnknown
          [in, annotation("_In_")] TRANSFER_SOURCE_FLAGS flags,
          // ppvItem should be an IShellItem or derived interface
          [in, annotation("_In_")] REFIID riidItem,
@@ -326,7 +337,7 @@ index 3c159c27..7defc1be 100644
  }
  
  cpp_quote("#if (_WIN32_IE >= _WIN32_IE_IE70)")
-@@ -3527,10 +3738,14 @@ interface IShellItemArray : IUnknown
+@@ -3527,10 +3749,14 @@ interface IShellItemArray : IUnknown
  //cpp_quote("#endif  // NTDDI_VISTA")
  
  cpp_quote("#if (_WIN32_IE >= _WIN32_IE_IE70)")
@@ -343,7 +354,7 @@ index 3c159c27..7defc1be 100644
  cpp_quote("#endif  // (_WIN32_IE >= _WIN32_IE_IE70)")
  
  [
-@@ -3997,6 +4212,8 @@ interface IShellLinkA : IUnknown
+@@ -3997,6 +4223,8 @@ interface IShellLinkA : IUnknown
      HRESULT SetPath(
          [in, string] LPCSTR pszFile);
  }
@@ -352,7 +363,7 @@ index 3c159c27..7defc1be 100644
  
  [
      uuid(000214F9-0000-0000-C000-000000000046),
-@@ -4070,6 +4287,8 @@ interface IShellLinkW : IUnknown
+@@ -4070,6 +4298,8 @@ interface IShellLinkW : IUnknown
      HRESULT SetPath(
          [in, string] LPCWSTR pszFile);
  }
@@ -361,7 +372,7 @@ index 3c159c27..7defc1be 100644
  [
      uuid(45e2b4ae-b1c3-11d0-b92f-00a0c90312e1),
      object,
-@@ -6212,7 +6431,8 @@ interface IApplicationAssociationRegistration : IUnknown
+@@ -6212,7 +6442,8 @@ interface IApplicationAssociationRegistration : IUnknown
  }
  
  // SHCreateAssociationRegistration can be used to create an IApplicationAssociationRegistration
@@ -371,7 +382,7 @@ index 3c159c27..7defc1be 100644
  
  cpp_quote("#endif  // NTDDI_VISTA")
  
-@@ -6696,7 +6916,7 @@ interface IShellMenu : IUnknown
+@@ -6696,7 +6927,7 @@ interface IShellMenu : IUnknown
          [out, annotation("_Out_")] DWORD* pdwFlags,
          [out, annotation("_Outptr_")] PIDLIST_ABSOLUTE* ppidl,
          [in] REFIID riid,
@@ -380,7 +391,7 @@ index 3c159c27..7defc1be 100644
  
      HRESULT SetMenu(
          [in, unique, annotation("_In_opt_")] HMENU hmenu,
-@@ -7528,7 +7748,8 @@ interface IDefaultExtractIconInit : IUnknown
+@@ -7528,7 +7759,8 @@ interface IDefaultExtractIconInit : IUnknown
  }
  
  // "Default" IExtractIcon implementation useful for implementation of ::GetUIObjectOf(IID_IExtractIcon)
@@ -390,7 +401,7 @@ index 3c159c27..7defc1be 100644
  
  interface IEnumExplorerCommand;
  
-@@ -7587,6 +7808,8 @@ interface IExplorerCommand : IUnknown
+@@ -7587,6 +7819,8 @@ interface IExplorerCommand : IUnknown
      // If GetFlags() returned ECF_HASSUBCOMMANDS this will be used to discover the sub commands.
      HRESULT EnumSubCommands([out] IEnumExplorerCommand **ppEnum);
  }
@@ -399,7 +410,7 @@ index 3c159c27..7defc1be 100644
  
  [
      uuid(bddacb60-7657-47ae-8445-d23e1acf82ae),
-@@ -7648,6 +7871,7 @@ interface IEnumExplorerCommand : IUnknown
+@@ -7648,6 +7882,7 @@ interface IEnumExplorerCommand : IUnknown
  
      HRESULT Clone([out] IEnumExplorerCommand **ppenum);
  }
@@ -407,7 +418,7 @@ index 3c159c27..7defc1be 100644
  
  [
      uuid(64961751-0835-43c0-8ffe-d57686530e64),
-@@ -7867,10 +8091,12 @@ interface IUpdateIDList : IUnknown
+@@ -7867,10 +8102,12 @@ interface IUpdateIDList : IUnknown
  }
  
  // Sets the User Model AppID for the current process, enabling Windows to retrieve this ID
@@ -420,7 +431,7 @@ index 3c159c27..7defc1be 100644
  cpp_quote("SHSTDAPI GetCurrentProcessExplicitAppUserModelID(_Outptr_ PWSTR *AppID);")
  
  cpp_quote("#endif // NTDDI_WIN7")
-@@ -8387,7 +8613,9 @@ library ShellCoreObjects
+@@ -8387,7 +8624,9 @@ library ShellCoreObjects
  };
  
  cpp_quote("#if (NTDDI_VERSION >= NTDDI_VISTA)")
@@ -430,7 +441,7 @@ index 3c159c27..7defc1be 100644
  cpp_quote("SHSTDAPI SHSetTemporaryPropertyForItem(_In_ IShellItem *psi, _In_ REFPROPERTYKEY propkey, _In_ REFPROPVARIANT propvar);")
  cpp_quote("#endif  // NTDDI_VISTA")
  
-@@ -8403,7 +8631,9 @@ typedef [v1_enum] enum LIBRARYMANAGEDIALOGOPTIONS
+@@ -8403,7 +8642,9 @@ typedef [v1_enum] enum LIBRARYMANAGEDIALOGOPTIONS
  
  cpp_quote("DEFINE_ENUM_FLAG_OPERATORS(LIBRARYMANAGEDIALOGOPTIONS)")
  
@@ -440,7 +451,7 @@ index 3c159c27..7defc1be 100644
  cpp_quote("STDAPI SHResolveLibrary(_In_ IShellItem *psiLibrary);")
  cpp_quote("#if defined(__cplusplus) && !defined(CINTERFACE)")
  cpp_quote("")
-@@ -8588,6 +8818,7 @@ interface IAssocHandler : IUnknown
+@@ -8588,6 +8829,7 @@ interface IAssocHandler : IUnknown
          [in, annotation("_In_")] IDataObject *pdo,
          [out, annotation("_Outptr_")] IAssocHandlerInvoker **ppInvoker);
  }
@@ -448,7 +459,7 @@ index 3c159c27..7defc1be 100644
  
  // Enumerate handlers
  [
-@@ -8611,11 +8842,13 @@ typedef enum ASSOC_FILTER
+@@ -8611,11 +8853,13 @@ typedef enum ASSOC_FILTER
  } ASSOC_FILTER;
  cpp_quote("DEFINE_ENUM_FLAG_OPERATORS(ASSOC_FILTER)")
  

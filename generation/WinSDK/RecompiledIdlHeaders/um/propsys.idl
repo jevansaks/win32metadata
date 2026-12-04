@@ -1,3 +1,11 @@
+cpp_quote("#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)")
+cpp_quote("enum [[clang::flag_enum]] GETPROPERTYSTOREFLAGS;")
+cpp_quote("enum [[clang::flag_enum]] PKA_FLAGS;")
+cpp_quote("enum [[clang::flag_enum]] PROPDESC_VIEW_FLAGS;")
+cpp_quote("enum [[clang::flag_enum]] PROPDESC_FORMAT_FLAGS;")
+cpp_quote("enum [[clang::flag_enum]] PROPDESC_SEARCHINFO_FLAGS;")
+cpp_quote("#endif")
+
 cpp_quote("#include <win32metadata_annotations.h>")
 cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
 cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ICreateObject;")

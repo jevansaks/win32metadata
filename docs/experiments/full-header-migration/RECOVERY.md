@@ -191,6 +191,46 @@ All trial fragment/header/recipe edits are restored; no transfer or
 ineffective-row credit is taken. Actual metadata presence is not by itself
 proof that a same-name native declaration is its production owner.
 
+## Durable named-enum flag owners
+
+Another 25 effective flag requests move to their actual native enum owners.
+Twenty-four have genuine named definitions in nine original SDK IDLs:
+`WTypesbase`, `WTypes`, `dxgi`, `d3d11`, `dxgidebug`, `ShObjIdl`,
+`ShObjIdl_core`, `WbemCli` and `propsys`. Guarded `cpp_quote` preambles
+apply standard `[[clang::flag_enum]]` to forward declarations of those
+existing tags. The compiler carries the fact to their complete definitions;
+no tag, type, enum member, scope, helper vocabulary or reader is invented.
+This also covers the four Shell tags whose emitted names use existing
+remaps. `PSTIME_FLAGS` uses its real `tagPSTIME_FLAGS` definition in the
+directly shipped `propvarutil.h`. The separate native `VARENUM` fallback
+in `ks.h` carries the same guarded fact.
+
+All nine complete pre-MIDL patches and both direct-header patches replay
+against SDK 10.0.28000.2705. Real MIDL with thirty converted import/include
+dependencies changes only the selected preambles in all nine generated
+headers. Raw-byte audits preserve every original IDL/header byte and BOM
+apart from the exact metadata additions and newline normalization. The
+existing compiler-fact mechanism test now exercises an attributed enum
+forward followed by its unchanged typedef definition on x86/x64/ARM64.
+
+Actual Base, Com, Dxgi, Direct3D11, Shell, Properties, Wmi and Variant
+consumers bind all 25 names in 43 common/architecture occurrences, each
+with one Flags fact and no added scope. The previous actual `b475` image
+has all 25 effective flag contracts with the same storage and ordered
+native member sets. Its two `CLSCTX` member additions still come from the
+unchanged emitter rows; they are not native enum members or claimed header
+transfers. Final ordinary-image comparison remains pending.
+
+The continuation above `24b7` now has 597 native transfers, 74 already-native
+redundancies and 1,534 ineffective macro/helper retirements. The remaining
+24 flag requests are not all established reader gaps. For example,
+`IdentityUpdateEvent` has a real generated `IdentityCommon.h` definition,
+but neither expected `IdentityCommon.idl` nor `IdentityProvider.idl` is
+tracked or present under the selected SDK's `um`/`shared`/`winrt` basenames.
+That is an original-source provenance hold, not permission to patch the
+generated header. Anonymous/generated-tag forms need separate source and
+transport decisions; no fictional stable enum tags are introduced.
+
 ## Native virtual-disk flag enums
 
 Nineteen `--enumMakeFlags` rows now live on their actual `virtdisk.h` enum
@@ -343,7 +383,7 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 | `autoTypes.json` | 436 records; 424 `NativeTypedef`, 147 `CloseApi`, 223 invalid-value lists, 10 `AlsoUsableFor` properties | Mixed explicit nominal-projection/namespace choices and contextual lifetime semantics. Native storage/alias discovery already exists in `NativeTypedefs`; copying type-wide cleanup to borrowed and owned producers would be wrong. HMODULE from LoadLibrary and GetModuleHandle cannot share an inferred ownership claim. AlsoUsableFor requires compiler-resolved canonical-compatible aliases; matching width alone does not qualify every strict handle conversion. |
 | `enums.json` | 290 records: 266 named groups, 24 existing-enum use extensions; 1,929 explicit member records, 771 use records, 71 auto-population rules | Substantial ordinary owner authoring remains with existing enum/association vocabulary. Native member provenance, complete names, owner/include closure and legacy type-substitution versus native storage must be checked per group. These are not 290 unsupported annotations. Explicit legacy aliases such as THREAD_CREATE_RUN_IMMEDIATELY must not be invented as SDK constants. |
 | `functionPointerFixups.json` | Four alias pairs; two request pointer-level reduction | Current task generates four remaps/exclusions plus the two reductions. PTHREAD_START_ROUTINE/LPTHREAD_START_ROUTINE and the other exact pairs require whole alias/partition/public-name proof before retirement; generic callback SAL recovery alone is not that proof. No new callback annotation is needed. |
-| `emitter.settings.rsp` | 1,330 rows: 11 type imports, 12 enum additions, 49 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
+| `emitter.settings.rsp` | 1,305 rows: 11 type imports, 12 enum additions, 24 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
 | `scraper.settings.rsp` | 542 remaps, 52 type overrides, 114 exclusions, nine auto-remap exclusions, plus two configuration options | Mixed native relationships and explicit compatibility policy. Native tag discovery is per translation unit; a partial-partition match is insufficient to delete global cross-partition routing. ABI namespace flattening, DWORD_PTR/UIntPtr projection and explicit exclusions are different from a missing native typedef. Its last explicit module override moved to the real avrfsdk owner above. |
 | `ConstantsScraper.settings.rsp` | 614 rows: 15 attributes, 445 type overrides, 154 exclusions | Native constant-value/width authoring remains alongside deliberate constant-surface exclusions. HRESULT/NTSTATUS native type hints and address-family ushort overrides are concrete examples, not evidence that every row requires new syntax. |
 | Namespace and external type identity | 2,259 namespace assignments; the 11 emitter type imports above | Projector/assembly ownership, including external WinRT contract identities. Do not invent C++ namespaces or native declarations to encode them. |

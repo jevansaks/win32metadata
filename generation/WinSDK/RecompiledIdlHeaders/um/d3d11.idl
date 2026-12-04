@@ -1,3 +1,10 @@
+cpp_quote("#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)")
+cpp_quote("enum [[clang::flag_enum]] D3D11_BIND_FLAG;")
+cpp_quote("enum [[clang::flag_enum]] D3D11_CPU_ACCESS_FLAG;")
+cpp_quote("enum [[clang::flag_enum]] D3D11_RESOURCE_MISC_FLAG;")
+cpp_quote("enum [[clang::flag_enum]] D3D11_CLEAR_FLAG;")
+cpp_quote("#endif")
+
 cpp_quote("#include <win32metadata_annotations.h>")
 cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
 cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11Asynchronous;")

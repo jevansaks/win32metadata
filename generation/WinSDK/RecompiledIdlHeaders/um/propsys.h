@@ -273,6 +273,13 @@ extern "C"{
 /* interface __MIDL_itf_propsys_0000_0000 */
 /* [local] */ 
 
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] GETPROPERTYSTOREFLAGS;
+enum [[clang::flag_enum]] PKA_FLAGS;
+enum [[clang::flag_enum]] PROPDESC_VIEW_FLAGS;
+enum [[clang::flag_enum]] PROPDESC_FORMAT_FLAGS;
+enum [[clang::flag_enum]] PROPDESC_SEARCHINFO_FLAGS;
+#endif
 #include <win32metadata_annotations.h>
 #if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
 struct _Win32_SupportedOS_WindowsVista_ ICreateObject;

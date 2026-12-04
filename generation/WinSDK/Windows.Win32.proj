@@ -290,6 +290,8 @@
     <SdkHeaderPatch Include="patches\pre-midl\srchprth.idl.patch"/>
     <SdkHeaderPatch Include="patches\pre-midl\urlacc.idl.patch"/>
     <SdkHeaderPatch Include="patches\pre-midl\urlaccsdk.idl.patch"/>
+    <SdkHeaderPatch Include="patches\pre-midl\WTypes.Idl.patch"/>
+    <SdkHeaderPatch Include="patches\pre-midl\WTypesbase.Idl.patch"/>
     <ScraperRsp Include="scraper.settings.rsp"/>
     <ScraperRsp Include="libMappings.rsp"/>
     <ScraperRsp Include="libMappingsManual.rsp"/>

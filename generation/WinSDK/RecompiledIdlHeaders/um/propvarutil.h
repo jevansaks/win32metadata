@@ -41,7 +41,11 @@ typedef _Return_type_success_(return >= 0) LONG NTSTATUS;
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
-enum tagPSTIME_FLAGS
+enum
+#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
+[[clang::flag_enum]]
+#endif
+tagPSTIME_FLAGS
 {
     PSTF_UTC   = 0x00000000,
     PSTF_LOCAL = 0x00000001,

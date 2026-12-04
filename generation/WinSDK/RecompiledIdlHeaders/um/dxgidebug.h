@@ -80,6 +80,9 @@ extern "C"{
 /* interface __MIDL_itf_dxgidebug_0000_0000 */
 /* [local] */ 
 
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] DXGI_DEBUG_RLO_FLAGS;
+#endif
 #include <win32metadata_annotations.h>
 #if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
 struct _Win32_SupportedOS_Windows8_ IDXGIDebug;

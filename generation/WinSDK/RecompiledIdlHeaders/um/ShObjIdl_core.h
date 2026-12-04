@@ -1944,6 +1944,16 @@ extern "C"{
 /* interface __MIDL_itf_shobjidl_core_0000_0000 */
 /* [local] */ 
 
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] SYNC_TRANSFER_STATUS;
+enum [[clang::flag_enum]] PLACEHOLDER_STATES;
+enum [[clang::flag_enum]] _EXPCMDSTATE;
+enum [[clang::flag_enum]] _EXPCMDFLAGS;
+enum [[clang::flag_enum]] _FILEOPENDIALOGOPTIONS;
+enum [[clang::flag_enum]] _PROPERTYUI_FLAGS;
+enum [[clang::flag_enum]] _PROPERTYUI_FORMAT_FLAGS;
+enum [[clang::flag_enum]] _PROPERTYUI_NAME_FLAGS;
+#endif
 #include <win32metadata_annotations.h>
 #if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
 struct _Win32_SupportedOS_WindowsVista_ IInitializeNetworkFolder;

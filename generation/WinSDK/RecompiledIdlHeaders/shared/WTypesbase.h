@@ -55,6 +55,9 @@ extern "C"{
 /* interface __MIDL_itf_wtypesbase_0000_0000 */
 /* [local] */ 
 
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] tagCLSCTX;
+#endif
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows

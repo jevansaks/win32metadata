@@ -348,6 +348,12 @@ extern "C"{
 /* interface __MIDL_itf_d3d11_0000_0000 */
 /* [local] */ 
 
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] D3D11_BIND_FLAG;
+enum [[clang::flag_enum]] D3D11_CPU_ACCESS_FLAG;
+enum [[clang::flag_enum]] D3D11_RESOURCE_MISC_FLAG;
+enum [[clang::flag_enum]] D3D11_CLEAR_FLAG;
+#endif
 #include <win32metadata_annotations.h>
 #if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
 struct _Win32_SupportedOS_Windows7_ ID3D11Asynchronous;

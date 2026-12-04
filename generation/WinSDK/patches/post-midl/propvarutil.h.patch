@@ -1,9 +1,22 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/propvarutil.h b/generation/WinSDK/RecompiledIdlHeaders/um/propvarutil.h
-index 48e52747..9bacfb6c 100644
+index 48e52747..77d0f835 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/propvarutil.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/propvarutil.h
-@@ -55,40 +55,59 @@ typedef int PSTIME_FLAGS;
+@@ -41,7 +41,11 @@ typedef _Return_type_success_(return >= 0) LONG NTSTATUS;
+ #pragma region Desktop Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
+ 
+-enum tagPSTIME_FLAGS
++enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++tagPSTIME_FLAGS
+ {
+     PSTF_UTC   = 0x00000000,
+     PSTF_LOCAL = 0x00000001,
+@@ -55,40 +59,59 @@ typedef int PSTIME_FLAGS;
  //====================
  
  // Initialize a propvariant
@@ -63,7 +76,7 @@ index 48e52747..9bacfb6c 100644
  PSSTDAPI InitPropVariantFromStringAsVector(_In_opt_ PCWSTR psz, _Out_ PROPVARIANT *ppropvar);
  #ifdef __cplusplus
  HRESULT  InitPropVariantFromBoolean(_In_ BOOL fVal, _Out_ PROPVARIANT *ppropvar);
-@@ -106,96 +125,150 @@ BOOL     IsPropVariantString(_In_ REFPROPVARIANT propvar);
+@@ -106,96 +129,150 @@ BOOL     IsPropVariantString(_In_ REFPROPVARIANT propvar);
  #endif
  
  // Extract data from a propvariant
@@ -214,7 +227,7 @@ index 48e52747..9bacfb6c 100644
  PSSTDAPI_(void) ClearPropVariantArray(_Inout_updates_(cVars) PROPVARIANT *rgPropVar, _In_ UINT cVars);
  
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
-@@ -215,7 +288,11 @@ typedef enum
+@@ -215,7 +292,11 @@ typedef enum
      PVCU_YEAR    = 6
  } PROPVAR_COMPARE_UNIT;
  
@@ -227,7 +240,7 @@ index 48e52747..9bacfb6c 100644
  {
      PVCF_DEFAULT                 = 0x00000000,   // When comparing strings, use StrCmpLogical
      PVCF_TREATEMPTYASGREATERTHAN = 0x00000001,   // Empty/null values are greater-than non-empty values
-@@ -228,12 +305,17 @@ enum tagPROPVAR_COMPARE_FLAGS
+@@ -228,12 +309,17 @@ enum tagPROPVAR_COMPARE_FLAGS
  typedef int PROPVAR_COMPARE_FLAGS;
  
  // Comparisons
@@ -246,7 +259,7 @@ index 48e52747..9bacfb6c 100644
  {
      PVCHF_DEFAULT           = 0x00000000,
      PVCHF_NOVALUEPROP       = 0x00000001,       // Maps to VARIANT_NOVALUEPROP for VariantChangeType
-@@ -245,10 +327,13 @@ enum tagPROPVAR_CHANGE_FLAGS
+@@ -245,10 +331,13 @@ enum tagPROPVAR_CHANGE_FLAGS
  typedef int PROPVAR_CHANGE_FLAGS;
  
  // Coersions
@@ -260,7 +273,7 @@ index 48e52747..9bacfb6c 100644
  PSSTDAPI VariantToPropVariant(_In_ const VARIANT* pVar, _Out_ PROPVARIANT* pPropVar);
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP) */
  #pragma endregion
-@@ -256,11 +341,13 @@ PSSTDAPI VariantToPropVariant(_In_ const VARIANT* pVar, _Out_ PROPVARIANT* pProp
+@@ -256,11 +345,13 @@ PSSTDAPI VariantToPropVariant(_In_ const VARIANT* pVar, _Out_ PROPVARIANT* pProp
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
  
  // Stg functions
@@ -274,7 +287,7 @@ index 48e52747..9bacfb6c 100644
  PSSTDAPI StgDeserializePropVariant(
              _In_ const SERIALIZEDPROPERTYVALUE* pprop,
              _In_ ULONG cbMax,
-@@ -283,29 +370,45 @@ BOOL IsVarTypeInteger(_In_ VARTYPE vt);
+@@ -283,29 +374,45 @@ BOOL IsVarTypeInteger(_In_ VARTYPE vt);
  #endif
  
  // Initialize a VARIANT
@@ -320,7 +333,7 @@ index 48e52747..9bacfb6c 100644
  PSSTDAPI InitVariantFromStringArray(_In_reads_(cElems) PCWSTR *prgsz, _In_ ULONG cElems, _Out_ VARIANT *pvar);
  #ifdef __cplusplus
  HRESULT  InitVariantFromBoolean(_In_ BOOL fVal, _Out_ VARIANT *pvar);
-@@ -324,82 +427,134 @@ HRESULT  InitVariantFromUnknown(_In_opt_ IUnknown *unknown, _Out_ VARIANT* varia
+@@ -324,82 +431,134 @@ HRESULT  InitVariantFromUnknown(_In_opt_ IUnknown *unknown, _Out_ VARIANT* varia
  #endif
  
  // Extract data from a VARIANT
@@ -455,7 +468,7 @@ index 48e52747..9bacfb6c 100644
  PSSTDAPI_(int) VariantCompare(_In_ REFVARIANT var1, _In_ REFVARIANT var2);
  
  //===========================
-@@ -414,7 +569,11 @@ PSSTDAPI_(int) VariantCompare(_In_ REFVARIANT var1, _In_ REFVARIANT var2);
+@@ -414,7 +573,11 @@ PSSTDAPI_(int) VariantCompare(_In_ REFVARIANT var1, _In_ REFVARIANT var2);
  // propvar.caul.pElems[0] = current progress
  // propvar.caul.pElems[1] = total progress
  // propvar.caul.pElems[2] = DRAWPROGRESSFLAGS (see below);
