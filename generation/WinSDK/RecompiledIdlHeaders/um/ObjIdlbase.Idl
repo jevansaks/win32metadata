@@ -1,5 +1,12 @@
 cpp_quote("#include <win32metadata_annotations.h>")
 cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPipeByte;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPipeDouble;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPipeLong;")
+cpp_quote("#endif")
+
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
 cpp_quote("struct _Win32_SupportedOS_Windows8_ IAgileObject;")
 cpp_quote("struct _Win32_SupportedOS_Windows81_ IAgileReference;")
 cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallFactory;")

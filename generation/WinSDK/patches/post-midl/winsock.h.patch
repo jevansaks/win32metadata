@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsock.h b/generation/WinSDK/RecompiledIdlHeaders/um/winsock.h
+index f580e7af..361db6bb 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/winsock.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/winsock.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsock.h b/generation/Wi
  #include <winapifamily.h>
  
  
-@@ -736,15 +737,18 @@ struct  linger {
+@@ -71,6 +72,7 @@ typedef struct fd_set {
+ extern "C" {
+ #endif
+ 
++_Win32_SupportedOS_Windows81_
+ extern int PASCAL FAR __WSAFDIsSet(SOCKET, fd_set FAR *);
+ 
+ #ifdef __cplusplus
+@@ -736,15 +738,18 @@ struct  linger {
  extern "C" {
  #endif
  
@@ -26,7 +35,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsock.h b/generation/Wi
  
  int PASCAL FAR closesocket ( IN SOCKET s);
  
-@@ -752,21 +756,25 @@ int PASCAL FAR connect (
+@@ -752,21 +757,25 @@ int PASCAL FAR connect (
                          _In_ SOCKET s,
                          _In_reads_bytes_(namelen) const struct sockaddr FAR *name,
                          _In_ int namelen);
@@ -52,7 +61,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsock.h b/generation/Wi
  
  int PASCAL FAR getsockopt (
                             _In_ SOCKET s,
-@@ -774,28 +782,36 @@ int PASCAL FAR getsockopt (
+@@ -774,28 +783,36 @@ int PASCAL FAR getsockopt (
                             _In_ int optname,
                             _Out_writes_bytes_(*optlen) char FAR * optval,
                             _Inout_ int FAR *optlen);
@@ -89,7 +98,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsock.h b/generation/Wi
  
  int PASCAL FAR recvfrom (
                           _In_ SOCKET s,
-@@ -818,6 +834,7 @@ int PASCAL FAR send (
+@@ -818,6 +835,7 @@ int PASCAL FAR send (
                       _In_ int len,
                       _In_ int flags);
  
@@ -97,7 +106,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsock.h b/generation/Wi
  int PASCAL FAR sendto (
                         _In_ SOCKET s,
                         _In_reads_bytes_(len) const char FAR * buf,
-@@ -825,6 +842,7 @@ int PASCAL FAR sendto (
+@@ -825,6 +843,7 @@ int PASCAL FAR sendto (
                         _In_ int flags,
                         _In_reads_bytes_opt_(tolen) const struct sockaddr FAR *to,
                         _In_ int tolen);
@@ -105,7 +114,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsock.h b/generation/Wi
  
  int PASCAL FAR setsockopt (
                             _In_ SOCKET s,
-@@ -832,11 +850,13 @@ int PASCAL FAR setsockopt (
+@@ -832,11 +851,13 @@ int PASCAL FAR setsockopt (
                             _In_ int optname,
                             _In_reads_bytes_opt_(optlen) const char FAR * optval,
                             _In_ int optlen);
@@ -119,7 +128,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsock.h b/generation/Wi
  SOCKET PASCAL FAR socket (
                            _In_ int af,
                            _In_ int type,
-@@ -844,36 +864,46 @@ SOCKET PASCAL FAR socket (
+@@ -844,36 +865,46 @@ SOCKET PASCAL FAR socket (
  
  /* Database function prototypes */
  
@@ -166,7 +175,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsock.h b/generation/Wi
  
  void PASCAL FAR WSASetLastError(_In_ int iError);
  
-@@ -887,6 +917,7 @@ FARPROC PASCAL FAR WSASetBlockingHook(_In_ FARPROC lpBlockFunc);
+@@ -887,6 +918,7 @@ FARPROC PASCAL FAR WSASetBlockingHook(_In_ FARPROC lpBlockFunc);
  
  int PASCAL FAR WSACancelBlockingCall(void);
  
@@ -174,7 +183,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsock.h b/generation/Wi
  HANDLE PASCAL FAR WSAAsyncGetServByName(
                                          _In_ HWND hWnd,
                                          _In_ u_int wMsg,
-@@ -895,6 +926,7 @@ HANDLE PASCAL FAR WSAAsyncGetServByName(
+@@ -895,6 +927,7 @@ HANDLE PASCAL FAR WSAAsyncGetServByName(
                                          _Out_writes_bytes_(buflen) char FAR * buf,
                                          _In_ int buflen);
  
@@ -182,7 +191,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsock.h b/generation/Wi
  HANDLE PASCAL FAR WSAAsyncGetServByPort(
                                          _In_ HWND hWnd,
                                          _In_ u_int wMsg,
-@@ -903,6 +935,7 @@ HANDLE PASCAL FAR WSAAsyncGetServByPort(
+@@ -903,6 +936,7 @@ HANDLE PASCAL FAR WSAAsyncGetServByPort(
                                          _Out_writes_bytes_(buflen) char FAR * buf,
                                          _In_ int buflen);
  
@@ -190,7 +199,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsock.h b/generation/Wi
  HANDLE PASCAL FAR WSAAsyncGetProtoByName(
                                           _In_ HWND hWnd,
                                           _In_ u_int wMsg,
-@@ -910,12 +943,14 @@ HANDLE PASCAL FAR WSAAsyncGetProtoByName(
+@@ -910,12 +944,14 @@ HANDLE PASCAL FAR WSAAsyncGetProtoByName(
                                           _Out_writes_bytes_(buflen) char FAR * buf,
                                           _In_ int buflen);
  
@@ -205,7 +214,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsock.h b/generation/Wi
  
  HANDLE PASCAL FAR WSAAsyncGetHostByName(
                                          _In_ HWND hWnd,
-@@ -924,6 +959,7 @@ HANDLE PASCAL FAR WSAAsyncGetHostByName(
+@@ -924,6 +960,7 @@ HANDLE PASCAL FAR WSAAsyncGetHostByName(
                                          _Out_writes_bytes_(buflen) char FAR * buf,
                                          _In_ int buflen);
  
@@ -213,7 +222,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsock.h b/generation/Wi
  HANDLE PASCAL FAR WSAAsyncGetHostByAddr(
                                          _In_ HWND hWnd,
                                          _In_ u_int wMsg,
-@@ -932,9 +968,11 @@ HANDLE PASCAL FAR WSAAsyncGetHostByAddr(
+@@ -932,9 +969,11 @@ HANDLE PASCAL FAR WSAAsyncGetHostByAddr(
                                          _In_ int type,
                                          _Out_writes_bytes_(buflen) char FAR * buf,
                                          _In_ int buflen);

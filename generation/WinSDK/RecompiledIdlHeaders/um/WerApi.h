@@ -978,6 +978,7 @@ typedef struct _WER_REPORT_METADATA_V3
     ULONGLONG LegacyBucketId;
 } WER_REPORT_METADATA_V3, *PWER_REPORT_METADATA_V3;
 
+_Win32_SupportedOS_15063_
 __control_entrypoint(DllExport)
 HRESULT
 WerStoreOpen(
@@ -985,12 +986,14 @@ WerStoreOpen(
     _Out_ PHREPORTSTORE phReportStore
     );
 
+_Win32_SupportedOS_15063_
 __control_entrypoint(DllExport)
 VOID
 WerStoreClose(
     _In_opt_ _Post_invalid_ HREPORTSTORE hReportStore
     );
 
+_Win32_SupportedOS_15063_
 __control_entrypoint(DllExport)
 HRESULT
 WerStoreGetFirstReportKey(

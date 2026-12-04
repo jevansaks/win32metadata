@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h
+index bd1d0751..f3bef495 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
  /*++
  
  Copyright (C) 1992-1999 Microsoft Corporation
-@@ -260,6 +261,7 @@
+@@ -260,6 +261,7 @@ typedef struct {
  
  #define SNMPAPI_NOERROR                         TRUE
  #define SNMPAPI_ERROR                           FALSE
@@ -15,7 +16,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
  
  ///////////////////////////////////////////////////////////////////////////////
  //                                                                           //
-@@ -274,48 +276,54 @@
+@@ -274,48 +276,54 @@ SnmpExtensionInit(
      HANDLE *              phSubagentTrapEvent,
      AsnObjectIdentifier * pFirstSupportedRegion
      );
@@ -74,7 +75,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
  
  VOID
  SNMP_FUNC_TYPE
-@@ -368,6 +376,7 @@
+@@ -368,6 +376,7 @@ typedef BOOL (SNMP_FUNC_TYPE * PFNSNMPEXTENSIONTRAP)(
  
  typedef VOID (SNMP_FUNC_TYPE * PFNSNMPEXTENSIONCLOSE)(
      );
@@ -82,7 +83,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
  
  ///////////////////////////////////////////////////////////////////////////////
  //                                                                           //
-@@ -381,6 +390,8 @@
+@@ -381,6 +390,8 @@ SnmpUtilOidCpy(
      AsnObjectIdentifier * pOidDst,
      AsnObjectIdentifier * pOidSrc
      );
@@ -91,7 +92,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
  
  SNMPAPI
  SNMP_FUNC_TYPE
-@@ -388,6 +399,7 @@
+@@ -388,6 +399,7 @@ SnmpUtilOidAppend(
      AsnObjectIdentifier * pOidDst,
      AsnObjectIdentifier * pOidSrc
      );
@@ -99,7 +100,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
  
  SNMPAPI
  SNMP_FUNC_TYPE
-@@ -396,6 +408,7 @@
+@@ -396,6 +408,7 @@ SnmpUtilOidNCmp(
      AsnObjectIdentifier * pOid2,
      UINT                  nSubIds
      );
@@ -107,7 +108,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
  
  SNMPAPI
  SNMP_FUNC_TYPE
-@@ -403,12 +416,14 @@
+@@ -403,12 +416,14 @@ SnmpUtilOidCmp(
      AsnObjectIdentifier * pOid1,
      AsnObjectIdentifier * pOid2
      );
@@ -122,7 +123,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
  
  SNMPAPI
  SNMP_FUNC_TYPE
-@@ -416,6 +431,7 @@
+@@ -416,6 +431,7 @@ SnmpUtilOctetsCmp(
      AsnOctetString * pOctets1,
      AsnOctetString * pOctets2
      );
@@ -130,7 +131,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
  
  SNMPAPI
  SNMP_FUNC_TYPE
-@@ -424,6 +440,7 @@
+@@ -424,6 +440,7 @@ SnmpUtilOctetsNCmp(
      AsnOctetString * pOctets2,
      UINT             nChars
      );
@@ -138,7 +139,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
  
  SNMPAPI
  SNMP_FUNC_TYPE
-@@ -431,12 +448,14 @@
+@@ -431,12 +448,14 @@ SnmpUtilOctetsCpy(
      AsnOctetString * pOctetsDst,
      AsnOctetString * pOctetsSrc
      );
@@ -153,7 +154,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
  
  SNMPAPI
  SNMP_FUNC_TYPE
-@@ -444,12 +463,14 @@
+@@ -444,12 +463,14 @@ SnmpUtilAsnAnyCpy(
      AsnAny * pAnyDst,
      AsnAny * pAnySrc
      );
@@ -168,7 +169,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
  
  SNMPAPI
  SNMP_FUNC_TYPE
-@@ -457,12 +478,14 @@
+@@ -457,12 +478,14 @@ SnmpUtilVarBindCpy(
      SnmpVarBind * pVbDst,
      SnmpVarBind * pVbSrc
      );
@@ -183,7 +184,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
  
  SNMPAPI
  SNMP_FUNC_TYPE
-@@ -470,24 +493,28 @@
+@@ -470,24 +493,28 @@ SnmpUtilVarBindListCpy(
      SnmpVarBindList * pVblDst,
      SnmpVarBindList * pVblSrc
      );
@@ -212,7 +213,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
  
  LPVOID
  SNMP_FUNC_TYPE
-@@ -495,12 +522,14 @@
+@@ -495,12 +522,14 @@ SnmpUtilMemReAlloc(
      LPVOID pMem,
      UINT   nBytes
      );
@@ -227,7 +228,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
  
  LPSTR
  SNMP_FUNC_TYPE
-@@ -508,34 +537,38 @@
+@@ -508,34 +537,39 @@ SnmpUtilIdsToA(
      IN UINT *Ids,
      IN UINT IdLength
      );
@@ -260,6 +261,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
 +    _Win32_AssociatedEnum_(SNMP_LOG) INT nLogLevel
      );
  
++_Win32_SupportedOS_Windows2000_
  VOID
  SNMP_FUNC_TYPE
  SnmpSvcSetLogType(
@@ -268,7 +270,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
      );
  
  ///////////////////////////////////////////////////////////////////////////////
-@@ -555,6 +588,7 @@
+@@ -555,6 +589,7 @@ SnmpSvcSetLogType(
  #define SNMP_OUTPUT_TO_LOGFILE          0x2
  #define SNMP_OUTPUT_TO_EVENTLOG         0x4  // no longer supported
  #define SNMP_OUTPUT_TO_DEBUGGER         0x8
@@ -276,7 +278,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
  
  ///////////////////////////////////////////////////////////////////////////////
  //                                                                           //
-@@ -565,7 +599,7 @@
+@@ -565,7 +600,7 @@ SnmpSvcSetLogType(
  VOID
  SNMP_FUNC_TYPE
  SnmpUtilDbgPrint(
@@ -285,7 +287,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Snmp.h b/generation/WinSD
      _In_ _Printf_format_string_ LPSTR szFormat,
      IN ...
      );
-@@ -676,3 +710,20 @@
+@@ -676,3 +711,20 @@ SnmpUtilDbgPrint(
  #pragma endregion
  
  #endif // _INC_SNMP

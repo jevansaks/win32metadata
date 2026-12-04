@@ -522,6 +522,12 @@ extern "C"{
 
 #include <win32metadata_annotations.h>
 #if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IPipeByte;
+struct _Win32_SupportedOS_Windows2000_ IPipeDouble;
+struct _Win32_SupportedOS_Windows2000_ IPipeLong;
+#endif
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
 struct _Win32_SupportedOS_Windows8_ IAgileObject;
 struct _Win32_SupportedOS_Windows81_ IAgileReference;
 struct _Win32_SupportedOS_Windows2000_ ICallFactory;

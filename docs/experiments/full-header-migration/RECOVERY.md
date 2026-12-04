@@ -121,8 +121,75 @@ The rejected `IWordBreaker` trial is explicitly restored, including its
 original source and ingestion patch. HtmlHelp excludes the same-name
 `infotech.h` declaration; matching a method set does not establish that it
 owns the emitted Search interface. Its actual `indexsrv.h` provenance must
-be qualified separately. Inherited-vtable and alternate method-macro cases
-also remain unfinished authoring, not demonstrated reader failures.
+be qualified separately. The following continuation qualifies eighteen of the
+inherited-vtable/alternate-macro cases; an unmatched macro form alone is not
+a demonstrated reader failure.
+
+## Further complete native owners and composite roots
+
+The next coherent checkpoint transfers 105 more facts using existing
+vocabulary: eighteen inherited native-interface versions, 26 native-export
+versions, sixty included-IDL/native-pipe-interface versions and one native
+flag request. These are native transfers, not redundancy or ineffective-row
+cleanup. The continuation above the emitted `24b7` checkpoint therefore has
+572 native transfers, 74 already-native redundancies and 1,534 ineffective
+macro/helper retirements.
+
+The eighteen complete interface owners span eight existing shipped headers.
+Their actual base identities and ordered own/inherited vtables match the
+qualified `b475` image. `IAVIStream` uses its real `_WIN32` `SetInfo` branch,
+not the inactive sixteen-bit reserved slots. The 26 exports span nine
+headers and include valid `__cdecl`, `SEC_ENTRY`, `PDH_FUNCTION`,
+`SNMP_FUNC_TYPE`, `PASCAL` and bare return prefixes. Their earlier omission
+was unfinished authoring, not unsupported syntax. Actual production
+consumers preserve every exact version, imported library and last-error
+capture flag: eighteen distinct interface bindings and 56 export bindings.
+
+The sixty composite facts have complete native source owners: thirty OPC
+interfaces in three included IDLs, 27 Search interfaces in ten included
+IDLs and three `NEW_PIPE_INTERFACE` expansions in `ObjIdlbase.Idl`.
+Four real roots (`msopc`, `SearchApi`, `ObjIdlbase`, `ObjIdl`) are regenerated
+with their converted import and include closure. All fourteen complete
+pre-MIDL patches replay against SDK 10.0.28000.2705. Reverse include-root
+inspection finds no additional generated consumer requiring propagation.
+Actual common/x86/x64/ARM64 consumers retain all sixty versions in 114
+distinct bindings.
+
+Every original byte and BOM is conserved in the fourteen authored IDLs.
+Three complete root headers conserve every previous byte after removing
+only the selected metadata preambles. Search regeneration additionally
+has 197 explicitly reviewed native transport-line changes: 33 implicit
+C-vtable `This` input annotations, 150 `_Out_retval_` to `_Out_` spellings
+whose authoritative `[retval]` comments are unchanged, and fourteen
+stock-SAL optionality spellings backed by existing native `[unique]`.
+The existing reader consumes those MIDL retval comments; this is not
+permission to drop RetVal. These line counts include inherited/C-vtable
+copies and are not counts of newly changed APIs. Actual-image accounting
+must establish the resulting metadata delta.
+
+`DRAWPROGRESSFLAGS` now carries the same guarded standard
+`[[clang::flag_enum]]` pattern as the previous native flags. Its common
+Variant binding has exactly one Flags fact, no ScopedEnum, the unchanged
+six native members and the actual `b475` Int32 representation. All seventeen
+current direct-header ingestion patches replay exactly. Raw git-blob
+audits cover all 35 changed native source/header files, accounting
+separately for the exact flag guard and reviewed Search transport sites.
+
+The inventory also records 127 specific generated-header provenance holds:
+34 Azroles, seven CertAdm and 86 CertEnroll selectors. Their actual GUIDs
+and versions match the generated headers, but the corresponding original
+IDLs are not available under their expected tracked/selected-SDK
+`um`/`shared`/`winrt` basenames. Direct consumption does not make those
+generated files the durable authoring source. Finding the actual OS IDL
+or deliberately approving a generated-header exception remains a policy
+decision, not a missing availability-reader feature.
+
+Four additional VDS private-interface trials remain sidecars. Their
+GUID-matched `vdshwprv` definitions are not consumed by the actual
+VirtualDiskService partition, which explicitly excludes that root.
+All trial fragment/header/recipe edits are restored; no transfer or
+ineffective-row credit is taken. Actual metadata presence is not by itself
+proof that a same-name native declaration is its production owner.
 
 ## Native virtual-disk flag enums
 
@@ -177,7 +244,8 @@ scope fact on every architecture. The two Variant enums use their common
 binding; the other five have separate x86/x64/ARM64 bindings. All seven
 storage representations match the pinned actual `b475` image: six Int32,
 one UInt32. This makes 29 flag transfers in this continuation and leaves
-50 emitter flag requests; final ordinary-image comparison remains pending.
+50 emitter flag requests before the progress-flag transfer above; final
+ordinary-image comparison remains pending.
 
 ## Historical SAL conservation audits
 
@@ -261,7 +329,7 @@ generic rows preserves all effective native versions and imported libraries
 in the actual Audio, Multimedia and Rpc consumers (200 binding occurrences).
 These are already-native redundancies, not newly authored facts.
 
-The current three RSP residues are **6 LastError / 1,486 availability /
+The current three RSP residues are **6 LastError / 1,382 availability /
 175 manual libraries**. This cleanup is separate from the 171 composite-IDL
 transfers and 16 already-native enum-scope redundancies below.
 
@@ -275,13 +343,13 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 | `autoTypes.json` | 436 records; 424 `NativeTypedef`, 147 `CloseApi`, 223 invalid-value lists, 10 `AlsoUsableFor` properties | Mixed explicit nominal-projection/namespace choices and contextual lifetime semantics. Native storage/alias discovery already exists in `NativeTypedefs`; copying type-wide cleanup to borrowed and owned producers would be wrong. HMODULE from LoadLibrary and GetModuleHandle cannot share an inferred ownership claim. AlsoUsableFor requires compiler-resolved canonical-compatible aliases; matching width alone does not qualify every strict handle conversion. |
 | `enums.json` | 290 records: 266 named groups, 24 existing-enum use extensions; 1,929 explicit member records, 771 use records, 71 auto-population rules | Substantial ordinary owner authoring remains with existing enum/association vocabulary. Native member provenance, complete names, owner/include closure and legacy type-substitution versus native storage must be checked per group. These are not 290 unsupported annotations. Explicit legacy aliases such as THREAD_CREATE_RUN_IMMEDIATELY must not be invented as SDK constants. |
 | `functionPointerFixups.json` | Four alias pairs; two request pointer-level reduction | Current task generates four remaps/exclusions plus the two reductions. PTHREAD_START_ROUTINE/LPTHREAD_START_ROUTINE and the other exact pairs require whole alias/partition/public-name proof before retirement; generic callback SAL recovery alone is not that proof. No new callback annotation is needed. |
-| `emitter.settings.rsp` | 1,331 rows: 11 type imports, 12 enum additions, 50 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
+| `emitter.settings.rsp` | 1,330 rows: 11 type imports, 12 enum additions, 49 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
 | `scraper.settings.rsp` | 542 remaps, 52 type overrides, 114 exclusions, nine auto-remap exclusions, plus two configuration options | Mixed native relationships and explicit compatibility policy. Native tag discovery is per translation unit; a partial-partition match is insufficient to delete global cross-partition routing. ABI namespace flattening, DWORD_PTR/UIntPtr projection and explicit exclusions are different from a missing native typedef. Its last explicit module override moved to the real avrfsdk owner above. |
 | `ConstantsScraper.settings.rsp` | 614 rows: 15 attributes, 445 type overrides, 154 exclusions | Native constant-value/width authoring remains alongside deliberate constant-surface exclusions. HRESULT/NTSTATUS native type hints and address-family ushort overrides are concrete examples, not evidence that every row requires new syntax. |
 | Namespace and external type identity | 2,259 namespace assignments; the 11 emitter type imports above | Projector/assembly ownership, including external WinRT contract identities. Do not invent C++ namespaces or native declarations to encode them. |
 | Generated library scan and documentation | 26,376 scanned module rows; 90,502 documentation mappings | Scanner output remains the default, not a header migration target. Documentation routing is outside functional WinMD equivalence. |
 
-Within the 1,486 availability rows, the 18 demonstrated exported-name/C++
+Within the 1,382 availability rows, the 18 demonstrated exported-name/C++
 overload cases, partial IRangeException/IResourceManager identities, missing
 authoritative IDL for always-generated headers and four conditional MSXML6
 namespace cases remain concrete, separate boundaries. The 175 manual-module

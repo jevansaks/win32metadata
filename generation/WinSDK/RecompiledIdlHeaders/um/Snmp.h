@@ -565,6 +565,7 @@ SnmpSvcSetLogLevel(
     _Win32_AssociatedEnum_(SNMP_LOG) INT nLogLevel
     );
 
+_Win32_SupportedOS_Windows2000_
 VOID
 SNMP_FUNC_TYPE
 SnmpSvcSetLogType(

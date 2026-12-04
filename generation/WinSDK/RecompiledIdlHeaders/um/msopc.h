@@ -315,6 +315,11 @@ struct _Win32_SupportedOS_Windows7_ IOpcFactory;
 //--------------------------------------------------------------------------
 #include <winapifamily.h>
 #if (NTDDI_VERSION >= NTDDI_WIN7)
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IOpcPartUri;
+struct _Win32_SupportedOS_Windows7_ IOpcUri;
+#endif
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -1245,6 +1250,16 @@ enum __MIDL___MIDL_itf_msopc_0000_0002_0003
 #pragma endregion
 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IOpcPackage;
+struct _Win32_SupportedOS_Windows7_ IOpcPart;
+struct _Win32_SupportedOS_Windows7_ IOpcPartEnumerator;
+struct _Win32_SupportedOS_Windows7_ IOpcPartSet;
+struct _Win32_SupportedOS_Windows7_ IOpcRelationship;
+struct _Win32_SupportedOS_Windows7_ IOpcRelationshipEnumerator;
+struct _Win32_SupportedOS_Windows7_ IOpcRelationshipSet;
+#endif
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -1286,6 +1301,30 @@ DEFINE_ENUM_FLAG_OPERATORS(OPC_WRITE_FLAGS);
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP) */
 #pragma endregion
 #endif // (NTDDI >= NTDDI_WIN7)
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IOpcCertificateEnumerator;
+struct _Win32_SupportedOS_Windows7_ IOpcCertificateSet;
+struct _Win32_SupportedOS_Windows7_ IOpcDigitalSignature;
+struct _Win32_SupportedOS_Windows7_ IOpcDigitalSignatureEnumerator;
+struct _Win32_SupportedOS_Windows7_ IOpcDigitalSignatureManager;
+struct _Win32_SupportedOS_Windows7_ IOpcRelationshipSelector;
+struct _Win32_SupportedOS_Windows7_ IOpcRelationshipSelectorEnumerator;
+struct _Win32_SupportedOS_Windows7_ IOpcRelationshipSelectorSet;
+struct _Win32_SupportedOS_Windows7_ IOpcSignatureCustomObject;
+struct _Win32_SupportedOS_Windows7_ IOpcSignatureCustomObjectEnumerator;
+struct _Win32_SupportedOS_Windows7_ IOpcSignatureCustomObjectSet;
+struct _Win32_SupportedOS_Windows7_ IOpcSignaturePartReference;
+struct _Win32_SupportedOS_Windows7_ IOpcSignaturePartReferenceEnumerator;
+struct _Win32_SupportedOS_Windows7_ IOpcSignaturePartReferenceSet;
+struct _Win32_SupportedOS_Windows7_ IOpcSignatureReference;
+struct _Win32_SupportedOS_Windows7_ IOpcSignatureReferenceEnumerator;
+struct _Win32_SupportedOS_Windows7_ IOpcSignatureReferenceSet;
+struct _Win32_SupportedOS_Windows7_ IOpcSignatureRelationshipReference;
+struct _Win32_SupportedOS_Windows7_ IOpcSignatureRelationshipReferenceEnumerator;
+struct _Win32_SupportedOS_Windows7_ IOpcSignatureRelationshipReferenceSet;
+struct _Win32_SupportedOS_Windows7_ IOpcSigningOptions;
+#endif
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows

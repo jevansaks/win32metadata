@@ -72,6 +72,7 @@ typedef struct fd_set {
 extern "C" {
 #endif
 
+_Win32_SupportedOS_Windows81_
 extern int PASCAL FAR __WSAFDIsSet(SOCKET, fd_set FAR *);
 
 #ifdef __cplusplus

@@ -1,3 +1,10 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ISearchItemsChangedSink;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ISearchPersistentItemsChangedSink;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ISearchViewChangedSink;")
+cpp_quote("#endif")
+
 //+----------------------------------------------------------------------------
 //
 //    Copyright (c) 2005 Microsoft Corporation.

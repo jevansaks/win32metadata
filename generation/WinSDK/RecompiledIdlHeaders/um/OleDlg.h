@@ -1,4 +1,6 @@
 #if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IOleUILinkInfoA;
+struct _Win32_SupportedOS_Windows2000_ IOleUILinkInfoW;
 struct _Win32_SupportedOS_Windows2000_ IOleUILinkContainerA;
 struct _Win32_SupportedOS_Windows2000_ IOleUILinkContainerW;
 struct _Win32_SupportedOS_Windows2000_ IOleUIObjInfoA;

@@ -1,4 +1,5 @@
 #if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IAVIStream;
 struct _Win32_SupportedOS_Windows2000_ IAVIEditStream;
 struct _Win32_SupportedOS_Windows2000_ IAVIFile;
 struct _Win32_SupportedOS_Windows2000_ IAVIStreaming;
@@ -2603,6 +2604,7 @@ STDAPI AVIMakeCompressedStream(
 		_In_ AVICOMPRESSOPTIONS FAR *    lpOptions,
 		_In_opt_ CLSID FAR *pclsidHandler);
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C HRESULT CDECL AVISaveA (LPCSTR               szFile,
 		_In_opt_ CLSID FAR *pclsidHandler,
 		_In_ AVISAVECALLBACK     lpfnCallback,
@@ -2618,6 +2620,7 @@ STDAPI AVISaveVA(LPCSTR               szFile,
 		_In_ int                 nStreams,
 		_In_reads_(nStreams) PAVISTREAM FAR *    ppavi,
 		_In_reads_(nStreams) LPAVICOMPRESSOPTIONS FAR *plpOptions);
+_Win32_SupportedOS_Windows2000_
 EXTERN_C HRESULT CDECL AVISaveW (LPCWSTR               szFile,
 		_In_opt_ CLSID FAR *pclsidHandler,
 		_In_ AVISAVECALLBACK     lpfnCallback,

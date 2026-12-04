@@ -569,7 +569,11 @@ PSSTDAPI_(int) VariantCompare(_In_ REFVARIANT var1, _In_ REFVARIANT var2);
 // propvar.caul.pElems[0] = current progress
 // propvar.caul.pElems[1] = total progress
 // propvar.caul.pElems[2] = DRAWPROGRESSFLAGS (see below);
-typedef enum DRAWPROGRESSFLAGS
+typedef enum
+#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
+[[clang::flag_enum]]
+#endif
+DRAWPROGRESSFLAGS
 {
     DPF_NONE                = 0x0,  // No progress flags.
     DPF_MARQUEE             = 0x1,  // The progress bar should draw in marquee mode.

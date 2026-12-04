@@ -1260,12 +1260,14 @@ typedef enum _DNS_NAME_FORMAT
 DNS_NAME_FORMAT;
 
 
+_Win32_SupportedOS_Windows2000_
 DNS_STATUS
 DnsValidateName_W(
     _In_    PCWSTR          pszName,
     _In_    DNS_NAME_FORMAT Format
     );
 
+_Win32_SupportedOS_Windows2000_
 DNS_STATUS
 DnsValidateName_A(
     _In_    PCSTR           pszName,

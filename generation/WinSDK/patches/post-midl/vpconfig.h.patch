@@ -1,11 +1,12 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/vpconfig.h b/generation/WinSDK/RecompiledIdlHeaders/um/vpconfig.h
-index 870c1d61..31427a86 100644
+index 870c1d61..54bb496b 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/vpconfig.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/vpconfig.h
-@@ -1,3 +1,8 @@
+@@ -1,3 +1,9 @@
 +#include <win32metadata_annotations.h>
 +#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows2000_ IVPConfig;
 +struct _Win32_SupportedOS_Windows2000_ IVPBaseConfig;
 +#endif
 +

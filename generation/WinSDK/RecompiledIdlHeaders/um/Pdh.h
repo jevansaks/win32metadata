@@ -329,6 +329,7 @@ PdhOpenQueryW(
     _Out_    PDH_HQUERY * phQuery
 );
 
+_Win32_SupportedOS_WindowsXP_
 PDH_FUNCTION
 PdhOpenQueryA(
     _In_opt_ LPCSTR       szDataSource,
@@ -336,6 +337,7 @@ PdhOpenQueryA(
     _Out_    PDH_HQUERY * phQuery
 );
 
+_Win32_SupportedOS_WindowsXP_
 PDH_FUNCTION
 PdhAddCounterW(
     _In_  PDH_HQUERY     hQuery,
@@ -630,6 +632,7 @@ PdhMakeCounterPathW(
     _In_    _Win32_AssociatedEnum_(PDH_PATH_FLAGS) DWORD                        dwFlags
 );
 
+_Win32_SupportedOS_WindowsXP_
 PDH_FUNCTION
 PdhMakeCounterPathA(
     _In_    PPDH_COUNTER_PATH_ELEMENTS_A pCounterPathElements,
@@ -638,6 +641,7 @@ PdhMakeCounterPathA(
     _In_    _Win32_AssociatedEnum_(PDH_PATH_FLAGS) DWORD                        dwFlags
 );
 
+_Win32_SupportedOS_WindowsXP_
 _Success_(return == ERROR_SUCCESS)
 PDH_FUNCTION
 PdhParseCounterPathW(
@@ -1031,6 +1035,7 @@ PdhExpandWildCardPathW(
 #define PDH_LOG_TYPE_BINARY         3   // Obsolete - not supported.
 #endif
 
+_Win32_SupportedOS_WindowsXP_
 PDH_FUNCTION
 PdhOpenLogW(
     _In_     LPCWSTR     szLogFileName,
@@ -1042,6 +1047,7 @@ PdhOpenLogW(
     _Out_    PDH_HLOG  * phLog
 );
 
+_Win32_SupportedOS_WindowsXP_
 PDH_FUNCTION
 PdhOpenLogA(
     _In_     LPCSTR       szLogFileName,
@@ -1053,6 +1059,7 @@ PdhOpenLogA(
     _Out_    PDH_HLOG   * phLog
 );
 
+_Win32_SupportedOS_WindowsXP_
 PDH_FUNCTION
 PdhUpdateLogW(
     _In_     PDH_HLOG hLog,
@@ -1097,6 +1104,7 @@ const unsigned int PDH_FLAGS_NONE = 0;
 _Win32_Enum_(PDH_SELECT_DATA_SOURCE_FLAGS, unsigned int, PDH_FLAGS_FILE_BROWSER_ONLY, PDH_FLAGS_NONE);
 #endif
 
+_Win32_SupportedOS_WindowsXP_
 PDH_FUNCTION
 PdhSelectDataSourceW(
     _In_    HWND    hWndOwner,

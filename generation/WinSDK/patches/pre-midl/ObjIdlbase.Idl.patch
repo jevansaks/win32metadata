@@ -1,9 +1,16 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdlbase.Idl b/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdlbase.Idl
-index 6bb84999..cfff3a16 100644
+index 6bb84999..e6600679 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdlbase.Idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdlbase.Idl
-@@ -1,4 +1,47 @@
+@@ -1,4 +1,54 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPipeByte;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPipeDouble;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPipeLong;")
++cpp_quote("#endif")
++
 +cpp_quote("#include <win32metadata_annotations.h>")
 +cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
 +cpp_quote("struct _Win32_SupportedOS_Windows8_ IAgileObject;")
@@ -51,7 +58,7 @@ index 6bb84999..cfff3a16 100644
  
  //+-------------------------------------------------------------------------
  //
-@@ -150,7 +193,7 @@ interface IMarshal : IUnknown
+@@ -150,7 +200,7 @@ interface IMarshal : IUnknown
      (
          [in, unique, annotation("_In_")] IStream *pStm,
          [in, annotation("_In_")] REFIID riid,
@@ -60,7 +67,7 @@ index 6bb84999..cfff3a16 100644
      );
  
      HRESULT ReleaseMarshalData
-@@ -362,7 +405,7 @@ interface IInternalUnknown : IUnknown
+@@ -362,7 +412,7 @@ interface IInternalUnknown : IUnknown
  {
      HRESULT QueryInternalInterface(
             [in, annotation("_In_")]  REFIID riid,
@@ -69,7 +76,7 @@ index 6bb84999..cfff3a16 100644
  }
  
  cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */")
-@@ -402,6 +445,7 @@ interface IEnumUnknown : IUnknown
+@@ -402,6 +452,7 @@ interface IEnumUnknown : IUnknown
      HRESULT Clone(
          [out] IEnumUnknown **ppenum);
  }
@@ -77,7 +84,7 @@ index 6bb84999..cfff3a16 100644
  
  [
      object,
-@@ -437,6 +481,8 @@ interface IEnumString : IUnknown
+@@ -437,6 +488,8 @@ interface IEnumString : IUnknown
      HRESULT Clone(
          [out] IEnumString **ppenum);
  }
@@ -86,7 +93,7 @@ index 6bb84999..cfff3a16 100644
  
  [
      object,
-@@ -471,6 +517,8 @@ interface ISequentialStream : IUnknown
+@@ -471,6 +524,8 @@ interface ISequentialStream : IUnknown
          [in] ULONG cb,
          [out] ULONG *pcbWritten);
  }
@@ -95,7 +102,7 @@ index 6bb84999..cfff3a16 100644
  
  
  
-@@ -556,14 +604,14 @@ interface IStream : ISequentialStream
+@@ -556,14 +611,14 @@ interface IStream : ISequentialStream
          [out] ULARGE_INTEGER *pcbWritten);
  
      HRESULT Commit(
@@ -112,7 +119,7 @@ index 6bb84999..cfff3a16 100644
  
      HRESULT UnlockRegion(
          [in] ULARGE_INTEGER libOffset,
-@@ -572,7 +620,7 @@ interface IStream : ISequentialStream
+@@ -572,7 +627,7 @@ interface IStream : ISequentialStream
  
      HRESULT Stat(
          [out] STATSTG *pstatstg,
@@ -121,7 +128,7 @@ index 6bb84999..cfff3a16 100644
  
      HRESULT Clone(
          [out] IStream **ppstm);
-@@ -715,7 +763,7 @@ interface IRpcChannelBuffer3 : IRpcChannelBuffer2
+@@ -715,7 +770,7 @@ interface IRpcChannelBuffer3 : IRpcChannelBuffer2
      (
          [in, annotation("_In_")]  RPCOLEMESSAGE *pMsg,
          [in, annotation("_In_")]  REFIID riid,
@@ -130,7 +137,7 @@ index 6bb84999..cfff3a16 100644
      );
  
      HRESULT GetDestCtxEx
-@@ -993,7 +1041,7 @@ interface IClientSecurity : IUnknown
+@@ -993,7 +1048,7 @@ interface IClientSecurity : IUnknown
          [out, annotation("_Out_opt_")] DWORD              *pAuthnLevel,
          [out, annotation("_Out_opt_")] DWORD              *pImpLevel,
          [out, annotation("_Outptr_result_maybenull_")] void        **pAuthInfo,
@@ -139,7 +146,7 @@ index 6bb84999..cfff3a16 100644
      );
  
      HRESULT SetBlanket
-@@ -1006,7 +1054,7 @@ interface IClientSecurity : IUnknown
+@@ -1006,7 +1061,7 @@ interface IClientSecurity : IUnknown
          [in, annotation("_In_")] DWORD                     dwAuthnLevel,
          [in, annotation("_In_")] DWORD                     dwImpLevel,
          [in, annotation("_In_opt_")] void                 *pAuthInfo,
@@ -148,7 +155,7 @@ index 6bb84999..cfff3a16 100644
      );
  
      HRESULT CopyProxy
-@@ -1216,7 +1264,7 @@ interface IGlobalInterfaceTable : IUnknown
+@@ -1216,7 +1271,7 @@ interface IGlobalInterfaceTable : IUnknown
      (
          [in, annotation("_In_")]  DWORD          dwCookie,
          [in, annotation("_In_")]  REFIID         riid,
@@ -157,7 +164,7 @@ index 6bb84999..cfff3a16 100644
      );
  };
  
-@@ -1321,7 +1369,7 @@ interface IAsyncManager : IUnknown
+@@ -1321,7 +1376,7 @@ interface IAsyncManager : IUnknown
      HRESULT CompleteCall  ( [in, annotation("_In_")] HRESULT Result );
      HRESULT GetCallContext( 
          [in, annotation("_In_")] REFIID riid, 
@@ -166,7 +173,7 @@ index 6bb84999..cfff3a16 100644
      HRESULT GetState      ( [out, annotation("_Out_")] ULONG *pulStateFlags);
  }
  
-@@ -1406,7 +1454,7 @@ interface IAddrExclusionControl : IUnknown
+@@ -1406,7 +1461,7 @@ interface IAddrExclusionControl : IUnknown
  
      HRESULT GetCurrentAddrExclusionList(
          [in, annotation("_In_")]REFIID riid, 

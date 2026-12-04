@@ -1,5 +1,14 @@
 #include <win32metadata_annotations.h>
 #if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IAMChannelInfo;
+struct _Win32_SupportedOS_Windows2000_ IAMExtendedErrorInfo;
+struct _Win32_SupportedOS_Windows2000_ IAMExtendedSeeking;
+struct _Win32_SupportedOS_Windows2000_ IAMMediaContent;
+struct _Win32_SupportedOS_Windows2000_ IAMMediaContent2;
+struct _Win32_SupportedOS_Windows2000_ IAMNetShowConfig;
+struct _Win32_SupportedOS_Windows2000_ IAMNetShowExProps;
+struct _Win32_SupportedOS_Windows2000_ IAMNetShowPreroll;
+struct _Win32_SupportedOS_Windows2000_ IAMNetworkStatus;
 struct _Win32_SupportedOS_WindowsXP_ IDShowPlugin;
 #endif
 

@@ -139,6 +139,7 @@ typedef struct fd_set {
         SOCKET  fd_array[FD_SETSIZE];   /* an array of SOCKETs */
 } fd_set;
 
+_Win32_SupportedOS_Windows81_
 extern int PASCAL FAR __WSAFDIsSet(SOCKET fd, fd_set FAR *);
 
 #define FD_CLR(fd, set) do { \
@@ -2871,6 +2872,7 @@ WSAConnect(
 #else
 #define WSAConnectByName    WSAConnectByNameA
 #endif
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 
 BOOL
@@ -2886,6 +2888,7 @@ WSAConnectByNameW(
     _In_opt_ const struct timeval * timeout,
     _Reserved_ LPWSAOVERLAPPED Reserved);
 
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 _WINSOCK_DEPRECATED_BY("WSAConnectByNameW()")
 BOOL
@@ -2900,6 +2903,7 @@ WSAConnectByNameA(
     _Out_writes_bytes_to_opt_(*RemoteAddressLength,*RemoteAddressLength) LPSOCKADDR RemoteAddress,
     _In_opt_ const struct timeval * timeout,
     _Reserved_ LPWSAOVERLAPPED Reserved);
+_Win32_SupportedOS_Windows81_
 _Win32_SetLastError_
 
 BOOL

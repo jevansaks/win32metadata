@@ -1,3 +1,10 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IRowsetEvents;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IRowsetPrioritization;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ISearchQueryHelper;")
+cpp_quote("#endif")
+
 //+----------------------------------------------------------------------------
 //
 //    Copyright (c) 2005 Microsoft Corporation.

@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h
+index 720f87f1..f4105ddf 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,15 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  //+---------------------------------------------------------------------------
  //
  //  Microsoft Windows
-@@ -1311,7 +1312,7 @@
+@@ -1303,6 +1304,7 @@ typedef void
+ #define SECPKG_CONTEXT_EXPORT_TO_KERNEL         0x00000004      // Context is to be transferred to the kernel
+ 
+ 
++_Win32_SupportedOS_WindowsVista_
+ KSECDDDECLSPEC
+ SECURITY_STATUS SEC_ENTRY
+ AcquireCredentialsHandleW(
+@@ -1311,7 +1313,7 @@ AcquireCredentialsHandleW(
      _In_      PSECURITY_STRING pPackage,
  #else
      _In_opt_  LPWSTR pszPrincipal,                // Name of principal
@@ -16,7 +25,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  #endif
      _In_      unsigned long fCredentialUse,       // Flags indicating use
      _In_opt_  void * pvLogonId,                   // Pointer to logon ID
-@@ -1338,13 +1339,14 @@
+@@ -1338,13 +1340,14 @@ typedef SECURITY_STATUS
      void *,
      PCredHandle,
      PTimeStamp);
@@ -32,7 +41,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
      _In_      unsigned long fCredentialUse,       // Flags indicating use
      _In_opt_  void * pvLogonId,                   // Pointer to logon ID
      _In_opt_  void * pAuthData,                   // Package specific data
-@@ -1373,6 +1375,7 @@
+@@ -1373,6 +1376,7 @@ typedef SECURITY_STATUS
  #  define AcquireCredentialsHandle AcquireCredentialsHandleA
  #  define ACQUIRE_CREDENTIALS_HANDLE_FN ACQUIRE_CREDENTIALS_HANDLE_FN_A
  #endif // !UNICODE
@@ -40,7 +49,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  // begin_ntifs
  
-@@ -1635,6 +1638,7 @@
+@@ -1635,6 +1639,7 @@ SECURITY_STATUS SspiDeleteSecurityContextAsync(
  ////////////////////////////////////////////////////////////////////////
  
  #if ISSP_MODE != 0
@@ -48,7 +57,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS SEC_ENTRY
  ChangeAccountPasswordW(
-@@ -1659,6 +1663,7 @@
+@@ -1659,6 +1664,7 @@ typedef SECURITY_STATUS
      unsigned long,
      PSecBufferDesc
      );
@@ -56,7 +65,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  
  
-@@ -1695,6 +1700,7 @@
+@@ -1695,6 +1701,7 @@ typedef SECURITY_STATUS
  #endif // !UNICODE
  
  #endif // ISSP_MODE
@@ -64,7 +73,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  
  ////////////////////////////////////////////////////////////////////////
-@@ -1703,6 +1709,7 @@
+@@ -1703,6 +1710,7 @@ typedef SECURITY_STATUS
  ///
  ////////////////////////////////////////////////////////////////////////
  
@@ -72,7 +81,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  KSECDDDECLSPEC
  SECURITY_STATUS SEC_ENTRY
  InitializeSecurityContextW(
-@@ -1711,7 +1718,7 @@
+@@ -1711,7 +1719,7 @@ InitializeSecurityContextW(
  #if ISSP_MODE == 0
      _In_opt_ PSECURITY_STRING pTargetName,
  #else
@@ -81,10 +90,11 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  #endif
      _In_        unsigned long fContextReq,              // Context Requirements
      _In_        unsigned long Reserved1,                // Reserved, MBZ
-@@ -1745,11 +1752,12 @@
+@@ -1745,11 +1753,13 @@ typedef SECURITY_STATUS
  
  // end_ntifs
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_PreserveResult_
  SECURITY_STATUS SEC_ENTRY
  InitializeSecurityContextA(
@@ -95,7 +105,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
      _In_        unsigned long fContextReq,              // Context Requirements
      _In_        unsigned long Reserved1,                // Reserved, MBZ
      _In_        unsigned long TargetDataRep,            // Data rep of target
-@@ -1783,15 +1791,17 @@
+@@ -1783,15 +1793,17 @@ typedef SECURITY_STATUS
  #  define InitializeSecurityContext InitializeSecurityContextA
  #  define INITIALIZE_SECURITY_CONTEXT_FN INITIALIZE_SECURITY_CONTEXT_FN_A
  #endif // !UNICODE
@@ -114,7 +124,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
      _In_        unsigned long fContextReq,              // Context Requirements
      _In_        unsigned long TargetDataRep,            // Target Data Rep
      _Inout_opt_ PCtxtHandle phNewContext,               // (out) New context handle
-@@ -1811,6 +1821,7 @@
+@@ -1811,6 +1823,7 @@ typedef SECURITY_STATUS
      PSecBufferDesc,
      unsigned long *,
      PTimeStamp);
@@ -122,7 +132,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS SEC_ENTRY
  CompleteAuthToken(
-@@ -1822,6 +1833,7 @@
+@@ -1822,6 +1835,7 @@ typedef SECURITY_STATUS
  (SEC_ENTRY * COMPLETE_AUTH_TOKEN_FN)(
      PCtxtHandle,
      PSecBufferDesc);
@@ -130,7 +140,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  KSECDDDECLSPEC
  _Check_return_
-@@ -1833,6 +1845,7 @@
+@@ -1833,6 +1847,7 @@ ImpersonateSecurityContext(
  typedef SECURITY_STATUS
  (SEC_ENTRY * IMPERSONATE_SECURITY_CONTEXT_FN)(
      PCtxtHandle);
@@ -138,7 +148,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  
  KSECDDDECLSPEC
-@@ -1844,6 +1857,7 @@
+@@ -1844,6 +1859,7 @@ RevertSecurityContext(
  typedef SECURITY_STATUS
  (SEC_ENTRY * REVERT_SECURITY_CONTEXT_FN)(
      PCtxtHandle);
@@ -146,7 +156,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  
  KSECDDDECLSPEC
-@@ -1856,6 +1870,7 @@
+@@ -1856,6 +1872,7 @@ QuerySecurityContextToken(
  typedef SECURITY_STATUS
  (SEC_ENTRY * QUERY_SECURITY_CONTEXT_TOKEN_FN)(
      PCtxtHandle, void * *);
@@ -154,7 +164,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  KSECDDDECLSPEC
  SECURITY_STATUS SEC_ENTRY
-@@ -1866,6 +1881,7 @@
+@@ -1866,6 +1883,7 @@ DeleteSecurityContext(
  typedef SECURITY_STATUS
  (SEC_ENTRY * DELETE_SECURITY_CONTEXT_FN)(
      PCtxtHandle);
@@ -162,7 +172,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  KSECDDDECLSPEC
  SECURITY_STATUS SEC_ENTRY
-@@ -1877,6 +1893,7 @@
+@@ -1877,6 +1895,7 @@ ApplyControlToken(
  typedef SECURITY_STATUS
  (SEC_ENTRY * APPLY_CONTROL_TOKEN_FN)(
      PCtxtHandle, PSecBufferDesc);
@@ -170,7 +180,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  KSECDDDECLSPEC
  SECURITY_STATUS SEC_ENTRY
-@@ -1891,6 +1908,7 @@
+@@ -1891,6 +1910,7 @@ typedef SECURITY_STATUS
      PCtxtHandle,
      unsigned long,
      void *);
@@ -178,7 +188,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS SEC_ENTRY
  QueryContextAttributesExW(
-@@ -1906,6 +1924,7 @@
+@@ -1906,6 +1926,7 @@ typedef SECURITY_STATUS
      unsigned long,
      void *,
      unsigned long);
@@ -186,7 +196,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  // end_ntifs
  
-@@ -1921,6 +1940,7 @@
+@@ -1921,6 +1942,7 @@ typedef SECURITY_STATUS
      PCtxtHandle,
      unsigned long,
      void *);
@@ -194,7 +204,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS SEC_ENTRY
  QueryContextAttributesExA(
-@@ -1952,6 +1972,7 @@
+@@ -1952,6 +1974,7 @@ typedef SECURITY_STATUS
  // begin_ntifs
  
  #if (OSVER(NTDDI_VERSION) > NTDDI_WIN2K)
@@ -202,7 +212,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS SEC_ENTRY
  SetContextAttributesW(
-@@ -1969,6 +1990,7 @@
+@@ -1969,6 +1992,7 @@ typedef SECURITY_STATUS
      unsigned long );
  
  #endif // Greater than w2k
@@ -210,7 +220,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  // end_ntifs
  
-@@ -1994,6 +2016,7 @@
+@@ -1994,6 +2018,7 @@ typedef SECURITY_STATUS
  #  define SetContextAttributes SetContextAttributesA
  #  define SET_CONTEXT_ATTRIBUTES_FN SET_CONTEXT_ATTRIBUTES_FN_A
  #endif // !UNICODE
@@ -218,7 +228,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  // begin_ntifs
  
-@@ -2025,6 +2048,7 @@
+@@ -2025,6 +2050,7 @@ typedef SECURITY_STATUS
      unsigned long,
      void *,
      unsigned long);
@@ -226,7 +236,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  // end_ntifs
  
-@@ -2072,6 +2096,7 @@
+@@ -2072,6 +2098,7 @@ typedef SECURITY_STATUS
  // begin_ntifs
  
  #if NTDDI_VERSION > NTDDI_WS03
@@ -234,7 +244,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  KSECDDDECLSPEC
  SECURITY_STATUS SEC_ENTRY
-@@ -2090,6 +2115,7 @@
+@@ -2090,6 +2117,7 @@ typedef SECURITY_STATUS
      unsigned long );
  
  #endif // For W2k3SP1 and greater
@@ -242,7 +252,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  // end_ntifs
  
-@@ -2115,6 +2141,7 @@
+@@ -2115,6 +2143,7 @@ typedef SECURITY_STATUS
  #  define SetCredentialsAttributes SetCredentialsAttributesA
  #  define SET_CREDENTIALS_ATTRIBUTES_FN SET_CREDENTIALS_ATTRIBUTES_FN_A
  #endif // !UNICODE
@@ -250,7 +260,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  // begin_ntifs
  
-@@ -2150,6 +2177,7 @@
+@@ -2150,6 +2179,7 @@ SEC_ENTRY
  SecFreeCallContext(
      VOID
      );
@@ -258,7 +268,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  // end_ntifs
  
-@@ -2176,6 +2204,7 @@
+@@ -2176,6 +2206,7 @@ typedef SECURITY_STATUS
      unsigned long,
      PSecBufferDesc,
      unsigned long);
@@ -266,23 +276,25 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  
  KSECDDDECLSPEC
-@@ -2198,6 +2227,7 @@
+@@ -2198,6 +2229,8 @@ typedef SECURITY_STATUS
  #define SECQOP_WRAP_NO_ENCRYPT      0x80000001
  #define SECQOP_WRAP_OOB_DATA        0x40000000
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_PreserveResult_
  SECURITY_STATUS SEC_ENTRY
  EncryptMessage( _In_    PCtxtHandle         phContext,
                  _In_    unsigned long       fQOP,
-@@ -2209,6 +2239,7 @@
+@@ -2209,6 +2242,8 @@ typedef SECURITY_STATUS
      PCtxtHandle, unsigned long, PSecBufferDesc, unsigned long);
  
  
++_Win32_SupportedOS_WindowsXP_
 +_Win32_PreserveResult_
  SECURITY_STATUS SEC_ENTRY
  DecryptMessage( _In_      PCtxtHandle         phContext,
                  _In_      PSecBufferDesc      pMessage,
-@@ -2220,6 +2251,7 @@
+@@ -2220,6 +2255,7 @@ typedef SECURITY_STATUS
  (SEC_ENTRY * DECRYPT_MESSAGE_FN)(
      PCtxtHandle, PSecBufferDesc, unsigned long,
      unsigned long *);
@@ -290,7 +302,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  
  // end_ntifs
-@@ -2242,6 +2274,7 @@
+@@ -2242,6 +2278,7 @@ typedef SECURITY_STATUS
  (SEC_ENTRY * ENUMERATE_SECURITY_PACKAGES_FN_W)(
      unsigned long *,
      PSecPkgInfoW *);
@@ -298,7 +310,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  // end_ntifs
  
-@@ -2263,6 +2296,7 @@
+@@ -2263,6 +2300,7 @@ typedef SECURITY_STATUS
  #  define EnumerateSecurityPackages EnumerateSecurityPackagesA
  #  define ENUMERATE_SECURITY_PACKAGES_FN ENUMERATE_SECURITY_PACKAGES_FN_A
  #endif // !UNICODE
@@ -306,7 +318,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  // begin_ntifs
  
-@@ -2285,6 +2319,7 @@
+@@ -2285,6 +2323,7 @@ typedef SECURITY_STATUS
      SEC_WCHAR *,
  #endif
      PSecPkgInfoW *);
@@ -314,7 +326,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  // end_ntifs
  
-@@ -2340,6 +2375,7 @@
+@@ -2340,6 +2379,7 @@ DelegateSecurityContext(
  
  #pragma region Desktop Family or OneCore Family or Games Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
@@ -322,7 +334,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  
  ///////////////////////////////////////////////////////////////////////////
-@@ -2365,7 +2401,7 @@
+@@ -2365,7 +2405,7 @@ DelegateSecurityContext(
  KSECDDDECLSPEC
  SECURITY_STATUS SEC_ENTRY
  ExportSecurityContext(
@@ -331,7 +343,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
      _In_  ULONG                fFlags,                // (in) option flags
      _Out_ PSecBuffer           pPackedContext,        // (out) marshalled context
      _Out_ void * * pToken             // (out, optional) token handle for impersonation
-@@ -2378,6 +2414,7 @@
+@@ -2378,6 +2418,7 @@ typedef SECURITY_STATUS
      PSecBuffer,
      void * *
      );
@@ -339,7 +351,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  KSECDDDECLSPEC
  SECURITY_STATUS SEC_ENTRY
-@@ -2403,6 +2440,7 @@
+@@ -2403,6 +2444,7 @@ typedef SECURITY_STATUS
      VOID *,
      PCtxtHandle
      );
@@ -347,7 +359,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  // end_ntifs
  SECURITY_STATUS SEC_ENTRY
-@@ -2692,6 +2730,7 @@
+@@ -2692,6 +2734,7 @@ typedef struct _SECURITY_FUNCTION_TABLE_A {
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -355,7 +367,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  PSecurityFunctionTableA SEC_ENTRY
  InitSecurityInterfaceA(
-@@ -2700,6 +2739,7 @@
+@@ -2700,6 +2743,7 @@ InitSecurityInterfaceA(
  
  typedef PSecurityFunctionTableA
  (SEC_ENTRY * INIT_SECURITY_INTERFACE_A)(void);
@@ -363,7 +375,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  // begin_ntifs
  
-@@ -2724,6 +2764,7 @@
+@@ -2724,6 +2768,7 @@ typedef PSecurityFunctionTableW
  
  
  #ifdef SECURITY_WIN32
@@ -371,7 +383,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  //
  // SASL Profile Support
-@@ -2736,6 +2777,7 @@
+@@ -2736,6 +2781,7 @@ SaslEnumerateProfilesA(
      _Outptr_ LPSTR * ProfileList,
      _Out_       ULONG * ProfileCount
      );
@@ -379,7 +391,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS
  SEC_ENTRY
-@@ -2749,6 +2791,7 @@
+@@ -2749,6 +2795,7 @@ SaslEnumerateProfilesW(
  #else
  #define SaslEnumerateProfiles   SaslEnumerateProfilesA
  #endif
@@ -387,7 +399,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  
  SECURITY_STATUS
-@@ -2757,6 +2800,7 @@
+@@ -2757,6 +2804,7 @@ SaslGetProfilePackageA(
      _In_        LPSTR ProfileName,
      _Outptr_ PSecPkgInfoA * PackageInfo
      );
@@ -395,7 +407,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  
  SECURITY_STATUS
-@@ -2771,6 +2815,7 @@
+@@ -2771,6 +2819,7 @@ SaslGetProfilePackageW(
  #else
  #define SaslGetProfilePackage   SaslGetProfilePackageA
  #endif
@@ -403,7 +415,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS
  SEC_ENTRY
-@@ -2778,6 +2823,7 @@
+@@ -2778,6 +2827,7 @@ SaslIdentifyPackageA(
      _In_        PSecBufferDesc pInput,
      _Outptr_ PSecPkgInfoA * PackageInfo
      );
@@ -411,13 +423,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS
  SEC_ENTRY
-@@ -2791,13 +2837,15 @@
+@@ -2791,13 +2841,15 @@ SaslIdentifyPackageW(
  #else
  #define SaslIdentifyPackage SaslIdentifyPackageA
  #endif
--
 +_Win32_SupportedOS_Server2003_
-+
+ 
 +_Win32_PreserveResult_
  SECURITY_STATUS
  SEC_ENTRY
@@ -429,13 +440,12 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
      _In_        unsigned long               fContextReq,        // Context Requirements
      _In_        unsigned long               Reserved1,          // Reserved, MBZ
      _In_        unsigned long               TargetDataRep,      // Data rep of target
-@@ -2808,13 +2856,15 @@
+@@ -2808,13 +2860,15 @@ SaslInitializeSecurityContextW(
      _Out_       unsigned long *     pfContextAttr,      // (out) Context attrs
      _Out_opt_   PTimeStamp                  ptsExpiry           // (out) Life span (OPT)
      );
--
 +_Win32_SupportedOS_Server2003_
-+
+ 
 +_Win32_PreserveResult_
  SECURITY_STATUS
  SEC_ENTRY
@@ -447,15 +457,13 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
      _In_        unsigned long               fContextReq,        // Context Requirements
      _In_        unsigned long               Reserved1,          // Reserved, MBZ
      _In_        unsigned long               TargetDataRep,      // Data rep of target
-@@ -2831,14 +2881,16 @@
+@@ -2831,14 +2885,16 @@ SaslInitializeSecurityContextA(
  #else
  #define SaslInitializeSecurityContext   SaslInitializeSecurityContextA
  #endif
--
--
 +_Win32_SupportedOS_Server2003_
-+
-+
+ 
+ 
 +_Win32_PreserveResult_
  SECURITY_STATUS
  SEC_ENTRY
@@ -467,7 +475,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
      _In_        unsigned long               fContextReq,        // Context Requirements
      _In_        unsigned long               TargetDataRep,      // Target Data Rep
      _Inout_opt_ PCtxtHandle                 phNewContext,       // (out) New context handle
-@@ -2857,6 +2909,7 @@
+@@ -2857,6 +2913,7 @@ typedef enum _SASL_AUTHZID_STATE {
      Sasl_AuthZIDForbidden,             // allow no AuthZID strings to be specified - error out (default)
      Sasl_AuthZIDProcessed             // AuthZID Strings processed by Application or SSP
  } SASL_AUTHZID_STATE ;
@@ -475,7 +483,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS
  SEC_ENTRY
-@@ -2866,6 +2919,7 @@
+@@ -2866,6 +2923,7 @@ SaslSetContextOption(
      _In_ PVOID Value,
      _In_ ULONG Size
      );
@@ -483,7 +491,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  
  SECURITY_STATUS
-@@ -3193,6 +3247,7 @@
+@@ -3193,6 +3251,7 @@ typedef PSEC_WINNT_AUTH_IDENTITY_INFO PSEC_WINNT_AUTH_IDENTITY_OPAQUE;
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
  
  #ifndef _SSPIPFC_NONE_ // the public view
@@ -491,7 +499,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  // Use SspiFreeAuthIdentity() to free the buffer returned
  // in ppAuthIdentity.
-@@ -3213,6 +3268,7 @@
+@@ -3213,6 +3272,7 @@ SspiPromptForCredentialsW(
      _Inout_opt_ int* pfSave,
      _In_ unsigned long dwFlags
      );
@@ -499,7 +507,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  // Use SspiFreeAuthIdentity() to free the buffer returned
  // in ppAuthIdentity.
-@@ -3442,6 +3498,7 @@
+@@ -3442,6 +3502,7 @@ SspiUnmarshalCredUIContext(
  
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -507,7 +515,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS
  SEC_ENTRY
-@@ -3451,6 +3508,7 @@
+@@ -3451,6 +3512,7 @@ SspiPrepareForCredRead(
      _Out_ PULONG pCredmanCredentialType,
      _Outptr_ PCWSTR* ppszCredmanTargetName
      );
@@ -515,7 +523,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS
  SEC_ENTRY
-@@ -3473,12 +3531,14 @@
+@@ -3473,12 +3535,14 @@ SspiPrepareForCredWrite(
  #define SEC_WINNT_AUTH_IDENTITY_ENCRYPT_SAME_LOGON        0x1
  #define SEC_WINNT_AUTH_IDENTITY_ENCRYPT_SAME_PROCESS      0x2
  #define SEC_WINNT_AUTH_IDENTITY_ENCRYPT_FOR_SYSTEM        0x4
@@ -530,7 +538,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS
  SEC_ENTRY
-@@ -3486,12 +3546,14 @@
+@@ -3486,12 +3550,14 @@ SspiEncryptAuthIdentityEx(
      _In_    ULONG   Options,
      _Inout_ PSEC_WINNT_AUTH_IDENTITY_OPAQUE AuthData
      );
@@ -545,7 +553,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS
  SEC_ENTRY
-@@ -3499,6 +3561,7 @@
+@@ -3499,6 +3565,7 @@ SspiDecryptAuthIdentityEx(
      _In_    ULONG   Options,
      _Inout_ PSEC_WINNT_AUTH_IDENTITY_OPAQUE EncryptedAuthData
      );
@@ -553,7 +561,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  BOOLEAN
  SEC_ENTRY
-@@ -3509,6 +3572,7 @@
+@@ -3509,6 +3576,7 @@ SspiIsAuthIdentityEncrypted(
  // begin_ntifs
  
  #if (NTDDI_VERSION >= NTDDI_WIN7)
@@ -561,7 +569,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  //
  //  Convert the _OPAQUE structure passed in to the
  //  3 tuple <username, domainname, 'password'>.
-@@ -3532,12 +3596,14 @@
+@@ -3532,12 +3600,14 @@ SspiEncodeAuthIdentityAsStrings(
      _Outptr_result_maybenull_ PCWSTR* ppszDomainName,
      _Outptr_opt_result_maybenull_ PCWSTR* ppszPackedCredentialsString
      );
@@ -576,7 +584,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  //
  // free the returned memory using SspiFreeAuthIdentity()
-@@ -3549,6 +3615,7 @@
+@@ -3549,6 +3619,7 @@ SspiCopyAuthIdentity(
      _In_ PSEC_WINNT_AUTH_IDENTITY_OPAQUE AuthData,
      _Outptr_ _When_(return != 0, __drv_allocatesMem(Mem)) PSEC_WINNT_AUTH_IDENTITY_OPAQUE* AuthDataCopy
      );
@@ -584,7 +592,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  //
  // use only for the memory returned by SspiCopyAuthIdentity().
-@@ -3560,18 +3627,21 @@
+@@ -3560,18 +3631,21 @@ SEC_ENTRY
  SspiFreeAuthIdentity(
      _In_opt_ __drv_freesMem(Mem) PSEC_WINNT_AUTH_IDENTITY_OPAQUE AuthData
      );
@@ -606,7 +614,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  //
  // call SspiFreeAuthIdentity to free the returned AuthIdentity
-@@ -3586,6 +3656,7 @@
+@@ -3586,6 +3660,7 @@ SspiEncodeStringsAsAuthIdentity(
      _In_opt_ PCWSTR pszPackedCredentialsString,
      _Outptr_ _When_(return != 0, __drv_allocatesMem(Mem)) PSEC_WINNT_AUTH_IDENTITY_OPAQUE* ppAuthIdentity
      );
@@ -614,7 +622,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS
  SEC_ENTRY
-@@ -3595,6 +3666,7 @@
+@@ -3595,6 +3670,7 @@ SspiCompareAuthIdentities(
      _Out_opt_ PBOOLEAN SameSuppliedUser,
      _Out_opt_ PBOOLEAN SameSuppliedIdentity
      );
@@ -622,7 +630,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  //
  // zero out the returned AuthIdentityByteArray then
-@@ -3608,6 +3680,7 @@
+@@ -3608,6 +3684,7 @@ SspiMarshalAuthIdentity(
      _Out_ unsigned long* AuthIdentityLength,
      _Outptr_result_bytebuffer_(*AuthIdentityLength) char** AuthIdentityByteArray
      );
@@ -630,7 +638,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  //
  // free the returned auth identity using SspiFreeAuthIdentity()
-@@ -3630,6 +3703,7 @@
+@@ -3630,6 +3707,7 @@ SspiUnmarshalAuthIdentity(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
  
  #if (NTDDI_VERSION >= NTDDI_WIN7)
@@ -638,7 +646,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  BOOLEAN
  SEC_ENTRY
-@@ -3646,6 +3720,7 @@
+@@ -3646,6 +3724,7 @@ SspiIsPromptingNeeded(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
  
  #if (NTDDI_VERSION >= NTDDI_WIN7)
@@ -646,7 +654,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS
  SEC_ENTRY
-@@ -3653,6 +3728,7 @@
+@@ -3653,6 +3732,7 @@ SspiGetTargetHostName(
      _In_ PCWSTR pszTargetName,
      _Outptr_ PWSTR* pszHostName
      );
@@ -654,7 +662,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS
  SEC_ENTRY
-@@ -3701,6 +3777,7 @@
+@@ -3701,6 +3781,7 @@ typedef struct _SECURITY_PACKAGE_OPTIONS {
  #define SECPKG_OPTIONS_TYPE_SSPI    2
  
  #define SECPKG_OPTIONS_PERMANENT    0x00000001
@@ -662,7 +670,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS
  SEC_ENTRY
-@@ -3708,6 +3785,7 @@
+@@ -3708,6 +3789,7 @@ AddSecurityPackageA(
      _In_     LPSTR                     pszPackageName,
      _In_opt_ PSECURITY_PACKAGE_OPTIONS pOptions
      );
@@ -670,7 +678,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS
  SEC_ENTRY
-@@ -3721,12 +3799,14 @@
+@@ -3721,12 +3803,14 @@ AddSecurityPackageW(
  #else
  #define AddSecurityPackage  AddSecurityPackageA
  #endif
@@ -685,7 +693,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/sspi.h b/generation/W
  
  SECURITY_STATUS
  SEC_ENTRY
-@@ -3750,3 +3830,15 @@
+@@ -3750,3 +3834,15 @@ DeleteSecurityPackageW(
  // begin_ntifs
  #endif // __SSPI_H__
  // end_ntifs

@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinSock2.h b/generation/WinSDK/RecompiledIdlHeaders/um/WinSock2.h
-index d92b69cd..da639152 100644
+index d92b69cd..decefbdf 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/WinSock2.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/WinSock2.h
 @@ -1,3 +1,4 @@
@@ -8,7 +8,15 @@ index d92b69cd..da639152 100644
  
  
  /* Winsock2.h -- definitions to be used with the WinSock 2 DLL and
-@@ -1626,6 +1627,8 @@ typedef struct pollfd {
+@@ -138,6 +139,7 @@ typedef struct fd_set {
+         SOCKET  fd_array[FD_SETSIZE];   /* an array of SOCKETs */
+ } fd_set;
+ 
++_Win32_SupportedOS_Windows81_
+ extern int PASCAL FAR __WSAFDIsSet(SOCKET fd, fd_set FAR *);
+ 
+ #define FD_CLR(fd, set) do { \
+@@ -1626,6 +1628,8 @@ typedef struct pollfd {
  /* Socket function prototypes */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -17,7 +25,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  _Must_inspect_result_
  SOCKET
-@@ -1649,6 +1652,8 @@ SOCKET
+@@ -1649,6 +1653,8 @@ SOCKET
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -26,7 +34,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -1670,6 +1675,8 @@ int
+@@ -1670,6 +1676,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -35,7 +43,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -1687,6 +1694,8 @@ int
+@@ -1687,6 +1695,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -44,7 +52,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -1708,6 +1717,8 @@ int
+@@ -1708,6 +1718,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -53,7 +61,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -1731,6 +1742,8 @@ int
+@@ -1731,6 +1743,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -62,7 +70,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -1752,6 +1765,8 @@ int
+@@ -1752,6 +1766,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -71,7 +79,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -1773,6 +1788,8 @@ int
+@@ -1773,6 +1789,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -80,7 +88,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -1798,6 +1815,8 @@ int
+@@ -1798,6 +1816,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -89,7 +97,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  u_long
  WSAAPI
-@@ -1815,6 +1834,8 @@ u_long
+@@ -1815,6 +1835,8 @@ u_long
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -98,7 +106,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  u_short
  WSAAPI
-@@ -1832,6 +1853,8 @@ u_short
+@@ -1832,6 +1854,8 @@ u_short
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -107,7 +115,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("inet_pton() or InetPton()")
  WINSOCK_API_LINKAGE
  unsigned long
-@@ -1850,6 +1873,8 @@ unsigned long
+@@ -1850,6 +1874,8 @@ unsigned long
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -116,7 +124,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("inet_ntop() or InetNtop()")
  WINSOCK_API_LINKAGE
  char FAR *
-@@ -1951,6 +1976,8 @@ __inline double ntohd ( unsigned __int64 Value )
+@@ -1951,6 +1977,8 @@ __inline double ntohd ( unsigned __int64 Value )
  #endif /* NO_EXTRA_HTON_FUNCTIONS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -125,7 +133,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -1970,6 +1997,8 @@ int
+@@ -1970,6 +1998,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -134,7 +142,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  u_long
  WSAAPI
-@@ -1987,6 +2016,8 @@ u_long
+@@ -1987,6 +2017,8 @@ u_long
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -143,7 +151,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  u_short
  WSAAPI
-@@ -2004,6 +2035,8 @@ u_short
+@@ -2004,6 +2036,8 @@ u_short
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -152,7 +160,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -2011,7 +2044,7 @@ recv(
+@@ -2011,7 +2045,7 @@ recv(
      _In_ SOCKET s,
      _Out_writes_bytes_to_(len, return) __out_data_source(NETWORK) char FAR * buf,
      _In_ int len,
@@ -161,7 +169,7 @@ index d92b69cd..da639152 100644
      );
  #endif /* INCL_WINSOCK_API_PROTOTYPES */
  
-@@ -2027,6 +2060,8 @@ int
+@@ -2027,6 +2061,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -170,7 +178,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -2054,6 +2089,8 @@ int
+@@ -2054,6 +2090,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -179,7 +187,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -2079,6 +2116,8 @@ int
+@@ -2079,6 +2117,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -188,7 +196,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -2086,7 +2125,7 @@ send(
+@@ -2086,7 +2126,7 @@ send(
      _In_ SOCKET s,
      _In_reads_bytes_(len) const char FAR * buf,
      _In_ int len,
@@ -197,7 +205,7 @@ index d92b69cd..da639152 100644
      );
  #endif /* INCL_WINSOCK_API_PROTOTYPES */
  
-@@ -2102,6 +2141,8 @@ int
+@@ -2102,6 +2142,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -206,7 +214,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -2129,6 +2170,8 @@ int
+@@ -2129,6 +2171,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -215,7 +223,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -2154,12 +2197,14 @@ int
+@@ -2154,12 +2198,14 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -231,7 +239,7 @@ index d92b69cd..da639152 100644
      );
  #endif /* INCL_WINSOCK_API_PROTOTYPES */
  
-@@ -2173,13 +2218,15 @@ int
+@@ -2173,13 +2219,15 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -248,7 +256,7 @@ index d92b69cd..da639152 100644
      _In_ int protocol
      );
  #endif /* INCL_WINSOCK_API_PROTOTYPES */
-@@ -2198,6 +2245,8 @@ SOCKET
+@@ -2198,6 +2246,8 @@ SOCKET
  /* Database function prototypes */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -257,7 +265,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("getnameinfo() or GetNameInfoW()")
  WINSOCK_API_LINKAGE
  struct hostent FAR *
-@@ -2220,6 +2269,8 @@ struct hostent FAR *
+@@ -2220,6 +2270,8 @@ struct hostent FAR *
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -266,7 +274,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("getaddrinfo() or GetAddrInfoW()")
  WINSOCK_API_LINKAGE
  struct hostent FAR *
-@@ -2238,6 +2289,8 @@ struct hostent FAR *
+@@ -2238,6 +2290,8 @@ struct hostent FAR *
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -275,7 +283,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -2258,6 +2311,8 @@ int
+@@ -2258,6 +2312,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -284,7 +292,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -2278,6 +2333,8 @@ int
+@@ -2278,6 +2334,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -293,7 +301,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  struct servent FAR *
  WSAAPI
-@@ -2297,6 +2354,8 @@ struct servent FAR *
+@@ -2297,6 +2355,8 @@ struct servent FAR *
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -302,7 +310,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  struct servent FAR *
  WSAAPI
-@@ -2316,6 +2375,8 @@ struct servent FAR *
+@@ -2316,6 +2376,8 @@ struct servent FAR *
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -311,7 +319,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  struct protoent FAR *
  WSAAPI
-@@ -2333,6 +2394,8 @@ struct protoent FAR *
+@@ -2333,6 +2395,8 @@ struct protoent FAR *
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -320,7 +328,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  struct protoent FAR *
  WSAAPI
-@@ -2352,6 +2415,8 @@ struct protoent FAR *
+@@ -2352,6 +2416,8 @@ struct protoent FAR *
  /* Microsoft Windows Extension function prototypes */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -329,7 +337,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  _Must_inspect_result_
  int
-@@ -2373,6 +2438,8 @@ int
+@@ -2373,6 +2439,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -338,7 +346,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -2390,6 +2457,8 @@ int
+@@ -2390,6 +2458,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -347,7 +355,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  void
  WSAAPI
-@@ -2407,6 +2476,7 @@ void
+@@ -2407,6 +2477,7 @@ void
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -355,7 +363,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -2427,6 +2497,7 @@ int
+@@ -2427,6 +2498,7 @@ int
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -363,7 +371,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("Winsock 2")
  WINSOCK_API_LINKAGE
  BOOL
-@@ -2445,6 +2516,7 @@ BOOL
+@@ -2445,6 +2517,7 @@ BOOL
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -371,7 +379,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("Winsock 2")
  WINSOCK_API_LINKAGE
  int
-@@ -2463,6 +2535,7 @@ int
+@@ -2463,6 +2536,7 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -379,7 +387,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("Winsock 2")
  WINSOCK_API_LINKAGE
  FARPROC
-@@ -2481,6 +2554,7 @@ FARPROC
+@@ -2481,6 +2555,7 @@ FARPROC
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -387,7 +395,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("Winsock 2")
  WINSOCK_API_LINKAGE
  int
-@@ -2499,6 +2573,8 @@ int
+@@ -2499,6 +2574,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -396,7 +404,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("getservbyname()")
  WINSOCK_API_LINKAGE
  HANDLE
-@@ -2527,6 +2603,8 @@ HANDLE
+@@ -2527,6 +2604,8 @@ HANDLE
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -405,7 +413,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("getservbyport()")
  WINSOCK_API_LINKAGE
  HANDLE
-@@ -2555,6 +2633,8 @@ HANDLE
+@@ -2555,6 +2634,8 @@ HANDLE
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -414,7 +422,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("getprotobyname()")
  WINSOCK_API_LINKAGE
  HANDLE
-@@ -2581,6 +2661,8 @@ HANDLE
+@@ -2581,6 +2662,8 @@ HANDLE
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -423,7 +431,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("getprotobynumber()")
  WINSOCK_API_LINKAGE
  HANDLE
-@@ -2607,6 +2689,8 @@ HANDLE
+@@ -2607,6 +2690,8 @@ HANDLE
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -432,7 +440,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("GetAddrInfoExW()")
  WINSOCK_API_LINKAGE
  HANDLE
-@@ -2633,6 +2717,8 @@ HANDLE
+@@ -2633,6 +2718,8 @@ HANDLE
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -441,7 +449,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("getnameinfo() or GetNameInfoW()")
  WINSOCK_API_LINKAGE
  HANDLE
-@@ -2663,6 +2749,8 @@ HANDLE
+@@ -2663,6 +2750,8 @@ HANDLE
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -450,7 +458,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED
  WINSOCK_API_LINKAGE
  int
-@@ -2681,6 +2769,8 @@ int
+@@ -2681,6 +2770,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -459,7 +467,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("WSAEventSelect()")
  WINSOCK_API_LINKAGE
  int
-@@ -2710,6 +2800,8 @@ int
+@@ -2710,6 +2801,8 @@ int
  /* WinSock 2 API new function prototypes */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -468,7 +476,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  _Must_inspect_result_
  SOCKET
-@@ -2737,6 +2829,8 @@ SOCKET
+@@ -2737,6 +2830,8 @@ SOCKET
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -477,7 +485,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  BOOL
  WSAAPI
-@@ -2754,6 +2848,8 @@ BOOL
+@@ -2754,6 +2849,8 @@ BOOL
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -486,31 +494,34 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -2775,6 +2871,7 @@ WSAConnect(
+@@ -2775,6 +2872,8 @@ WSAConnect(
  #else
  #define WSAConnectByName    WSAConnectByNameA
  #endif
++_Win32_SupportedOS_Windows81_
 +_Win32_SetLastError_
  
  BOOL
  PASCAL
-@@ -2789,6 +2886,7 @@ WSAConnectByNameW(
+@@ -2789,6 +2888,8 @@ WSAConnectByNameW(
      _In_opt_ const struct timeval * timeout,
      _Reserved_ LPWSAOVERLAPPED Reserved);
  
++_Win32_SupportedOS_Windows81_
 +_Win32_SetLastError_
  _WINSOCK_DEPRECATED_BY("WSAConnectByNameW()")
  BOOL
  PASCAL
-@@ -2802,6 +2900,7 @@ WSAConnectByNameA(
+@@ -2802,6 +2903,8 @@ WSAConnectByNameA(
      _Out_writes_bytes_to_opt_(*RemoteAddressLength,*RemoteAddressLength) LPSOCKADDR RemoteAddress,
      _In_opt_ const struct timeval * timeout,
      _Reserved_ LPWSAOVERLAPPED Reserved);
++_Win32_SupportedOS_Windows81_
 +_Win32_SetLastError_
  
  BOOL
  PASCAL
-@@ -2831,6 +2930,8 @@ int
+@@ -2831,6 +2934,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -519,7 +530,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  WSAEVENT
  WSAAPI
-@@ -2848,6 +2949,8 @@ WSAEVENT
+@@ -2848,6 +2953,8 @@ WSAEVENT
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -528,7 +539,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("WSADuplicateSocketW()")
  WINSOCK_API_LINKAGE
  int
-@@ -2857,6 +2960,8 @@ WSADuplicateSocketA(
+@@ -2857,6 +2964,8 @@ WSADuplicateSocketA(
      _In_ DWORD dwProcessId,
      _Out_ LPWSAPROTOCOL_INFOA lpProtocolInfo
      );
@@ -537,7 +548,7 @@ index d92b69cd..da639152 100644
  
  WINSOCK_API_LINKAGE
  int
-@@ -2897,6 +3002,8 @@ int
+@@ -2897,6 +3006,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -546,7 +557,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -2918,6 +3025,8 @@ int
+@@ -2918,6 +3029,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -555,7 +566,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("WSAEnumProtocolsW()")
  WINSOCK_API_LINKAGE
  int
-@@ -2927,6 +3036,8 @@ WSAEnumProtocolsA(
+@@ -2927,6 +3040,8 @@ WSAEnumProtocolsA(
      _Out_writes_bytes_to_opt_(*lpdwBufferLength,*lpdwBufferLength) LPWSAPROTOCOL_INFOA lpProtocolBuffer,
      _Inout_ LPDWORD lpdwBufferLength
      );
@@ -564,7 +575,7 @@ index d92b69cd..da639152 100644
  
  WINSOCK_API_LINKAGE
  int
-@@ -2967,6 +3078,8 @@ int
+@@ -2967,6 +3082,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -573,7 +584,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -2988,6 +3101,8 @@ int
+@@ -2988,6 +3105,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -582,7 +593,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  BOOL
  WSAAPI
-@@ -3016,6 +3131,8 @@ BOOL
+@@ -3016,6 +3135,8 @@ BOOL
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -591,7 +602,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED
  WINSOCK_API_LINKAGE
  BOOL
-@@ -3041,6 +3158,8 @@ BOOL
+@@ -3041,6 +3162,8 @@ BOOL
  #pragma endregion
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -600,7 +611,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -3062,6 +3181,8 @@ int
+@@ -3062,6 +3185,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -609,7 +620,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -3083,6 +3204,8 @@ int
+@@ -3083,6 +3208,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -618,7 +629,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -3116,6 +3239,8 @@ int
+@@ -3116,6 +3243,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -627,7 +638,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  SOCKET
  WSAAPI
-@@ -3147,6 +3272,8 @@ SOCKET
+@@ -3147,6 +3276,8 @@ SOCKET
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -636,7 +647,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -3168,6 +3295,8 @@ int
+@@ -3168,6 +3299,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -645,7 +656,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -3189,6 +3318,8 @@ int
+@@ -3189,6 +3322,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -654,7 +665,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -3221,6 +3352,8 @@ int
+@@ -3221,6 +3356,8 @@ int
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -663,7 +674,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("WSARecv()")
  WINSOCK_API_LINKAGE
  int
-@@ -3244,6 +3377,8 @@ int
+@@ -3244,6 +3381,8 @@ int
  #pragma endregion
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -672,7 +683,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -3277,6 +3412,8 @@ int
+@@ -3277,6 +3416,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -681,7 +692,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  BOOL
  WSAAPI
-@@ -3294,6 +3431,8 @@ BOOL
+@@ -3294,6 +3435,8 @@ BOOL
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -690,7 +701,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -3324,6 +3463,8 @@ int
+@@ -3324,6 +3467,8 @@ int
  
  #if(_WIN32_WINNT >= 0x0600)
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -699,7 +710,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -3342,6 +3483,8 @@ WSASendMsg(
+@@ -3342,6 +3487,8 @@ WSASendMsg(
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -708,7 +719,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("WSASend()")
  WINSOCK_API_LINKAGE
  int
-@@ -3365,6 +3508,8 @@ int
+@@ -3365,6 +3512,8 @@ int
  #pragma endregion
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -717,7 +728,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -3398,6 +3543,8 @@ int
+@@ -3398,6 +3547,8 @@ int
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -726,7 +737,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  BOOL
  WSAAPI
-@@ -3416,6 +3563,8 @@ BOOL
+@@ -3416,6 +3567,8 @@ BOOL
  
  #if INCL_WINSOCK_API_PROTOTYPES
  
@@ -735,7 +746,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("WSASocketW()")
  WINSOCK_API_LINKAGE
  _Must_inspect_result_
-@@ -3430,6 +3579,8 @@ WSASocketA(
+@@ -3430,6 +3583,8 @@ WSASocketA(
      _In_ DWORD dwFlags
      );
  
@@ -744,7 +755,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  _Must_inspect_result_
  SOCKET
-@@ -3482,6 +3633,9 @@ SOCKET
+@@ -3482,6 +3637,9 @@ SOCKET
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -754,7 +765,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  DWORD
  WSAAPI
-@@ -3508,6 +3662,8 @@ DWORD
+@@ -3508,6 +3666,8 @@ DWORD
  
  #if INCL_WINSOCK_API_PROTOTYPES
  
@@ -763,7 +774,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("WSAAddressToStringW()")
  WINSOCK_API_LINKAGE
  INT
-@@ -3519,6 +3675,8 @@ WSAAddressToStringA(
+@@ -3519,6 +3679,8 @@ WSAAddressToStringA(
      _Out_writes_to_(*lpdwAddressStringLength,*lpdwAddressStringLength) LPSTR lpszAddressString,
      _Inout_  LPDWORD             lpdwAddressStringLength
      );
@@ -772,7 +783,7 @@ index d92b69cd..da639152 100644
  
  WINSOCK_API_LINKAGE
  INT
-@@ -3567,6 +3725,8 @@ INT
+@@ -3567,6 +3729,8 @@ INT
  
  #if INCL_WINSOCK_API_PROTOTYPES
  
@@ -781,7 +792,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("WSAStringToAddressW()")
  WINSOCK_API_LINKAGE
  INT
-@@ -3578,6 +3738,8 @@ WSAStringToAddressA(
+@@ -3578,6 +3742,8 @@ WSAStringToAddressA(
      _Out_writes_bytes_to_(*lpAddressLength,*lpAddressLength) LPSOCKADDR lpAddress,
      _Inout_ LPINT               lpAddressLength
      );
@@ -790,7 +801,7 @@ index d92b69cd..da639152 100644
  
  WINSOCK_API_LINKAGE
  INT
-@@ -3629,6 +3791,8 @@ INT
+@@ -3629,6 +3795,8 @@ INT
  
  #if INCL_WINSOCK_API_PROTOTYPES
  
@@ -799,7 +810,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("WSALookupServiceBeginW()")
  WINSOCK_API_LINKAGE
  INT
-@@ -3638,6 +3802,8 @@ WSALookupServiceBeginA(
+@@ -3638,6 +3806,8 @@ WSALookupServiceBeginA(
      _In_ DWORD          dwControlFlags,
      _Out_ LPHANDLE       lphLookup
      );
@@ -808,7 +819,7 @@ index d92b69cd..da639152 100644
  
  WINSOCK_API_LINKAGE
  INT
-@@ -3680,6 +3846,8 @@ INT
+@@ -3680,6 +3850,8 @@ INT
  
  #if INCL_WINSOCK_API_PROTOTYPES
  
@@ -817,7 +828,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("WSALookupServiceNextW()")
  WINSOCK_API_LINKAGE
  INT
-@@ -3688,8 +3856,10 @@ WSALookupServiceNextA(
+@@ -3688,8 +3860,10 @@ WSALookupServiceNextA(
      _In_ HANDLE           hLookup,
      _In_ DWORD            dwControlFlags,
      _Inout_ LPDWORD       lpdwBufferLength,
@@ -829,7 +840,7 @@ index d92b69cd..da639152 100644
  
  WINSOCK_API_LINKAGE
  INT
-@@ -3698,7 +3868,7 @@ WSALookupServiceNextW(
+@@ -3698,7 +3872,7 @@ WSALookupServiceNextW(
      _In_ HANDLE           hLookup,
      _In_ DWORD            dwControlFlags,
      _Inout_ LPDWORD       lpdwBufferLength,
@@ -838,7 +849,7 @@ index d92b69cd..da639152 100644
      );
  #ifdef UNICODE
  #define WSALookupServiceNext  WSALookupServiceNextW
-@@ -3735,6 +3905,8 @@ INT
+@@ -3735,6 +3909,8 @@ INT
  
  #if(_WIN32_WINNT >= 0x0501)
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -847,7 +858,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  INT
  WSAAPI
-@@ -3767,6 +3939,8 @@ INT
+@@ -3767,6 +3943,8 @@ INT
  #endif //(_WIN32_WINNT >= 0x0501)
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -856,7 +867,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  INT
  WSAAPI
-@@ -3787,6 +3961,8 @@ INT
+@@ -3787,6 +3965,8 @@ INT
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -865,7 +876,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("WSAInstallServiceClassW()")
  WINSOCK_API_LINKAGE
  INT
-@@ -3794,6 +3970,8 @@ WSAAPI
+@@ -3794,6 +3974,8 @@ WSAAPI
  WSAInstallServiceClassA(
      _In_  LPWSASERVICECLASSINFOA   lpServiceClassInfo
      );
@@ -874,7 +885,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  INT
  WSAAPI
-@@ -3826,6 +4004,8 @@ INT
+@@ -3826,6 +4008,8 @@ INT
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -883,7 +894,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  INT
  WSAAPI
-@@ -3848,6 +4028,8 @@ INT
+@@ -3848,6 +4032,8 @@ INT
  #if INCL_WINSOCK_API_PROTOTYPES
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -892,7 +903,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("WSAGetServiceClassInfoW()")
  WINSOCK_API_LINKAGE
  INT
-@@ -3860,6 +4042,8 @@ WSAGetServiceClassInfoA(
+@@ -3860,6 +4046,8 @@ WSAGetServiceClassInfoA(
      );
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM) */
  #pragma endregion
@@ -901,7 +912,7 @@ index d92b69cd..da639152 100644
  
  WINSOCK_API_LINKAGE
  INT
-@@ -3907,21 +4091,25 @@ INT
+@@ -3907,21 +4095,25 @@ INT
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -929,7 +940,7 @@ index d92b69cd..da639152 100644
      );
  
  #ifdef UNICODE
-@@ -3931,21 +4119,25 @@ WSAEnumNameSpaceProvidersW(
+@@ -3931,21 +4123,25 @@ WSAEnumNameSpaceProvidersW(
  #endif /* !UNICODE */
  
  #if(_WIN32_WINNT >= 0x0600 )
@@ -957,7 +968,7 @@ index d92b69cd..da639152 100644
      );
  
  #ifdef UNICODE
-@@ -4006,6 +4198,8 @@ INT
+@@ -4006,6 +4202,8 @@ INT
  #if INCL_WINSOCK_API_PROTOTYPES
  #pragma region Desktop Family or OneCore Family
  #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -966,7 +977,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("WSAGetServiceClassNameByClassIdW()")
  WINSOCK_API_LINKAGE
  _Success_(return == 0) INT
-@@ -4017,6 +4211,8 @@ WSAGetServiceClassNameByClassIdA(
+@@ -4017,6 +4215,8 @@ WSAGetServiceClassNameByClassIdA(
      );
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM) */
  #pragma endregion
@@ -975,7 +986,7 @@ index d92b69cd..da639152 100644
  
  WINSOCK_API_LINKAGE
  _Success_(return == 0) INT
-@@ -4061,6 +4257,8 @@ INT
+@@ -4061,6 +4261,8 @@ INT
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -984,7 +995,7 @@ index d92b69cd..da639152 100644
  _WINSOCK_DEPRECATED_BY("WSASetServiceW()")
  WINSOCK_API_LINKAGE
  INT
-@@ -4070,6 +4268,8 @@ WSASetServiceA(
+@@ -4070,6 +4272,8 @@ WSASetServiceA(
      _In_ WSAESETSERVICEOP essoperation,
      _In_ DWORD dwControlFlags
      );
@@ -993,7 +1004,7 @@ index d92b69cd..da639152 100644
  
  WINSOCK_API_LINKAGE
  INT
-@@ -4110,6 +4310,8 @@ INT
+@@ -4110,6 +4314,8 @@ INT
  #endif /* INCL_WINSOCK_API_TYPEDEFS */
  
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -1002,7 +1013,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  INT
  WSAAPI
-@@ -4132,6 +4334,8 @@ INT
+@@ -4132,6 +4338,8 @@ INT
  
  #if(_WIN32_WINNT >= 0x0600)
  #if INCL_WINSOCK_API_PROTOTYPES
@@ -1011,7 +1022,7 @@ index d92b69cd..da639152 100644
  WINSOCK_API_LINKAGE
  int
  WSAAPI
-@@ -4332,3 +4536,12 @@ typedef struct timeval FAR *LPTIMEVAL;
+@@ -4332,3 +4540,12 @@ typedef struct timeval FAR *LPTIMEVAL;
  
  #endif  /* _WINSOCK2API_ */
  

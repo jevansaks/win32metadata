@@ -1,0 +1,20 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/opcobjectmodel.idl b/generation/WinSDK/RecompiledIdlHeaders/um/opcobjectmodel.idl
+index e4b7245b..a392303a 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/opcobjectmodel.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/opcobjectmodel.idl
+@@ -1,3 +1,14 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcPackage;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcPart;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcPartEnumerator;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcPartSet;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcRelationship;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcRelationshipEnumerator;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcRelationshipSet;")
++cpp_quote("#endif")
++
+ //+--------------------------------------------------------------------------
+ //
+ //  Copyright (c) Microsoft Corporation.  All rights reserved.

@@ -1,11 +1,13 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/vpnotify.h b/generation/WinSDK/RecompiledIdlHeaders/um/vpnotify.h
-index 87868f6d..7000525f 100644
+index 87868f6d..68fcabe7 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/vpnotify.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/vpnotify.h
-@@ -1,3 +1,8 @@
+@@ -1,3 +1,10 @@
 +#include <win32metadata_annotations.h>
 +#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows2000_ IVPNotify;
++struct _Win32_SupportedOS_Windows2000_ IVPNotify2;
 +struct _Win32_SupportedOS_Windows2000_ IVPBaseNotify;
 +#endif
 +

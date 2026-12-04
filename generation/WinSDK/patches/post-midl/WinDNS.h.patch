@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinDNS.h b/generation/WinSDK/RecompiledIdlHeaders/um/WinDNS.h
-index b0b867d7..12a6029c 100644
+index b0b867d7..f6ef5ebf 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/WinDNS.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/WinDNS.h
 @@ -1,3 +1,4 @@
@@ -208,7 +208,20 @@ index b0b867d7..12a6029c 100644
  
  DNS_STATUS
  WINAPI
-@@ -1241,6 +1271,7 @@ DnsValidateName_A(
+@@ -1230,17 +1260,20 @@ typedef enum _DNS_NAME_FORMAT
+ DNS_NAME_FORMAT;
+ 
+ 
++_Win32_SupportedOS_Windows2000_
+ DNS_STATUS
+ DnsValidateName_W(
+     _In_    PCWSTR          pszName,
+     _In_    DNS_NAME_FORMAT Format
+     );
+ 
++_Win32_SupportedOS_Windows2000_
+ DNS_STATUS
+ DnsValidateName_A(
      _In_    PCSTR           pszName,
      _In_    DNS_NAME_FORMAT Format
      );
@@ -216,7 +229,7 @@ index b0b867d7..12a6029c 100644
  
  DNS_STATUS
  DnsValidateName_UTF8(
-@@ -1271,6 +1302,7 @@ DnsValidateName_UTF8(
+@@ -1271,6 +1304,7 @@ DnsValidateName_UTF8(
  
  // Winsock2.h must be included before windns.h to use the validate server function
  #ifdef _WS2DEF_
@@ -224,7 +237,7 @@ index b0b867d7..12a6029c 100644
  
  DNS_STATUS
  DnsValidateServerStatus(
-@@ -1285,6 +1317,7 @@ DnsValidateServerStatus(
+@@ -1285,6 +1319,7 @@ DnsValidateServerStatus(
  //  DNS name comparison
  //
  
@@ -232,7 +245,7 @@ index b0b867d7..12a6029c 100644
  BOOL
  WINAPI
  DnsNameCompare_A(
-@@ -1292,6 +1325,7 @@ DnsNameCompare_A(
+@@ -1292,6 +1327,7 @@ DnsNameCompare_A(
      _In_    PCSTR           pName2
      );
  
@@ -240,7 +253,7 @@ index b0b867d7..12a6029c 100644
  BOOL
  WINAPI
  DnsNameCompare_W(
-@@ -1304,6 +1338,7 @@ DnsNameCompare_W(
+@@ -1304,6 +1340,7 @@ DnsNameCompare_W(
  #else
  #define DnsNameCompare(n1,n2)   DnsNameCompare_A( (n1),(n2) )
  #endif
@@ -248,7 +261,7 @@ index b0b867d7..12a6029c 100644
  
  
  
-@@ -1321,6 +1356,7 @@ DnsWriteQuestionToBuffer_W(
+@@ -1321,6 +1358,7 @@ DnsWriteQuestionToBuffer_W(
      _In_        WORD                Xid,
      _In_        BOOL                fRecursionDesired
      );
@@ -256,7 +269,7 @@ index b0b867d7..12a6029c 100644
  
  BOOL
  WINAPI
-@@ -1332,6 +1368,7 @@ DnsWriteQuestionToBuffer_UTF8(
+@@ -1332,6 +1370,7 @@ DnsWriteQuestionToBuffer_UTF8(
      _In_        WORD                Xid,
      _In_        BOOL                fRecursionDesired
      );
@@ -264,7 +277,7 @@ index b0b867d7..12a6029c 100644
  
  DNS_STATUS
  WINAPI
-@@ -1340,6 +1377,7 @@ DnsExtractRecordsFromMessage_W(
+@@ -1340,6 +1379,7 @@ DnsExtractRecordsFromMessage_W(
      _In_            WORD                wMessageLength,
      _Outptr_     PDNS_RECORD *       ppRecord
      );
@@ -272,7 +285,7 @@ index b0b867d7..12a6029c 100644
  
  DNS_STATUS
  WINAPI
-@@ -1348,6 +1386,7 @@ DnsExtractRecordsFromMessage_UTF8(
+@@ -1348,6 +1388,7 @@ DnsExtractRecordsFromMessage_UTF8(
      _In_            WORD                wMessageLength,
      _Outptr_     PDNS_RECORD *       ppRecord
      );
@@ -280,7 +293,7 @@ index b0b867d7..12a6029c 100644
  
  
  
-@@ -1364,6 +1403,7 @@ DnsGetProxyInformation(
+@@ -1364,6 +1405,7 @@ DnsGetProxyInformation(
      _In_opt_    DNS_PROXY_COMPLETION_ROUTINE    completionRoutine,
      _In_opt_    void *                          completionContext
      );
@@ -288,7 +301,7 @@ index b0b867d7..12a6029c 100644
  
  VOID
  WINAPI
-@@ -1674,6 +1714,7 @@ typedef struct _DNS_SERVICE_INSTANCE
+@@ -1674,6 +1716,7 @@ typedef struct _DNS_SERVICE_INSTANCE
  } DNS_SERVICE_INSTANCE, *PDNS_SERVICE_INSTANCE;
  
  #ifndef __midl
@@ -296,7 +309,7 @@ index b0b867d7..12a6029c 100644
  
  PDNS_SERVICE_INSTANCE
  WINAPI
-@@ -1689,12 +1730,14 @@ DnsServiceConstructInstance(
+@@ -1689,12 +1732,14 @@ DnsServiceConstructInstance(
      _In_reads_(dwPropertiesCount) PCWSTR *keys,
      _In_reads_(dwPropertiesCount) PCWSTR *values
      );
@@ -311,7 +324,7 @@ index b0b867d7..12a6029c 100644
  
  VOID
  WINAPI
-@@ -1747,6 +1790,8 @@ typedef struct _DNS_SERVICE_BROWSE_REQUEST
+@@ -1747,6 +1792,8 @@ typedef struct _DNS_SERVICE_BROWSE_REQUEST
  } DNS_SERVICE_BROWSE_REQUEST, *PDNS_SERVICE_BROWSE_REQUEST;
  
  #pragma warning(pop)
@@ -320,7 +333,7 @@ index b0b867d7..12a6029c 100644
  
  DNS_STATUS
  WINAPI
-@@ -1754,6 +1799,8 @@ DnsServiceBrowse(
+@@ -1754,6 +1801,8 @@ DnsServiceBrowse(
      _In_    PDNS_SERVICE_BROWSE_REQUEST    pRequest,
      _Inout_ PDNS_SERVICE_CANCEL            pCancel
      );
@@ -329,7 +342,7 @@ index b0b867d7..12a6029c 100644
  
  DNS_STATUS
  WINAPI
-@@ -1783,6 +1830,8 @@ typedef struct _DNS_SERVICE_RESOLVE_REQUEST{
+@@ -1783,6 +1832,8 @@ typedef struct _DNS_SERVICE_RESOLVE_REQUEST{
      PDNS_SERVICE_RESOLVE_COMPLETE pResolveCompletionCallback;
      PVOID pQueryContext;
  } DNS_SERVICE_RESOLVE_REQUEST, *PDNS_SERVICE_RESOLVE_REQUEST;
@@ -338,7 +351,7 @@ index b0b867d7..12a6029c 100644
  
  DNS_STATUS
  WINAPI
-@@ -1790,6 +1839,8 @@ DnsServiceResolve(
+@@ -1790,6 +1841,8 @@ DnsServiceResolve(
      _In_    PDNS_SERVICE_RESOLVE_REQUEST    pRequest,
      _Inout_ PDNS_SERVICE_CANCEL             pCancel
      );
@@ -347,7 +360,7 @@ index b0b867d7..12a6029c 100644
  
  DNS_STATUS
  WINAPI
-@@ -1821,6 +1872,8 @@ typedef struct _DNS_SERVICE_REGISTER_REQUEST{
+@@ -1821,6 +1874,8 @@ typedef struct _DNS_SERVICE_REGISTER_REQUEST{
      HANDLE hCredentials;
      BOOL unicastEnabled;
  } DNS_SERVICE_REGISTER_REQUEST, *PDNS_SERVICE_REGISTER_REQUEST;
@@ -356,7 +369,7 @@ index b0b867d7..12a6029c 100644
  
  DWORD
  WINAPI
-@@ -1828,6 +1881,8 @@ DnsServiceRegister(
+@@ -1828,6 +1883,8 @@ DnsServiceRegister(
      _In_    PDNS_SERVICE_REGISTER_REQUEST   pRequest,
      _Inout_opt_ PDNS_SERVICE_CANCEL             pCancel
      );
@@ -365,7 +378,7 @@ index b0b867d7..12a6029c 100644
  
  DWORD
  WINAPI
-@@ -1835,6 +1890,7 @@ DnsServiceDeRegister(
+@@ -1835,6 +1892,7 @@ DnsServiceDeRegister(
      _In_    PDNS_SERVICE_REGISTER_REQUEST   pRequest,
      _Inout_opt_ PDNS_SERVICE_CANCEL             pCancel
      );
@@ -373,7 +386,7 @@ index b0b867d7..12a6029c 100644
  
  DWORD
  WINAPI
-@@ -1876,11 +1932,15 @@ typedef struct _MDNS_QUERY_REQUEST
+@@ -1876,11 +1934,15 @@ typedef struct _MDNS_QUERY_REQUEST
      BOOL                    fAnswerReceived; // Reserved
      ULONG                   ulResendCount;   // Reserved
  } MDNS_QUERY_REQUEST, *PMDNS_QUERY_REQUEST;
@@ -389,7 +402,7 @@ index b0b867d7..12a6029c 100644
  
  DNS_STATUS WINAPI DnsStopMulticastQuery(
      _Inout_     PMDNS_QUERY_HANDLE pHandle
-@@ -1904,3 +1964,8 @@ DnsIsZtEnabled(VOID);
+@@ -1904,3 +1966,8 @@ DnsIsZtEnabled(VOID);
  #pragma endregion
  
  #endif // _WINDNS_INCLUDED_
