@@ -32,6 +32,7 @@ interface IWSDAttachment;
 interface IWSDOutboundAttachment;
 interface IWSDInboundAttachment;
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("HRESULT WINAPI")
 cpp_quote("WSDCreateOutboundAttachment(")
 cpp_quote("    _Outptr_ IWSDOutboundAttachment** ppAttachment);")

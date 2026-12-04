@@ -91,6 +91,7 @@ struct _Win32_SupportedOS_WindowsVista_ IWSDOutboundAttachment;
 
 
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDCreateOutboundAttachment(
     _Outptr_ IWSDOutboundAttachment** ppAttachment);

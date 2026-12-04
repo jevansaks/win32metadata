@@ -45,12 +45,14 @@ interface IWSDiscoveryPublisher;
 interface IWSDiscoveryPublisherNotify;
 interface IWSDScopeMatchingRule;
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("HRESULT WINAPI")
 cpp_quote("WSDCreateDiscoveryProvider(")
 cpp_quote("    IWSDXMLContext* pContext,")
 cpp_quote("    _Outptr_ IWSDiscoveryProvider** ppProvider);")
 
 cpp_quote("#if (WINVER >= _WIN32_WINNT_WIN7)")
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote("HRESULT WINAPI")
 cpp_quote("WSDCreateDiscoveryProvider2(")
 cpp_quote("    IWSDXMLContext* pContext,")
@@ -178,12 +180,14 @@ interface IWSDiscoveredService : IUnknown
         [out, annotation("_Out_")] ULONGLONG* pullInstanceId);
 }
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("HRESULT WINAPI")
 cpp_quote("WSDCreateDiscoveryPublisher(")
 cpp_quote("    IWSDXMLContext* pContext,")
 cpp_quote("    _Outptr_ IWSDiscoveryPublisher** ppPublisher);")
 
 cpp_quote("#if (WINVER >= _WIN32_WINNT_WIN7)")
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote("HRESULT WINAPI")
 cpp_quote("WSDCreateDiscoveryPublisher2(")
 cpp_quote("    IWSDXMLContext* pContext,")

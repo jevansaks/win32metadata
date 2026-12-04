@@ -1109,6 +1109,78 @@ dependent SDK cases already passed (MediaFoundation, 91.418 seconds; shipped
 proofs, 3.942 seconds). This is not a full SDK-suite result and does not
 diagnose or resolve the separate hosted execution-limit blocker.
 
+### Complete WSD factory/XML availability
+
+The remaining **17 WSD factory/XML export dates** now precede their actual
+native prototypes in six queued original-IDL owners. These prototypes split
+`HRESULT WINAPI` and the function name across consecutive `cpp_quote` lines;
+earlier bounded exporter discovery missed that authored shape. The existing
+reader and availability vocabulary already handle it; no reader change,
+new annotation or sidecar fallback is required.
+
+| Original-IDL owner | Export dates transferred |
+|---|---:|
+| `Wsdattachment.idl` | 1 |
+| `Wsdbase.idl` | 4 |
+| `Wsdclient.idl` | 3 |
+| `Wsddisco.idl` | 4 |
+| `Wsdhost.idl` | 3 |
+| `Wsdxml.idl` | 2 |
+
+`WSDCreateDeviceProxy2`, `WSDCreateDiscoveryProvider2`,
+`WSDCreateDiscoveryPublisher2` and `WSDCreateDeviceHost2` retain
+`windows6.1`; the other thirteen retain `windows6.0.6000`. The exact
+identities and retired rows are recorded in
+`source-owner-interface-retirements.csv`. All six complete pinned pre-MIDL
+patches replay against SDK 10.0.28000.2705. Six real MIDL roots use a
+21-source converted import/include closure, including the actual imported
+`wincrypt.idl` dependency that the output catalog intentionally excludes.
+Every generated header byte is identical to predecessor
+`e12b5a4aa7b4136880b00b3cc2cdc853de3463a8` after removing only the seventeen
+new function prefixes: no declaration, GUID, interface date, SAL, native
+storage or ABI change is hidden by normalization.
+
+The first scratch replay used mixed-case command-input basenames and
+therefore changed MIDL guard/implicit-interface/anonymous-tag spellings.
+That replay was rejected and its raw differences retained. Using the
+existing lower-case production-style command spelling conserves every
+other byte without changing a reader remap. The retained
+`__MIDL___MIDL_itf_wsdxml_0000_0000_0001=WSDXML_OP` mapping still names
+the actual production enum; no retained WSD line/column selector needs
+updating.
+
+All four real `WebServicesOnDevices` production scrapes pass: crossarch,
+x86, x64 and ARM64. Complete actual common-output readback finds exactly
+one direct availability attribute and one native transport fact for
+each of the seventeen functions, with unchanged `wsdapi.dll`, entrypoint
+and disabled error capture. The three-target final-WinMD fixture passes
+**3/3**, retaining complete genuine referenced SDK type definitions,
+original pointer identities and exact full metadata bytes versus the
+independently frozen legacy facts. Its initial missing-dependency control
+failures were fixture-scope errors, not a production reader gap. The
+fixture retains only the factory/reference closure, not unrelated SDK
+exports or fabricated opaque types; SDK/replayed declarations must have
+identical return and parameter syntax. The other existing availability
+controls pass **40/40**. Neither these checks nor the scoped MIDL replay
+are a new complete SDK generation or a passing ordinary CI result.
+
+Continuation totals are now **1,500 whole native-input row transfers**,
+74 native redundancies, four manual-input redundancies and 1,536
+ineffective-input retirements, plus the separate mixed font transfer.
+The RSP residues become **6 LastError / 519 availability / 175
+manual-library**; enum JSON, HANDLE/autoTypes, callback, emitter and
+scraper counts are unchanged.
+
+The refreshed availability inventory still distinguishes seven typed
+rows without a fact in retained actual output, 281 other rows without
+a matching output fact, 230 previously imported-method rows and the
+nonimported `IsVolumeSnapshotted` row. Of those imported rows, **144
+P2P selectors** consume the retained `RecompiledIdlHeaders/um/p2p.h`
+compatibility header: the selected SDK ships neither `p2p.h` nor
+`p2p.idl`. They are not ordinary selected-shipped-header transfers.
+Their provenance and semantic ownership remain explicit review work,
+not a reader-feature count or permission to resurrect removed SDK input.
+
 ## Actual emitted 3f45 checkpoint
 
 Run `47256611340` emitted WinMD artifact `15810782090`, SHA256

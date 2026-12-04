@@ -121,11 +121,13 @@ struct _Win32_SupportedOS_WindowsVista_ IWSDScopeMatchingRule;
 
 
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDCreateDiscoveryProvider(
     IWSDXMLContext* pContext,
     _Outptr_ IWSDiscoveryProvider** ppProvider);
 #if (WINVER >= _WIN32_WINNT_WIN7)
+_Win32_SupportedOS_Windows7_
 HRESULT WINAPI
 WSDCreateDiscoveryProvider2(
     IWSDXMLContext* pContext,
@@ -673,11 +675,13 @@ EXTERN_C const IID IID_IWSDiscoveredService;
 /* interface __MIDL_itf_wsddisco_0000_0003 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDCreateDiscoveryPublisher(
     IWSDXMLContext* pContext,
     _Outptr_ IWSDiscoveryPublisher** ppPublisher);
 #if (WINVER >= _WIN32_WINNT_WIN7)
+_Win32_SupportedOS_Windows7_
 HRESULT WINAPI
 WSDCreateDiscoveryPublisher2(
     IWSDXMLContext* pContext,

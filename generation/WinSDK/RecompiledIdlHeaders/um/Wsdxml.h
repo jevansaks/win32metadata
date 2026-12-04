@@ -214,11 +214,13 @@ enum __MIDL___MIDL_itf_wsdxml_0000_0000_0001
 #define WSDXML_TYPE_ENCODING(typeIndex,layerNumber) ((((DWORD)layerNumber) << 28) | typeIndex)
 #define WSDXML_NAMESPACE_ENCODING(namespaceIndex,layerNumber) ((((WORD)layerNumber) << 12) | namespaceIndex)
 #define WSDXML_NAME_ENCODING(nameIndex,nameSpaceEncoding) ((((DWORD)nameSpaceEncoding) << 16) | nameIndex)
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDXMLGetNameFromBuiltinNamespace(
     _In_ LPCWSTR pszNamespace,
     _In_ LPCWSTR pszName,
     _Outptr_ WSDXML_NAME** ppName);
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDXMLCreateContext(
     _Outptr_ IWSDXMLContext** ppContext);

@@ -96,11 +96,13 @@ struct _Win32_SupportedOS_WindowsVista_ IWSDServiceMessaging;
 
 
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDCreateDeviceHost(
     _In_ LPCWSTR pszLocalId,
     IWSDXMLContext* pContext,
     _Outptr_ IWSDDeviceHost** ppDeviceHost);
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDCreateDeviceHostAdvanced(
     _In_ LPCWSTR pszLocalId,
@@ -109,6 +111,7 @@ WSDCreateDeviceHostAdvanced(
     DWORD dwHostAddressCount,
     _Outptr_ IWSDDeviceHost** ppDeviceHost);
 #if (WINVER >= _WIN32_WINNT_WIN7)
+_Win32_SupportedOS_Windows7_
 HRESULT WINAPI
 WSDCreateDeviceHost2(
     _In_ LPCWSTR pszLocalId,

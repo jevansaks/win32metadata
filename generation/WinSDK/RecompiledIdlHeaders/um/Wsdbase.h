@@ -663,6 +663,7 @@ EXTERN_C const IID IID_IWSDMessageParameters;
 /* interface __MIDL_itf_wsdbase_0000_0003 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDCreateUdpMessageParameters(
     IWSDUdpMessageParameters** ppTxParams);
@@ -829,6 +830,7 @@ EXTERN_C const IID IID_IWSDUdpMessageParameters;
 /* interface __MIDL_itf_wsdbase_0000_0004 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDCreateUdpAddress(
     _Outptr_ IWSDUdpAddress** ppAddress);
@@ -1127,6 +1129,7 @@ EXTERN_C const IID IID_IWSDUdpAddress;
 /* interface __MIDL_itf_wsdbase_0000_0005 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDCreateHttpMessageParameters(
     _Outptr_ IWSDHttpMessageParameters** ppTxParams);
@@ -1371,6 +1374,7 @@ EXTERN_C const IID IID_IWSDHttpMessageParameters;
 /* interface __MIDL_itf_wsdbase_0000_0006 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDCreateHttpAddress(
     _Outptr_ IWSDHttpAddress** ppAddress);

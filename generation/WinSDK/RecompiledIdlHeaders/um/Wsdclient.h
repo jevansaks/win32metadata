@@ -141,12 +141,14 @@ struct _Win32_SupportedOS_Windows7_ IWSDServiceProxyEventing;
 
 
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDCreateDeviceProxy(
     _In_ LPCWSTR pszDeviceId,
     _In_ LPCWSTR pszLocalId,
     IWSDXMLContext* pContext,
     _Outptr_ IWSDDeviceProxy** ppDeviceProxy);
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDCreateDeviceProxyAdvanced(
     _In_ LPCWSTR pszDeviceId,
@@ -155,6 +157,7 @@ WSDCreateDeviceProxyAdvanced(
     IWSDXMLContext* pContext,
     _Outptr_ IWSDDeviceProxy** ppDeviceProxy);
 #if (WINVER >= _WIN32_WINNT_WIN7)
+_Win32_SupportedOS_Windows7_
 HRESULT WINAPI
 WSDCreateDeviceProxy2(
     _In_ LPCWSTR pszDeviceId,

@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Wsdbase.idl b/generation/WinSDK/RecompiledIdlHeaders/um/Wsdbase.idl
-index 2fc8faef..066e15b8 100644
+index 2fc8faef..5da447a0 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/Wsdbase.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/Wsdbase.idl
 @@ -1,3 +1,17 @@
@@ -21,3 +21,35 @@ index 2fc8faef..066e15b8 100644
  //+-------------------------------------------------------------------------
  //
  //  Microsoft Windows
+@@ -272,6 +286,7 @@ interface IWSDMessageParameters : IUnknown
+ //
+ // Helper for creating UDP message parameters
+ //
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote("HRESULT WINAPI")
+ cpp_quote("WSDCreateUdpMessageParameters(")
+ cpp_quote("    IWSDUdpMessageParameters** ppTxParams);")
+@@ -309,6 +324,7 @@ interface IWSDUdpMessageParameters : IWSDMessageParameters
+ //
+ // Helper for creating UDP address
+ //
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote("HRESULT WINAPI")
+ cpp_quote("WSDCreateUdpAddress(")
+ cpp_quote("    _Outptr_ IWSDUdpAddress** ppAddress);")
+@@ -383,6 +399,7 @@ interface IWSDUdpAddress : IWSDTransportAddress
+ //
+ // Helper for creating http message parameters
+ //
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote("HRESULT WINAPI")
+ cpp_quote("WSDCreateHttpMessageParameters(")
+ cpp_quote("    _Outptr_ IWSDHttpMessageParameters** ppTxParams);")
+@@ -429,6 +446,7 @@ interface IWSDHttpMessageParameters : IWSDMessageParameters
+ //
+ // Helper for creating HTTP address objects
+ //
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote("HRESULT WINAPI")
+ cpp_quote("WSDCreateHttpAddress(")
+ cpp_quote("    _Outptr_ IWSDHttpAddress** ppAddress);")
