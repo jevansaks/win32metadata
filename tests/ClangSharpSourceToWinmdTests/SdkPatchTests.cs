@@ -2664,7 +2664,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
             CollectionAssert.AreEqual(outputs[1], outputs[2]);
         }
 
-        private static string Direct3DPackagePath()
+        internal static string Direct3DPackagePath()
         {
             var result = LastErrorHeaderTests.Run("pwsh", "-NoProfile", "-NonInteractive", "-Command",
                 ". " + Quote(Script("CommonUtils.ps1")) +

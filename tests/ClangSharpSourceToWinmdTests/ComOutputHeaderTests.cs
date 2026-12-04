@@ -255,6 +255,94 @@ struct IHlink : IUnknown {};
         [DataRow("i686-pc-windows-msvc")]
         [DataRow("x86_64-pc-windows-msvc")]
         [DataRow("aarch64-pc-windows-msvc")]
+        public void QuotedCallbackSdkOwners_HeaderOnlyPreservesEveryFinalMetadataByte(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string native = Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um");
+            string sdk = Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0", "um");
+            const string prefix = @"
+#define WINAPI __stdcall
+#define STDAPICALLTYPE __stdcall
+typedef long HRESULT;
+typedef long LONG;
+typedef unsigned long DWORD;
+typedef __SIZE_TYPE__ SIZE_T;
+struct HWND__ { int unused; };
+typedef HWND__* HWND;
+struct GUID { unsigned long Data1; unsigned short Data2, Data3; unsigned char Data4[8]; };
+typedef const GUID& REFIID;
+typedef const void* LPCVOID;
+typedef const wchar_t* LPCWSTR;
+";
+            var owners = new[]
+            {
+                (Idl: "OleAcc.idl", Header: "oleacc.h", Names: new[]
+                    { "LPFNACCESSIBLEOBJECTFROMWINDOW", "LPFNCREATESTDACCESSIBLEOBJECT" }, Parameter: "ppvObject"),
+                (Idl: "d3d12.idl", Header: "d3d12.h", Names: new[]
+                    { "PFN_D3D12_CREATE_ROOT_SIGNATURE_DESERIALIZER",
+                      "PFN_D3D12_CREATE_VERSIONED_ROOT_SIGNATURE_DESERIALIZER",
+                      "PFN_D3D12_CREATE_VERSIONED_ROOT_SIGNATURE_DESERIALIZER_FROM_SUBOBJECT_IN_LIBRARY" },
+                    Parameter: "ppRootSignatureDeserializer"),
+            };
+            string before = prefix, after = prefix;
+            var remaps = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var owner in owners)
+            {
+                string original = File.ReadAllText(owner.Idl == "d3d12.idl"
+                    ? Path.Combine(SdkPatchTests.Direct3DPackagePath(), "build", "native", "include", owner.Header)
+                    : Path.Combine(sdk, owner.Header));
+                string current = File.ReadAllText(Path.Combine(native, owner.Header));
+                string quotes = string.Join("\n", Regex.Matches(File.ReadAllText(Path.Combine(native, owner.Idl)),
+                    @"cpp_quote\s*\(\s*""((?:\\.|[^""\\])*)""\s*\)")
+                    .Select(match => match.Groups[1].Value.Replace("\\\"", "\"")));
+                foreach (string name in owner.Names)
+                {
+                    string pattern = @"typedef\s+HRESULT\s*\((?:WINAPI|STDAPICALLTYPE)\s*\*\s*" +
+                        Regex.Escape(name) + @"\)\s*\([^;]+;";
+                    string old = Regex.Match(original, pattern).Value;
+                    string declaration = Regex.Match(current, pattern).Value;
+                    Assert.IsTrue(old.Length > 0, name);
+                    StringAssert.Contains(declaration, "_COM_Outptr_ void** " + owner.Parameter);
+                    string expected = owner.Idl == "OleAcc.idl"
+                        ? old.Replace("void** " + owner.Parameter, "_COM_Outptr_ void** " + owner.Parameter)
+                        : old.Replace("_Out_ void** " + owner.Parameter, "_COM_Outptr_ void** " + owner.Parameter);
+                    Assert.AreEqual(expected, declaration, name);
+                    Assert.AreEqual(declaration.Replace("\r\n", "\n"), Regex.Match(quotes, pattern).Value, owner.Idl);
+                    before += old + "\n";
+                    after += declaration + "\n";
+                    remaps.Add(name + "::" + owner.Parameter, "[ComOutPtr]");
+                }
+            }
+            string sidecars = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "emitter.settings.rsp"));
+            foreach (string selector in remaps.Keys)
+                Assert.IsFalse(sidecars.Contains(selector + "=", StringComparison.Ordinal), selector);
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(before, target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            byte[] expectedBytes = File.ReadAllBytes(fixture.Emit(remaps));
+            result = fixture.Scrape(after, target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            string output = fixture.Emit();
+            CollectionAssert.AreEqual(expectedBytes, File.ReadAllBytes(output));
+            CollectionAssert.AreEqual(expectedBytes, File.ReadAllBytes(fixture.Emit(remaps)));
+            using var pe = new PEReader(File.OpenRead(output));
+            var reader = pe.GetMetadataReader();
+            foreach (string name in owners.SelectMany(owner => owner.Names))
+            {
+                var type = reader.TypeDefinitions.Select(reader.GetTypeDefinition)
+                    .Single(type => reader.GetString(type.Name) == name);
+                var invoke = type.GetMethods().Select(reader.GetMethodDefinition)
+                    .Single(method => reader.GetString(method.Name) == "Invoke");
+                var parameter = reader.GetParameter(invoke.GetParameters().Last());
+                Assert.AreEqual(ParameterAttributes.Out, parameter.Attributes, name);
+                ParameterHeaderTests.AssertAttribute(reader, parameter, "ComOutPtrAttribute");
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
         public void PrintingDirectSdkOwners_HeaderOnlyPreservesEveryFinalMetadataByte(string target)
         {
             string root = LastErrorHeaderTests.RepositoryRoot();
