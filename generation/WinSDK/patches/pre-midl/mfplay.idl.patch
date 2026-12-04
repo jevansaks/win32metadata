@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mfplay.idl b/generation/WinSDK/RecompiledIdlHeaders/um/mfplay.idl
-index 8d8b8736..1690d36e 100644
+index 8d8b8736..35bf9bec 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/mfplay.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/mfplay.idl
 @@ -1,3 +1,10 @@
@@ -14,3 +14,11 @@ index 8d8b8736..1690d36e 100644
  //*@@@+++@@@@******************************************************************
  //
  // Microsoft Windows Media Foundation
+@@ -203,6 +210,7 @@ typedef [v1_enum] enum _MFP_CREDENTIAL_FLAGS
+ ///     Return Media Player interface.
+ /// </param>
+ 
++cpp_quote("_Win32_SupportedOS_Windows7_")
+ cpp_quote( "STDAPI MFPCreateMediaPlayer(" )
+ cpp_quote( "            _In_opt_  LPCWSTR pwszURL," )
+ cpp_quote( "            _In_      BOOL fStartPlayback," )

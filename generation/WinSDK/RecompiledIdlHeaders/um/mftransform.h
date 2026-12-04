@@ -1719,6 +1719,7 @@ EXTERN_C const DECLSPEC_SELECTANY GUID MFT_ENUM_TRANSCODE_ONLY_ATTRIBUTE = { 0x1
 #pragma endregion
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
+_Win32_SupportedOS_Windows7_
 STDAPI
 MFCreateTransformActivate(
     _Out_ IMFActivate** ppActivate

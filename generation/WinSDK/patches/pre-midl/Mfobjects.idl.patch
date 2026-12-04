@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Mfobjects.idl b/generation/WinSDK/RecompiledIdlHeaders/um/Mfobjects.idl
-index 0f09fac8..d071a738 100644
+index 0f09fac8..6f5a5fcd 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/Mfobjects.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/Mfobjects.idl
 @@ -1,3 +1,34 @@
@@ -38,7 +38,21 @@ index 0f09fac8..d071a738 100644
  cpp_quote("#include <winapifamily.h>")
  
  //*@@@+++@@@@******************************************************************
-@@ -1510,7 +1541,7 @@ interface IMFDXGIBuffer :  IUnknown
+@@ -987,11 +1018,13 @@ enum MF_ATTRIBUTE_SERIALIZE_OPTIONS
+     MF_ATTRIBUTE_SERIALIZE_UNKNOWN_BYREF = 0x00000001,
+ };
+ 
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote( "STDAPI MFSerializeAttributesToStream(")
+ cpp_quote( "  IMFAttributes * pAttr, ")
+ cpp_quote( "  DWORD dwOptions, ")
+ cpp_quote( "  IStream * pStm);")
+ 
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote( "STDAPI MFDeserializeAttributesFromStream(")
+ cpp_quote( "  IMFAttributes * pAttr, ")
+ cpp_quote( "  DWORD dwOptions, ")
+@@ -1510,7 +1543,7 @@ interface IMFDXGIBuffer :  IUnknown
  {
      HRESULT GetResource(
          [in, annotation("_In_")] REFIID riid,
@@ -47,7 +61,7 @@ index 0f09fac8..d071a738 100644
          );
      HRESULT GetSubresourceIndex(
          [out, annotation("_Out_")] UINT*     puSubresource
-@@ -1519,7 +1550,7 @@ interface IMFDXGIBuffer :  IUnknown
+@@ -1519,7 +1552,7 @@ interface IMFDXGIBuffer :  IUnknown
      HRESULT GetUnknown(
          [in, annotation("_In_")] REFIID guid,
          [in, annotation("_In_")] REFIID riid,
@@ -56,7 +70,7 @@ index 0f09fac8..d071a738 100644
          );
      HRESULT SetUnknown( 
          [in, annotation("_In_")] REFIID guid,
-@@ -4600,7 +4631,7 @@ interface IMFDXGIDeviceManager : IUnknown
+@@ -4600,7 +4633,7 @@ interface IMFDXGIDeviceManager : IUnknown
      HRESULT GetVideoService(
        [annotation("_In_")]   HANDLE hDevice,
        [annotation("_In_")]   REFIID riid,

@@ -1,3 +1,8 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IAMLine21Decoder;
+#endif
+
 //------------------------------------------------------------------------------
 // File: IL21Dec.h
 //

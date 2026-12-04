@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Wmcontainer.idl b/generation/WinSDK/RecompiledIdlHeaders/um/Wmcontainer.idl
-index f86af784..3bacfd87 100644
+index f86af784..49df7388 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/Wmcontainer.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/Wmcontainer.idl
 @@ -1,3 +1,17 @@
@@ -53,3 +53,68 @@ index f86af784..3bacfd87 100644
  cpp_quote("STDAPI MFCreateASFSplitter( ")
  cpp_quote("        /* out */     IMFASFSplitter        **ppISplitter);")
  
+@@ -889,13 +907,16 @@ cpp_quote( "EXTERN_GUID(MF_ASFPROFILE_MAXPACKETSIZE, 0x22587627, 0x47de, 0x4168,
+ //
+ // ASF Profile functions
+ //
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote( "STDAPI MFCreateASFProfile( "                                      )
+ cpp_quote( "        /* out */     IMFASFProfile         **ppIProfile);"       )
+ 
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote( "STDAPI MFCreateASFProfileFromPresentationDescriptor( "            )
+ cpp_quote( "        /* in  */     IMFPresentationDescriptor  *pIPD,"          )
+ cpp_quote( "        /* out */     IMFASFProfile             **ppIProfile);"   )
+ 
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote( "STDAPI MFCreatePresentationDescriptorFromASFProfile( "            )
+ cpp_quote( "        /* in  */     IMFASFProfile              *pIProfile,"     )
+ cpp_quote( "        /* out */     IMFPresentationDescriptor **ppIPD);"        )
+@@ -1045,6 +1066,7 @@ interface IMFASFMultiplexer : IUnknown
+                 [in]      DWORD                msSyncTolerance );
+ };
+ 
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote( "STDAPI MFCreateASFMultiplexer( "                          )
+ cpp_quote( "        /* out */     IMFASFMultiplexer     **ppIMultiplexer);"     )
+ 
+@@ -1150,6 +1172,7 @@ interface IMFASFStreamSelector : IUnknown
+     HRESULT SetStreamSelectorFlags( [in] DWORD dwStreamSelectorFlags );
+ };
+ 
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote( "STDAPI MFCreateASFStreamSelector( " )
+ cpp_quote( "    /* in */ IMFASFProfile *pIASFProfile, " )
+ cpp_quote( "    /* out */ IMFASFStreamSelector **ppSelector );" )
+@@ -1185,6 +1208,7 @@ cpp_quote( "    /* out */ IMFASFStreamSelector **ppSelector );" )
+ ///     which should be used for configuring the encoding (SetProfile,
+ ///     encode settings, etc)
+ /// </remarks>
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote( "STDAPI" )
+ cpp_quote( "MFCreateASFMediaSink(" )
+ cpp_quote( "    IMFByteStream *pIByteStream," )
+@@ -1211,6 +1235,7 @@ cpp_quote( "    );" )
+ /// <param name="ppIActivate">
+ ///     Returns pointer to an ASF Media Sink Activate
+ /// </param>
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote( "STDAPI MFCreateASFMediaSinkActivate(" )
+ cpp_quote( "    LPCWSTR pwszFileName," )
+ cpp_quote( "    IMFASFContentInfo *pContentInfo," )
+@@ -1271,6 +1296,7 @@ cpp_quote( "    );" )
+ ///     which should be used for configuring the encoding (SetProfile,
+ ///     encode settings, etc)
+ /// </remarks>
++cpp_quote("_Win32_SupportedOS_Windows7_")
+ cpp_quote( "STDAPI" )
+ cpp_quote( "MFCreateASFStreamingMediaSink(" )
+ cpp_quote( "    IMFByteStream *pIByteStream," )
+@@ -1297,6 +1323,7 @@ cpp_quote( "    );" )
+ /// <param name="ppIActivate">
+ ///     Returns pointer to an ASF Streaming Media Sink Activate
+ /// </param>
++cpp_quote("_Win32_SupportedOS_Windows7_")
+ cpp_quote( "STDAPI MFCreateASFStreamingMediaSinkActivate(" )
+ cpp_quote( "    IMFActivate *pByteStreamActivate," )
+ cpp_quote( "    IMFASFContentInfo *pContentInfo," )

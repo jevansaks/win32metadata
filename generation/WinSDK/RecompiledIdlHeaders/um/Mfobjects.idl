@@ -1018,11 +1018,13 @@ enum MF_ATTRIBUTE_SERIALIZE_OPTIONS
     MF_ATTRIBUTE_SERIALIZE_UNKNOWN_BYREF = 0x00000001,
 };
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFSerializeAttributesToStream(")
 cpp_quote( "  IMFAttributes * pAttr, ")
 cpp_quote( "  DWORD dwOptions, ")
 cpp_quote( "  IStream * pStm);")
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFDeserializeAttributesFromStream(")
 cpp_quote( "  IMFAttributes * pAttr, ")
 cpp_quote( "  DWORD dwOptions, ")

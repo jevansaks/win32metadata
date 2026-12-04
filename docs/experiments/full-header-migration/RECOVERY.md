@@ -87,6 +87,43 @@ x86/x64/ARM64 and shared bindings (139 distinct binding occurrences).
 The inventory records all 77 as native transfers, not dead-row cleanup.
 Final ordinary-image accounting remains pending.
 
+The whole verified standalone-IDL inventory yields sixteen more effective
+quoted exports in `Mfobjects`, `Mftransform`, `Wmcontainer`, `mfplay` and
+`opmapi`. All five complete pre-MIDL patches replay; actual MIDL with
+36 converted dependencies changes only those sixteen prefixes. Actual Mf
+bindings retain all sixteen versions and imported libraries across all
+three architectures (48 binding occurrences).
+
+## Legacy native interface owners
+
+Another 38 availability rows move to complete, nongenerated
+`DECLARE_INTERFACE_` definitions across nineteen directly shipped headers.
+These macros do not carry a GUID argument, so the earlier GUID-macro-only
+authoring pass did not discover them. Each accepted owner has one actual
+interface identity, a matching complete native method set, and effective
+annotation transport in its actual consumer. The existing guarded native
+record-forward syntax refers to those real, complete types; no interface,
+GUID, namespace, scope, signature or reader is invented.
+
+All previous native header bytes are conserved after removing the selected
+metadata-only preambles. All nineteen complete SDK patches replay, including
+the actual `shared\d3d9.h` root rather than assuming every header is under
+`um`. Actual production consumers bind all 38 matching version payloads
+(56 architecture/common binding occurrences). Record payloads remain
+`NativeAnnotation` in scraper C# until the existing emitter materializes
+the final availability attribute; scraper readback is not final-image proof.
+The existing declaration/record/scoped-availability mechanism tests pass
+133 cases. Raw git-blob byte audits retain every original line and BOM in
+all 29 changed native source/header files, allowing only CRLF normalization
+and the selected ASCII availability additions.
+
+The rejected `IWordBreaker` trial is explicitly restored, including its
+original source and ingestion patch. HtmlHelp excludes the same-name
+`infotech.h` declaration; matching a method set does not establish that it
+owns the emitted Search interface. Its actual `indexsrv.h` provenance must
+be qualified separately. Inherited-vtable and alternate method-macro cases
+also remain unfinished authoring, not demonstrated reader failures.
+
 ## Native virtual-disk flag enums
 
 Nineteen `--enumMakeFlags` rows now live on their actual `virtdisk.h` enum
@@ -209,7 +246,22 @@ not presumed ineffective. Actual Controls x86/x64/ARM64 and Multimedia
 consumer scrapes still succeed; final-image parity remains an ordinary-CI
 comparison requirement.
 
-The current three RSP residues are **6 LastError / 2,191 availability /
+Another 593 rows address unchanged native helper bodies rather than emitted
+APIs: 237 MI helpers, 107 integer-safety helpers, 73 string-safety helpers
+and 176 other SDK helper selectors. Every current native definition is
+checked unchanged across 32 owners. The actual qualified `b475` image has
+no corresponding type, method or field identity, including A/W alternatives.
+These rows are separately inventoried as ineffective-input cleanup, not
+593 header transfers. In particular, `PixelFormat` is not swept into this
+cleanup: its actual field identity requires separate review.
+
+Another 58 generic availability selectors are already represented by exact
+native A/W declarations in six unchanged headers. Removing these redundant
+generic rows preserves all effective native versions and imported libraries
+in the actual Audio, Multimedia and Rpc consumers (200 binding occurrences).
+These are already-native redundancies, not newly authored facts.
+
+The current three RSP residues are **6 LastError / 1,486 availability /
 175 manual libraries**. This cleanup is separate from the 171 composite-IDL
 transfers and 16 already-native enum-scope redundancies below.
 
@@ -229,7 +281,7 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 | Namespace and external type identity | 2,259 namespace assignments; the 11 emitter type imports above | Projector/assembly ownership, including external WinRT contract identities. Do not invent C++ namespaces or native declarations to encode them. |
 | Generated library scan and documentation | 26,376 scanned module rows; 90,502 documentation mappings | Scanner output remains the default, not a header migration target. Documentation routing is outside functional WinMD equivalence. |
 
-Within the 2,191 availability rows, the 18 demonstrated exported-name/C++
+Within the 1,486 availability rows, the 18 demonstrated exported-name/C++
 overload cases, partial IRangeException/IResourceManager identities, missing
 authoritative IDL for always-generated headers and four conditional MSXML6
 namespace cases remain concrete, separate boundaries. The 175 manual-module

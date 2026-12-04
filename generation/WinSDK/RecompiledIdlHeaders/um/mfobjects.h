@@ -846,10 +846,12 @@ enum MF_ATTRIBUTE_SERIALIZE_OPTIONS
     {
         MF_ATTRIBUTE_SERIALIZE_UNKNOWN_BYREF	= 0x1
     } ;
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFSerializeAttributesToStream(
   IMFAttributes * pAttr, 
   DWORD dwOptions, 
   IStream * pStm);
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFDeserializeAttributesFromStream(
   IMFAttributes * pAttr, 
   DWORD dwOptions, 

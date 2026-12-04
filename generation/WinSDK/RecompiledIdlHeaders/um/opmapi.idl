@@ -592,6 +592,7 @@ cpp_quote( "#define IsNonStandardBusImplementation( ulBusTypeAndImplementation )
 //  These functions create IOPMVideoOutput objects.
 //
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI OPMGetVideoOutputsFromHMONITOR(                                                      " )
 cpp_quote( "    _In_ HMONITOR hMonitor,                                                                 " )
 cpp_quote( "    _In_ OPM_VIDEO_OUTPUT_SEMANTICS vos,                                                    " )
@@ -599,6 +600,7 @@ cpp_quote( "    _Out_ ULONG* pulNumVideoOutputs,                                
 cpp_quote( "    _Outptr_result_buffer_(*pulNumVideoOutputs) IOPMVideoOutput*** pppOPMVideoOutputArray       " )
 cpp_quote( "    );                                                                                      " )
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI OPMGetVideoOutputForTarget(                                                          " )
 cpp_quote( "    _In_ LUID* pAdapterLuid,                                                                " )
 cpp_quote( "    _In_ ULONG VidPnTarget,                                                                 " )
@@ -608,6 +610,7 @@ cpp_quote( "    );                                                              
 
 cpp_quote("#ifndef DO_NOT_USE_DIRECTX_OR_DXVA2")
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI OPMGetVideoOutputsFromIDirect3DDevice9Object(                                        " )
 cpp_quote( "    _In_ IDirect3DDevice9* pDirect3DDevice9,                                                " )
 cpp_quote( "    _In_ OPM_VIDEO_OUTPUT_SEMANTICS vos,                                                    " )

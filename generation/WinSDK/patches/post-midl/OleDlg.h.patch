@@ -1,13 +1,21 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/OleDlg.h b/generation/WinSDK/RecompiledIdlHeaders/um/OleDlg.h
+index 7a2db7d7..60b78316 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/OleDlg.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/OleDlg.h
-@@ -1,3 +1,4 @@
+@@ -1,3 +1,11 @@
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows2000_ IOleUILinkContainerA;
++struct _Win32_SupportedOS_Windows2000_ IOleUILinkContainerW;
++struct _Win32_SupportedOS_Windows2000_ IOleUIObjInfoA;
++struct _Win32_SupportedOS_Windows2000_ IOleUIObjInfoW;
++#endif
++
 +#include <win32metadata_annotations.h>
  /*++ BUILD Version: 0002    Increment this if a change has global effects
  
  Copyright (c) Microsoft Corporation. All rights reserved.
-@@ -287,11 +288,13 @@
+@@ -287,11 +295,13 @@ typedef UINT (CALLBACK *LPFNOLEUIHOOK)(HWND, UINT, WPARAM, LPARAM);
  #define OLEUI_ERR_LOADSTRING            115
  
  #define OLEUI_ERR_STANDARDMAX           116  // Start here for specific errors.
@@ -21,7 +29,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/OleDlg.h b/generation/Win
  STDAPI_(BOOL) OleUIAddVerbMenuA(_In_opt_ LPOLEOBJECT lpOleObj, _In_opt_ LPCSTR lpszShortType,
          HMENU hMenu, UINT uPos, UINT uIDVerbMin, UINT uIDVerbMax,
          BOOL bAddConvert, UINT idConvert, _Out_ HMENU *lphMenu);
-@@ -366,8 +369,10 @@
+@@ -366,8 +376,10 @@ typedef struct tagOLEUIINSERTOBJECTA
          HGLOBAL         hMetaPict;      // OUT: metafile aspect (METAFILEPICT)
  
  } OLEUIINSERTOBJECTA, *POLEUIINSERTOBJECTA, *LPOLEUIINSERTOBJECTA;
@@ -32,7 +40,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/OleDlg.h b/generation/Win
  STDAPI_(UINT) OleUIInsertObjectA(_In_ LPOLEUIINSERTOBJECTA);
  
  #ifdef UNICODE
-@@ -605,8 +610,10 @@
+@@ -605,8 +617,10 @@ typedef struct tagOLEUIPASTESPECIALA
  #define POLEUIPASTESPECIAL POLEUIPASTESPECIALA
  #define LPOLEUIPASTESPECIAL LPOLEUIPASTESPECIALA
  #endif
@@ -43,7 +51,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/OleDlg.h b/generation/Win
  STDAPI_(UINT) OleUIPasteSpecialA(_In_ LPOLEUIPASTESPECIALA);
  #ifdef UNICODE
  #define OleUIPasteSpecial OleUIPasteSpecialW
-@@ -765,8 +772,10 @@
+@@ -765,8 +779,10 @@ typedef struct tagOLEUIEDITLINKSA
  
  #define OLEUI_ELERR_LINKCNTRNULL        (OLEUI_ERR_STANDARDMAX+0)
  #define OLEUI_ELERR_LINKCNTRINVALID     (OLEUI_ERR_STANDARDMAX+1)
@@ -54,7 +62,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/OleDlg.h b/generation/Win
  STDAPI_(UINT) OleUIEditLinksA(_In_ LPOLEUIEDITLINKSA);
  
  #ifdef UNICODE
-@@ -830,8 +839,10 @@
+@@ -830,8 +846,10 @@ typedef struct tagOLEUICHANGEICONA
          int             cchIconExe;     // IN: number of characters in szIconExe
  
  } OLEUICHANGEICONA, *POLEUICHANGEICONA, *LPOLEUICHANGEICONA;
@@ -65,7 +73,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/OleDlg.h b/generation/Win
  STDAPI_(UINT) OleUIChangeIconA(_In_ LPOLEUICHANGEICONA);
  
  #ifdef UNICODE
-@@ -948,8 +959,10 @@
+@@ -948,8 +966,10 @@ typedef struct tagOLEUICONVERTA
          LPCLSID         lpClsidExclude; //IN: List of CLSIDs to exclude from list
  
  } OLEUICONVERTA, *POLEUICONVERTA, *LPOLEUICONVERTA;
@@ -76,7 +84,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/OleDlg.h b/generation/Win
  STDAPI_(UINT) OleUIConvertA(_In_ LPOLEUICONVERTA);
  
  #ifdef UNICODE
-@@ -965,6 +978,7 @@
+@@ -965,6 +985,7 @@ STDAPI_(UINT) OleUIConvertA(_In_ LPOLEUICONVERTA);
  #define LPOLEUICONVERT LPOLEUICONVERTA
  #define OleUIConvert OleUIConvertA
  #endif
@@ -84,7 +92,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/OleDlg.h b/generation/Win
  
  // Determine if there is at least one class that can Convert or ActivateAs
  // the given clsid.
-@@ -1029,8 +1043,10 @@
+@@ -1029,8 +1050,10 @@ typedef struct tagOLEUIBUSYA
          HWND *          lphWndDialog;   // OUT: Dialog's HWND is placed here
  
  } OLEUIBUSYA, *POLEUIBUSYA, *LPOLEUIBUSYA;
@@ -95,7 +103,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/OleDlg.h b/generation/Win
  STDAPI_(UINT) OleUIBusyA(_In_ LPOLEUIBUSYA);
  
  #ifdef UNICODE
-@@ -1117,8 +1133,10 @@
+@@ -1117,8 +1140,10 @@ typedef struct tagOLEUICHANGESOURCEA
          LPSTR           lpszTo;         // OUT: prefix of source changed to
  
  } OLEUICHANGESOURCEA, *POLEUICHANGESOURCEA, *LPOLEUICHANGESOURCEA;
@@ -106,7 +114,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/OleDlg.h b/generation/Win
  STDAPI_(UINT) OleUIChangeSourceA(_In_ LPOLEUICHANGESOURCEA);
  
  #ifdef UNICODE
-@@ -1524,8 +1542,10 @@
+@@ -1524,8 +1549,10 @@ typedef struct tagOLEUIOBJECTPROPSA
          LPOLEUILINKPROPSA lpLP;          // IN: link page
  
  } OLEUIOBJECTPROPSA, *POLEUIOBJECTPROPSA, FAR* LPOLEUIOBJECTPROPSA;
@@ -117,7 +125,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/OleDlg.h b/generation/Win
  STDAPI_(UINT) OleUIObjectPropertiesA(_In_ LPOLEUIOBJECTPROPSA);
  
  #ifdef UNICODE
-@@ -1577,11 +1597,13 @@
+@@ -1577,11 +1604,13 @@ STDAPI_(UINT) OleUIObjectPropertiesA(_In_ LPOLEUIOBJECTPROPSA);
  // wParam used by PSM_QUERYSIBLINGS
  #define OLEUI_QUERY_GETCLASSID          0xFF00  // override class id for icon
  #define OLEUI_QUERY_LINKBROKEN          0xFF01  // after link broken
@@ -131,7 +139,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/OleDlg.h b/generation/Win
  int __cdecl OleUIPromptUserA(int nTemplate, HWND hwndParent, ...);
  
  #ifdef UNICODE
-@@ -1589,9 +1611,11 @@
+@@ -1589,9 +1618,11 @@ int __cdecl OleUIPromptUserA(int nTemplate, HWND hwndParent, ...);
  #else
  #define OleUIPromptUser OleUIPromptUserA
  #endif
@@ -143,7 +151,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/OleDlg.h b/generation/Win
  STDAPI_(BOOL) OleUIUpdateLinksA(LPOLEUILINKCONTAINERA lpOleUILinkCntr,
          HWND hwndParent, _In_ LPSTR lpszTitle, int cLinks);
  
-@@ -1618,3 +1642,34 @@
+@@ -1618,3 +1649,34 @@ STDAPI_(BOOL) OleUIUpdateLinksA(LPOLEUILINKCONTAINERA lpOleUILinkCntr,
  #endif  //_OLEDLG_H_
  
  /////////////////////////////////////////////////////////////////////////////

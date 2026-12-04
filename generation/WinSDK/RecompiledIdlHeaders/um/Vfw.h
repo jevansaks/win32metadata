@@ -1,3 +1,10 @@
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IAVIEditStream;
+struct _Win32_SupportedOS_Windows2000_ IAVIFile;
+struct _Win32_SupportedOS_Windows2000_ IAVIStreaming;
+struct _Win32_SupportedOS_Windows2000_ IGetFrame;
+#endif
+
 #include <win32metadata_annotations.h>
 /****************************************************************************
  *

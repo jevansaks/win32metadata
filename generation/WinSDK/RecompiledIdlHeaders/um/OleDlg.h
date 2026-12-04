@@ -1,3 +1,10 @@
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IOleUILinkContainerA;
+struct _Win32_SupportedOS_Windows2000_ IOleUILinkContainerW;
+struct _Win32_SupportedOS_Windows2000_ IOleUIObjInfoA;
+struct _Win32_SupportedOS_Windows2000_ IOleUIObjInfoW;
+#endif
+
 #include <win32metadata_annotations.h>
 /*++ BUILD Version: 0002    Increment this if a change has global effects
 

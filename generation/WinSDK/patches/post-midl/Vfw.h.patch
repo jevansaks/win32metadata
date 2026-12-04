@@ -1,14 +1,21 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Vfw.h b/generation/WinSDK/RecompiledIdlHeaders/um/Vfw.h
-index bdfa6417..25eb70eb 100644
+index bdfa6417..2b729e54 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/Vfw.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/Vfw.h
-@@ -1,3 +1,4 @@
+@@ -1,3 +1,11 @@
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows2000_ IAVIEditStream;
++struct _Win32_SupportedOS_Windows2000_ IAVIFile;
++struct _Win32_SupportedOS_Windows2000_ IAVIStreaming;
++struct _Win32_SupportedOS_Windows2000_ IGetFrame;
++#endif
++
 +#include <win32metadata_annotations.h>
  /****************************************************************************
   *
   *      VfW.H - Video for windows include file for WIN32
-@@ -535,6 +536,7 @@ typedef struct {
+@@ -535,6 +543,7 @@ typedef struct {
      int                 iLen;       // count of entries to change.
      LPPALETTEENTRY      lppe;       // palette
  } ICPALETTE;
@@ -16,7 +23,7 @@ index bdfa6417..25eb70eb 100644
  
  
  /************************************************************************
-@@ -550,6 +552,7 @@ ICInfo(
+@@ -550,6 +559,7 @@ ICInfo(
      _In_ DWORD fccHandler,
      _Out_ ICINFO FAR * lpicinfo
      );
@@ -24,7 +31,7 @@ index bdfa6417..25eb70eb 100644
  
  BOOL
  VFWAPI
-@@ -560,6 +563,7 @@ ICInstall(
+@@ -560,6 +570,7 @@ ICInstall(
      _In_ LPSTR szDesc,
      _In_ UINT wFlags
      );
@@ -32,7 +39,7 @@ index bdfa6417..25eb70eb 100644
  
  BOOL
  VFWAPI
-@@ -568,6 +572,7 @@ ICRemove(
+@@ -568,6 +579,7 @@ ICRemove(
      _In_ DWORD fccHandler,
      _In_ UINT wFlags
      );
@@ -40,7 +47,7 @@ index bdfa6417..25eb70eb 100644
  
  _Success_(return != 0)
  LRESULT
-@@ -578,6 +583,7 @@ ICGetInfo(
+@@ -578,6 +590,7 @@ ICGetInfo(
      _In_ DWORD cb
      );
  
@@ -48,7 +55,7 @@ index bdfa6417..25eb70eb 100644
  HIC
  VFWAPI
  ICOpen(
-@@ -586,6 +592,7 @@ ICOpen(
+@@ -586,6 +599,7 @@ ICOpen(
      _In_ UINT wMode
      );
  
@@ -56,7 +63,7 @@ index bdfa6417..25eb70eb 100644
  HIC
  VFWAPI
  ICOpenFunction(
-@@ -594,6 +601,7 @@ ICOpenFunction(
+@@ -594,6 +608,7 @@ ICOpenFunction(
      _In_ UINT wMode,
      _In_ FARPROC lpfnHandler
      );
@@ -64,7 +71,7 @@ index bdfa6417..25eb70eb 100644
  
  LRESULT
  VFWAPI
-@@ -601,6 +609,7 @@ ICClose(
+@@ -601,6 +616,7 @@ ICClose(
      _In_ HIC hic
      );
  
@@ -72,7 +79,7 @@ index bdfa6417..25eb70eb 100644
  LRESULT
  VFWAPI
  ICSendMessage(
-@@ -679,6 +688,7 @@ static DWORD dwICValue;
+@@ -679,6 +695,7 @@ static DWORD dwICValue;
  ************************************************************************/
  #define ICDrawWindow(hic, prc) \
      ICSendMessage(hic, ICM_DRAW_WINDOW, (DWORD_PTR)(LPVOID)(prc), sizeof(RECT))
@@ -80,7 +87,7 @@ index bdfa6417..25eb70eb 100644
  
  /************************************************************************
  
-@@ -767,6 +777,7 @@ ICCompress(
+@@ -767,6 +784,7 @@ ICCompress(
   *
   */
  #define ICDECOMPRESS_HURRYUP    0x80000000L     // don't draw just buffer (hurry up!)
@@ -88,7 +95,7 @@ index bdfa6417..25eb70eb 100644
  
  DWORD
  VFWAPIV
-@@ -995,6 +1006,7 @@ ICDecompressExQuery(
+@@ -995,6 +1013,7 @@ ICDecompressExQuery(
  #define ICDRAW_QUERY        0x00000001L   // test for support
  #define ICDRAW_FULLSCREEN   0x00000002L   // draw to full screen
  #define ICDRAW_HDC          0x00000004L   // draw to a HDC/HWND
@@ -96,7 +103,7 @@ index bdfa6417..25eb70eb 100644
  
  DWORD
  VFWAPIV
-@@ -1026,6 +1038,7 @@ ICDrawBegin(
+@@ -1026,6 +1045,7 @@ ICDrawBegin(
  
  #define ICDRAW_HURRYUP      0x80000000L   // don't draw just buffer (hurry up!)
  #define ICDRAW_UPDATE       0x40000000L   // don't draw just update screen
@@ -104,7 +111,7 @@ index bdfa6417..25eb70eb 100644
  
  DWORD
  VFWAPIV
-@@ -1159,6 +1172,7 @@ helper routines for DrawDib and MCIAVI...
+@@ -1159,6 +1179,7 @@ helper routines for DrawDib and MCIAVI...
  #define ICDrawOpen(fccType, fccHandler, lpbiIn) \
      ICLocate(fccType, fccHandler, lpbiIn, NULL, ICMODE_DRAW)
  
@@ -112,7 +119,7 @@ index bdfa6417..25eb70eb 100644
  HIC
  VFWAPI
  ICLocate(
-@@ -1168,6 +1182,7 @@ ICLocate(
+@@ -1168,6 +1189,7 @@ ICLocate(
      _In_opt_ LPBITMAPINFOHEADER lpbiOut,
      _In_     WORD wFlags
      );
@@ -120,7 +127,7 @@ index bdfa6417..25eb70eb 100644
  
  HIC
  VFWAPI
-@@ -1179,6 +1194,7 @@ ICGetDisplayFormat(
+@@ -1179,6 +1201,7 @@ ICGetDisplayFormat(
      _In_      int dx,
      _In_      int dy
      );
@@ -128,7 +135,7 @@ index bdfa6417..25eb70eb 100644
  
  /************************************************************************
  Higher level functions
-@@ -1195,6 +1211,7 @@ ICImageCompress(
+@@ -1195,6 +1218,7 @@ ICImageCompress(
      _In_         LONG                lQuality,   // quality to use
      _Inout_opt_  LONG FAR *          plSize      // compress to this size (0=whatever)
      );
@@ -136,7 +143,7 @@ index bdfa6417..25eb70eb 100644
  
  HANDLE
  VFWAPI
-@@ -1234,6 +1251,7 @@ typedef struct {
+@@ -1234,6 +1258,7 @@ typedef struct {
  // FLAGS for dwFlags element of COMPVARS structure:
  // set this flag if you initialize COMPVARS before calling ICCompressorChoose
  #define ICMF_COMPVARS_VALID	0x00000001	// COMPVARS contains valid data
@@ -144,7 +151,7 @@ index bdfa6417..25eb70eb 100644
  
  //
  //  allows user to choose compressor, quality etc...
-@@ -1254,6 +1272,7 @@ ICCompressorChoose(
+@@ -1254,6 +1279,7 @@ ICCompressorChoose(
  #define ICMF_CHOOSE_DATARATE	0x0002	// show DataRate box
  #define ICMF_CHOOSE_PREVIEW	0x0004	// allow expanded preview dialog
  #define ICMF_CHOOSE_ALLCOMPRESSORS	0x0008	// don't only show those that
@@ -152,7 +159,7 @@ index bdfa6417..25eb70eb 100644
  						// can handle the input format
  						// or input data
  
-@@ -1263,12 +1282,14 @@ ICSeqCompressFrameStart(
+@@ -1263,12 +1289,14 @@ ICSeqCompressFrameStart(
      _In_ PCOMPVARS pc,
      _In_ LPBITMAPINFO lpbiIn
      );
@@ -167,7 +174,7 @@ index bdfa6417..25eb70eb 100644
  
  LPVOID
  VFWAPI
-@@ -1279,6 +1300,7 @@ ICSeqCompressFrame(
+@@ -1279,6 +1307,7 @@ ICSeqCompressFrame(
      _Out_       BOOL FAR               *pfKey,     // did it end up being a key frame?
      _Inout_opt_ LONG FAR               *plSize     // size to compress to/of returned image
      );
@@ -175,7 +182,7 @@ index bdfa6417..25eb70eb 100644
  
  void
  VFWAPI
-@@ -1332,12 +1354,14 @@ typedef HANDLE HDRAWDIB; /* hdd */
+@@ -1332,12 +1361,14 @@ typedef HANDLE HDRAWDIB; /* hdd */
  **							// ;Internal
  */							// ;Internal
  extern BOOL VFWAPI DrawDibInit(void);			// ;Internal
@@ -190,7 +197,7 @@ index bdfa6417..25eb70eb 100644
  
  /*
  **  DrawDibClose()
-@@ -1349,6 +1373,7 @@ VFWAPI
+@@ -1349,6 +1380,7 @@ VFWAPI
  DrawDibClose(
      _In_ HDRAWDIB hdd
      );
@@ -198,7 +205,7 @@ index bdfa6417..25eb70eb 100644
  
  /*
  ** DrawDibGetBuffer()
-@@ -1368,6 +1393,7 @@ DrawDibGetBuffer(
+@@ -1368,6 +1400,7 @@ DrawDibGetBuffer(
  **  DrawDibError()					// ;Internal
  */							// ;Internal
  extern UINT VFWAPI DrawDibError(HDRAWDIB hdd);		// ;Internal
@@ -206,7 +213,7 @@ index bdfa6417..25eb70eb 100644
  							// ;Internal
  /*
  **  DrawDibGetPalette()
-@@ -1381,6 +1407,7 @@ VFWAPI
+@@ -1381,6 +1414,7 @@ VFWAPI
  DrawDibGetPalette(
      _In_ HDRAWDIB hdd
      );
@@ -214,7 +221,7 @@ index bdfa6417..25eb70eb 100644
  
  
  /*
-@@ -1396,6 +1423,7 @@ DrawDibSetPalette(
+@@ -1396,6 +1430,7 @@ DrawDibSetPalette(
      _In_     HDRAWDIB hdd,
      _In_opt_ HPALETTE hpal
      );
@@ -222,7 +229,7 @@ index bdfa6417..25eb70eb 100644
  
  /*
  **  DrawDibChangePalette()
-@@ -1409,6 +1437,7 @@ DrawDibChangePalette(
+@@ -1409,6 +1444,7 @@ DrawDibChangePalette(
      _In_ int iLen,
      _In_reads_(iLen) LPPALETTEENTRY lppe
      );
@@ -230,7 +237,7 @@ index bdfa6417..25eb70eb 100644
  
  /*
  **  DrawDibRealize()
-@@ -1424,6 +1453,7 @@ DrawDibRealize(
+@@ -1424,6 +1460,7 @@ DrawDibRealize(
      _In_ HDC hdc,
      _In_ BOOL fBackground
      );
@@ -238,7 +245,7 @@ index bdfa6417..25eb70eb 100644
  
  /*
  **  DrawDibStart()
-@@ -1438,6 +1468,7 @@ DrawDibStart(
+@@ -1438,6 +1475,7 @@ DrawDibStart(
      _In_ HDRAWDIB hdd,
      _In_ DWORD rate
      );
@@ -246,7 +253,7 @@ index bdfa6417..25eb70eb 100644
  
  /*
  **  DrawDibStop()
-@@ -1451,6 +1482,7 @@ VFWAPI
+@@ -1451,6 +1489,7 @@ VFWAPI
  DrawDibStop(
      _In_ HDRAWDIB hdd
      );
@@ -254,7 +261,7 @@ index bdfa6417..25eb70eb 100644
  
  /*
  **  DrawDibBegin()
-@@ -1471,6 +1503,7 @@ DrawDibBegin(
+@@ -1471,6 +1510,7 @@ DrawDibBegin(
      _In_     int      dySrc,
      _In_     UINT     wFlags
      );
@@ -262,7 +269,7 @@ index bdfa6417..25eb70eb 100644
  
  /*
  **  DrawDibDraw()
-@@ -1504,6 +1537,7 @@ DrawDibDraw(
+@@ -1504,6 +1544,7 @@ DrawDibDraw(
  */
  #define DrawDibUpdate(hdd, hdc, x, y) \
          DrawDibDraw(hdd, hdc, x, y, 0, 0, NULL, NULL, 0, 0, 0, 0, DDF_UPDATE)
@@ -270,7 +277,7 @@ index bdfa6417..25eb70eb 100644
  
  /*
  **  DrawDibEnd()
-@@ -1527,6 +1561,7 @@ typedef struct {
+@@ -1527,6 +1568,7 @@ typedef struct {
      LONG    timeBlt;
      LONG    timeSetDIBits;
  }   DRAWDIBTIME, FAR *LPDRAWDIBTIME;
@@ -278,7 +285,7 @@ index bdfa6417..25eb70eb 100644
  
  BOOL
  VFWAPI
-@@ -1541,6 +1576,7 @@ DrawDibTime(
+@@ -1541,6 +1583,7 @@ DrawDibTime(
  #define PD_STRETCHDIB_1_1_OK    0x0004      /* is it fast? */
  #define PD_STRETCHDIB_1_2_OK    0x0008      /* ... */
  #define PD_STRETCHDIB_1_N_OK    0x0010      /* ... */
@@ -286,7 +293,7 @@ index bdfa6417..25eb70eb 100644
  
  LRESULT
  VFWAPI
-@@ -2256,20 +2292,26 @@ DEFINE_AVIGUID(CLSID_AVIFile,           0x00020000, 0, 0);
+@@ -2256,20 +2299,26 @@ DEFINE_AVIGUID(CLSID_AVIFile,           0x00020000, 0, 0);
  #define	AVIFILEHANDLER_CANREAD		0x0001
  #define	AVIFILEHANDLER_CANWRITE		0x0002
  #define	AVIFILEHANDLER_CANACCEPTNONRGB	0x0004
@@ -313,7 +320,7 @@ index bdfa6417..25eb70eb 100644
  STDAPI AVIFileOpenW       (_Outptr_ PAVIFILE FAR * ppfile, _In_ LPCWSTR szFile,
  			  UINT uMode, _In_opt_ LPCLSID lpHandler);
  #ifdef UNICODE
-@@ -2284,7 +2326,9 @@ STDAPI AVIFileOpen       (PAVIFILE FAR * ppfile, LPCSTR szFile,
+@@ -2284,7 +2333,9 @@ STDAPI AVIFileOpen       (PAVIFILE FAR * ppfile, LPCSTR szFile,
  #endif
  
  #ifdef _WIN32
@@ -323,7 +330,7 @@ index bdfa6417..25eb70eb 100644
  STDAPI AVIFileInfoA (_In_ PAVIFILE pfile, _Out_writes_bytes_(lSize) LPAVIFILEINFOA pfi, _In_ LONG lSize);
  #ifdef UNICODE
  #define AVIFileInfo	AVIFileInfoW
-@@ -2295,13 +2339,16 @@ STDAPI AVIFileInfoA (_In_ PAVIFILE pfile, _Out_writes_bytes_(lSize) LPAVIFILEINF
+@@ -2295,13 +2346,16 @@ STDAPI AVIFileInfoA (_In_ PAVIFILE pfile, _Out_writes_bytes_(lSize) LPAVIFILEINF
  STDAPI AVIFileInfo (PAVIFILE pfile, LPAVIFILEINFO pfi, LONG lSize);
  #define AVIFileInfoW AVIFileInfo	    /* ;Internal */
  #endif
@@ -340,7 +347,7 @@ index bdfa6417..25eb70eb 100644
  STDAPI AVIFileCreateStreamA (_In_ PAVIFILE pfile, _Outptr_ PAVISTREAM FAR *ppavi, _In_ AVISTREAMINFOA FAR * psi);
  #ifdef UNICODE
  #define AVIFileCreateStream	AVIFileCreateStreamW
-@@ -2312,21 +2359,28 @@ STDAPI AVIFileCreateStreamA (_In_ PAVIFILE pfile, _Outptr_ PAVISTREAM FAR *ppavi
+@@ -2312,21 +2366,28 @@ STDAPI AVIFileCreateStreamA (_In_ PAVIFILE pfile, _Outptr_ PAVISTREAM FAR *ppavi
  STDAPI AVIFileCreateStream(PAVIFILE pfile, PAVISTREAM FAR *ppavi, AVISTREAMINFO FAR * psi);
  #define AVIFileCreateStreamW AVIFileCreateStream	    /* ;Internal */
  #endif
@@ -369,7 +376,7 @@ index bdfa6417..25eb70eb 100644
  STDAPI AVIStreamInfoA (_In_ PAVISTREAM pavi, _Out_writes_bytes_(lSize) LPAVISTREAMINFOA psi, _In_ LONG lSize);
  #ifdef UNICODE
  #define AVIStreamInfo	AVIStreamInfoW
-@@ -2334,12 +2388,18 @@ STDAPI AVIStreamInfoA (_In_ PAVISTREAM pavi, _Out_writes_bytes_(lSize) LPAVISTRE
+@@ -2334,12 +2395,18 @@ STDAPI AVIStreamInfoA (_In_ PAVISTREAM pavi, _Out_writes_bytes_(lSize) LPAVISTRE
  #define AVIStreamInfo	AVIStreamInfoA
  #endif
  
@@ -388,7 +395,7 @@ index bdfa6417..25eb70eb 100644
  STDAPI AVIStreamRead         (_In_ PAVISTREAM pavi,
  			      _In_ LONG lStart,
  			      _In_ LONG lSamples,
-@@ -2348,6 +2408,7 @@ STDAPI AVIStreamRead         (_In_ PAVISTREAM pavi,
+@@ -2348,6 +2415,7 @@ STDAPI AVIStreamRead         (_In_ PAVISTREAM pavi,
  			      _Out_opt_ LONG FAR * plBytes,
  			      _Out_opt_ LONG FAR * plSamples);
  #define AVISTREAMREAD_CONVENIENT	(-1L)
@@ -396,7 +403,7 @@ index bdfa6417..25eb70eb 100644
  
  STDAPI AVIStreamWrite        (_In_ PAVISTREAM pavi,
  			      _In_ LONG lStart, _In_ LONG lSamples,
-@@ -2357,26 +2418,36 @@ STDAPI AVIStreamWrite        (_In_ PAVISTREAM pavi,
+@@ -2357,26 +2425,36 @@ STDAPI AVIStreamWrite        (_In_ PAVISTREAM pavi,
  
  // Right now, these just use AVIStreamInfo() to get information, then
  // return some of it.  Can they be more efficient?
@@ -433,7 +440,7 @@ index bdfa6417..25eb70eb 100644
  
  
  
-@@ -2384,6 +2455,7 @@ STDAPI AVIStreamGetFrameClose(_In_ PGETFRAME pg);
+@@ -2384,6 +2462,7 @@ STDAPI AVIStreamGetFrameClose(_In_ PGETFRAME pg);
  STDAPI AVIStreamOpenFromFileA(_Outptr_ PAVISTREAM FAR *ppavi, _In_ LPCSTR szFile,
  			     _In_ DWORD fccType, _In_ LONG lParam,
  			     _In_ UINT mode, _In_opt_ CLSID FAR *pclsidHandler);
@@ -441,7 +448,7 @@ index bdfa6417..25eb70eb 100644
  STDAPI AVIStreamOpenFromFileW(_Outptr_ PAVISTREAM FAR *ppavi, LPCWSTR szFile,
  			     _In_ DWORD fccType, _In_ LONG lParam,
  			     _In_ UINT mode, _In_opt_ CLSID FAR *pclsidHandler);
-@@ -2392,6 +2464,7 @@ STDAPI AVIStreamOpenFromFileW(_Outptr_ PAVISTREAM FAR *ppavi, LPCWSTR szFile,
+@@ -2392,6 +2471,7 @@ STDAPI AVIStreamOpenFromFileW(_Outptr_ PAVISTREAM FAR *ppavi, LPCWSTR szFile,
  #else
  #define AVIStreamOpenFromFile	AVIStreamOpenFromFileA
  #endif
@@ -449,7 +456,7 @@ index bdfa6417..25eb70eb 100644
  
  // Use to create disembodied streams
  STDAPI AVIStreamCreate(_Outptr_ PAVISTREAM FAR *ppavi, _In_ LONG lParam1, _In_ LONG lParam2,
-@@ -2515,6 +2588,7 @@ STDAPI AVIStreamCreate(_Outptr_ PAVISTREAM FAR *ppavi, _In_ LONG lParam1, _In_ L
+@@ -2515,6 +2595,7 @@ STDAPI AVIStreamCreate(_Outptr_ PAVISTREAM FAR *ppavi, _In_ LONG lParam1, _In_ L
  #ifndef comptypeDIB
  #define comptypeDIB         mmioFOURCC('D', 'I', 'B', ' ')
  #endif
@@ -457,7 +464,7 @@ index bdfa6417..25eb70eb 100644
  
  STDAPI AVIMakeCompressedStream(
  		_Outptr_ PAVISTREAM FAR *	    ppsCompressed,
-@@ -2529,6 +2603,7 @@ EXTERN_C HRESULT CDECL AVISaveA (LPCSTR               szFile,
+@@ -2529,6 +2610,7 @@ EXTERN_C HRESULT CDECL AVISaveA (LPCSTR               szFile,
  		_In_ PAVISTREAM	    pfile,
  		_In_ LPAVICOMPRESSOPTIONS lpOptions,
  		...);
@@ -465,7 +472,7 @@ index bdfa6417..25eb70eb 100644
  
  STDAPI AVISaveVA(LPCSTR               szFile,
  		_In_opt_ CLSID FAR *pclsidHandler,
-@@ -2543,6 +2618,7 @@ EXTERN_C HRESULT CDECL AVISaveW (LPCWSTR               szFile,
+@@ -2543,6 +2625,7 @@ EXTERN_C HRESULT CDECL AVISaveW (LPCWSTR               szFile,
  		_In_ PAVISTREAM	    pfile,
  		_In_ LPAVICOMPRESSOPTIONS lpOptions,
  		...);
@@ -473,7 +480,7 @@ index bdfa6417..25eb70eb 100644
  
  STDAPI AVISaveVW(LPCWSTR               szFile,
  		_In_opt_ CLSID FAR *pclsidHandler,
-@@ -2557,6 +2633,7 @@ STDAPI AVISaveVW(LPCWSTR               szFile,
+@@ -2557,6 +2640,7 @@ STDAPI AVISaveVW(LPCWSTR               szFile,
  #define AVISave		AVISaveA
  #define AVISaveV	AVISaveVA
  #endif
@@ -481,7 +488,7 @@ index bdfa6417..25eb70eb 100644
  
  
  
-@@ -2565,9 +2642,11 @@ STDAPI_(INT_PTR) AVISaveOptions(_In_ HWND hwnd,
+@@ -2565,9 +2649,11 @@ STDAPI_(INT_PTR) AVISaveOptions(_In_ HWND hwnd,
  			     _In_ int	nStreams,
  			     _In_reads_(nStreams) PAVISTREAM FAR *ppavi,
  			     _Inout_updates_(nStreams) LPAVICOMPRESSOPTIONS FAR *plpOptions);
@@ -493,7 +500,7 @@ index bdfa6417..25eb70eb 100644
  
  // FLAGS FOR uiFlags:
  //
-@@ -2576,17 +2655,21 @@ STDAPI AVISaveOptionsFree(int nStreams,
+@@ -2576,17 +2662,21 @@ STDAPI AVISaveOptionsFree(int nStreams,
  // will look like.
  
  STDAPI AVIBuildFilterW(_Out_writes_(cbFilter) LPWSTR lpszFilter, _In_ LONG cbFilter, _In_ BOOL fSaving);
@@ -515,7 +522,7 @@ index bdfa6417..25eb70eb 100644
  
  /****************************************************************************
   *
-@@ -2595,10 +2678,13 @@ STDAPI AVIMakeStreamFromClipboard(UINT cfFormat, _In_ HANDLE hGlobal, _Outptr_ P
+@@ -2595,10 +2685,13 @@ STDAPI AVIMakeStreamFromClipboard(UINT cfFormat, _In_ HANDLE hGlobal, _Outptr_ P
   ***************************************************************************/
  
  STDAPI AVIPutFileOnClipboard(_In_ PAVIFILE pf);
@@ -529,7 +536,7 @@ index bdfa6417..25eb70eb 100644
  
  /****************************************************************************
   *
-@@ -2608,19 +2694,27 @@ STDAPI AVIClearClipboard(void);
+@@ -2608,19 +2701,27 @@ STDAPI AVIClearClipboard(void);
  STDAPI CreateEditableStream(
  		_Outptr_ PAVISTREAM FAR *	    ppsEditable,
  		_In_ PAVISTREAM		    psSource);
@@ -557,7 +564,7 @@ index bdfa6417..25eb70eb 100644
  STDAPI EditStreamSetInfoA(_In_ PAVISTREAM pavi, _In_reads_bytes_(cbInfo) LPAVISTREAMINFOA lpInfo, _In_ LONG cbInfo);
  #ifdef UNICODE
  #define EditStreamSetInfo	EditStreamSetInfoW
-@@ -2750,6 +2844,7 @@ STDAPI EditStreamSetInfoA(_In_ PAVISTREAM pavi, _In_reads_bytes_(cbInfo) LPAVIST
+@@ -2750,6 +2851,7 @@ STDAPI EditStreamSetInfoA(_In_ PAVISTREAM pavi, _In_reads_bytes_(cbInfo) LPAVIST
  #define MCIWndSM SendMessage    /* SendMessage in C */
  #endif  /* __cplusplus */
  #define MCIWND_WINDOW_CLASS TEXT("MCIWndClass")
@@ -565,7 +572,7 @@ index bdfa6417..25eb70eb 100644
  HWND
  VFWAPIV
  MCIWndCreateA(
-@@ -2758,6 +2853,7 @@ MCIWndCreateA(
+@@ -2758,6 +2860,7 @@ MCIWndCreateA(
      _In_     DWORD dwStyle,
      _In_opt_ LPCSTR szFile
      );
@@ -573,7 +580,7 @@ index bdfa6417..25eb70eb 100644
  
  HWND
  VFWAPIV
-@@ -2773,6 +2869,7 @@ MCIWndCreateW(
+@@ -2773,6 +2876,7 @@ MCIWndCreateW(
  #else
  #define MCIWndCreate    MCIWndCreateA
  #endif
@@ -581,7 +588,7 @@ index bdfa6417..25eb70eb 100644
  BOOL VFWAPIV MCIWndRegisterClass(void);
  
  // Flags for the MCIWndOpen command
-@@ -3642,6 +3739,7 @@ typedef LRESULT (CALLBACK* CAPCONTROLCALLBACK)(_In_ HWND hWnd, _In_ int nState);
+@@ -3642,6 +3746,7 @@ typedef LRESULT (CALLBACK* CAPCONTROLCALLBACK)(_In_ HWND hWnd, _In_ int nState);
  // ------------------------------------------------------------------
  #define CONTROLCALLBACK_PREROLL         1 /* Waiting to start capture */
  #define CONTROLCALLBACK_CAPTURING       2 /* Now capturing */
@@ -589,7 +596,7 @@ index bdfa6417..25eb70eb 100644
  
  // ------------------------------------------------------------------
  //  The only exported functions from AVICAP.DLL
-@@ -3652,16 +3750,19 @@ HWND VFWAPI capCreateCaptureWindowA (
+@@ -3652,16 +3757,19 @@ HWND VFWAPI capCreateCaptureWindowA (
          _In_ DWORD dwStyle,
          _In_ int x, _In_ int y, _In_ int nWidth, _In_ int nHeight,
          _In_opt_ HWND hwndParent, _In_ int nID);
@@ -609,7 +616,7 @@ index bdfa6417..25eb70eb 100644
  
  BOOL VFWAPI capGetDriverDescriptionW (UINT wDriverIndex,
          _Out_writes_(cbName) LPWSTR lpszName, _In_ int cbName,
-@@ -3778,24 +3879,28 @@ extern "C" {            /* Assume C declarations for C++ */
+@@ -3778,24 +3886,28 @@ extern "C" {            /* Assume C declarations for C++ */
   *
   ***************************************************************************/
  #ifdef OFN_READONLY

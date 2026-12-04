@@ -622,12 +622,14 @@ typedef enum {
 #define GetBusType( ulBusTypeAndImplementation )                        ((ulBusTypeAndImplementation) & OPM_BUS_TYPE_MASK)
 #define GetBusImplementation( ulBusTypeAndImplementation )              (((ulBusTypeAndImplementation) & OPM_BUS_IMPLEMENTATION_MODIFIER_MASK) >> 16) 
 #define IsNonStandardBusImplementation( ulBusTypeAndImplementation )    ((ulBusTypeAndImplementation) & OPM_BUS_IMPLEMENTATION_MODIFIER_NON_STANDARD) 
+_Win32_SupportedOS_WindowsVista_
 STDAPI OPMGetVideoOutputsFromHMONITOR(                                                      
     _In_ HMONITOR hMonitor,                                                                 
     _In_ OPM_VIDEO_OUTPUT_SEMANTICS vos,                                                    
     _Out_ ULONG* pulNumVideoOutputs,                                                        
     _Outptr_result_buffer_(*pulNumVideoOutputs) IOPMVideoOutput*** pppOPMVideoOutputArray       
     );                                                                                      
+_Win32_SupportedOS_WindowsVista_
 STDAPI OPMGetVideoOutputForTarget(                                                          
     _In_ LUID* pAdapterLuid,                                                                
     _In_ ULONG VidPnTarget,                                                                 
@@ -635,6 +637,7 @@ STDAPI OPMGetVideoOutputForTarget(
     _COM_Outptr_ IOPMVideoOutput** ppOPMVideoOutput                                         
     );                                                                                      
 #ifndef DO_NOT_USE_DIRECTX_OR_DXVA2
+_Win32_SupportedOS_WindowsVista_
 STDAPI OPMGetVideoOutputsFromIDirect3DDevice9Object(                                        
     _In_ IDirect3DDevice9* pDirect3DDevice9,                                                
     _In_ OPM_VIDEO_OUTPUT_SEMANTICS vos,                                                    

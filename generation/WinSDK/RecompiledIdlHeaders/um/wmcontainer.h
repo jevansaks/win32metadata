@@ -2407,11 +2407,14 @@ EXTERN_GUID(MF_PD_ASF_INFO_HAS_VIDEO, 0x80e62296, 0x2296, 0x4a44, 0xb3, 0x1c, 0x
 EXTERN_GUID(MF_PD_ASF_INFO_HAS_NON_AUDIO_VIDEO, 0x80e62297, 0x2296, 0x4a44, 0xb3, 0x1c, 0xd1, 0x3, 0xc6, 0xfe, 0xd2, 0x3c);
 EXTERN_GUID(MF_ASFPROFILE_MINPACKETSIZE, 0x22587626, 0x47de, 0x4168, 0x87, 0xf5, 0xb5, 0xaa, 0x9b, 0x12, 0xa8, 0xf0);
 EXTERN_GUID(MF_ASFPROFILE_MAXPACKETSIZE, 0x22587627, 0x47de, 0x4168, 0x87, 0xf5, 0xb5, 0xaa, 0x9b, 0x12, 0xa8, 0xf0);
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateASFProfile( 
         /* out */     IMFASFProfile         **ppIProfile);
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateASFProfileFromPresentationDescriptor( 
         /* in  */     IMFPresentationDescriptor  *pIPD,
         /* out */     IMFASFProfile             **ppIProfile);
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreatePresentationDescriptorFromASFProfile( 
         /* in  */     IMFASFProfile              *pIProfile,
         /* out */     IMFPresentationDescriptor **ppIPD);
@@ -2667,6 +2670,7 @@ EXTERN_C const IID IID_IMFASFMultiplexer;
 /* interface __MIDL_itf_wmcontainer_0000_0008 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateASFMultiplexer( 
         /* out */     IMFASFMultiplexer     **ppIMultiplexer);
 #if (WINVER >= _WIN32_WINNT_WIN7) 
@@ -3011,14 +3015,17 @@ EXTERN_C const IID IID_IMFASFStreamSelector;
 /* interface __MIDL_itf_wmcontainer_0000_0009 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateASFStreamSelector( 
     /* in */ IMFASFProfile *pIASFProfile, 
     /* out */ IMFASFStreamSelector **ppSelector );
+_Win32_SupportedOS_WindowsVista_
 STDAPI
 MFCreateASFMediaSink(
     IMFByteStream *pIByteStream,
     IMFMediaSink** ppIMediaSink
     );
+_Win32_SupportedOS_WindowsVista_
 STDAPI MFCreateASFMediaSinkActivate(
     LPCWSTR pwszFileName,
     IMFASFContentInfo *pContentInfo,
@@ -3036,11 +3043,13 @@ MFCreateWMAEncoderActivate(
     IPropertyStore * pEncodingConfigurationProperties, 
     IMFActivate ** ppActivate 
     );
+_Win32_SupportedOS_Windows7_
 STDAPI
 MFCreateASFStreamingMediaSink(
     IMFByteStream *pIByteStream,
     IMFMediaSink** ppIMediaSink
     );
+_Win32_SupportedOS_Windows7_
 STDAPI MFCreateASFStreamingMediaSinkActivate(
     IMFActivate *pByteStreamActivate,
     IMFASFContentInfo *pContentInfo,

@@ -144,6 +144,7 @@ enum _MFP_CREDENTIAL_FLAGS
         MFP_CREDENTIAL_LOGGED_ON_USER	= 0x20
     } 	_MFP_CREDENTIAL_FLAGS;
 
+_Win32_SupportedOS_Windows7_
 STDAPI MFPCreateMediaPlayer(
             _In_opt_  LPCWSTR pwszURL,
             _In_      BOOL fStartPlayback,

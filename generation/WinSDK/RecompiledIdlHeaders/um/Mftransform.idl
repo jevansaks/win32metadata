@@ -1113,6 +1113,7 @@ cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTI
 #pragma region Desktop Family
 cpp_quote("#if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)")
 
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote( "STDAPI" )
 cpp_quote( "MFCreateTransformActivate(" )
 cpp_quote( "    _Out_ IMFActivate** ppActivate" )

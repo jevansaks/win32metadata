@@ -1,3 +1,8 @@
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IRichEditOle;
+struct _Win32_SupportedOS_WindowsVista_ IRichEditOleCallback;
+#endif
+
 #include <win32metadata_annotations.h>
 #ifndef _RICHOLE_
 #define _RICHOLE_

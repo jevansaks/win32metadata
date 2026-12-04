@@ -1,3 +1,9 @@
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IPrintAsyncNotifyCallback;
+struct _Win32_SupportedOS_WindowsVista_ IPrintAsyncNotifyChannel;
+struct _Win32_SupportedOS_WindowsVista_ IPrintAsyncNotifyDataObject;
+#endif
+
 #include <win32metadata_annotations.h>
 /*++
 
