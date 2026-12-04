@@ -257,6 +257,35 @@ macro/helper retirements. The remaining JSON has 288 enum records, 1,904
 member assignments and 769 uses; this is an inventory, not a claim that
 all remaining rows are unsupported or the smallest reasonable residue.
 
+## BCrypt operation and padding groups
+
+Two further single-owner groups, `BCRYPT_OPERATION` and `BCRYPT_FLAGS`,
+move from JSON to existing `_Win32_FlagsEnum_` declarations in the directly
+shipped `shared/bcrypt.h`. The eleven existing members, values, order,
+UInt32 enum representation and Flags facts remain unchanged; later native
+operation constants are not silently added to the existing six-member subset.
+
+The five exact native uses now carry associations: `BCryptEnumAlgorithms`
+`dwAlgOperations`, and `BCryptEncrypt`, `BCryptDecrypt`, `BCryptSignHash`
+and `BCryptVerifySignature` `dwFlags`. Their native `ULONG` storage remains
+UInt32, not enum substitution. These preserve width and signedness and are
+separate from the two WinSNMP signed-storage corrections.
+
+Raw native bytes and the complete pinned SDK patch replay are conserved.
+The actual common Security.Cryptography consumer has both unchanged,
+unscoped flag groups and all five precise associations. All four production
+scrape commands succeed; this partition produces a common binding rather
+than separate architecture files. Initial readback assumptions about output
+location and stock-SAL attribute adjacency were corrected in the checker,
+not in the source or reader. Final ordinary-image comparison remains pending.
+
+The continuation now has 601 native transfers, 74 already-native redundancies
+and 1,534 ineffective macro/helper retirements. The remaining JSON has 286
+enum records, 1,893 member assignments and 764 uses. The cross-header
+`BCRYPT_INTERFACE` and `NCRYPT_FLAGS` groups have not been transferred or
+declared unsupported; their combined member/producer closure still needs
+coherent authoring and qualification.
+
 ## Native virtual-disk flag enums
 
 Nineteen `--enumMakeFlags` rows now live on their actual `virtdisk.h` enum
@@ -407,7 +436,7 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 | Input | Current retained inventory | Classification and concrete boundary |
 | --- | --- | --- |
 | `autoTypes.json` | 436 records; 424 `NativeTypedef`, 147 `CloseApi`, 223 invalid-value lists, 10 `AlsoUsableFor` properties | Mixed explicit nominal-projection/namespace choices and contextual lifetime semantics. Native storage/alias discovery already exists in `NativeTypedefs`; copying type-wide cleanup to borrowed and owned producers would be wrong. HMODULE from LoadLibrary and GetModuleHandle cannot share an inferred ownership claim. AlsoUsableFor requires compiler-resolved canonical-compatible aliases; matching width alone does not qualify every strict handle conversion. |
-| `enums.json` | 288 records: 264 named groups, 24 existing-enum use extensions; 1,904 explicit member records, 769 use records, 71 auto-population rules | Substantial ordinary owner authoring remains with existing enum/association vocabulary. Native member provenance, complete names, owner/include closure and legacy type-substitution versus native storage must be checked per group. These are not 288 unsupported annotations. Explicit legacy aliases such as THREAD_CREATE_RUN_IMMEDIATELY must not be invented as SDK constants. |
+| `enums.json` | 286 records: 262 named groups, 24 existing-enum use extensions; 1,893 explicit member records, 764 use records, 71 auto-population rules | Substantial ordinary owner authoring remains with existing enum/association vocabulary. Native member provenance, complete names, owner/include closure and legacy type-substitution versus native storage must be checked per group. These are not 286 unsupported annotations. Explicit legacy aliases such as THREAD_CREATE_RUN_IMMEDIATELY must not be invented as SDK constants. |
 | `functionPointerFixups.json` | Four alias pairs; two request pointer-level reduction | Current task generates four remaps/exclusions plus the two reductions. PTHREAD_START_ROUTINE/LPTHREAD_START_ROUTINE and the other exact pairs require whole alias/partition/public-name proof before retirement; generic callback SAL recovery alone is not that proof. No new callback annotation is needed. |
 | `emitter.settings.rsp` | 1,305 rows: 11 type imports, 12 enum additions, 24 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
 | `scraper.settings.rsp` | 542 remaps, 52 type overrides, 114 exclusions, nine auto-remap exclusions, plus two configuration options | Mixed native relationships and explicit compatibility policy. Native tag discovery is per translation unit; a partial-partition match is insufficient to delete global cross-partition routing. ABI namespace flattening, DWORD_PTR/UIntPtr projection and explicit exclusions are different from a missing native typedef. Its last explicit module override moved to the real avrfsdk owner above. |

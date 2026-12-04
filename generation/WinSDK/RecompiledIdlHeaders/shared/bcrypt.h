@@ -1324,7 +1324,7 @@ _Must_inspect_result_
 NTSTATUS
 WINAPI
 BCryptEnumAlgorithms(
-    _In_    ULONG   dwAlgOperations,
+    _Win32_AssociatedEnum_(BCRYPT_OPERATION) _In_    ULONG   dwAlgOperations,
     _Out_   ULONG   *pAlgCount,
     _Out_   BCRYPT_ALGORITHM_IDENTIFIER **ppAlgList,
     _In_    ULONG   dwFlags);
@@ -1432,7 +1432,7 @@ BCryptEncrypt(
     _Out_writes_bytes_to_opt_(cbOutput, *pcbResult) PUCHAR   pbOutput,
     _In_                                        ULONG   cbOutput,
     _Out_                                       ULONG   *pcbResult,
-    _In_                                        ULONG   dwFlags);
+    _Win32_AssociatedEnum_(BCRYPT_FLAGS) _In_                                        ULONG   dwFlags);
 
 
 _Win32_SupportedOS_WindowsVista_
@@ -1449,7 +1449,7 @@ BCryptDecrypt(
     _Out_writes_bytes_to_opt_(cbOutput, *pcbResult) PUCHAR   pbOutput,
     _In_                                        ULONG   cbOutput,
     _Out_                                       ULONG   *pcbResult,
-    _In_                                        ULONG   dwFlags);
+    _Win32_AssociatedEnum_(BCRYPT_FLAGS) _In_                                        ULONG   dwFlags);
 
 
 _Win32_SupportedOS_WindowsVista_
@@ -1551,7 +1551,7 @@ BCryptSignHash(
     _Out_writes_bytes_to_opt_(cbOutput, *pcbResult) PUCHAR   pbOutput,
     _In_                                        ULONG   cbOutput,
     _Out_                                       ULONG   *pcbResult,
-    _In_                                        ULONG   dwFlags);
+    _Win32_AssociatedEnum_(BCRYPT_FLAGS) _In_                                        ULONG   dwFlags);
 
 
 _Win32_SupportedOS_WindowsVista_
@@ -1565,7 +1565,7 @@ BCryptVerifySignature(
     _In_                        ULONG   cbHash,
     _In_reads_bytes_(cbSignature)    PUCHAR   pbSignature,
     _In_                        ULONG   cbSignature,
-    _In_                        ULONG   dwFlags);
+    _Win32_AssociatedEnum_(BCRYPT_FLAGS) _In_                        ULONG   dwFlags);
 
 
 _Win32_SupportedOS_WindowsVista_
@@ -2297,4 +2297,10 @@ _Win32_AnnotateField_(BCRYPT_RSAKEY_BLOB::Magic, _Win32_AssociatedEnum_(BCRYPT_R
 _Win32_Enum_(BCRYPT_DH_KEY_BLOB_MAGIC, unsigned int, BCRYPT_DH_PUBLIC_MAGIC, BCRYPT_DH_PRIVATE_MAGIC);
 _Win32_AnnotateField_(BCRYPT_DH_KEY_BLOB::dwMagic, _Win32_AssociatedEnum_(BCRYPT_DH_KEY_BLOB_MAGIC));
 _Win32_Enum_(BCRYPTGENRANDOM_FLAGS, unsigned int, BCRYPT_RNG_USE_ENTROPY_IN_BUFFER, BCRYPT_USE_SYSTEM_PREFERRED_RNG);
+#endif
+
+#ifndef _WIN32METADATA_BCRYPT_OPERATION_AND_PADDING_GROUPS_
+#define _WIN32METADATA_BCRYPT_OPERATION_AND_PADDING_GROUPS_
+_Win32_FlagsEnum_(BCRYPT_OPERATION, unsigned int, BCRYPT_CIPHER_OPERATION, BCRYPT_HASH_OPERATION, BCRYPT_ASYMMETRIC_ENCRYPTION_OPERATION, BCRYPT_SECRET_AGREEMENT_OPERATION, BCRYPT_SIGNATURE_OPERATION, BCRYPT_RNG_OPERATION);
+_Win32_FlagsEnum_(BCRYPT_FLAGS, unsigned int, BCRYPT_BLOCK_PADDING, BCRYPT_PAD_NONE, BCRYPT_PAD_OAEP, BCRYPT_PAD_PKCS1, BCRYPT_PAD_PSS);
 #endif

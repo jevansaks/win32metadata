@@ -266,42 +266,6 @@
     ]
   },
   {
-    "name": "BCRYPT_OPERATION",
-    "flags": true,
-    "members": [
-      {
-        "name": "BCRYPT_CIPHER_OPERATION",
-        "value": "1"
-      },
-      {
-        "name": "BCRYPT_HASH_OPERATION",
-        "value": "2"
-      },
-      {
-        "name": "BCRYPT_ASYMMETRIC_ENCRYPTION_OPERATION",
-        "value": "4"
-      },
-      {
-        "name": "BCRYPT_SECRET_AGREEMENT_OPERATION",
-        "value": "8"
-      },
-      {
-        "name": "BCRYPT_SIGNATURE_OPERATION",
-        "value": "16"
-      },
-      {
-        "name": "BCRYPT_RNG_OPERATION",
-        "value": "32"
-      }
-    ],
-    "uses": [
-      {
-        "method": "BCryptEnumAlgorithms",
-        "parameter": "dwAlgOperations"
-      }
-    ]
-  },
-  {
     "name": "UPDFCACHE_FLAGS",
     "flags": true,
     "autoPopulate": {
@@ -3241,45 +3205,6 @@
       {
         "method": "SetPriorityClass",
         "parameter": "dwPriorityClass"
-      }
-    ]
-  },
-  {
-    "name": "BCRYPT_FLAGS",
-    "flags": true,
-    "members": [
-      {
-        "name": "BCRYPT_BLOCK_PADDING"
-      },
-      {
-        "name": "BCRYPT_PAD_NONE"
-      },
-      {
-        "name": "BCRYPT_PAD_OAEP"
-      },
-      {
-        "name": "BCRYPT_PAD_PKCS1"
-      },
-      {
-        "name": "BCRYPT_PAD_PSS"
-      }
-    ],
-    "uses": [
-      {
-        "method": "BCryptDecrypt",
-        "parameter": "dwFlags"
-      },
-      {
-        "method": "BCryptEncrypt",
-        "parameter": "dwFlags"
-      },
-      {
-        "method": "BCryptVerifySignature",
-        "parameter": "dwFlags"
-      },
-      {
-        "method": "BCryptSignHash",
-        "parameter": "dwFlags"
       }
     ]
   },
