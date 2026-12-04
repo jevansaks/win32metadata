@@ -109,6 +109,12 @@ extern "C"{
 /* interface __MIDL_itf_amstream_0000_0000 */
 /* [local] */ 
 
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] __MIDL___MIDL_itf_amstream_0000_0000_0001;
+enum [[clang::flag_enum]] __MIDL___MIDL_itf_amstream_0000_0000_0002;
+enum [[clang::flag_enum]] __MIDL___MIDL_itf_amstream_0000_0000_0003;
+enum [[clang::flag_enum]] __MIDL___MIDL_itf_amstream_0000_0000_0004;
+#endif
 #include <win32metadata_annotations.h>
 #if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
 struct _Win32_SupportedOS_Windows2000_ IDirectDrawMediaSample;

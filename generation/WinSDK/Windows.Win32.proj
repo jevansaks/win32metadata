@@ -20,6 +20,11 @@
 
   <ItemGroup>
     <SdkHeaderPatch Include="patches\post-midl\*.patch"/>
+    <SdkHeaderPatch Include="patches\pre-midl\activprof.idl.patch"/>
+    <SdkHeaderPatch Include="patches\pre-midl\DbgProp.idl.patch"/>
+    <SdkHeaderPatch Include="patches\pre-midl\ddstream.idl.patch"/>
+    <SdkHeaderPatch Include="patches\pre-midl\HLink.Idl.patch"/>
+    <SdkHeaderPatch Include="patches\pre-midl\mmstream.idl.patch"/>
     <SdkHeaderPatch Include="patches\pre-midl\ObjIdl.Idl.patch"/>
     <SdkHeaderPatch Include="patches\pre-midl\ObjIdlbase.Idl.patch"/>
     <SdkHeaderPatch Include="patches\pre-midl\dxgi.idl.patch"/>

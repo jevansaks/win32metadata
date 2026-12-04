@@ -1,3 +1,7 @@
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] __MIDL_IAssemblyName_0002;
+#endif
+
 #include <win32metadata_annotations.h>
 #if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
 struct _Win32_SupportedOS_WindowsVista_ IAssemblyCache;

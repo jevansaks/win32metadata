@@ -107,6 +107,11 @@ extern "C"{
 /* interface __MIDL_itf_hlink_0000_0000 */
 /* [local] */ 
 
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] __MIDL_IHlinkBrowseContext_0002;
+enum [[clang::flag_enum]] __MIDL_IHlink_0003;
+enum [[clang::flag_enum]] __MIDL_IHlink_0001;
+#endif
 //=--------------------------------------------------------------------------=
 // HLInk.h
 //=--------------------------------------------------------------------------=
@@ -457,7 +462,7 @@ EXTERN_C const IID IID_IHlink;
     public:
         virtual HRESULT STDMETHODCALLTYPE SetHlinkSite( 
             /* [annotation][unique][in] */ 
-            _In_  IHlinkSite *pihlSite,
+            _In_opt_  IHlinkSite *pihlSite,
             /* [annotation][in] */ 
             _In_  DWORD dwSiteData) = 0;
         
@@ -471,9 +476,9 @@ EXTERN_C const IID IID_IHlink;
             /* [annotation][in] */ 
             _In_  DWORD grfHLSETF,
             /* [annotation][unique][in] */ 
-            _In_  IMoniker *pimkTarget,
+            _In_opt_  IMoniker *pimkTarget,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzLocation) = 0;
+            _In_opt_  LPCWSTR pwzLocation) = 0;
         
         virtual /* [local] */ HRESULT STDMETHODCALLTYPE GetMonikerReference( 
             /* [annotation][in] */ 
@@ -487,9 +492,9 @@ EXTERN_C const IID IID_IHlink;
             /* [annotation][in] */ 
             _In_  DWORD grfHLSETF,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzTarget,
+            _In_opt_  LPCWSTR pwzTarget,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzLocation) = 0;
+            _In_opt_  LPCWSTR pwzLocation) = 0;
         
         virtual /* [local] */ HRESULT STDMETHODCALLTYPE GetStringReference( 
             /* [annotation][in] */ 
@@ -501,7 +506,7 @@ EXTERN_C const IID IID_IHlink;
         
         virtual HRESULT STDMETHODCALLTYPE SetFriendlyName( 
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzFriendlyName) = 0;
+            _In_opt_  LPCWSTR pwzFriendlyName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFriendlyName( 
             /* [annotation][in] */ 
@@ -511,7 +516,7 @@ EXTERN_C const IID IID_IHlink;
         
         virtual HRESULT STDMETHODCALLTYPE SetTargetFrameName( 
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzTargetFrameName) = 0;
+            _In_opt_  LPCWSTR pwzTargetFrameName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetTargetFrameName( 
             /* [annotation][out] */ 
@@ -525,15 +530,15 @@ EXTERN_C const IID IID_IHlink;
             /* [annotation][in] */ 
             _In_  DWORD grfHLNF,
             /* [annotation][unique][in] */ 
-            _In_  LPBC pibc,
+            _In_opt_  LPBC pibc,
             /* [annotation][unique][in] */ 
-            _In_  IBindStatusCallback *pibsc,
+            _In_opt_  IBindStatusCallback *pibsc,
             /* [annotation][unique][in] */ 
-            _In_  IHlinkBrowseContext *pihlbc) = 0;
+            _In_opt_  IHlinkBrowseContext *pihlbc) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetAdditionalParams( 
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzAdditionalParams) = 0;
+            _In_opt_  LPCWSTR pwzAdditionalParams) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAdditionalParams( 
             /* [annotation][out] */ 
@@ -568,7 +573,7 @@ EXTERN_C const IID IID_IHlink;
         HRESULT ( STDMETHODCALLTYPE *SetHlinkSite )( 
             __RPC__in IHlink * This,
             /* [annotation][unique][in] */ 
-            _In_  IHlinkSite *pihlSite,
+            _In_opt_  IHlinkSite *pihlSite,
             /* [annotation][in] */ 
             _In_  DWORD dwSiteData);
         
@@ -586,13 +591,13 @@ EXTERN_C const IID IID_IHlink;
             /* [annotation][in] */ 
             _In_  DWORD grfHLSETF,
             /* [annotation][unique][in] */ 
-            _In_  IMoniker *pimkTarget,
+            _In_opt_  IMoniker *pimkTarget,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzLocation);
+            _In_opt_  LPCWSTR pwzLocation);
         
         DECLSPEC_XFGVIRT(IHlink, GetMonikerReference)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetMonikerReference )( 
-            IHlink * This,
+            __RPC__in IHlink * This,
             /* [annotation][in] */ 
             _In_  DWORD dwWhichRef,
             /* [annotation][out] */ 
@@ -606,13 +611,13 @@ EXTERN_C const IID IID_IHlink;
             /* [annotation][in] */ 
             _In_  DWORD grfHLSETF,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzTarget,
+            _In_opt_  LPCWSTR pwzTarget,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzLocation);
+            _In_opt_  LPCWSTR pwzLocation);
         
         DECLSPEC_XFGVIRT(IHlink, GetStringReference)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetStringReference )( 
-            IHlink * This,
+            __RPC__in IHlink * This,
             /* [annotation][in] */ 
             _In_  DWORD dwWhichRef,
             /* [annotation][out] */ 
@@ -624,7 +629,7 @@ EXTERN_C const IID IID_IHlink;
         HRESULT ( STDMETHODCALLTYPE *SetFriendlyName )( 
             __RPC__in IHlink * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzFriendlyName);
+            _In_opt_  LPCWSTR pwzFriendlyName);
         
         DECLSPEC_XFGVIRT(IHlink, GetFriendlyName)
         HRESULT ( STDMETHODCALLTYPE *GetFriendlyName )( 
@@ -638,7 +643,7 @@ EXTERN_C const IID IID_IHlink;
         HRESULT ( STDMETHODCALLTYPE *SetTargetFrameName )( 
             __RPC__in IHlink * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzTargetFrameName);
+            _In_opt_  LPCWSTR pwzTargetFrameName);
         
         DECLSPEC_XFGVIRT(IHlink, GetTargetFrameName)
         HRESULT ( STDMETHODCALLTYPE *GetTargetFrameName )( 
@@ -658,17 +663,17 @@ EXTERN_C const IID IID_IHlink;
             /* [annotation][in] */ 
             _In_  DWORD grfHLNF,
             /* [annotation][unique][in] */ 
-            _In_  LPBC pibc,
+            _In_opt_  LPBC pibc,
             /* [annotation][unique][in] */ 
-            _In_  IBindStatusCallback *pibsc,
+            _In_opt_  IBindStatusCallback *pibsc,
             /* [annotation][unique][in] */ 
-            _In_  IHlinkBrowseContext *pihlbc);
+            _In_opt_  IHlinkBrowseContext *pihlbc);
         
         DECLSPEC_XFGVIRT(IHlink, SetAdditionalParams)
         HRESULT ( STDMETHODCALLTYPE *SetAdditionalParams )( 
             __RPC__in IHlink * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzAdditionalParams);
+            _In_opt_  LPCWSTR pwzAdditionalParams);
         
         DECLSPEC_XFGVIRT(IHlink, GetAdditionalParams)
         HRESULT ( STDMETHODCALLTYPE *GetAdditionalParams )( 
@@ -856,7 +861,7 @@ EXTERN_C const IID IID_IHlinkSite;
             /* [annotation][in] */ 
             _In_  HRESULT hrError,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzError) = 0;
+            _In_opt_  LPCWSTR pwzError) = 0;
         
     };
     
@@ -925,7 +930,7 @@ EXTERN_C const IID IID_IHlinkSite;
             /* [annotation][in] */ 
             _In_  HRESULT hrError,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzError);
+            _In_opt_  LPCWSTR pwzError);
         
         END_INTERFACE
     } IHlinkSiteVtbl;
@@ -1003,7 +1008,7 @@ EXTERN_C const IID IID_IHlinkTarget;
     public:
         virtual HRESULT STDMETHODCALLTYPE SetBrowseContext( 
             /* [annotation][unique][in] */ 
-            _In_  IHlinkBrowseContext *pihlbc) = 0;
+            _In_opt_  IHlinkBrowseContext *pihlbc) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetBrowseContext( 
             /* [annotation][out] */ 
@@ -1013,11 +1018,11 @@ EXTERN_C const IID IID_IHlinkTarget;
             /* [annotation][in] */ 
             _In_  DWORD grfHLNF,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzJumpLocation) = 0;
+            _In_opt_  LPCWSTR pwzJumpLocation) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMoniker( 
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzLocation,
+            _In_opt_  LPCWSTR pwzLocation,
             /* [annotation][in] */ 
             _In_  DWORD dwAssign,
             /* [annotation][out] */ 
@@ -1025,7 +1030,7 @@ EXTERN_C const IID IID_IHlinkTarget;
         
         virtual HRESULT STDMETHODCALLTYPE GetFriendlyName( 
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzLocation,
+            _In_opt_  LPCWSTR pwzLocation,
             /* [annotation][out] */ 
             _Out_  LPWSTR *ppwzFriendlyName) = 0;
         
@@ -1058,7 +1063,7 @@ EXTERN_C const IID IID_IHlinkTarget;
         HRESULT ( STDMETHODCALLTYPE *SetBrowseContext )( 
             __RPC__in IHlinkTarget * This,
             /* [annotation][unique][in] */ 
-            _In_  IHlinkBrowseContext *pihlbc);
+            _In_opt_  IHlinkBrowseContext *pihlbc);
         
         DECLSPEC_XFGVIRT(IHlinkTarget, GetBrowseContext)
         HRESULT ( STDMETHODCALLTYPE *GetBrowseContext )( 
@@ -1072,13 +1077,13 @@ EXTERN_C const IID IID_IHlinkTarget;
             /* [annotation][in] */ 
             _In_  DWORD grfHLNF,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzJumpLocation);
+            _In_opt_  LPCWSTR pwzJumpLocation);
         
         DECLSPEC_XFGVIRT(IHlinkTarget, GetMoniker)
         HRESULT ( STDMETHODCALLTYPE *GetMoniker )( 
             __RPC__in IHlinkTarget * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzLocation,
+            _In_opt_  LPCWSTR pwzLocation,
             /* [annotation][in] */ 
             _In_  DWORD dwAssign,
             /* [annotation][out] */ 
@@ -1088,7 +1093,7 @@ EXTERN_C const IID IID_IHlinkTarget;
         HRESULT ( STDMETHODCALLTYPE *GetFriendlyName )( 
             __RPC__in IHlinkTarget * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzLocation,
+            _In_opt_  LPCWSTR pwzLocation,
             /* [annotation][out] */ 
             _Out_  LPWSTR *ppwzFriendlyName);
         
@@ -1172,7 +1177,7 @@ EXTERN_C const IID IID_IHlinkFrame;
     public:
         virtual HRESULT STDMETHODCALLTYPE SetBrowseContext( 
             /* [annotation][unique][in] */ 
-            _In_  IHlinkBrowseContext *pihlbc) = 0;
+            _In_opt_  IHlinkBrowseContext *pihlbc) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetBrowseContext( 
             /* [annotation][out] */ 
@@ -1182,21 +1187,21 @@ EXTERN_C const IID IID_IHlinkFrame;
             /* [annotation][in] */ 
             _In_  DWORD grfHLNF,
             /* [annotation][unique][in] */ 
-            _In_  LPBC pbc,
+            _In_opt_  LPBC pbc,
             /* [annotation][unique][in] */ 
-            _In_  IBindStatusCallback *pibsc,
+            _In_opt_  IBindStatusCallback *pibsc,
             /* [annotation][unique][in] */ 
-            _In_  IHlink *pihlNavigate) = 0;
+            _In_opt_  IHlink *pihlNavigate) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE OnNavigate( 
             /* [annotation][in] */ 
             _In_  DWORD grfHLNF,
             /* [annotation][unique][in] */ 
-            _In_  IMoniker *pimkTarget,
+            _In_opt_  IMoniker *pimkTarget,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzLocation,
+            _In_opt_  LPCWSTR pwzLocation,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzFriendlyName,
+            _In_opt_  LPCWSTR pwzFriendlyName,
             /* [annotation][in] */ 
             _In_  DWORD dwreserved) = 0;
         
@@ -1204,11 +1209,11 @@ EXTERN_C const IID IID_IHlinkFrame;
             /* [annotation][in] */ 
             _In_  ULONG uHLID,
             /* [annotation][unique][in] */ 
-            _In_  IMoniker *pimkTarget,
+            _In_opt_  IMoniker *pimkTarget,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzLocation,
+            _In_opt_  LPCWSTR pwzLocation,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzFriendlyName) = 0;
+            _In_opt_  LPCWSTR pwzFriendlyName) = 0;
         
     };
     
@@ -1239,7 +1244,7 @@ EXTERN_C const IID IID_IHlinkFrame;
         HRESULT ( STDMETHODCALLTYPE *SetBrowseContext )( 
             __RPC__in IHlinkFrame * This,
             /* [annotation][unique][in] */ 
-            _In_  IHlinkBrowseContext *pihlbc);
+            _In_opt_  IHlinkBrowseContext *pihlbc);
         
         DECLSPEC_XFGVIRT(IHlinkFrame, GetBrowseContext)
         HRESULT ( STDMETHODCALLTYPE *GetBrowseContext )( 
@@ -1253,11 +1258,11 @@ EXTERN_C const IID IID_IHlinkFrame;
             /* [annotation][in] */ 
             _In_  DWORD grfHLNF,
             /* [annotation][unique][in] */ 
-            _In_  LPBC pbc,
+            _In_opt_  LPBC pbc,
             /* [annotation][unique][in] */ 
-            _In_  IBindStatusCallback *pibsc,
+            _In_opt_  IBindStatusCallback *pibsc,
             /* [annotation][unique][in] */ 
-            _In_  IHlink *pihlNavigate);
+            _In_opt_  IHlink *pihlNavigate);
         
         DECLSPEC_XFGVIRT(IHlinkFrame, OnNavigate)
         HRESULT ( STDMETHODCALLTYPE *OnNavigate )( 
@@ -1265,11 +1270,11 @@ EXTERN_C const IID IID_IHlinkFrame;
             /* [annotation][in] */ 
             _In_  DWORD grfHLNF,
             /* [annotation][unique][in] */ 
-            _In_  IMoniker *pimkTarget,
+            _In_opt_  IMoniker *pimkTarget,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzLocation,
+            _In_opt_  LPCWSTR pwzLocation,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzFriendlyName,
+            _In_opt_  LPCWSTR pwzFriendlyName,
             /* [annotation][in] */ 
             _In_  DWORD dwreserved);
         
@@ -1279,11 +1284,11 @@ EXTERN_C const IID IID_IHlinkFrame;
             /* [annotation][in] */ 
             _In_  ULONG uHLID,
             /* [annotation][unique][in] */ 
-            _In_  IMoniker *pimkTarget,
+            _In_opt_  IMoniker *pimkTarget,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzLocation,
+            _In_opt_  LPCWSTR pwzLocation,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzFriendlyName);
+            _In_opt_  LPCWSTR pwzFriendlyName);
         
         END_INTERFACE
     } IHlinkFrameVtbl;
@@ -1351,7 +1356,7 @@ extern RPC_IF_HANDLE __MIDL_itf_hlink_0000_0004_v0_0_s_ifspec;
 /* interface IEnumHLITEM */
 /* [unique][uuid][object][local] */ 
 
-typedef /* [unique] */ IEnumHLITEM *LPENUMHLITEM;
+typedef /* [unique] */  __RPC_unique_pointer IEnumHLITEM *LPENUMHLITEM;
 
 typedef struct tagHLITEM
     {
@@ -1359,7 +1364,7 @@ typedef struct tagHLITEM
     LPWSTR pwzFriendlyName;
     } 	HLITEM;
 
-typedef /* [unique] */ HLITEM *LPHLITEM;
+typedef /* [unique] */  __RPC_unique_pointer HLITEM *LPHLITEM;
 
 
 EXTERN_C const IID IID_IEnumHLITEM;
@@ -1399,7 +1404,7 @@ EXTERN_C const IID IID_IEnumHLITEM;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IEnumHLITEM * This,
+            __RPC__in IEnumHLITEM * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1407,15 +1412,15 @@ EXTERN_C const IID IID_IEnumHLITEM;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IEnumHLITEM * This);
+            __RPC__in IEnumHLITEM * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IEnumHLITEM * This);
+            __RPC__in IEnumHLITEM * This);
         
         DECLSPEC_XFGVIRT(IEnumHLITEM, Next)
         HRESULT ( __stdcall *Next )( 
-            IEnumHLITEM * This,
+            __RPC__in IEnumHLITEM * This,
             /* [annotation][in] */ 
             _In_  ULONG celt,
             /* [annotation][out] */ 
@@ -1425,17 +1430,17 @@ EXTERN_C const IID IID_IEnumHLITEM;
         
         DECLSPEC_XFGVIRT(IEnumHLITEM, Skip)
         HRESULT ( STDMETHODCALLTYPE *Skip )( 
-            IEnumHLITEM * This,
+            __RPC__in IEnumHLITEM * This,
             /* [annotation][in] */ 
             _In_  ULONG celt);
         
         DECLSPEC_XFGVIRT(IEnumHLITEM, Reset)
         HRESULT ( STDMETHODCALLTYPE *Reset )( 
-            IEnumHLITEM * This);
+            __RPC__in IEnumHLITEM * This);
         
         DECLSPEC_XFGVIRT(IEnumHLITEM, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
-            IEnumHLITEM * This,
+            __RPC__in IEnumHLITEM * This,
             /* [annotation][out] */ 
             _Out_  IEnumHLITEM **ppienumhlitem);
         
@@ -1502,7 +1507,7 @@ extern RPC_IF_HANDLE __MIDL_itf_hlink_0000_0005_v0_0_s_ifspec;
 /* interface IHlinkBrowseContext */
 /* [unique][uuid][object][local] */ 
 
-typedef /* [unique] */ IHlinkBrowseContext *LPHLINKBROWSECONTEXT;
+typedef /* [unique] */  __RPC_unique_pointer IHlinkBrowseContext *LPHLINKBROWSECONTEXT;
 
 
 enum __MIDL_IHlinkBrowseContext_0001
@@ -1538,7 +1543,7 @@ typedef struct _tagHLBWINFO
     HLTBINFO hltbinfo;
     } 	HLBWINFO;
 
-typedef /* [unique] */ HLBWINFO *LPHLBWINFO;
+typedef /* [unique] */  __RPC_unique_pointer HLBWINFO *LPHLBWINFO;
 
 
 enum __MIDL_IHlinkBrowseContext_0003
@@ -1569,15 +1574,15 @@ EXTERN_C const IID IID_IHlinkBrowseContext;
             /* [annotation][in] */ 
             _In_  DWORD reserved,
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *piunk,
+            _In_opt_  IUnknown *piunk,
             /* [annotation][unique][in] */ 
-            _In_  IMoniker *pimk,
+            _In_opt_  IMoniker *pimk,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwRegister) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetObject( 
             /* [annotation][unique][in] */ 
-            _In_  IMoniker *pimk,
+            _In_opt_  IMoniker *pimk,
             /* [annotation][in] */ 
             _In_  BOOL fBindIfRootRegistered,
             /* [annotation][out] */ 
@@ -1589,7 +1594,7 @@ EXTERN_C const IID IID_IHlinkBrowseContext;
         
         virtual HRESULT STDMETHODCALLTYPE SetBrowseWindowInfo( 
             /* [annotation][unique][in] */ 
-            _In_  HLBWINFO *phlbwi) = 0;
+            _In_opt_  HLBWINFO *phlbwi) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetBrowseWindowInfo( 
             /* [annotation][out] */ 
@@ -1597,21 +1602,21 @@ EXTERN_C const IID IID_IHlinkBrowseContext;
         
         virtual HRESULT STDMETHODCALLTYPE SetInitialHlink( 
             /* [annotation][unique][in] */ 
-            _In_  IMoniker *pimkTarget,
+            _In_opt_  IMoniker *pimkTarget,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzLocation,
+            _In_opt_  LPCWSTR pwzLocation,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzFriendlyName) = 0;
+            _In_opt_  LPCWSTR pwzFriendlyName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE OnNavigateHlink( 
             /* [annotation][in] */ 
             _In_  DWORD grfHLNF,
             /* [annotation][unique][in] */ 
-            _In_  IMoniker *pimkTarget,
+            _In_opt_  IMoniker *pimkTarget,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzLocation,
+            _In_opt_  LPCWSTR pwzLocation,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzFriendlyName,
+            _In_opt_  LPCWSTR pwzFriendlyName,
             /* [annotation][out] */ 
             _Out_  ULONG *puHLID) = 0;
         
@@ -1619,11 +1624,11 @@ EXTERN_C const IID IID_IHlinkBrowseContext;
             /* [annotation][in] */ 
             _In_  ULONG uHLID,
             /* [annotation][unique][in] */ 
-            _In_  IMoniker *pimkTarget,
+            _In_opt_  IMoniker *pimkTarget,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzLocation,
+            _In_opt_  LPCWSTR pwzLocation,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzFriendlyName) = 0;
+            _In_opt_  LPCWSTR pwzFriendlyName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE EnumNavigationStack( 
             /* [annotation][in] */ 
@@ -1651,7 +1656,7 @@ EXTERN_C const IID IID_IHlinkBrowseContext;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *piunkOuter,
+            _In_opt_  IUnknown *piunkOuter,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1672,7 +1677,7 @@ EXTERN_C const IID IID_IHlinkBrowseContext;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IHlinkBrowseContext * This,
+            __RPC__in IHlinkBrowseContext * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1680,29 +1685,29 @@ EXTERN_C const IID IID_IHlinkBrowseContext;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IHlinkBrowseContext * This);
+            __RPC__in IHlinkBrowseContext * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IHlinkBrowseContext * This);
+            __RPC__in IHlinkBrowseContext * This);
         
         DECLSPEC_XFGVIRT(IHlinkBrowseContext, Register)
         HRESULT ( STDMETHODCALLTYPE *Register )( 
-            IHlinkBrowseContext * This,
+            __RPC__in IHlinkBrowseContext * This,
             /* [annotation][in] */ 
             _In_  DWORD reserved,
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *piunk,
+            _In_opt_  IUnknown *piunk,
             /* [annotation][unique][in] */ 
-            _In_  IMoniker *pimk,
+            _In_opt_  IMoniker *pimk,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwRegister);
         
         DECLSPEC_XFGVIRT(IHlinkBrowseContext, GetObject)
         HRESULT ( STDMETHODCALLTYPE *GetObject )( 
-            IHlinkBrowseContext * This,
+            __RPC__in IHlinkBrowseContext * This,
             /* [annotation][unique][in] */ 
-            _In_  IMoniker *pimk,
+            _In_opt_  IMoniker *pimk,
             /* [annotation][in] */ 
             _In_  BOOL fBindIfRootRegistered,
             /* [annotation][out] */ 
@@ -1710,61 +1715,61 @@ EXTERN_C const IID IID_IHlinkBrowseContext;
         
         DECLSPEC_XFGVIRT(IHlinkBrowseContext, Revoke)
         HRESULT ( STDMETHODCALLTYPE *Revoke )( 
-            IHlinkBrowseContext * This,
+            __RPC__in IHlinkBrowseContext * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRegister);
         
         DECLSPEC_XFGVIRT(IHlinkBrowseContext, SetBrowseWindowInfo)
         HRESULT ( STDMETHODCALLTYPE *SetBrowseWindowInfo )( 
-            IHlinkBrowseContext * This,
+            __RPC__in IHlinkBrowseContext * This,
             /* [annotation][unique][in] */ 
-            _In_  HLBWINFO *phlbwi);
+            _In_opt_  HLBWINFO *phlbwi);
         
         DECLSPEC_XFGVIRT(IHlinkBrowseContext, GetBrowseWindowInfo)
         HRESULT ( STDMETHODCALLTYPE *GetBrowseWindowInfo )( 
-            IHlinkBrowseContext * This,
+            __RPC__in IHlinkBrowseContext * This,
             /* [annotation][out] */ 
             _Out_  HLBWINFO *phlbwi);
         
         DECLSPEC_XFGVIRT(IHlinkBrowseContext, SetInitialHlink)
         HRESULT ( STDMETHODCALLTYPE *SetInitialHlink )( 
-            IHlinkBrowseContext * This,
+            __RPC__in IHlinkBrowseContext * This,
             /* [annotation][unique][in] */ 
-            _In_  IMoniker *pimkTarget,
+            _In_opt_  IMoniker *pimkTarget,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzLocation,
+            _In_opt_  LPCWSTR pwzLocation,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzFriendlyName);
+            _In_opt_  LPCWSTR pwzFriendlyName);
         
         DECLSPEC_XFGVIRT(IHlinkBrowseContext, OnNavigateHlink)
         HRESULT ( STDMETHODCALLTYPE *OnNavigateHlink )( 
-            IHlinkBrowseContext * This,
+            __RPC__in IHlinkBrowseContext * This,
             /* [annotation][in] */ 
             _In_  DWORD grfHLNF,
             /* [annotation][unique][in] */ 
-            _In_  IMoniker *pimkTarget,
+            _In_opt_  IMoniker *pimkTarget,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzLocation,
+            _In_opt_  LPCWSTR pwzLocation,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzFriendlyName,
+            _In_opt_  LPCWSTR pwzFriendlyName,
             /* [annotation][out] */ 
             _Out_  ULONG *puHLID);
         
         DECLSPEC_XFGVIRT(IHlinkBrowseContext, UpdateHlink)
         HRESULT ( STDMETHODCALLTYPE *UpdateHlink )( 
-            IHlinkBrowseContext * This,
+            __RPC__in IHlinkBrowseContext * This,
             /* [annotation][in] */ 
             _In_  ULONG uHLID,
             /* [annotation][unique][in] */ 
-            _In_  IMoniker *pimkTarget,
+            _In_opt_  IMoniker *pimkTarget,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzLocation,
+            _In_opt_  LPCWSTR pwzLocation,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwzFriendlyName);
+            _In_opt_  LPCWSTR pwzFriendlyName);
         
         DECLSPEC_XFGVIRT(IHlinkBrowseContext, EnumNavigationStack)
         HRESULT ( STDMETHODCALLTYPE *EnumNavigationStack )( 
-            IHlinkBrowseContext * This,
+            __RPC__in IHlinkBrowseContext * This,
             /* [annotation][in] */ 
             _In_  DWORD dwReserved,
             /* [annotation][in] */ 
@@ -1774,7 +1779,7 @@ EXTERN_C const IID IID_IHlinkBrowseContext;
         
         DECLSPEC_XFGVIRT(IHlinkBrowseContext, QueryHlink)
         HRESULT ( STDMETHODCALLTYPE *QueryHlink )( 
-            IHlinkBrowseContext * This,
+            __RPC__in IHlinkBrowseContext * This,
             /* [annotation][in] */ 
             _In_  DWORD grfHLQF,
             /* [annotation][in] */ 
@@ -1782,7 +1787,7 @@ EXTERN_C const IID IID_IHlinkBrowseContext;
         
         DECLSPEC_XFGVIRT(IHlinkBrowseContext, GetHlink)
         HRESULT ( STDMETHODCALLTYPE *GetHlink )( 
-            IHlinkBrowseContext * This,
+            __RPC__in IHlinkBrowseContext * This,
             /* [annotation][in] */ 
             _In_  ULONG uHLID,
             /* [annotation][out] */ 
@@ -1790,15 +1795,15 @@ EXTERN_C const IID IID_IHlinkBrowseContext;
         
         DECLSPEC_XFGVIRT(IHlinkBrowseContext, SetCurrentHlink)
         HRESULT ( STDMETHODCALLTYPE *SetCurrentHlink )( 
-            IHlinkBrowseContext * This,
+            __RPC__in IHlinkBrowseContext * This,
             /* [annotation][in] */ 
             _In_  ULONG uHLID);
         
         DECLSPEC_XFGVIRT(IHlinkBrowseContext, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
-            IHlinkBrowseContext * This,
+            __RPC__in IHlinkBrowseContext * This,
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *piunkOuter,
+            _In_opt_  IUnknown *piunkOuter,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1806,7 +1811,7 @@ EXTERN_C const IID IID_IHlinkBrowseContext;
         
         DECLSPEC_XFGVIRT(IHlinkBrowseContext, Close)
         HRESULT ( STDMETHODCALLTYPE *Close )( 
-            IHlinkBrowseContext * This,
+            __RPC__in IHlinkBrowseContext * This,
             /* [annotation][in] */ 
             _In_  DWORD reserved);
         
@@ -1903,7 +1908,7 @@ extern RPC_IF_HANDLE __MIDL_itf_hlink_0000_0006_v0_0_s_ifspec;
 /* interface IExtensionServices */
 /* [unique][uuid][object][local] */ 
 
-typedef /* [unique] */ IExtensionServices *LPEXTENSIONSERVICES;
+typedef /* [unique] */  __RPC_unique_pointer IExtensionServices *LPEXTENSIONSERVICES;
 
 
 EXTERN_C const IID IID_IExtensionServices;
@@ -1937,7 +1942,7 @@ EXTERN_C const IID IID_IExtensionServices;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IExtensionServices * This,
+            __RPC__in IExtensionServices * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1945,21 +1950,21 @@ EXTERN_C const IID IID_IExtensionServices;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IExtensionServices * This);
+            __RPC__in IExtensionServices * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IExtensionServices * This);
+            __RPC__in IExtensionServices * This);
         
         DECLSPEC_XFGVIRT(IExtensionServices, SetAdditionalHeaders)
         HRESULT ( STDMETHODCALLTYPE *SetAdditionalHeaders )( 
-            IExtensionServices * This,
+            __RPC__in IExtensionServices * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwzAdditionalHeaders);
         
         DECLSPEC_XFGVIRT(IExtensionServices, SetAuthenticateData)
         HRESULT ( STDMETHODCALLTYPE *SetAuthenticateData )( 
-            IExtensionServices * This,
+            __RPC__in IExtensionServices * This,
             /* [annotation][in] */ 
             _In_  HWND phwnd,
             /* [annotation][in] */ 
@@ -2023,7 +2028,7 @@ extern RPC_IF_HANDLE __MIDL_itf_hlink_0000_0007_v0_0_s_ifspec;
 /* Additional Prototypes for ALL interfaces */
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IHlink_GetMonikerReference_Proxy( 
-    IHlink * This,
+    __RPC__in IHlink * This,
     /* [annotation][in] */ 
     _In_  DWORD dwWhichRef,
     /* [annotation][out] */ 
@@ -2042,7 +2047,7 @@ extern RPC_IF_HANDLE __MIDL_itf_hlink_0000_0007_v0_0_s_ifspec;
     _Out_  LPWSTR *ppwzLocation);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IHlink_GetStringReference_Proxy( 
-    IHlink * This,
+    __RPC__in IHlink * This,
     /* [annotation][in] */ 
     _In_  DWORD dwWhichRef,
     /* [annotation][out] */ 

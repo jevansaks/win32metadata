@@ -980,6 +980,122 @@ freshly revalidated unchanged before normal publication. No CI limits,
 manual dispatch, retry, extra full SDK generation or lower stack change is
 included.
 
+## Remaining native enum Flags owners
+
+The final **23 `--enumMakeFlags` rows** are resolved as 22 effective native
+transfers and one ineffective singular selector. This is the complete
+remaining Flags cohort, not a smaller pilot. Every real enum retains its
+complete selected-SDK declaration, existing MIDL tag and existing name
+remap. Compiler-native `[[clang::flag_enum]]` forwards carry the fact;
+no new vocabulary, enum renaming, reader change or synthetic enum is added.
+
+| Authoritative owner | Existing enum names |
+|---|---|
+| `axextend.idl`, through actual `strmif.idl` regeneration | `ADVISE_TYPE`, `REG_PINFLAG` |
+| `amstream.idl` | `AMMSF_MMS_INIT_FLAGS`, `AMMSF_MS_FLAGS`, `AMMSF_RENDER_FLAGS`, `OUTPUT_STATE` |
+| `DbgProp.idl` | `DBGPROP_ATTRIB_FLAGS`, `DBGPROP_INFO` |
+| `ddstream.idl` | `DDSFF_FLAGS` |
+| `HLink.Idl` | `HLBWIF_FLAGS`, `HLFNAMEF`, `HLNF` |
+| `bdaiface.idl` | `KSPROPERTY_IPSINK` |
+| `Mfidl.idl` | `MF_RESOLUTION_FLAGS` |
+| `mmstream.idl` | `MMSSF_GET_INFORMATION_FLAGS` |
+| `opmapi.idl` | `OPM_HDCP_FLAGS` |
+| `DocObj.Idl` | `PRINTFLAG` |
+| `activprof.idl` | `PROFILER_EVENT_MASK`, `PROFILER_HEAP_ENUM_FLAGS`, `PROFILER_HEAP_OBJECT_FLAGS`, `PROFILER_HEAP_OBJECT_RELATIONSHIP_FLAGS` |
+| Shipped direct `winsxs.h`, outside the captured production MIDL queue | `ASM_BIND_FLAGS` |
+
+The retirement CSV records every exact native tag. All eleven complete
+original-IDL patches replay against the pinned SDK and survive actual
+production-switch MIDL with **41 converted import/include dependencies**.
+The five newly selected pre-MIDL patches also appear exactly once in the
+evaluated recipe. The complete direct `winsxs.h` patch replays byte-for-byte
+with ownership derived from the complete input tree. Its missing upstream
+generator is a porting-provenance note, not a claimed generator edit.
+
+Four configured production scrape modes yield **36 bindings / 22 names**,
+each with exactly one native Flags fact, unchanged enum storage, ordered
+members/values and other attributes. All 22 storage types and complete
+ordered member/value sets independently match the actual retained `b475`
+image. `HLNF=uint` remains necessary and is preserved; this is not a storage
+migration. Existing ordinal values in `OUTPUT_STATE` and
+`KSPROPERTY_IPSINK` are unchanged: this transfers their previous Flags
+interpretation rather than independently reinterpreting native ordinals.
+The three-target fixture compares final WinMD bytes against an independent
+legacy Flags control while checking each complete original SDK declaration.
+It preserves the UInt32 override for `HLNF`; the other 21 have Int32 storage.
+All **106 existing enum/result-header cases pass**. No retained positional
+anonymous remap in the global or affected partition settings refers to the
+changed owners. Existing raw WinSock remap-cache warnings remain visible;
+the cohort changes neither network typedefs/includes nor those remap owners.
+
+Six generated headers conserve every previous byte after removing only the
+new exact compiler-forward prefix. Five require **179 physical regeneration
+replacements**, exhaustively classified without discarding raw differences:
+
+| Generated owner | `/sal_local` This-input additions | Explicit native-unique parameter spellings | Existing unique typedef spellings |
+|---|---:|---:|---:|
+| `DbgProp.h` | 5 | 4 remote/proxy forms | 0 |
+| `ddstream.h` | 25 | 0 | 0 |
+| `HLink.h` | 33 | 80, representing 40 logical C++ parameter sites | 5 |
+| `mmstream.h` | 20 | 0 | 0 |
+| `activprof.h` | 7 | 0 | 0 |
+
+All **40 logical HLink sites across 23 methods** match the following explicit
+`[in, unique]` declarations byte-for-byte in unchanged selected-SDK
+`HLink.Idl`. They are caller-nullability facts, not blanket pointer defaults:
+
+| Native owner and method | Exact parameters |
+|---|---|
+| `IHlink::SetHlinkSite` | `pihlSite` |
+| `IHlink::SetMonikerReference` | `pimkTarget`, `pwzLocation` |
+| `IHlink::SetStringReference` | `pwzTarget`, `pwzLocation` |
+| `IHlink::SetFriendlyName` | `pwzFriendlyName` |
+| `IHlink::SetTargetFrameName` | `pwzTargetFrameName` |
+| `IHlink::Navigate` | `pibc`, `pibsc`, `pihlbc` |
+| `IHlink::SetAdditionalParams` | `pwzAdditionalParams` |
+| `IHlinkSite::OnNavigationComplete` | `pwzError` |
+| `IHlinkTarget::SetBrowseContext` | `pihlbc` |
+| `IHlinkTarget::Navigate` | `pwzJumpLocation` |
+| `IHlinkTarget::GetMoniker` | `pwzLocation` |
+| `IHlinkTarget::GetFriendlyName` | `pwzLocation` |
+| `IHlinkFrame::SetBrowseContext` | `pihlbc` |
+| `IHlinkFrame::Navigate` | `pbc`, `pibsc`, `pihlNavigate` |
+| `IHlinkFrame::OnNavigate` | `pimkTarget`, `pwzLocation`, `pwzFriendlyName` |
+| `IHlinkFrame::UpdateHlink` | `pimkTarget`, `pwzLocation`, `pwzFriendlyName` |
+| `IHlinkBrowseContext::Register` | `piunk`, `pimk` |
+| `IHlinkBrowseContext::GetObject` | `pimk` |
+| `IHlinkBrowseContext::SetBrowseWindowInfo` | `phlbwi` |
+| `IHlinkBrowseContext::SetInitialHlink` | `pimkTarget`, `pwzLocation`, `pwzFriendlyName` |
+| `IHlinkBrowseContext::OnNavigateHlink` | `pimkTarget`, `pwzLocation`, `pwzFriendlyName` |
+| `IHlinkBrowseContext::UpdateHlink` | `pimkTarget`, `pwzLocation`, `pwzFriendlyName` |
+| `IHlinkBrowseContext::Clone` | `piunkOuter` |
+
+The five typedefs are already explicitly `[unique]` in the same original
+IDL: `LPENUMHLITEM`, `LPHLITEM`, `LPHLINKBROWSECONTEXT`, `LPHLBWINFO` and
+`LPEXTENSIONSERVICES`. Regeneration adds their `__RPC_unique_pointer`
+spelling; it does not author new pointer contracts. Physical C/C++/proxy
+materializations are not counted as separate annotation transfers or
+predicted final-image additions. Whole ordinary-image accounting remains
+pending and must retain any actual downstream effects.
+
+`OBJECT_ATTRIB_FLAG` is absent from both actual prior `b475`/`15a` output and
+generated consumers. The already-present native enum is instead
+`OBJECT_ATTRIBUTE_FLAGS`, with unsigned-int storage in `shared/ntdef.h`.
+Only the stale singular Flags row and its unused `OBJECT_ATTRIB_FLAG=uint`
+override are removed; the plural enum is unchanged. These are **two
+ineffective-row retirements**, not a reader gap, storage correction or
+additional native transfer.
+
+The continuation count advances from 1,461 to **1,483 whole native-input
+row transfers**, with 74 native redundancies, four manual-input redundancies
+and **1,536 ineffective-input retirements**, plus the separate mixed font
+transfer. The three RSP residues remain **6 / 536 / 175**. Emitter residue is
+now **1,282 rows: 13 additions, zero Flags rows, 1,258 member remaps and 11
+imports**. The scraper has **718 active rows**, including 51 type overrides,
+114 exclusions, nine auto-remap exclusions, 542 remaps and two configuration
+inputs. These are local source/consumer and focused final-metadata proofs;
+they do not claim a green ordinary CI run or full SDK/API equivalence.
+
 ## Actual emitted 3f45 checkpoint
 
 Run `47256611340` emitted WinMD artifact `15810782090`, SHA256

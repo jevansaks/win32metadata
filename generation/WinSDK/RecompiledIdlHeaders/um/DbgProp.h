@@ -128,6 +128,10 @@ extern "C"{
 /* interface __MIDL_itf_dbgprop_0000_0000 */
 /* [local] */ 
 
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] __MIDL___MIDL_itf_dbgprop_0000_0000_0001;
+enum [[clang::flag_enum]] __MIDL___MIDL_itf_dbgprop_0000_0000_0002;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -366,7 +370,7 @@ EXTERN_C const IID IID_IDebugProperty;
         
         DECLSPEC_XFGVIRT(IDebugProperty, GetPropertyInfo)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetPropertyInfo )( 
-            IDebugProperty * This,
+            __RPC__in IDebugProperty * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFieldSpec,
             /* [annotation][in] */ 
@@ -474,7 +478,7 @@ EXTERN_C const IID IID_IDebugProperty;
     /* [annotation][out] */ 
     _Out_  DWORD *pdwAttrib,
     /* [annotation][unique][out][in] */ 
-    _Inout_  IDebugProperty **ppDebugProperty);
+    _Inout_opt_  IDebugProperty **ppDebugProperty);
 
 
 void __RPC_STUB IDebugProperty_RemoteGetPropertyInfo_Stub(
@@ -552,7 +556,7 @@ EXTERN_C const IID IID_IEnumDebugPropertyInfo;
         
         DECLSPEC_XFGVIRT(IEnumDebugPropertyInfo, Next)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Next )( 
-            IEnumDebugPropertyInfo * This,
+            __RPC__in IEnumDebugPropertyInfo * This,
             /* [annotation][in] */ 
             _In_  ULONG celt,
             /* [annotation][out] */ 
@@ -632,7 +636,7 @@ EXTERN_C const IID IID_IEnumDebugPropertyInfo;
     /* [annotation][in] */ 
     _In_  ULONG celt,
     /* [annotation][length_is][size_is][unique][out][in] */ 
-    _Inout_updates_to_(celt,*pcEltsfetched)  DebugPropertyInfo *pinfo,
+    _Inout_updates_to_opt_(celt,*pcEltsfetched)  DebugPropertyInfo *pinfo,
     /* [annotation][out] */ 
     _Out_  ULONG *pcEltsfetched);
 
@@ -706,7 +710,7 @@ EXTERN_C const IID IID_IDebugExtendedProperty;
         
         DECLSPEC_XFGVIRT(IDebugProperty, GetPropertyInfo)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetPropertyInfo )( 
-            IDebugExtendedProperty * This,
+            __RPC__in IDebugExtendedProperty * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFieldSpec,
             /* [annotation][in] */ 
@@ -1571,7 +1575,7 @@ unsigned char * __RPC_USER  VARIANT_UserUnmarshal64(__RPC__in unsigned long *, _
 void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned long *, __RPC__in VARIANT * ); 
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IDebugProperty_GetPropertyInfo_Proxy( 
-    IDebugProperty * This,
+    __RPC__in IDebugProperty * This,
     /* [annotation][in] */ 
     _In_  DWORD dwFieldSpec,
     /* [annotation][in] */ 
@@ -1599,10 +1603,10 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     /* [annotation][out] */ 
     _Out_  DWORD *pdwAttrib,
     /* [annotation][unique][out][in] */ 
-    _Inout_  IDebugProperty **ppDebugProperty);
+    _Inout_opt_  IDebugProperty **ppDebugProperty);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IEnumDebugPropertyInfo_Next_Proxy( 
-    IEnumDebugPropertyInfo * This,
+    __RPC__in IEnumDebugPropertyInfo * This,
     /* [annotation][in] */ 
     _In_  ULONG celt,
     /* [annotation][out] */ 
@@ -1616,7 +1620,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     /* [annotation][in] */ 
     _In_  ULONG celt,
     /* [annotation][length_is][size_is][unique][out][in] */ 
-    _Inout_updates_to_(celt,*pcEltsfetched)  DebugPropertyInfo *pinfo,
+    _Inout_updates_to_opt_(celt,*pcEltsfetched)  DebugPropertyInfo *pinfo,
     /* [annotation][out] */ 
     _Out_  ULONG *pcEltsfetched);
 

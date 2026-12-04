@@ -4684,6 +4684,10 @@ enum tagAM_MEDIAEVENT_FLAGS
 };
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] __MIDL___MIDL_itf_strmif_0000_0026_0002;
+enum [[clang::flag_enum]] __MIDL___MIDL_itf_strmif_0000_0023_0001;
+#endif
 #include <win32metadata_annotations.h>
 #if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
 struct _Win32_SupportedOS_Windows2000_ IAMFilterGraphCallback;

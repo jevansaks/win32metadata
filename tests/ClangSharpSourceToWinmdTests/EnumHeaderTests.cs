@@ -280,6 +280,80 @@ namespace ClangSharpSourceToWinmdTests
         }
 
         [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void ShippedMidlEnumFlags_PreserveEveryOriginalNativeDeclaration(string target)
+        {
+            var cases = new (string Header, string Tag, string Name)[]
+            {
+                ("strmif.h", "__MIDL___MIDL_itf_strmif_0000_0026_0002", "ADVISE_TYPE"),
+                ("strmif.h", "__MIDL___MIDL_itf_strmif_0000_0023_0001", "REG_PINFLAG"),
+                ("amstream.h", "__MIDL___MIDL_itf_amstream_0000_0000_0001", "AMMSF_MMS_INIT_FLAGS"),
+                ("amstream.h", "__MIDL___MIDL_itf_amstream_0000_0000_0002", "AMMSF_MS_FLAGS"),
+                ("amstream.h", "__MIDL___MIDL_itf_amstream_0000_0000_0003", "AMMSF_RENDER_FLAGS"),
+                ("amstream.h", "__MIDL___MIDL_itf_amstream_0000_0000_0004", "OUTPUT_STATE"),
+                ("winsxs.h", "__MIDL_IAssemblyName_0002", "ASM_BIND_FLAGS"),
+                ("DbgProp.h", "__MIDL___MIDL_itf_dbgprop_0000_0000_0001", "DBGPROP_ATTRIB_FLAGS"),
+                ("DbgProp.h", "__MIDL___MIDL_itf_dbgprop_0000_0000_0002", "DBGPROP_INFO"),
+                ("ddstream.h", "__MIDL___MIDL_itf_ddstream_0000_0000_0001", "DDSFF_FLAGS"),
+                ("HLink.h", "__MIDL_IHlinkBrowseContext_0002", "HLBWIF_FLAGS"),
+                ("HLink.h", "__MIDL_IHlink_0003", "HLFNAMEF"),
+                ("HLink.h", "__MIDL_IHlink_0001", "HLNF"),
+                ("bdaiface.h", "__MIDL___MIDL_itf_bdaiface_0000_0019_0001", "KSPROPERTY_IPSINK"),
+                ("Mfidl.h", "__MIDL___MIDL_itf_mfidl_0000_0001_0001", "MF_RESOLUTION_FLAGS"),
+                ("mmstream.h", "__MIDL___MIDL_itf_mmstream_0000_0000_0004", "MMSSF_GET_INFORMATION_FLAGS"),
+                ("opmapi.h", "__MIDL___MIDL_itf_opmapi_0000_0000_0002", "OPM_HDCP_FLAGS"),
+                ("DocObj.h", "__MIDL_IPrint_0001", "PRINTFLAG"),
+                ("activprof.h", "__MIDL___MIDL_itf_activprof_0000_0000_0002", "PROFILER_EVENT_MASK"),
+                ("activprof.h", "__MIDL___MIDL_itf_activprof_0000_0002_0004", "PROFILER_HEAP_ENUM_FLAGS"),
+                ("activprof.h", "__MIDL___MIDL_itf_activprof_0000_0002_0001", "PROFILER_HEAP_OBJECT_FLAGS"),
+                ("activprof.h", "__MIDL___MIDL_itf_activprof_0000_0002_0003", "PROFILER_HEAP_OBJECT_RELATIONSHIP_FLAGS"),
+            };
+            string control = "", annotated = "";
+            foreach (var item in cases)
+            {
+                string original = File.ReadAllText(Path.Combine(LastErrorHeaderTests.SdkPackagePath(),
+                    "c", "include", "10.0.28000.0", "um", item.Header));
+                string current = File.ReadAllText(Path.Combine(LastErrorHeaderTests.RepositoryRoot(),
+                    "generation", "WinSDK", "RecompiledIdlHeaders", "um", item.Header));
+                string pattern = @"(?:typedef\s*(?:/\*[^\r\n]*?\*/\s*)?)?enum " +
+                    Regex.Escape(item.Tag) + @"\s*\{[^}]+\}\s*(\w+)?\s*;";
+                string definition = Regex.Match(original, pattern).Value;
+                Assert.IsFalse(string.IsNullOrEmpty(definition), item.Name);
+                Assert.AreEqual(definition, Regex.Match(current, pattern).Value, item.Name);
+                string forward = "enum [[clang::flag_enum]] " + item.Tag + ";";
+                Assert.AreEqual(1, Regex.Matches(current, Regex.Escape(forward)).Count, item.Name);
+                control += definition + "\n";
+                annotated += forward + "\n" + definition + "\n";
+            }
+            string settings = "--with-type\nHLNF=uint\n--remap\n" +
+                string.Join("\n", cases.Select(item => item.Tag + "=" + item.Name));
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(control, target, extraSettings: settings);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            File.WriteAllText(fixture.GeneratedSource, "using System;\n" + File.ReadAllText(fixture.GeneratedSource));
+            byte[] expected = File.ReadAllBytes(fixture.Emit(cases.ToDictionary(item => item.Name, _ => "[Flags]")));
+            result = fixture.Scrape(annotated, target, extraSettings: settings);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            string path = fixture.Emit();
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(path),
+                "Native Flags must preserve every original SDK member, value, storage and declaration.");
+            using var pe = new PEReader(File.OpenRead(path));
+            var reader = pe.GetMetadataReader();
+            foreach (var item in cases)
+            {
+                var type = NativeTypedefHeaderTests.Type(reader, item.Name);
+                Assert.AreEqual("FlagsAttribute", AttributeName(reader,
+                    reader.GetCustomAttribute(type.GetCustomAttributes().Single())), item.Name);
+                var storage = type.GetFields().Select(reader.GetFieldDefinition)
+                    .Single(field => reader.GetString(field.Name) == "value__");
+                EnumAssociationHeaderTests.AssertSignature(reader, storage.Signature, 0,
+                    item.Name == "HLNF" ? SignatureTypeCode.UInt32 : SignatureTypeCode.Int32);
+            }
+        }
+
+        [DataTestMethod]
         [DataRow("signed char", "sbyte", "-128", SignatureTypeCode.SByte, "-128")]
         [DataRow("unsigned char", "byte", "255", SignatureTypeCode.Byte, "255")]
         [DataRow("short", "short", "-32768", SignatureTypeCode.Int16, "-32768")]

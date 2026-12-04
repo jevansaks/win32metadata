@@ -1,3 +1,9 @@
+cpp_quote("#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)")
+cpp_quote("enum [[clang::flag_enum]] __MIDL_IHlinkBrowseContext_0002;")
+cpp_quote("enum [[clang::flag_enum]] __MIDL_IHlink_0003;")
+cpp_quote("enum [[clang::flag_enum]] __MIDL_IHlink_0001;")
+cpp_quote("#endif")
+
 //------------------------------------------------------------------------------------------
 //
 //  Copyright (C) Microsoft Corporation, 1995-1997.
