@@ -46,6 +46,26 @@ scrapes retain both OS payloads and stock Out on all eleven corrected
 parameters. This readback is not a substitute for final actual-image
 comparison or ordinary CI.
 
+## Native quoted-export availability
+
+Another 135 effective availability rows now move to their actual native
+exports: 68 in `Mfidl.idl` and 67 in `propsys.idl`. The existing helper is
+emitted with `cpp_quote` immediately before each complete prototype.
+This includes both split `STDAPI` / function-name quotes and `PSSTDAPI`
+or typed `PSSTDAPI_(...)` prefixes that the earlier authoring pass did not
+recognize. These were unfinished supported authoring, not reader gaps.
+No new vocabulary, declaration, alias, function signature or reader is added.
+
+Both complete pre-MIDL patches replay against the pinned SDK. Real
+`/sal /sal_local` regeneration changes only the 135 selected availability
+prefixes; every other generated header byte is conserved. Reverse native
+IDL-include inspection finds no other composite header requiring replay
+for these two owners. Actual Mf x86/x64/ARM64 and common Properties bindings
+retain exactly one matching version and the same imported library on all
+135 exports, with explicit native-annotation transport after their RSP
+rows are removed. These are native transfers, not ineffective-row cleanup.
+Final ordinary-image accounting is still required.
+
 ## Native virtual-disk flag enums
 
 Nineteen `--enumMakeFlags` rows now live on their actual `virtdisk.h` enum
@@ -159,7 +179,7 @@ not presumed ineffective. Actual Controls x86/x64/ARM64 and Multimedia
 consumer scrapes still succeed; final-image parity remains an ordinary-CI
 comparison requirement.
 
-The current three RSP residues are **6 LastError / 2,403 availability /
+The current three RSP residues are **6 LastError / 2,268 availability /
 175 manual libraries**. This cleanup is separate from the 171 composite-IDL
 transfers and 16 already-native enum-scope redundancies below.
 
@@ -179,7 +199,7 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 | Namespace and external type identity | 2,259 namespace assignments; the 11 emitter type imports above | Projector/assembly ownership, including external WinRT contract identities. Do not invent C++ namespaces or native declarations to encode them. |
 | Generated library scan and documentation | 26,376 scanned module rows; 90,502 documentation mappings | Scanner output remains the default, not a header migration target. Documentation routing is outside functional WinMD equivalence. |
 
-Within the 2,403 availability rows, the 18 demonstrated exported-name/C++
+Within the 2,268 availability rows, the 18 demonstrated exported-name/C++
 overload cases, partial IRangeException/IResourceManager identities, missing
 authoritative IDL for always-generated headers and four conditional MSXML6
 namespace cases remain concrete, separate boundaries. The 175 manual-module

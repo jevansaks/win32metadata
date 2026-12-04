@@ -693,7 +693,9 @@ typedef /* [unique] */  __RPC_unique_pointer IPropertyStore *LPPROPERTYSTORE;
 #pragma endregion
 #pragma region Application Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP)
+_Win32_SupportedOS_Windows8_
 PSSTDAPI PropVariantToWinRTPropertyValue(_In_ REFPROPVARIANT propvar, _In_ REFIID riid, _COM_Outptr_result_maybenull_ void **ppv);
+_Win32_SupportedOS_Windows8_
 PSSTDAPI WinRTPropertyValueToPropVariant(_In_opt_ IUnknown *punkPropertyValue, _Out_ PROPVARIANT *ppropvar);
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP) */
 #pragma endregion
@@ -4918,6 +4920,7 @@ EXTERN_C const IID IID_ICreateObject;
 /* [local] */ 
 
 // Format a property value for display purposes
+_Win32_SupportedOS_WindowsVista_
 PSSTDAPI PSFormatForDisplay(
     _In_ REFPROPERTYKEY propkey,
     _In_ REFPROPVARIANT propvar,
@@ -4925,12 +4928,14 @@ PSSTDAPI PSFormatForDisplay(
     _Out_writes_(cchText) LPWSTR pwszText,
     _In_ DWORD cchText);
 
+_Win32_SupportedOS_WindowsVista_
 PSSTDAPI PSFormatForDisplayAlloc(
     _In_ REFPROPERTYKEY key,
     _In_ REFPROPVARIANT propvar,
     _In_ PROPDESC_FORMAT_FLAGS pdff,
     _Outptr_ PWSTR *ppszDisplay);
 
+_Win32_SupportedOS_WindowsVista_
 PSSTDAPI PSFormatPropertyValue(
     _In_ IPropertyStore *pps,
     _In_ IPropertyDescription *ppd,
@@ -4938,6 +4943,7 @@ PSSTDAPI PSFormatPropertyValue(
     _Outptr_ LPWSTR *ppszDisplay);
 
 // Retrieve the image reference associated with a property value (if specified)
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSGetImageReferenceForValue(
     _In_ REFPROPERTYKEY propkey,
     _In_ REFPROPVARIANT propvar,
@@ -4949,11 +4955,13 @@ PSSTDAPI PSGetImageReferenceForValue(
 #define PKEYSTR_MAX         (GUIDSTRING_MAX + 1 + PKEY_PIDSTR_MAX)
 
 // Convert a PROPERTYKEY to and from a PWSTR
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSStringFromPropertyKey(
     _In_ REFPROPERTYKEY pkey,
     _Out_writes_(cch) LPWSTR psz,
     _In_ UINT cch);
 
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSPropertyKeyFromString(
     _In_ LPCWSTR pszString,
     _Out_ PROPERTYKEY *pkey);
@@ -4965,6 +4973,7 @@ PSSTDAPI PSPropertyKeyFromString(
 
 // Creates an in-memory property store
 // Returns an IPropertyStore, IPersistSerializedPropStorage, and related interfaces interface
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSCreateMemoryPropertyStore(
     _In_ REFIID riid,
     _COM_Outptr_ void **ppv);
@@ -4976,6 +4985,7 @@ PSSTDAPI PSCreateMemoryPropertyStore(
 
 // Create a read-only, delay-bind multiplexing property store
 // Returns an IPropertyStore interface or related interfaces
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSCreateDelayedMultiplexPropertyStore(
     _In_ GETPROPERTYSTOREFLAGS flags,
     _In_ IDelayedPropertyStoreFactory *pdpsf,
@@ -4987,6 +4997,7 @@ PSSTDAPI PSCreateDelayedMultiplexPropertyStore(
 
 // Create a read-only property store from one or more sources (which each must support either IPropertyStore or IPropertySetStorage)
 // Returns an IPropertyStore interface or related interfaces
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSCreateMultiplexPropertyStore(
     _In_reads_(cStores) IUnknown **prgpunkStores,
     _In_ DWORD cStores,
@@ -4996,6 +5007,7 @@ PSSTDAPI PSCreateMultiplexPropertyStore(
 
 // Create a container for IPropertyChanges
 // Returns an IPropertyChangeArray interface
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSCreatePropertyChangeArray(
     _In_reads_opt_(cChanges) const PROPERTYKEY *rgpropkey,
     _In_reads_opt_(cChanges) const PKA_FLAGS *rgflags,
@@ -5007,6 +5019,7 @@ PSSTDAPI PSCreatePropertyChangeArray(
 
 // Create a simple property change
 // Returns an IPropertyChange interface
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSCreateSimplePropertyChange(
     _In_ PKA_FLAGS flags,
     _In_ REFPROPERTYKEY key,
@@ -5017,11 +5030,13 @@ PSSTDAPI PSCreateSimplePropertyChange(
 
 // Get a property description
 // Returns an IPropertyDescription interface
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSGetPropertyDescription(
     _In_ REFPROPERTYKEY propkey,
     _In_ REFIID riid,
     _COM_Outptr_ void **ppv);
 
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSGetPropertyDescriptionByName(
     _In_ LPCWSTR pszCanonicalName,
     _In_ REFIID riid,
@@ -5029,12 +5044,14 @@ PSSTDAPI PSGetPropertyDescriptionByName(
 
 
 // Lookup a per-machine registered file property handler
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSLookupPropertyHandlerCLSID(
     _In_ PCWSTR pszFilePath,
     _Out_ CLSID *pclsid);
 // Get a property handler, on Vista or downlevel to XP
 // punkItem is a shell item created with an SHCreateItemXXX API
 // Returns an IPropertyStore
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSGetItemPropertyHandler(
     _In_ IUnknown *punkItem,
     _In_ BOOL fReadWrite,
@@ -5046,6 +5063,7 @@ PSSTDAPI PSGetItemPropertyHandler(
 // punkItem is a shell item created with an SHCreateItemXXX API
 // punkCreateObject supports ICreateObject
 // Returns an IPropertyStore
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSGetItemPropertyHandlerWithCreateObject(
     _In_ IUnknown *punkItem,
     _In_ BOOL fReadWrite,
@@ -5055,11 +5073,13 @@ PSSTDAPI PSGetItemPropertyHandlerWithCreateObject(
 
 
 // Get or set a property value from a store
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSGetPropertyValue(
     _In_ IPropertyStore *pps,
     _In_ IPropertyDescription *ppd,
     _Out_ PROPVARIANT *ppropvar);
 
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSSetPropertyValue(
     _In_ IPropertyStore *pps,
     _In_ IPropertyDescription *ppd,
@@ -5067,15 +5087,19 @@ PSSTDAPI PSSetPropertyValue(
 
 
 // Interact with the set of property descriptions
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSRegisterPropertySchema(
     _In_ PCWSTR pszPath);
 
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSUnregisterPropertySchema(
     _In_ PCWSTR pszPath);
 
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSRefreshPropertySchema(void);
 
 // Returns either: IPropertyDescriptionList or IEnumUnknown interfaces
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSEnumeratePropertyDescriptions(
     _In_ PROPDESC_ENUMFILTER filterOn,
     _In_ REFIID riid,
@@ -5083,16 +5107,19 @@ PSSTDAPI PSEnumeratePropertyDescriptions(
 
 
 // Convert between a PROPERTYKEY and its canonical name
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSGetPropertyKeyFromName(
     _In_ PCWSTR pszName,
     _Out_ PROPERTYKEY *ppropkey);
 
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSGetNameFromPropertyKey(
     _In_ REFPROPERTYKEY propkey,
     _Outptr_ PWSTR *ppszCanonicalName);
 
 
 // Coerce and canonicalize a property value
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSCoerceToCanonicalValue(
     _In_ REFPROPERTYKEY key,
     _Inout_ PROPVARIANT *ppropvar);
@@ -5100,6 +5127,7 @@ PSSTDAPI PSCoerceToCanonicalValue(
 
 // Convert a 'prop:' string into a list of property descriptions
 // Returns an IPropertyDescriptionList interface
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSGetPropertyDescriptionListFromString(
     _In_ LPCWSTR pszPropList,
     _In_ REFIID riid,
@@ -5108,6 +5136,7 @@ PSSTDAPI PSGetPropertyDescriptionListFromString(
 
 // Wrap an IPropertySetStorage interface in an IPropertyStore interface
 // Returns an IPropertyStore or related interface
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSCreatePropertyStoreFromPropertySetStorage(
     _In_ IPropertySetStorage *ppss,
     _In_ DWORD grfMode,
@@ -5122,6 +5151,7 @@ PSSTDAPI PSCreatePropertyStoreFromPropertySetStorage(
 // punkSource must support IPropertyStore or IPropertySetStorage
 // On success, the returned ppv is guaranteed to support IPropertyStore.
 // If punkSource already supports IPropertyStore, no wrapper is created.
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSCreatePropertyStoreFromObject(
     _In_ IUnknown *punk,
     _In_ DWORD grfMode,
@@ -5131,6 +5161,7 @@ PSSTDAPI PSCreatePropertyStoreFromObject(
 
 // punkSource must support IPropertyStore
 // riid may be IPropertyStore, IPropertySetStorage, IPropertyStoreCapabilities, or IObjectProvider
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSCreateAdapterFromPropertyStore(
     _In_ IPropertyStore *pps,
     _In_ REFIID riid,
@@ -5143,12 +5174,14 @@ PSSTDAPI PSCreateAdapterFromPropertyStore(
 
 // Talk to the property system using an interface
 // Returns an IPropertySystem interface
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSGetPropertySystem(
     _In_ REFIID riid,
     _COM_Outptr_ void **ppv);
 
 
 // Obtain a value from serialized property storage
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSGetPropertyFromPropertyStorage(
     _In_reads_bytes_(cb) PCUSERIALIZEDPROPSTORAGE psps, 
     _In_ DWORD cb, 
@@ -5157,6 +5190,7 @@ PSSTDAPI PSGetPropertyFromPropertyStorage(
 
 
 // Obtain a named value from serialized property storage
+_Win32_SupportedOS_WindowsXP_
 PSSTDAPI PSGetNamedPropertyFromPropertyStorage(
     _In_reads_bytes_(cb) PCUSERIALIZEDPROPSTORAGE psps, 
     _In_ DWORD cb, 
@@ -5165,136 +5199,169 @@ PSSTDAPI PSGetNamedPropertyFromPropertyStorage(
 
 
 // Helper functions for reading and writing values from IPropertyBag's.
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_ReadType(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _Out_ VARIANT *var,
     VARTYPE type);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_ReadStr(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _Out_writes_(characterCount) LPWSTR value,
     int characterCount);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_ReadStrAlloc(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _Outptr_ PWSTR *value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_ReadBSTR(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _Outptr_ BSTR *value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_WriteStr(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _In_ LPCWSTR value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_WriteBSTR(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _In_ BSTR value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_ReadInt(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _Out_ INT *value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_WriteInt(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     INT value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_ReadSHORT(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _Out_ SHORT *value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_WriteSHORT(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     SHORT value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_ReadLONG(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _Out_ LONG *value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_WriteLONG(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     LONG value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_ReadDWORD(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _Out_ DWORD *value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_WriteDWORD(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     DWORD value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_ReadBOOL(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _Out_ BOOL *value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_WriteBOOL(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     BOOL value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_ReadPOINTL(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _Out_ POINTL *value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_WritePOINTL(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _In_ const POINTL *value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_ReadPOINTS(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _Out_ POINTS *value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_WritePOINTS(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _In_ const POINTS *value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_ReadRECTL(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _Out_ RECTL *value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_WriteRECTL(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _In_ const RECTL *value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_ReadStream(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _Outptr_ IStream **value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_WriteStream(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _In_ IStream *value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_Delete(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_ReadULONGLONG(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _Out_ ULONGLONG *value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_WriteULONGLONG(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     ULONGLONG value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_ReadUnknown(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _In_ REFIID riid,
     _COM_Outptr_ void **ppv);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_WriteUnknown(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _In_ IUnknown *punk);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_ReadGUID(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _Out_ GUID *value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_WriteGUID(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _In_ const GUID *value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_ReadPropertyKey(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
     _Out_ PROPERTYKEY *value);
+_Win32_SupportedOS_Windows7_
 PSSTDAPI PSPropertyBag_WritePropertyKey(
     _In_ IPropertyBag *propBag,
     _In_ LPCWSTR propName,
