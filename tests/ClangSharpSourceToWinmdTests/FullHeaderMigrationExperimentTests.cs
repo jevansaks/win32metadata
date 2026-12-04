@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection.Metadata;
@@ -172,6 +173,74 @@ namespace ClangSharpSourceToWinmdTests
             Assert.AreNotEqual(0, result.ExitCode);
             StringAssert.Contains(result.Output, "accepting exactly the produced resource type");
             Assert.IsFalse(File.Exists(fixture.GeneratedSource));
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void MinidumpNativePack_RetiredOverridesLeaveEveryMetadataByteUnchanged(string target)
+        {
+            string sdk = Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0");
+            string native = File.ReadAllText(Path.Combine(LastErrorHeaderTests.RepositoryRoot(),
+                "generation", "WinSDK", "RecompiledIdlHeaders", "um", "minidumpapiset.h"));
+            string source = "typedef unsigned long ULONG32; typedef unsigned __int64 ULONG64; typedef ULONG64 RVA64;\n" +
+                string.Join("\n", Regex.Matches(native, @"(?m)^#define MINIDUMP_THREAD_INFO_\w+[^\r\n]+")
+                    .Select(match => match.Value)) + "\n" +
+                Slice(native, @"_Win32_Enum_\(MINIDUMP_THREAD_INFO_DUMP_FLAGS,[^;]+;") + "\n" +
+                Slice(native, @"(?m)^#include <pshpack4.h>") + "\n";
+            var remaps = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (string name in new[] { "MINIDUMP_LOCATION_DESCRIPTOR64", "MINIDUMP_THREAD_INFO" })
+            {
+                source += Slice(native, @"typedef struct _" + name + @"\s*\{[^}]+\}[^;]+;") + "\n";
+                remaps.Add(name, "[StructLayout(LayoutKind.Sequential, Pack = 4)]");
+            }
+            source += Slice(native, @"(?m)^#include <poppack.h>");
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(source, target, sal: true, headers: new Dictionary<string, string>
+            {
+                ["pshpack4.h"] = File.ReadAllText(Path.Combine(sdk, "shared", "pshpack4.h")),
+                ["poppack.h"] = File.ReadAllText(Path.Combine(sdk, "shared", "poppack.h")),
+            });
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            byte[] expected = File.ReadAllBytes(fixture.Emit(remaps));
+            foreach (string name in remaps.Keys)
+                CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(new Dictionary<string, string>
+                    { [name] = remaps[name] })), name);
+            string output = fixture.Emit();
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
+            using var pe = new PEReader(File.OpenRead(output));
+            var reader = pe.GetMetadataReader();
+            foreach (string name in remaps.Keys)
+                Assert.AreEqual(4, NativeTypedefHeaderTests.Type(reader, name).GetLayout().PackingSize, name);
+        }
+
+        [TestMethod]
+        public void IneffectiveNoreturnRows_DoNotResurrectAnEmptyImportOrAbsentOwner()
+        {
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            File.WriteAllText(fixture.GeneratedSource, @"
+                using System.Runtime.InteropServices;
+                namespace Test {
+                    public static class Apis {
+                        [DllImport("""", ExactSpelling = true)]
+                        public static extern void DbgRaiseAssertionFailure();
+                        [DllImport(""kernel32"", ExactSpelling = true)]
+                        public static extern uint GetLastError();
+                    }
+                }
+                ");
+            byte[] expected = File.ReadAllBytes(fixture.Emit());
+            foreach (string name in new[] { "EngDebugBreak", "DbgRaiseAssertionFailure" })
+                CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(new Dictionary<string, string>
+                    { [name] = "[DoesNotReturn]" })), name);
+            string output = fixture.Emit(new Dictionary<string, string>
+                { ["EngDebugBreak"] = "[DoesNotReturn]", ["DbgRaiseAssertionFailure"] = "[DoesNotReturn]" });
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
+            using var pe = new PEReader(File.OpenRead(output));
+            var reader = pe.GetMetadataReader();
+            CollectionAssert.AreEqual(new[] { "GetLastError" }, NativeTypedefHeaderTests.Type(reader, "Apis").GetMethods()
+                .Select(reader.GetMethodDefinition).Select(method => reader.GetString(method.Name)).ToArray());
         }
 
         private static string ExperimentInput() =>

@@ -3698,14 +3698,14 @@ interface ID3D12GraphicsCommandList
         [annotation("_In_")] FLOAT Depth,
         [annotation("_In_")] UINT8 Stencil,
         [annotation("_In_")] UINT NumRects,
-        [annotation("_In_reads_(NumRects)")] const D3D12_RECT* pRects
+        [annotation("_In_reads_opt_(NumRects)")] const D3D12_RECT* pRects
         );
 
     void ClearRenderTargetView(
         [annotation("_In_")] D3D12_CPU_DESCRIPTOR_HANDLE RenderTargetView,
         [annotation("_In_")] const FLOAT ColorRGBA[4],
         [annotation("_In_")] UINT NumRects,
-        [annotation("_In_reads_(NumRects)")] const D3D12_RECT* pRects
+        [annotation("_In_reads_opt_(NumRects)")] const D3D12_RECT* pRects
         );
 
     void ClearUnorderedAccessViewUint(

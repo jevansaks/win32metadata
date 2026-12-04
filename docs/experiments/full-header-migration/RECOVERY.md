@@ -1,5 +1,115 @@
 # Working-first recovery and sidecar reduction
 
+## Optional clear rectangles and separate metadata cleanup after qualified b14
+
+This coherent six-row candidate contains three different accounting units:
+
+| Retired input | Classification and authoritative evidence |
+| --- | --- |
+| `ID3D12GraphicsCommandList::ClearDepthStencilView::pRects` | One existing Optional fact moves to stock `_In_reads_opt_(NumRects)` in genuine queued `d3d12.idl`; existing In, const, native storage and count index 4 remain |
+| `ID3D12GraphicsCommandList::ClearRenderTargetView::pRects` | One existing Optional fact moves to the same stock carrier; existing In, const, native storage and count index 2 remain |
+| `MINIDUMP_LOCATION_DESCRIPTOR64`, `MINIDUMP_THREAD_INFO` | Two exact native Pack4 redundancies, not newly authored header facts |
+| `EngDebugBreak`, `DbgRaiseAssertionFailure` | Two ineffective noreturn rows, not newly transported native facts |
+
+Both clear methods document NULL rectangles as clearing the entire view. Their
+existing native input/count SAL already supplies In; this is not WTS's proposed
+new-direction correction. The actual supplier is the selected Direct3D 1.619.3
+overlay, not a substituted SDK header. Only two annotations change in its
+authoritative pre-MIDL owner. The complete pinned patch replays through existing
+production selection; both source inverses preserve every other qualified-b14
+IDL/header byte and EOL. The generated header has **24 physical sites**: two
+C++ declarations and twenty-two base/inherited C-vtable slots. These remain
+**two logical native-input-row transfers**, not twenty-four facts.
+
+The current reverse MIDL closure contains nine queued outputs and uses **37
+catalogued converted IDLs plus four explicitly raw uncatalogued dependencies**,
+as production does. Actual `/sal /sal_local` regeneration uses identical
+baseline/candidate paths and switches. The fresh unchanged b14 owner equals
+its retained complete header; the candidate differs only at those 24 sites.
+Three dependent headers also equal their retained controls. Five retain the
+previously recorded, unincorporated replay drift: `d3d12compatibility`,
+`d3d12compiler`, `d3d12sdklayers`, `windows.ai.machinelearning.native` and
+`Windows.Graphics.Holographic.Interop`. For all eight dependent outputs,
+the complete candidate equals its own freshly regenerated b14 baseline.
+No dependent header or pre-existing drift is incorporated.
+
+The missing-optional native regression fails on all three targets. All **49
+related parameter/experiment cases** then pass, including seven new cases.
+The final post-retirement run passes **50 cases**, adding the existing strict
+graphics SDK patch/conversion/MIDL whole-header replay guard.
+The three D3D12 cases compare complete legacy-only, header-only and
+matching-legacy WinMD bytes and read actual In/Optional, Const, count indexes
+4/2, parameter ordering and native signatures. The regression uses qualified
+b14 declaration bytes, preserving its existing MIDL annotation comments rather
+than confusing those comments with the unmodified package's older spelling.
+
+Actual owner-header MSVC C/C++ x86/x64/ARM64 probes pass **18 compilations**,
+preserving every COFF byte except the timestamp. Typed calls/member pointers
+cover all eleven command-list generations and C-vtable slots 47/48.
+Four configured scan modes cover Direct3D12, Direct3D11on12, Mf, WinRT.ML and
+WinRT.Holographic. Fourteen complete before/after source pairs represent
+seven distinct files. Only pRects SAL changes on **44 distinct base/inherited
+method/delegate bindings**; all other source bytes, input SAL, returns and
+storage are exact, and all warning sets match. Crossarch and x86 both produce
+the same common files, so the 88 captured changed bindings are not 88 distinct
+bindings. The collector verifies those repeated whole-file hashes; no scan was
+repeated to correct its initial cardinality assumption.
+
+Neither cleanup pair changes a native owner. The two MINIDUMP records already
+have the exact native pack region and explicit Pack4 in all three retained
+consumers. Three genuine-declaration tests use the original SDK pshpack4 and
+poppack includes, not reconstructed pragmas or sizeof-based inference.
+Complete WinMD bytes match with both, either or neither legacy override; final
+PackingSize remains 4.
+
+The qualified complete API contains no occurrence of either noreturn name.
+EngDebugBreak has no current-retained raw owner; historical Gdi also omits it.
+All three current-retained Backup consumers declare DbgRaiseAssertionFailure
+with an empty DllImport module, which the existing emitter drops before remaps.
+The exact empty-import/absent-owner shape preserves complete WinMD bytes with
+both, either or neither noreturn row, while an ordinary import survives.
+This is ineffective-input retirement, not proof of DoesNotReturn transport.
+FatalExit, FreeLibraryAndExitThread, ExitProcess and ExitThread remain retained
+with zero new credit.
+
+The six complete RSP removals preserve every other RSP byte. Scoped ledgers
+become **1,519 native-input-row transfers**, **76 native redundancies** and
+**1,538 ineffective-input retirements**, with four manual-input redundancies
+unchanged. Retained emitter input is **1,259 = 13 additions + zero Flags +
+1,235 member remaps + 11 imports**, including **22** ComOutPtr occurrences.
+Only the two Optional rows advance the native-transfer ledger. These are scoped
+results pending this candidate's sole ordinary output; independently qualified
+b14 remains the actual control at 1,517 native transfers, 74 redundancies,
+1,536 ineffective retirements and 1,265 emitter rows.
+
+### Bounded residual audit, not exhaustion
+
+All 81 original StructLayout rows were audited read-only. Apart from the two
+exact MINIDUMP redundancies retired here, 56 selectors lack the requested
+explicit outer layout in at least one current-retained consumer. Another
+23 USB/TXF/PXE selectors have no current-retained raw consumer. A separately
+hashed historical Buses/Fs/Wds/DevInst supplement also lacks the requested
+outer layout, but is inherited historical input, not fresh b14 evidence.
+Native pack regions already exist; do not re-author them or infer an ABI
+defect from this explicit-metadata difference.
+
+PCEVENT_DESCRIPTOR/PCCERT_CONTEXT are genuine native const typedefs whose
+alias spelling loses expanded constness on the current path. Import::piid is
+genuinely nonconst IID*: adding const is instead a native interface-contract
+choice. The two LoaderFlags Obsolete rows have an accepted standard deprecated
+carrier but field transport remains unqualified. These are distinct from the
+four retained noreturn transport holds and GetCommandLine projection choices.
+
+WTS's fifteen optional-input candidates remain review-only because honest
+input SAL predicts new In flags. GetActiveObject/RevokeActiveObject's genuine
+null-only Reserved pointers also do not predict parity: stock `_Reserved_`
+adds Optional and prevents the existing no-flags In/Out fallback. No misleading
+SAL or direction suppression is used. Four inspected MSI scalar Reserved
+rows were not selected as zero-diff transfers. These findings do not establish
+that other ordinary Optional/Reserved/NotNull authoring is exhausted.
+Const/ownership/CLR/deferred-array policy, compatibility sources, MsHtmHst
+replay drift, Netcfgx Optional and optional Identity2 remain separate.
+
 ## Filter and display COM-output owners after qualified f7df
 
 Two more existing `[ComOutPtr]` rows now use stock `_COM_Outptr_` on their
@@ -62,15 +172,37 @@ f7df and candidate headers; x64/ARM64 have none. This is controlled evidence
 that these two SAL changes introduce no warning, not a claim that arbitrary
 WinSock warnings are harmless or a reason to alter that unrelated owner.
 
-The locally qualified native-input-row ledger is **1,517**; the independently
-ordinary-qualified control remains **1,515 at f7df** until this new head's
-ordinary candidate is measured. Retained emitter input is **1,265** rows:
+The independently ordinary-qualified native-input-row ledger is **1,517** at
+`b14e3f3800d9280569a0f2b6544886bc9ea5881e`. Retained emitter input is **1,265** rows:
 thirteen additions, no Flags, **1,241** member remaps and eleven imports,
 including **22** ComOutPtr occurrences. Other category counts are unchanged.
 MsHtmHst's unchanged-replay drift, Netcfgx Optional, the four noreturn
 selectors, compatibility sources, held policies and Identity2 remain outside
 this batch. This is another ordinary source-owner cohort, not an exhausted
 or minimal-residue claim.
+
+The sole ordinary run `47398463350`, attempt 1, completes all ten jobs
+successfully. All eight actual hosted TRX fully execute and pass: SDK 175,
+standalone emitter/utility/scraper 1,118/17/63 and full 1,118/17/63/54.
+Every original f7 test identity survives; exactly three new Filter/display
+identities appear in each emitter suite. Actual NoSuggestedRemappings passes.
+Final/build images 15879179391/15879819690 are identical, 24,205,824 bytes,
+SHA256 `EE3DCB7BFFC42E74264633BF490864D667B04EB5CA23C2B316BF3AF3A00EFF42`.
+The complete 36,311,697-byte API equals f7, SHA256
+`174D53A77548F285D0DA0E4FD99D8C6CCFE5295303093402DBF1171C0A9CA919`.
+Direct comparison exits zero with an empty incremental patch. The entire
+551,548-byte OLD comparison, SHA256
+`76627A8B9EECAD1178FBBF13B6D08EF92EE4851807E3DE9FAC93A5D02AAA0239`,
+retains all 4,301 records/4,261 unique with every multiplicity/classification.
+The fresh f7-to-b14 proof finds exactly 22 identity bytes: four timestamps,
+one assembly build, two revision and fifteen MVID bytes. Every other image
+byte and stream/table layout is identical. This does not reclassify the
+earlier dfab-to-a3 TypeRef/layout discrepancy.
+Actual Actions checkout 0cb241c20b34e96d79f134751f1b484302730893 uses the
+unchanged synthetic comparison parent; PR base 4390 remains unchanged.
+Accounting/raw-proof SHA256:
+`B4B2AAB7C2D00B68AFC5F8AAE93FA5B31A537952903799EFC18168395C10C651` /
+`8430E47CAEB6042ABE158DF979557B5D876DD91F9A2734CDAC31718A37907428`.
 
 ## Quoted callback COM-output owners after qualified 8d55
 

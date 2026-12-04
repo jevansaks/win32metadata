@@ -5,6 +5,7 @@ using System.Linq;
 using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
+using System.Text.RegularExpressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace ClangSharpSourceToWinmdTests
@@ -142,6 +143,103 @@ namespace ClangSharpSourceToWinmdTests
             Assert.AreEqual(0, result.ExitCode, result.Output);
             CollectionAssert.AreEqual(legacy, File.ReadAllBytes(fixture.Emit()));
             CollectionAssert.AreEqual(legacy, File.ReadAllBytes(fixture.Emit(remaps)));
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void D3D12ClearRects_HeaderOnlyPreservesCompleteMetadataAndCountIndexes(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string native = Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um");
+            string original = File.ReadAllText(Path.Combine(SdkPatchTests.Direct3DPackagePath(),
+                "build", "native", "include", "d3d12.h"));
+            string control = System.Text.Encoding.Latin1.GetString(PropertyComOutputHeaderTests.ReadOriginalBytes(
+                "RecompiledIdlHeaders/um/d3d12.h", "b14e3f3800d9280569a0f2b6544886bc9ea5881e"));
+            string current = File.ReadAllText(Path.Combine(native, "d3d12.h"));
+            string idl = File.ReadAllText(Path.Combine(native, "d3d12.idl"));
+            string One(string text, string pattern)
+            {
+                var matches = Regex.Matches(text, pattern);
+                Assert.AreEqual(1, matches.Count, pattern);
+                return matches[0].Value;
+            }
+            string prefix = "#define STDMETHODCALLTYPE __stdcall\ntypedef unsigned int UINT;\n" +
+                "typedef unsigned char UINT8;\ntypedef float FLOAT;\ntypedef __SIZE_TYPE__ SIZE_T;\n" +
+                "typedef struct { long left, top, right, bottom; } RECT;\ntypedef RECT D3D12_RECT;\n" +
+                One(original, @"typedef struct D3D12_CPU_DESCRIPTOR_HANDLE\s*\{[^}]+\}[^;]+;") + "\n" +
+                One(original, @"typedef\s+enum D3D12_CLEAR_FLAGS\s*\{[^}]+\}\s*D3D12_CLEAR_FLAGS;") + "\n" +
+                "struct __declspec(uuid(\"5b160d0f-ac1b-4185-8ba8-b3ae42a5a455\")) ID3D12GraphicsCommandList {\n";
+            string before = prefix, after = prefix;
+            var remaps = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (string name in new[] { "ClearDepthStencilView", "ClearRenderTargetView" })
+            {
+                string pattern = @"virtual void STDMETHODCALLTYPE " + name + @"\([^;]+?=\s*0;";
+                string old = One(control, pattern), declaration = One(current, pattern);
+                Assert.AreEqual(old.Replace("_In_reads_(NumRects)", "_In_reads_opt_(NumRects)",
+                    StringComparison.Ordinal), declaration, name);
+                string owner = One(idl, @"void " + name + @"\([^;]+?\);");
+                StringAssert.Contains(owner, "[annotation(\"_In_reads_opt_(NumRects)\")] const D3D12_RECT* pRects");
+                before += old + "\n";
+                after += declaration + "\n";
+                remaps.Add("ID3D12GraphicsCommandList::" + name + "::pRects", "[Optional]");
+            }
+            before += "};";
+            after += "};";
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(before, target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            byte[] expected = File.ReadAllBytes(fixture.Emit(remaps));
+            result = fixture.Scrape(after, target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            string output = fixture.Emit();
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(remaps)));
+            using var pe = new PEReader(File.OpenRead(output));
+            var reader = pe.GetMetadataReader();
+            var type = NativeTypedefHeaderTests.Type(reader, "ID3D12GraphicsCommandList");
+            foreach (var method in type.GetMethods().Select(reader.GetMethodDefinition))
+            {
+                string name = reader.GetString(method.Name);
+                var parameters = method.GetParameters().Select(reader.GetParameter).ToArray();
+                Assert.AreEqual(name == "ClearDepthStencilView" ? 6 : 4, parameters.Length, name);
+                var rects = parameters.Last();
+                Assert.AreEqual("pRects", reader.GetString(rects.Name));
+                Assert.AreEqual(ParameterAttributes.In | ParameterAttributes.Optional, rects.Attributes);
+                AssertAttribute(reader, rects, "ConstAttribute");
+                var count = reader.GetBlobReader(rects.GetCustomAttributes().Select(reader.GetCustomAttribute)
+                    .Single(attribute => AttributeName(reader, attribute) == "NativeArrayInfoAttribute").Value);
+                Assert.AreEqual((ushort)1, count.ReadUInt16());
+                Assert.AreEqual((ushort)1, count.ReadUInt16());
+                Assert.AreEqual((byte)0x53, count.ReadByte());
+                Assert.AreEqual((byte)0x06, count.ReadByte());
+                Assert.AreEqual("CountParamIndex", count.ReadSerializedString());
+                Assert.AreEqual((short)(name == "ClearDepthStencilView" ? 4 : 2), count.ReadInt16());
+                Assert.AreEqual(0, count.RemainingBytes);
+                Assert.IsFalse(parameters.Take(parameters.Length - 1)
+                    .Any(parameter => parameter.Attributes.HasFlag(ParameterAttributes.Optional)));
+                var signature = reader.GetBlobReader(method.Signature);
+                signature.ReadSignatureHeader();
+                Assert.AreEqual(parameters.Length, signature.ReadCompressedInteger());
+                Assert.AreEqual(SignatureTypeCode.Void, signature.ReadSignatureTypeCode());
+                NativeTypedefHeaderTests.AssertReference(reader, ref signature, "D3D12_CPU_DESCRIPTOR_HANDLE");
+                if (name == "ClearDepthStencilView")
+                {
+                    NativeTypedefHeaderTests.AssertReference(reader, ref signature, "D3D12_CLEAR_FLAGS");
+                    Assert.AreEqual(SignatureTypeCode.Single, signature.ReadSignatureTypeCode());
+                    Assert.AreEqual(SignatureTypeCode.Byte, signature.ReadSignatureTypeCode());
+                }
+                else
+                {
+                    Assert.AreEqual(SignatureTypeCode.Pointer, signature.ReadSignatureTypeCode());
+                    Assert.AreEqual(SignatureTypeCode.Single, signature.ReadSignatureTypeCode());
+                }
+                Assert.AreEqual(SignatureTypeCode.UInt32, signature.ReadSignatureTypeCode());
+                Assert.AreEqual(SignatureTypeCode.Pointer, signature.ReadSignatureTypeCode());
+                NativeTypedefHeaderTests.AssertReference(reader, ref signature, "RECT");
+                Assert.AreEqual(0, signature.RemainingBytes);
+            }
         }
 
         [DataTestMethod]

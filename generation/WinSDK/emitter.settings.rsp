@@ -353,8 +353,6 @@ SHRegSetValue::return=WIN32_ERROR
 SHRegWriteUSValueA::return=WIN32_ERROR
 SHRegWriteUSValueW::return=WIN32_ERROR
 FatalExit=[DoesNotReturn]
-EngDebugBreak=[DoesNotReturn]
-DbgRaiseAssertionFailure=[DoesNotReturn]
 FreeLibraryAndExitThread=[DoesNotReturn]
 ExitProcess=[DoesNotReturn]
 ExitThread=[DoesNotReturn]
@@ -509,7 +507,6 @@ IDataSourceLocator::get_hWnd::phwndParent=HWND*
 IDataSourceLocator::put_hWnd::hwndParent=HWND
 # For some reason ClangSharp doesn't emit this for many structs in minidumpapiset.h
 MINIDUMP_LOCATION_DESCRIPTOR=[StructLayout(LayoutKind.Sequential, Pack = 4)]
-MINIDUMP_LOCATION_DESCRIPTOR64=[StructLayout(LayoutKind.Sequential, Pack = 4)]
 MINIDUMP_DIRECTORY=[StructLayout(LayoutKind.Sequential, Pack = 4)]
 MINIDUMP_STRING=[StructLayout(LayoutKind.Sequential, Pack = 4)]
 MINIDUMP_SYSTEM_INFO=[StructLayout(LayoutKind.Sequential, Pack = 4)]
@@ -529,7 +526,6 @@ MINIDUMP_MISC_INFO_3=[StructLayout(LayoutKind.Sequential, Pack = 4)]
 MINIDUMP_MISC_INFO_4=[StructLayout(LayoutKind.Sequential, Pack = 4)]
 MINIDUMP_MISC_INFO_5=[StructLayout(LayoutKind.Sequential, Pack = 4)]
 MINIDUMP_THREAD_NAME_LIST=[StructLayout(LayoutKind.Sequential, Pack = 4)]
-MINIDUMP_THREAD_INFO=[StructLayout(LayoutKind.Sequential, Pack = 4)]
 MINIDUMP_THREAD_INFO_LIST=[StructLayout(LayoutKind.Sequential, Pack = 4)]
 MINIDUMP_TOKEN_INFO_LIST=[StructLayout(LayoutKind.Sequential, Pack = 4)]
 MINIDUMP_SYSTEM_MEMORY_INFO_1=[StructLayout(LayoutKind.Sequential, Pack = 4)]
@@ -731,8 +727,6 @@ WTSTerminateProcess::hServer=[Optional]
 WTSUnRegisterSessionNotificationEx::hServer=[Optional]
 WTSVirtualChannelOpen::hServer=[Optional][Reserved]
 WTSWaitSystemEvent::hServer=[Optional]
-ID3D12GraphicsCommandList::ClearDepthStencilView::pRects=[Optional]
-ID3D12GraphicsCommandList::ClearRenderTargetView::pRects=[Optional]
 ID3D12PageableTools::GetAllocation::pAllocation=[RetVal]
 IWbemClassObject::Get::pType=[Out][Optional]
 IWbemClassObject::Get::plFlavor=[Out][Optional]

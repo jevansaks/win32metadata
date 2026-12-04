@@ -7351,7 +7351,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects) = 0;
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects) = 0;
         
         virtual void STDMETHODCALLTYPE ClearRenderTargetView( 
             /* [annotation] */ 
@@ -7361,7 +7361,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects) = 0;
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects) = 0;
         
         virtual void STDMETHODCALLTYPE ClearUnorderedAccessViewUint( 
             /* [annotation] */ 
@@ -7882,7 +7882,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearRenderTargetView)
         void ( STDMETHODCALLTYPE *ClearRenderTargetView )( 
@@ -7894,7 +7894,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearUnorderedAccessViewUint)
         void ( STDMETHODCALLTYPE *ClearUnorderedAccessViewUint )( 
@@ -8724,7 +8724,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList1;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearRenderTargetView)
         void ( STDMETHODCALLTYPE *ClearRenderTargetView )( 
@@ -8736,7 +8736,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList1;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearUnorderedAccessViewUint)
         void ( STDMETHODCALLTYPE *ClearUnorderedAccessViewUint )( 
@@ -9626,7 +9626,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList2;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearRenderTargetView)
         void ( STDMETHODCALLTYPE *ClearRenderTargetView )( 
@@ -9638,7 +9638,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList2;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearUnorderedAccessViewUint)
         void ( STDMETHODCALLTYPE *ClearUnorderedAccessViewUint )( 
@@ -23858,7 +23858,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList3;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearRenderTargetView)
         void ( STDMETHODCALLTYPE *ClearRenderTargetView )( 
@@ -23870,7 +23870,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList3;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearUnorderedAccessViewUint)
         void ( STDMETHODCALLTYPE *ClearUnorderedAccessViewUint )( 
@@ -25195,7 +25195,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList4;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearRenderTargetView)
         void ( STDMETHODCALLTYPE *ClearRenderTargetView )( 
@@ -25207,7 +25207,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList4;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearUnorderedAccessViewUint)
         void ( STDMETHODCALLTYPE *ClearUnorderedAccessViewUint )( 
@@ -37444,7 +37444,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList5;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearRenderTargetView)
         void ( STDMETHODCALLTYPE *ClearRenderTargetView )( 
@@ -37456,7 +37456,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList5;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearUnorderedAccessViewUint)
         void ( STDMETHODCALLTYPE *ClearUnorderedAccessViewUint )( 
@@ -38489,7 +38489,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList6;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearRenderTargetView)
         void ( STDMETHODCALLTYPE *ClearRenderTargetView )( 
@@ -38501,7 +38501,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList6;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearUnorderedAccessViewUint)
         void ( STDMETHODCALLTYPE *ClearUnorderedAccessViewUint )( 
@@ -39530,7 +39530,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList7;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearRenderTargetView)
         void ( STDMETHODCALLTYPE *ClearRenderTargetView )( 
@@ -39542,7 +39542,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList7;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearUnorderedAccessViewUint)
         void ( STDMETHODCALLTYPE *ClearUnorderedAccessViewUint )( 
@@ -40583,7 +40583,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList8;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearRenderTargetView)
         void ( STDMETHODCALLTYPE *ClearRenderTargetView )( 
@@ -40595,7 +40595,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList8;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearUnorderedAccessViewUint)
         void ( STDMETHODCALLTYPE *ClearUnorderedAccessViewUint )( 
@@ -41654,7 +41654,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList9;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearRenderTargetView)
         void ( STDMETHODCALLTYPE *ClearRenderTargetView )( 
@@ -41666,7 +41666,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList9;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearUnorderedAccessViewUint)
         void ( STDMETHODCALLTYPE *ClearUnorderedAccessViewUint )( 
@@ -42744,7 +42744,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList10;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearRenderTargetView)
         void ( STDMETHODCALLTYPE *ClearRenderTargetView )( 
@@ -42756,7 +42756,7 @@ EXTERN_C const IID IID_ID3D12GraphicsCommandList10;
             /* [annotation] */ 
             _In_  UINT NumRects,
             /* [annotation] */ 
-            _In_reads_(NumRects)  const D3D12_RECT *pRects);
+            _In_reads_opt_(NumRects)  const D3D12_RECT *pRects);
         
         DECLSPEC_XFGVIRT(ID3D12GraphicsCommandList, ClearUnorderedAccessViewUint)
         void ( STDMETHODCALLTYPE *ClearUnorderedAccessViewUint )( 

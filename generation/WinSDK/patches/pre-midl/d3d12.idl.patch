@@ -51,3 +51,18 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/d3d12.idl b/generation/Wi
  cpp_quote("")
  cpp_quote("HRESULT WINAPI D3D12CreateVersionedRootSignatureDeserializerFromSubobjectInLibrary(")
  cpp_quote("                                     _In_reads_bytes_(SrcDataSizeInBytes) LPCVOID pSrcData,")
+@@ -3693,5 +3698,5 @@ interface ID3D12GraphicsCommandList
+         [annotation("_In_")] FLOAT Depth,
+         [annotation("_In_")] UINT8 Stencil,
+         [annotation("_In_")] UINT NumRects,
+-        [annotation("_In_reads_(NumRects)")] const D3D12_RECT* pRects
++        [annotation("_In_reads_opt_(NumRects)")] const D3D12_RECT* pRects
+         );
+@@ -3699,6 +3704,6 @@ interface ID3D12GraphicsCommandList
+     void ClearRenderTargetView(
+         [annotation("_In_")] D3D12_CPU_DESCRIPTOR_HANDLE RenderTargetView,
+         [annotation("_In_")] const FLOAT ColorRGBA[4],
+         [annotation("_In_")] UINT NumRects,
+-        [annotation("_In_reads_(NumRects)")] const D3D12_RECT* pRects
++        [annotation("_In_reads_opt_(NumRects)")] const D3D12_RECT* pRects
+         );
