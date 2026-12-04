@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/HLink.Idl b/generation/WinSDK/RecompiledIdlHeaders/um/HLink.Idl
-index 41ba06b5..17a86ba8 100644
+index 41ba06b5..0ca03dd9 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/HLink.Idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/HLink.Idl
 @@ -1,3 +1,9 @@
@@ -13,3 +13,63 @@ index 41ba06b5..17a86ba8 100644
  //------------------------------------------------------------------------------------------
  //
  //  Copyright (C) Microsoft Corporation, 1995-1997.
+@@ -76,7 +82,7 @@ cpp_quote("             IHlinkSite * pihlsite,
+ cpp_quote("             DWORD dwSiteData,                                                ")
+ cpp_quote("             IUnknown * piunkOuter,                                           ")
+ cpp_quote("             REFIID riid,                                                     ")
+-cpp_quote("             void ** ppvObj);                                                 ")
++cpp_quote("             _COM_Outptr_ void ** ppvObj);                                                 ")
+ cpp_quote("                                                                              ")
+ cpp_quote("STDAPI HlinkCreateFromString(                                                 ")
+ cpp_quote("             LPCWSTR pwzTarget,                                               ")
+@@ -86,7 +92,7 @@ cpp_quote("             IHlinkSite * pihlsite,
+ cpp_quote("             DWORD dwSiteData,                                                ")
+ cpp_quote("             IUnknown * piunkOuter,                                           ")
+ cpp_quote("             REFIID riid,                                                     ")
+-cpp_quote("             void ** ppvObj);                                                 ")
++cpp_quote("             _COM_Outptr_ void ** ppvObj);                                                 ")
+ cpp_quote("                                                                              ")
+ cpp_quote("STDAPI HlinkCreateFromData(                                                   ")
+ cpp_quote("             IDataObject *piDataObj,                                          ")
+@@ -94,7 +100,7 @@ cpp_quote("             IHlinkSite * pihlsite,
+ cpp_quote("             DWORD dwSiteData,                                                ")
+ cpp_quote("             IUnknown * piunkOuter,                                           ")
+ cpp_quote("             REFIID riid,                                                     ")
+-cpp_quote("             void ** ppvObj);                                                 ")
++cpp_quote("             _COM_Outptr_ void ** ppvObj);                                                 ")
+ cpp_quote("                                                                              ")
+ 
+ // Returns S_OK if a hyperlink can be created from piDataObj, S_FALSE if not.
+@@ -105,12 +111,12 @@ cpp_quote("             IHlink * pihl,
+ cpp_quote("             REFIID riid,                                                     ")
+ cpp_quote("             IHlinkSite * pihlsiteForClone,                                   ")
+ cpp_quote("             DWORD dwSiteData,                                                ")
+-cpp_quote("             void ** ppvObj);                                                 ")
++cpp_quote("             _COM_Outptr_ void ** ppvObj);                                                 ")
+ cpp_quote("                                                                              ")
+ cpp_quote("STDAPI HlinkCreateBrowseContext(                                              ")
+ cpp_quote("             IUnknown * piunkOuter,                                           ")
+ cpp_quote("             REFIID riid,                                                     ")
+-cpp_quote("             void ** ppvObj);                                                 ")
++cpp_quote("             _COM_Outptr_ void ** ppvObj);                                                 ")
+ cpp_quote("                                                                              ")
+ cpp_quote("STDAPI HlinkNavigateToStringReference(                                        ")
+ cpp_quote("             LPCWSTR pwzTarget,                                               ")
+@@ -186,7 +192,7 @@ cpp_quote("             LPCWSTR pszUsername,
+ cpp_quote("             LPCWSTR pszPassword,                                             ")
+ cpp_quote("             IUnknown * piunkOuter,                                           ")
+ cpp_quote("             REFIID riid,                                                     ")
+-cpp_quote("             void ** ppvObj);                                                 ")
++cpp_quote("             _COM_Outptr_ void ** ppvObj);                                                 ")
+ cpp_quote("                                                                              ")
+ cpp_quote("STDAPI HlinkPreprocessMoniker(                                                ")
+ cpp_quote("             LPBC pibc,                                                       ")
+@@ -259,7 +265,7 @@ cpp_quote("             IHlinkSite * pihlsite,
+ cpp_quote("             DWORD dwSiteData,                                                ")
+ cpp_quote("             IUnknown * piunkOuter,                                           ")
+ cpp_quote("             REFIID riid,                                                     ")
+-cpp_quote("             void ** ppvObj);                                                 ")
++cpp_quote("             _COM_Outptr_ void ** ppvObj);                                                 ")
+ cpp_quote("                                                                              ")
+ cpp_quote("STDAPI HlinkResolveShortcutToMoniker(                                         ")
+ cpp_quote("             LPCWSTR pwzShortcutFileName,                                     ")

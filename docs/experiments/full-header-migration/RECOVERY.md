@@ -1,5 +1,44 @@
 # Working-first recovery and sidecar reduction
 
+## HLink quoted COM-output owners after the qualified a3 checkpoint
+
+Seven remaining COM-output facts now live in their actual queued
+`HLink.Idl` `cpp_quote` prototypes: `HlinkCreateFromMoniker`,
+`HlinkCreateFromString`, `HlinkCreateFromData`, `HlinkClone`,
+`HlinkCreateBrowseContext`, `HlinkCreateExtensionServices` and
+`HlinkResolveShortcut`, all on `ppvObj`. Each uses stock `_COM_Outptr_`;
+only those seven exact `[ComOutPtr]` member-remap rows are retired.
+No reader, native signature, enum, lifetime policy or CLR exception changes.
+
+The complete pinned pre-MIDL patch replays against SDK 10.0.28000.2705.
+Actual `/sal /sal_local` regeneration uses the complete fifteen-input converted
+import/include closure. Removing just the seven new SAL tokens restores every previous
+header byte, including the three native enum Flags forwards, the earlier
+forty native HLink Optional facts, original spacing and CRLF. The IDL and
+RSP inverses likewise preserve every other byte of the qualified
+`a3ba6fec72c8f76c90a082bbc02ab7ca18e9f6a5` inputs.
+
+The focused actual-owner fixture compares complete legacy, header-only and
+matching-legacy WinMD bytes on x86/x64/ARM64; all three are identical.
+The existing SAL and native Flags controls pass too (ten focused cases).
+All eighteen actual-header MSVC C/C++ compilations preserve complete COFF
+bytes apart from the existing timestamp exclusion. Four configured Shell
+scan modes pass; all twenty-one architecture-specific export bindings
+retain their signatures and `hlink.dll` imports and gain the native COM SAL
+transport. The qualified a3 image already has `[Out][ComOutPtr]` at all
+seven sites; this batch therefore expects no API change, but full-candidate
+qualification still belongs to the exact-head ordinary CI/image comparison.
+
+Member remaps are now **1,251** (previously 1,258); complete-emitter
+`[ComOutPtr]` row occurrences are **32** (previously 39). autoTypes 436,
+enum JSON 269, scraper remaps 542, availability 519, LastError 6 and manual
+libraries 175 are unchanged. The Flags-only `EApiCategories` record remains
+separate: its real copied owner is tracked `AdditionalHeaders\mscoree.h`,
+not a selected-SDK shipped header or queued MIDL output. This batch does
+not alter that compatibility source, the nine CLR output exceptions or
+the other deferred/projection decisions. This is another source-owner
+checkpoint, not a claim that supported authoring is exhausted.
+
 ## Actual-image direction and composite-owner corrections
 
 The unmasked actual `b475` to emitted `24b7` comparison has 338 records,
@@ -602,16 +641,16 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 
 | Input | Current retained inventory | Classification and concrete boundary |
 | --- | --- | --- |
-| `autoTypes.json` | 436 records; 424 `NativeTypedef`, 147 `CloseApi`, 223 invalid-value lists, 10 `AlsoUsableFor` properties | Mixed explicit nominal-projection/namespace choices and contextual lifetime semantics. Native storage/alias discovery already exists in `NativeTypedefs`; copying type-wide cleanup to borrowed and owned producers would be wrong. HMODULE from LoadLibrary and GetModuleHandle cannot share an inferred ownership claim. AlsoUsableFor requires compiler-resolved canonical-compatible aliases; matching width alone does not qualify every strict handle conversion. |
-| `enums.json` | 269 records: 260 named groups, nine existing-enum use extensions; 1,876 explicit member records, 721 use records, 70 auto-population rules | Ordinary owner authoring remains with existing enum/association vocabulary, alongside specific closure/projection holds. The extensions comprise five records backed by four still-manual enum producers and four Cloud Files record-wrapper projections; these are not 269 unsupported annotations. HDC_MAP_MODE moved after source review proved its three newly exposed public aliases correct; the raw parity-failure repro remains. FONT_CLIP_PRECISION is separately mixed: its native members/uses moved, but its non-SDK compatibility alias remains an emitter addition. Native member provenance, owner/include closure and native storage must be checked per group; explicit legacy aliases must not be invented as SDK constants. |
+| `autoTypes.json` | 436 records; 424 `NativeTypedef` properties (409 true, 15 false), 12 absent; 147 `CloseApi`, 223 invalid-value lists, 10 `AlsoUsableFor` properties | Mixed explicit nominal-projection/namespace choices and contextual lifetime semantics. Native storage/alias discovery already exists in `NativeTypedefs`; copying type-wide cleanup to borrowed and owned producers would be wrong. HMODULE from LoadLibrary and GetModuleHandle cannot share an inferred ownership claim. AlsoUsableFor requires compiler-resolved canonical-compatible aliases; matching width alone does not qualify every strict handle conversion. |
+| `enums.json` | 269 records: 259 definition/member producers, one native `EApiCategories` Flags-only record, nine existing-enum use extensions; 1,876 explicit member records, 721 use records, 70 auto-population rules | Ordinary owner authoring remains with existing enum/association vocabulary, alongside specific closure/projection holds. The extensions comprise five records backed by four still-manual enum producers and four Cloud Files record-wrapper projections; these are not 269 unsupported annotations. HDC_MAP_MODE moved after source review proved its three newly exposed public aliases correct; the raw parity-failure repro remains. FONT_CLIP_PRECISION is separately mixed: its native members/uses moved, but its non-SDK compatibility alias remains an emitter addition. Native member provenance, owner/include closure and native storage must be checked per group; explicit legacy aliases must not be invented as SDK constants. |
 | `functionPointerFixups.json` | Four alias pairs; two request pointer-level reduction | Current task generates four remaps/exclusions plus the two reductions. PTHREAD_START_ROUTINE/LPTHREAD_START_ROUTINE and the other exact pairs require whole alias/partition/public-name proof before retirement; generic callback SAL recovery alone is not that proof. No new callback annotation is needed. |
-| `emitter.settings.rsp` | 1,306 rows: 11 type imports, 13 enum additions, 24 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions, including the exact non-SDK CLIP_DFA_OVERRIDE alias. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
-| `scraper.settings.rsp` | 542 remaps, 52 type overrides, 114 exclusions, nine auto-remap exclusions, plus two configuration options | Mixed native relationships and explicit compatibility policy. Native tag discovery is per translation unit; a partial-partition match is insufficient to delete global cross-partition routing. ABI namespace flattening, DWORD_PTR/UIntPtr projection and explicit exclusions are different from a missing native typedef. Its last explicit module override moved to the real avrfsdk owner above. |
+| `emitter.settings.rsp` | 1,275 rows: 11 type imports, 13 enum additions, no flag requests, 1,251 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions, including the exact non-SDK CLIP_DFA_OVERRIDE alias. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
+| `scraper.settings.rsp` | 542 remaps, 51 type overrides, 114 exclusions, nine auto-remap exclusions, plus two configuration options | Mixed native relationships and explicit compatibility policy. Native tag discovery is per translation unit; a partial-partition match is insufficient to delete global cross-partition routing. ABI namespace flattening, DWORD_PTR/UIntPtr projection and explicit exclusions are different from a missing native typedef. Its last explicit module override moved to the real avrfsdk owner above. |
 | `ConstantsScraper.settings.rsp` | 614 rows: 15 attributes, 445 type overrides, 154 exclusions | Native constant-value/width authoring remains alongside deliberate constant-surface exclusions. HRESULT/NTSTATUS native type hints and address-family ushort overrides are concrete examples, not evidence that every row requires new syntax. |
 | Namespace and external type identity | 2,259 namespace assignments; the 11 emitter type imports above | Projector/assembly ownership, including external WinRT contract identities. Do not invent C++ namespaces or native declarations to encode them. |
 | Generated library scan and documentation | 26,376 scanned module rows; 90,502 documentation mappings | Scanner output remains the default, not a header migration target. Documentation routing is outside functional WinMD equivalence. |
 
-Within the 565 availability rows, the 18 demonstrated exported-name/C++
+Within the 519 availability rows, the 18 demonstrated exported-name/C++
 overload cases, partial IRangeException/IResourceManager identities, missing
 upstream generator sources and four conditional MSXML6 namespace cases
 remain separate review categories. Missing IDL or a generated banner alone

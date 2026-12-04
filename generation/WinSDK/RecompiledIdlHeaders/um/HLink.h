@@ -173,7 +173,7 @@ STDAPI HlinkCreateFromMoniker(
              DWORD dwSiteData,                                                
              IUnknown * piunkOuter,                                           
              REFIID riid,                                                     
-             void ** ppvObj);                                                 
+             _COM_Outptr_ void ** ppvObj);                                                 
                                                                               
 STDAPI HlinkCreateFromString(                                                 
              LPCWSTR pwzTarget,                                               
@@ -183,7 +183,7 @@ STDAPI HlinkCreateFromString(
              DWORD dwSiteData,                                                
              IUnknown * piunkOuter,                                           
              REFIID riid,                                                     
-             void ** ppvObj);                                                 
+             _COM_Outptr_ void ** ppvObj);                                                 
                                                                               
 STDAPI HlinkCreateFromData(                                                   
              IDataObject *piDataObj,                                          
@@ -191,7 +191,7 @@ STDAPI HlinkCreateFromData(
              DWORD dwSiteData,                                                
              IUnknown * piunkOuter,                                           
              REFIID riid,                                                     
-             void ** ppvObj);                                                 
+             _COM_Outptr_ void ** ppvObj);                                                 
                                                                               
 STDAPI HlinkQueryCreateFromData(IDataObject *piDataObj);                      
                                                                               
@@ -200,12 +200,12 @@ STDAPI HlinkClone(
              REFIID riid,                                                     
              IHlinkSite * pihlsiteForClone,                                   
              DWORD dwSiteData,                                                
-             void ** ppvObj);                                                 
+             _COM_Outptr_ void ** ppvObj);                                                 
                                                                               
 STDAPI HlinkCreateBrowseContext(                                              
              IUnknown * piunkOuter,                                           
              REFIID riid,                                                     
-             void ** ppvObj);                                                 
+             _COM_Outptr_ void ** ppvObj);                                                 
                                                                               
 STDAPI HlinkNavigateToStringReference(                                        
              LPCWSTR pwzTarget,                                               
@@ -281,7 +281,7 @@ STDAPI HlinkCreateExtensionServices(
              LPCWSTR pszPassword,                                             
              IUnknown * piunkOuter,                                           
              REFIID riid,                                                     
-             void ** ppvObj);                                                 
+             _COM_Outptr_ void ** ppvObj);                                                 
                                                                               
 STDAPI HlinkPreprocessMoniker(                                                
              LPBC pibc,                                                       
@@ -353,7 +353,7 @@ STDAPI HlinkResolveShortcut(
              DWORD dwSiteData,                                                
              IUnknown * piunkOuter,                                           
              REFIID riid,                                                     
-             void ** ppvObj);                                                 
+             _COM_Outptr_ void ** ppvObj);                                                 
                                                                               
 STDAPI HlinkResolveShortcutToMoniker(                                         
              LPCWSTR pwzShortcutFileName,                                     

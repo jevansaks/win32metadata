@@ -183,6 +183,78 @@ typedef void* PSECURITY_DESCRIPTOR;
         [DataRow("i686-pc-windows-msvc")]
         [DataRow("x86_64-pc-windows-msvc")]
         [DataRow("aarch64-pc-windows-msvc")]
+        public void HlinkCppQuoteExports_HeaderOnlyPreservesEveryFinalMetadataByte(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string[] names = { "HlinkCreateFromMoniker", "HlinkCreateFromString", "HlinkCreateFromData",
+                "HlinkClone", "HlinkCreateBrowseContext", "HlinkCreateExtensionServices", "HlinkResolveShortcut" };
+            string native = File.ReadAllText(Path.Combine(LastErrorHeaderTests.SdkPackagePath(),
+                "c", "include", "10.0.28000.0", "um", "HLink.h"));
+            string current = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "HLink.h"));
+            string idl = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "HLink.Idl"));
+            string quotes = string.Join("\n", Regex.Matches(idl, @"(?m)^cpp_quote\(""(?<line>[^""]*)""\)")
+                .Select(match => match.Groups["line"].Value));
+            string sidecars = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "emitter.settings.rsp"));
+            var remaps = names.ToDictionary(name => name + "::ppvObj", _ => "[ComOutPtr]", StringComparer.Ordinal);
+            string before = "", after = "";
+            foreach (string name in names)
+            {
+                string pattern = @"STDAPI\s+" + Regex.Escape(name) + @"\s*\([^;]+;";
+                Match original = Regex.Match(native, pattern);
+                Assert.AreEqual(1, Regex.Matches(native, pattern).Count, name);
+                Match declaration = Regex.Match(current, pattern);
+                Assert.AreEqual(1, Regex.Matches(current, pattern).Count, name);
+                Assert.AreEqual(original.Value.Replace("void ** ppvObj", "_COM_Outptr_ void ** ppvObj"),
+                    declaration.Value, "Preserve every other native declaration byte: " + name);
+                Assert.AreEqual(Regex.Replace(declaration.Value, @"\s+", " "),
+                    Regex.Replace(Regex.Match(quotes, pattern).Value, @"\s+", " "), "Actual cpp_quote owner: " + name);
+                Assert.IsFalse(sidecars.Contains(name + "::ppvObj=", StringComparison.Ordinal), name);
+                before += original.Value + "\n";
+                after += declaration.Value + "\n";
+            }
+            const string prefix = @"
+#define STDAPI HRESULT __stdcall
+typedef long HRESULT;
+typedef unsigned long DWORD;
+typedef unsigned short WCHAR;
+typedef const WCHAR* LPCWSTR;
+typedef void* HWND;
+struct GUID { unsigned long Data1; unsigned short Data2, Data3; unsigned char Data4[8]; };
+typedef const GUID& REFIID;
+struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID riid, _COM_Outptr_ void** output) = 0; };
+struct IMoniker : IUnknown {};
+struct IDataObject : IUnknown {};
+struct IHlinkSite : IUnknown {};
+struct IHlink : IUnknown {};
+";
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(prefix + before, target, sal: true, libraryPath: "hlink.dll");
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            byte[] expected = File.ReadAllBytes(fixture.Emit(remaps));
+            result = fixture.Scrape(prefix + after, target, sal: true, libraryPath: "hlink.dll");
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            string output = fixture.Emit();
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(remaps)));
+            using var pe = new PEReader(File.OpenRead(output));
+            var reader = pe.GetMetadataReader();
+            var methods = reader.MethodDefinitions.Select(reader.GetMethodDefinition)
+                .Where(method => method.Attributes.HasFlag(MethodAttributes.PinvokeImpl)).ToArray();
+            CollectionAssert.AreEquivalent(names, methods.Select(method => reader.GetString(method.Name)).ToArray());
+            foreach (var method in methods)
+            {
+                Assert.AreEqual("hlink.dll", reader.GetString(reader.GetModuleReference(method.GetImport().Module).Name));
+                var parameter = method.GetParameters().Select(reader.GetParameter)
+                    .Single(parameter => reader.GetString(parameter.Name) == "ppvObj");
+                Assert.AreEqual(ParameterAttributes.Out, parameter.Attributes, reader.GetString(method.Name));
+                ParameterHeaderTests.AssertAttribute(reader, parameter, "ComOutPtrAttribute");
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
         public void NativeSalVariants_DoNotInferComFromNamesIidsOrBorrowedPointers(string target)
         {
             using var fixture = new LastErrorHeaderTests.Fixture();
