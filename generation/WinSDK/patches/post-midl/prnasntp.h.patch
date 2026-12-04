@@ -1,6 +1,5 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/prnasntp.h b/generation/WinSDK/RecompiledIdlHeaders/um/prnasntp.h
-index 27bbc74c..4406aa4a 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/prnasntp.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/prnasntp.h
 @@ -481,12 +481,14 @@ RouterRegisterForPrintAsyncNotifications(
@@ -18,7 +17,7 @@ index 27bbc74c..4406aa4a 100644
  HRESULT
  WINAPI
  RouterCreatePrintAsyncNotificationChannel(
-@@ -498,6 +500,7 @@ RouterCreatePrintAsyncNotificationChannel(
+@@ -498,12 +500,13 @@ RouterCreatePrintAsyncNotificationChannel(
      _Outptr_ IPrintAsyncNotifyChannel            **ppIAsynchNotification
      );
  
@@ -26,3 +25,10 @@ index 27bbc74c..4406aa4a 100644
  HRESULT
  WINAPI
  RouterGetPrintClassObject(
+     _In_        PCWSTR   pPrinter,
+     _In_        REFIID   riid,
+-    _Outptr_ VOID     **ppv
++    _COM_Outptr_ VOID     **ppv
+     );
+ 
+ 

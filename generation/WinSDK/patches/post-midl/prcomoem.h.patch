@@ -1,0 +1,40 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/prcomoem.h b/generation/WinSDK/RecompiledIdlHeaders/um/prcomoem.h
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/prcomoem.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/prcomoem.h
+@@ -383,7 +383,7 @@ DECLARE_INTERFACE_(IPrintCoreHelper, IUnknown)
+                                             IN  LPUNKNOWN pUnkOuter,
+                                             IN  DWORD     dwClsContext,
+                                             IN  REFIID    riid,
+-                                            OUT LPVOID   *ppv) PURE;
++                                            _COM_Outptr_ LPVOID   *ppv) PURE;
+ 
+ };
+ 
+@@ -502,7 +502,7 @@ DECLARE_INTERFACE_(IPrintCoreHelperUni, IPrintCoreHelper)
+                                             IN  LPUNKNOWN pUnkOuter,
+                                             IN  DWORD     dwClsContext,
+                                             IN  REFIID    riid,
+-                                            OUT LPVOID   *ppv) PURE;
++                                            _COM_Outptr_ LPVOID   *ppv) PURE;
+ 
+     //
+     // IPrintCoreHelperUni methods
+@@ -644,7 +644,7 @@ DECLARE_INTERFACE_(IPrintCoreHelperUni2, IPrintCoreHelperUni)
+                                             IN  LPUNKNOWN pUnkOuter,
+                                             IN  DWORD     dwClsContext,
+                                             IN  REFIID    riid,
+-                                            OUT LPVOID   *ppv) PURE;
++                                            _COM_Outptr_ LPVOID   *ppv) PURE;
+ 
+     //
+     // IPrintCoreHelperUni methods
+@@ -803,7 +803,7 @@ DECLARE_INTERFACE_(IPrintCoreHelperPS, IPrintCoreHelper)
+                                             IN  LPUNKNOWN pUnkOuter,
+                                             IN  DWORD     dwClsContext,
+                                             IN  REFIID    riid,
+-                                            OUT LPVOID   *ppv) PURE;
++                                            _COM_Outptr_ LPVOID   *ppv) PURE;
+ 
+     //
+     // IPrintCoreHelperPS methods

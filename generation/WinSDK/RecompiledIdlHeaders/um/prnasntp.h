@@ -506,7 +506,7 @@ WINAPI
 RouterGetPrintClassObject(
     _In_        PCWSTR   pPrinter,
     _In_        REFIID   riid,
-    _Outptr_ VOID     **ppv
+    _COM_Outptr_ VOID     **ppv
     );
 
 

@@ -255,6 +255,117 @@ struct IHlink : IUnknown {};
         [DataRow("i686-pc-windows-msvc")]
         [DataRow("x86_64-pc-windows-msvc")]
         [DataRow("aarch64-pc-windows-msvc")]
+        public void PrintingDirectSdkOwners_HeaderOnlyPreservesEveryFinalMetadataByte(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string[] selectors = { "IPrintClassObjectFactory::GetPrintClassObject::ppNewObject",
+                "IPrintCoreHelper::CreateInstanceOfMSXMLObject::ppv", "RouterGetPrintClassObject::ppv" };
+            const string prefix = @"
+#define MIDL_INTERFACE(id) struct __declspec(uuid(id))
+#define STDMETHODCALLTYPE __stdcall
+#define STDMETHOD(name) virtual HRESULT __stdcall name
+#define THIS_
+#define PURE = 0
+#define IN
+#define OUT
+#define WINAPI __stdcall
+typedef long HRESULT;
+typedef unsigned long DWORD;
+typedef void VOID;
+typedef void* LPVOID;
+typedef const wchar_t* PCWSTR;
+struct GUID { unsigned long Data1; unsigned short Data2, Data3; unsigned char Data4[8]; };
+typedef const GUID& REFIID;
+typedef const GUID& REFCLSID;
+struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID riid, _COM_Outptr_ void** output) = 0; };
+typedef IUnknown* LPUNKNOWN;
+";
+            string Declaration(string owner, bool sdk)
+                => File.ReadAllText(Path.Combine(sdk
+                    ? Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0")
+                    : Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders"), "um", owner));
+            const string factoryPattern = @"MIDL_INTERFACE\(""9af593dd-9b02-48a8-9bad-69ace423f88b""\)\s*" +
+                @"IPrintClassObjectFactory\s*:\s*public IUnknown\s*\{.*?\n\s*\};";
+            const string helperPattern = @"STDMETHOD\(CreateInstanceOfMSXMLObject\)\s*\(THIS_[^;]+?PURE;";
+            const string routerPattern = @"HRESULT\s+WINAPI\s+RouterGetPrintClassObject\s*\([^;]+;";
+            string before = prefix, after = prefix;
+            foreach (string owner in new[] { "filterpipeline.h", "prcomoem.h", "prnasntp.h" })
+            {
+                string original = Declaration(owner, sdk: true);
+                string current = Declaration(owner, sdk: false);
+                if (owner == "filterpipeline.h")
+                {
+                    const string ownerPattern = @"#ifndef __IPrintClassObjectFactory_INTERFACE_DEFINED__.*?" +
+                        @"#endif\s*/\*\s*__IPrintClassObjectFactory_INTERFACE_DEFINED__\s*\*/";
+                    string originalOwner = Regex.Match(original, ownerPattern, RegexOptions.Singleline).Value;
+                    string currentOwner = Regex.Match(current, ownerPattern, RegexOptions.Singleline).Value;
+                    Assert.AreEqual(2, Regex.Matches(originalOwner, @"_Outptr_\s+void \*\*ppNewObject").Count);
+                    Assert.AreEqual(2, Regex.Matches(currentOwner, @"_COM_Outptr_\s+void \*\*ppNewObject").Count,
+                        "Both native C++ and C-vtable declarations must own COM output.");
+                    string old = Regex.Match(original, factoryPattern, RegexOptions.Singleline).Value;
+                    string declaration = Regex.Match(current, factoryPattern, RegexOptions.Singleline).Value;
+                    Assert.IsTrue(old.Length > 0);
+                    Assert.AreEqual(old.Replace("_Outptr_", "_COM_Outptr_"), declaration);
+                    before += old + "\n";
+                    after += declaration + "\n";
+                }
+                else if (owner == "prcomoem.h")
+                {
+                    var old = Regex.Matches(original, helperPattern);
+                    var declarations = Regex.Matches(current, helperPattern);
+                    Assert.AreEqual(4, old.Count);
+                    Assert.AreEqual(4, declarations.Count);
+                    for (int i = 0; i < old.Count; i++)
+                        Assert.AreEqual(old[i].Value.Replace("OUT LPVOID", "_COM_Outptr_ LPVOID"), declarations[i].Value,
+                            "Preserve each native base/Uni/Uni2/PS declaration.");
+                    StringAssert.Contains(original, "DEFINE_GUID(IID_IPrintCoreHelper, 0xa89ec53e, 0x3905, 0x49c6, 0x9c, 0x1a, 0xc0, 0xa8, 0x81, 0x17, 0xfd, 0xb6)");
+                    const string wrapper = "struct __declspec(uuid(\"a89ec53e-3905-49c6-9c1a-c0a88117fdb6\")) IPrintCoreHelper : IUnknown { ";
+                    before += wrapper + old[0].Value + " };\n";
+                    after += wrapper + declarations[0].Value + " };\n";
+                }
+                else
+                {
+                    Match old = Regex.Match(original, routerPattern);
+                    Match declaration = Regex.Match(current, routerPattern);
+                    Assert.IsTrue(old.Success);
+                    Assert.IsTrue(declaration.Success);
+                    Assert.AreEqual(old.Value.Replace("_Outptr_", "_COM_Outptr_"), declaration.Value);
+                    before += old.Value + "\n";
+                    after += declaration.Value + "\n";
+                }
+            }
+            string sidecars = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "emitter.settings.rsp"));
+            foreach (string selector in selectors) Assert.IsFalse(sidecars.Contains(selector + "=", StringComparison.Ordinal), selector);
+            var remaps = selectors.ToDictionary(selector => selector, _ => "[ComOutPtr]", StringComparer.Ordinal);
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(before, target, sal: true, libraryPath: "SPOOLSS.dll");
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            byte[] expected = File.ReadAllBytes(fixture.Emit(remaps));
+            result = fixture.Scrape(after, target, sal: true, libraryPath: "SPOOLSS.dll");
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            string output = fixture.Emit();
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(remaps)));
+            using var pe = new PEReader(File.OpenRead(output));
+            var reader = pe.GetMetadataReader();
+            string[] names = selectors.Select(selector => selector.Split("::")[^2]).ToArray();
+            var methods = reader.MethodDefinitions.Select(reader.GetMethodDefinition)
+                .Where(method => names.Contains(reader.GetString(method.Name))).ToArray();
+            Assert.AreEqual(3, methods.Length);
+            foreach (var method in methods)
+            {
+                var parameter = method.GetParameters().Select(reader.GetParameter).Last();
+                Assert.AreEqual(ParameterAttributes.Out, parameter.Attributes, reader.GetString(method.Name));
+                ParameterHeaderTests.AssertAttribute(reader, parameter, "ComOutPtrAttribute");
+                if (method.Attributes.HasFlag(MethodAttributes.PinvokeImpl))
+                    Assert.AreEqual("SPOOLSS.dll", reader.GetString(reader.GetModuleReference(method.GetImport().Module).Name));
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
         public void NativeSalVariants_DoNotInferComFromNamesIidsOrBorrowedPointers(string target)
         {
             using var fixture = new LastErrorHeaderTests.Fixture();
