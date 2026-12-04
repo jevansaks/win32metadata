@@ -511,7 +511,7 @@ EXTERN_C const IID IID_IEnumDebugPropertyInfo;
             /* [annotation][in] */ 
             _In_  ULONG celt,
             /* [annotation][out] */ 
-            _Out_  DebugPropertyInfo *pi,
+            _Out_writes_to_(celt,*pcEltsfetched)  DebugPropertyInfo *pi,
             /* [annotation][out] */ 
             _Out_  ULONG *pcEltsfetched) = 0;
         
@@ -560,7 +560,7 @@ EXTERN_C const IID IID_IEnumDebugPropertyInfo;
             /* [annotation][in] */ 
             _In_  ULONG celt,
             /* [annotation][out] */ 
-            _Out_  DebugPropertyInfo *pi,
+            _Out_writes_to_(celt,*pcEltsfetched)  DebugPropertyInfo *pi,
             /* [annotation][out] */ 
             _Out_  ULONG *pcEltsfetched);
         
@@ -1610,7 +1610,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     /* [annotation][in] */ 
     _In_  ULONG celt,
     /* [annotation][out] */ 
-    _Out_  DebugPropertyInfo *pi,
+    _Out_writes_to_(celt,*pcEltsfetched)  DebugPropertyInfo *pi,
     /* [annotation][out] */ 
     _Out_  ULONG *pcEltsfetched);
 

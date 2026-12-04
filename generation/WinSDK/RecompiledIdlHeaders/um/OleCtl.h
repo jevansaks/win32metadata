@@ -452,7 +452,7 @@ WINOLECTLAPI OleLoadPicture(LPSTREAM lpstream, LONG lSize, BOOL fRunmode,
 _Win32_SupportedOS_Windows2000_
 WINOLECTLAPI OleLoadPictureEx(LPSTREAM lpstream, LONG lSize, BOOL fRunmode,
     REFIID riid, DWORD xSizeDesired, DWORD ySizeDesired, DWORD dwFlags,
-    LPVOID FAR* lplpvObj);
+    _Out_ LPVOID FAR* lplpvObj);
 
 _Win32_SupportedOS_Windows2000_
 WINOLECTLAPI OleLoadPicturePath(  _In_ LPOLESTR  szURLorPath,

@@ -341,7 +341,7 @@ interface IEnumDebugPropertyInfo : IUnknown
 	[local]
     HRESULT Next(
         [in] ULONG celt,
-		[out] DebugPropertyInfo *pi,
+		[out, annotation("_Out_writes_to_(celt,*pcEltsfetched)")] DebugPropertyInfo *pi,
 		[out] ULONG *pcEltsfetched
 		);
 

@@ -12,3 +12,11 @@ index 9879bd32..24350904 100644
  // Debug Property
  
  cpp_quote("#include <winapifamily.h>")
+@@ -336,6 +341,6 @@
+ 	[local]
+     HRESULT Next(
+         [in] ULONG celt,
+-		[out] DebugPropertyInfo *pi,
++		[out, annotation("_Out_writes_to_(celt,*pcEltsfetched)")] DebugPropertyInfo *pi,
+ 		[out] ULONG *pcEltsfetched
+ 		);

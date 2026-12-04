@@ -352,6 +352,200 @@ namespace ClangSharpSourceToWinmdTests
         [DataRow("i686-pc-windows-msvc")]
         [DataRow("x86_64-pc-windows-msvc")]
         [DataRow("aarch64-pc-windows-msvc")]
+        public void OlePictureLoad_HeaderOnlyPreservesOutputPointer(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string original = System.Text.Encoding.Latin1.GetString(PropertyComOutputHeaderTests.ReadOriginalBytes(
+                "RecompiledIdlHeaders/um/OleCtl.h", "d94837084ad28609c84605195f7109fe7c4b0618"));
+            string current = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "OleCtl.h"));
+            const string pattern = @"WINOLECTLAPI OleLoadPictureEx\([^;]+\);";
+            var old = Regex.Matches(original, pattern);
+            var native = Regex.Matches(current, pattern);
+            Assert.AreEqual(1, old.Count);
+            Assert.AreEqual(1, native.Count);
+            const string prefix = "#define WINOLECTLAPI HRESULT __stdcall\n#define FAR\n" +
+                "typedef long HRESULT;\ntypedef void* LPSTREAM;\ntypedef long LONG;\ntypedef int BOOL;\n" +
+                "struct GUID { unsigned long Data1; unsigned short Data2, Data3; unsigned char Data4[8]; };\n" +
+                "typedef const GUID* REFIID;\ntypedef unsigned long DWORD;\ntypedef void* LPVOID;\n";
+            var remaps = new Dictionary<string, string> { ["OleLoadPictureEx::lplpvObj"] = "[Out]" };
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(prefix + old[0].Value, target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            byte[] expected = File.ReadAllBytes(fixture.Emit(remaps));
+            CollectionAssert.AreNotEqual(expected, File.ReadAllBytes(fixture.Emit()),
+                "The old native declaration must not already supply this Out fact.");
+            result = fixture.Scrape(prefix + native[0].Value, target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            string output = fixture.Emit();
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(remaps)));
+            using var pe = new PEReader(File.OpenRead(output));
+            var reader = pe.GetMetadataReader();
+            var method = reader.MethodDefinitions.Select(reader.GetMethodDefinition)
+                .Single(m => reader.GetString(m.Name) == "OleLoadPictureEx");
+            var parameters = method.GetParameters().Select(reader.GetParameter)
+                .Where(p => p.SequenceNumber != 0).ToArray();
+            Assert.AreEqual(8, parameters.Length);
+            Assert.AreEqual("lplpvObj", reader.GetString(parameters[7].Name));
+            Assert.AreEqual(ParameterAttributes.Out, parameters[7].Attributes);
+            Assert.IsFalse(parameters[7].GetCustomAttributes().Select(reader.GetCustomAttribute)
+                .Any(a => AttributeName(reader, a) == "ComOutPtrAttribute"));
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void SystemIcons_HeaderOnlyPreservesNullableNativeHandles(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string original = System.Text.Encoding.Latin1.GetString(PropertyComOutputHeaderTests.ReadOriginalBytes(
+                "RecompiledIdlHeaders/um/CommCtrl.h", "d94837084ad28609c84605195f7109fe7c4b0618"));
+            string current = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "CommCtrl.h"));
+            const string prefix = "#define WINCOMMCTRLAPI\n#define WINAPI __stdcall\ntypedef long HRESULT;\n" +
+                "struct HINSTANCE__ { int unused; }; struct HICON__ { int unused; };\n" +
+                "typedef HINSTANCE__* HINSTANCE;\ntypedef HICON__* HICON;\ntypedef const wchar_t* PCWSTR;\n";
+            string enums = Regex.Match(current, @"enum _LI_METRIC\s*\{[^}]+\};").Value;
+            Assert.IsTrue(enums.Length > 0);
+            var remaps = new Dictionary<string, string> { ["LoadIconMetric::hinst"] = "[In][Optional]",
+                ["LoadIconWithScaleDown::hinst"] = "[In][Optional]" };
+            string Declarations(string source) => string.Join("\n", remaps.Keys.Select(key =>
+            {
+                string name = key.Split("::")[0];
+                var matches = Regex.Matches(source, @"WINCOMMCTRLAPI HRESULT WINAPI " + name + @"\([^;]+\);");
+                Assert.AreEqual(1, matches.Count);
+                return matches[0].Value;
+            }));
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(prefix + enums + "\n" + Declarations(original), target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            byte[] expected = File.ReadAllBytes(fixture.Emit(remaps));
+            CollectionAssert.AreNotEqual(expected, File.ReadAllBytes(fixture.Emit()),
+                "The old native declarations must not already supply these nullable inputs.");
+            result = fixture.Scrape(prefix + enums + "\n" + Declarations(current), target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            string output = fixture.Emit();
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(
+                new Dictionary<string, string> { ["LoadIconMetric::hinst"] = "[In][Optional]" })));
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(
+                new Dictionary<string, string> { ["LoadIconWithScaleDown::hinst"] = "[In][Optional]" })));
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(remaps)));
+            using var pe = new PEReader(File.OpenRead(output));
+            var reader = pe.GetMetadataReader();
+            foreach (string name in new[] { "LoadIconMetric", "LoadIconWithScaleDown" })
+            {
+                var method = reader.MethodDefinitions.Select(reader.GetMethodDefinition)
+                    .Single(m => reader.GetString(m.Name) == name);
+                var parameters = method.GetParameters().Select(reader.GetParameter)
+                    .Where(p => p.SequenceNumber != 0).ToArray();
+                Assert.AreEqual(name == "LoadIconMetric" ? 4 : 5, parameters.Length);
+                Assert.AreEqual("hinst", reader.GetString(parameters[0].Name));
+                Assert.AreEqual(ParameterAttributes.In | ParameterAttributes.Optional, parameters[0].Attributes);
+                Assert.IsFalse(parameters.Skip(1).Any(p => p.Attributes.HasFlag(ParameterAttributes.Optional)));
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void WbemOptionalOutputs_RetiringEitherRowPreservesCompleteMetadata(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string native = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "WbemCli.h"));
+            var declarations = Regex.Matches(native, @"virtual HRESULT STDMETHODCALLTYPE Get\([^;]+?=\s*0;")
+                .Cast<Match>().Where(m => Regex.IsMatch(m.Value, @"\bCIMTYPE\s*\*\s*pType\b")).ToArray();
+            Assert.AreEqual(1, declarations.Length);
+            const string prefix = "#include \"rpcsal.h\"\n#define STDMETHODCALLTYPE __stdcall\ntypedef long HRESULT;\n" +
+                "typedef const wchar_t* LPCWSTR;\ntypedef long CIMTYPE;\nstruct VARIANT { int tag; };\n" +
+                "struct __declspec(uuid(\"dc12a681-737f-11cf-884d-00aa004b2e24\")) IWbemClassObject {\n";
+            var remaps = new Dictionary<string, string> { ["IWbemClassObject::Get::pType"] = "[Out][Optional]",
+                ["IWbemClassObject::Get::plFlavor"] = "[Out][Optional]" };
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(prefix + declarations[0].Value + "\n};", target, sal: true,
+                extraSettings: "--include-directory\n" + Path.Combine(root,
+                    "generation", "WinSDK", "RecompiledIdlHeaders", "shared"));
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            byte[] expected = File.ReadAllBytes(fixture.Emit(remaps));
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(
+                new Dictionary<string, string> { [remaps.Keys.First()] = "[Out][Optional]" })));
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(
+                new Dictionary<string, string> { [remaps.Keys.Last()] = "[Out][Optional]" })));
+            string output = fixture.Emit();
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
+            using var pe = new PEReader(File.OpenRead(output));
+            var reader = pe.GetMetadataReader();
+            var method = NativeTypedefHeaderTests.Type(reader, "IWbemClassObject")
+                .GetMethods().Select(reader.GetMethodDefinition).Single();
+            var parameters = method.GetParameters().Select(reader.GetParameter)
+                .Where(p => p.SequenceNumber != 0).ToArray();
+            Assert.AreEqual(5, parameters.Length);
+            foreach (int i in new[] { 3, 4 })
+            {
+                Assert.AreEqual(i == 3 ? "pType" : "plFlavor", reader.GetString(parameters[i].Name));
+                Assert.AreEqual(ParameterAttributes.In | ParameterAttributes.Out | ParameterAttributes.Optional, parameters[i].Attributes);
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void DebugPropertyEnumeration_HeaderOnlyPreservesOutputCapacity(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string original = System.Text.Encoding.Latin1.GetString(PropertyComOutputHeaderTests.ReadOriginalBytes(
+                "RecompiledIdlHeaders/um/DbgProp.h", "d94837084ad28609c84605195f7109fe7c4b0618"));
+            string current = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "DbgProp.h"));
+            string Declaration(string source)
+            {
+                var matches = Regex.Matches(source, @"virtual /\* \[local\] \*/ HRESULT STDMETHODCALLTYPE Next\([^;]+?=\s*0;")
+                    .Cast<Match>().Where(m => Regex.IsMatch(m.Value, @"\bDebugPropertyInfo\s*\*\s*pi\b")).ToArray();
+                Assert.AreEqual(1, matches.Length);
+                return matches[0].Value;
+            }
+            const string prefix = "#define STDMETHODCALLTYPE __stdcall\ntypedef long HRESULT;\ntypedef unsigned long ULONG;\n" +
+                "struct DebugPropertyInfo { int tag; };\n" +
+                "struct __declspec(uuid(\"51973c51-cb0c-11d0-b5c9-00a0244a0e7a\")) IEnumDebugPropertyInfo {\n";
+            var remaps = new Dictionary<string, string>
+                { ["IEnumDebugPropertyInfo::Next::pi"] = "[NativeArrayInfo(CountParamIndex = 0)]" };
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(prefix + Declaration(original) + "\n};", target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            byte[] expected = File.ReadAllBytes(fixture.Emit(remaps));
+            CollectionAssert.AreNotEqual(expected, File.ReadAllBytes(fixture.Emit()),
+                "The old native declaration must not already supply this capacity.");
+            result = fixture.Scrape(prefix + Declaration(current) + "\n};", target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            string output = fixture.Emit();
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(remaps)));
+            using var pe = new PEReader(File.OpenRead(output));
+            var reader = pe.GetMetadataReader();
+            var method = NativeTypedefHeaderTests.Type(reader, "IEnumDebugPropertyInfo")
+                .GetMethods().Select(reader.GetMethodDefinition).Single();
+            var parameters = method.GetParameters().Select(reader.GetParameter)
+                .Where(p => p.SequenceNumber != 0).ToArray();
+            CollectionAssert.AreEqual(new[] { "celt", "pi", "pcEltsfetched" },
+                parameters.Select(p => reader.GetString(p.Name)).ToArray());
+            CollectionAssert.AreEqual(new[] { ParameterAttributes.In, ParameterAttributes.Out, ParameterAttributes.Out },
+                parameters.Select(p => p.Attributes).ToArray());
+            var count = reader.GetBlobReader(parameters[1].GetCustomAttributes().Select(reader.GetCustomAttribute)
+                .Single(a => AttributeName(reader, a) == "NativeArrayInfoAttribute").Value);
+            Assert.AreEqual((ushort)1, count.ReadUInt16());
+            Assert.AreEqual((ushort)1, count.ReadUInt16());
+            Assert.AreEqual((byte)0x53, count.ReadByte());
+            Assert.AreEqual((byte)0x06, count.ReadByte());
+            Assert.AreEqual("CountParamIndex", count.ReadSerializedString());
+            Assert.AreEqual((short)0, count.ReadInt16());
+            Assert.AreEqual(0, count.RemainingBytes);
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
         public void NativeSal_PreservesDirectionOptionalReservedComPointerAndByteCapacity(string target)
         {
             using var fixture = new LastErrorHeaderTests.Fixture();

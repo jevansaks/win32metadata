@@ -63,7 +63,8 @@ index 5ca5e7a7..18016614 100644
 +_Win32_SupportedOS_Windows2000_
  WINOLECTLAPI OleLoadPictureEx(LPSTREAM lpstream, LONG lSize, BOOL fRunmode,
      REFIID riid, DWORD xSizeDesired, DWORD ySizeDesired, DWORD dwFlags,
-     LPVOID FAR* lplpvObj);
+-    LPVOID FAR* lplpvObj);
++    _Out_ LPVOID FAR* lplpvObj);
  
 +_Win32_SupportedOS_Windows2000_
  WINOLECTLAPI OleLoadPicturePath(  _In_ LPOLESTR  szURLorPath,

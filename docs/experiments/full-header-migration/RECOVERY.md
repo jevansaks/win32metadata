@@ -1,5 +1,124 @@
 # Working-first recovery and sidecar reduction
 
+## Direct native SAL and debug enumeration after qualified d948
+
+The next locally qualified subset retires **six complete member-remap rows**:
+four source-authored transfers and two separately counted native redundancies.
+Its ordinary/actual-image gate is still pending; actual-qualified `d9483708`
+remains the control.
+
+`LoadIconMetric::hinst` and `LoadIconWithScaleDown::hinst` gain honest stock
+`_In_opt_` in the directly consumed `CommCtrl.h`. Both APIs expressly allow
+NULL for system icons or icon files. `OleLoadPictureEx::lplpvObj` gains `_Out_`
+in directly consumed `OleCtl.h`: the caller supplies receiving storage; a
+returned NULL interface value does not make that storage address optional.
+No new ComOutPtr fact is inferred. Existing post-MIDL patches reproduce both
+complete headers from the genuine selected SDK.
+
+`IEnumDebugPropertyInfo::Next::pi` gains
+`_Out_writes_to_(celt,*pcEltsfetched)` in authoritative queued `DbgProp.idl`.
+Native local/call-as declarations, direction, storage and parameter order stay
+intact. The selected pre-MIDL patch replays completely. The owned fresh MIDL
+baseline equals the retained d948 header byte-for-byte; the candidate differs
+only at three SAL sites: C++ method, C-vtable slot and local proxy.
+Both complete reverse candidates (`activdbg`, `activdbg100`) equal their own
+fresh controls. Their unrelated baseline drift remains unincorporated:
+204 changed lines in activdbg (202 RPC This and two optional callback sites),
+and 46 in activdbg100 (44 RPC This and two old retval spellings).
+Neither reverse header is replaced. All production proofs use this exact
+published overlay, not freshly regenerated reverse controls.
+
+`IWbemClassObject::Get::{pType,plFlavor}` already have genuine
+`__RPC__inout_opt`, supplying their existing Optional/In/Out flags. Retiring
+these two rows is native redundancy cleanup, not new source-authoring credit.
+Three-target regressions use genuine declarations and RPC SAL dependencies.
+They compare complete metadata bytes with both/either/neither Wbem row, and
+legacy-only/header-only/matching rows for the four authored transfers.
+Missing-native controls distinguish transfers from existing redundancy.
+The debug capacity remains index 0, not a new initialized-extent field.
+All **69 related parameter/experiment/owning-patch cases** pass after
+retirement, including the twelve new three-target cases.
+
+Native MSVC C/C++ x86/x64/ARM64 checks pass 18 compilations with every COFF
+byte except the timestamp identical. Typed signatures cover both icon
+functions, the complete eight-argument picture loader, debug Next/vtable slot
+3 and Wbem Get/slot 4. This uses the existing production `inc/sal.h`.
+A separate unchanged-control compile with stock SDK SAL fails on the two
+pre-existing `_Out_retval_` sites in retained activdbg100; that failure is
+preserved, not reported as a successful stock-SAL profile or fixed by a shim.
+The production SAL definition already existed and is unchanged.
+
+Fresh Controls, ComOle, Debug, Debug.ActiveScript and Wmi scans cover all four
+configured modes. Eighteen complete source pairs represent nine distinct
+producers. Only selected SAL changes at 16 distinct bindings: six icon
+functions, one picture loader and nine debug wrapper/delegate/local-proxy
+sites. Every other source byte, repeated-source hash, and complete build and
+producer warning sequence is conserved. Wmi and ActiveScript are byte-exact.
+The empty-import debug local proxies remain nonpublished output, not three
+extra facts. Source-conservation receipt SHA256:
+`FA971928187B1C61A874140422B64937CDB71F1550D57551189B37BA9DC7CC15`.
+
+Pending actual qualification, scoped candidate ledgers are **1,524 native
+transfers**, **80 native redundancies**, four manual-input redundancies and
+1,538 ineffective-input retirements. Retained emitter input is
+**1,250 = 13 additions + zero Flags + 1,226 member remaps + 11 imports**;
+ComOutPtr occurrences remain 22. Physical SAL or inherited sites do not add
+logical retirement credit. The scoped ledger/native-byte receipt SHA256 is
+`6F9F1812CCCCDDAB70F2C12AE81DD335B22554418FCF4D6998E218BA3349C92E`.
+Its lossless byte inverse preserves the genuine non-UTF8 DbgProp IDL comments;
+Git's LF/worktree CRLF policy is kept distinct from annotation changes.
+
+### Audio replay hold and corrected residual SAL census
+
+The two `IAudioProcessingObjectConfiguration::LockForProcess` array counts
+were genuinely attempted using existing `_In_reads_` in their IDL owner.
+The candidate changes only four intended generated sites, and the complete
+extension candidate equals its own fresh baseline. However, the unchanged
+owned Audio baseline already drifts from retained output: 33 changed lines
+(29 RPC This and four pOppositeFormat optionality sites). The extension has
+32 removed/34 added lines (30 RPC This and two scalar annotation/comment
+splits). Both authored IDL edits, their experimental patch and selection were
+removed; both complete sidecars and all original Audio bytes are retained.
+The captured inputs, outputs and unmasked drift remain under session
+`owner-continuation/stock-sal-eight-d948`. This is a preparation/replay
+boundary, not evidence that the existing count vocabulary or reader fails.
+Reconcile that genuine baseline separately before retrying; do not graft
+selected annotations onto a generated header or accept the unrelated drift.
+
+The immutable 103-row/102-selector SAL census and its separate five-contract
+correction supplement remain preserved. Picture and TranslateColor require
+review-only Optional additions rather than false nonnull SAL for parity.
+Font nullability is contradictory in the official documentation. The two
+caller-initialized-size records do not justify whole-struct `_Inout_`.
+After this locally qualified subset, the scoped census residue is 97 rows/
+96 selectors: six unattempted ordinary hypotheses, five replay-boundary
+rows (including these two Audio rows), 36 predicted flag-correction rows/
+35 selectors, 21 policy holds and 29 missing-proof rows including 17 fields.
+These are classifications, not a guaranteed movable count or exhaustion
+claim. WTS/ActiveObject/MSI/OLEDB, const/layout and compatibility holds remain.
+
+### Actual d948 qualification closed
+
+Ordinary run `47433382997`, attempt 1, exact d948, succeeded in all ten jobs.
+All eight authenticated TRX cohorts preserve original class/method/display
+identity multisets and execution multiplicities, with counts
+**175/1131/17/63/1131/17/63/54**. Precisely six new emitter identities occur
+in each emitter cohort; actual `NoSuggestedRemappings` passes.
+TRX aggregate SHA256:
+`6780BAEEE7B4CB5976485179BD44A36B58A8DA76724C3351E1CFDF7B6708C1AB`.
+
+Independent actual final/build images equal
+`07AF43BDE1723D04B27037E7671FA9C5618AA66E4E2753D640E6E5E40390DA5A`.
+The complete 36,311,697-byte API and entire OLD cumulative comparison remain
+byte-exact to qualified 810932, including all 4,301 records/4,261 unique
+records, multiplicities and classifications. The full incremental API patch
+is empty. Fresh raw comparison finds exactly 23 identity bytes (timestamp
+4/build 1/revision 2/MVID 16); every other byte and stream/table layout is
+unchanged. This closes the earlier section's pending gate: d948 is qualified
+at **1,520 native transfers/78 native redundancies/1,232 member remaps**,
+not three new facts for its one-transfer/two-redundancy batch. Prior distinct
+WHV TypeRef/layout findings are not relabeled by this pair-specific proof.
+
 ## Optional candidate-page output and existing HTTP reserved metadata after 810932
 
 This locally qualified three-row candidate separates **one native-input-row

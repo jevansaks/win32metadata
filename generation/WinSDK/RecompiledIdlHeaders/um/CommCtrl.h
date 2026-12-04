@@ -8008,9 +8008,9 @@ enum _LI_METRIC
 };
 
 _Win32_SupportedOS_WindowsVista_
-WINCOMMCTRLAPI HRESULT WINAPI LoadIconMetric(HINSTANCE hinst, PCWSTR pszName, _Win32_AssociatedEnum_(_LI_METRIC) int lims, _Out_ HICON *phico);
+WINCOMMCTRLAPI HRESULT WINAPI LoadIconMetric(_In_opt_ HINSTANCE hinst, PCWSTR pszName, _Win32_AssociatedEnum_(_LI_METRIC) int lims, _Out_ HICON *phico);
 _Win32_SupportedOS_WindowsVista_
-WINCOMMCTRLAPI HRESULT WINAPI LoadIconWithScaleDown(HINSTANCE hinst, PCWSTR pszName, int cx, int cy, _Out_ HICON *phico);
+WINCOMMCTRLAPI HRESULT WINAPI LoadIconWithScaleDown(_In_opt_ HINSTANCE hinst, PCWSTR pszName, int cx, int cy, _Out_ HICON *phico);
 
 #endif // NTDDI_VISTA
 
