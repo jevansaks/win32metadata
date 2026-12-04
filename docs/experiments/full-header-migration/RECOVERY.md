@@ -904,6 +904,27 @@ date transfers. The other 529 availability rows and other categories retain
 unfinished authoring. This cohort is locally source/consumer-qualified;
 ordinary emitted-image and cumulative API qualification remain pending.
 
+## Source-coupled synchronization conservation guards
+
+Ordinary `15a` run `47281663351` reports two failures among 1,100 emitter
+tooling cases. Both are unchanged synchronization whole-header guards whose
+frozen parent predates the new availability prefixes: 53 forwards in
+`winsync.h` and eight in `syncregistration.h`. The four-fact local cohort above
+adds the remaining `IRangeException` forward, bringing those exact owner sets
+to 54 and eight. This is a source-coupled fixture regression, not evidence of
+changed synchronization method contracts.
+
+The guards now independently derive the complete allowed forward identities
+from **frozen original native MIDL definitions intersected with frozen
+`supportedOS.rsp` Windows 7 rows**. They require the exact guarded helper
+prefix, no extra or missing forwards, and the same versions. After validating
+only that new prefix, they still compare every remaining native byte with
+the original header plus exactly the existing 35 `_COM_Outptr_` additions.
+All sidecar, direction, parameter storage and final metadata assertions remain
+unchanged. The existing five-case synchronization fixture passes, including
+all three final-metadata target architectures. No reader, CI timeout,
+ordinary comparison mask or full SDK generation is added.
+
 ## Actual emitted 3f45 checkpoint
 
 Run `47256611340` emitted WinMD artifact `15810782090`, SHA256

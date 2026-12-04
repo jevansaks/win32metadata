@@ -109,9 +109,15 @@ namespace ClangSharpSourceToWinmdTests
                         found.Add(selector);
                 }
                 if (path != "um/winsync.h")
+                {
+                    string actual = Encoding.Latin1.GetString(File.ReadAllBytes(Path.Combine(
+                        LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK", "RecompiledIdlHeaders",
+                        path.Replace('/', Path.DirectorySeparatorChar))));
+                    if (path == "um/syncregistration.h")
+                        actual = AssertAndRemoveAvailabilityPrefix(actual, path);
                     CollectionAssert.AreEqual(ReadOriginalBytes("RecompiledIdlHeaders/" + path),
-                        File.ReadAllBytes(Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK",
-                            "RecompiledIdlHeaders", path.Replace('/', Path.DirectorySeparatorChar))), path);
+                        Encoding.Latin1.GetBytes(actual), path);
+                }
             }
             CollectionAssert.AreEquivalent(Selectors, found.ToArray(), "Complete physically owning traversal, not interface-name prefixes.");
 
@@ -126,11 +132,35 @@ namespace ClangSharpSourceToWinmdTests
             byte[] original = ReadOriginalBytes("RecompiledIdlHeaders/um/winsync.h");
             string before = Encoding.Latin1.GetString(original);
             string expected = PatchHeader(before);
-            CollectionAssert.AreEqual(Encoding.Latin1.GetBytes(expected), File.ReadAllBytes(Path.Combine(
+            string actual = Encoding.Latin1.GetString(File.ReadAllBytes(Path.Combine(
                 LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK", "RecompiledIdlHeaders", "um", "winsync.h")));
+            CollectionAssert.AreEqual(Encoding.Latin1.GetBytes(expected),
+                Encoding.Latin1.GetBytes(AssertAndRemoveAvailabilityPrefix(actual, "um/winsync.h")));
             Assert.AreEqual(35, Regex.Matches(expected, "_COM_Outptr_").Count - Regex.Matches(before, "_COM_Outptr_").Count);
             Assert.AreEqual(before, expected.Replace("/* [iid_is][out] */ _COM_Outptr_ void **",
                 "/* [iid_is][out] */ void **", StringComparison.Ordinal));
+        }
+
+        private static string AssertAndRemoveAvailabilityPrefix(string text, string header)
+        {
+            string original = ReadOriginal("RecompiledIdlHeaders/" + header);
+            var legacyRows = ReadOriginal("supportedOS.rsp").Replace("\r\n", "\n").Split('\n')
+                .ToHashSet(StringComparer.Ordinal);
+            string[] expected = Regex.Matches(original, @"MIDL_INTERFACE\(""[^""]+""\)\s+(?<name>\w+)\s*:")
+                .Select(match => match.Groups["name"].Value)
+                .Where(name => legacyRows.Contains(name + "=SupportedOSPlatform(\"windows6.1\")")).ToArray();
+            Assert.AreEqual(header == "um/winsync.h" ? 54 : 8, expected.Length, header);
+
+            // Admit only frozen native owners with the same frozen legacy version, not arbitrary annotation lines.
+            Match prefix = Regex.Match(text,
+                @"\A#include <win32metadata_annotations\.h>\r?\n" +
+                @"#if defined\(WIN32METADATA\) && defined\(__cplusplus\) && !defined\(CINTERFACE\)\r?\n" +
+                @"(?<forwards>(?:struct _Win32_SupportedOS_Windows7_ \w+;\r?\n)+)#endif\r?\n\r?\n");
+            Assert.IsTrue(prefix.Success, header);
+            string[] actual = Regex.Matches(prefix.Groups["forwards"].Value,
+                @"struct _Win32_SupportedOS_Windows7_ (\w+);").Select(match => match.Groups[1].Value).ToArray();
+            CollectionAssert.AreEquivalent(expected, actual, header);
+            return text.Substring(prefix.Length);
         }
 
         internal static string PatchHeader(string text)
