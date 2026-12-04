@@ -142,6 +142,11 @@ typedef const  smiVALUE       FAR *smiLPCVALUE;
 #define SNMP_PDU_INFORM       (ASN_CONTEXT | ASN_CONSTRUCTOR | 0x6)
 #define SNMP_PDU_TRAP         (ASN_CONTEXT | ASN_CONSTRUCTOR | 0x7)
 
+#ifndef _WIN32METADATA_WINSNMP_PDU_TYPE_GROUP_
+#define _WIN32METADATA_WINSNMP_PDU_TYPE_GROUP_
+_Win32_Enum_(SNMP_PDU_TYPE, unsigned int, SNMP_PDU_GET, SNMP_PDU_GETNEXT, SNMP_PDU_RESPONSE, SNMP_PDU_SET, SNMP_PDU_GETBULK, SNMP_PDU_TRAP);
+#endif
+
 /*Constants for SnmpListenEx*/
 #define SNMPLISTEN_USEENTITY_ADDR    0 /*Use entity address*/
 #define SNMPLISTEN_ALL_ADDR          1 /*Use any address based on address family and port no*/
@@ -179,6 +184,11 @@ typedef const  smiVALUE       FAR *smiLPCVALUE;
 #define SNMP_ERROR_AUTHORIZATIONERROR   16
 #define SNMP_ERROR_NOTWRITABLE          17
 #define SNMP_ERROR_INCONSISTENTNAME     18
+
+#ifndef _WIN32METADATA_WINSNMP_ERROR_GROUP_
+#define _WIN32METADATA_WINSNMP_ERROR_GROUP_
+_Win32_Enum_(SNMP_ERROR, unsigned int, SNMP_ERROR_NOERROR, SNMP_ERROR_TOOBIG, SNMP_ERROR_NOSUCHNAME, SNMP_ERROR_BADVALUE, SNMP_ERROR_READONLY, SNMP_ERROR_GENERR, SNMP_ERROR_NOACCESS, SNMP_ERROR_WRONGTYPE, SNMP_ERROR_WRONGLENGTH, SNMP_ERROR_WRONGENCODING, SNMP_ERROR_WRONGVALUE, SNMP_ERROR_NOCREATION, SNMP_ERROR_INCONSISTENTVALUE, SNMP_ERROR_RESOURCEUNAVAILABLE, SNMP_ERROR_COMMITFAILED, SNMP_ERROR_UNDOFAILED, SNMP_ERROR_AUTHORIZATIONERROR, SNMP_ERROR_NOTWRITABLE, SNMP_ERROR_INCONSISTENTNAME);
+#endif
 
 /* WinSNMP API Values */
 /* Values used to indicate entity/context translation modes */
@@ -449,7 +459,7 @@ _Win32_SupportedOS_Windows2000_
 /* PDU Functions */
 HSNMP_PDU      SNMPAPI_CALL   SnmpCreatePdu
                               (IN HSNMP_SESSION session,
-                              IN smiINT PDU_type,
+                              _Win32_AssociatedEnum_(SNMP_PDU_TYPE) IN smiINT PDU_type,
                               IN smiINT32 request_id,
                               IN smiINT error_status,
                               IN smiINT error_index,
@@ -460,7 +470,7 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpGetPduData
                               (IN HSNMP_PDU PDU,
                               OUT smiLPINT PDU_type,
                               OUT smiLPINT32 request_id,
-                              OUT smiLPINT error_status,
+                              _Win32_AssociatedEnum_(SNMP_ERROR) OUT smiLPINT error_status,
                               OUT smiLPINT error_index,
                               OUT LPHSNMP_VBL varbindlist);
 _Win32_SupportedOS_Windows2000_

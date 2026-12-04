@@ -266,35 +266,6 @@
     ]
   },
   {
-    "name": "SNMP_PDU_TYPE",
-    "members": [
-      {
-        "name": "SNMP_PDU_GET"
-      },
-      {
-        "name": "SNMP_PDU_GETNEXT"
-      },
-      {
-        "name": "SNMP_PDU_RESPONSE"
-      },
-      {
-        "name": "SNMP_PDU_SET"
-      },
-      {
-        "name": "SNMP_PDU_GETBULK"
-      },
-      {
-        "name": "SNMP_PDU_TRAP"
-      }
-    ],
-    "uses": [
-      {
-        "method": "SnmpCreatePdu",
-        "parameter": "PDU_type"
-      }
-    ]
-  },
-  {
     "name": "BCRYPT_OPERATION",
     "flags": true,
     "members": [
@@ -5541,74 +5512,6 @@
       {
         "method": "SetProcessAffinityUpdateMode",
         "parameter": "dwFlags"
-      }
-    ]
-  },
-  {
-    "name": "SNMP_ERROR",
-    "members": [
-      {
-        "name": "SNMP_ERROR_NOERROR"
-      },
-      {
-        "name": "SNMP_ERROR_TOOBIG"
-      },
-      {
-        "name": "SNMP_ERROR_NOSUCHNAME"
-      },
-      {
-        "name": "SNMP_ERROR_BADVALUE"
-      },
-      {
-        "name": "SNMP_ERROR_READONLY"
-      },
-      {
-        "name": "SNMP_ERROR_GENERR"
-      },
-      {
-        "name": "SNMP_ERROR_NOACCESS"
-      },
-      {
-        "name": "SNMP_ERROR_WRONGTYPE"
-      },
-      {
-        "name": "SNMP_ERROR_WRONGLENGTH"
-      },
-      {
-        "name": "SNMP_ERROR_WRONGENCODING"
-      },
-      {
-        "name": "SNMP_ERROR_WRONGVALUE"
-      },
-      {
-        "name": "SNMP_ERROR_NOCREATION"
-      },
-      {
-        "name": "SNMP_ERROR_INCONSISTENTVALUE"
-      },
-      {
-        "name": "SNMP_ERROR_RESOURCEUNAVAILABLE"
-      },
-      {
-        "name": "SNMP_ERROR_COMMITFAILED"
-      },
-      {
-        "name": "SNMP_ERROR_UNDOFAILED"
-      },
-      {
-        "name": "SNMP_ERROR_AUTHORIZATIONERROR"
-      },
-      {
-        "name": "SNMP_ERROR_NOTWRITABLE"
-      },
-      {
-        "name": "SNMP_ERROR_INCONSISTENTNAME"
-      }
-    ],
-    "uses": [
-      {
-        "method": "SnmpGetPduData",
-        "parameter": "error_status"
       }
     ]
   },

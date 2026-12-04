@@ -231,6 +231,32 @@ That is an original-source provenance hold, not permission to patch the
 generated header. Anonymous/generated-tag forms need separate source and
 transport decisions; no fictional stable enum tags are introduced.
 
+## Remaining WinSNMP groups
+
+The last two WinSNMP JSON groups, `SNMP_PDU_TYPE` and `SNMP_ERROR`, now
+live beside their actual macros in the directly shipped `WinSnmp.h`.
+Their 25 existing member assignments, order, values and UInt32 enum
+representation are unchanged. The PDU group intentionally retains the
+existing six-member subset; the other native PDU constants are neither
+added to the group nor removed from the header.
+
+The exact two legacy uses move to `_Win32_AssociatedEnum_` on
+`SnmpCreatePdu::PDU_type` and `SnmpGetPduData::error_status`. These are
+native signed `smiINT` and `smiLPINT`, respectively. The reader preserves
+that Int32 storage and pointer depth instead of replacing them with
+UInt32 enum storage. These are two explicit native-storage corrections,
+not parity or a new transport capability. Existing `IN`/`OUT` tokens,
+other uses and every other native declaration byte remain unchanged.
+
+The complete pinned SDK patch replays, the raw git-blob byte audit passes,
+and all three actual architecture consumers preserve the group members
+and carry exactly the intended associations and signed native storage.
+Final ordinary-image comparison remains pending. The continuation now has
+599 native transfers, 74 already-native redundancies and 1,534 ineffective
+macro/helper retirements. The remaining JSON has 288 enum records, 1,904
+member assignments and 769 uses; this is an inventory, not a claim that
+all remaining rows are unsupported or the smallest reasonable residue.
+
 ## Native virtual-disk flag enums
 
 Nineteen `--enumMakeFlags` rows now live on their actual `virtdisk.h` enum
@@ -381,7 +407,7 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 | Input | Current retained inventory | Classification and concrete boundary |
 | --- | --- | --- |
 | `autoTypes.json` | 436 records; 424 `NativeTypedef`, 147 `CloseApi`, 223 invalid-value lists, 10 `AlsoUsableFor` properties | Mixed explicit nominal-projection/namespace choices and contextual lifetime semantics. Native storage/alias discovery already exists in `NativeTypedefs`; copying type-wide cleanup to borrowed and owned producers would be wrong. HMODULE from LoadLibrary and GetModuleHandle cannot share an inferred ownership claim. AlsoUsableFor requires compiler-resolved canonical-compatible aliases; matching width alone does not qualify every strict handle conversion. |
-| `enums.json` | 290 records: 266 named groups, 24 existing-enum use extensions; 1,929 explicit member records, 771 use records, 71 auto-population rules | Substantial ordinary owner authoring remains with existing enum/association vocabulary. Native member provenance, complete names, owner/include closure and legacy type-substitution versus native storage must be checked per group. These are not 290 unsupported annotations. Explicit legacy aliases such as THREAD_CREATE_RUN_IMMEDIATELY must not be invented as SDK constants. |
+| `enums.json` | 288 records: 264 named groups, 24 existing-enum use extensions; 1,904 explicit member records, 769 use records, 71 auto-population rules | Substantial ordinary owner authoring remains with existing enum/association vocabulary. Native member provenance, complete names, owner/include closure and legacy type-substitution versus native storage must be checked per group. These are not 288 unsupported annotations. Explicit legacy aliases such as THREAD_CREATE_RUN_IMMEDIATELY must not be invented as SDK constants. |
 | `functionPointerFixups.json` | Four alias pairs; two request pointer-level reduction | Current task generates four remaps/exclusions plus the two reductions. PTHREAD_START_ROUTINE/LPTHREAD_START_ROUTINE and the other exact pairs require whole alias/partition/public-name proof before retirement; generic callback SAL recovery alone is not that proof. No new callback annotation is needed. |
 | `emitter.settings.rsp` | 1,305 rows: 11 type imports, 12 enum additions, 24 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
 | `scraper.settings.rsp` | 542 remaps, 52 type overrides, 114 exclusions, nine auto-remap exclusions, plus two configuration options | Mixed native relationships and explicit compatibility policy. Native tag discovery is per translation unit; a partial-partition match is insufficient to delete global cross-partition routing. ABI namespace flattening, DWORD_PTR/UIntPtr projection and explicit exclusions are different from a missing native typedef. Its last explicit module override moved to the real avrfsdk owner above. |

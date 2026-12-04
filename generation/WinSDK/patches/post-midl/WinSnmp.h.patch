@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h b/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h
-index 010b18f7..549a2dbf 100644
+index 010b18f7..4280eed1 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/WinSnmp.h
 @@ -1,3 +1,4 @@
@@ -8,7 +8,30 @@ index 010b18f7..549a2dbf 100644
  /* WinSNMP.h */
  /* Copyright (C) 1993-1999 Microsoft Corporation */
  /* v1.0 - Sep 13, 1993 */
-@@ -185,6 +186,11 @@ typedef const  smiVALUE       FAR *smiLPCVALUE;
+@@ -141,6 +142,11 @@ typedef const  smiVALUE       FAR *smiLPCVALUE;
+ #define SNMP_PDU_INFORM       (ASN_CONTEXT | ASN_CONSTRUCTOR | 0x6)
+ #define SNMP_PDU_TRAP         (ASN_CONTEXT | ASN_CONSTRUCTOR | 0x7)
+ 
++#ifndef _WIN32METADATA_WINSNMP_PDU_TYPE_GROUP_
++#define _WIN32METADATA_WINSNMP_PDU_TYPE_GROUP_
++_Win32_Enum_(SNMP_PDU_TYPE, unsigned int, SNMP_PDU_GET, SNMP_PDU_GETNEXT, SNMP_PDU_RESPONSE, SNMP_PDU_SET, SNMP_PDU_GETBULK, SNMP_PDU_TRAP);
++#endif
++
+ /*Constants for SnmpListenEx*/
+ #define SNMPLISTEN_USEENTITY_ADDR    0 /*Use entity address*/
+ #define SNMPLISTEN_ALL_ADDR          1 /*Use any address based on address family and port no*/
+@@ -179,12 +185,22 @@ typedef const  smiVALUE       FAR *smiLPCVALUE;
+ #define SNMP_ERROR_NOTWRITABLE          17
+ #define SNMP_ERROR_INCONSISTENTNAME     18
+ 
++#ifndef _WIN32METADATA_WINSNMP_ERROR_GROUP_
++#define _WIN32METADATA_WINSNMP_ERROR_GROUP_
++_Win32_Enum_(SNMP_ERROR, unsigned int, SNMP_ERROR_NOERROR, SNMP_ERROR_TOOBIG, SNMP_ERROR_NOSUCHNAME, SNMP_ERROR_BADVALUE, SNMP_ERROR_READONLY, SNMP_ERROR_GENERR, SNMP_ERROR_NOACCESS, SNMP_ERROR_WRONGTYPE, SNMP_ERROR_WRONGLENGTH, SNMP_ERROR_WRONGENCODING, SNMP_ERROR_WRONGVALUE, SNMP_ERROR_NOCREATION, SNMP_ERROR_INCONSISTENTVALUE, SNMP_ERROR_RESOURCEUNAVAILABLE, SNMP_ERROR_COMMITFAILED, SNMP_ERROR_UNDOFAILED, SNMP_ERROR_AUTHORIZATIONERROR, SNMP_ERROR_NOTWRITABLE, SNMP_ERROR_INCONSISTENTNAME);
++#endif
++
+ /* WinSNMP API Values */
+ /* Values used to indicate entity/context translation modes */
+ #define SNMPAPI_TRANSLATED         0
  #define SNMPAPI_UNTRANSLATED_V1    1
  #define SNMPAPI_UNTRANSLATED_V2    2
  
@@ -20,7 +43,7 @@ index 010b18f7..549a2dbf 100644
  /* Values used to indicate "SNMP level" supported by the implementation */
  #define SNMPAPI_NO_SUPPORT         0
  #define SNMPAPI_V1_SUPPORT         1
-@@ -195,6 +201,11 @@ typedef const  smiVALUE       FAR *smiLPCVALUE;
+@@ -195,6 +211,11 @@ typedef const  smiVALUE       FAR *smiLPCVALUE;
  #define SNMPAPI_OFF                0    /* Refuse support */
  #define SNMPAPI_ON                 1    /* Request support */
  
@@ -32,7 +55,7 @@ index 010b18f7..549a2dbf 100644
  /* WinSNMP API Function Return Codes */
  typedef smiUINT32    SNMPAPI_STATUS;    /* Used for function ret values */
  #define SNMPAPI_FAILURE            0    /* Generic error code */
-@@ -265,59 +276,73 @@ typedef SNMPAPI_STATUS (CALLBACK *SNMPAPI_CALLBACK)
+@@ -265,59 +286,73 @@ typedef SNMPAPI_STATUS (CALLBACK *SNMPAPI_CALLBACK)
                           IN WPARAM wParam,
                           IN LPARAM lParam,
                           IN LPVOID lpClientData);
@@ -112,7 +135,7 @@ index 010b18f7..549a2dbf 100644
  
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpSendMsg
                                (IN HSNMP_SESSION session,
-@@ -325,6 +350,7 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpSendMsg
+@@ -325,6 +360,7 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpSendMsg
                                IN HSNMP_ENTITY dstEntity,
                                IN HSNMP_CONTEXT context,
                                IN HSNMP_PDU PDU);
@@ -120,7 +143,7 @@ index 010b18f7..549a2dbf 100644
  
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpRecvMsg
                                (IN HSNMP_SESSION session,
-@@ -332,6 +358,7 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpRecvMsg
+@@ -332,6 +368,7 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpRecvMsg
                                OUT LPHSNMP_ENTITY dstEntity,
                                OUT LPHSNMP_CONTEXT  context,
                                OUT LPHSNMP_PDU PDU);
@@ -128,7 +151,7 @@ index 010b18f7..549a2dbf 100644
  
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpRegister
                                (IN HSNMP_SESSION session,
-@@ -339,7 +366,8 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpRegister
+@@ -339,7 +376,8 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpRegister
                                IN HSNMP_ENTITY dstEntity,
                                IN HSNMP_CONTEXT context,
                                IN smiLPCOID notification,
@@ -138,7 +161,7 @@ index 010b18f7..549a2dbf 100644
  
  /* Following Communications Functions added in v2.0 */
  HSNMP_SESSION  SNMPAPI_CALL   SnmpCreateSession
-@@ -347,64 +375,76 @@ HSNMP_SESSION  SNMPAPI_CALL   SnmpCreateSession
+@@ -347,81 +385,95 @@ HSNMP_SESSION  SNMPAPI_CALL   SnmpCreateSession
                                IN UINT wMsg,
                                IN SNMPAPI_CALLBACK fCallBack,
                                IN LPVOID lpClientData);
@@ -218,7 +241,10 @@ index 010b18f7..549a2dbf 100644
  
  /* PDU Functions */
  HSNMP_PDU      SNMPAPI_CALL   SnmpCreatePdu
-@@ -414,6 +454,7 @@ HSNMP_PDU      SNMPAPI_CALL   SnmpCreatePdu
+                               (IN HSNMP_SESSION session,
+-                              IN smiINT PDU_type,
++                              _Win32_AssociatedEnum_(SNMP_PDU_TYPE) IN smiINT PDU_type,
+                               IN smiINT32 request_id,
                                IN smiINT error_status,
                                IN smiINT error_index,
                                IN HSNMP_VBL varbindlist);
@@ -226,15 +252,17 @@ index 010b18f7..549a2dbf 100644
  
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpGetPduData
                                (IN HSNMP_PDU PDU,
-@@ -422,6 +463,7 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpGetPduData
-                               OUT smiLPINT error_status,
+                               OUT smiLPINT PDU_type,
+                               OUT smiLPINT32 request_id,
+-                              OUT smiLPINT error_status,
++                              _Win32_AssociatedEnum_(SNMP_ERROR) OUT smiLPINT error_status,
                                OUT smiLPINT error_index,
                                OUT LPHSNMP_VBL varbindlist);
 +_Win32_SupportedOS_Windows2000_
  
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpSetPduData
                                (IN HSNMP_PDU PDU,
-@@ -430,68 +472,83 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpSetPduData
+@@ -430,68 +482,83 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpSetPduData
                                IN const smiINT FAR *non_repeaters,
                                IN const smiINT FAR *max_repetitions,
                                IN const HSNMP_VBL FAR *varbindlist);
@@ -318,7 +346,7 @@ index 010b18f7..549a2dbf 100644
  
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpEncodeMsg
                                (IN HSNMP_SESSION session,
-@@ -500,6 +557,7 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpEncodeMsg
+@@ -500,6 +567,7 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpEncodeMsg
                                IN HSNMP_CONTEXT context,
                                IN HSNMP_PDU pdu,
                                OUT smiLPOCTETS msgBufDesc);
@@ -326,7 +354,7 @@ index 010b18f7..549a2dbf 100644
  
  SNMPAPI_STATUS SNMPAPI_CALL   SnmpDecodeMsg
                                (IN HSNMP_SESSION session,
-@@ -508,6 +566,7 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpDecodeMsg
+@@ -508,6 +576,7 @@ SNMPAPI_STATUS SNMPAPI_CALL   SnmpDecodeMsg
                                OUT LPHSNMP_CONTEXT context,
                                OUT LPHSNMP_PDU pdu,
                                IN smiLPCOCTETS msgBufDesc);
