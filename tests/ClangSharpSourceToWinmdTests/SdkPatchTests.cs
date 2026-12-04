@@ -1592,7 +1592,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 fixture.Header(Path.GetFileName(path), original, Path.GetDirectoryName(path)!);
             }
             string selections = "pre-midl/d3d10.idl.patch','pre-midl/d3d12.idl.patch','pre-midl/Presentation.idl.patch'," +
-                "'post-midl/d2d1.h.patch','post-midl/d3dcompiler.h.patch','post-midl/d3d9on12.h.patch'," +
+                "'post-midl/d2d1.h.patch','post-midl/dwrite.h.patch','post-midl/d3dcompiler.h.patch','post-midl/d3d9on12.h.patch'," +
                 "'post-midl/d3d9.h.patch','post-midl/dcomp.h.patch','post-midl/dxcapi.h.patch'," +
                 "'post-midl/windows.ui.composition.interop.h.patch";
             fixture.Apply("pre-midl", selections, true, patchRoot: patches, midlInputRoot: midlInputs);
@@ -1987,7 +1987,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 " /no_warn /DUNICODE /D_UNICODE /DWINVER=0x0A00 /D_APISET_MINWIN_VERSION=0x010F /DNTDDI_VERSION=0x0A00000C" +
                 " /DBUILD_UMS_ENABLED=0 /DBUILD_WOW64_ENABLED=0 /DBUILD_ARM64X_ENABLED=0 /DEXECUTABLE_WRITES_SUPPORT=0" +
                 " /D_USE_DECLSPECS_FOR_SAL=1 /D_CONTROL_FLOW_GUARD_SVCTAB=1 /DMIDL_PASS=1 /D_AMD64_ /D_WIN64 /D_WCHAR_T_DEFINED" +
-                " /no_stamp /nologo /no_settings_comment /lcid 1033 /sal /amd64 /target NT100 /Zp8" +
+                " /no_stamp /nologo /no_settings_comment /lcid 1033 /sal /sal_local /amd64 /target NT100 /Zp8" +
                 " /I " + Quote(converted) + " /I " + Quote(Path.Combine(include, "um")) +
                 " /I " + Quote(Path.Combine(include, "shared")) + " /I " + Quote(Path.Combine(include, "winrt")) +
                 " /I " + Quote(Path.Combine(Root(), "scripts", "inc")) + "; exit $LASTEXITCODE");
@@ -2412,6 +2412,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
             string include = Path.Combine(sdk, "c", "include", "10.0.28000.0");
             string patches = Path.Combine(Root(), "generation", "WinSDK", "patches");
             string[] headerOnly = { "Sti.h", "wia_lh.h", "PhotoAcquire.h", "CommCtrl.h" };
+            string[] idls = ImagingComOutputHeaderTests.Idls.Append("ObjIdlbase.Idl").ToArray();
             var ownership = fixture.Run("$outputs = @(& " + Quote(Script("Get-SDKMidlOutputs.ps1")) +
                 " -HeaderRoot " + Quote(include) + "); " +
                 "foreach ($header in 'um/wincodecsdk.h','um/wincodec.h','um/commoncontrols.h') { " +
@@ -2426,9 +2427,10 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                     "RecompiledIdlHeaders/um/" + name), original, "Reachable fixture introduction parent matches selected SDK: " + name);
                 fixture.Header(name, original);
             }
+            fixture.Header("ObjIdlbase.Idl", File.ReadAllBytes(Path.Combine(include, "um", "ObjIdlbase.Idl")));
             foreach (string absent in new[] { "sti.idl", "wia_lh.idl", "wia.idl", "PhotoAcquire.idl", "CommCtrl.idl" })
                 Assert.IsFalse(File.Exists(Path.Combine(include, "um", absent)));
-            string selection = string.Join("','", ImagingComOutputHeaderTests.Idls.Select(name => "pre-midl/" + name + ".patch")
+            string selection = string.Join("','", idls.Select(name => "pre-midl/" + name + ".patch")
                 .Concat(headerOnly.Select(name => "post-midl/" + name + ".patch")));
             foreach (var owner in ImagingComOutputHeaderTests.Owners.Where(owner =>
                 !headerOnly.Contains(Path.GetFileName(owner.Path), StringComparer.OrdinalIgnoreCase)))
@@ -2447,20 +2449,20 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
             }
             fixture.Apply("pre-midl", selection, true, patchRoot: patches, midlInputRoot: include);
             fixture.Apply("post-midl", selection, true, patchRoot: patches, midlInputRoot: include);
-            foreach (string idl in ImagingComOutputHeaderTests.Idls)
+            foreach (string idl in idls)
                 CollectionAssert.AreEqual(File.ReadAllBytes(Path.Combine(Root(), "generation", "WinSDK",
                     "RecompiledIdlHeaders", "um", idl)), File.ReadAllBytes(Path.Combine(fixture.Headers, "um", idl)), idl);
 
             string converted = Path.Combine(fixture.Path, "converted");
             Directory.CreateDirectory(converted);
-            var pending = new System.Collections.Generic.Queue<string>(ImagingComOutputHeaderTests.Idls);
+            var pending = new System.Collections.Generic.Queue<string>(idls);
             var seen = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase);
             string command = "";
             while (pending.Count > 0)
             {
                 string name = pending.Dequeue();
                 if (!seen.Add(name)) continue;
-                string input = ImagingComOutputHeaderTests.Idls.Contains(name, StringComparer.OrdinalIgnoreCase) ?
+                string input = idls.Contains(name, StringComparer.OrdinalIgnoreCase) ?
                     Path.Combine(fixture.Headers, "um", name) :
                     new[] { "um", "shared", "winrt" }.Select(area => Path.Combine(include, area, name)).Single(File.Exists);
                 foreach (Match match in Regex.Matches(File.ReadAllText(input),
@@ -2469,6 +2471,8 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 command += "& " + Quote(Script("ConvertMidlAttributesToSalAnnotations.ps1")) + " " +
                     Quote(input) + " " + Quote(Path.Combine(converted, name)) + "; ";
             }
+            File.Copy(Path.Combine(MidlHeaderTests.SharedHeaders(), "win32metadata_annotations.h"),
+                Path.Combine(converted, "win32metadata_annotations.h"));
             Assert.AreEqual(22, seen.Count, "Bounded actual selected/imported/included IDL closure.");
             var conversion = fixture.Run(command);
             Assert.AreEqual(0, conversion.ExitCode, conversion.Output);

@@ -1181,6 +1181,78 @@ compatibility header: the selected SDK ships neither `p2p.h` nor
 Their provenance and semantic ownership remain explicit review work,
 not a reader-feature count or permission to resurrect removed SDK input.
 
+## Dependent SDK replay repair after dfab
+
+Ordinary run `47304519857` at
+`dfab8935e4235f68c0a42cd47ea5f387f3d9d478` completes the SDK suite with
+**175 executed / 170 passed / 5 failed / zero timed out**. Three bounded
+local reproductions retain the complete actual `dwrite.h`, `callobj.h`
+and `wincodec.h` outputs and raw unnormalized differences. These identify
+three source-coupled fixture defects, not missing annotation vocabulary:
+
+| Fixture | Complete raw difference | Repair |
+|---|---|---|
+| DirectX | The existing 29-line DWrite helper/availability prolog is absent. | Select the existing pinned `post-midl/dwrite.h.patch`. |
+| Service, three targets | Exactly 56 paired C-vtable lines omit `__RPC__in`; every other byte matches. | Match production's `/sal /sal_local`, retaining the complete-header assertion. |
+| Imaging | Three inherited `IWICStream` parameter annotations disappear: `IStream::Commit`/`STGC`, `LockRegion`/`LOCKTYPE`, and `Stat`/`STATFLAG`. | Apply the existing exact-case `pre-midl/ObjIdlbase.Idl.patch`, convert that imported SDK source instead of its stock copy, and stage the genuine shared annotation helper. |
+
+The Imaging dependency already belongs to the unchanged **22-source**
+import/include closure. Its original input comes directly from the
+selected SDK, and its complete patched bytes are checked against the
+current authored IDL. The fixture's original three-root/four-direct-owner
+historical-byte guards remain unchanged; the later-added imported IDL
+does not exist in that fixture's introduction parent. Patch selection
+uses the recorded owner casing, while the actual three MIDL command
+basenames retain their existing lower-case spellings.
+
+All five originally failing SDK cases now pass in bounded runs: DirectX,
+all three Service targets, and Imaging including its three-target native
+consumer checks. Complete generated-header comparisons, queued-owner
+rejections, native declarations and closure assertions remain intact.
+The raw failing controls and intermediate fixture-staging failures are
+retained separately. No production input, reader, helper, workflow,
+timeout, native fact or retirement count changes in this repair, and no
+additional full SDK suite or generation is claimed.
+
+## Actual emitted dfab checkpoint
+
+The same ordinary run succeeds at all three production scrapes,
+build/test/package and target-baseline/API comparison. Its independently
+verified final image `15831141256` has SHA256
+`C3532F77CE17CC6D8240CEAAC8C8315273CAD492A016110E9147373664B572A3`;
+the complete API SHA256
+`174D53A77548F285D0DA0E4FD99D8C6CCFE5295303093402DBF1171C0A9CA919`
+matches the hosted dump. OLD4390-to-dfab accounting is **4,301 records /
+4,261 unique**, preserving all 4,261 preceding records with multiplicity
+and adding exactly **40 Optional facts across 23 HLink methods**, with
+zero removed or unclassified records. The exact entity set equals the
+unchanged-native-`[unique]` matrix above: IHlink 11, IHlinkBrowseContext 14,
+IHlinkFrame 10, IHlinkSite 1 and IHlinkTarget 4.
+
+The entire 8,127-byte incremental API patch contains only those Optional
+changes. All 35,385 type variants, enum-definition storage, `HLNF=uint`
+and fourteen prior signed-use corrections remain unchanged. The final
+22 Flags and 17 WSD transfers therefore now have actual-output
+preservation evidence, not merely scoped expectations. The coordinator
+retains the complete classified CSV, SHA256
+`43411F9A0114A7E6EAA685ADD410C3EF0A102E94FD4B9C79CBD49D22A8AEAC9B`,
+and JSON, SHA256
+`5D1703A2FDD9977ACF7229665DB66C09A7AB2FC6370806D3DD24B75D756FD211`.
+Actions used checkout `e65c9d47dc85dfcab81649f5ea7660455e0fa5e0`
+and the unchanged synthetic comparison base; the PR parent remains4390.
+
+**This is emitted, not qualified.** The SDK failures above and cancelled
+standalone Tooling job make migration qualification fail closed. The
+Tooling check annotation explicitly says the job exceeded **40m0s**;
+head supersession is not its cause. Utility17/17 and scraper63/63 pass,
+but no final emitter TRX exists. The SDK TRX separately records
+09:22:08.697 to09:32:40.698, summed630.334 case-seconds and a slowest case
+of31.188s. `TestTooling.ps1` excludes `SdkPatchTests`, so neither the
+SDK job's later completion time nor these five assertions explain the
+standalone emitter limit. Existing attachments provide no defensible
+critical-path diagnosis. No retry, manual dispatch, timeout increase,
+speculative performance fix or extra full suite is used.
+
 ## Actual emitted 3f45 checkpoint
 
 Run `47256611340` emitted WinMD artifact `15810782090`, SHA256
