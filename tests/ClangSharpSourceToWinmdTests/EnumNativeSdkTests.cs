@@ -2129,7 +2129,9 @@ typedef LPCWSTR PCWSTR;
         {
             string header = File.ReadAllText(Path.Combine(LastErrorHeaderTests.RepositoryRoot(),
                 "generation", "WinSDK", "RecompiledIdlHeaders", "um", "PathCch.h"));
-            string enumeration = Slice(header, @"typedef enum PATHCCH_OPTIONS\s*\{[^}]+\} PATHCCH_OPTIONS;");
+            string enumeration = Slice(header, @"typedef enum\s+" +
+                @"#if defined\(WIN32METADATA\) && defined\(__cplusplus\) && defined\(__clang__\)\s+" +
+                @"\[\[clang::flag_enum\]\]\s+#endif\s+PATHCCH_OPTIONS\s*\{[^}]+\} PATHCCH_OPTIONS;");
             string[] names = { "PathCchCanonicalizeEx", "PathCchCombineEx", "PathCchAppendEx",
                 "PathAllocCombine", "PathAllocCanonicalize" };
             string declarations = string.Join("\n", names.Select(name =>
@@ -2153,7 +2155,12 @@ typedef const unsigned short* PCWSTR;
             using (var pe = new PEReader(File.OpenRead(path)))
             {
                 var reader = pe.GetMetadataReader();
-                Assert.AreEqual(9, NativeTypedefHeaderTests.Type(reader, "PATHCCH_OPTIONS").GetFields().Count);
+                var type = NativeTypedefHeaderTests.Type(reader, "PATHCCH_OPTIONS");
+                Assert.AreEqual(9, type.GetFields().Count);
+                var attributes = type.GetCustomAttributes().Select(reader.GetCustomAttribute)
+                    .Select(attribute => ParameterHeaderTests.AttributeName(reader, attribute)).ToArray();
+                Assert.AreEqual(1, attributes.Count(attribute => attribute == "FlagsAttribute"));
+                Assert.AreEqual(0, attributes.Count(attribute => attribute == "ScopedEnumAttribute"));
                 foreach (string name in names)
                 {
                     var method = reader.MethodDefinitions.Select(reader.GetMethodDefinition)
