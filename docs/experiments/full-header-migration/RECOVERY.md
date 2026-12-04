@@ -925,6 +925,61 @@ unchanged. The existing five-case synchronization fixture passes, including
 all three final-metadata target architectures. No reader, CI timeout,
 ordinary comparison mask or full SDK generation is added.
 
+## Actual emitted 15a checkpoint
+
+Ordinary run `47281663351`, attempt 1, completed **emitted but unqualified**.
+Its build-WinMD artifact `15819820721` contains the 24,205,824-byte image
+with SHA256
+`45AF8DA16A70E90BEC71FBDA00F4FB54D44C5C1C8296B67A5B6EFBE6CC31D59D`.
+The unchanged WinmdUtils complete dump contains 35,385 types and has SHA256
+`2502391DB85ECBA78DEFF727B325CF1974334895242ADB630241AB8006DE4192`.
+These are actual `15a` outputs, not the later local native-owner cohort.
+
+All three architecture scrapes, metadata emission, package creation and
+sample builds succeeded. Both retained tooling cohorts report the same two
+synchronization conservation failures above: 1,098/1,100 emitter cases,
+17/17 utility and 63/63 scraper cases. The full-test command stopped there;
+no later Windows.Win32 integrity success is claimed. The SDK-patch job
+explicitly exceeded its unchanged 40-minute execution limit, without a final
+passing TRX. Comparison dependencies and the migration aggregate failed
+closed; no hosted complete API artifact was produced. Complete cumulative
+API classification remains the coordinator's independent accounting task.
+
+Independent cumulative accounting now retains all 4,250 preceding nondefect
+records, removes exactly the 17 D2D regression records, and adds **11
+`Optional` facts across seven MSXML methods**: 4,261 records / 4,221 unique.
+The complete unnormalized 6,726-byte incremental patch has no other
+signature, storage, availability or retval changes. Its restored D2D enum,
+eight members and removed eight loose globals confirm the source-selector
+repair in the actual image, not just a fixture.
+
+All seven corresponding method declarations below are byte-identical to
+selected-SDK `MsXml6.Idl`; the four authored availability forwards do not
+change them. Each newly visible caller-nullability fact has explicit native
+`[unique]` ownership, not a dereferenced-result or blanket pointer default:
+
+| Exact native use sites | Unchanged native IDL attributes | Physical regenerated sites |
+|---|---|---|
+| `IXMLHTTPRequest2::Open::{pwszUserName,pwszPassword,pwszProxyUserName,pwszProxyPassword}` | Each `[in, string, unique] const WCHAR *` | 12: four parameters in C++, its C vtable and the inherited HTTP3 C vtable |
+| `IXMLHTTPRequest2::Send::pBody` | `[in, unique] ISequentialStream *` | 3, with the same inherited C materialization |
+| `IXMLHTTPRequest2::SetRequestHeader::pwszValue` | `[in, string, unique] const WCHAR *` | 3, with the same inherited C materialization |
+| `IXMLHTTPRequest2::GetCookie::pwszName` | `[in, unique, string] const WCHAR *` | 3, with the same inherited C materialization |
+| `IXMLHTTPRequest3::SetClientCertificate::{pbClientCertificateHash,pwszPin}` | `[in, unique, size_is(cbClientCertificateHash)] const BYTE *`; `[in, string, unique] const WCHAR *` | 4: two parameters in C++ and C |
+| `IXMLHTTPRequest3Callback::OnClientCertificateRequested::rgpwszIssuerList` | `[in, string, unique, size_is(cIssuerList)] const WCHAR **` | 2: C++ and C |
+| `IXMLHTTPRequest3Callback::OnServerCertificateReceived::rgServerCertificateChain` | `[in, unique, size_is(cServerCertificateChain)] const XHR_CERT *` | 2: C++ and C |
+
+The **29 physical regeneration lines are eleven logical parameter facts**,
+not 29 emitted additions or extra native-authoring transfers. The native
+buffer counts and parameter storage remain unchanged in the actual image.
+
+The local repaired synchronization fixture passes all five existing cases;
+eight additional dependent service/audio native and final-metadata cases
+also pass. These bounded results do not turn the failed `15a` run green.
+Source PR 2365, accepted contract PR 2402 and immediate parent `4390` were
+freshly revalidated unchanged before normal publication. No CI limits,
+manual dispatch, retry, extra full SDK generation or lower stack change is
+included.
+
 ## Actual emitted 3f45 checkpoint
 
 Run `47256611340` emitted WinMD artifact `15810782090`, SHA256
