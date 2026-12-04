@@ -1,5 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/minidumpapiset.h b/generation/WinSDK/RecompiledIdlHeaders/um/minidumpapiset.h
+index 0c660d80..97aa8bb0 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/minidumpapiset.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/minidumpapiset.h
 @@ -1,3 +1,4 @@
@@ -7,7 +8,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/minidumpapiset.h b/genera
  // Copyright (C) Microsoft Corporation. All rights reserved.
  
  #if defined(_MSC_VER)
-@@ -587,7 +588,7 @@
+@@ -587,7 +588,7 @@ typedef struct _XSTATE_CONFIG_FEATURE_MSC_INFO
  
  typedef struct _MINIDUMP_MISC_INFO {
      ULONG32 SizeOfInfo;
@@ -16,7 +17,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/minidumpapiset.h b/genera
      ULONG32 ProcessId;
      ULONG32 ProcessCreateTime;
      ULONG32 ProcessUserTime;
-@@ -744,7 +745,7 @@
+@@ -744,7 +745,7 @@ typedef struct _MINIDUMP_THREAD_NAME_LIST {
  
  typedef struct _MINIDUMP_THREAD_INFO {
      ULONG32 ThreadId;
@@ -25,7 +26,20 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/minidumpapiset.h b/genera
      ULONG32 DumpError;
      ULONG32 ExitStatus;
      ULONG64 CreateTime;
-@@ -1489,6 +1490,7 @@
+@@ -1382,7 +1383,11 @@ typedef struct _MINIDUMP_CALLBACK_OUTPUT {
+ // with the virtual protection attribute of PAGE_WRITECOMBINE.
+ //
+ 
+-typedef enum _MINIDUMP_TYPE {
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_MINIDUMP_TYPE {
+     MiniDumpNormal                         = 0x00000000,
+     MiniDumpWithDataSegs                   = 0x00000001,
+     MiniDumpWithFullMemory                 = 0x00000002,
+@@ -1489,6 +1494,7 @@ typedef struct _MINIDUMP_CALLBACK_INFORMATION {
  //--
  
  #define RVA_TO_ADDR(Mapping,Rva) ((PVOID)(((ULONG_PTR) (Mapping)) + (Rva)))
@@ -33,7 +47,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/minidumpapiset.h b/genera
  
  BOOL
  WINAPI
-@@ -1547,3 +1549,15 @@
+@@ -1547,3 +1553,15 @@ MiniDumpReadDumpStream(
  #endif /* _MINIDUMP_H */
  
  // HEXTRACT: end_dbghelp hide-line end_imagehlp

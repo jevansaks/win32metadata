@@ -1383,7 +1383,11 @@ typedef struct _MINIDUMP_CALLBACK_OUTPUT {
 // with the virtual protection attribute of PAGE_WRITECOMBINE.
 //
 
-typedef enum _MINIDUMP_TYPE {
+typedef enum
+#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
+[[clang::flag_enum]]
+#endif
+_MINIDUMP_TYPE {
     MiniDumpNormal                         = 0x00000000,
     MiniDumpWithDataSegs                   = 0x00000001,
     MiniDumpWithFullMemory                 = 0x00000002,

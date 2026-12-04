@@ -7683,7 +7683,11 @@ typedef struct NMSEARCHWEB
 
 typedef HRESULT (CALLBACK *PFTASKDIALOGCALLBACK)(_In_ HWND hwnd, _Win32_AssociatedEnum_(TASKDIALOG_NOTIFICATIONS) _In_ UINT msg, _In_ WPARAM wParam, _In_ LPARAM lParam, _In_ LONG_PTR lpRefData);
 
-enum _TASKDIALOG_FLAGS
+enum
+#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
+[[clang::flag_enum]]
+#endif
+_TASKDIALOG_FLAGS
 {
     TDF_ENABLE_HYPERLINKS               = 0x0001,
     TDF_USE_HICON_MAIN                  = 0x0002,

@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h b/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h
-index d9e7285c..88c242c9 100644
+index d9e7285c..8152fa39 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/ShlObj_core.h
 @@ -1,3 +1,26 @@
@@ -237,9 +237,7 @@ index d9e7285c..88c242c9 100644
  STDAPI SHGetFolderPathAndSubDirW(_Reserved_ HWND hwnd, _In_ int csidl, _In_opt_ HANDLE hToken, _In_ DWORD dwFlags, _In_opt_ LPCWSTR pszSubDir, _Out_writes_(MAX_PATH) LPWSTR pszPath);
  #ifdef UNICODE
  #define SHGetFolderPathAndSubDir  SHGetFolderPathAndSubDirW
-@@ -1031,32 +1100,36 @@ typedef enum
- } KNOWN_FOLDER_FLAG;
- 
+@@ -1033,30 +1102,34 @@ typedef enum
  
  DEFINE_ENUM_FLAG_OPERATORS(KNOWN_FOLDER_FLAG)
  
@@ -548,7 +546,20 @@ index d9e7285c..88c242c9 100644
  SHSTDAPI SHDefExtractIconW(_In_ LPCWSTR pszIconFile, int iIndex, UINT uFlags,
                             _Out_opt_ HICON *phiconLarge, _Out_opt_ HICON *phiconSmall, UINT nIconSize);
  #ifdef UNICODE
-@@ -2765,13 +2905,18 @@ typedef struct _openasinfo
+@@ -2734,7 +2874,11 @@ SHSTDAPI SHDefExtractIconW(_In_ LPCWSTR pszIconFile, int iIndex, UINT uFlags,
+ // Elevation
+ 
+ // OpenAsInfo flags
+-enum tagOPEN_AS_INFO_FLAGS {
++enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++tagOPEN_AS_INFO_FLAGS {
+     OAIF_ALLOW_REGISTRATION = 0x00000001,     // enable the "always use this file" checkbox (NOTE if you don't pass this, it will be disabled)
+     OAIF_REGISTER_EXT       = 0x00000002,     // do the registration after the user hits "ok"
+     OAIF_EXEC               = 0x00000004,     // execute file after registering
+@@ -2765,13 +2909,18 @@ typedef struct _openasinfo
  #include <poppack.h>        /* Return to byte packing */
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -567,7 +578,7 @@ index d9e7285c..88c242c9 100644
  SHSTDAPI_(int)  Shell_GetCachedImageIndexW(_In_ LPCWSTR pszIconPath, int iIconIndex, UINT uIconFlags);
  #ifdef UNICODE
  #define Shell_GetCachedImageIndex  Shell_GetCachedImageIndexW
-@@ -2789,6 +2934,7 @@ SHSTDAPI_(int)  Shell_GetCachedImageIndexW(_In_ LPCWSTR pszIconPath, int iIconIn
+@@ -2789,6 +2938,7 @@ SHSTDAPI_(int)  Shell_GetCachedImageIndexW(_In_ LPCWSTR pszIconPath, int iIconIn
  #define VALIDATEUNC_VALID       0x0007          // valid flags
  #endif
  
@@ -575,7 +586,7 @@ index d9e7285c..88c242c9 100644
  SHSTDAPI_(BOOL) SHValidateUNC(_In_opt_ HWND hwndOwner, _Inout_ PWSTR pszFile, UINT fConnect);
  #define PIFNAMESIZE     30
  #define PIFSTARTLOCSIZE 63
-@@ -2816,14 +2962,21 @@ typedef struct PROPPRG {                    /* prg */
+@@ -2816,14 +2966,21 @@ typedef struct PROPPRG {                    /* prg */
  typedef UNALIGNED PROPPRG *PPROPPRG;
  typedef UNALIGNED PROPPRG FAR *LPPROPPRG;
  typedef const UNALIGNED PROPPRG FAR *LPCPROPPRG;
@@ -597,7 +608,7 @@ index d9e7285c..88c242c9 100644
  
  SHSTDAPI_(LRESULT) SHShellFolderView_Message(_In_ HWND hwndMain, UINT uMsg, LPARAM lParam);
  
-@@ -2991,11 +3144,13 @@ typedef struct _SFV_CREATE
+@@ -2991,11 +3148,13 @@ typedef struct _SFV_CREATE
      IShellView*     psvOuter;   // optional: IShellView to pass to psfvcb
      IShellFolderViewCB* psfvcb; // No callback if NULL
  } SFV_CREATE;
@@ -611,7 +622,7 @@ index d9e7285c..88c242c9 100644
  SHSTDAPI CDefFolderMenu_Create2(_In_opt_ PCIDLIST_ABSOLUTE pidlFolder, _In_opt_ HWND hwnd,
                                  UINT cidl, _In_reads_opt_(cidl) PCUITEMID_CHILD_ARRAY apidl,
                                  _In_opt_ IShellFolder *psf, _In_opt_ LPFNDFMCALLBACK pfn,
-@@ -3017,7 +3172,8 @@ typedef struct {
+@@ -3017,7 +3176,8 @@ typedef struct {
  // used in the implemetnation of ::GetUIObjectOf()
  
  #if (NTDDI_VERSION >= NTDDI_VISTA)
@@ -621,7 +632,7 @@ index d9e7285c..88c242c9 100644
  #endif // NTDDI_VISTA
  
  // structure for lParam of DFM_INFOKECOMMANDEX
-@@ -3099,8 +3255,10 @@ typedef struct _CSFV
+@@ -3099,8 +3259,10 @@ typedef struct _CSFV
  } CSFV, * LPCSFV;
  
  #include <poppack.h>        /* Return to byte packing */
@@ -632,7 +643,7 @@ index d9e7285c..88c242c9 100644
  SHSTDAPI SHCreateShellFolderViewEx(_In_ CSFV *pcsfv, _Outptr_ IShellView **ppsv);
  
  
-@@ -3313,6 +3471,7 @@ typedef struct {
+@@ -3313,6 +3475,7 @@ typedef struct {
  #define SHELLSTATE_SIZE_IE4   FIELD_OFFSET(SHELLSTATE,uNotUsed)
  #define SHELLSTATE_SIZE_WIN2K sizeof(SHELLSTATE)
  
@@ -640,7 +651,7 @@ index d9e7285c..88c242c9 100644
  SHSTDAPI_(void) SHGetSetSettings(_Inout_opt_ LPSHELLSTATE lpss, DWORD dwMask, BOOL bSet);
  
  //
-@@ -3386,6 +3545,7 @@ typedef struct {
+@@ -3386,6 +3549,7 @@ typedef struct {
  #if (NTDDI_VERSION >= NTDDI_WIN8)
  #define SSF_SHOWSTATUSBAR           0x04000000
  #endif  // NTDDI_VISTA
@@ -648,7 +659,7 @@ index d9e7285c..88c242c9 100644
  
  //
  // Specify the bits you are interested in in dwMask and they will be
-@@ -3400,18 +3560,22 @@ SHSTDAPI_(void) SHGetSettings(_Out_ SHELLFLAGSTATE *psfs, DWORD dwMask);
+@@ -3400,18 +3564,22 @@ SHSTDAPI_(void) SHGetSettings(_Out_ SHELLFLAGSTATE *psfs, DWORD dwMask);
  // Given a pidl, you can get an interface pointer (as specified by riid) of the pidl's parent folder (in ppv)
  // If ppidlLast is non-NULL, you can also get the pidl of the last item.
  //
@@ -675,7 +686,7 @@ index d9e7285c..88c242c9 100644
  
  #endif // NTDDI_VISTA
  
-@@ -3445,6 +3609,7 @@ __inline BOOL IDListContainerIsConsistent(_In_reads_bytes_(cbAlloc) PCUIDLIST_RE
+@@ -3445,6 +3613,7 @@ __inline BOOL IDListContainerIsConsistent(_In_reads_bytes_(cbAlloc) PCUIDLIST_RE
  //  psfgaoOut is optional for SFGAO attributes
  //
  #if (NTDDI_VERSION >= NTDDI_WINXP)
@@ -683,7 +694,7 @@ index d9e7285c..88c242c9 100644
  SHSTDAPI SHParseDisplayName(_In_ PCWSTR pszName, _In_opt_ IBindCtx *pbc, _Outptr_ PIDLIST_ABSOLUTE *ppidl, _In_ SFGAOF sfgaoIn, _Out_opt_ SFGAOF *psfgaoOut);
  #endif // NTDDI_WINXP
  
-@@ -3473,9 +3638,11 @@ SHSTDAPI SHParseDisplayName(_In_ PCWSTR pszName, _In_opt_ IBindCtx *pbc, _Outptr
+@@ -3473,9 +3642,11 @@ SHSTDAPI SHParseDisplayName(_In_ PCWSTR pszName, _In_opt_ IBindCtx *pbc, _Outptr
  #if (NTDDI_VERSION >= NTDDI_WINXP)
  #define SHPPFW_MEDIACHECKONLY   0x00000010              // do the retrys on the media (or net path), return errors if the file can't be found
  #endif // NTDDI_WINXP
@@ -695,7 +706,7 @@ index d9e7285c..88c242c9 100644
  SHSTDAPI SHPathPrepareForWriteW(_In_opt_ HWND hwnd, _In_opt_ IUnknown *punkEnableModless, _In_ LPCWSTR pszPath, DWORD dwFlags);
  #ifdef UNICODE
  #define SHPathPrepareForWrite  SHPathPrepareForWriteW
-@@ -3504,6 +3671,7 @@ DECLARE_INTERFACE_IID_(INamedPropertyBag, IUnknown, "FB700430-952C-11d1-946F-000
+@@ -3504,6 +3675,7 @@ DECLARE_INTERFACE_IID_(INamedPropertyBag, IUnknown, "FB700430-952C-11d1-946F-000
      STDMETHOD(RemovePropertyNPB)(THIS_ _In_ PCWSTR pszBagname,
                                   _In_ PCWSTR pszPropName) PURE;
  };
@@ -703,7 +714,7 @@ index d9e7285c..88c242c9 100644
  
  //  SHPropStgCreate()
  //  Wrap of IPropertySetStorage::Open/Create
-@@ -3522,6 +3690,7 @@ DECLARE_INTERFACE_IID_(INamedPropertyBag, IUnknown, "FB700430-952C-11d1-946F-000
+@@ -3522,6 +3694,7 @@ DECLARE_INTERFACE_IID_(INamedPropertyBag, IUnknown, "FB700430-952C-11d1-946F-000
  //  puCodePage      //  Optional address to receive the code page ID for the set.
  //
  SHSTDAPI SHPropStgCreate(_In_ IPropertySetStorage* psstg, _In_ REFFMTID fmtid, _In_opt_ const CLSID *pclsid, DWORD grfFlags, DWORD grfMode, DWORD dwDisposition, _Outptr_ IPropertyStorage** ppstg, _Out_opt_ UINT* puCodePage);
@@ -711,7 +722,7 @@ index d9e7285c..88c242c9 100644
  
  
  //  SHPropStgReadMultiple()
-@@ -3537,6 +3706,7 @@ SHSTDAPI SHPropStgCreate(_In_ IPropertySetStorage* psstg, _In_ REFFMTID fmtid, _
+@@ -3537,6 +3710,7 @@ SHSTDAPI SHPropStgCreate(_In_ IPropertySetStorage* psstg, _In_ REFFMTID fmtid, _
  //  rgvar      //Array of PROPVARIANTs containing the property values on return
  //
  SHSTDAPI SHPropStgReadMultiple(_In_ IPropertyStorage* pps, UINT uCodePage, ULONG cpspec, _In_reads_(cpspec) PROPSPEC const rgpspec[], _Out_writes_all_(cpspec) PROPVARIANT rgvar[] );
@@ -719,7 +730,7 @@ index d9e7285c..88c242c9 100644
  
  
  //  SHPropStgWriteMultiple()
-@@ -3556,31 +3726,39 @@ SHSTDAPI SHPropStgWriteMultiple(_In_ IPropertyStorage* pps, _Inout_opt_ UINT* pu
+@@ -3556,31 +3730,39 @@ SHSTDAPI SHPropStgWriteMultiple(_In_ IPropertyStorage* pps, _Inout_opt_ UINT* pu
  
  #if (NTDDI_VERSION >= NTDDI_WINXP)
  SHSTDAPI SHCreateFileExtractIconA(_In_ LPCSTR pszFile, _In_ DWORD dwFileAttributes, _In_ REFIID riid, _Outptr_ void **ppv);

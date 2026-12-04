@@ -2080,7 +2080,11 @@ MFTEnum(
 
 #if (WINVER >= _WIN32_WINNT_WIN7)
 
-enum _MFT_ENUM_FLAG
+enum
+#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
+[[clang::flag_enum]]
+#endif
+_MFT_ENUM_FLAG
 {
     MFT_ENUM_FLAG_SYNCMFT                         = 0x00000001, // Enumerates V1 MFTs. This is default.
     MFT_ENUM_FLAG_ASYNCMFT                        = 0x00000002, // Enumerates only software async MFTs also known as V2 MFTs

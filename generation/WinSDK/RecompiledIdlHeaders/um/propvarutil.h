@@ -288,7 +288,11 @@ typedef enum
     PVCU_YEAR    = 6
 } PROPVAR_COMPARE_UNIT;
 
-enum tagPROPVAR_COMPARE_FLAGS
+enum
+#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
+[[clang::flag_enum]]
+#endif
+tagPROPVAR_COMPARE_FLAGS
 {
     PVCF_DEFAULT                 = 0x00000000,   // When comparing strings, use StrCmpLogical
     PVCF_TREATEMPTYASGREATERTHAN = 0x00000001,   // Empty/null values are greater-than non-empty values
@@ -307,7 +311,11 @@ PSSTDAPI_(int) PropVariantCompareEx(_In_ REFPROPVARIANT propvar1, _In_ REFPROPVA
 int PropVariantCompare(_In_ REFPROPVARIANT propvar1, _In_ REFPROPVARIANT propvar2);
 #endif
 
-enum tagPROPVAR_CHANGE_FLAGS
+enum
+#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
+[[clang::flag_enum]]
+#endif
+tagPROPVAR_CHANGE_FLAGS
 {
     PVCHF_DEFAULT           = 0x00000000,
     PVCHF_NOVALUEPROP       = 0x00000001,       // Maps to VARIANT_NOVALUEPROP for VariantChangeType

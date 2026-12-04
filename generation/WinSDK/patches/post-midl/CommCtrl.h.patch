@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h b/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h
-index cee068ed..834b7573 100644
+index cee068ed..db5aa767 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/CommCtrl.h
 @@ -1,3 +1,4 @@
@@ -237,16 +237,23 @@ index cee068ed..834b7573 100644
  
  WINCOMMCTRLAPI HWND WINAPI CreateUpDownControl(DWORD dwStyle, int x, int y, int cx, int cy,
                                  HWND hParent, int nID, HINSTANCE hInst,
-@@ -7624,7 +7681,7 @@ typedef struct NMSEARCHWEB
+@@ -7624,9 +7681,13 @@ typedef struct NMSEARCHWEB
  #include <pshpack1.h>
  #endif
  
 -typedef HRESULT (CALLBACK *PFTASKDIALOGCALLBACK)(_In_ HWND hwnd, _In_ UINT msg, _In_ WPARAM wParam, _In_ LPARAM lParam, _In_ LONG_PTR lpRefData);
 +typedef HRESULT (CALLBACK *PFTASKDIALOGCALLBACK)(_In_ HWND hwnd, _Win32_AssociatedEnum_(TASKDIALOG_NOTIFICATIONS) _In_ UINT msg, _In_ WPARAM wParam, _In_ LPARAM lParam, _In_ LONG_PTR lpRefData);
  
- enum _TASKDIALOG_FLAGS
+-enum _TASKDIALOG_FLAGS
++enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_TASKDIALOG_FLAGS
  {
-@@ -7760,9 +7817,11 @@ typedef struct _TASKDIALOGCONFIG
+     TDF_ENABLE_HYPERLINKS               = 0x0001,
+     TDF_USE_HICON_MAIN                  = 0x0002,
+@@ -7760,9 +7821,11 @@ typedef struct _TASKDIALOGCONFIG
      LONG_PTR    lpCallbackData;
      UINT        cxWidth;                                // width of the Task Dialog's client area in DLU's. If 0, Task Dialog will calculate the ideal width.
  } TASKDIALOGCONFIG;
@@ -258,7 +265,7 @@ index cee068ed..834b7573 100644
  WINCOMMCTRLAPI HRESULT WINAPI TaskDialog(_In_opt_ HWND hwndOwner, _In_opt_ HINSTANCE hInstance, _In_opt_ PCWSTR pszWindowTitle, _In_opt_ PCWSTR pszMainInstruction, _In_opt_ PCWSTR pszContent, TASKDIALOG_COMMON_BUTTON_FLAGS dwCommonButtons, _In_opt_ PCWSTR pszIcon, _Out_opt_ int *pnButton);
  
  
-@@ -7781,7 +7840,9 @@ WINCOMMCTRLAPI HRESULT WINAPI TaskDialog(_In_opt_ HWND hwndOwner, _In_opt_ HINST
+@@ -7781,7 +7844,9 @@ WINCOMMCTRLAPI HRESULT WINAPI TaskDialog(_In_opt_ HWND hwndOwner, _In_opt_ HINST
  // === MUI APIs ===
  //
  #ifndef NOMUI
@@ -268,7 +275,7 @@ index cee068ed..834b7573 100644
  
  
  LANGID WINAPI GetMUILanguage(void);
-@@ -7829,6 +7890,7 @@ typedef struct tagTRACKMOUSEEVENT {
+@@ -7829,6 +7894,7 @@ typedef struct tagTRACKMOUSEEVENT {
  } TRACKMOUSEEVENT, *LPTRACKMOUSEEVENT;
  
  #endif // !TME_HOVER
@@ -276,7 +283,7 @@ index cee068ed..834b7573 100644
  
  
  //
-@@ -7863,34 +7925,46 @@ _TrackMouseEvent(
+@@ -7863,34 +7929,46 @@ _TrackMouseEvent(
  #define FSB_FLAT_MODE           2
  #define FSB_ENCARTA_MODE        1
  #define FSB_REGULAR_MODE        0
@@ -333,7 +340,7 @@ index cee068ed..834b7573 100644
  WINCOMMCTRLAPI HRESULT WINAPI UninitializeFlatSB(HWND);
  
  #endif  //  NOFLATSBAPIS
-@@ -7905,14 +7979,18 @@ WINCOMMCTRLAPI HRESULT WINAPI UninitializeFlatSB(HWND);
+@@ -7905,14 +7983,18 @@ WINCOMMCTRLAPI HRESULT WINAPI UninitializeFlatSB(HWND);
  //
  typedef LRESULT (CALLBACK *SUBCLASSPROC)(HWND hWnd, UINT uMsg, WPARAM wParam,
      LPARAM lParam, UINT_PTR uIdSubclass, DWORD_PTR dwRefData);
@@ -352,7 +359,7 @@ index cee068ed..834b7573 100644
  
  LRESULT WINAPI DefSubclassProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
  #endif
-@@ -7925,12 +8003,15 @@ enum _LI_METRIC
+@@ -7925,12 +8007,15 @@ enum _LI_METRIC
     LIM_LARGE, // corresponds to SM_CXICON/SM_CYICON
  };
  
@@ -369,7 +376,7 @@ index cee068ed..834b7573 100644
  
  int WINAPI DrawShadowText(_In_ HDC hdc, _In_reads_(cch) LPCWSTR pszText, _In_ UINT cch, _In_ RECT* prc, _In_ DWORD dwFlags, _In_ COLORREF crText, _In_ COLORREF crShadow,
      _In_ int ixOffset, _In_ int iyOffset);
-@@ -7960,5 +8041,161 @@ int WINAPI DrawShadowText(_In_ HDC hdc, _In_reads_(cch) LPCWSTR pszText, _In_ UI
+@@ -7960,5 +8045,161 @@ int WINAPI DrawShadowText(_In_ HDC hdc, _In_reads_(cch) LPCWSTR pszText, _In_ UI
  #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
  #pragma endregion
  

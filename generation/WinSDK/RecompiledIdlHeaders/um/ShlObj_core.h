@@ -2874,7 +2874,11 @@ SHSTDAPI SHDefExtractIconW(_In_ LPCWSTR pszIconFile, int iIndex, UINT uFlags,
 // Elevation
 
 // OpenAsInfo flags
-enum tagOPEN_AS_INFO_FLAGS {
+enum
+#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
+[[clang::flag_enum]]
+#endif
+tagOPEN_AS_INFO_FLAGS {
     OAIF_ALLOW_REGISTRATION = 0x00000001,     // enable the "always use this file" checkbox (NOTE if you don't pass this, it will be disabled)
     OAIF_REGISTER_EXT       = 0x00000002,     // do the registration after the user hits "ok"
     OAIF_EXEC               = 0x00000004,     // execute file after registering

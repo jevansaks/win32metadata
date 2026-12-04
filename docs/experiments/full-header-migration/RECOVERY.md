@@ -73,7 +73,7 @@ The same standard compiler attribute also transfers the three existing
 `COINIT`, `JOB_OBJECT_NET_RATE_CONTROL_FLAGS` and `PATHCCH_OPTIONS` flag
 requests to their complete native `objbase.h`, `winnt.h` and `PathCch.h`
 enum definitions. No function availability, result policy, parameter type,
-member or storage changes accompany these transfers. They leave 57
+member or storage changes accompany these transfers. That checkpoint left 57
 `--enumMakeFlags` rows, not a claim that those 57 need new syntax.
 Actual Com, Backup x86/x64/ARM64 and Shell x86/x64/ARM64 outputs bind exactly
 one flag attribute to each owner, without adding scope. Backup is the actual
@@ -81,6 +81,25 @@ one flag attribute to each owner, without adding scope. Backup is the actual
 The pinned actual `b475` image confirms all 22 transferred enum identities
 already exist: 21 have Int32 storage, while PATHCCH_OPTIONS has UInt32
 storage. Current native bindings preserve those exact representations.
+
+Seven further rows now move to existing native owners: `MINIDUMP_TYPE`,
+`TASKDIALOG_FLAGS`, `MFT_ENUM_FLAG`, `PROPVAR_COMPARE_FLAGS`,
+`PROPVAR_CHANGE_FLAGS`, `OPEN_AS_INFO_FLAGS` and `MOUSE_EVENT_FLAGS`.
+The first six use the same guarded standard compiler attribute on the
+complete native enum. The last changes its already-authored WinUser
+synthetic declaration from `_Win32_Enum_` to `_Win32_FlagsEnum_`, retaining
+the exact native member list, UInt32 storage and field/parameter associations.
+It is not a new invented enum or another JSON restoration.
+
+All six complete direct-header patches replay exactly. Removing only these
+six guards and the one macro-name change conserves the previous complete
+native headers after newline normalization. Actual Debug, Controls, Mf,
+Variant, Shell and MenuRc consumers carry exactly one Flags fact and no
+scope fact on every architecture. The two Variant enums use their common
+binding; the other five have separate x86/x64/ARM64 bindings. All seven
+storage representations match the pinned actual `b475` image: six Int32,
+one UInt32. This makes 29 flag transfers in this continuation and leaves
+50 emitter flag requests; final ordinary-image comparison remains pending.
 
 ## Historical SAL conservation audits
 
@@ -154,7 +173,7 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 | `autoTypes.json` | 436 records; 424 `NativeTypedef`, 147 `CloseApi`, 223 invalid-value lists, 10 `AlsoUsableFor` properties | Mixed explicit nominal-projection/namespace choices and contextual lifetime semantics. Native storage/alias discovery already exists in `NativeTypedefs`; copying type-wide cleanup to borrowed and owned producers would be wrong. HMODULE from LoadLibrary and GetModuleHandle cannot share an inferred ownership claim. AlsoUsableFor requires compiler-resolved canonical-compatible aliases; matching width alone does not qualify every strict handle conversion. |
 | `enums.json` | 290 records: 266 named groups, 24 existing-enum use extensions; 1,929 explicit member records, 771 use records, 71 auto-population rules | Substantial ordinary owner authoring remains with existing enum/association vocabulary. Native member provenance, complete names, owner/include closure and legacy type-substitution versus native storage must be checked per group. These are not 290 unsupported annotations. Explicit legacy aliases such as THREAD_CREATE_RUN_IMMEDIATELY must not be invented as SDK constants. |
 | `functionPointerFixups.json` | Four alias pairs; two request pointer-level reduction | Current task generates four remaps/exclusions plus the two reductions. PTHREAD_START_ROUTINE/LPTHREAD_START_ROUTINE and the other exact pairs require whole alias/partition/public-name proof before retirement; generic callback SAL recovery alone is not that proof. No new callback annotation is needed. |
-| `emitter.settings.rsp` | 1,338 rows: 11 type imports, 12 enum additions, 57 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
+| `emitter.settings.rsp` | 1,331 rows: 11 type imports, 12 enum additions, 50 flag requests, 1,258 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions. Includes 121 AssociatedEnum and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
 | `scraper.settings.rsp` | 542 remaps, 52 type overrides, 114 exclusions, nine auto-remap exclusions, plus two configuration options | Mixed native relationships and explicit compatibility policy. Native tag discovery is per translation unit; a partial-partition match is insufficient to delete global cross-partition routing. ABI namespace flattening, DWORD_PTR/UIntPtr projection and explicit exclusions are different from a missing native typedef. Its last explicit module override moved to the real avrfsdk owner above. |
 | `ConstantsScraper.settings.rsp` | 614 rows: 15 attributes, 445 type overrides, 154 exclusions | Native constant-value/width authoring remains alongside deliberate constant-surface exclusions. HRESULT/NTSTATUS native type hints and address-family ushort overrides are concrete examples, not evidence that every row requires new syntax. |
 | Namespace and external type identity | 2,259 namespace assignments; the 11 emitter type imports above | Projector/assembly ownership, including external WinRT contract identities. Do not invent C++ namespaces or native declarations to encode them. |
@@ -182,7 +201,7 @@ The existing three-architecture whole-image native/matching-legacy test
 passes; its retired real duplicate input remains an explicit compatibility
 control rather than depending on its continued production presence.
 
-The emitter now has 1,360 rows: 11 type imports, 12 enum additions, 79 flag
+At that checkpoint the emitter had 1,360 rows: 11 type imports, 12 enum additions, 79 flag
 requests and 1,258 member remaps. The other 13 `ScopedEnum` records are not
 silently treated as compiler facts; their native scope/projection intent
 still needs individual review.
