@@ -1,13 +1,19 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/RTWorkQ.h b/generation/WinSDK/RecompiledIdlHeaders/um/RTWorkQ.h
+index 086c4026..9cec0256 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/RTWorkQ.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/RTWorkQ.h
-@@ -1,3 +1,4 @@
+@@ -1,3 +1,9 @@
 +#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows81_ IRtwqAsyncCallback;
++struct _Win32_SupportedOS_Windows81_ IRtwqAsyncResult;
++struct _Win32_SupportedOS_Windows81_ IRtwqPlatformEvents;
++#endif
  //*@@@+++@@@@******************************************************************
  //
  // RTWorkQ
-@@ -68,46 +69,73 @@
+@@ -68,46 +74,73 @@ typedef struct tagRTWQASYNCRESULT : public IRtwqAsyncResult
      DWORD dwBytesTransferred;
      HANDLE hEvent;
  }   RTWQASYNCRESULT;
@@ -81,7 +87,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/RTWorkQ.h b/generation/Wi
  STDAPI RtwqGetWorkQueueMMCSSPriority(DWORD workQueueId, _Out_ LONG* priority);
  
  interface DECLSPEC_UUID("63d9255a-7ff1-4b61-8faf-ed6460dacf2b") DECLSPEC_NOVTABLE
-@@ -117,14 +145,19 @@
+@@ -117,14 +150,19 @@ interface DECLSPEC_UUID("63d9255a-7ff1-4b61-8faf-ed6460dacf2b") DECLSPEC_NOVTABL
      STDMETHOD(ShutdownStart)()=0;
      STDMETHOD(ShutdownComplete)()=0;
  };

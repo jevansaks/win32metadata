@@ -1,0 +1,12 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WabApi.h b/generation/WinSDK/RecompiledIdlHeaders/um/WabApi.h
+index 4385315f..db030e64 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/WabApi.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/WabApi.h
+@@ -1 +1,6 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows2000_ IWABExtInit;
++struct _Win32_SupportedOS_Windows2000_ IWABObject;
++#endif
+ //

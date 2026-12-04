@@ -799,6 +799,61 @@ All previous cumulative changes remain; the other new output consists of
 source-reviewed map-mode aliases. The SDK-patch job is cancelled with no
 passing TRX. No retry, timeout change or CI repair is included.
 
+## Declspec, macro and remapped native owners
+
+Sixteen more actual native availability facts cover **18 complete RSP input
+rows** across seven shipped, directly consumed headers outside the captured
+407-output production MIDL queue. This is existing-vocabulary authoring, not
+a reader change or a new generated-header exception.
+
+The first eight facts cover three `RTWorkQ.h` `DECLSPEC_UUID` interfaces,
+three `TextServ.h` interfaces, and the two actual native underscore-tagged
+Fax callback interfaces. The projected `IFaxAccountNotify` and
+`IFaxServerNotify2` identities are respectively
+`B9B3BC81-AC1B-46F3-B39D-0ADC30E1B788` and
+`EC9C69B9-5FE7-4805-9467-82FCD96AF903`, not the different excluded bare SDK
+interfaces. Both source-name and projected-name selector spellings are
+removed. Removing only the latter left actual legacy availability attributes
+in the consumer, so those two additional rows are counted as input transfers,
+**not two additional native facts**. `IRicheditUiaOverrides` genuinely has
+no GUID; its native declaration, inheritance and all three architecture
+bindings establish identity without inventing one.
+
+The next eight facts cover seven `DECLARE_MAPI_INTERFACE_` WAB owners and
+the plain `IXMLGraphBuilder` interface. Their absence from a UUID-attribute-only
+owner catalog or an incomplete local generated-file set was not a reader gap.
+The existing native `DEFINE_GUID` declarations retain the two actual IIDs for
+`IWABExtInit` and `IXMLGraphBuilder`; the other six WAB interfaces retain their
+actual lack of GUIDs. Four new complete SDK-version-pinned patches are selected
+by the existing post-MIDL wildcard, without changing production admission.
+
+All seven complete patches replay exactly against SDK 10.0.28000.2705 with
+the captured production queue. Every pre-existing native header byte survives.
+Actual scoped production scrapes cover crossarch, x86, x64 and ARM64
+configurations; readback verifies 22 native bindings across seven generated
+files with no surviving legacy availability attribute on the sixteen targets.
+The complete generated-source comparison retains native signatures, type
+names, inheritance, declaration order, field layouts and all unrelated
+attributes. Apart from the explicitly moved attributes, it exposes three
+physical `WabDefs.h` anonymous-union `NativeTypeName` locations moving
+`834 -> 841`, `974 -> 981` and `1239 -> 1246`, all at column 5. Their original
+union declaration bytes, CLR fields/types and storage are unchanged; no
+retained scraper/emitter positional selector refers to these locations.
+`Media.DShow.Xml` also drops its now-unused `System.Runtime.Versioning`
+using. These are explicitly classified generated-source differences, **not
+normalization or waivers of the ordinary WinMD/API comparison**.
+
+The continuation now has **1,458 whole native-input row transfers**, 74 native
+redundancies, 4 manual-input redundancies and 1,534 ineffective-input
+retirements, plus the separate mixed font transfer. RSP residue is
+**6 / 539 / 175**; other category counts are unchanged. Ten typed availability
+selectors remain: three effective queued/multi-owner selectors and seven
+historically ineffective date rows still requiring source review. The other
+529 availability rows and other categories retain unfinished classifications
+and authoring. This is neither a minimal-residue nor completed-continuation
+claim. Focused source/consumer qualification is complete for this cohort;
+its actual ordinary emitted image and cumulative API effects remain pending.
+
 ## Actual emitted 3f45 checkpoint
 
 Run `47256611340` emitted WinMD artifact `15810782090`, SHA256

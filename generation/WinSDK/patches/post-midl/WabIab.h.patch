@@ -1,0 +1,11 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WabIab.h b/generation/WinSDK/RecompiledIdlHeaders/um/WabIab.h
+index 3f998d87..cf95fa1e 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/WabIab.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/WabIab.h
+@@ -1 +1,5 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows2000_ IAddrBook;
++#endif
+ //

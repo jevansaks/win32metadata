@@ -1,3 +1,7 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IXMLGraphBuilder;
+#endif
 // Copyright (c) Microsoft Corporation.  All Rights Reserved.
 
 #include <winapifamily.h>

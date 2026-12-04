@@ -1,5 +1,7 @@
 #include <win32metadata_annotations.h>
 #if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ _IFaxAccountNotify;
+struct _Win32_SupportedOS_WindowsVista_ _IFaxServerNotify2;
 struct _Win32_SupportedOS_Windows2000_ IFaxServer;
 struct _Win32_SupportedOS_WindowsVista_ IFaxAccount;
 struct _Win32_SupportedOS_WindowsVista_ IFaxAccountFolders;
