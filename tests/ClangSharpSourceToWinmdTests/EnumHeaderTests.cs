@@ -203,6 +203,50 @@ namespace ClangSharpSourceToWinmdTests
         [DataRow("i686-pc-windows-msvc")]
         [DataRow("x86_64-pc-windows-msvc")]
         [DataRow("aarch64-pc-windows-msvc")]
+        public void ShippedD2dAnonymousEnum_RetainsExactPositionalFallback(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string owner = File.ReadAllText(Path.Combine(root, "generation", "WinSDK",
+                "RecompiledIdlHeaders", "um", "d2d1.h"));
+            Match definition = Regex.Match(owner,
+                @"(?m)^enum\s*\{\s*D2D1_INTERPOLATION_MODE_DEFINITION_NEAREST_NEIGHBOR[^}]+\};");
+            Assert.IsTrue(definition.Success);
+            int line = owner.Substring(0, definition.Index).Count(c => c == '\n') + 1;
+            string remap = "__AnonymousEnum_d2d1_L" + line + "_C1=D2D1_INTERPOLATION_MODE_DEFINITION";
+            string settings = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "scraper.settings.rsp"));
+            CollectionAssert.Contains(settings.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None), remap);
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape("#include \"d2d1.h\"", target,
+                extraSettings: "--traverse\n" + Path.Combine(fixture.DirectoryPath, "d2d1.h") + "\n--remap\n" + remap,
+                headers: new Dictionary<string, string> {
+                    ["d2d1.h"] = new string('\n', line - 1) + definition.Value,
+                });
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            using var pe = new PEReader(File.OpenRead(fixture.Emit()));
+            var reader = pe.GetMetadataReader();
+            var type = NativeTypedefHeaderTests.Type(reader, "D2D1_INTERPOLATION_MODE_DEFINITION");
+            var fields = type.GetFields().Select(reader.GetFieldDefinition).ToArray();
+            EnumAssociationHeaderTests.AssertSignature(reader,
+                fields.Single(field => reader.GetString(field.Name) == "value__").Signature,
+                0, SignatureTypeCode.Int32);
+            var members = fields.Where(field => !field.GetDefaultValue().IsNil).ToArray();
+            CollectionAssert.AreEqual(new[] { "D2D1_INTERPOLATION_MODE_DEFINITION_NEAREST_NEIGHBOR",
+                "D2D1_INTERPOLATION_MODE_DEFINITION_LINEAR", "D2D1_INTERPOLATION_MODE_DEFINITION_CUBIC",
+                "D2D1_INTERPOLATION_MODE_DEFINITION_MULTI_SAMPLE_LINEAR",
+                "D2D1_INTERPOLATION_MODE_DEFINITION_ANISOTROPIC",
+                "D2D1_INTERPOLATION_MODE_DEFINITION_HIGH_QUALITY_CUBIC", "D2D1_INTERPOLATION_MODE_DEFINITION_FANT",
+                "D2D1_INTERPOLATION_MODE_DEFINITION_MIPMAP_LINEAR" },
+                members.Select(field => reader.GetString(field.Name)).ToArray());
+            CollectionAssert.AreEqual(new[] { 0, 1, 2, 3, 4, 5, 6, 7 },
+                members.Select(field => reader.GetBlobReader(
+                    reader.GetConstant(field.GetDefaultValue()).Value).ReadInt32()).ToArray());
+            Assert.AreEqual(0, type.GetCustomAttributes().Count);
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
         public void ShippedIdentityUpdateFlags_PreserveNativeEnum(string target)
         {
             using var fixture = new LastErrorHeaderTests.Fixture();

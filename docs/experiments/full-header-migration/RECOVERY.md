@@ -699,14 +699,45 @@ The latter include non-GUID native types: failure of a GUID-oriented
 catalog match is not proof of missing native identity or a reader limitation.
 The wider residue still includes ordinary unfinished source authoring.
 
-Scoped builds retain cross-partition remap warnings against the existing
-WinSock x86 snapshot (`in_addr`, `in6_addr`, `sockaddr`, `timeval`, varying by
-mode). Their raw logs are preserved; no includes, global remap fallback or
-empty integrity scratch directory was added to hide them. They are not
-silently promoted to newly established source-reader defects or a passing
-full integrity result. Current ordinary run `47273072417` qualifies published
-952386, not this subsequent source group; final-image qualification of this
-group remains pending.
+Scoped builds retain cross-partition warnings for `in_addr`, `in6_addr`,
+`sockaddr` and `timeval`, varying by mode. The warning audit now reproduces
+all four against both the actual full-CI 952386 WinSock binding and the local
+binding: each has the four correctly named native records and no raw-tag
+record. `CheckCrossPartitionRemapConsistency` scans entire public lines and
+misreads `const struct tag` inside inline `NativeTypeName` string arguments
+on methods/delegates as C# record declarations. These are concrete verifier
+false positives, not evidence that these 62 changed owners lost typedef
+discovery. No includes, global remaps, production fix or empty integrity
+scratch directory were added. Raw warnings and exact scanner-replay evidence
+remain preserved. Ordinary run `47273072417` evaluates published 952386,
+not this subsequent group; final-image qualification remains pending.
+
+## Source-coupled positional fallback repair
+
+The actual 952386 tooling artifact `15813537579` retains 1,173 passing cases
+and one failure: the unchanged
+`CoreLifetimeInventory_AndNativeResultMigrationRemainHeaderOwned` guard.
+Its diagnosis is a missed dependent production edit, not stale test ownership:
+the 33-line d2d1 availability prefix moved the existing anonymous interpolation
+enum from line 90 to line 123, but its retained RSP remap still selected L90.
+The actual generated binding in artifact `15812383766` exposes eight loose
+constants instead of `D2D1_INTERPOLATION_MODE_DEFINITION`.
+
+The exact fallback is corrected from
+`__AnonymousEnum_d2d1_L90_C1=D2D1_INTERPOLATION_MODE_DEFINITION` to
+`__AnonymousEnum_d2d1_L123_C1=D2D1_INTERPOLATION_MODE_DEFINITION`.
+All tracked retained RSPs were checked: there are ten line/column anonymous
+selectors, and d2d1 is the only owning header changed across 952386 and 5b06.
+The other nine selectors belong to unchanged dwrite, ObjIdl and WinUser owners;
+no unrelated selector is rewritten. This repairs a retained naming fallback,
+not a native transfer or a new annotation mechanism.
+
+The unchanged guard and a genuine-header, actual-scrape/final-WinMD fixture
+pass four cases. The three-target fixture uses the real declaration at its
+actual filename/line and the retained production remap; it preserves Int32
+storage and all eight ordered native names/values 0 through 7. Original
+failing hosted evidence is retained. The published head remains unqualified,
+and no full SDK generation, extra gate or reader redesign was introduced.
 
 ## Actual emitted 3f45 checkpoint
 
