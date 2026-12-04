@@ -1,3 +1,11 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IPhraseSink;
+struct _Win32_SupportedOS_Windows2000_ IStemmer;
+struct _Win32_SupportedOS_Windows2000_ IWordBreaker;
+struct _Win32_SupportedOS_Windows2000_ IWordFormSink;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

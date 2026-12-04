@@ -1,3 +1,18 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IAMStats;
+struct _Win32_SupportedOS_Windows2000_ IBasicAudio;
+struct _Win32_SupportedOS_Windows2000_ IBasicVideo;
+struct _Win32_SupportedOS_Windows2000_ IBasicVideo2;
+struct _Win32_SupportedOS_Windows2000_ IDeferredCommand;
+struct _Win32_SupportedOS_Windows2000_ IMediaControl;
+struct _Win32_SupportedOS_Windows2000_ IMediaEvent;
+struct _Win32_SupportedOS_Windows2000_ IMediaEventEx;
+struct _Win32_SupportedOS_Windows2000_ IMediaPosition;
+struct _Win32_SupportedOS_Windows2000_ IQueueCommand;
+struct _Win32_SupportedOS_Windows2000_ IVideoWindow;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

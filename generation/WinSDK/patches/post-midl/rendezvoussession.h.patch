@@ -1,0 +1,16 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/rendezvoussession.h b/generation/WinSDK/RecompiledIdlHeaders/um/rendezvoussession.h
+index 588dfe44..38e7e581 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/rendezvoussession.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/rendezvoussession.h
+@@ -1,3 +1,10 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_WindowsVista_ DRendezvousSessionEvents;
++struct _Win32_SupportedOS_WindowsVista_ IRendezvousApplication;
++struct _Win32_SupportedOS_WindowsVista_ IRendezvousSession;
++#endif
++
+ 
+ 
+ /* this ALWAYS GENERATED file contains the definitions for the interfaces */

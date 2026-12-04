@@ -1,9 +1,128 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ComSvcs.h b/generation/WinSDK/RecompiledIdlHeaders/um/ComSvcs.h
-index cd8acc4d..6a59ecd5 100644
+index cd8acc4d..0a1d3ca4 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/ComSvcs.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/ComSvcs.h
-@@ -2801,7 +2801,7 @@ EXTERN_C const IID IID_ITransactionContextEx;
+@@ -1,3 +1,118 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows2000_ ContextInfo;
++struct _Win32_SupportedOS_WindowsXP_ ContextInfo2;
++struct _Win32_SupportedOS_WindowsXP_ IAppDomainHelper;
++struct _Win32_SupportedOS_WindowsXP_ IAssemblyLocator;
++struct _Win32_SupportedOS_WindowsXP_ IAsyncErrorNotify;
++struct _Win32_SupportedOS_WindowsXP_ ICheckSxsConfig;
++struct _Win32_SupportedOS_Windows2000_ IComActivityEvents;
++struct _Win32_SupportedOS_WindowsXP_ IComApp2Events;
++struct _Win32_SupportedOS_Windows2000_ IComAppEvents;
++struct _Win32_SupportedOS_Windows2000_ IComCRMEvents;
++struct _Win32_SupportedOS_Windows2000_ IComExceptionEvents;
++struct _Win32_SupportedOS_Windows2000_ IComIdentityEvents;
++struct _Win32_SupportedOS_Windows2000_ IComInstance2Events;
++struct _Win32_SupportedOS_Windows2000_ IComInstanceEvents;
++struct _Win32_SupportedOS_Windows2000_ ICOMLBArguments;
++struct _Win32_SupportedOS_WindowsXP_ IComLTxEvents;
++struct _Win32_SupportedOS_Windows2000_ IComMethod2Events;
++struct _Win32_SupportedOS_Windows2000_ IComMethodEvents;
++struct _Win32_SupportedOS_Windows2000_ IComObjectConstruction2Events;
++struct _Win32_SupportedOS_Windows2000_ IComObjectConstructionEvents;
++struct _Win32_SupportedOS_Windows2000_ IComObjectEvents;
++struct _Win32_SupportedOS_Windows2000_ IComObjectPool2Events;
++struct _Win32_SupportedOS_Windows2000_ IComObjectPoolEvents;
++struct _Win32_SupportedOS_Windows2000_ IComObjectPoolEvents2;
++struct _Win32_SupportedOS_Windows2000_ IComQCEvents;
++struct _Win32_SupportedOS_Windows2000_ IComResourceEvents;
++struct _Win32_SupportedOS_Windows2000_ IComSecurityEvents;
++struct _Win32_SupportedOS_Windows2000_ IComThreadEvents;
++struct _Win32_SupportedOS_WindowsXP_ IComTrackingInfoCollection;
++struct _Win32_SupportedOS_WindowsXP_ IComTrackingInfoEvents;
++struct _Win32_SupportedOS_WindowsXP_ IComTrackingInfoObject;
++struct _Win32_SupportedOS_WindowsXP_ IComTrackingInfoProperties;
++struct _Win32_SupportedOS_Windows2000_ IComTransaction2Events;
++struct _Win32_SupportedOS_Windows2000_ IComTransactionEvents;
++struct _Win32_SupportedOS_Windows2000_ IComUserEvent;
++struct _Win32_SupportedOS_Windows2000_ IContextProperties;
++struct _Win32_SupportedOS_Windows2000_ IContextState;
++struct _Win32_SupportedOS_WindowsXP_ ICreateWithLocalTransaction;
++struct _Win32_SupportedOS_Windows2000_ ICreateWithTipTransactionEx;
++struct _Win32_SupportedOS_Windows2000_ ICreateWithTransactionEx;
++struct _Win32_SupportedOS_Windows2000_ ICrmCompensator;
++struct _Win32_SupportedOS_Windows2000_ ICrmCompensatorVariants;
++struct _Win32_SupportedOS_Windows2000_ ICrmFormatLogRecords;
++struct _Win32_SupportedOS_Windows2000_ ICrmLogControl;
++struct _Win32_SupportedOS_Windows2000_ ICrmMonitor;
++struct _Win32_SupportedOS_Windows2000_ ICrmMonitorClerks;
++struct _Win32_SupportedOS_Windows2000_ ICrmMonitorLogRecords;
++struct _Win32_SupportedOS_Windows2000_ IDispenserDriver;
++struct _Win32_SupportedOS_Windows2000_ IDispenserManager;
++struct _Win32_SupportedOS_Windows2000_ IEnumNames;
++struct _Win32_SupportedOS_WindowsXP_ IGetAppTrackerData;
++struct _Win32_SupportedOS_Windows2000_ IGetContextProperties;
++struct _Win32_SupportedOS_Windows2000_ IGetSecurityCallContext;
++struct _Win32_SupportedOS_Windows2000_ IHolder;
++struct _Win32_SupportedOS_WindowsXP_ IManagedActivationEvents;
++struct _Win32_SupportedOS_WindowsXP_ IManagedObjectInfo;
++struct _Win32_SupportedOS_Windows2000_ IManagedPoolAction;
++struct _Win32_SupportedOS_WindowsXP_ IManagedPooledObj;
++struct _Win32_SupportedOS_Windows2000_ IMessageMover;
++struct _Win32_SupportedOS_Windows2000_ IMTSActivity;
++struct _Win32_SupportedOS_Windows2000_ IMTSCall;
++struct _Win32_SupportedOS_Windows2000_ IMtsEventInfo;
++struct _Win32_SupportedOS_Windows2000_ IMtsEvents;
++struct _Win32_SupportedOS_Windows2000_ IMtsGrp;
++struct _Win32_SupportedOS_Windows2000_ IMTSLocator;
++struct _Win32_SupportedOS_Windows2000_ IObjectConstruct;
++struct _Win32_SupportedOS_Windows2000_ IObjectConstructString;
++struct _Win32_SupportedOS_Windows2000_ IObjectContext;
++struct _Win32_SupportedOS_Windows2000_ IObjectContextActivity;
++struct _Win32_SupportedOS_Windows2000_ IObjectContextInfo;
++struct _Win32_SupportedOS_WindowsXP_ IObjectContextInfo2;
++struct _Win32_SupportedOS_Windows2000_ IObjectContextTip;
++struct _Win32_SupportedOS_Windows2000_ IObjectControl;
++struct _Win32_SupportedOS_WindowsXP_ IObjPool;
++struct _Win32_SupportedOS_Windows2000_ IPlaybackControl;
++struct _Win32_SupportedOS_Windows2000_ IPoolManager;
++struct _Win32_SupportedOS_Windows2000_ IProcessInitializer;
++struct _Win32_SupportedOS_Windows2000_ ISecurityCallContext;
++struct _Win32_SupportedOS_Windows2000_ ISecurityCallersColl;
++struct _Win32_SupportedOS_Windows2000_ ISecurityIdentityColl;
++struct _Win32_SupportedOS_Windows2000_ ISecurityProperty;
++struct _Win32_SupportedOS_Windows2000_ ISelectCOMLBServer;
++struct _Win32_SupportedOS_Windows2000_ ISendMethodEvents;
++struct _Win32_SupportedOS_WindowsXP_ IServiceActivity;
++struct _Win32_SupportedOS_WindowsXP_ IServiceCall;
++struct _Win32_SupportedOS_WindowsXP_ IServiceComTIIntrinsicsConfig;
++struct _Win32_SupportedOS_WindowsXP_ IServiceIISIntrinsicsConfig;
++struct _Win32_SupportedOS_WindowsXP_ IServiceInheritanceConfig;
++struct _Win32_SupportedOS_WindowsXP_ IServicePartitionConfig;
++struct _Win32_SupportedOS_Windows2000_ IServicePool;
++struct _Win32_SupportedOS_WindowsXP_ IServicePoolConfig;
++struct _Win32_SupportedOS_WindowsXP_ IServiceSxsConfig;
++struct _Win32_SupportedOS_WindowsXP_ IServiceSynchronizationConfig;
++struct _Win32_SupportedOS_WindowsXP_ IServiceSysTxnConfig;
++struct _Win32_SupportedOS_WindowsXP_ IServiceThreadPoolConfig;
++struct _Win32_SupportedOS_WindowsXP_ IServiceTrackerConfig;
++struct _Win32_SupportedOS_WindowsXP_ IServiceTransactionConfig;
++struct _Win32_SupportedOS_WindowsXP_ IServiceTransactionConfigBase;
++struct _Win32_SupportedOS_Windows2000_ ISharedProperty;
++struct _Win32_SupportedOS_Windows2000_ ISharedPropertyGroup;
++struct _Win32_SupportedOS_Windows2000_ ISharedPropertyGroupManager;
++struct _Win32_SupportedOS_Windows2000_ ISystemAppEventData;
++struct _Win32_SupportedOS_Windows2000_ IThreadPoolKnobs;
++struct _Win32_SupportedOS_Windows2000_ ITransactionContext;
++struct _Win32_SupportedOS_Windows2000_ ITransactionContextEx;
++struct _Win32_SupportedOS_WindowsXP_ ITransactionProperty;
++struct _Win32_SupportedOS_WindowsXP_ ITransactionProxy;
++struct _Win32_SupportedOS_WindowsXP_ ITransactionResourcePool;
++struct _Win32_SupportedOS_WindowsXP_ ITransactionStatus;
++struct _Win32_SupportedOS_Windows2000_ ObjectControl;
++struct _Win32_SupportedOS_Windows2000_ SecurityProperty;
++#endif
++
+ 
+ 
+ /* this ALWAYS GENERATED file contains the definitions for the interfaces */
+@@ -2801,7 +2916,7 @@ EXTERN_C const IID IID_ITransactionContextEx;
          virtual /* [helpstring][helpcontext] */ HRESULT STDMETHODCALLTYPE CreateInstance( 
              /* [in] */ __RPC__in REFCLSID rclsid,
              /* [in] */ __RPC__in REFIID riid,
@@ -12,7 +131,7 @@ index cd8acc4d..6a59ecd5 100644
          
          virtual /* [helpstring][helpcontext] */ HRESULT STDMETHODCALLTYPE Commit( void) = 0;
          
-@@ -2836,7 +2836,7 @@ EXTERN_C const IID IID_ITransactionContextEx;
+@@ -2836,7 +2951,7 @@ EXTERN_C const IID IID_ITransactionContextEx;
              __RPC__in ITransactionContextEx * This,
              /* [in] */ __RPC__in REFCLSID rclsid,
              /* [in] */ __RPC__in REFIID riid,
@@ -21,7 +140,7 @@ index cd8acc4d..6a59ecd5 100644
          
          DECLSPEC_XFGVIRT(ITransactionContextEx, Commit)
          /* [helpstring][helpcontext] */ HRESULT ( STDMETHODCALLTYPE *Commit )( 
-@@ -3066,7 +3066,7 @@ EXTERN_C const IID IID_ICreateWithTransactionEx;
+@@ -3066,7 +3181,7 @@ EXTERN_C const IID IID_ICreateWithTransactionEx;
              /* [in] */ __RPC__in_opt ITransaction *pTransaction,
              /* [in] */ __RPC__in REFCLSID rclsid,
              /* [in] */ __RPC__in REFIID riid,
@@ -30,7 +149,7 @@ index cd8acc4d..6a59ecd5 100644
          
      };
      
-@@ -3098,7 +3098,7 @@ EXTERN_C const IID IID_ICreateWithTransactionEx;
+@@ -3098,7 +3213,7 @@ EXTERN_C const IID IID_ICreateWithTransactionEx;
              /* [in] */ __RPC__in_opt ITransaction *pTransaction,
              /* [in] */ __RPC__in REFCLSID rclsid,
              /* [in] */ __RPC__in REFIID riid,
@@ -39,7 +158,7 @@ index cd8acc4d..6a59ecd5 100644
          
          END_INTERFACE
      } ICreateWithTransactionExVtbl;
-@@ -3156,7 +3156,7 @@ EXTERN_C const IID IID_ICreateWithLocalTransaction;
+@@ -3156,7 +3271,7 @@ EXTERN_C const IID IID_ICreateWithLocalTransaction;
              /* [in] */ IUnknown *pTransaction,
              /* [in] */ REFCLSID rclsid,
              /* [in] */ REFIID riid,
@@ -48,7 +167,7 @@ index cd8acc4d..6a59ecd5 100644
          
      };
      
-@@ -3188,7 +3188,7 @@ EXTERN_C const IID IID_ICreateWithLocalTransaction;
+@@ -3188,7 +3303,7 @@ EXTERN_C const IID IID_ICreateWithLocalTransaction;
              /* [in] */ IUnknown *pTransaction,
              /* [in] */ REFCLSID rclsid,
              /* [in] */ REFIID riid,
@@ -57,7 +176,7 @@ index cd8acc4d..6a59ecd5 100644
          
          END_INTERFACE
      } ICreateWithLocalTransactionVtbl;
-@@ -3246,7 +3246,7 @@ EXTERN_C const IID IID_ICreateWithTipTransactionEx;
+@@ -3246,7 +3361,7 @@ EXTERN_C const IID IID_ICreateWithTipTransactionEx;
              /* [in] */ __RPC__in BSTR bstrTipUrl,
              /* [in] */ __RPC__in REFCLSID rclsid,
              /* [in] */ __RPC__in REFIID riid,
@@ -66,7 +185,7 @@ index cd8acc4d..6a59ecd5 100644
          
      };
      
-@@ -3278,7 +3278,7 @@ EXTERN_C const IID IID_ICreateWithTipTransactionEx;
+@@ -3278,7 +3393,7 @@ EXTERN_C const IID IID_ICreateWithTipTransactionEx;
              /* [in] */ __RPC__in BSTR bstrTipUrl,
              /* [in] */ __RPC__in REFCLSID rclsid,
              /* [in] */ __RPC__in REFIID riid,
@@ -75,7 +194,7 @@ index cd8acc4d..6a59ecd5 100644
          
          END_INTERFACE
      } ICreateWithTipTransactionExVtbl;
-@@ -6401,7 +6401,7 @@ EXTERN_C const IID IID_IComTrackingInfoCollection;
+@@ -6401,7 +6516,7 @@ EXTERN_C const IID IID_IComTrackingInfoCollection;
          virtual HRESULT STDMETHODCALLTYPE Item( 
              /* [in] */ ULONG ulIndex,
              /* [in] */ __RPC__in REFIID riid,
@@ -84,7 +203,7 @@ index cd8acc4d..6a59ecd5 100644
          
      };
      
-@@ -6442,7 +6442,7 @@ EXTERN_C const IID IID_IComTrackingInfoCollection;
+@@ -6442,7 +6557,7 @@ EXTERN_C const IID IID_IComTrackingInfoCollection;
              __RPC__in IComTrackingInfoCollection * This,
              /* [in] */ ULONG ulIndex,
              /* [in] */ __RPC__in REFIID riid,
@@ -93,7 +212,7 @@ index cd8acc4d..6a59ecd5 100644
          
          END_INTERFACE
      } IComTrackingInfoCollectionVtbl;
-@@ -9780,7 +9780,7 @@ EXTERN_C const IID IID_IObjectContext;
+@@ -9780,7 +9895,7 @@ EXTERN_C const IID IID_IObjectContext;
          virtual HRESULT STDMETHODCALLTYPE CreateInstance( 
              /* [in] */ REFCLSID rclsid,
              /* [in] */ REFIID riid,
@@ -102,7 +221,7 @@ index cd8acc4d..6a59ecd5 100644
          
          virtual HRESULT STDMETHODCALLTYPE SetComplete( void) = 0;
          
-@@ -9827,7 +9827,7 @@ EXTERN_C const IID IID_IObjectContext;
+@@ -9827,7 +9942,7 @@ EXTERN_C const IID IID_IObjectContext;
              IObjectContext * This,
              /* [in] */ REFCLSID rclsid,
              /* [in] */ REFIID riid,
@@ -111,7 +230,7 @@ index cd8acc4d..6a59ecd5 100644
          
          DECLSPEC_XFGVIRT(IObjectContext, SetComplete)
          HRESULT ( STDMETHODCALLTYPE *SetComplete )( 
-@@ -12320,7 +12320,7 @@ EXTERN_C const IID IID_ICOMLBArguments;
+@@ -12320,7 +12435,7 @@ EXTERN_C const IID IID_ICOMLBArguments;
  #else
  extern HRESULT __cdecl GetObjectContext (IObjectContext** ppInstanceContext);
  #endif
@@ -120,7 +239,7 @@ index cd8acc4d..6a59ecd5 100644
  EXTERN_C HRESULT __stdcall CoEnterServiceDomain(IUnknown* pConfigObject);
  EXTERN_C void __stdcall CoLeaveServiceDomain(IUnknown *pUnkStatus);
  EXTERN_C HRESULT __stdcall GetManagedExtensions(DWORD* dwExts);
-@@ -16072,7 +16072,7 @@ EXTERN_C const IID IID_IServicePool;
+@@ -16072,7 +16187,7 @@ EXTERN_C const IID IID_IServicePool;
          
          virtual HRESULT STDMETHODCALLTYPE GetObject( 
              REFIID riid,
@@ -129,7 +248,7 @@ index cd8acc4d..6a59ecd5 100644
          
          virtual HRESULT STDMETHODCALLTYPE Shutdown( void) = 0;
          
-@@ -16109,7 +16109,7 @@ EXTERN_C const IID IID_IServicePool;
+@@ -16109,7 +16224,7 @@ EXTERN_C const IID IID_IServicePool;
          HRESULT ( STDMETHODCALLTYPE *GetObject )( 
              IServicePool * This,
              REFIID riid,
@@ -138,7 +257,7 @@ index cd8acc4d..6a59ecd5 100644
          
          DECLSPEC_XFGVIRT(IServicePool, Shutdown)
          HRESULT ( STDMETHODCALLTYPE *Shutdown )( 
-@@ -17063,7 +17063,7 @@ EXTERN_C const IID IID_ITransactionResourcePool;
+@@ -17063,7 +17178,7 @@ EXTERN_C const IID IID_ITransactionResourcePool;
  /* interface __MIDL_itf_autosvcs_0000_0114 */
  /* [local] */ 
  

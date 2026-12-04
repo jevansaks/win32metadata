@@ -1,4 +1,16 @@
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IWindowsParentalControls;
+struct _Win32_SupportedOS_WindowsVista_ IWindowsParentalControlsCore;
+struct _Win32_SupportedOS_WindowsVista_ IWPCGamesSettings;
+struct _Win32_SupportedOS_Windows7_ IWPCProviderConfig;
+struct _Win32_SupportedOS_Windows7_ IWPCProviderState;
+struct _Win32_SupportedOS_Windows7_ IWPCProviderSupport;
+struct _Win32_SupportedOS_WindowsVista_ IWPCSettings;
+struct _Win32_SupportedOS_WindowsVista_ IWPCWebSettings;
+#endif
+
+#include <win32metadata_annotations.h>
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

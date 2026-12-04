@@ -1,3 +1,14 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IAssociatedIdentityProvider;
+struct _Win32_SupportedOS_Windows8_ IConnectedIdentityProvider;
+struct _Win32_SupportedOS_Windows7_ IIdentityAdvise;
+struct _Win32_SupportedOS_Windows7_ IIdentityProvider;
+#endif
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] tag_IdentityUpdateEvent;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

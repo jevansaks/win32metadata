@@ -1,0 +1,17 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/winrt/rdpappcontainerclient.h b/generation/WinSDK/RecompiledIdlHeaders/winrt/rdpappcontainerclient.h
+index ddfd28b3..8dc8bf8a 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/winrt/rdpappcontainerclient.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/winrt/rdpappcontainerclient.h
+@@ -1,3 +1,11 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows8_ IRemoteDesktopClient;
++struct _Win32_SupportedOS_Windows8_ IRemoteDesktopClientActions;
++struct _Win32_SupportedOS_Windows8_ IRemoteDesktopClientSettings;
++struct _Win32_SupportedOS_Windows8_ IRemoteDesktopClientTouchPointer;
++#endif
++
+ 
+ 
+ /* this ALWAYS GENERATED file contains the definitions for the interfaces */

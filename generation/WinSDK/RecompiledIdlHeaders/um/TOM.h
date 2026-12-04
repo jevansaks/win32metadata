@@ -1,4 +1,24 @@
 #include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ ITextDisplays;
+struct _Win32_SupportedOS_WindowsVista_ ITextDocument;
+struct _Win32_SupportedOS_Windows8_ ITextDocument2;
+struct _Win32_SupportedOS_WindowsVista_ ITextFont;
+struct _Win32_SupportedOS_Windows8_ ITextFont2;
+struct _Win32_SupportedOS_WindowsVista_ ITextPara;
+struct _Win32_SupportedOS_Windows8_ ITextPara2;
+struct _Win32_SupportedOS_WindowsVista_ ITextRange;
+struct _Win32_SupportedOS_Windows8_ ITextRange2;
+struct _Win32_SupportedOS_Windows8_ ITextRow;
+struct _Win32_SupportedOS_WindowsVista_ ITextSelection;
+struct _Win32_SupportedOS_Windows8_ ITextSelection2;
+struct _Win32_SupportedOS_Windows8_ ITextStory;
+struct _Win32_SupportedOS_WindowsVista_ ITextStoryRanges;
+struct _Win32_SupportedOS_Windows8_ ITextStoryRanges2;
+struct _Win32_SupportedOS_Windows8_ ITextStrings;
+#endif
+
+#include <win32metadata_annotations.h>
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

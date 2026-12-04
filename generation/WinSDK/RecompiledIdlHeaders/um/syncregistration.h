@@ -1,3 +1,15 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IEnumSyncProviderConfigUIInfos;
+struct _Win32_SupportedOS_Windows7_ IEnumSyncProviderInfos;
+struct _Win32_SupportedOS_Windows7_ IRegisteredSyncProvider;
+struct _Win32_SupportedOS_Windows7_ ISyncProviderConfigUI;
+struct _Win32_SupportedOS_Windows7_ ISyncProviderConfigUIInfo;
+struct _Win32_SupportedOS_Windows7_ ISyncProviderInfo;
+struct _Win32_SupportedOS_Windows7_ ISyncProviderRegistration;
+struct _Win32_SupportedOS_Windows7_ ISyncRegistrationChange;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

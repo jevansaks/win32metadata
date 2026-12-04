@@ -1,3 +1,14 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ ICEnroll;
+struct _Win32_SupportedOS_WindowsXP_ ICEnroll2;
+struct _Win32_SupportedOS_WindowsXP_ ICEnroll3;
+struct _Win32_SupportedOS_WindowsXP_ ICEnroll4;
+struct _Win32_SupportedOS_WindowsXP_ IEnroll;
+struct _Win32_SupportedOS_WindowsXP_ IEnroll2;
+struct _Win32_SupportedOS_WindowsXP_ IEnroll4;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

@@ -1,3 +1,13 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Server2003_ ICertEncodeAltName;
+struct _Win32_SupportedOS_Server2003_ ICertEncodeBitString;
+struct _Win32_SupportedOS_Server2003_ ICertEncodeCRLDistInfo;
+struct _Win32_SupportedOS_Server2003_ ICertEncodeDateArray;
+struct _Win32_SupportedOS_Server2003_ ICertEncodeLongArray;
+struct _Win32_SupportedOS_Server2003_ ICertEncodeStringArray;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

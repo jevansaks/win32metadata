@@ -591,7 +591,7 @@ generic rows preserves all effective native versions and imported libraries
 in the actual Audio, Multimedia and Rpc consumers (200 binding occurrences).
 These are already-native redundancies, not newly authored facts.
 
-The current three RSP residues are **6 LastError / 1,166 availability /
+The current three RSP residues are **6 LastError / 565 availability /
 175 manual libraries**. This cleanup is separate from the 171 composite-IDL
 transfers and 16 already-native enum-scope redundancies below.
 
@@ -611,7 +611,7 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 | Namespace and external type identity | 2,259 namespace assignments; the 11 emitter type imports above | Projector/assembly ownership, including external WinRT contract identities. Do not invent C++ namespaces or native declarations to encode them. |
 | Generated library scan and documentation | 26,376 scanned module rows; 90,502 documentation mappings | Scanner output remains the default, not a header migration target. Documentation routing is outside functional WinMD equivalence. |
 
-Within the 1,166 availability rows, the 18 demonstrated exported-name/C++
+Within the 565 availability rows, the 18 demonstrated exported-name/C++
 overload cases, partial IRangeException/IResourceManager identities, missing
 upstream generator sources and four conditional MSXML6 namespace cases
 remain separate review categories. Missing IDL or a generated banner alone
@@ -648,9 +648,9 @@ the existing forward-declaration fixture now covers repeated inclusion
 outside the native interface guard. All 134 availability mechanism cases
 pass. No new vocabulary or production tooling is introduced.
 
-The continuation now contains 834 whole native-input transfers, 74 native
+That checkpoint contained 834 whole native-input transfers, 74 native
 redundancies and 1,534 ineffective-input retirements, plus the mixed font
-transfer. Availability has 1,166 rows. The refreshed original 713
+transfer. Availability had 1,166 rows. The refreshed original 713
 generated-owner cohort consists of the 127 Azroles/certificate facts just
 moved and 586 further admissible direct-header facts still requiring
 authoring and actual-consumer qualification. Across the complete retained
@@ -658,6 +658,55 @@ typed-owner matrix, 601 rows in 54 owners are admissible, eight require
 actual queued/composite-IDL identity review, and 26 lack complete native
 identity/owner evidence. These are unfinished work and distinct evidence
 categories, not 635 proven reader limitations.
+
+## Completing the admitted shipped-owner cohort
+
+The remaining 601 admissible availability facts now have native owners in
+54 selected-SDK shipped headers, including the WinRT, COM+, Active Directory,
+Fax, Tablet, Task Scheduler, WIA and synchronization families. Complete
+production ownership still places all 54 outside the 407-output MIDL queue;
+available but unqueued IDLs are not silently reclassified as queued outputs,
+nor are SDK-ingestion patches described as edits to separate upstream generators.
+The existing post-MIDL wildcard selects every complete pinned patch without
+changing the project recipe.
+
+All 54 complete patches replay byte-exactly from the selected SDK. Every
+previous native byte is conserved outside the new guarded compiler prefixes.
+All four configured consumer modes succeed across 43 scoped partitions;
+readback verifies 601 exact GUID/version facts in 699 actual bindings.
+Alternative WIA header sites share facts rather than receiving duplicate
+transfer credit. These are scoped consumer scrapes, not an additional complete
+reference/candidate SDK generation or a claim that every fact has four
+independently generated architecture bindings.
+
+The same direct-owner rule also applies to the actual named native enum
+`tag_IdentityUpdateEvent` in `IdentityProvider.h`. Its existing
+`[[clang::flag_enum]]` compiler-forward form replaces one emitter Flags row,
+without introducing a synthetic enum, changing Int32 storage or reordering
+the eight native values. Actual generated C# carries Flags before emitter
+sidecars. Three genuine-source target fixtures and eight existing native
+storage cases pass; its two parameter-association rows remain separate work.
+
+The continuation now has **1,436 whole native-input transfers**, 74 native
+redundancies and 1,534 ineffective-input retirements, plus the separate mixed
+font transfer. Current RSP residue is **6 / 565 / 175**. Enum JSON remains
+269 records / 1,876 members / 721 uses; emitter residue is now **1,305 rows**
+(13 additions, 23 Flags rows, 1,258 member remaps and 11 imports).
+All original 713 generated-owner facts have native authoring and actual
+fact-level consumer readback; across the old 899-row typed-owner matrix,
+eight queued/composite-IDL cases and 26 incomplete identity cases remain.
+The latter include non-GUID native types: failure of a GUID-oriented
+catalog match is not proof of missing native identity or a reader limitation.
+The wider residue still includes ordinary unfinished source authoring.
+
+Scoped builds retain cross-partition remap warnings against the existing
+WinSock x86 snapshot (`in_addr`, `in6_addr`, `sockaddr`, `timeval`, varying by
+mode). Their raw logs are preserved; no includes, global remap fallback or
+empty integrity scratch directory was added to hide them. They are not
+silently promoted to newly established source-reader defects or a passing
+full integrity result. Current ordinary run `47273072417` qualifies published
+952386, not this subsequent source group; final-image qualification of this
+group remains pending.
 
 ## Actual emitted 3f45 checkpoint
 

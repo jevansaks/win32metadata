@@ -200,6 +200,42 @@ namespace ClangSharpSourceToWinmdTests
         }
 
         [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void ShippedIdentityUpdateFlags_PreserveNativeEnum(string target)
+        {
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            string owner = File.ReadAllText(Path.Combine(LastErrorHeaderTests.RepositoryRoot(),
+                "generation", "WinSDK", "RecompiledIdlHeaders", "um", "IdentityProvider.h"));
+            string forward = Regex.Match(owner,
+                @"enum \[\[clang::flag_enum\]\] tag_IdentityUpdateEvent;").Value;
+            string definition = Regex.Match(owner,
+                @"enum tag_IdentityUpdateEvent\s*\{[^}]+\}\s*;").Value;
+            Assert.IsFalse(string.IsNullOrEmpty(forward));
+            Assert.IsFalse(string.IsNullOrEmpty(definition));
+            var result = fixture.Scrape(forward + "\n" + definition, target);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            using var pe = new PEReader(File.OpenRead(fixture.Emit()));
+            var reader = pe.GetMetadataReader();
+            var type = NativeTypedefHeaderTests.Type(reader, "tag_IdentityUpdateEvent");
+            var fields = type.GetFields().Select(reader.GetFieldDefinition).ToArray();
+            EnumAssociationHeaderTests.AssertSignature(reader,
+                fields.Single(field => reader.GetString(field.Name) == "value__").Signature,
+                0, SignatureTypeCode.Int32);
+            var members = fields.Where(field => !field.GetDefaultValue().IsNil).ToArray();
+            CollectionAssert.AreEqual(new[] { "IDENTITY_ASSOCIATED", "IDENTITY_DISASSOCIATED",
+                "IDENTITY_CREATED", "IDENTITY_IMPORTED", "IDENTITY_DELETED", "IDENTITY_PROPCHANGED",
+                "IDENTITY_CONNECTED", "IDENTITY_DISCONNECTED" },
+                members.Select(field => reader.GetString(field.Name)).ToArray());
+            CollectionAssert.AreEqual(new[] { 1, 2, 4, 8, 16, 32, 64, 128 },
+                members.Select(field => reader.GetBlobReader(
+                    reader.GetConstant(field.GetDefaultValue()).Value).ReadInt32()).ToArray());
+            Assert.AreEqual("FlagsAttribute", AttributeName(reader,
+                reader.GetCustomAttribute(type.GetCustomAttributes().Single())));
+        }
+
+        [DataTestMethod]
         [DataRow("signed char", "sbyte", "-128", SignatureTypeCode.SByte, "-128")]
         [DataRow("unsigned char", "byte", "255", SignatureTypeCode.Byte, "255")]
         [DataRow("short", "short", "-32768", SignatureTypeCode.Int16, "-32768")]

@@ -1,3 +1,11 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_17134_ IWinMLEvaluationContext;
+struct _Win32_SupportedOS_17134_ IWinMLModel;
+struct _Win32_SupportedOS_17134_ IWinMLRuntime;
+struct _Win32_SupportedOS_17134_ IWinMLRuntimeFactory;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

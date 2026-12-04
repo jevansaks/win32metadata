@@ -1,3 +1,9 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ ISCTE_EAS;
+struct _Win32_SupportedOS_Windows7_ IServiceLocationDescriptor;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

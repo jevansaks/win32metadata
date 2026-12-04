@@ -1,0 +1,16 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winsxs.h b/generation/WinSDK/RecompiledIdlHeaders/um/winsxs.h
+index 2abaff60..28572bd7 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/winsxs.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/winsxs.h
+@@ -1,3 +1,10 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_WindowsVista_ IAssemblyCache;
++struct _Win32_SupportedOS_WindowsVista_ IAssemblyCacheItem;
++struct _Win32_SupportedOS_WindowsVista_ IAssemblyName;
++#endif
++
+ 
+ 
+ /* this ALWAYS GENERATED file contains the definitions for the interfaces */

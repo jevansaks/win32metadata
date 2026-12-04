@@ -1,13 +1,52 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/cscobj.h b/generation/WinSDK/RecompiledIdlHeaders/um/cscobj.h
+index 964e1672..feee3547 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/cscobj.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/cscobj.h
-@@ -1,3 +1,4 @@
+@@ -1,3 +1,42 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_WindowsVista_ IEnumOfflineFilesItems;
++struct _Win32_SupportedOS_WindowsVista_ IEnumOfflineFilesSettings;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesCache;
++struct _Win32_SupportedOS_Windows7_ IOfflineFilesCache2;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesChangeInfo;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesConnectionInfo;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesDirectoryItem;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesDirtyInfo;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesErrorInfo;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesEvents;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesEvents2;
++struct _Win32_SupportedOS_Windows7_ IOfflineFilesEvents3;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesEventsFilter;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesFileItem;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesFileSysInfo;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesGhostInfo;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesItem;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesItemContainer;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesItemFilter;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesPinInfo;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesPinInfo2;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesProgress;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesServerItem;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesSetting;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesShareInfo;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesShareItem;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesSimpleProgress;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesSuspend;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesSuspendInfo;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesSyncConflictHandler;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesSyncErrorInfo;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesSyncErrorItemInfo;
++struct _Win32_SupportedOS_WindowsVista_ IOfflineFilesSyncProgress;
++struct _Win32_SupportedOS_Windows7_ IOfflineFilesTransparentCacheInfo;
++#endif
++
 +#include <win32metadata_annotations.h>
  
  
  /* this ALWAYS GENERATED file contains the definitions for the interfaces */
-@@ -4284,6 +4285,7 @@
+@@ -4284,6 +4323,7 @@ EXTERN_C const IID IID_IOfflineFilesChangeInfo;
      IOfflineFilesChangeInfo : public IUnknown
      {
      public:
