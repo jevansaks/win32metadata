@@ -14061,7 +14061,7 @@ EXTERN_C const IID IID_ITfCandidateListUIElement;
         
         virtual HRESULT STDMETHODCALLTYPE GetPageIndex( 
             /* [annotation][length_is][size_is][out] */ 
-            _Out_writes_to_(uSize,*puPageCnt)  UINT *pIndex,
+            _Out_writes_to_opt_(uSize,*puPageCnt)  UINT *pIndex,
             /* [annotation][in] */ 
             _In_  UINT uSize,
             /* [annotation][out] */ 
@@ -14162,7 +14162,7 @@ EXTERN_C const IID IID_ITfCandidateListUIElement;
         HRESULT ( STDMETHODCALLTYPE *GetPageIndex )( 
             __RPC__in ITfCandidateListUIElement * This,
             /* [annotation][length_is][size_is][out] */ 
-            _Out_writes_to_(uSize,*puPageCnt)  UINT *pIndex,
+            _Out_writes_to_opt_(uSize,*puPageCnt)  UINT *pIndex,
             /* [annotation][in] */ 
             _In_  UINT uSize,
             /* [annotation][out] */ 
@@ -14361,7 +14361,7 @@ EXTERN_C const IID IID_ITfCandidateListUIElementBehavior;
         HRESULT ( STDMETHODCALLTYPE *GetPageIndex )( 
             __RPC__in ITfCandidateListUIElementBehavior * This,
             /* [annotation][length_is][size_is][out] */ 
-            _Out_writes_to_(uSize,*puPageCnt)  UINT *pIndex,
+            _Out_writes_to_opt_(uSize,*puPageCnt)  UINT *pIndex,
             /* [annotation][in] */ 
             _In_  UINT uSize,
             /* [annotation][out] */ 

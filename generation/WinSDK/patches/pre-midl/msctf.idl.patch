@@ -101,3 +101,10 @@ index c88f8b83..a62c8943 100644
  cpp_quote("#include <winapifamily.h>")
  
  //+-------------------------------------------------------------------------
+@@ -2724,5 +2818,5 @@ interface ITfCandidateListUIElement : ITfUIElement
+     HRESULT GetSelection([out] UINT *puIndex);
+     HRESULT GetString([in] UINT uIndex, [out] BSTR *pstr);
+-    HRESULT GetPageIndex([out, size_is(uSize), length_is(*puPageCnt)] UINT *pIndex,
++    HRESULT GetPageIndex([out, size_is(uSize), length_is(*puPageCnt), annotation("_Out_writes_to_opt_(uSize,*puPageCnt)")] UINT *pIndex,
+                          [in] UINT uSize,
+                          [out] UINT *puPageCnt);

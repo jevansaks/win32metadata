@@ -644,8 +644,6 @@ TreeSetNamedSecurityInfoW::return=WIN32_ERROR
 DnsQuery_A::return=WIN32_ERROR
 DnsQuery_W::return=WIN32_ERROR
 DnsQuery_UTF8::return=WIN32_ERROR
-HttpSendResponseEntityBody::Reserved1=[Optional]
-HttpSendResponseEntityBody::Reserved2=[Optional]
 # powerbase.h
 PowerRegisterSuspendResumeNotification::return=WIN32_ERROR
 PowerUnregisterSuspendResumeNotification::return=WIN32_ERROR
@@ -1361,7 +1359,6 @@ IPsecSaCreateEnumHandle0::enumHandle=IPSEC_SA_ENUM_HANDLE*
 IPsecSaEnum0::enumHandle=IPSEC_SA_ENUM_HANDLE
 IPsecSaEnum1::enumHandle=IPSEC_SA_ENUM_HANDLE
 IPsecSaDestroyEnumHandle0::enumHandle=IPSEC_SA_ENUM_HANDLE
-ITfCandidateListUIElement::GetPageIndex::pIndex=[Optional]
 RasEnumConnectionsA::param0=[NativeArrayInfo(CountParamIndex = 2), MemorySize(BytesParamIndex = 1)]
 RasEnumConnectionsW::param0=[NativeArrayInfo(CountParamIndex = 2), MemorySize(BytesParamIndex = 1)]
 MsiDatabaseGenerateTransformA::iReserved1=[Reserved]

@@ -246,6 +246,112 @@ namespace ClangSharpSourceToWinmdTests
         [DataRow("i686-pc-windows-msvc")]
         [DataRow("x86_64-pc-windows-msvc")]
         [DataRow("aarch64-pc-windows-msvc")]
+        public void CandidatePageIndex_HeaderOnlyPreservesOptionalOutputCapacity(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string control = System.Text.Encoding.Latin1.GetString(PropertyComOutputHeaderTests.ReadOriginalBytes(
+                "RecompiledIdlHeaders/um/msctf.h", "810932b1f330531c35c68742055c542f4060ea42"));
+            string current = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "msctf.h"));
+            const string pattern = @"virtual HRESULT STDMETHODCALLTYPE GetPageIndex\([^;]+?=\s*0;";
+            var old = Regex.Matches(control, pattern);
+            var native = Regex.Matches(current, pattern);
+            Assert.AreEqual(1, old.Count);
+            Assert.AreEqual(1, native.Count);
+            const string prefix = "#define STDMETHODCALLTYPE __stdcall\ntypedef long HRESULT;\ntypedef unsigned int UINT;\n" +
+                "struct __declspec(uuid(\"ea1ea138-19df-11d7-a6d2-00065b84435c\")) ITfCandidateListUIElement {\n";
+            var remaps = new Dictionary<string, string> { ["ITfCandidateListUIElement::GetPageIndex::pIndex"] = "[Optional]" };
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(prefix + old[0].Value + "\n};", target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            byte[] expected = File.ReadAllBytes(fixture.Emit(remaps));
+            result = fixture.Scrape(prefix + native[0].Value + "\n};", target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            string output = fixture.Emit();
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(remaps)));
+            Assert.AreEqual(old[0].Value.Replace("_Out_writes_to_(uSize,*puPageCnt)",
+                "_Out_writes_to_opt_(uSize,*puPageCnt)", StringComparison.Ordinal), native[0].Value);
+            using var pe = new PEReader(File.OpenRead(output));
+            var reader = pe.GetMetadataReader();
+            var method = NativeTypedefHeaderTests.Type(reader, "ITfCandidateListUIElement")
+                .GetMethods().Select(reader.GetMethodDefinition).Single();
+            var parameters = method.GetParameters().Select(reader.GetParameter)
+                .Where(parameter => parameter.SequenceNumber != 0).ToArray();
+            CollectionAssert.AreEqual(new[] { "pIndex", "uSize", "puPageCnt" },
+                parameters.Select(p => reader.GetString(p.Name)).ToArray());
+            CollectionAssert.AreEqual(new[] { ParameterAttributes.Out | ParameterAttributes.Optional,
+                ParameterAttributes.In, ParameterAttributes.Out }, parameters.Select(p => p.Attributes).ToArray());
+            var count = reader.GetBlobReader(parameters[0].GetCustomAttributes().Select(reader.GetCustomAttribute)
+                .Single(a => AttributeName(reader, a) == "NativeArrayInfoAttribute").Value);
+            Assert.AreEqual((ushort)1, count.ReadUInt16());
+            Assert.AreEqual((ushort)1, count.ReadUInt16());
+            Assert.AreEqual((byte)0x53, count.ReadByte());
+            Assert.AreEqual((byte)0x06, count.ReadByte());
+            Assert.AreEqual("CountParamIndex", count.ReadSerializedString());
+            Assert.AreEqual((short)1, count.ReadInt16());
+            Assert.AreEqual(0, count.RemainingBytes);
+            var signature = reader.GetBlobReader(method.Signature);
+            signature.ReadSignatureHeader();
+            Assert.AreEqual(3, signature.ReadCompressedInteger());
+            Assert.AreEqual(SignatureTypeCode.Int32, signature.ReadSignatureTypeCode());
+            Assert.AreEqual(SignatureTypeCode.Pointer, signature.ReadSignatureTypeCode());
+            Assert.AreEqual(SignatureTypeCode.UInt32, signature.ReadSignatureTypeCode());
+            Assert.AreEqual(SignatureTypeCode.UInt32, signature.ReadSignatureTypeCode());
+            Assert.AreEqual(SignatureTypeCode.Pointer, signature.ReadSignatureTypeCode());
+            Assert.AreEqual(SignatureTypeCode.UInt32, signature.ReadSignatureTypeCode());
+            Assert.AreEqual(0, signature.RemainingBytes);
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void HttpReservedInputs_RetiringEitherOptionalRowPreservesCompleteMetadata(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string native = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "http.h"));
+            var declarations = Regex.Matches(native, @"HTTPAPI_LINKAGE\s+ULONG\s+WINAPI\s+HttpSendResponseEntityBody\(\s*IN HANDLE RequestQueueHandle,[^;]+\);");
+            Assert.AreEqual(1, declarations.Count);
+            const string prefix = "#define HTTPAPI_LINKAGE\n#define WINAPI __stdcall\n#define IN\n#define OUT\n#define OPTIONAL\n" +
+                "typedef void* HANDLE;\ntypedef unsigned long long HTTP_REQUEST_ID;\ntypedef unsigned long ULONG;\n" +
+                "typedef unsigned short USHORT;\ntypedef void* PVOID;\ntypedef ULONG* PULONG;\n" +
+                "typedef struct HTTP_DATA_CHUNK HTTP_DATA_CHUNK, *PHTTP_DATA_CHUNK;\ntypedef struct OVERLAPPED* LPOVERLAPPED;\n" +
+                "typedef struct HTTP_LOG_DATA* PHTTP_LOG_DATA;\n";
+            var remaps = new Dictionary<string, string> { ["HttpSendResponseEntityBody::Reserved1"] = "[Optional]",
+                ["HttpSendResponseEntityBody::Reserved2"] = "[Optional]" };
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(prefix + declarations[0].Value, target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            byte[] expected = File.ReadAllBytes(fixture.Emit(remaps));
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(
+                new Dictionary<string, string> { [remaps.Keys.First()] = "[Optional]" })));
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(
+                new Dictionary<string, string> { [remaps.Keys.Last()] = "[Optional]" })));
+            string output = fixture.Emit();
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
+            using var pe = new PEReader(File.OpenRead(output));
+            var reader = pe.GetMetadataReader();
+            var method = reader.MethodDefinitions.Select(reader.GetMethodDefinition)
+                .Single(m => reader.GetString(m.Name) == "HttpSendResponseEntityBody");
+            var parameters = method.GetParameters().Select(reader.GetParameter)
+                .Where(parameter => parameter.SequenceNumber != 0).ToArray();
+            Assert.AreEqual(10, parameters.Length);
+            var signature = reader.GetBlobReader(method.Signature);
+            signature.ReadSignatureHeader();
+            Assert.AreEqual(10, signature.ReadCompressedInteger());
+            Assert.AreEqual(SignatureTypeCode.UInt32, signature.ReadSignatureTypeCode());
+            foreach (int i in new[] { 6, 7 })
+            {
+                Assert.AreEqual("Reserved" + (i - 5), reader.GetString(parameters[i].Name));
+                Assert.AreEqual(ParameterAttributes.Optional, parameters[i].Attributes);
+                AssertAttribute(reader, parameters[i], "ReservedAttribute");
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
         public void NativeSal_PreservesDirectionOptionalReservedComPointerAndByteCapacity(string target)
         {
             using var fixture = new LastErrorHeaderTests.Fixture();
