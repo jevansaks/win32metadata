@@ -421,6 +421,7 @@ struct _Win32_SupportedOS_WindowsVista_ INetFwServices;
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_Windows8_
 HRESULT
 WINAPI
 NetworkIsolationSetupAppContainerBinaries (
@@ -507,6 +508,7 @@ typedef void (CALLBACK *PAC_CHANGES_CALLBACK_FN) (
     _In_ const INET_FIREWALL_AC_CHANGE *pChange
     );
 
+_Win32_SupportedOS_Windows8_
 DWORD
 WINAPI
 NetworkIsolationRegisterForAppContainerChanges(
@@ -515,24 +517,28 @@ NetworkIsolationRegisterForAppContainerChanges(
     _In_opt_ PVOID context,
     _Out_ HANDLE *registrationObject
     );
+_Win32_SupportedOS_Windows8_
 DWORD
 WINAPI
 NetworkIsolationUnregisterForAppContainerChanges(
     _In_ HANDLE registrationObject 
     );
 _Win32_ImportLibrary_("Firewallapi.dll")
+_Win32_SupportedOS_Windows8_
 HRESULT
 WINAPI
 NetworkIsolationEnumerateAppContainerRules(
     _Outptr_ IEnumVARIANT ** newEnum
     );
 
+_Win32_SupportedOS_Windows8_
 DWORD
 WINAPI
 NetworkIsolationFreeAppContainers(
     _In_ PINET_FIREWALL_APP_CONTAINER pPublicAppCs 
     );
 
+_Win32_SupportedOS_Windows8_
 DWORD
 WINAPI
 NetworkIsolationEnumAppContainers(
@@ -540,12 +546,14 @@ NetworkIsolationEnumAppContainers(
     _Out_ DWORD *pdwNumPublicAppCs,
     _Outptr_result_buffer_(*pdwNumPublicAppCs) PINET_FIREWALL_APP_CONTAINER *ppPublicAppCs 
     );
+_Win32_SupportedOS_Windows8_
 DWORD
 WINAPI
 NetworkIsolationGetAppContainerConfig(
     _Out_ DWORD *pdwNumPublicAppCs,
     _Outptr_result_buffer_(*pdwNumPublicAppCs) PSID_AND_ATTRIBUTES *appContainerSids
     );
+_Win32_SupportedOS_Windows8_
 DWORD
 WINAPI
 NetworkIsolationSetAppContainerConfig(
@@ -563,6 +571,7 @@ typedef enum _NETISO_ERROR_TYPE
     NETISO_ERROR_TYPE_MAX                       = 0x04
 } NETISO_ERROR_TYPE;
 #endif //__NET_ISOLATION_DIAG_TYPES__
+_Win32_SupportedOS_Windows8_
 DWORD
 WINAPI
 NetworkIsolationDiagnoseConnectFailureAndGetInfo(
@@ -579,6 +588,7 @@ typedef void (CALLBACK *PNETISO_EDP_ID_CALLBACK_FN) (
 #define NETISO_GEID_FOR_WDAG 0x01
 #define NETISO_GEID_FOR_NEUTRAL_AWARE 0x02
 _Win32_ImportLibrary_("Firewallapi.dll")
+_Win32_SupportedOS_10240_
 DWORD
 WINAPI
 NetworkIsolationGetEnterpriseIdAsync(
@@ -589,6 +599,7 @@ NetworkIsolationGetEnterpriseIdAsync(
     _Out_  HANDLE *hOperation 
     );
 _Win32_ImportLibrary_("Firewallapi.dll")
+_Win32_SupportedOS_10240_
 DWORD
 WINAPI
 NetworkIsolationGetEnterpriseIdClose(

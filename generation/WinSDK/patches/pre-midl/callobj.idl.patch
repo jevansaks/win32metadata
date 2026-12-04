@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/callobj.idl b/generation/WinSDK/RecompiledIdlHeaders/um/callobj.idl
-index 8e441d0a..eaa86a2f 100644
+index 8e441d0a..86ede3e2 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/callobj.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/callobj.idl
 @@ -1,3 +1,13 @@
@@ -17,7 +17,13 @@ index 8e441d0a..eaa86a2f 100644
  /* 
  
     CallObjects: A  Suite of Interfaces for Manipulating CallFrames as Objects
-@@ -344,7 +354,7 @@ interface ICallFrameAPIs {
+@@ -339,12 +349,13 @@ cpp_quote("#define CALLFRAME_E_COULDNTMAKECALL _HRESULT_TYPEDEF_(  0x8004d091 )"
+ [uuid(15B51D8B-9BF6-11d1-B888-00C04FB9618A), local] 
+ interface ICallFrameAPIs {
+ 
++	[annotation("_Win32_SupportedOS_Windows2000_")]
+ 	HRESULT __stdcall CoGetInterceptor
+ 	(
  		[in]   REFIID iidIntercepted,
  		[in]   IUnknown* punkOuter, 
  		[in]   REFIID iid,
@@ -26,7 +32,7 @@ index 8e441d0a..eaa86a2f 100644
  	);
  
  
-@@ -354,7 +364,7 @@ interface ICallFrameAPIs {
+@@ -354,7 +365,7 @@ interface ICallFrameAPIs {
  		[in]   IUnknown* punkOuter,
  		[in]   ITypeInfo* typeInfo,
  		[in]   REFIID iid,        

@@ -575,7 +575,7 @@ generic rows preserves all effective native versions and imported libraries
 in the actual Audio, Multimedia and Rpc consumers (200 binding occurrences).
 These are already-native redundancies, not newly authored facts.
 
-The current three RSP residues are **6 LastError / 1,382 availability /
+The current three RSP residues are **6 LastError / 1,370 availability /
 175 manual libraries**. This cleanup is separate from the 171 composite-IDL
 transfers and 16 already-native enum-scope redundancies below.
 
@@ -595,14 +595,41 @@ overlap. None of these raw totals is a count of demonstrated reader gaps.
 | Namespace and external type identity | 2,259 namespace assignments; the 11 emitter type imports above | Projector/assembly ownership, including external WinRT contract identities. Do not invent C++ namespaces or native declarations to encode them. |
 | Generated library scan and documentation | 26,376 scanned module rows; 90,502 documentation mappings | Scanner output remains the default, not a header migration target. Documentation routing is outside functional WinMD equivalence. |
 
-Within the 1,382 availability rows, the 18 demonstrated exported-name/C++
+Within the 1,370 availability rows, the 18 demonstrated exported-name/C++
 overload cases, partial IRangeException/IResourceManager identities, missing
-authoritative IDL for always-generated headers and four conditional MSXML6
-namespace cases remain concrete, separate boundaries. The 175 manual-module
+upstream generator sources and four conditional MSXML6 namespace cases
+remain separate review categories. Missing IDL or a generated banner alone
+is not an ingestion prohibition: genuinely shipped direct headers outside
+the captured production MIDL queue are being re-evaluated under the existing
+SDK patch rule. The 175 manual-module
 rows remain 145 p2p, 27 CLR and three OPMXbox compatibility cases. The six
 LastError entries are the explicit AllJoyn compatibility hold.
 Unfinished supported authoring remains, so this is not a claim that the
 remaining totals are the final minimal non-header set.
+
+## Remaining original-IDL export availability
+
+Twelve further availability rows now belong to their actual original-IDL
+declarations: eleven NetworkIsolation exports in `netfw.idl`, and
+`CoGetInterceptor` in `callobj.idl`. The former use existing three-fragment
+`cpp_quote` prototypes; the latter is a native function in the local
+`ICallFrameAPIs` interface. These were unfinished supported authoring, not
+new reader limitations. Existing Windows 8, build 10240 and Windows 2000
+vocabulary supplies the exact prior effective version for each import.
+
+Both complete pre-MIDL patches replay against the selected SDK. Actual MIDL
+with the ten converted import/include dependencies preserves every previous
+header byte after removing the twelve exact added carriers and normalizing
+CRLF. Actual common WindowsFirewall and Com.CallObj consumers retain all
+twelve exact availability payloads, native signatures, imported modules and
+error-capture settings after the corresponding RSP rows are removed.
+The scanner-selected modules remain the default; no library rows or tooling
+are changed. Whole ordinary-image comparison is still pending.
+
+The continuation now has 629 whole native-input transfers, 74 already-native
+redundancies and 1,534 ineffective-input retirements, plus the separately
+counted mixed font-clip transfer. The three RSP residues are
+6 LastError / 1,370 availability / 175 manual libraries.
 
 ## Already-native enum scope bridges
 
@@ -743,8 +770,9 @@ The generic IRangeException row remains: MsHTML's
 `3051072d-98b5-11cf-bb82-00aa00bdce0b` identity is annotated, but WindowsSync's
 `75ae8777-6848-49f7-956c-a3a92f5096e8` still lacks an admitted authoritative
 IDL owner. Four conditional MSXML6 namespace cases also remain separate.
-Missing authoritative IDL for an always-generated header is not permission
-to patch that header directly.
+Actual queued regeneration outputs still require their original IDL.
+For unqueued genuinely shipped direct headers, a missing generator source
+is an upstream-porting provenance note, not a blanket SDK-ingestion ban.
 
 All 224 MIDL owners compile. After removing the new owner preamble,
 67 complete headers conserve all previous bytes; 157 expose existing

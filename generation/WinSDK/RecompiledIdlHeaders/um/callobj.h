@@ -1406,6 +1406,8 @@ extern RPC_IF_HANDLE __MIDL_itf_callobj_0000_0007_v0_0_s_ifspec;
 /* interface ICallFrameAPIs */
 /* [local][uuid] */ 
 
+/* [annotation] */ 
+_Win32_SupportedOS_Windows2000_
 HRESULT __stdcall CoGetInterceptor( 
     /* [annotation][in] */ 
     _In_  REFIID iidIntercepted,
