@@ -5326,7 +5326,7 @@ interface IWMDRMMessageParser : IUnknown
     // the Device Certificate, Device Id and action
     //
     HRESULT ParseLicenseRequestMsg(
-            [in, size_is(pbLicenseRequestMsg)] BYTE *pbLicenseRequestMsg,
+            [in, size_is(cbLicenseRequestMsg)] BYTE *pbLicenseRequestMsg,
             [in] DWORD cbLicenseRequestMsg,
             [out] INSSBuffer **ppDeviceCert,
             [out] DRM_VAL16 *pDeviceSerialNumber,

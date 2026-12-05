@@ -549,7 +549,7 @@ _Win32_SupportedOS_16299_
 STDAPI_(VOID)
 CfReleaseTransferKey(
     _In_ HANDLE FileHandle,
-    _Out_ CF_TRANSFER_KEY* TransferKey
+    _In_ CF_TRANSFER_KEY* TransferKey
     );
 
 

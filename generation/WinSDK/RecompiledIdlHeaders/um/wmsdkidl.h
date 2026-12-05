@@ -20558,7 +20558,7 @@ EXTERN_C const IID IID_IWMDRMMessageParser;
         
         virtual HRESULT STDMETHODCALLTYPE ParseLicenseRequestMsg( 
             /* [annotation][size_is][in] */ 
-            _In_reads_(pbLicenseRequestMsg)  BYTE *pbLicenseRequestMsg,
+            _In_reads_(cbLicenseRequestMsg)  BYTE *pbLicenseRequestMsg,
             /* [annotation][in] */ 
             _In_  DWORD cbLicenseRequestMsg,
             /* [annotation][out] */ 
@@ -20609,7 +20609,7 @@ EXTERN_C const IID IID_IWMDRMMessageParser;
         HRESULT ( STDMETHODCALLTYPE *ParseLicenseRequestMsg )( 
             __RPC__in IWMDRMMessageParser * This,
             /* [annotation][size_is][in] */ 
-            _In_reads_(pbLicenseRequestMsg)  BYTE *pbLicenseRequestMsg,
+            _In_reads_(cbLicenseRequestMsg)  BYTE *pbLicenseRequestMsg,
             /* [annotation][in] */ 
             _In_  DWORD cbLicenseRequestMsg,
             /* [annotation][out] */ 

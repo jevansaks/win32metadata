@@ -546,6 +546,195 @@ namespace ClangSharpSourceToWinmdTests
         [DataRow("i686-pc-windows-msvc")]
         [DataRow("x86_64-pc-windows-msvc")]
         [DataRow("aarch64-pc-windows-msvc")]
+        public void CloudDhcpAndWts_HeaderOnlyPreserveNativeContracts(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string folder = Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um");
+            string[] files = { "cfapi.h", "dhcpsapi.h", "WtsApi32.h" };
+            string[] patterns = { @"STDAPI_\(VOID\)\s*CfReleaseTransferKey\([^;]+\);",
+                @"DWORD DHCP_API_FUNCTION\s*DhcpEnumSubnets\([^;]+\);",
+                @"HANDLE\s*WINAPI\s*WTSVirtualChannelOpen\([^;]+\);" };
+            string Declarations(bool original) => string.Join("\n", files.Select((file, i) =>
+            {
+                string text = original
+                    ? System.Text.Encoding.Latin1.GetString(PropertyComOutputHeaderTests.ReadOriginalBytes(
+                        "RecompiledIdlHeaders/um/" + file, "343fb5aae41a36e3cf3d04aeec0161249e3c50a9"))
+                    : File.ReadAllText(Path.Combine(folder, file));
+                var matches = Regex.Matches(text, patterns[i]);
+                Assert.AreEqual(1, matches.Count, file);
+                return matches[0].Value;
+            }));
+            const string prefix = "#define STDAPI_(type) type __stdcall\n#define DHCP_API_FUNCTION __stdcall\n" +
+                "#define DHCP_CONST const\n#define WINAPI __stdcall\n#define IN\n" +
+                "typedef void VOID; typedef void* HANDLE; typedef long long CF_TRANSFER_KEY;\n" +
+                "typedef unsigned long DWORD; typedef wchar_t WCHAR; typedef char* LPSTR;\n" +
+                "typedef unsigned long DHCP_RESUME_HANDLE;\n" +
+                "struct DHCP_IP_ARRAY { DWORD NumElements; DWORD* Elements; };\n" +
+                "typedef DHCP_IP_ARRAY* LPDHCP_IP_ARRAY;\n";
+            var remaps = new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                ["CfReleaseTransferKey::TransferKey"] = "[-Out][In]",
+                ["DhcpEnumSubnets::EnumInfo"] = "[-In]",
+                ["WTSVirtualChannelOpen::hServer"] = "[Optional][Reserved]",
+            };
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(prefix + Declarations(true), target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            byte[] expected = File.ReadAllBytes(fixture.Emit(remaps));
+            foreach (string missing in remaps.Keys)
+            {
+                var partial = remaps.Where(pair => pair.Key != missing)
+                    .ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
+                CollectionAssert.AreNotEqual(expected, File.ReadAllBytes(fixture.Emit(partial)), missing);
+            }
+            result = fixture.Scrape(prefix + Declarations(false), target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            string output = fixture.Emit();
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
+            for (int mask = 1; mask < 8; mask++)
+            {
+                var matching = remaps.Where((pair, i) => (mask & (1 << i)) != 0)
+                    .ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
+                CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(matching)), mask.ToString());
+            }
+            using var pe = new PEReader(File.OpenRead(output));
+            var reader = pe.GetMetadataReader();
+            Parameter[] Parameters(string name) => reader.MethodDefinitions.Select(reader.GetMethodDefinition)
+                .Single(method => reader.GetString(method.Name) == name).GetParameters()
+                .Select(reader.GetParameter).Where(parameter => parameter.SequenceNumber != 0).ToArray();
+            var key = Parameters("CfReleaseTransferKey");
+            Assert.AreEqual(2, key.Length);
+            Assert.AreEqual("TransferKey", reader.GetString(key[1].Name));
+            Assert.AreEqual(ParameterAttributes.In, key[1].Attributes);
+            var dhcp = Parameters("DhcpEnumSubnets");
+            Assert.AreEqual(6, dhcp.Length);
+            Assert.AreEqual(ParameterAttributes.In | ParameterAttributes.Out, dhcp[1].Attributes);
+            Assert.AreEqual("EnumInfo", reader.GetString(dhcp[3].Name));
+            Assert.AreEqual(ParameterAttributes.Out, dhcp[3].Attributes);
+            var channel = Parameters("WTSVirtualChannelOpen");
+            Assert.AreEqual(3, channel.Length);
+            Assert.AreEqual("hServer", reader.GetString(channel[0].Name));
+            Assert.AreEqual(ParameterAttributes.Optional, channel[0].Attributes);
+            AssertAttribute(reader, channel[0], "ReservedAttribute");
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void SysAllocStringByteLen_HeaderOnlyPreservesNullableBinaryCount(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string original = System.Text.Encoding.Latin1.GetString(PropertyComOutputHeaderTests.ReadOriginalBytes(
+                "RecompiledIdlHeaders/um/OleAuto.h", "343fb5aae41a36e3cf3d04aeec0161249e3c50a9"));
+            string current = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "OleAuto.h"));
+            string Declaration(string text)
+            {
+                var matches = Regex.Matches(text, @"WINOLEAUTAPI_\(BSTR\)\s*SysAllocStringByteLen\([^;]+\);");
+                Assert.AreEqual(1, matches.Count);
+                return matches[0].Value;
+            }
+            const string prefix = "#define WINOLEAUTAPI_(type) type __stdcall\n" +
+                "typedef wchar_t* BSTR; typedef const char* LPCSTR; typedef unsigned int UINT;\n";
+            var remaps = new Dictionary<string, string>
+                { ["SysAllocStringByteLen::psz"] = "[NativeArrayInfo(CountParamIndex = 1)]" };
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(prefix + Declaration(original), target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            byte[] expected = File.ReadAllBytes(fixture.Emit(remaps));
+            CollectionAssert.AreNotEqual(expected, File.ReadAllBytes(fixture.Emit()));
+            string declaration = Declaration(current);
+            Assert.IsFalse(declaration.Contains("_z_", StringComparison.Ordinal));
+            result = fixture.Scrape(prefix + declaration, target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            string output = fixture.Emit();
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(remaps)));
+            using var pe = new PEReader(File.OpenRead(output));
+            var reader = pe.GetMetadataReader();
+            var method = reader.MethodDefinitions.Select(reader.GetMethodDefinition)
+                .Single(method => reader.GetString(method.Name) == "SysAllocStringByteLen");
+            var parameters = method.GetParameters().Select(reader.GetParameter)
+                .Where(parameter => parameter.SequenceNumber != 0).ToArray();
+            Assert.AreEqual(2, parameters.Length);
+            Assert.AreEqual("psz", reader.GetString(parameters[0].Name));
+            Assert.AreEqual(ParameterAttributes.In | ParameterAttributes.Optional, parameters[0].Attributes);
+            AssertAttribute(reader, parameters[0], "ConstAttribute");
+            var attributes = parameters[0].GetCustomAttributes().Select(reader.GetCustomAttribute).ToArray();
+            Assert.IsFalse(attributes.Any(attribute => AttributeName(reader, attribute) == "MemorySizeAttribute"));
+            Assert.IsFalse(attributes.Any(attribute => AttributeName(reader, attribute) == "NotNullTerminatedAttribute"));
+            var count = reader.GetBlobReader(attributes
+                .Single(attribute => AttributeName(reader, attribute) == "NativeArrayInfoAttribute").Value);
+            Assert.AreEqual((ushort)1, count.ReadUInt16());
+            Assert.AreEqual((ushort)1, count.ReadUInt16());
+            Assert.AreEqual((byte)0x53, count.ReadByte());
+            Assert.AreEqual((byte)0x06, count.ReadByte());
+            Assert.AreEqual("CountParamIndex", count.ReadSerializedString());
+            Assert.AreEqual((short)1, count.ReadInt16());
+            Assert.AreEqual(0, count.RemainingBytes);
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void WmLicenseRequest_HeaderOnlyPreservesInputByteCount(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string original = System.Text.Encoding.Latin1.GetString(PropertyComOutputHeaderTests.ReadOriginalBytes(
+                "RecompiledIdlHeaders/um/wmsdkidl.h", "343fb5aae41a36e3cf3d04aeec0161249e3c50a9"));
+            string current = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "wmsdkidl.h"));
+            string Declaration(string text)
+            {
+                var matches = Regex.Matches(text, @"virtual HRESULT STDMETHODCALLTYPE ParseLicenseRequestMsg\([^;]+?=\s*0;");
+                Assert.AreEqual(1, matches.Count);
+                return matches[0].Value;
+            }
+            const string prefix = "#define STDMETHODCALLTYPE __stdcall\ntypedef long HRESULT;\n" +
+                "typedef unsigned char BYTE; typedef unsigned long DWORD; typedef wchar_t* BSTR;\n" +
+                "struct INSSBuffer { int tag; }; struct DRM_VAL16 { BYTE data[16]; };\n" +
+                "struct __declspec(uuid(\"A73A0072-25A0-4c99-B4A5-EDE8101A6C39\")) IWMDRMMessageParser {\n";
+            var remaps = new Dictionary<string, string>
+            {
+                ["IWMDRMMessageParser::ParseLicenseRequestMsg::pbLicenseRequestMsg"] =
+                    "[NativeArrayInfo(CountParamIndex = 1)]",
+            };
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(prefix + Declaration(original) + "\n};", target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            byte[] expected = File.ReadAllBytes(fixture.Emit(remaps));
+            CollectionAssert.AreNotEqual(expected, File.ReadAllBytes(fixture.Emit()));
+            result = fixture.Scrape(prefix + Declaration(current) + "\n};", target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            string output = fixture.Emit();
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(remaps)));
+            using var pe = new PEReader(File.OpenRead(output));
+            var reader = pe.GetMetadataReader();
+            var method = NativeTypedefHeaderTests.Type(reader, "IWMDRMMessageParser")
+                .GetMethods().Select(reader.GetMethodDefinition).Single();
+            var parameters = method.GetParameters().Select(reader.GetParameter)
+                .Where(parameter => parameter.SequenceNumber != 0).ToArray();
+            CollectionAssert.AreEqual(new[] { "pbLicenseRequestMsg", "cbLicenseRequestMsg",
+                "ppDeviceCert", "pDeviceSerialNumber", "pbstrAction" },
+                parameters.Select(parameter => reader.GetString(parameter.Name)).ToArray());
+            Assert.AreEqual(ParameterAttributes.In, parameters[0].Attributes);
+            Assert.AreEqual(ParameterAttributes.In, parameters[1].Attributes);
+            var count = reader.GetBlobReader(parameters[0].GetCustomAttributes().Select(reader.GetCustomAttribute)
+                .Single(attribute => AttributeName(reader, attribute) == "NativeArrayInfoAttribute").Value);
+            Assert.AreEqual((ushort)1, count.ReadUInt16());
+            Assert.AreEqual((ushort)1, count.ReadUInt16());
+            Assert.AreEqual((byte)0x53, count.ReadByte());
+            Assert.AreEqual((byte)0x06, count.ReadByte());
+            Assert.AreEqual("CountParamIndex", count.ReadSerializedString());
+            Assert.AreEqual((short)1, count.ReadInt16());
+            Assert.AreEqual(0, count.RemainingBytes);
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
         public void NativeSal_PreservesDirectionOptionalReservedComPointerAndByteCapacity(string target)
         {
             using var fixture = new LastErrorHeaderTests.Fixture();

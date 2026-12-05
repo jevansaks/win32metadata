@@ -1,5 +1,112 @@
 # Working-first recovery and sidecar reduction
 
+## Five honest native SAL transfers after qualified 343f
+
+The next scoped subset retires five complete member-remap rows using existing
+stock SAL, with no reader, vocabulary, projection-policy or helper changes.
+Ordinary CI and actual image/API/raw qualification are still pending;
+`343fb5aae41a36e3cf3d04aeec0161249e3c50a9` remains the actual-qualified control.
+
+The directly consumed owners now express the already-published contract:
+`CfReleaseTransferKey::TransferKey` is `_In_`, not the getter's `_Out_`;
+`DhcpEnumSubnets::EnumInfo` is required `_Out_` receiving storage while
+`ResumeHandle` remains In/Out; and `WTSVirtualChannelOpen::hServer` is the
+documented `_Reserved_` NULL sentinel, preserving Optional/Reserved without
+inventing an In flag. This WTS selector is separate from the held WTS15
+native-direction corrections. Their existing complete post-MIDL patches
+replay from the genuine selected SDK.
+
+`SysAllocStringByteLen::psz` uses `_In_reads_opt_(len)`, not a false z-string
+precondition: NULL, embedded NULs and nonterminated binary storage are valid.
+Its element is one-byte CHAR, so the existing count index 1 is preserved
+without changing to MemorySize or adding NotNullTerminated. Native consumers
+cover NULL and a nonterminated three-byte buffer containing an embedded NUL.
+
+Authoritative queued `wmsdkidl.idl` corrects
+`ParseLicenseRequestMsg`'s `size_is(pbLicenseRequestMsg)` self-reference to
+`size_is(cbLicenseRequestMsg)`, the adjacent UInt32 byte count. Genuine
+pre-MIDL patching, complete import/include conversion and production MIDL
+switches reproduce the retained owned baseline exactly. Only the two
+selected C++/C-vtable SAL sites change in the complete candidate; the
+complete `dshowasf` reverse candidate and its fresh baseline both equal the
+unchanged retained header. These two physical sites are one logical fact.
+
+The sixth attempted selector,
+`INetCfgComponentUpperEdge::AddInterfacesToAdapter::pAdapter`, remains a
+replay hold, not an unsupported SAL-reader claim. Its honest `_In_` candidate
+changes only the two selected sites relative to its own fresh MIDL baseline,
+but that OWN unchanged baseline differs from retained `netcfgn.h` at
+50 RPC This lines and zero other unique/optional sites. The entire unmasked
+baseline/candidate/drift is retained privately. Neither those unrelated
+changes nor a hand-grafted generated-header edit is published: original
+`netcfgn.idl`, `netcfgn.h`, project selection and the complete sidecar row
+remain byte-unchanged. This is separate from the Netcfgx Optional boundary.
+
+All 62 related parameter/owning-patch regressions pass, including nine new
+three-target identities, complete legacy/header-only/matching WinMD byte
+comparisons, all eight matching sidecar subsets for the three direct facts,
+and individual missing-old-row controls. The genuine whole Windows Media
+owning-patch/MIDL replay regression also passes. MSVC C/C++ x86/x64/ARM64
+passes 18 complete consumers with all COFF bytes except timestamps identical,
+using the unchanged production `inc/sal.h`.
+
+All four configured production scrape modes are captured for Cloudapi, Dhcp,
+ComOle, TermServ, WmFormat and Media.DShow. Twelve complete source pairs
+represent six distinct current producers and six selected physical bindings:
+four direct APIs plus the WM wrapper/delegate. Every nonselected source byte,
+repeated-source hash and complete build/producer warning sequence is exact;
+Media.DShow is entirely unchanged. Proofs use the exact proposed overlay
+with unchanged retained reverse/held headers, not fresh substituted controls.
+Source-conservation SHA256:
+`DD8C392A0D2F5385B636B251986C7BB77637AFB1394B3F7F417CF3DBE3B295D3`.
+Final five-only production patch replay SHA256:
+`8480F04FEE14530066FB4328F5AA903EFF827726CF021905B4D637D4C21C3C75`.
+
+Pending actual qualification, scoped ledgers are **1,529 native transfers /
+80 native redundancies /four manual redundancies /1,538 ineffective-input
+retirements**, with **1,221 member remaps /1,245 emitter rows /22 ComOutPtr
+occurrences**. This batch is five transfers, not redundancy cleanup.
+The corrected bounded SAL census would leave 92 rows/91 selectors: six
+replay-boundary rows, 36 correction rows/35 selectors, 21 policy rows and
+29 missing-proof rows including 17 fields. All six ordinary hypotheses in
+this particular selection have been attempted; that is not global exhaustion.
+Audio/OLEDB, descriptor/TranslateColor/size-field corrections, WTS/ActiveObject/
+MSI readbacks and all earlier compatibility/policy holds remain explicit.
+
+## Actual 343f qualification closed
+
+Exact `343fb5aae41a36e3cf3d04aeec0161249e3c50a9` is now the
+actual-qualified control. Its sole ordinary run `47448061160`, attempt 1/
+pull_request, succeeds in all ten jobs in 67m14s. All eight authenticated
+actual TRX preserve every original identity and execution multiplicity:
+**175/1143/17/63/1143/17/63/54**. Precisely twelve intended identities
+are added in each emitter suite; the original utility display multiplicity
+three survives, and actual `NoSuggestedRemappings` passes. TRX receipt:
+`5C87F3F6AE87C4EE79C015F6B2065BB461E93656668AB192BA553F231A2E12C6`.
+
+Independent final15905200208/build15904722169 images agree:
+24,205,824 bytes, SHA256
+`0BF77786678C6856A62348C9CDCF096EE1459D0FECB22A18929C7234FF5F7367`.
+The whole 36,311,697-byte API and entire 551,548-byte OLD cumulative
+comparison equal qualified d948, including all 4,301 records/4,261 unique
+records, multiplicities and classifications. The full incremental API patch
+is empty; direct comparison exits zero. Fresh d948-to-343f raw proof finds
+exactly 23 identity bytes (timestamp 4/build 1/revision 2/MVID 16); every
+other image byte and stream/table/heap layout is identical. This does not
+relabel the distinct earlier WHV TypeRef/layout discrepancy.
+Accounting/raw receipt SHA256s:
+`78CDB7A46A7A19030D6D1EAA17999FDD22F66A0481A4E8F6C57FF34383C28B2A`,
+`D6BFAFC67198E084220574A3F61C37AB71FABCB894BEC76894C6982338A2B507`.
+
+Both gates close at **1,524 native transfers /80 native redundancies /
+four manual redundancies /1,538 ineffective-input retirements**, with
+**1,226 member remaps /1,250 emitter rows /22 ComOutPtr occurrences**.
+The batch is four transfers plus two redundancies, not six new facts.
+This closure supersedes the pending statements in the publication record
+below. The remaining six honest source-owner hypotheses are still
+unqualified; no further credit follows from their selection. Audio/OLEDB,
+native-contract corrections and all earlier policy holds remain explicit.
+
 ## Direct native SAL and debug enumeration after qualified d948
 
 The next locally qualified subset retires **six complete member-remap rows**:

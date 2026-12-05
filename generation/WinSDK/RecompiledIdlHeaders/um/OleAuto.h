@@ -85,7 +85,7 @@ WINOLEAUTAPI_(_Post_equal_to_(pbstr == NULL ? 0 : _String_length_(pbstr)) UINT) 
 
 #if (defined (_WIN32) || defined (_WIN64))
 WINOLEAUTAPI_(_Post_equal_to_(_String_length_(bstr) * sizeof(OLECHAR)) UINT) SysStringByteLen(_In_opt_ BSTR bstr);
-WINOLEAUTAPI_(BSTR) SysAllocStringByteLen(_In_opt_z_ LPCSTR psz, _In_ UINT len);
+WINOLEAUTAPI_(BSTR) SysAllocStringByteLen(_In_reads_opt_(len) LPCSTR psz, _In_ UINT len);
 
 #endif /* (defined (_WIN32) || defined (_WIN64)) */
 

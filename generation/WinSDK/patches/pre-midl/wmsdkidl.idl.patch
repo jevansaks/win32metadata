@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wmsdkidl.idl b/generation/WinSDK/RecompiledIdlHeaders/um/wmsdkidl.idl
-index eb0664bf..be10984a 100644
+index eb0664bf..ef69a008 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/wmsdkidl.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/wmsdkidl.idl
 @@ -1,3 +1,21 @@
@@ -56,6 +56,15 @@ index eb0664bf..be10984a 100644
  cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateWriterPushSink( IWMWriterPushSink **ppSink );" )
  cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateDeviceRegistration( IWMDeviceRegistration **ppDevReg );" )
  cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateDRMTranscryptor( IWMDRMTranscryptor **ppTranscryptor );" )
+@@ -5297,7 +5326,7 @@ interface IWMDRMMessageParser : IUnknown
+     // the Device Certificate, Device Id and action
+     //
+     HRESULT ParseLicenseRequestMsg(
+-            [in, size_is(pbLicenseRequestMsg)] BYTE *pbLicenseRequestMsg,
++            [in, size_is(cbLicenseRequestMsg)] BYTE *pbLicenseRequestMsg,
+             [in] DWORD cbLicenseRequestMsg,
+             [out] INSSBuffer **ppDeviceCert,
+             [out] DRM_VAL16 *pDeviceSerialNumber,
 @@ -5470,7 +5499,7 @@ interface IWMReaderAccelerator : IUnknown
  {
      HRESULT GetCodecInterface( [in]             DWORD  dwOutputNum,

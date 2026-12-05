@@ -1242,7 +1242,7 @@ _Win32_RAIIFree_(WTSVirtualChannelClose)
 HANDLE
 WINAPI
 WTSVirtualChannelOpen(
-    IN HANDLE hServer,
+    _Reserved_ HANDLE hServer,
     IN DWORD SessionId,
     _In_ LPSTR pVirtualName   /* ascii name */
     );

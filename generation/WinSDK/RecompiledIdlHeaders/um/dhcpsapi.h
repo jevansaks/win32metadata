@@ -1902,7 +1902,7 @@ DhcpEnumSubnets(
     _In_opt_z_   DHCP_CONST WCHAR    *ServerIpAddress,
     _Inout_      DHCP_RESUME_HANDLE  *ResumeHandle,
     _In_         DWORD               PreferredMaximum,
-    _Inout_      LPDHCP_IP_ARRAY     *EnumInfo,
+    _Out_        LPDHCP_IP_ARRAY     *EnumInfo,
     _Out_        DWORD               *ElementsRead,
     _Out_        DWORD               *ElementsTotal
     );
