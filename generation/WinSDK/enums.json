@@ -832,13 +832,7 @@
     ]
   },
   {
-    "type": "uint",
-    "name": "RPC_C_AUTHN_LEVEL",
-    "autoPopulate": {
-      "filter": "RPC_C_AUTHN_LEVEL_",
-      "header": "rpcdce.h"
-    },
-    "members": [],
+    "addUsesTo": "RPC_C_AUTHN_LEVEL",
     "uses": [
       {
         "method": "CoInitializeSecurity",
@@ -861,13 +855,7 @@
     ]
   },
   {
-    "type": "uint",
-    "name": "RPC_C_IMP_LEVEL",
-    "autoPopulate": {
-      "filter": "RPC_C_IMP_LEVEL_",
-      "header": "rpcdce.h"
-    },
-    "members": [],
+    "addUsesTo": "RPC_C_IMP_LEVEL",
     "uses": [
       {
         "method": "CoInitializeSecurity",

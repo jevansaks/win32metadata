@@ -5,6 +5,7 @@ using System.Linq;
 using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
+using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -2119,6 +2120,171 @@ typedef LPCWSTR PCWSTR;
             var remaps = names.ToDictionary(name => name + "::iInstallLevel", _ => "[AssociatedEnum(\"INSTALLLEVEL\")]");
             remaps["LoadIconMetric::lims"] = "[AssociatedEnum(\"_LI_METRIC\")]";
             CollectionAssert.AreEqual(expected, File.ReadAllBytes(fixture.Emit(remaps)));
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void RpcSecurityLevels_NativeStorageConflictsWithLegacyEnumUseSubstitution(string target)
+        {
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(RpcSecurityLevelSource(associateUses: true), target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            fixture.ScrapeConstants();
+            string path = fixture.Emit();
+            string declarations = EnumHeaderTests.Decompile(path);
+            using (var pe = new PEReader(File.OpenRead(path)))
+            {
+                var reader = pe.GetMetadataReader();
+                foreach (var expected in new[] { (Name: "RPC_C_AUTHN_LEVEL", Count: 7), (Name: "RPC_C_IMP_LEVEL", Count: 5) })
+                {
+                    var type = NativeTypedefHeaderTests.Type(reader, expected.Name);
+                    var fields = type.GetFields().Select(reader.GetFieldDefinition).ToArray();
+                    Assert.AreEqual(expected.Count + 1, fields.Length);
+                    EnumAssociationHeaderTests.AssertSignature(reader,
+                        fields.Single(field => reader.GetString(field.Name) == "value__").Signature,
+                        0, SignatureTypeCode.UInt32);
+                    Assert.AreEqual(0, type.GetCustomAttributes().Count, "Unsigned, nonflags and unscoped.");
+                }
+                var qos = NativeTypedefHeaderTests.Type(reader, "RPC_SECURITY_QOS");
+                var field = qos.GetFields().Select(reader.GetFieldDefinition)
+                    .Single(field => reader.GetString(field.Name) == "ImpersonationType");
+                EnumAssociationHeaderTests.AssertSignature(reader, field.Signature, 0, SignatureTypeCode.UInt32);
+                CollectionAssert.AreEqual(new[] { "RPC_C_IMP_LEVEL" },
+                    EnumAssociationHeaderTests.StringAttributes(reader, field.GetCustomAttributes(), "AssociatedEnumAttribute"));
+                var method = reader.MethodDefinitions.Select(reader.GetMethodDefinition)
+                    .Single(method => reader.GetString(method.Name) == "CoInitializeSecurity");
+                foreach (var expected in new[] { (Name: "dwAuthnLevel", Group: "RPC_C_AUTHN_LEVEL"),
+                    (Name: "dwImpLevel", Group: "RPC_C_IMP_LEVEL") })
+                {
+                    var parameter = method.GetParameters().Select(reader.GetParameter)
+                        .Single(parameter => reader.GetString(parameter.Name) == expected.Name);
+                    Assert.AreEqual(ParameterAttributes.In, parameter.Attributes);
+                    CollectionAssert.AreEqual(new[] { expected.Group },
+                        EnumAssociationHeaderTests.StringAttributes(reader, parameter.GetCustomAttributes(), "AssociatedEnumAttribute"));
+                    Assert.IsTrue(Regex.IsMatch(declarations,
+                        @"\bCoInitializeSecurity\([^;]*\buint " + expected.Name + @"\b"), declarations);
+                }
+            }
+            foreach (var use in new[] { (Selector: "CoInitializeSecurity::dwAuthnLevel", Group: "RPC_C_AUTHN_LEVEL"),
+                (Selector: "CoInitializeSecurity::dwImpLevel", Group: "RPC_C_IMP_LEVEL"),
+                (Selector: "RPC_SECURITY_QOS::ImpersonationType", Group: "RPC_C_IMP_LEVEL") })
+            {
+                var conflict = Assert.ThrowsException<AggregateException>(() =>
+                    fixture.Emit(new Dictionary<string, string> { [use.Selector] = use.Group }));
+                StringAssert.Contains(conflict.Message, "conflicts with native AssociatedEnum storage");
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void RpcSecurityLevelProducers_HeaderDefinitionsAreIndependentOfRetainedUseExtensions(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            var items = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "enums.json")))!
+                ["items"]!.AsArray().OfType<JsonObject>().ToArray();
+            string[] names = { "RPC_C_AUTHN_LEVEL", "RPC_C_IMP_LEVEL" };
+            var extensions = names.Select(name => items.Single(item => (string?)item["addUsesTo"] == name)).ToArray();
+            foreach (var extension in extensions)
+                CollectionAssert.AreEquivalent(new[] { "addUsesTo", "uses" }, extension.Select(pair => pair.Key).ToArray(),
+                    "Retained extension must not supply storage, namespace, flags, members or auto-population.");
+            Assert.AreEqual(4, extensions[0]["uses"]!.AsArray().Count);
+            Assert.AreEqual(13, extensions[1]["uses"]!.AsArray().Count);
+            var legacy = new JsonObject
+            {
+                ["items"] = new JsonArray(extensions.Select(extension =>
+                {
+                    string name = (string)extension["addUsesTo"]!;
+                    return (JsonNode)new JsonObject
+                    {
+                        ["name"] = name, ["type"] = "uint",
+                        ["autoPopulate"] = new JsonObject { ["filter"] = name + "_", ["header"] = "input.h" },
+                        ["members"] = new JsonArray(), ["uses"] = extension["uses"]!.DeepClone(),
+                    };
+                }).ToArray()),
+            };
+            byte[] baseline;
+            using (var fixture = new LastErrorHeaderTests.Fixture())
+            {
+                var result = fixture.Scrape(RpcSecurityLevelSource(associateUses: false, includeGroups: false), target, sal: true);
+                Assert.AreEqual(0, result.ExitCode, result.Output);
+                baseline = File.ReadAllBytes(fixture.Emit(fixture.ScrapeConstants(legacy.ToJsonString())));
+            }
+            using var native = new LastErrorHeaderTests.Fixture();
+            var scrape = native.Scrape(RpcSecurityLevelSource(associateUses: false), target, sal: true);
+            Assert.AreEqual(0, scrape.ExitCode, scrape.Output);
+            foreach (int mask in new[] { 0, 1, 2, 3 })
+            {
+                var selected = extensions.Where((_, index) => (mask & (1 << index)) != 0).ToArray();
+                var sidecar = new JsonObject { ["items"] = new JsonArray(selected.Select(item => item.DeepClone()).ToArray()) };
+                var remaps = native.ScrapeConstants(sidecar.ToJsonString());
+                Assert.AreEqual(selected.Sum(item => item["uses"]!.AsArray().Count), remaps.Count);
+                byte[] output = File.ReadAllBytes(native.Emit(remaps));
+                using var pe = new PEReader(new MemoryStream(output));
+                var reader = pe.GetMetadataReader();
+                foreach (var expected in new[] {
+                    (Name: names[0], Members: new[] { "DEFAULT", "NONE", "CONNECT", "CALL", "PKT", "PKT_INTEGRITY", "PKT_PRIVACY" }),
+                    (Name: names[1], Members: new[] { "DEFAULT", "ANONYMOUS", "IDENTIFY", "IMPERSONATE", "DELEGATE" }) })
+                {
+                    var type = NativeTypedefHeaderTests.Type(reader, expected.Name);
+                    var fields = type.GetFields().Select(reader.GetFieldDefinition).ToArray();
+                    EnumAssociationHeaderTests.AssertSignature(reader,
+                        fields.Single(field => reader.GetString(field.Name) == "value__").Signature,
+                        0, SignatureTypeCode.UInt32);
+                    Assert.AreEqual(0, type.GetCustomAttributes().Count, "Unsigned, nonflags and unscoped.");
+                    Assert.AreEqual("Test", reader.GetString(type.Namespace));
+                    var members = fields.Where(field => reader.GetString(field.Name) != "value__").ToArray();
+                    CollectionAssert.AreEqual(expected.Members.Select(member => expected.Name + "_" + member).ToArray(),
+                        members.Select(field => reader.GetString(field.Name)).ToArray());
+                    for (int index = 0; index < members.Length; index++)
+                    {
+                        var value = reader.GetConstant(members[index].GetDefaultValue());
+                        Assert.AreEqual(ConstantTypeCode.UInt32, value.TypeCode);
+                        Assert.AreEqual((uint)index, reader.GetBlobReader(value.Value).ReadUInt32());
+                    }
+                }
+                if (mask == 3)
+                    CollectionAssert.AreEqual(baseline, output, "Native definitions plus retained typed uses must preserve complete scoped metadata.");
+            }
+        }
+
+        private static string RpcSecurityLevelSource(bool associateUses, bool includeGroups = true)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string rpc = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "shared", "rpcdce.h"));
+            string com = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "combaseapi.h"));
+            string objidl = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "ObjIdlbase.h"));
+            var constants = Regex.Matches(rpc, @"(?m)^#define RPC_C_(?:AUTHN|IMP)_LEVEL_[A-Z_]+\s+[^\r\n]+");
+            Assert.AreEqual(12, constants.Count);
+            string groups = includeGroups ? string.Join("\n", new[] { "RPC_C_AUTHN_LEVEL", "RPC_C_IMP_LEVEL" }
+                .Select(name => Slice(com, @"(?m)^_Win32_Enum_\(" + name + @",[^\r\n]+"))) : "";
+            string declaration = Slice(com, @"WINOLEAPI\s+CoInitializeSecurity\([^;]+;");
+            string record = Slice(rpc, @"typedef struct _RPC_SECURITY_QOS\s*\{[^}]+\} RPC_SECURITY_QOS,[^;]+;");
+            if (associateUses)
+            {
+                string annotated = declaration
+                    .Replace("_In_ DWORD dwAuthnLevel", "_In_ _Win32_AssociatedEnum_(RPC_C_AUTHN_LEVEL) DWORD dwAuthnLevel")
+                    .Replace("_In_ DWORD dwImpLevel", "_In_ _Win32_AssociatedEnum_(RPC_C_IMP_LEVEL) DWORD dwImpLevel");
+                Assert.AreNotEqual(declaration, annotated);
+                declaration = annotated;
+                string annotatedRecord = record.Replace("unsigned long ImpersonationType;",
+                    "_Win32_AssociatedEnum_(RPC_C_IMP_LEVEL) unsigned long ImpersonationType;");
+                Assert.AreNotEqual(record, annotatedRecord);
+                record = annotatedRecord;
+            }
+            return @"
+#define WINOLEAPI HRESULT __stdcall
+typedef unsigned long DWORD;
+typedef long LONG;
+typedef long HRESULT;
+typedef unsigned short OLECHAR;
+typedef void* PSECURITY_DESCRIPTOR;
+" + Slice(objidl, @"typedef\s+struct tagSOLE_AUTHENTICATION_SERVICE\s*\{[^}]+\}\s+SOLE_AUTHENTICATION_SERVICE;") + "\n" +
+                Slice(objidl, @"typedef\s+enum tagEOLE_AUTHENTICATION_CAPABILITIES\s*\{[^}]+\}\s+EOLE_AUTHENTICATION_CAPABILITIES;") + "\n" +
+                string.Join("\n", constants.Select(match => match.Value)) + "\n" + groups + "\n" + record + "\n" + declaration;
         }
 
         [DataTestMethod]
