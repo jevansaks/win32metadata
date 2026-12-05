@@ -1,3 +1,18 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IPortableDeviceContent2;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IPortableDeviceDispatchFactory;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IPortableDeviceService;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IPortableDeviceServiceCapabilities;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IPortableDeviceServiceManager;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IPortableDeviceServiceMethodCallback;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IPortableDeviceServiceMethods;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IPortableDeviceUnitsStream;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IPortableDeviceWebControl;")
+cpp_quote("#endif")
+
+cpp_quote("#include <win32metadata_annotations.h>")
+#include <win32metadata_annotations.h>
 cpp_quote("#include <winapifamily.h>")
 
 //-----------------------------------------------------------------------------
@@ -239,6 +254,8 @@ interface IEnumPortableDeviceObjectIDs : IUnknown
 
     HRESULT Cancel();
 };
+_Win32_AnnotateMethod_(IEnumPortableDeviceObjectIDs::Next, _Win32_PreserveResult_)
+_Win32_AnnotateMethod_(IEnumPortableDeviceObjectIDs::Skip, _Win32_PreserveResult_)
 
 //---------------------------------------------------------
 // Clients use this interface to work with properties.

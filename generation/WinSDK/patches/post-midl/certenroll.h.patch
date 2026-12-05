@@ -1,0 +1,99 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/certenroll.h b/generation/WinSDK/RecompiledIdlHeaders/um/certenroll.h
+index 01b99d48..5dde9d75 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/certenroll.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/certenroll.h
+@@ -1,3 +1,93 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_WindowsVista_ IAlternativeName;
++struct _Win32_SupportedOS_WindowsVista_ IAlternativeNames;
++struct _Win32_SupportedOS_WindowsVista_ IBinaryConverter;
++struct _Win32_SupportedOS_WindowsVista_ ICertificatePolicies;
++struct _Win32_SupportedOS_WindowsVista_ ICertificatePolicy;
++struct _Win32_SupportedOS_Windows7_ ICertificationAuthorities;
++struct _Win32_SupportedOS_Windows7_ ICertificationAuthority;
++struct _Win32_SupportedOS_WindowsVista_ ICertProperties;
++struct _Win32_SupportedOS_WindowsVista_ ICertProperty;
++struct _Win32_SupportedOS_WindowsVista_ ICertPropertyArchived;
++struct _Win32_SupportedOS_WindowsVista_ ICertPropertyArchivedKeyHash;
++struct _Win32_SupportedOS_WindowsVista_ ICertPropertyAutoEnroll;
++struct _Win32_SupportedOS_WindowsVista_ ICertPropertyBackedUp;
++struct _Win32_SupportedOS_WindowsVista_ ICertPropertyDescription;
++struct _Win32_SupportedOS_WindowsVista_ ICertPropertyEnrollment;
++struct _Win32_SupportedOS_Windows7_ ICertPropertyEnrollmentPolicyServer;
++struct _Win32_SupportedOS_WindowsVista_ ICertPropertyFriendlyName;
++struct _Win32_SupportedOS_WindowsVista_ ICertPropertyKeyProvInfo;
++struct _Win32_SupportedOS_WindowsVista_ ICertPropertyRenewal;
++struct _Win32_SupportedOS_WindowsVista_ ICertPropertyRequestOriginator;
++struct _Win32_SupportedOS_WindowsVista_ ICertPropertySHA1Hash;
++struct _Win32_SupportedOS_WindowsVista_ ICryptAttribute;
++struct _Win32_SupportedOS_WindowsVista_ ICryptAttributes;
++struct _Win32_SupportedOS_WindowsVista_ ICspAlgorithm;
++struct _Win32_SupportedOS_WindowsVista_ ICspAlgorithms;
++struct _Win32_SupportedOS_WindowsVista_ ICspInformation;
++struct _Win32_SupportedOS_WindowsVista_ ICspInformations;
++struct _Win32_SupportedOS_WindowsVista_ ICspStatus;
++struct _Win32_SupportedOS_WindowsVista_ ICspStatuses;
++struct _Win32_SupportedOS_WindowsVista_ IObjectId;
++struct _Win32_SupportedOS_WindowsVista_ IObjectIds;
++struct _Win32_SupportedOS_WindowsVista_ IPolicyQualifier;
++struct _Win32_SupportedOS_WindowsVista_ IPolicyQualifiers;
++struct _Win32_SupportedOS_WindowsVista_ ISignerCertificate;
++struct _Win32_SupportedOS_WindowsVista_ ISignerCertificates;
++struct _Win32_SupportedOS_WindowsVista_ ISmimeCapabilities;
++struct _Win32_SupportedOS_WindowsVista_ ISmimeCapability;
++struct _Win32_SupportedOS_WindowsVista_ IX500DistinguishedName;
++struct _Win32_SupportedOS_WindowsVista_ IX509Attribute;
++struct _Win32_SupportedOS_WindowsVista_ IX509AttributeArchiveKey;
++struct _Win32_SupportedOS_WindowsVista_ IX509AttributeArchiveKeyHash;
++struct _Win32_SupportedOS_WindowsVista_ IX509AttributeClientId;
++struct _Win32_SupportedOS_WindowsVista_ IX509AttributeCspProvider;
++struct _Win32_SupportedOS_WindowsVista_ IX509AttributeExtensions;
++struct _Win32_SupportedOS_WindowsVista_ IX509AttributeOSVersion;
++struct _Win32_SupportedOS_WindowsVista_ IX509AttributeRenewalCertificate;
++struct _Win32_SupportedOS_WindowsVista_ IX509Attributes;
++struct _Win32_SupportedOS_WindowsVista_ IX509CertificateRequest;
++struct _Win32_SupportedOS_WindowsVista_ IX509CertificateRequestCertificate;
++struct _Win32_SupportedOS_Windows7_ IX509CertificateRequestCertificate2;
++struct _Win32_SupportedOS_WindowsVista_ IX509CertificateRequestCmc;
++struct _Win32_SupportedOS_Windows7_ IX509CertificateRequestCmc2;
++struct _Win32_SupportedOS_WindowsVista_ IX509CertificateRequestPkcs10;
++struct _Win32_SupportedOS_Windows7_ IX509CertificateRequestPkcs10V2;
++struct _Win32_SupportedOS_WindowsVista_ IX509CertificateRequestPkcs7;
++struct _Win32_SupportedOS_Windows7_ IX509CertificateRequestPkcs7V2;
++struct _Win32_SupportedOS_Windows7_ IX509CertificateTemplate;
++struct _Win32_SupportedOS_Windows7_ IX509CertificateTemplates;
++struct _Win32_SupportedOS_Windows7_ IX509CertificateTemplateWritable;
++struct _Win32_SupportedOS_WindowsVista_ IX509Enrollment;
++struct _Win32_SupportedOS_Windows7_ IX509Enrollment2;
++struct _Win32_SupportedOS_Windows7_ IX509EnrollmentHelper;
++struct _Win32_SupportedOS_Windows7_ IX509EnrollmentPolicyServer;
++struct _Win32_SupportedOS_WindowsVista_ IX509EnrollmentStatus;
++struct _Win32_SupportedOS_WindowsVista_ IX509EnrollmentWebClassFactory;
++struct _Win32_SupportedOS_WindowsVista_ IX509Extension;
++struct _Win32_SupportedOS_WindowsVista_ IX509ExtensionAlternativeNames;
++struct _Win32_SupportedOS_WindowsVista_ IX509ExtensionAuthorityKeyIdentifier;
++struct _Win32_SupportedOS_WindowsVista_ IX509ExtensionBasicConstraints;
++struct _Win32_SupportedOS_WindowsVista_ IX509ExtensionCertificatePolicies;
++struct _Win32_SupportedOS_WindowsVista_ IX509ExtensionEnhancedKeyUsage;
++struct _Win32_SupportedOS_WindowsVista_ IX509ExtensionKeyUsage;
++struct _Win32_SupportedOS_WindowsVista_ IX509ExtensionMSApplicationPolicies;
++struct _Win32_SupportedOS_WindowsVista_ IX509Extensions;
++struct _Win32_SupportedOS_WindowsVista_ IX509ExtensionSmimeCapabilities;
++struct _Win32_SupportedOS_WindowsVista_ IX509ExtensionSubjectKeyIdentifier;
++struct _Win32_SupportedOS_WindowsVista_ IX509ExtensionTemplate;
++struct _Win32_SupportedOS_WindowsVista_ IX509ExtensionTemplateName;
++struct _Win32_SupportedOS_Windows7_ IX509MachineEnrollmentFactory;
++struct _Win32_SupportedOS_WindowsVista_ IX509NameValuePair;
++struct _Win32_SupportedOS_WindowsVista_ IX509NameValuePairs;
++struct _Win32_SupportedOS_WindowsVista_ IX509PolicyServerListManager;
++struct _Win32_SupportedOS_Windows7_ IX509PolicyServerUrl;
++struct _Win32_SupportedOS_WindowsVista_ IX509PrivateKey;
++struct _Win32_SupportedOS_WindowsVista_ IX509PublicKey;
++struct _Win32_SupportedOS_WindowsVista_ IX509SignatureInformation;
++#endif
++
+ 
+ 
+ /* this ALWAYS GENERATED file contains the definitions for the interfaces */

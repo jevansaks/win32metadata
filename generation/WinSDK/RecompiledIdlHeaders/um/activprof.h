@@ -121,6 +121,12 @@ extern "C"{
 /* interface __MIDL_itf_activprof_0000_0000 */
 /* [local] */ 
 
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] __MIDL___MIDL_itf_activprof_0000_0000_0002;
+enum [[clang::flag_enum]] __MIDL___MIDL_itf_activprof_0000_0002_0004;
+enum [[clang::flag_enum]] __MIDL___MIDL_itf_activprof_0000_0002_0001;
+enum [[clang::flag_enum]] __MIDL___MIDL_itf_activprof_0000_0002_0003;
+#endif
 //=--------------------------------------------------------------------------=
 // ActivProf.h
 //=--------------------------------------------------------------------------=
@@ -636,7 +642,7 @@ EXTERN_C const IID IID_IActiveScriptProfilerHeapEnum;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IActiveScriptProfilerHeapEnum * This,
+            __RPC__in IActiveScriptProfilerHeapEnum * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -644,15 +650,15 @@ EXTERN_C const IID IID_IActiveScriptProfilerHeapEnum;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IActiveScriptProfilerHeapEnum * This);
+            __RPC__in IActiveScriptProfilerHeapEnum * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IActiveScriptProfilerHeapEnum * This);
+            __RPC__in IActiveScriptProfilerHeapEnum * This);
         
         DECLSPEC_XFGVIRT(IActiveScriptProfilerHeapEnum, Next)
         HRESULT ( STDMETHODCALLTYPE *Next )( 
-            IActiveScriptProfilerHeapEnum * This,
+            __RPC__in IActiveScriptProfilerHeapEnum * This,
             /* [annotation][in] */ 
             _In_  ULONG celt,
             /* [annotation][length_is][size_is][out] */ 
@@ -662,7 +668,7 @@ EXTERN_C const IID IID_IActiveScriptProfilerHeapEnum;
         
         DECLSPEC_XFGVIRT(IActiveScriptProfilerHeapEnum, GetOptionalInfo)
         HRESULT ( STDMETHODCALLTYPE *GetOptionalInfo )( 
-            IActiveScriptProfilerHeapEnum * This,
+            __RPC__in IActiveScriptProfilerHeapEnum * This,
             /* [annotation][in] */ 
             _In_  PROFILER_HEAP_OBJECT *heapObject,
             /* [annotation][in] */ 
@@ -672,7 +678,7 @@ EXTERN_C const IID IID_IActiveScriptProfilerHeapEnum;
         
         DECLSPEC_XFGVIRT(IActiveScriptProfilerHeapEnum, FreeObjectAndOptionalInfo)
         HRESULT ( STDMETHODCALLTYPE *FreeObjectAndOptionalInfo )( 
-            IActiveScriptProfilerHeapEnum * This,
+            __RPC__in IActiveScriptProfilerHeapEnum * This,
             /* [annotation][in] */ 
             _In_  ULONG celt,
             /* [annotation][size_is][in] */ 
@@ -680,7 +686,7 @@ EXTERN_C const IID IID_IActiveScriptProfilerHeapEnum;
         
         DECLSPEC_XFGVIRT(IActiveScriptProfilerHeapEnum, GetNameIdMap)
         HRESULT ( STDMETHODCALLTYPE *GetNameIdMap )( 
-            IActiveScriptProfilerHeapEnum * This,
+            __RPC__in IActiveScriptProfilerHeapEnum * This,
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*pcelt)  LPCWSTR *pNameList[  ],
             /* [annotation][out] */ 

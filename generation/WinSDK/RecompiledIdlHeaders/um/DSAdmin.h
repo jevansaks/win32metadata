@@ -1,3 +1,12 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IDsAdminCreateObj;
+struct _Win32_SupportedOS_WindowsVista_ IDsAdminNewObj;
+struct _Win32_SupportedOS_WindowsVista_ IDsAdminNewObjExt;
+struct _Win32_SupportedOS_WindowsVista_ IDsAdminNewObjPrimarySite;
+struct _Win32_SupportedOS_WindowsVista_ IDsAdminNotifyHandler;
+#endif
+
 //+--------------------------------------------------------------------------
 //
 //  Microsoft Windows

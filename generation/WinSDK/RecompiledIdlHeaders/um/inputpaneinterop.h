@@ -65,6 +65,10 @@ extern "C"{
 /* interface __MIDL_itf_inputpaneinterop_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_14393_ IInputPaneInterop;
+#endif
 #include <winapifamily.h>
 #if (NTDDI_VERSION >= NTDDI_WIN10_RS1)
 #pragma region Desktop Family
@@ -95,7 +99,7 @@ EXTERN_C const IID IID_IInputPaneInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **inputPane) = 0;
+            _COM_Outptr_  void **inputPane) = 0;
         
     };
     
@@ -146,7 +150,7 @@ EXTERN_C const IID IID_IInputPaneInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **inputPane);
+            _COM_Outptr_  void **inputPane);
         
         END_INTERFACE
     } IInputPaneInteropVtbl;

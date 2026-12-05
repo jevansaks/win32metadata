@@ -237,6 +237,16 @@ extern "C"{
 /* interface __MIDL_itf_msaatext_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IAccClientDocMgr;
+struct _Win32_SupportedOS_WindowsXP_ IAccDictionary;
+struct _Win32_SupportedOS_WindowsXP_ IAccServerDocMgr;
+struct _Win32_SupportedOS_WindowsXP_ ICoCreatedLocally;
+struct _Win32_SupportedOS_WindowsXP_ ICoCreateLocally;
+struct _Win32_SupportedOS_Windows2000_ ITfMSAAControl;
+struct _Win32_SupportedOS_WindowsXP_ IVersionInfo;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -387,7 +397,7 @@ EXTERN_C const IID IID_IInternalDocWrap;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IInternalDocWrap * This,
+            __RPC__in IInternalDocWrap * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -395,15 +405,15 @@ EXTERN_C const IID IID_IInternalDocWrap;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IInternalDocWrap * This);
+            __RPC__in IInternalDocWrap * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IInternalDocWrap * This);
+            __RPC__in IInternalDocWrap * This);
         
         DECLSPEC_XFGVIRT(IInternalDocWrap, NotifyRevoke)
         HRESULT ( STDMETHODCALLTYPE *NotifyRevoke )( 
-            IInternalDocWrap * This);
+            __RPC__in IInternalDocWrap * This);
         
         END_INTERFACE
     } IInternalDocWrapVtbl;

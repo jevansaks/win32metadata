@@ -520,6 +520,47 @@ extern "C"{
 /* interface __MIDL_itf_objidlbase_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IPipeByte;
+struct _Win32_SupportedOS_Windows2000_ IPipeDouble;
+struct _Win32_SupportedOS_Windows2000_ IPipeLong;
+#endif
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IAgileObject;
+struct _Win32_SupportedOS_Windows81_ IAgileReference;
+struct _Win32_SupportedOS_Windows2000_ ICallFactory;
+struct _Win32_SupportedOS_Windows2000_ ICancelMethodCalls;
+struct _Win32_SupportedOS_Windows2000_ IClientSecurity;
+struct _Win32_SupportedOS_Windows2000_ IComThreadingInfo;
+struct _Win32_SupportedOS_Windows2000_ IContext;
+struct _Win32_SupportedOS_Windows2000_ IEnumContextProps;
+struct _Win32_SupportedOS_Windows2000_ IEnumString;
+struct _Win32_SupportedOS_Windows2000_ IEnumUnknown;
+struct _Win32_SupportedOS_Windows2000_ IExternalConnection;
+struct _Win32_SupportedOS_Windows8_ IFastRundown;
+struct _Win32_SupportedOS_Windows2000_ IGlobalInterfaceTable;
+struct _Win32_SupportedOS_WindowsVista_ IGlobalOptions;
+struct _Win32_SupportedOS_Windows2000_ IInternalUnknown;
+struct _Win32_SupportedOS_Windows2000_ IMarshal;
+struct _Win32_SupportedOS_Windows8_ IMarshalingStream;
+struct _Win32_SupportedOS_Windows2000_ IMultiQI;
+struct _Win32_SupportedOS_Windows8_ INoMarshal;
+struct _Win32_SupportedOS_Windows2000_ IProcessInitControl;
+struct _Win32_SupportedOS_Windows2000_ IPSFactoryBuffer;
+struct _Win32_SupportedOS_Windows2000_ IRpcChannelBuffer;
+struct _Win32_SupportedOS_Windows2000_ IRpcOptions;
+struct _Win32_SupportedOS_Windows2000_ IRpcProxyBuffer;
+struct _Win32_SupportedOS_Windows2000_ IRpcStubBuffer;
+struct _Win32_SupportedOS_Windows2000_ IServerSecurity;
+struct _Win32_SupportedOS_Windows2000_ IStdMarshalInfo;
+struct _Win32_SupportedOS_Windows2000_ ISurrogate;
+struct _Win32_SupportedOS_Windows2000_ ISynchronize;
+struct _Win32_SupportedOS_Windows2000_ ISynchronizeContainer;
+struct _Win32_SupportedOS_Windows2000_ ISynchronizeEvent;
+struct _Win32_SupportedOS_Windows2000_ ISynchronizeHandle;
+#endif
 #include <winapifamily.h>
 #include <win32metadata_annotations.h>
 #if defined(__cplusplus) && !defined(CINTERFACE)
@@ -2100,6 +2141,15 @@ void __RPC_STUB IEnumUnknown_RemoteNext_Stub(
 #endif 	/* __IEnumUnknown_INTERFACE_DEFINED__ */
 
 
+/* interface __MIDL_itf_objidlbase_0000_0011 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IEnumUnknown::Next, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_objidlbase_0000_0011_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_objidlbase_0000_0011_v0_0_s_ifspec;
+
 #ifndef __IEnumString_INTERFACE_DEFINED__
 #define __IEnumString_INTERFACE_DEFINED__
 
@@ -2248,6 +2298,16 @@ void __RPC_STUB IEnumString_RemoteNext_Stub(
 
 #endif 	/* __IEnumString_INTERFACE_DEFINED__ */
 
+
+/* interface __MIDL_itf_objidlbase_0000_0012 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IEnumString::Next, _Win32_PreserveResult_);
+_WIN32META_ANNOTATE_METHOD_(IEnumString::Skip, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_objidlbase_0000_0012_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_objidlbase_0000_0012_v0_0_s_ifspec;
 
 #ifndef __ISequentialStream_INTERFACE_DEFINED__
 #define __ISequentialStream_INTERFACE_DEFINED__
@@ -2398,6 +2458,16 @@ void __RPC_STUB ISequentialStream_RemoteWrite_Stub(
 
 #endif 	/* __ISequentialStream_INTERFACE_DEFINED__ */
 
+
+/* interface __MIDL_itf_objidlbase_0000_0013 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(ISequentialStream::Read, _Win32_PreserveResult_);
+_WIN32META_ANNOTATE_METHOD_(ISequentialStream::Write, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_objidlbase_0000_0013_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_objidlbase_0000_0013_v0_0_s_ifspec;
 
 #ifndef __IStream_INTERFACE_DEFINED__
 #define __IStream_INTERFACE_DEFINED__

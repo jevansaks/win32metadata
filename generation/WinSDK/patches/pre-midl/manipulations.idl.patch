@@ -1,0 +1,16 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/manipulations.idl b/generation/WinSDK/RecompiledIdlHeaders/um/manipulations.idl
+index e3ec2769..2235a1a5 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/manipulations.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/manipulations.idl
+@@ -1,3 +1,10 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ _IManipulationEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IInertiaProcessor;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IManipulationProcessor;")
++cpp_quote("#endif")
++
+ // manipulations.idl
+ 
+ cpp_quote("#include <winapifamily.h>")

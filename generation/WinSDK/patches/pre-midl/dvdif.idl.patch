@@ -1,9 +1,24 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dvdif.idl b/generation/WinSDK/RecompiledIdlHeaders/um/dvdif.idl
-index 3a3265e1..e25bd351 100644
+index 3a3265e1..36d33ba4 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/dvdif.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/dvdif.idl
-@@ -2254,7 +2254,7 @@ interface IDvdGraphBuilder : IUnknown {
+@@ -1,3 +1,14 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IDDrawExclModeVideo;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IDDrawExclModeVideoCallback;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IDvdCmd;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IDvdControl2;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IDvdGraphBuilder;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IDvdInfo2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IDvdState;")
++cpp_quote("#endif")
++
+ //------------------------------------------------------------------------------
+ // File: DVDIf.idl
+ //
+@@ -2254,7 +2265,7 @@ interface IDvdGraphBuilder : IUnknown {
      // Remember to *ppvIF->Release() when you're done with it
      HRESULT GetDvdInterface
      ( [in] REFIID riid,    // IID of the interface required

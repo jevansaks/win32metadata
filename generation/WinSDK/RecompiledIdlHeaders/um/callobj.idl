@@ -1,3 +1,13 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallFrame;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallFrameEvents;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallFrameWalker;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallIndirect;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallInterceptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallUnmarshal;")
+cpp_quote("#endif")
+
 /* 
 
    CallObjects: A  Suite of Interfaces for Manipulating CallFrames as Objects
@@ -339,6 +349,7 @@ cpp_quote("#define CALLFRAME_E_COULDNTMAKECALL _HRESULT_TYPEDEF_(  0x8004d091 )"
 [uuid(15B51D8B-9BF6-11d1-B888-00C04FB9618A), local] 
 interface ICallFrameAPIs {
 
+	[annotation("_Win32_SupportedOS_Windows2000_")]
 	HRESULT __stdcall CoGetInterceptor
 	(
 		[in]   REFIID iidIntercepted,

@@ -1,3 +1,70 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IADs;
+struct _Win32_SupportedOS_WindowsVista_ IADsAccessControlEntry;
+struct _Win32_SupportedOS_WindowsVista_ IADsAccessControlList;
+struct _Win32_SupportedOS_WindowsVista_ IADsAcl;
+struct _Win32_SupportedOS_WindowsVista_ IADsADSystemInfo;
+struct _Win32_SupportedOS_WindowsVista_ IADsBackLink;
+struct _Win32_SupportedOS_WindowsVista_ IADsCaseIgnoreList;
+struct _Win32_SupportedOS_WindowsVista_ IADsClass;
+struct _Win32_SupportedOS_WindowsVista_ IADsCollection;
+struct _Win32_SupportedOS_WindowsVista_ IADsComputer;
+struct _Win32_SupportedOS_WindowsVista_ IADsComputerOperations;
+struct _Win32_SupportedOS_WindowsVista_ IADsContainer;
+struct _Win32_SupportedOS_WindowsVista_ IADsDeleteOps;
+struct _Win32_SupportedOS_WindowsVista_ IADsDNWithBinary;
+struct _Win32_SupportedOS_WindowsVista_ IADsDNWithString;
+struct _Win32_SupportedOS_WindowsVista_ IADsDomain;
+struct _Win32_SupportedOS_WindowsVista_ IADsEmail;
+struct _Win32_SupportedOS_WindowsVista_ IADsExtension;
+struct _Win32_SupportedOS_WindowsVista_ IADsFaxNumber;
+struct _Win32_SupportedOS_WindowsVista_ IADsFileService;
+struct _Win32_SupportedOS_WindowsVista_ IADsFileServiceOperations;
+struct _Win32_SupportedOS_WindowsVista_ IADsFileShare;
+struct _Win32_SupportedOS_WindowsVista_ IADsGroup;
+struct _Win32_SupportedOS_WindowsVista_ IADsHold;
+struct _Win32_SupportedOS_WindowsVista_ IADsLargeInteger;
+struct _Win32_SupportedOS_WindowsVista_ IADsLocality;
+struct _Win32_SupportedOS_WindowsVista_ IADsMembers;
+struct _Win32_SupportedOS_WindowsVista_ IADsNamespaces;
+struct _Win32_SupportedOS_WindowsVista_ IADsNameTranslate;
+struct _Win32_SupportedOS_WindowsVista_ IADsNetAddress;
+struct _Win32_SupportedOS_WindowsVista_ IADsO;
+struct _Win32_SupportedOS_WindowsVista_ IADsObjectOptions;
+struct _Win32_SupportedOS_WindowsVista_ IADsOctetList;
+struct _Win32_SupportedOS_WindowsVista_ IADsOpenDSObject;
+struct _Win32_SupportedOS_WindowsVista_ IADsOU;
+struct _Win32_SupportedOS_WindowsVista_ IADsPath;
+struct _Win32_SupportedOS_WindowsVista_ IADsPathname;
+struct _Win32_SupportedOS_WindowsVista_ IADsPostalAddress;
+struct _Win32_SupportedOS_WindowsVista_ IADsPrintJob;
+struct _Win32_SupportedOS_WindowsVista_ IADsPrintJobOperations;
+struct _Win32_SupportedOS_WindowsVista_ IADsPrintQueue;
+struct _Win32_SupportedOS_WindowsVista_ IADsPrintQueueOperations;
+struct _Win32_SupportedOS_WindowsVista_ IADsProperty;
+struct _Win32_SupportedOS_WindowsVista_ IADsPropertyEntry;
+struct _Win32_SupportedOS_WindowsVista_ IADsPropertyList;
+struct _Win32_SupportedOS_WindowsVista_ IADsPropertyValue;
+struct _Win32_SupportedOS_WindowsVista_ IADsPropertyValue2;
+struct _Win32_SupportedOS_WindowsVista_ IADsReplicaPointer;
+struct _Win32_SupportedOS_WindowsVista_ IADsResource;
+struct _Win32_SupportedOS_WindowsVista_ IADsSecurityDescriptor;
+struct _Win32_SupportedOS_WindowsVista_ IADsSecurityUtility;
+struct _Win32_SupportedOS_WindowsVista_ IADsService;
+struct _Win32_SupportedOS_WindowsVista_ IADsServiceOperations;
+struct _Win32_SupportedOS_WindowsVista_ IADsSession;
+struct _Win32_SupportedOS_WindowsVista_ IADsSyntax;
+struct _Win32_SupportedOS_WindowsVista_ IADsTimestamp;
+struct _Win32_SupportedOS_WindowsVista_ IADsTypedName;
+struct _Win32_SupportedOS_WindowsVista_ IADsUser;
+struct _Win32_SupportedOS_WindowsVista_ IADsWinNTSystemInfo;
+struct _Win32_SupportedOS_WindowsVista_ IDirectoryObject;
+struct _Win32_SupportedOS_WindowsVista_ IDirectorySchemaMgmt;
+struct _Win32_SupportedOS_WindowsVista_ IDirectorySearch;
+#endif
+
+#include <win32metadata_annotations.h>
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */
@@ -2486,9 +2553,11 @@ EXTERN_C const IID IID_IADsPropertyList;
         virtual /* [propget][id] */ HRESULT STDMETHODCALLTYPE get_PropertyCount( 
             /* [retval][out] */ __RPC__out long *plCount) = 0;
         
+        _Win32_PreserveResult_
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Next( 
             /* [retval][out] */ __RPC__out VARIANT *pVariant) = 0;
         
+        _Win32_PreserveResult_
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Skip( 
             /* [in] */ long cElements) = 0;
         
@@ -13700,15 +13769,19 @@ EXTERN_C const IID IID_IDirectorySearch;
         virtual HRESULT STDMETHODCALLTYPE AbandonSearch( 
             /* [in] */ __RPC__in ADS_SEARCH_HANDLE phSearchResult) = 0;
         
+        _Win32_PreserveResult_
         virtual HRESULT STDMETHODCALLTYPE GetFirstRow( 
             /* [in] */ __RPC__in ADS_SEARCH_HANDLE hSearchResult) = 0;
         
+        _Win32_PreserveResult_
         virtual HRESULT STDMETHODCALLTYPE GetNextRow( 
             /* [in] */ __RPC__in ADS_SEARCH_HANDLE hSearchResult) = 0;
         
+        _Win32_PreserveResult_
         virtual HRESULT STDMETHODCALLTYPE GetPreviousRow( 
             /* [in] */ __RPC__in ADS_SEARCH_HANDLE hSearchResult) = 0;
         
+        _Win32_PreserveResult_
         virtual HRESULT STDMETHODCALLTYPE GetNextColumnName( 
             /* [in] */ __RPC__in ADS_SEARCH_HANDLE hSearchHandle,
             /* [out] */ __RPC__deref_out_opt LPWSTR *ppszColumnName) = 0;

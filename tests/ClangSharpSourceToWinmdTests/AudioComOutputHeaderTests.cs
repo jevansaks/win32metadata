@@ -64,8 +64,7 @@ namespace ClangSharpSourceToWinmdTests
             Assert.AreEqual(11, Selectors.Length);
             Assert.IsFalse(records.Any(record => record.Split('=')[0].Contains('*')));
             foreach (string selector in Selectors) CollectionAssert.Contains(records, selector + "=[ComOutPtr]");
-            string current = File.ReadAllText(Path.Combine(LastErrorHeaderTests.RepositoryRoot(),
-                "generation", "WinSDK", "emitter.settings.rsp")).Replace("\r\n", "\n");
+            string current = FullHeaderMigrationExperimentTests.ReadRecoveryText("emitter.settings.rsp").Replace("\r\n", "\n");
             Assert.AreEqual(SyncComOutputHeaderTests.RetireRecords(ImagingComOutputHeaderTests.RetireRecords(RetireRecords(parent))), current, "Preserve the complete independent sidecar exactly.");
             CollectionAssert.AreEqual(SyncComOutputHeaderTests.RetireRecords(ImagingComOutputHeaderTests.RetireRecords(RetireRecords(parent))).Split('\n').Where(Contract).ToArray(),
                 current.Split('\n').Where(Contract).ToArray());
@@ -125,18 +124,19 @@ namespace ClangSharpSourceToWinmdTests
         }
 
         [TestMethod]
-        public void NativeEdits_OnlyChangeSelectedSalIncludingInheritedCopies()
+        public void HistoricalNativeEdits_OnlyChangeSelectedSalIncludingInheritedCopies()
         {
             foreach (var owner in Owners.Where(owner => owner.Path == "um/dsound.h" || owner.Path == "shared/ksproxy.h"))
                 CollectionAssert.AreEqual(Encoding.Latin1.GetBytes(PatchHeader(owner.Path,
                     Encoding.Latin1.GetString(ReadOriginalBytes("RecompiledIdlHeaders/" + owner.Path)))),
-                    File.ReadAllBytes(Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK",
-                        "RecompiledIdlHeaders", owner.Path.Replace('/', Path.DirectorySeparatorChar))), owner.Path);
+                    FullHeaderMigrationExperimentTests.ReadRecoveryBytes("RecompiledIdlHeaders/" + owner.Path), owner.Path);
             foreach (string idl in Idls)
-                CollectionAssert.AreEqual(Encoding.Latin1.GetBytes(PatchIdl(idl, Encoding.Latin1.GetString(
-                    ReadOriginalBytes("RecompiledIdlHeaders/um/" + idl)))),
-                    File.ReadAllBytes(Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK",
-                        "RecompiledIdlHeaders", "um", idl)), idl);
+            {
+                string expected = PatchIdl(idl, Encoding.Latin1.GetString(
+                    ReadOriginalBytes("RecompiledIdlHeaders/um/" + idl)));
+                CollectionAssert.AreEqual(Encoding.Latin1.GetBytes(expected),
+                    FullHeaderMigrationExperimentTests.ReadRecoveryBytes("RecompiledIdlHeaders/um/" + idl), idl);
+            }
         }
 
         internal static string PatchIdl(string name, string text) => name switch

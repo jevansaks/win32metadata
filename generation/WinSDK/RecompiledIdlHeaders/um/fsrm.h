@@ -164,6 +164,24 @@ extern "C"{
 /* interface __MIDL_itf_fsrm_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Server2012_ IFsrmAccessDeniedRemediationClient;
+struct _Win32_SupportedOS_Server2008_ IFsrmAction;
+struct _Win32_SupportedOS_Server2008_ IFsrmActionCommand;
+struct _Win32_SupportedOS_Server2008_ IFsrmActionEmail;
+struct _Win32_SupportedOS_Server2008_ IFsrmActionEmail2;
+struct _Win32_SupportedOS_Server2008_ IFsrmActionEventLog;
+struct _Win32_SupportedOS_Server2008_ IFsrmActionReport;
+struct _Win32_SupportedOS_Server2008_ IFsrmCollection;
+struct _Win32_SupportedOS_Server2008_ IFsrmCommittableCollection;
+struct _Win32_SupportedOS_Server2008_ IFsrmDerivedObjectsResult;
+struct _Win32_SupportedOS_Server2008_ IFsrmExportImport;
+struct _Win32_SupportedOS_Server2008_ IFsrmMutableCollection;
+struct _Win32_SupportedOS_Server2008_ IFsrmObject;
+struct _Win32_SupportedOS_Server2008_ IFsrmPathMapper;
+struct _Win32_SupportedOS_Server2008_ IFsrmSetting;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -261,11 +279,11 @@ EXTERN_C const IID IID_IFsrmObject;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Id( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id) = 0;
+            _Out_  FSRM_OBJECT_ID *id) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description) = 0;
+            _Out_  BSTR *description) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Description( 
             /* [annotation][in] */ 
@@ -331,7 +349,7 @@ EXTERN_C const IID IID_IFsrmObject;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmObject * This,
+            __RPC__in IFsrmObject * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -353,13 +371,13 @@ EXTERN_C const IID IID_IFsrmObject;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -454,21 +472,21 @@ EXTERN_C const IID IID_IFsrmCollection;
     public:
         virtual /* [restricted][helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **unknown) = 0;
+            _Out_  IUnknown **unknown) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *item) = 0;
+            _Out_  VARIANT *item) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *count) = 0;
+            _Out_  long *count) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmCollectionState *state) = 0;
+            _Out_  FsrmCollectionState *state) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Cancel( void) = 0;
         
@@ -476,13 +494,13 @@ EXTERN_C const IID IID_IFsrmCollection;
             /* [annotation][in] */ 
             _In_  long waitSeconds,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *completed) = 0;
+            _Out_  VARIANT_BOOL *completed) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetById( 
             /* [annotation][in] */ 
             _In_  FSRM_OBJECT_ID id,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *entry) = 0;
+            _Out_  VARIANT *entry) = 0;
         
     };
     
@@ -540,7 +558,7 @@ EXTERN_C const IID IID_IFsrmCollection;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmCollection * This,
+            __RPC__in IFsrmCollection * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -562,7 +580,7 @@ EXTERN_C const IID IID_IFsrmCollection;
         /* [restricted][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IFsrmCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **unknown);
+            _Out_  IUnknown **unknown);
         
         DECLSPEC_XFGVIRT(IFsrmCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -570,19 +588,19 @@ EXTERN_C const IID IID_IFsrmCollection;
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *item);
+            _Out_  VARIANT *item);
         
         DECLSPEC_XFGVIRT(IFsrmCollection, get_Count)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IFsrmCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *count);
+            _Out_  long *count);
         
         DECLSPEC_XFGVIRT(IFsrmCollection, get_State)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in IFsrmCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmCollectionState *state);
+            _Out_  FsrmCollectionState *state);
         
         DECLSPEC_XFGVIRT(IFsrmCollection, Cancel)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Cancel )( 
@@ -594,7 +612,7 @@ EXTERN_C const IID IID_IFsrmCollection;
             /* [annotation][in] */ 
             _In_  long waitSeconds,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *completed);
+            _Out_  VARIANT_BOOL *completed);
         
         DECLSPEC_XFGVIRT(IFsrmCollection, GetById)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetById )( 
@@ -602,7 +620,7 @@ EXTERN_C const IID IID_IFsrmCollection;
             /* [annotation][in] */ 
             _In_  FSRM_OBJECT_ID id,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *entry);
+            _Out_  VARIANT *entry);
         
         END_INTERFACE
     } IFsrmCollectionVtbl;
@@ -701,7 +719,7 @@ EXTERN_C const IID IID_IFsrmMutableCollection;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmMutableCollection **collection) = 0;
+            _Out_  IFsrmMutableCollection **collection) = 0;
         
     };
     
@@ -759,7 +777,7 @@ EXTERN_C const IID IID_IFsrmMutableCollection;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmMutableCollection * This,
+            __RPC__in IFsrmMutableCollection * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -781,7 +799,7 @@ EXTERN_C const IID IID_IFsrmMutableCollection;
         /* [restricted][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IFsrmMutableCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **unknown);
+            _Out_  IUnknown **unknown);
         
         DECLSPEC_XFGVIRT(IFsrmCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -789,19 +807,19 @@ EXTERN_C const IID IID_IFsrmMutableCollection;
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *item);
+            _Out_  VARIANT *item);
         
         DECLSPEC_XFGVIRT(IFsrmCollection, get_Count)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IFsrmMutableCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *count);
+            _Out_  long *count);
         
         DECLSPEC_XFGVIRT(IFsrmCollection, get_State)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in IFsrmMutableCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmCollectionState *state);
+            _Out_  FsrmCollectionState *state);
         
         DECLSPEC_XFGVIRT(IFsrmCollection, Cancel)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Cancel )( 
@@ -813,7 +831,7 @@ EXTERN_C const IID IID_IFsrmMutableCollection;
             /* [annotation][in] */ 
             _In_  long waitSeconds,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *completed);
+            _Out_  VARIANT_BOOL *completed);
         
         DECLSPEC_XFGVIRT(IFsrmCollection, GetById)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetById )( 
@@ -821,7 +839,7 @@ EXTERN_C const IID IID_IFsrmMutableCollection;
             /* [annotation][in] */ 
             _In_  FSRM_OBJECT_ID id,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *entry);
+            _Out_  VARIANT *entry);
         
         DECLSPEC_XFGVIRT(IFsrmMutableCollection, Add)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -845,7 +863,7 @@ EXTERN_C const IID IID_IFsrmMutableCollection;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IFsrmMutableCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmMutableCollection **collection);
+            _Out_  IFsrmMutableCollection **collection);
         
         END_INTERFACE
     } IFsrmMutableCollectionVtbl;
@@ -947,7 +965,7 @@ EXTERN_C const IID IID_IFsrmCommittableCollection;
             /* [annotation][in] */ 
             _In_  FsrmCommitOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **results) = 0;
+            _Out_  IFsrmCollection **results) = 0;
         
     };
     
@@ -1005,7 +1023,7 @@ EXTERN_C const IID IID_IFsrmCommittableCollection;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmCommittableCollection * This,
+            __RPC__in IFsrmCommittableCollection * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1027,7 +1045,7 @@ EXTERN_C const IID IID_IFsrmCommittableCollection;
         /* [restricted][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IFsrmCommittableCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **unknown);
+            _Out_  IUnknown **unknown);
         
         DECLSPEC_XFGVIRT(IFsrmCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -1035,19 +1053,19 @@ EXTERN_C const IID IID_IFsrmCommittableCollection;
             /* [annotation][in] */ 
             _In_  long index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *item);
+            _Out_  VARIANT *item);
         
         DECLSPEC_XFGVIRT(IFsrmCollection, get_Count)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IFsrmCommittableCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *count);
+            _Out_  long *count);
         
         DECLSPEC_XFGVIRT(IFsrmCollection, get_State)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in IFsrmCommittableCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmCollectionState *state);
+            _Out_  FsrmCollectionState *state);
         
         DECLSPEC_XFGVIRT(IFsrmCollection, Cancel)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Cancel )( 
@@ -1059,7 +1077,7 @@ EXTERN_C const IID IID_IFsrmCommittableCollection;
             /* [annotation][in] */ 
             _In_  long waitSeconds,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *completed);
+            _Out_  VARIANT_BOOL *completed);
         
         DECLSPEC_XFGVIRT(IFsrmCollection, GetById)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetById )( 
@@ -1067,7 +1085,7 @@ EXTERN_C const IID IID_IFsrmCommittableCollection;
             /* [annotation][in] */ 
             _In_  FSRM_OBJECT_ID id,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *entry);
+            _Out_  VARIANT *entry);
         
         DECLSPEC_XFGVIRT(IFsrmMutableCollection, Add)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -1091,7 +1109,7 @@ EXTERN_C const IID IID_IFsrmCommittableCollection;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IFsrmCommittableCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmMutableCollection **collection);
+            _Out_  IFsrmMutableCollection **collection);
         
         DECLSPEC_XFGVIRT(IFsrmCommittableCollection, Commit)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Commit )( 
@@ -1099,7 +1117,7 @@ EXTERN_C const IID IID_IFsrmCommittableCollection;
             /* [annotation][in] */ 
             _In_  FsrmCommitOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **results);
+            _Out_  IFsrmCollection **results);
         
         END_INTERFACE
     } IFsrmCommittableCollectionVtbl;
@@ -1203,15 +1221,15 @@ EXTERN_C const IID IID_IFsrmAction;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Id( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id) = 0;
+            _Out_  FSRM_OBJECT_ID *id) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ActionType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmActionType *actionType) = 0;
+            _Out_  FsrmActionType *actionType) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_RunLimitInterval( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *minutes) = 0;
+            _Out_  long *minutes) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_RunLimitInterval( 
             /* [annotation][in] */ 
@@ -1275,7 +1293,7 @@ EXTERN_C const IID IID_IFsrmAction;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmAction * This,
+            __RPC__in IFsrmAction * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1297,19 +1315,19 @@ EXTERN_C const IID IID_IFsrmAction;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmAction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmAction, get_ActionType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ActionType )( 
             __RPC__in IFsrmAction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmActionType *actionType);
+            _Out_  FsrmActionType *actionType);
         
         DECLSPEC_XFGVIRT(IFsrmAction, get_RunLimitInterval)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RunLimitInterval )( 
             __RPC__in IFsrmAction * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *minutes);
+            _Out_  long *minutes);
         
         DECLSPEC_XFGVIRT(IFsrmAction, put_RunLimitInterval)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_RunLimitInterval )( 
@@ -1400,7 +1418,7 @@ EXTERN_C const IID IID_IFsrmActionEmail;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MailFrom( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailFrom) = 0;
+            _Out_  BSTR *mailFrom) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MailFrom( 
             /* [annotation][in] */ 
@@ -1408,7 +1426,7 @@ EXTERN_C const IID IID_IFsrmActionEmail;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MailReplyTo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailReplyTo) = 0;
+            _Out_  BSTR *mailReplyTo) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MailReplyTo( 
             /* [annotation][in] */ 
@@ -1416,7 +1434,7 @@ EXTERN_C const IID IID_IFsrmActionEmail;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MailTo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailTo) = 0;
+            _Out_  BSTR *mailTo) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MailTo( 
             /* [annotation][in] */ 
@@ -1424,7 +1442,7 @@ EXTERN_C const IID IID_IFsrmActionEmail;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MailCc( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailCc) = 0;
+            _Out_  BSTR *mailCc) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MailCc( 
             /* [annotation][in] */ 
@@ -1432,7 +1450,7 @@ EXTERN_C const IID IID_IFsrmActionEmail;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MailBcc( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailBcc) = 0;
+            _Out_  BSTR *mailBcc) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MailBcc( 
             /* [annotation][in] */ 
@@ -1440,7 +1458,7 @@ EXTERN_C const IID IID_IFsrmActionEmail;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MailSubject( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailSubject) = 0;
+            _Out_  BSTR *mailSubject) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MailSubject( 
             /* [annotation][in] */ 
@@ -1448,7 +1466,7 @@ EXTERN_C const IID IID_IFsrmActionEmail;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MessageText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *messageText) = 0;
+            _Out_  BSTR *messageText) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MessageText( 
             /* [annotation][in] */ 
@@ -1510,7 +1528,7 @@ EXTERN_C const IID IID_IFsrmActionEmail;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmActionEmail * This,
+            __RPC__in IFsrmActionEmail * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1532,19 +1550,19 @@ EXTERN_C const IID IID_IFsrmActionEmail;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmActionEmail * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmAction, get_ActionType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ActionType )( 
             __RPC__in IFsrmActionEmail * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmActionType *actionType);
+            _Out_  FsrmActionType *actionType);
         
         DECLSPEC_XFGVIRT(IFsrmAction, get_RunLimitInterval)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RunLimitInterval )( 
             __RPC__in IFsrmActionEmail * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *minutes);
+            _Out_  long *minutes);
         
         DECLSPEC_XFGVIRT(IFsrmAction, put_RunLimitInterval)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_RunLimitInterval )( 
@@ -1560,7 +1578,7 @@ EXTERN_C const IID IID_IFsrmActionEmail;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MailFrom )( 
             __RPC__in IFsrmActionEmail * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailFrom);
+            _Out_  BSTR *mailFrom);
         
         DECLSPEC_XFGVIRT(IFsrmActionEmail, put_MailFrom)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MailFrom )( 
@@ -1572,7 +1590,7 @@ EXTERN_C const IID IID_IFsrmActionEmail;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MailReplyTo )( 
             __RPC__in IFsrmActionEmail * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailReplyTo);
+            _Out_  BSTR *mailReplyTo);
         
         DECLSPEC_XFGVIRT(IFsrmActionEmail, put_MailReplyTo)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MailReplyTo )( 
@@ -1584,7 +1602,7 @@ EXTERN_C const IID IID_IFsrmActionEmail;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MailTo )( 
             __RPC__in IFsrmActionEmail * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailTo);
+            _Out_  BSTR *mailTo);
         
         DECLSPEC_XFGVIRT(IFsrmActionEmail, put_MailTo)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MailTo )( 
@@ -1596,7 +1614,7 @@ EXTERN_C const IID IID_IFsrmActionEmail;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MailCc )( 
             __RPC__in IFsrmActionEmail * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailCc);
+            _Out_  BSTR *mailCc);
         
         DECLSPEC_XFGVIRT(IFsrmActionEmail, put_MailCc)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MailCc )( 
@@ -1608,7 +1626,7 @@ EXTERN_C const IID IID_IFsrmActionEmail;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MailBcc )( 
             __RPC__in IFsrmActionEmail * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailBcc);
+            _Out_  BSTR *mailBcc);
         
         DECLSPEC_XFGVIRT(IFsrmActionEmail, put_MailBcc)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MailBcc )( 
@@ -1620,7 +1638,7 @@ EXTERN_C const IID IID_IFsrmActionEmail;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MailSubject )( 
             __RPC__in IFsrmActionEmail * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailSubject);
+            _Out_  BSTR *mailSubject);
         
         DECLSPEC_XFGVIRT(IFsrmActionEmail, put_MailSubject)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MailSubject )( 
@@ -1632,7 +1650,7 @@ EXTERN_C const IID IID_IFsrmActionEmail;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MessageText )( 
             __RPC__in IFsrmActionEmail * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *messageText);
+            _Out_  BSTR *messageText);
         
         DECLSPEC_XFGVIRT(IFsrmActionEmail, put_MessageText)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MessageText )( 
@@ -1762,7 +1780,7 @@ EXTERN_C const IID IID_IFsrmActionEmail2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AttachmentFileListSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *attachmentFileListSize) = 0;
+            _Out_  long *attachmentFileListSize) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AttachmentFileListSize( 
             /* [annotation][in] */ 
@@ -1824,7 +1842,7 @@ EXTERN_C const IID IID_IFsrmActionEmail2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmActionEmail2 * This,
+            __RPC__in IFsrmActionEmail2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1846,19 +1864,19 @@ EXTERN_C const IID IID_IFsrmActionEmail2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmActionEmail2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmAction, get_ActionType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ActionType )( 
             __RPC__in IFsrmActionEmail2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmActionType *actionType);
+            _Out_  FsrmActionType *actionType);
         
         DECLSPEC_XFGVIRT(IFsrmAction, get_RunLimitInterval)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RunLimitInterval )( 
             __RPC__in IFsrmActionEmail2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *minutes);
+            _Out_  long *minutes);
         
         DECLSPEC_XFGVIRT(IFsrmAction, put_RunLimitInterval)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_RunLimitInterval )( 
@@ -1874,7 +1892,7 @@ EXTERN_C const IID IID_IFsrmActionEmail2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MailFrom )( 
             __RPC__in IFsrmActionEmail2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailFrom);
+            _Out_  BSTR *mailFrom);
         
         DECLSPEC_XFGVIRT(IFsrmActionEmail, put_MailFrom)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MailFrom )( 
@@ -1886,7 +1904,7 @@ EXTERN_C const IID IID_IFsrmActionEmail2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MailReplyTo )( 
             __RPC__in IFsrmActionEmail2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailReplyTo);
+            _Out_  BSTR *mailReplyTo);
         
         DECLSPEC_XFGVIRT(IFsrmActionEmail, put_MailReplyTo)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MailReplyTo )( 
@@ -1898,7 +1916,7 @@ EXTERN_C const IID IID_IFsrmActionEmail2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MailTo )( 
             __RPC__in IFsrmActionEmail2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailTo);
+            _Out_  BSTR *mailTo);
         
         DECLSPEC_XFGVIRT(IFsrmActionEmail, put_MailTo)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MailTo )( 
@@ -1910,7 +1928,7 @@ EXTERN_C const IID IID_IFsrmActionEmail2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MailCc )( 
             __RPC__in IFsrmActionEmail2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailCc);
+            _Out_  BSTR *mailCc);
         
         DECLSPEC_XFGVIRT(IFsrmActionEmail, put_MailCc)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MailCc )( 
@@ -1922,7 +1940,7 @@ EXTERN_C const IID IID_IFsrmActionEmail2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MailBcc )( 
             __RPC__in IFsrmActionEmail2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailBcc);
+            _Out_  BSTR *mailBcc);
         
         DECLSPEC_XFGVIRT(IFsrmActionEmail, put_MailBcc)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MailBcc )( 
@@ -1934,7 +1952,7 @@ EXTERN_C const IID IID_IFsrmActionEmail2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MailSubject )( 
             __RPC__in IFsrmActionEmail2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailSubject);
+            _Out_  BSTR *mailSubject);
         
         DECLSPEC_XFGVIRT(IFsrmActionEmail, put_MailSubject)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MailSubject )( 
@@ -1946,7 +1964,7 @@ EXTERN_C const IID IID_IFsrmActionEmail2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MessageText )( 
             __RPC__in IFsrmActionEmail2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *messageText);
+            _Out_  BSTR *messageText);
         
         DECLSPEC_XFGVIRT(IFsrmActionEmail, put_MessageText)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MessageText )( 
@@ -1958,7 +1976,7 @@ EXTERN_C const IID IID_IFsrmActionEmail2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AttachmentFileListSize )( 
             __RPC__in IFsrmActionEmail2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *attachmentFileListSize);
+            _Out_  long *attachmentFileListSize);
         
         DECLSPEC_XFGVIRT(IFsrmActionEmail2, put_AttachmentFileListSize)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AttachmentFileListSize )( 
@@ -2095,7 +2113,7 @@ EXTERN_C const IID IID_IFsrmActionReport;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ReportTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *reportTypes) = 0;
+            _Out_  SAFEARRAY * *reportTypes) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ReportTypes( 
             /* [annotation][in] */ 
@@ -2103,7 +2121,7 @@ EXTERN_C const IID IID_IFsrmActionReport;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MailTo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailTo) = 0;
+            _Out_  BSTR *mailTo) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MailTo( 
             /* [annotation][in] */ 
@@ -2165,7 +2183,7 @@ EXTERN_C const IID IID_IFsrmActionReport;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmActionReport * This,
+            __RPC__in IFsrmActionReport * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2187,19 +2205,19 @@ EXTERN_C const IID IID_IFsrmActionReport;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmActionReport * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmAction, get_ActionType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ActionType )( 
             __RPC__in IFsrmActionReport * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmActionType *actionType);
+            _Out_  FsrmActionType *actionType);
         
         DECLSPEC_XFGVIRT(IFsrmAction, get_RunLimitInterval)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RunLimitInterval )( 
             __RPC__in IFsrmActionReport * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *minutes);
+            _Out_  long *minutes);
         
         DECLSPEC_XFGVIRT(IFsrmAction, put_RunLimitInterval)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_RunLimitInterval )( 
@@ -2215,7 +2233,7 @@ EXTERN_C const IID IID_IFsrmActionReport;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ReportTypes )( 
             __RPC__in IFsrmActionReport * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *reportTypes);
+            _Out_  SAFEARRAY * *reportTypes);
         
         DECLSPEC_XFGVIRT(IFsrmActionReport, put_ReportTypes)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ReportTypes )( 
@@ -2227,7 +2245,7 @@ EXTERN_C const IID IID_IFsrmActionReport;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MailTo )( 
             __RPC__in IFsrmActionReport * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailTo);
+            _Out_  BSTR *mailTo);
         
         DECLSPEC_XFGVIRT(IFsrmActionReport, put_MailTo)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MailTo )( 
@@ -2327,7 +2345,7 @@ EXTERN_C const IID IID_IFsrmActionEventLog;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EventType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmEventType *eventType) = 0;
+            _Out_  FsrmEventType *eventType) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_EventType( 
             /* [annotation][in] */ 
@@ -2335,7 +2353,7 @@ EXTERN_C const IID IID_IFsrmActionEventLog;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MessageText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *messageText) = 0;
+            _Out_  BSTR *messageText) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MessageText( 
             /* [annotation][in] */ 
@@ -2397,7 +2415,7 @@ EXTERN_C const IID IID_IFsrmActionEventLog;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmActionEventLog * This,
+            __RPC__in IFsrmActionEventLog * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2419,19 +2437,19 @@ EXTERN_C const IID IID_IFsrmActionEventLog;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmActionEventLog * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmAction, get_ActionType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ActionType )( 
             __RPC__in IFsrmActionEventLog * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmActionType *actionType);
+            _Out_  FsrmActionType *actionType);
         
         DECLSPEC_XFGVIRT(IFsrmAction, get_RunLimitInterval)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RunLimitInterval )( 
             __RPC__in IFsrmActionEventLog * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *minutes);
+            _Out_  long *minutes);
         
         DECLSPEC_XFGVIRT(IFsrmAction, put_RunLimitInterval)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_RunLimitInterval )( 
@@ -2447,7 +2465,7 @@ EXTERN_C const IID IID_IFsrmActionEventLog;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EventType )( 
             __RPC__in IFsrmActionEventLog * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmEventType *eventType);
+            _Out_  FsrmEventType *eventType);
         
         DECLSPEC_XFGVIRT(IFsrmActionEventLog, put_EventType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EventType )( 
@@ -2459,7 +2477,7 @@ EXTERN_C const IID IID_IFsrmActionEventLog;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MessageText )( 
             __RPC__in IFsrmActionEventLog * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *messageText);
+            _Out_  BSTR *messageText);
         
         DECLSPEC_XFGVIRT(IFsrmActionEventLog, put_MessageText)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MessageText )( 
@@ -2559,7 +2577,7 @@ EXTERN_C const IID IID_IFsrmActionCommand;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ExecutablePath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *executablePath) = 0;
+            _Out_  BSTR *executablePath) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ExecutablePath( 
             /* [annotation][in] */ 
@@ -2567,7 +2585,7 @@ EXTERN_C const IID IID_IFsrmActionCommand;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Arguments( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *arguments) = 0;
+            _Out_  BSTR *arguments) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Arguments( 
             /* [annotation][in] */ 
@@ -2575,7 +2593,7 @@ EXTERN_C const IID IID_IFsrmActionCommand;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Account( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmAccountType *account) = 0;
+            _Out_  FsrmAccountType *account) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Account( 
             /* [annotation][in] */ 
@@ -2583,7 +2601,7 @@ EXTERN_C const IID IID_IFsrmActionCommand;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_WorkingDirectory( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *workingDirectory) = 0;
+            _Out_  BSTR *workingDirectory) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_WorkingDirectory( 
             /* [annotation][in] */ 
@@ -2591,7 +2609,7 @@ EXTERN_C const IID IID_IFsrmActionCommand;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MonitorCommand( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *monitorCommand) = 0;
+            _Out_  VARIANT_BOOL *monitorCommand) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MonitorCommand( 
             /* [annotation][in] */ 
@@ -2599,7 +2617,7 @@ EXTERN_C const IID IID_IFsrmActionCommand;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_KillTimeOut( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *minutes) = 0;
+            _Out_  long *minutes) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_KillTimeOut( 
             /* [annotation][in] */ 
@@ -2607,7 +2625,7 @@ EXTERN_C const IID IID_IFsrmActionCommand;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LogResult( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *logResults) = 0;
+            _Out_  VARIANT_BOOL *logResults) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_LogResult( 
             /* [annotation][in] */ 
@@ -2669,7 +2687,7 @@ EXTERN_C const IID IID_IFsrmActionCommand;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmActionCommand * This,
+            __RPC__in IFsrmActionCommand * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2691,19 +2709,19 @@ EXTERN_C const IID IID_IFsrmActionCommand;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmActionCommand * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmAction, get_ActionType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ActionType )( 
             __RPC__in IFsrmActionCommand * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmActionType *actionType);
+            _Out_  FsrmActionType *actionType);
         
         DECLSPEC_XFGVIRT(IFsrmAction, get_RunLimitInterval)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_RunLimitInterval )( 
             __RPC__in IFsrmActionCommand * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *minutes);
+            _Out_  long *minutes);
         
         DECLSPEC_XFGVIRT(IFsrmAction, put_RunLimitInterval)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_RunLimitInterval )( 
@@ -2719,7 +2737,7 @@ EXTERN_C const IID IID_IFsrmActionCommand;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ExecutablePath )( 
             __RPC__in IFsrmActionCommand * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *executablePath);
+            _Out_  BSTR *executablePath);
         
         DECLSPEC_XFGVIRT(IFsrmActionCommand, put_ExecutablePath)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ExecutablePath )( 
@@ -2731,7 +2749,7 @@ EXTERN_C const IID IID_IFsrmActionCommand;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Arguments )( 
             __RPC__in IFsrmActionCommand * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *arguments);
+            _Out_  BSTR *arguments);
         
         DECLSPEC_XFGVIRT(IFsrmActionCommand, put_Arguments)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Arguments )( 
@@ -2743,7 +2761,7 @@ EXTERN_C const IID IID_IFsrmActionCommand;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Account )( 
             __RPC__in IFsrmActionCommand * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FsrmAccountType *account);
+            _Out_  FsrmAccountType *account);
         
         DECLSPEC_XFGVIRT(IFsrmActionCommand, put_Account)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Account )( 
@@ -2755,7 +2773,7 @@ EXTERN_C const IID IID_IFsrmActionCommand;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WorkingDirectory )( 
             __RPC__in IFsrmActionCommand * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *workingDirectory);
+            _Out_  BSTR *workingDirectory);
         
         DECLSPEC_XFGVIRT(IFsrmActionCommand, put_WorkingDirectory)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_WorkingDirectory )( 
@@ -2767,7 +2785,7 @@ EXTERN_C const IID IID_IFsrmActionCommand;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MonitorCommand )( 
             __RPC__in IFsrmActionCommand * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *monitorCommand);
+            _Out_  VARIANT_BOOL *monitorCommand);
         
         DECLSPEC_XFGVIRT(IFsrmActionCommand, put_MonitorCommand)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MonitorCommand )( 
@@ -2779,7 +2797,7 @@ EXTERN_C const IID IID_IFsrmActionCommand;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_KillTimeOut )( 
             __RPC__in IFsrmActionCommand * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *minutes);
+            _Out_  long *minutes);
         
         DECLSPEC_XFGVIRT(IFsrmActionCommand, put_KillTimeOut)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_KillTimeOut )( 
@@ -2791,7 +2809,7 @@ EXTERN_C const IID IID_IFsrmActionCommand;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LogResult )( 
             __RPC__in IFsrmActionCommand * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *logResults);
+            _Out_  VARIANT_BOOL *logResults);
         
         DECLSPEC_XFGVIRT(IFsrmActionCommand, put_LogResult)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LogResult )( 
@@ -2921,7 +2939,7 @@ EXTERN_C const IID IID_IFsrmSetting;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SmtpServer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *smtpServer) = 0;
+            _Out_  BSTR *smtpServer) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_SmtpServer( 
             /* [annotation][in] */ 
@@ -2929,7 +2947,7 @@ EXTERN_C const IID IID_IFsrmSetting;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MailFrom( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailFrom) = 0;
+            _Out_  BSTR *mailFrom) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MailFrom( 
             /* [annotation][in] */ 
@@ -2937,7 +2955,7 @@ EXTERN_C const IID IID_IFsrmSetting;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AdminEmail( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *adminEmail) = 0;
+            _Out_  BSTR *adminEmail) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AdminEmail( 
             /* [annotation][in] */ 
@@ -2945,7 +2963,7 @@ EXTERN_C const IID IID_IFsrmSetting;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DisableCommandLine( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *disableCommandLine) = 0;
+            _Out_  VARIANT_BOOL *disableCommandLine) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_DisableCommandLine( 
             /* [annotation][in] */ 
@@ -2953,7 +2971,7 @@ EXTERN_C const IID IID_IFsrmSetting;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EnableScreeningAudit( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enableScreeningAudit) = 0;
+            _Out_  VARIANT_BOOL *enableScreeningAudit) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_EnableScreeningAudit( 
             /* [annotation][in] */ 
@@ -2973,7 +2991,7 @@ EXTERN_C const IID IID_IFsrmSetting;
             /* [annotation][in] */ 
             _In_  FsrmActionType actionType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *delayTimeMinutes) = 0;
+            _Out_  long *delayTimeMinutes) = 0;
         
     };
     
@@ -3031,7 +3049,7 @@ EXTERN_C const IID IID_IFsrmSetting;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmSetting * This,
+            __RPC__in IFsrmSetting * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3053,7 +3071,7 @@ EXTERN_C const IID IID_IFsrmSetting;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SmtpServer )( 
             __RPC__in IFsrmSetting * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *smtpServer);
+            _Out_  BSTR *smtpServer);
         
         DECLSPEC_XFGVIRT(IFsrmSetting, put_SmtpServer)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SmtpServer )( 
@@ -3065,7 +3083,7 @@ EXTERN_C const IID IID_IFsrmSetting;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MailFrom )( 
             __RPC__in IFsrmSetting * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *mailFrom);
+            _Out_  BSTR *mailFrom);
         
         DECLSPEC_XFGVIRT(IFsrmSetting, put_MailFrom)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MailFrom )( 
@@ -3077,7 +3095,7 @@ EXTERN_C const IID IID_IFsrmSetting;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AdminEmail )( 
             __RPC__in IFsrmSetting * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *adminEmail);
+            _Out_  BSTR *adminEmail);
         
         DECLSPEC_XFGVIRT(IFsrmSetting, put_AdminEmail)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AdminEmail )( 
@@ -3089,7 +3107,7 @@ EXTERN_C const IID IID_IFsrmSetting;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisableCommandLine )( 
             __RPC__in IFsrmSetting * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *disableCommandLine);
+            _Out_  VARIANT_BOOL *disableCommandLine);
         
         DECLSPEC_XFGVIRT(IFsrmSetting, put_DisableCommandLine)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DisableCommandLine )( 
@@ -3101,7 +3119,7 @@ EXTERN_C const IID IID_IFsrmSetting;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnableScreeningAudit )( 
             __RPC__in IFsrmSetting * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *enableScreeningAudit);
+            _Out_  VARIANT_BOOL *enableScreeningAudit);
         
         DECLSPEC_XFGVIRT(IFsrmSetting, put_EnableScreeningAudit)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EnableScreeningAudit )( 
@@ -3129,7 +3147,7 @@ EXTERN_C const IID IID_IFsrmSetting;
             /* [annotation][in] */ 
             _In_  FsrmActionType actionType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *delayTimeMinutes);
+            _Out_  long *delayTimeMinutes);
         
         END_INTERFACE
     } IFsrmSettingVtbl;
@@ -3236,7 +3254,7 @@ EXTERN_C const IID IID_IFsrmPathMapper;
             /* [annotation][in] */ 
             _In_  BSTR localPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *sharePaths) = 0;
+            _Out_  SAFEARRAY * *sharePaths) = 0;
         
     };
     
@@ -3294,7 +3312,7 @@ EXTERN_C const IID IID_IFsrmPathMapper;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmPathMapper * This,
+            __RPC__in IFsrmPathMapper * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3318,7 +3336,7 @@ EXTERN_C const IID IID_IFsrmPathMapper;
             /* [annotation][in] */ 
             _In_  BSTR localPath,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *sharePaths);
+            _Out_  SAFEARRAY * *sharePaths);
         
         END_INTERFACE
     } IFsrmPathMapperVtbl;
@@ -3401,7 +3419,7 @@ EXTERN_C const IID IID_IFsrmExportImport;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR remoteHost,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **fileGroups) = 0;
+            _Out_  IFsrmCommittableCollection **fileGroups) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ExportFileScreenTemplates( 
             /* [annotation][in] */ 
@@ -3419,7 +3437,7 @@ EXTERN_C const IID IID_IFsrmExportImport;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR remoteHost,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **templates) = 0;
+            _Out_  IFsrmCommittableCollection **templates) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ExportQuotaTemplates( 
             /* [annotation][in] */ 
@@ -3437,7 +3455,7 @@ EXTERN_C const IID IID_IFsrmExportImport;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR remoteHost,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **templates) = 0;
+            _Out_  IFsrmCommittableCollection **templates) = 0;
         
     };
     
@@ -3495,7 +3513,7 @@ EXTERN_C const IID IID_IFsrmExportImport;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmExportImport * This,
+            __RPC__in IFsrmExportImport * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3533,7 +3551,7 @@ EXTERN_C const IID IID_IFsrmExportImport;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR remoteHost,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **fileGroups);
+            _Out_  IFsrmCommittableCollection **fileGroups);
         
         DECLSPEC_XFGVIRT(IFsrmExportImport, ExportFileScreenTemplates)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExportFileScreenTemplates )( 
@@ -3555,7 +3573,7 @@ EXTERN_C const IID IID_IFsrmExportImport;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR remoteHost,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **templates);
+            _Out_  IFsrmCommittableCollection **templates);
         
         DECLSPEC_XFGVIRT(IFsrmExportImport, ExportQuotaTemplates)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExportQuotaTemplates )( 
@@ -3577,7 +3595,7 @@ EXTERN_C const IID IID_IFsrmExportImport;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR remoteHost,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **templates);
+            _Out_  IFsrmCommittableCollection **templates);
         
         END_INTERFACE
     } IFsrmExportImportVtbl;
@@ -3661,11 +3679,11 @@ EXTERN_C const IID IID_IFsrmDerivedObjectsResult;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DerivedObjects( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **derivedObjects) = 0;
+            _Out_  IFsrmCollection **derivedObjects) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Results( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **results) = 0;
+            _Out_  IFsrmCollection **results) = 0;
         
     };
     
@@ -3723,7 +3741,7 @@ EXTERN_C const IID IID_IFsrmDerivedObjectsResult;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmDerivedObjectsResult * This,
+            __RPC__in IFsrmDerivedObjectsResult * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3745,13 +3763,13 @@ EXTERN_C const IID IID_IFsrmDerivedObjectsResult;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DerivedObjects )( 
             __RPC__in IFsrmDerivedObjectsResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **derivedObjects);
+            _Out_  IFsrmCollection **derivedObjects);
         
         DECLSPEC_XFGVIRT(IFsrmDerivedObjectsResult, get_Results)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Results )( 
             __RPC__in IFsrmDerivedObjectsResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **results);
+            _Out_  IFsrmCollection **results);
         
         END_INTERFACE
     } IFsrmDerivedObjectsResultVtbl;
@@ -3835,7 +3853,7 @@ EXTERN_C const IID IID_IFsrmAccessDeniedRemediationClient;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR windowMessage,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *result) = 0;
+            _Out_  long *result) = 0;
         
     };
     
@@ -3893,7 +3911,7 @@ EXTERN_C const IID IID_IFsrmAccessDeniedRemediationClient;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmAccessDeniedRemediationClient * This,
+            __RPC__in IFsrmAccessDeniedRemediationClient * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3927,7 +3945,7 @@ EXTERN_C const IID IID_IFsrmAccessDeniedRemediationClient;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR windowMessage,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *result);
+            _Out_  long *result);
         
         END_INTERFACE
     } IFsrmAccessDeniedRemediationClientVtbl;

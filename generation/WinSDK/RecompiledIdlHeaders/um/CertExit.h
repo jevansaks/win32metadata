@@ -73,6 +73,11 @@ extern "C"{
 /* interface __MIDL_itf_certexit_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Server2003_ ICertExit;
+struct _Win32_SupportedOS_Server2003_ ICertExit2;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -110,7 +115,7 @@ EXTERN_C const IID IID_ICertExit;
             /* [annotation][in] */ 
             _In_  const BSTR strConfig,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pEventMask) = 0;
+            _Out_  LONG *pEventMask) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Notify( 
             /* [annotation][in] */ 
@@ -120,7 +125,7 @@ EXTERN_C const IID IID_ICertExit;
         
         virtual HRESULT STDMETHODCALLTYPE GetDescription( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pstrDescription) = 0;
+            _Out_  BSTR *pstrDescription) = 0;
         
     };
     
@@ -178,7 +183,7 @@ EXTERN_C const IID IID_ICertExit;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ICertExit * This,
+            __RPC__in ICertExit * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -202,7 +207,7 @@ EXTERN_C const IID IID_ICertExit;
             /* [annotation][in] */ 
             _In_  const BSTR strConfig,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pEventMask);
+            _Out_  LONG *pEventMask);
         
         DECLSPEC_XFGVIRT(ICertExit, Notify)
         HRESULT ( STDMETHODCALLTYPE *Notify )( 
@@ -216,7 +221,7 @@ EXTERN_C const IID IID_ICertExit;
         HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
             __RPC__in ICertExit * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pstrDescription);
+            _Out_  BSTR *pstrDescription);
         
         END_INTERFACE
     } ICertExitVtbl;
@@ -291,7 +296,7 @@ EXTERN_C const IID IID_ICertExit2;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetManageModule( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICertManageModule **ppManageModule) = 0;
+            _Out_  ICertManageModule **ppManageModule) = 0;
         
     };
     
@@ -349,7 +354,7 @@ EXTERN_C const IID IID_ICertExit2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ICertExit2 * This,
+            __RPC__in ICertExit2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -373,7 +378,7 @@ EXTERN_C const IID IID_ICertExit2;
             /* [annotation][in] */ 
             _In_  const BSTR strConfig,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pEventMask);
+            _Out_  LONG *pEventMask);
         
         DECLSPEC_XFGVIRT(ICertExit, Notify)
         HRESULT ( STDMETHODCALLTYPE *Notify )( 
@@ -387,13 +392,13 @@ EXTERN_C const IID IID_ICertExit2;
         HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
             __RPC__in ICertExit2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pstrDescription);
+            _Out_  BSTR *pstrDescription);
         
         DECLSPEC_XFGVIRT(ICertExit2, GetManageModule)
         HRESULT ( STDMETHODCALLTYPE *GetManageModule )( 
             __RPC__in ICertExit2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICertManageModule **ppManageModule);
+            _Out_  ICertManageModule **ppManageModule);
         
         END_INTERFACE
     } ICertExit2Vtbl;

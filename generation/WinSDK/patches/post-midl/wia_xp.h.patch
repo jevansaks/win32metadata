@@ -1,0 +1,27 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wia_xp.h b/generation/WinSDK/RecompiledIdlHeaders/um/wia_xp.h
+index c647fa9a..3a6872ea 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/wia_xp.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/wia_xp.h
+@@ -1,3 +1,21 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows2000_ IEnumWIA_DEV_CAPS;
++struct _Win32_SupportedOS_Windows2000_ IEnumWIA_DEV_INFO;
++struct _Win32_SupportedOS_Windows2000_ IEnumWIA_FORMAT_INFO;
++struct _Win32_SupportedOS_Windows2000_ IEnumWiaItem;
++struct _Win32_SupportedOS_Windows2000_ IWiaDataCallback;
++struct _Win32_SupportedOS_Windows2000_ IWiaDataTransfer;
++struct _Win32_SupportedOS_Windows2000_ IWiaDevMgr;
++struct _Win32_SupportedOS_Windows2000_ IWiaEventCallback;
++struct _Win32_SupportedOS_Windows2000_ IWiaItem;
++struct _Win32_SupportedOS_Windows2000_ IWiaItemExtras;
++struct _Win32_SupportedOS_Windows2000_ IWiaLog;
++struct _Win32_SupportedOS_Windows2000_ IWiaLogEx;
++struct _Win32_SupportedOS_Windows2000_ IWiaNotifyDevMgr;
++struct _Win32_SupportedOS_Windows2000_ IWiaPropertyStorage;
++#endif
++
+ 
+ 
+ /* this ALWAYS GENERATED file contains the definitions for the interfaces */

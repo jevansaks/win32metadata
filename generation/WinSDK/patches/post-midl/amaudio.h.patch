@@ -1,0 +1,14 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/amaudio.h b/generation/WinSDK/RecompiledIdlHeaders/um/amaudio.h
+index 625ad9b3..af3b1230 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/amaudio.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/amaudio.h
+@@ -1,3 +1,8 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows2000_ IAMDirectSound;
++#endif
++
+ //------------------------------------------------------------------------------
+ // File: AMAudio.h
+ //

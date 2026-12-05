@@ -67,6 +67,10 @@ extern "C"{
 /* interface __MIDL_itf_tspubplugin2com_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ ItsPubPlugin2;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -213,13 +217,13 @@ EXTERN_C const IID IID_ItsPubPlugin2;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_pluginName )( 
             __RPC__in ItsPubPlugin2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ItsPubPlugin, get_pluginVersion)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_pluginVersion )( 
             __RPC__in ItsPubPlugin2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ItsPubPlugin, ResolveResource)
         HRESULT ( STDMETHODCALLTYPE *ResolveResource )( 

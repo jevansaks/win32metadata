@@ -1,3 +1,14 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ ICivicAddressReport;
+struct _Win32_SupportedOS_Windows7_ IDefaultLocation;
+struct _Win32_SupportedOS_Windows7_ ILatLongReport;
+struct _Win32_SupportedOS_Windows7_ ILocation;
+struct _Win32_SupportedOS_Windows7_ ILocationEvents;
+struct _Win32_SupportedOS_Windows8_ ILocationPower;
+struct _Win32_SupportedOS_Windows7_ ILocationReport;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

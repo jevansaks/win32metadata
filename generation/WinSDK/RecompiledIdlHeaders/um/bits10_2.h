@@ -91,6 +91,10 @@ extern "C"{
 /* interface __MIDL_itf_bits10_2_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_17763_ IBackgroundCopyJobHttpOptions2;
+#endif
 #if (NTDDI_VERSION >= NTDDI_WIN10_RS5)
 #include <winapifamily.h>
 #pragma region Desktop Family
@@ -183,7 +187,7 @@ EXTERN_C const IID IID_IBackgroundCopyJobHttpOptions2;
         HRESULT ( STDMETHODCALLTYPE *SetCustomHeaders )( 
             __RPC__in IBackgroundCopyJobHttpOptions2 * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR RequestHeaders);
+            _In_opt_  LPCWSTR RequestHeaders);
         
         DECLSPEC_XFGVIRT(IBackgroundCopyJobHttpOptions, GetCustomHeaders)
         HRESULT ( STDMETHODCALLTYPE *GetCustomHeaders )( 

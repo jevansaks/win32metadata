@@ -1,0 +1,15 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MMCObj.Idl b/generation/WinSDK/RecompiledIdlHeaders/um/MMCObj.Idl
+index 9e5193e4..51d842ac 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/MMCObj.Idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/MMCObj.Idl
+@@ -1,3 +1,9 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISnapinProperties;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISnapinPropertiesCallback;")
++cpp_quote("#endif")
++
+ //+-------------------------------------------------------------------------
+ //
+ //  Microsoft Windows

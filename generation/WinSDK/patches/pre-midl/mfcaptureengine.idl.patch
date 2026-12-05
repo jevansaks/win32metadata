@@ -1,9 +1,28 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mfcaptureengine.idl b/generation/WinSDK/RecompiledIdlHeaders/um/mfcaptureengine.idl
-index 54e8cc16..bb80246f 100644
+index 54e8cc16..25784402 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/mfcaptureengine.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/mfcaptureengine.idl
-@@ -1062,7 +1062,7 @@ interface IMFCaptureEngineClassFactory : IUnknown
+@@ -1,3 +1,18 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFCaptureEngine;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFCaptureEngineClassFactory;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFCaptureEngineOnEventCallback;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFCaptureEngineOnSampleCallback;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFCaptureEngineOnSampleCallback2;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFCapturePhotoSink;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFCapturePreviewSink;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFCaptureRecordSink;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFCaptureSink;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFCaptureSink2;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFCaptureSource;")
++cpp_quote("#endif")
++
+ cpp_quote("#include <winapifamily.h>")
+ 
+ //*@@@+++@@@@******************************************************************
+@@ -1062,7 +1077,7 @@ interface IMFCaptureEngineClassFactory : IUnknown
      HRESULT CreateInstance(
                  [in, annotation("_In_")] REFCLSID clsid,               
                  [in, annotation("_In_")] REFIID riid,

@@ -551,6 +551,26 @@ extern "C"{
 /* interface __MIDL_itf_vds_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IVdsDiskPartitionMF;
+struct _Win32_SupportedOS_Windows7_ IVdsDiskPartitionMF2;
+struct _Win32_SupportedOS_WindowsVista_ IVdsHbaPort;
+struct _Win32_SupportedOS_WindowsVista_ IVdsIscsiInitiatorAdapter;
+struct _Win32_SupportedOS_WindowsVista_ IVdsIscsiInitiatorPortal;
+struct _Win32_SupportedOS_WindowsVista_ IVdsIscsiPortalLocal;
+struct _Win32_SupportedOS_WindowsVista_ IVdsService;
+struct _Win32_SupportedOS_WindowsVista_ IVdsServiceHba;
+struct _Win32_SupportedOS_WindowsVista_ IVdsServiceIscsi;
+struct _Win32_SupportedOS_WindowsVista_ IVdsServiceLoader;
+struct _Win32_SupportedOS_WindowsVista_ IVdsServiceSAN;
+struct _Win32_SupportedOS_WindowsVista_ IVdsServiceUninstallDisk;
+struct _Win32_SupportedOS_WindowsVista_ IVdsSubSystemImportTarget;
+struct _Win32_SupportedOS_WindowsVista_ IVdsVolumeMF;
+struct _Win32_SupportedOS_WindowsVista_ IVdsVolumeMF2;
+struct _Win32_SupportedOS_Windows7_ IVdsVolumeMF3;
+struct _Win32_SupportedOS_WindowsVista_ IVdsVolumeShrink;
+#endif
 //+--------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -560,6 +580,14 @@ extern "C"{
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IEnumVdsObject;
+struct _Win32_SupportedOS_WindowsVista_ IVdsAdviseSink;
+struct _Win32_SupportedOS_WindowsVista_ IVdsAsync;
+struct _Win32_SupportedOS_WindowsVista_ IVdsProvider;
+struct _Win32_SupportedOS_WindowsVista_ IVdsProviderSupport;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -1765,6 +1793,24 @@ EXTERN_C const IID IID_IVdsProviderSupport;
 #endif
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IVdsAdvancedDisk;
+struct _Win32_SupportedOS_WindowsVista_ IVdsAdvancedDisk2;
+struct _Win32_SupportedOS_WindowsVista_ IVdsCreatePartitionEx;
+struct _Win32_SupportedOS_WindowsVista_ IVdsDisk;
+struct _Win32_SupportedOS_WindowsVista_ IVdsDisk2;
+struct _Win32_SupportedOS_Windows7_ IVdsDisk3;
+struct _Win32_SupportedOS_WindowsVista_ IVdsDiskOnline;
+struct _Win32_SupportedOS_WindowsVista_ IVdsPack;
+struct _Win32_SupportedOS_WindowsVista_ IVdsPack2;
+struct _Win32_SupportedOS_WindowsVista_ IVdsRemovable;
+struct _Win32_SupportedOS_WindowsVista_ IVdsSwProvider;
+struct _Win32_SupportedOS_WindowsVista_ IVdsVolume;
+struct _Win32_SupportedOS_Windows7_ IVdsVolume2;
+struct _Win32_SupportedOS_WindowsVista_ IVdsVolumeOnline;
+struct _Win32_SupportedOS_WindowsVista_ IVdsVolumePlex;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -3781,7 +3827,7 @@ EXTERN_C const IID IID_IVdsVolume;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE Extend( 
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lNumberOfDisks)  VDS_INPUT_DISK *pInputDiskArray,
+            _In_reads_opt_(lNumberOfDisks)  VDS_INPUT_DISK *pInputDiskArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfDisks,
             /* [annotation][out] */ 
@@ -3872,7 +3918,7 @@ EXTERN_C const IID IID_IVdsVolume;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Extend )( 
             __RPC__in IVdsVolume * This,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lNumberOfDisks)  VDS_INPUT_DISK *pInputDiskArray,
+            _In_reads_opt_(lNumberOfDisks)  VDS_INPUT_DISK *pInputDiskArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfDisks,
             /* [annotation][out] */ 
@@ -4421,6 +4467,36 @@ EXTERN_C const IID IID_IVdsDisk3;
 #endif
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IVdsController;
+struct _Win32_SupportedOS_WindowsVista_ IVdsControllerControllerPort;
+struct _Win32_SupportedOS_WindowsVista_ IVdsControllerPort;
+struct _Win32_SupportedOS_WindowsVista_ IVdsDrive;
+struct _Win32_SupportedOS_Windows7_ IVdsDrive2;
+struct _Win32_SupportedOS_WindowsVista_ IVdsHwProvider;
+struct _Win32_SupportedOS_Windows7_ IVdsHwProviderStoragePools;
+struct _Win32_SupportedOS_WindowsVista_ IVdsHwProviderType;
+struct _Win32_SupportedOS_Windows7_ IVdsHwProviderType2;
+struct _Win32_SupportedOS_WindowsVista_ IVdsIscsiPortal;
+struct _Win32_SupportedOS_WindowsVista_ IVdsIscsiPortalGroup;
+struct _Win32_SupportedOS_WindowsVista_ IVdsIscsiTarget;
+struct _Win32_SupportedOS_WindowsVista_ IVdsLun;
+struct _Win32_SupportedOS_Windows7_ IVdsLun2;
+struct _Win32_SupportedOS_WindowsVista_ IVdsLunControllerPorts;
+struct _Win32_SupportedOS_WindowsVista_ IVdsLunIscsi;
+struct _Win32_SupportedOS_WindowsVista_ IVdsLunMpio;
+struct _Win32_SupportedOS_WindowsVista_ IVdsLunNaming;
+struct _Win32_SupportedOS_Windows7_ IVdsLunNumber;
+struct _Win32_SupportedOS_WindowsVista_ IVdsLunPlex;
+struct _Win32_SupportedOS_WindowsVista_ IVdsMaintenance;
+struct _Win32_SupportedOS_Windows7_ IVdsStoragePool;
+struct _Win32_SupportedOS_WindowsVista_ IVdsSubSystem;
+struct _Win32_SupportedOS_Windows7_ IVdsSubSystem2;
+struct _Win32_SupportedOS_Windows7_ IVdsSubSystemInterconnect;
+struct _Win32_SupportedOS_WindowsVista_ IVdsSubSystemIscsi;
+struct _Win32_SupportedOS_WindowsVista_ IVdsSubSystemNaming;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -5437,7 +5513,7 @@ EXTERN_C const IID IID_IVdsHwProviderStoragePools;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullRemainingFreeSpace,
             /* [annotation][unique][in] */ 
-            _In_  VDS_POOL_ATTRIBUTES *pPoolAttributes,
+            _In_opt_  VDS_POOL_ATTRIBUTES *pPoolAttributes,
             /* [annotation][out] */ 
             _Out_  IEnumVdsObject **ppEnum) = 0;
         
@@ -5451,7 +5527,7 @@ EXTERN_C const IID IID_IVdsHwProviderStoragePools;
             /* [annotation][string][in] */ 
             _In_  LPWSTR pwszUnmaskingList,
             /* [annotation][unique][in] */ 
-            _In_  VDS_HINTS2 *pHints2,
+            _In_opt_  VDS_HINTS2 *pHints2,
             /* [annotation][out] */ 
             _Out_  IVdsAsync **ppAsync) = 0;
         
@@ -5461,7 +5537,7 @@ EXTERN_C const IID IID_IVdsHwProviderStoragePools;
             /* [annotation][in] */ 
             _In_  VDS_OBJECT_ID StoragePoolId,
             /* [annotation][unique][in] */ 
-            _In_  VDS_HINTS2 *pHints2,
+            _In_opt_  VDS_HINTS2 *pHints2,
             /* [annotation][out] */ 
             _Out_  ULONGLONG *pullMaxLunSize) = 0;
         
@@ -5498,7 +5574,7 @@ EXTERN_C const IID IID_IVdsHwProviderStoragePools;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullRemainingFreeSpace,
             /* [annotation][unique][in] */ 
-            _In_  VDS_POOL_ATTRIBUTES *pPoolAttributes,
+            _In_opt_  VDS_POOL_ATTRIBUTES *pPoolAttributes,
             /* [annotation][out] */ 
             _Out_  IEnumVdsObject **ppEnum);
         
@@ -5514,7 +5590,7 @@ EXTERN_C const IID IID_IVdsHwProviderStoragePools;
             /* [annotation][string][in] */ 
             _In_  LPWSTR pwszUnmaskingList,
             /* [annotation][unique][in] */ 
-            _In_  VDS_HINTS2 *pHints2,
+            _In_opt_  VDS_HINTS2 *pHints2,
             /* [annotation][out] */ 
             _Out_  IVdsAsync **ppAsync);
         
@@ -5526,7 +5602,7 @@ EXTERN_C const IID IID_IVdsHwProviderStoragePools;
             /* [annotation][in] */ 
             _In_  VDS_OBJECT_ID StoragePoolId,
             /* [annotation][unique][in] */ 
-            _In_  VDS_HINTS2 *pHints2,
+            _In_opt_  VDS_HINTS2 *pHints2,
             /* [annotation][out] */ 
             _Out_  ULONGLONG *pullMaxLunSize);
         
@@ -5634,13 +5710,13 @@ EXTERN_C const IID IID_IVdsSubSystem;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullSizeInBytes,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
+            _In_reads_opt_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfDrives,
             /* [annotation][string][in] */ 
             _In_  LPWSTR pwszUnmaskingList,
             /* [annotation][unique][in] */ 
-            _In_  VDS_HINTS *pHints,
+            _In_opt_  VDS_HINTS *pHints,
             /* [annotation][out] */ 
             _Out_  IVdsAsync **ppAsync) = 0;
         
@@ -5658,11 +5734,11 @@ EXTERN_C const IID IID_IVdsSubSystem;
             /* [annotation][in] */ 
             _In_  VDS_LUN_TYPE type,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
+            _In_reads_opt_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfDrives,
             /* [annotation][unique][in] */ 
-            _In_  VDS_HINTS *pHints,
+            _In_opt_  VDS_HINTS *pHints,
             /* [annotation][out] */ 
             _Out_  ULONGLONG *pullMaxLunSize) = 0;
         
@@ -5755,13 +5831,13 @@ EXTERN_C const IID IID_IVdsSubSystem;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullSizeInBytes,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
+            _In_reads_opt_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfDrives,
             /* [annotation][string][in] */ 
             _In_  LPWSTR pwszUnmaskingList,
             /* [annotation][unique][in] */ 
-            _In_  VDS_HINTS *pHints,
+            _In_opt_  VDS_HINTS *pHints,
             /* [annotation][out] */ 
             _Out_  IVdsAsync **ppAsync);
         
@@ -5785,11 +5861,11 @@ EXTERN_C const IID IID_IVdsSubSystem;
             /* [annotation][in] */ 
             _In_  VDS_LUN_TYPE type,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
+            _In_reads_opt_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfDrives,
             /* [annotation][unique][in] */ 
-            _In_  VDS_HINTS *pHints,
+            _In_opt_  VDS_HINTS *pHints,
             /* [annotation][out] */ 
             _Out_  ULONGLONG *pullMaxLunSize);
         
@@ -5898,13 +5974,13 @@ EXTERN_C const IID IID_IVdsSubSystem2;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullSizeInBytes,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
+            _In_reads_opt_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfDrives,
             /* [annotation][string][in] */ 
             _In_  LPWSTR pwszUnmaskingList,
             /* [annotation][unique][in] */ 
-            _In_  VDS_HINTS2 *pHints2,
+            _In_opt_  VDS_HINTS2 *pHints2,
             /* [annotation][out] */ 
             _Out_  IVdsAsync **ppAsync) = 0;
         
@@ -5912,11 +5988,11 @@ EXTERN_C const IID IID_IVdsSubSystem2;
             /* [annotation][in] */ 
             _In_  VDS_LUN_TYPE type,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
+            _In_reads_opt_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfDrives,
             /* [annotation][unique][in] */ 
-            _In_  VDS_HINTS2 *pHints2,
+            _In_opt_  VDS_HINTS2 *pHints2,
             /* [annotation][out] */ 
             _Out_  ULONGLONG *pullMaxLunSize) = 0;
         
@@ -5971,13 +6047,13 @@ EXTERN_C const IID IID_IVdsSubSystem2;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullSizeInBytes,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
+            _In_reads_opt_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfDrives,
             /* [annotation][string][in] */ 
             _In_  LPWSTR pwszUnmaskingList,
             /* [annotation][unique][in] */ 
-            _In_  VDS_HINTS2 *pHints2,
+            _In_opt_  VDS_HINTS2 *pHints2,
             /* [annotation][out] */ 
             _Out_  IVdsAsync **ppAsync);
         
@@ -5987,11 +6063,11 @@ EXTERN_C const IID IID_IVdsSubSystem2;
             /* [annotation][in] */ 
             _In_  VDS_LUN_TYPE type,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
+            _In_reads_opt_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfDrives,
             /* [annotation][unique][in] */ 
-            _In_  VDS_HINTS2 *pHints2,
+            _In_opt_  VDS_HINTS2 *pHints2,
             /* [annotation][out] */ 
             _Out_  ULONGLONG *pullMaxLunSize);
         
@@ -6153,7 +6229,7 @@ EXTERN_C const IID IID_IVdsSubSystemIscsi;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE CreateTarget( 
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszIscsiName,
+            _In_opt_  LPWSTR pwszIscsiName,
             /* [annotation][string][in] */ 
             _In_  LPWSTR pwszFriendlyName,
             /* [annotation][out] */ 
@@ -6161,7 +6237,7 @@ EXTERN_C const IID IID_IVdsSubSystemIscsi;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetIpsecGroupPresharedKey( 
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_IPSEC_KEY *pIpsecKey) = 0;
+            _In_opt_  VDS_ISCSI_IPSEC_KEY *pIpsecKey) = 0;
         
     };
     
@@ -6204,7 +6280,7 @@ EXTERN_C const IID IID_IVdsSubSystemIscsi;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateTarget )( 
             __RPC__in IVdsSubSystemIscsi * This,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszIscsiName,
+            _In_opt_  LPWSTR pwszIscsiName,
             /* [annotation][string][in] */ 
             _In_  LPWSTR pwszFriendlyName,
             /* [annotation][out] */ 
@@ -6214,7 +6290,7 @@ EXTERN_C const IID IID_IVdsSubSystemIscsi;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetIpsecGroupPresharedKey )( 
             __RPC__in IVdsSubSystemIscsi * This,
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_IPSEC_KEY *pIpsecKey);
+            _In_opt_  VDS_ISCSI_IPSEC_KEY *pIpsecKey);
         
         END_INTERFACE
     } IVdsSubSystemIscsiVtbl;
@@ -7019,7 +7095,7 @@ EXTERN_C const IID IID_IVdsLun;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullNumberOfBytesToAdd,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
+            _In_reads_opt_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfDrives,
             /* [annotation][out] */ 
@@ -7059,11 +7135,11 @@ EXTERN_C const IID IID_IVdsLun;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE AssociateControllers( 
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lNumberOfActiveControllers)  VDS_OBJECT_ID *pActiveControllerIdArray,
+            _In_reads_opt_(lNumberOfActiveControllers)  VDS_OBJECT_ID *pActiveControllerIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfActiveControllers,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lNumberOfInactiveControllers)  VDS_OBJECT_ID *pInactiveControllerIdArray,
+            _In_reads_opt_(lNumberOfInactiveControllers)  VDS_OBJECT_ID *pInactiveControllerIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfInactiveControllers) = 0;
         
@@ -7081,7 +7157,7 @@ EXTERN_C const IID IID_IVdsLun;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE QueryMaxLunExtendSize( 
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
+            _In_reads_opt_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfDrives,
             /* [annotation][out] */ 
@@ -7142,7 +7218,7 @@ EXTERN_C const IID IID_IVdsLun;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullNumberOfBytesToAdd,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
+            _In_reads_opt_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfDrives,
             /* [annotation][out] */ 
@@ -7198,11 +7274,11 @@ EXTERN_C const IID IID_IVdsLun;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *AssociateControllers )( 
             __RPC__in IVdsLun * This,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lNumberOfActiveControllers)  VDS_OBJECT_ID *pActiveControllerIdArray,
+            _In_reads_opt_(lNumberOfActiveControllers)  VDS_OBJECT_ID *pActiveControllerIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfActiveControllers,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lNumberOfInactiveControllers)  VDS_OBJECT_ID *pInactiveControllerIdArray,
+            _In_reads_opt_(lNumberOfInactiveControllers)  VDS_OBJECT_ID *pInactiveControllerIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfInactiveControllers);
         
@@ -7228,7 +7304,7 @@ EXTERN_C const IID IID_IVdsLun;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *QueryMaxLunExtendSize )( 
             __RPC__in IVdsLun * This,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
+            _In_reads_opt_(lNumberOfDrives)  VDS_OBJECT_ID *pDriveIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfDrives,
             /* [annotation][out] */ 
@@ -7610,11 +7686,11 @@ EXTERN_C const IID IID_IVdsLunControllerPorts;
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE AssociateControllerPorts( 
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lNumberOfActiveControllerPorts)  VDS_OBJECT_ID *pActiveControllerPortIdArray,
+            _In_reads_opt_(lNumberOfActiveControllerPorts)  VDS_OBJECT_ID *pActiveControllerPortIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfActiveControllerPorts,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lNumberOfInactiveControllerPorts)  VDS_OBJECT_ID *pInactiveControllerPortIdArray,
+            _In_reads_opt_(lNumberOfInactiveControllerPorts)  VDS_OBJECT_ID *pInactiveControllerPortIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfInactiveControllerPorts) = 0;
         
@@ -7651,11 +7727,11 @@ EXTERN_C const IID IID_IVdsLunControllerPorts;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *AssociateControllerPorts )( 
             __RPC__in IVdsLunControllerPorts * This,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lNumberOfActiveControllerPorts)  VDS_OBJECT_ID *pActiveControllerPortIdArray,
+            _In_reads_opt_(lNumberOfActiveControllerPorts)  VDS_OBJECT_ID *pActiveControllerPortIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfActiveControllerPorts,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lNumberOfInactiveControllerPorts)  VDS_OBJECT_ID *pInactiveControllerPortIdArray,
+            _In_reads_opt_(lNumberOfInactiveControllerPorts)  VDS_OBJECT_ID *pInactiveControllerPortIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfInactiveControllerPorts);
         
@@ -7738,7 +7814,7 @@ EXTERN_C const IID IID_IVdsLunMpio;
             /* [annotation][in] */ 
             _In_  VDS_LOADBALANCE_POLICY_ENUM policy,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lNumberOfPaths)  VDS_PATH_POLICY *pPaths,
+            _In_reads_opt_(lNumberOfPaths)  VDS_PATH_POLICY *pPaths,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfPaths) = 0;
         
@@ -7795,7 +7871,7 @@ EXTERN_C const IID IID_IVdsLunMpio;
             /* [annotation][in] */ 
             _In_  VDS_LOADBALANCE_POLICY_ENUM policy,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lNumberOfPaths)  VDS_PATH_POLICY *pPaths,
+            _In_reads_opt_(lNumberOfPaths)  VDS_PATH_POLICY *pPaths,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfPaths);
         
@@ -7868,7 +7944,7 @@ EXTERN_C const IID IID_IVdsLunIscsi;
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE AssociateTargets( 
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lNumberOfTargets)  VDS_OBJECT_ID *pTargetIdArray,
+            _In_reads_opt_(lNumberOfTargets)  VDS_OBJECT_ID *pTargetIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfTargets) = 0;
         
@@ -7905,7 +7981,7 @@ EXTERN_C const IID IID_IVdsLunIscsi;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *AssociateTargets )( 
             __RPC__in IVdsLunIscsi * This,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lNumberOfTargets)  VDS_OBJECT_ID *pTargetIdArray,
+            _In_reads_opt_(lNumberOfTargets)  VDS_OBJECT_ID *pTargetIdArray,
             /* [annotation][in] */ 
             _In_  LONG lNumberOfTargets);
         
@@ -8147,7 +8223,7 @@ EXTERN_C const IID IID_IVdsIscsiPortal;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullSecurityFlags,
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_IPSEC_KEY *pIpsecKey) = 0;
+            _In_opt_  VDS_ISCSI_IPSEC_KEY *pIpsecKey) = 0;
         
     };
     
@@ -8222,7 +8298,7 @@ EXTERN_C const IID IID_IVdsIscsiPortal;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullSecurityFlags,
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_IPSEC_KEY *pIpsecKey);
+            _In_opt_  VDS_ISCSI_IPSEC_KEY *pIpsecKey);
         
         END_INTERFACE
     } IVdsIscsiPortalVtbl;
@@ -8324,15 +8400,15 @@ EXTERN_C const IID IID_IVdsIscsiTarget;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetSharedSecret( 
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_SHARED_SECRET *pTargetSharedSecret,
+            _In_opt_  VDS_ISCSI_SHARED_SECRET *pTargetSharedSecret,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszInitiatorName) = 0;
+            _In_opt_  LPWSTR pwszInitiatorName) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE RememberInitiatorSharedSecret( 
             /* [annotation][string][in] */ 
             _In_  LPWSTR pwszInitiatorName,
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_SHARED_SECRET *pInitiatorSharedSecret) = 0;
+            _In_opt_  VDS_ISCSI_SHARED_SECRET *pInitiatorSharedSecret) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetConnectedInitiators( 
             /* [annotation][size_is][size_is][string][out] */ 
@@ -8411,9 +8487,9 @@ EXTERN_C const IID IID_IVdsIscsiTarget;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetSharedSecret )( 
             __RPC__in IVdsIscsiTarget * This,
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_SHARED_SECRET *pTargetSharedSecret,
+            _In_opt_  VDS_ISCSI_SHARED_SECRET *pTargetSharedSecret,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszInitiatorName);
+            _In_opt_  LPWSTR pwszInitiatorName);
         
         DECLSPEC_XFGVIRT(IVdsIscsiTarget, RememberInitiatorSharedSecret)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *RememberInitiatorSharedSecret )( 
@@ -8421,7 +8497,7 @@ EXTERN_C const IID IID_IVdsIscsiTarget;
             /* [annotation][string][in] */ 
             _In_  LPWSTR pwszInitiatorName,
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_SHARED_SECRET *pInitiatorSharedSecret);
+            _In_opt_  VDS_ISCSI_SHARED_SECRET *pInitiatorSharedSecret);
         
         DECLSPEC_XFGVIRT(IVdsIscsiTarget, GetConnectedInitiators)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetConnectedInitiators )( 
@@ -8936,6 +9012,12 @@ EXTERN_C const IID IID_IVdsMaintenance;
 #endif
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IVdsOpenVDisk;
+struct _Win32_SupportedOS_Windows7_ IVdsVDisk;
+struct _Win32_SupportedOS_Windows7_ IVdsVdProvider;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -8989,7 +9071,7 @@ EXTERN_C const IID IID_IVdsVdProvider;
             /* [annotation][string][in] */ 
             _In_  LPWSTR pPath,
             /* [annotation][unique][string][in] */ 
-            _In_  LPWSTR pStringSecurityDescriptor,
+            _In_opt_  LPWSTR pStringSecurityDescriptor,
             /* [annotation][in] */ 
             _In_  CREATE_VIRTUAL_DISK_FLAG Flags,
             /* [annotation][in] */ 
@@ -8999,7 +9081,7 @@ EXTERN_C const IID IID_IVdsVdProvider;
             /* [annotation][in] */ 
             _In_  PVDS_CREATE_VDISK_PARAMETERS pCreateDiskParameters,
             /* [annotation][unique][out][in] */ 
-            _Inout_  IVdsAsync **ppAsync) = 0;
+            _Inout_opt_  IVdsAsync **ppAsync) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE AddVDisk( 
             /* [annotation][in] */ 
@@ -9007,7 +9089,7 @@ EXTERN_C const IID IID_IVdsVdProvider;
             /* [annotation][string][in] */ 
             _In_  LPWSTR pPath,
             /* [annotation][unique][out][in] */ 
-            _Inout_  IVdsVDisk **ppVDisk) = 0;
+            _Inout_opt_  IVdsVDisk **ppVDisk) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDiskFromVDisk( 
             /* [annotation][in] */ 
@@ -9060,7 +9142,7 @@ EXTERN_C const IID IID_IVdsVdProvider;
             /* [annotation][string][in] */ 
             _In_  LPWSTR pPath,
             /* [annotation][unique][string][in] */ 
-            _In_  LPWSTR pStringSecurityDescriptor,
+            _In_opt_  LPWSTR pStringSecurityDescriptor,
             /* [annotation][in] */ 
             _In_  CREATE_VIRTUAL_DISK_FLAG Flags,
             /* [annotation][in] */ 
@@ -9070,7 +9152,7 @@ EXTERN_C const IID IID_IVdsVdProvider;
             /* [annotation][in] */ 
             _In_  PVDS_CREATE_VDISK_PARAMETERS pCreateDiskParameters,
             /* [annotation][unique][out][in] */ 
-            _Inout_  IVdsAsync **ppAsync);
+            _Inout_opt_  IVdsAsync **ppAsync);
         
         DECLSPEC_XFGVIRT(IVdsVdProvider, AddVDisk)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *AddVDisk )( 
@@ -9080,7 +9162,7 @@ EXTERN_C const IID IID_IVdsVdProvider;
             /* [annotation][string][in] */ 
             _In_  LPWSTR pPath,
             /* [annotation][unique][out][in] */ 
-            _Inout_  IVdsVDisk **ppVDisk);
+            _Inout_opt_  IVdsVDisk **ppVDisk);
         
         DECLSPEC_XFGVIRT(IVdsVdProvider, GetDiskFromVDisk)
         HRESULT ( STDMETHODCALLTYPE *GetDiskFromVDisk )( 
@@ -9343,7 +9425,7 @@ EXTERN_C const IID IID_IVdsOpenVDisk;
     public:
         virtual HRESULT STDMETHODCALLTYPE Attach( 
             /* [annotation][unique][in] */ 
-            _In_  LPWSTR pStringSecurityDescriptor,
+            _In_opt_  LPWSTR pStringSecurityDescriptor,
             /* [annotation][in] */ 
             _In_  ATTACH_VIRTUAL_DISK_FLAG Flags,
             /* [annotation][in] */ 
@@ -9418,7 +9500,7 @@ EXTERN_C const IID IID_IVdsOpenVDisk;
         HRESULT ( STDMETHODCALLTYPE *Attach )( 
             __RPC__in IVdsOpenVDisk * This,
             /* [annotation][unique][in] */ 
-            _In_  LPWSTR pStringSecurityDescriptor,
+            _In_opt_  LPWSTR pStringSecurityDescriptor,
             /* [annotation][in] */ 
             _In_  ATTACH_VIRTUAL_DISK_FLAG Flags,
             /* [annotation][in] */ 
@@ -9743,7 +9825,7 @@ EXTERN_C const IID IID_IVdsServiceLoader;
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE LoadService( 
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszMachineName,
+            _In_opt_  LPWSTR pwszMachineName,
             /* [annotation][out] */ 
             _Out_  IVdsService **ppService) = 0;
         
@@ -9776,7 +9858,7 @@ EXTERN_C const IID IID_IVdsServiceLoader;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *LoadService )( 
             __RPC__in IVdsServiceLoader * This,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszMachineName,
+            _In_opt_  LPWSTR pwszMachineName,
             /* [annotation][out] */ 
             _Out_  IVdsService **ppService);
         
@@ -10348,7 +10430,7 @@ EXTERN_C const IID IID_IVdsServiceIscsi;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetIpsecGroupPresharedKey( 
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_IPSEC_KEY *pIpsecKey) = 0;
+            _In_opt_  VDS_ISCSI_IPSEC_KEY *pIpsecKey) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetAllIpsecTunnelAddresses( 
             /* [annotation][in] */ 
@@ -10362,11 +10444,11 @@ EXTERN_C const IID IID_IVdsServiceIscsi;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullSecurityFlags,
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_IPSEC_KEY *pIpsecKey) = 0;
+            _In_opt_  VDS_ISCSI_IPSEC_KEY *pIpsecKey) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetInitiatorSharedSecret( 
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_SHARED_SECRET *pInitiatorSharedSecret,
+            _In_opt_  VDS_ISCSI_SHARED_SECRET *pInitiatorSharedSecret,
             /* [annotation][in] */ 
             _In_  VDS_OBJECT_ID targetId) = 0;
         
@@ -10374,7 +10456,7 @@ EXTERN_C const IID IID_IVdsServiceIscsi;
             /* [annotation][in] */ 
             _In_  VDS_OBJECT_ID targetId,
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_SHARED_SECRET *pTargetSharedSecret) = 0;
+            _In_opt_  VDS_ISCSI_SHARED_SECRET *pTargetSharedSecret) = 0;
         
     };
     
@@ -10417,7 +10499,7 @@ EXTERN_C const IID IID_IVdsServiceIscsi;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetIpsecGroupPresharedKey )( 
             __RPC__in IVdsServiceIscsi * This,
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_IPSEC_KEY *pIpsecKey);
+            _In_opt_  VDS_ISCSI_IPSEC_KEY *pIpsecKey);
         
         DECLSPEC_XFGVIRT(IVdsServiceIscsi, SetAllIpsecTunnelAddresses)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetAllIpsecTunnelAddresses )( 
@@ -10435,13 +10517,13 @@ EXTERN_C const IID IID_IVdsServiceIscsi;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullSecurityFlags,
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_IPSEC_KEY *pIpsecKey);
+            _In_opt_  VDS_ISCSI_IPSEC_KEY *pIpsecKey);
         
         DECLSPEC_XFGVIRT(IVdsServiceIscsi, SetInitiatorSharedSecret)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetInitiatorSharedSecret )( 
             __RPC__in IVdsServiceIscsi * This,
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_SHARED_SECRET *pInitiatorSharedSecret,
+            _In_opt_  VDS_ISCSI_SHARED_SECRET *pInitiatorSharedSecret,
             /* [annotation][in] */ 
             _In_  VDS_OBJECT_ID targetId);
         
@@ -10451,7 +10533,7 @@ EXTERN_C const IID IID_IVdsServiceIscsi;
             /* [annotation][in] */ 
             _In_  VDS_OBJECT_ID targetId,
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_SHARED_SECRET *pTargetSharedSecret);
+            _In_opt_  VDS_ISCSI_SHARED_SECRET *pTargetSharedSecret);
         
         END_INTERFACE
     } IVdsServiceIscsiVtbl;
@@ -10525,7 +10607,7 @@ EXTERN_C const IID IID_IVdsServiceInitialization;
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE Initialize( 
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszMachineName) = 0;
+            _In_opt_  LPWSTR pwszMachineName) = 0;
         
     };
     
@@ -10556,7 +10638,7 @@ EXTERN_C const IID IID_IVdsServiceInitialization;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Initialize )( 
             __RPC__in IVdsServiceInitialization * This,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszMachineName);
+            _In_opt_  LPWSTR pwszMachineName);
         
         END_INTERFACE
     } IVdsServiceInitializationVtbl;
@@ -10898,7 +10980,7 @@ EXTERN_C const IID IID_IVdsIscsiInitiatorPortal;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullSecurityFlags,
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_IPSEC_KEY *pIpsecKey) = 0;
+            _In_opt_  VDS_ISCSI_IPSEC_KEY *pIpsecKey) = 0;
         
     };
     
@@ -10961,7 +11043,7 @@ EXTERN_C const IID IID_IVdsIscsiInitiatorPortal;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullSecurityFlags,
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_IPSEC_KEY *pIpsecKey);
+            _In_opt_  VDS_ISCSI_IPSEC_KEY *pIpsecKey);
         
         END_INTERFACE
     } IVdsIscsiInitiatorPortalVtbl;
@@ -11051,13 +11133,13 @@ EXTERN_C const IID IID_IVdsDiskPartitionMF;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullOffset,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszFileSystemTypeName,
+            _In_opt_  LPWSTR pwszFileSystemTypeName,
             /* [annotation][in] */ 
             _In_  USHORT usFileSystemRevision,
             /* [annotation][in] */ 
             _In_  ULONG ulDesiredUnitAllocationSize,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszLabel,
+            _In_opt_  LPWSTR pwszLabel,
             /* [annotation][in] */ 
             _In_  BOOL bForce,
             /* [annotation][in] */ 
@@ -11124,13 +11206,13 @@ EXTERN_C const IID IID_IVdsDiskPartitionMF;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullOffset,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszFileSystemTypeName,
+            _In_opt_  LPWSTR pwszFileSystemTypeName,
             /* [annotation][in] */ 
             _In_  USHORT usFileSystemRevision,
             /* [annotation][in] */ 
             _In_  ULONG ulDesiredUnitAllocationSize,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszLabel,
+            _In_opt_  LPWSTR pwszLabel,
             /* [annotation][in] */ 
             _In_  BOOL bForce,
             /* [annotation][in] */ 
@@ -11449,13 +11531,13 @@ EXTERN_C const IID IID_IVdsVolumeMF2;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE FormatEx( 
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszFileSystemTypeName,
+            _In_opt_  LPWSTR pwszFileSystemTypeName,
             /* [annotation][in] */ 
             _In_  USHORT usFileSystemRevision,
             /* [annotation][in] */ 
             _In_  ULONG ulDesiredUnitAllocationSize,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszLabel,
+            _In_opt_  LPWSTR pwszLabel,
             /* [annotation][in] */ 
             _In_  BOOL bForce,
             /* [annotation][in] */ 
@@ -11508,13 +11590,13 @@ EXTERN_C const IID IID_IVdsVolumeMF2;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *FormatEx )( 
             __RPC__in IVdsVolumeMF2 * This,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszFileSystemTypeName,
+            _In_opt_  LPWSTR pwszFileSystemTypeName,
             /* [annotation][in] */ 
             _In_  USHORT usFileSystemRevision,
             /* [annotation][in] */ 
             _In_  ULONG ulDesiredUnitAllocationSize,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszLabel,
+            _In_opt_  LPWSTR pwszLabel,
             /* [annotation][in] */ 
             _In_  BOOL bForce,
             /* [annotation][in] */ 
@@ -11696,7 +11778,7 @@ EXTERN_C const IID IID_IVdsSubSystemImportTarget;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetImportTarget( 
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszIscsiName) = 0;
+            _In_opt_  LPWSTR pwszIscsiName) = 0;
         
     };
     
@@ -11733,7 +11815,7 @@ EXTERN_C const IID IID_IVdsSubSystemImportTarget;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetImportTarget )( 
             __RPC__in IVdsSubSystemImportTarget * This,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszIscsiName);
+            _In_opt_  LPWSTR pwszIscsiName);
         
         END_INTERFACE
     } IVdsSubSystemImportTargetVtbl;
@@ -11794,7 +11876,7 @@ EXTERN_C const IID IID_IVdsIscsiPortalLocal;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullSecurityFlags,
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_IPSEC_KEY *pIpsecKey) = 0;
+            _In_opt_  VDS_ISCSI_IPSEC_KEY *pIpsecKey) = 0;
         
     };
     
@@ -11827,7 +11909,7 @@ EXTERN_C const IID IID_IVdsIscsiPortalLocal;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullSecurityFlags,
             /* [annotation][unique][in] */ 
-            _In_  VDS_ISCSI_IPSEC_KEY *pIpsecKey);
+            _In_opt_  VDS_ISCSI_IPSEC_KEY *pIpsecKey);
         
         END_INTERFACE
     } IVdsIscsiPortalLocalVtbl;
@@ -11989,13 +12071,13 @@ EXTERN_C const IID IID_IVdsVolumeMF3;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE FormatEx2( 
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszFileSystemTypeName,
+            _In_opt_  LPWSTR pwszFileSystemTypeName,
             /* [annotation][in] */ 
             _In_  USHORT usFileSystemRevision,
             /* [annotation][in] */ 
             _In_  ULONG ulDesiredUnitAllocationSize,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszLabel,
+            _In_opt_  LPWSTR pwszLabel,
             /* [annotation][in] */ 
             _In_  DWORD Options,
             /* [annotation][out] */ 
@@ -12040,13 +12122,13 @@ EXTERN_C const IID IID_IVdsVolumeMF3;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *FormatEx2 )( 
             __RPC__in IVdsVolumeMF3 * This,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszFileSystemTypeName,
+            _In_opt_  LPWSTR pwszFileSystemTypeName,
             /* [annotation][in] */ 
             _In_  USHORT usFileSystemRevision,
             /* [annotation][in] */ 
             _In_  ULONG ulDesiredUnitAllocationSize,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszLabel,
+            _In_opt_  LPWSTR pwszLabel,
             /* [annotation][in] */ 
             _In_  DWORD Options,
             /* [annotation][out] */ 
@@ -12118,13 +12200,13 @@ EXTERN_C const IID IID_IVdsDiskPartitionMF2;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullOffset,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszFileSystemTypeName,
+            _In_opt_  LPWSTR pwszFileSystemTypeName,
             /* [annotation][in] */ 
             _In_  USHORT usFileSystemRevision,
             /* [annotation][in] */ 
             _In_  ULONG ulDesiredUnitAllocationSize,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszLabel,
+            _In_opt_  LPWSTR pwszLabel,
             /* [annotation][in] */ 
             _In_  DWORD Options,
             /* [annotation][out] */ 
@@ -12161,13 +12243,13 @@ EXTERN_C const IID IID_IVdsDiskPartitionMF2;
             /* [annotation][in] */ 
             _In_  ULONGLONG ullOffset,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszFileSystemTypeName,
+            _In_opt_  LPWSTR pwszFileSystemTypeName,
             /* [annotation][in] */ 
             _In_  USHORT usFileSystemRevision,
             /* [annotation][in] */ 
             _In_  ULONG ulDesiredUnitAllocationSize,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR pwszLabel,
+            _In_opt_  LPWSTR pwszLabel,
             /* [annotation][in] */ 
             _In_  DWORD Options,
             /* [annotation][out] */ 

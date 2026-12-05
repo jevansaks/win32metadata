@@ -1,3 +1,9 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcPartUri;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcUri;")
+cpp_quote("#endif")
+
 //+--------------------------------------------------------------------------
 //
 //	Copyright (c) Microsoft Corporation.  All rights reserved.

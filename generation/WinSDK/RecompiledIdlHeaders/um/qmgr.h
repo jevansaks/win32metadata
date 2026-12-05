@@ -114,6 +114,15 @@ extern "C"{
 /* interface __MIDL_itf_qmgr_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IBackgroundCopyCallback1;
+struct _Win32_SupportedOS_WindowsXP_ IBackgroundCopyGroup;
+struct _Win32_SupportedOS_WindowsXP_ IBackgroundCopyJob1;
+struct _Win32_SupportedOS_WindowsXP_ IBackgroundCopyQMgr;
+struct _Win32_SupportedOS_WindowsXP_ IEnumBackgroundCopyGroups;
+struct _Win32_SupportedOS_WindowsXP_ IEnumBackgroundCopyJobs1;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -632,7 +641,7 @@ EXTERN_C const IID IID_IBackgroundCopyGroup;
         
         DECLSPEC_XFGVIRT(IBackgroundCopyGroup, SetProp)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *SetProp )( 
-            IBackgroundCopyGroup * This,
+            __RPC__in IBackgroundCopyGroup * This,
             /* [annotation][in] */ 
             _In_  GROUPPROP propID,
             /* [annotation][in] */ 
@@ -1313,7 +1322,7 @@ unsigned char * __RPC_USER  VARIANT_UserUnmarshal64(__RPC__in unsigned long *, _
 void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned long *, __RPC__in VARIANT * ); 
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IBackgroundCopyGroup_SetProp_Proxy( 
-    IBackgroundCopyGroup * This,
+    __RPC__in IBackgroundCopyGroup * This,
     /* [annotation][in] */ 
     _In_  GROUPPROP propID,
     /* [annotation][in] */ 

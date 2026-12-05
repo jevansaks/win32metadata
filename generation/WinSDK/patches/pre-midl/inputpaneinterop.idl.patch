@@ -1,0 +1,14 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/inputpaneinterop.idl b/generation/WinSDK/RecompiledIdlHeaders/um/inputpaneinterop.idl
+index 8dd545b9..b72d3d57 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/inputpaneinterop.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/inputpaneinterop.idl
+@@ -1,3 +1,8 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_14393_ IInputPaneInterop;")
++cpp_quote("#endif")
++
+ /*  InputPaneInterop.idl
+ *
+ * IDL defines for COM APIs to support interop with Windows.UI.ViewManagement.CInputPaneEventSourceFactory

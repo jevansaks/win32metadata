@@ -1,3 +1,13 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAnchor;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITextStoreACP;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ ITextStoreACP2;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITextStoreACPSink;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITextStoreAnchor;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITextStoreAnchorSink;")
+cpp_quote("#endif")
+
 cpp_quote("#include <winapifamily.h>")
 
 //+-------------------------------------------------------------------------

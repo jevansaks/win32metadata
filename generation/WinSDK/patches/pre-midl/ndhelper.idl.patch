@@ -1,0 +1,17 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ndhelper.idl b/generation/WinSDK/RecompiledIdlHeaders/um/ndhelper.idl
+index e9693369..25a6e631 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/ndhelper.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/ndhelper.idl
+@@ -1,3 +1,11 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ INetDiagHelper;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ INetDiagHelperEx;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ INetDiagHelperInfo;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ INetDiagHelperUtilFactory;")
++cpp_quote("#endif")
++
+ // Copyright (C) Microsoft Corporation. All rights reserved.
+ //
+ // IDL source for Network Diagnostics Helper Class provider

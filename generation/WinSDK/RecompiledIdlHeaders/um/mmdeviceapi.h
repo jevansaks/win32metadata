@@ -141,6 +141,16 @@ extern "C"{
 /* interface __MIDL_itf_mmdeviceapi_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IActivateAudioInterfaceAsyncOperation;
+struct _Win32_SupportedOS_Windows8_ IActivateAudioInterfaceCompletionHandler;
+struct _Win32_SupportedOS_WindowsVista_ IMMDevice;
+struct _Win32_SupportedOS_WindowsVista_ IMMDeviceCollection;
+struct _Win32_SupportedOS_WindowsVista_ IMMDeviceEnumerator;
+struct _Win32_SupportedOS_WindowsVista_ IMMEndpoint;
+struct _Win32_SupportedOS_WindowsVista_ IMMNotificationClient;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_GAMES)
@@ -1223,6 +1233,7 @@ EXTERN_C const IID IID_IActivateAudioInterfaceAsyncOperation;
 // * activation parameters specific to the interface being activated
 // and asynchronously returns a pointer to the specified interface
 // ----------------------------------------------------------------------
+_Win32_SupportedOS_Windows8_
 STDAPI ActivateAudioInterfaceAsync(
     _In_ LPCWSTR deviceInterfacePath,
     _In_ REFIID riid,

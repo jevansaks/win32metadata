@@ -768,6 +768,69 @@ extern "C"{
 /* interface __MIDL_itf_appxpackaging_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IAppxBlockMapBlock;
+struct _Win32_SupportedOS_Windows8_ IAppxBlockMapBlocksEnumerator;
+struct _Win32_SupportedOS_Windows8_ IAppxBlockMapFile;
+struct _Win32_SupportedOS_Windows8_ IAppxBlockMapFilesEnumerator;
+struct _Win32_SupportedOS_Windows8_ IAppxBlockMapReader;
+struct _Win32_SupportedOS_Windows81_ IAppxBundleFactory;
+struct _Win32_SupportedOS_10240_ IAppxBundleManifestOptionalBundleInfo;
+struct _Win32_SupportedOS_10240_ IAppxBundleManifestOptionalBundleInfoEnumerator;
+struct _Win32_SupportedOS_Windows81_ IAppxBundleManifestPackageInfo;
+struct _Win32_SupportedOS_10240_ IAppxBundleManifestPackageInfo2;
+struct _Win32_SupportedOS_Windows81_ IAppxBundleManifestPackageInfoEnumerator;
+struct _Win32_SupportedOS_Windows81_ IAppxBundleManifestReader;
+struct _Win32_SupportedOS_10240_ IAppxBundleManifestReader2;
+struct _Win32_SupportedOS_Windows81_ IAppxBundleReader;
+struct _Win32_SupportedOS_Windows81_ IAppxBundleWriter;
+struct _Win32_SupportedOS_10240_ IAppxBundleWriter2;
+struct _Win32_SupportedOS_10240_ IAppxBundleWriter3;
+struct _Win32_SupportedOS_10240_ IAppxBundleWriter4;
+struct _Win32_SupportedOS_10240_ IAppxContentGroup;
+struct _Win32_SupportedOS_10240_ IAppxContentGroupFilesEnumerator;
+struct _Win32_SupportedOS_10240_ IAppxContentGroupMapReader;
+struct _Win32_SupportedOS_10240_ IAppxContentGroupMapWriter;
+struct _Win32_SupportedOS_10240_ IAppxContentGroupsEnumerator;
+struct _Win32_SupportedOS_14393_ IAppxEncryptedBundleWriter;
+struct _Win32_SupportedOS_10240_ IAppxEncryptedBundleWriter2;
+struct _Win32_SupportedOS_10240_ IAppxEncryptedBundleWriter3;
+struct _Win32_SupportedOS_14393_ IAppxEncryptedPackageWriter;
+struct _Win32_SupportedOS_14393_ IAppxEncryptedPackageWriter2;
+struct _Win32_SupportedOS_14393_ IAppxEncryptionFactory;
+struct _Win32_SupportedOS_10240_ IAppxEncryptionFactory2;
+struct _Win32_SupportedOS_10240_ IAppxEncryptionFactory3;
+struct _Win32_SupportedOS_10240_ IAppxEncryptionFactory4;
+struct _Win32_SupportedOS_Windows8_ IAppxFactory;
+struct _Win32_SupportedOS_10240_ IAppxFactory2;
+struct _Win32_SupportedOS_Windows8_ IAppxFile;
+struct _Win32_SupportedOS_Windows8_ IAppxFilesEnumerator;
+struct _Win32_SupportedOS_Windows8_ IAppxManifestApplication;
+struct _Win32_SupportedOS_Windows8_ IAppxManifestApplicationsEnumerator;
+struct _Win32_SupportedOS_Windows8_ IAppxManifestDeviceCapabilitiesEnumerator;
+struct _Win32_SupportedOS_10240_ IAppxManifestMainPackageDependenciesEnumerator;
+struct _Win32_SupportedOS_10240_ IAppxManifestMainPackageDependency;
+struct _Win32_SupportedOS_10240_ IAppxManifestOptionalPackageInfo;
+struct _Win32_SupportedOS_Windows8_ IAppxManifestPackageDependenciesEnumerator;
+struct _Win32_SupportedOS_Windows8_ IAppxManifestPackageDependency;
+struct _Win32_SupportedOS_Windows8_ IAppxManifestPackageDependency2;
+struct _Win32_SupportedOS_Windows8_ IAppxManifestPackageId;
+struct _Win32_SupportedOS_10240_ IAppxManifestPackageId2;
+struct _Win32_SupportedOS_Windows8_ IAppxManifestProperties;
+struct _Win32_SupportedOS_Windows8_ IAppxManifestReader;
+struct _Win32_SupportedOS_Windows81_ IAppxManifestReader2;
+struct _Win32_SupportedOS_10240_ IAppxManifestReader5;
+struct _Win32_SupportedOS_10240_ IAppxManifestReader6;
+struct _Win32_SupportedOS_Windows8_ IAppxManifestResourcesEnumerator;
+struct _Win32_SupportedOS_10240_ IAppxManifestTargetDeviceFamily;
+struct _Win32_SupportedOS_10240_ IAppxPackageEditor;
+struct _Win32_SupportedOS_Windows8_ IAppxPackageReader;
+struct _Win32_SupportedOS_Windows8_ IAppxPackageWriter;
+struct _Win32_SupportedOS_10240_ IAppxPackageWriter2;
+struct _Win32_SupportedOS_10240_ IAppxPackageWriter3;
+struct _Win32_SupportedOS_10240_ IAppxSourceContentGroupMapReader;
+#endif
 #include <winapifamily.h>
 #if (NTDDI_VERSION >= NTDDI_WIN7)
 #pragma region Application Family
@@ -997,25 +1060,25 @@ EXTERN_C const IID IID_IAppxFactory;
             /* [annotation][in] */ 
             _In_  APPX_PACKAGE_SETTINGS *settings,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxPackageWriter **packageWriter) = 0;
+            _Out_  IAppxPackageWriter **packageWriter) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePackageReader( 
             /* [annotation][in] */ 
             _In_  IStream *inputStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxPackageReader **packageReader) = 0;
+            _Out_  IAppxPackageReader **packageReader) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateManifestReader( 
             /* [annotation][in] */ 
             _In_  IStream *inputStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestReader **manifestReader) = 0;
+            _Out_  IAppxManifestReader **manifestReader) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateBlockMapReader( 
             /* [annotation][in] */ 
             _In_  IStream *inputStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapReader **blockMapReader) = 0;
+            _Out_  IAppxBlockMapReader **blockMapReader) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateValidatedBlockMapReader( 
             /* [annotation][in] */ 
@@ -1023,7 +1086,7 @@ EXTERN_C const IID IID_IAppxFactory;
             /* [annotation][in] */ 
             _In_  LPCWSTR signatureFileName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapReader **blockMapReader) = 0;
+            _Out_  IAppxBlockMapReader **blockMapReader) = 0;
         
     };
     
@@ -1058,7 +1121,7 @@ EXTERN_C const IID IID_IAppxFactory;
             /* [annotation][in] */ 
             _In_  APPX_PACKAGE_SETTINGS *settings,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxPackageWriter **packageWriter);
+            _Out_  IAppxPackageWriter **packageWriter);
         
         DECLSPEC_XFGVIRT(IAppxFactory, CreatePackageReader)
         HRESULT ( STDMETHODCALLTYPE *CreatePackageReader )( 
@@ -1066,7 +1129,7 @@ EXTERN_C const IID IID_IAppxFactory;
             /* [annotation][in] */ 
             _In_  IStream *inputStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxPackageReader **packageReader);
+            _Out_  IAppxPackageReader **packageReader);
         
         DECLSPEC_XFGVIRT(IAppxFactory, CreateManifestReader)
         HRESULT ( STDMETHODCALLTYPE *CreateManifestReader )( 
@@ -1074,7 +1137,7 @@ EXTERN_C const IID IID_IAppxFactory;
             /* [annotation][in] */ 
             _In_  IStream *inputStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestReader **manifestReader);
+            _Out_  IAppxManifestReader **manifestReader);
         
         DECLSPEC_XFGVIRT(IAppxFactory, CreateBlockMapReader)
         HRESULT ( STDMETHODCALLTYPE *CreateBlockMapReader )( 
@@ -1082,7 +1145,7 @@ EXTERN_C const IID IID_IAppxFactory;
             /* [annotation][in] */ 
             _In_  IStream *inputStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapReader **blockMapReader);
+            _Out_  IAppxBlockMapReader **blockMapReader);
         
         DECLSPEC_XFGVIRT(IAppxFactory, CreateValidatedBlockMapReader)
         HRESULT ( STDMETHODCALLTYPE *CreateValidatedBlockMapReader )( 
@@ -1092,7 +1155,7 @@ EXTERN_C const IID IID_IAppxFactory;
             /* [annotation][in] */ 
             _In_  LPCWSTR signatureFileName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapReader **blockMapReader);
+            _Out_  IAppxBlockMapReader **blockMapReader);
         
         END_INTERFACE
     } IAppxFactoryVtbl;
@@ -1162,19 +1225,19 @@ EXTERN_C const IID IID_IAppxFactory2;
             /* [annotation][in] */ 
             _In_  IStream *inputStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxContentGroupMapReader **contentGroupMapReader) = 0;
+            _Out_  IAppxContentGroupMapReader **contentGroupMapReader) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateSourceContentGroupMapReader( 
             /* [annotation][in] */ 
             _In_  IStream *inputStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxSourceContentGroupMapReader **reader) = 0;
+            _Out_  IAppxSourceContentGroupMapReader **reader) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateContentGroupMapWriter( 
             /* [annotation][in] */ 
             _In_  IStream *stream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxContentGroupMapWriter **contentGroupMapWriter) = 0;
+            _Out_  IAppxContentGroupMapWriter **contentGroupMapWriter) = 0;
         
     };
     
@@ -1207,7 +1270,7 @@ EXTERN_C const IID IID_IAppxFactory2;
             /* [annotation][in] */ 
             _In_  IStream *inputStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxContentGroupMapReader **contentGroupMapReader);
+            _Out_  IAppxContentGroupMapReader **contentGroupMapReader);
         
         DECLSPEC_XFGVIRT(IAppxFactory2, CreateSourceContentGroupMapReader)
         HRESULT ( STDMETHODCALLTYPE *CreateSourceContentGroupMapReader )( 
@@ -1215,7 +1278,7 @@ EXTERN_C const IID IID_IAppxFactory2;
             /* [annotation][in] */ 
             _In_  IStream *inputStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxSourceContentGroupMapReader **reader);
+            _Out_  IAppxSourceContentGroupMapReader **reader);
         
         DECLSPEC_XFGVIRT(IAppxFactory2, CreateContentGroupMapWriter)
         HRESULT ( STDMETHODCALLTYPE *CreateContentGroupMapWriter )( 
@@ -1223,7 +1286,7 @@ EXTERN_C const IID IID_IAppxFactory2;
             /* [annotation][in] */ 
             _In_  IStream *stream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxContentGroupMapWriter **contentGroupMapWriter);
+            _Out_  IAppxContentGroupMapWriter **contentGroupMapWriter);
         
         END_INTERFACE
     } IAppxFactory2Vtbl;
@@ -1288,21 +1351,21 @@ EXTERN_C const IID IID_IAppxFactory3;
             _In_  IStream *inputStream,
             /* [optional][in] */ __RPC__in LPCWSTR expectedDigest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxPackageReader **packageReader) = 0;
+            _Out_  IAppxPackageReader **packageReader) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateManifestReader2( 
             /* [annotation][in] */ 
             _In_  IStream *inputStream,
             /* [optional][in] */ __RPC__in LPCWSTR expectedDigest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestReader **manifestReader) = 0;
+            _Out_  IAppxManifestReader **manifestReader) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateAppInstallerReader( 
             /* [annotation][in] */ 
             _In_  IStream *inputStream,
             /* [optional][in] */ __RPC__in LPCWSTR expectedDigest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxAppInstallerReader **appInstallerReader) = 0;
+            _Out_  IAppxAppInstallerReader **appInstallerReader) = 0;
         
     };
     
@@ -1336,7 +1399,7 @@ EXTERN_C const IID IID_IAppxFactory3;
             _In_  IStream *inputStream,
             /* [optional][in] */ __RPC__in LPCWSTR expectedDigest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxPackageReader **packageReader);
+            _Out_  IAppxPackageReader **packageReader);
         
         DECLSPEC_XFGVIRT(IAppxFactory3, CreateManifestReader2)
         HRESULT ( STDMETHODCALLTYPE *CreateManifestReader2 )( 
@@ -1345,7 +1408,7 @@ EXTERN_C const IID IID_IAppxFactory3;
             _In_  IStream *inputStream,
             /* [optional][in] */ __RPC__in LPCWSTR expectedDigest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestReader **manifestReader);
+            _Out_  IAppxManifestReader **manifestReader);
         
         DECLSPEC_XFGVIRT(IAppxFactory3, CreateAppInstallerReader)
         HRESULT ( STDMETHODCALLTYPE *CreateAppInstallerReader )( 
@@ -1354,7 +1417,7 @@ EXTERN_C const IID IID_IAppxFactory3;
             _In_  IStream *inputStream,
             /* [optional][in] */ __RPC__in LPCWSTR expectedDigest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxAppInstallerReader **appInstallerReader);
+            _Out_  IAppxAppInstallerReader **appInstallerReader);
         
         END_INTERFACE
     } IAppxFactory3Vtbl;
@@ -1418,9 +1481,9 @@ EXTERN_C const IID IID_IAppxFactory4;
             /* [annotation][in] */ 
             _In_  LPCWSTR uri,
             /* [annotation][string][unique][in] */ 
-            _In_  LPCWSTR expectedDigest,
+            _In_opt_  LPCWSTR expectedDigest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxPackageReader **packageReader) = 0;
+            _Out_  IAppxPackageReader **packageReader) = 0;
         
     };
     
@@ -1453,9 +1516,9 @@ EXTERN_C const IID IID_IAppxFactory4;
             /* [annotation][in] */ 
             _In_  LPCWSTR uri,
             /* [annotation][string][unique][in] */ 
-            _In_  LPCWSTR expectedDigest,
+            _In_opt_  LPCWSTR expectedDigest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxPackageReader **packageReader);
+            _Out_  IAppxPackageReader **packageReader);
         
         END_INTERFACE
     } IAppxFactory4Vtbl;
@@ -1511,27 +1574,27 @@ EXTERN_C const IID IID_IAppxPackageReader;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetBlockMap( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapReader **blockMapReader) = 0;
+            _Out_  IAppxBlockMapReader **blockMapReader) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFootprintFile( 
             /* [annotation][in] */ 
             _In_  APPX_FOOTPRINT_FILE_TYPE type,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxFile **file) = 0;
+            _Out_  IAppxFile **file) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPayloadFile( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR fileName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxFile **file) = 0;
+            _Out_  IAppxFile **file) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPayloadFiles( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxFilesEnumerator **filesEnumerator) = 0;
+            _Out_  IAppxFilesEnumerator **filesEnumerator) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetManifest( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestReader **manifestReader) = 0;
+            _Out_  IAppxManifestReader **manifestReader) = 0;
         
     };
     
@@ -1562,7 +1625,7 @@ EXTERN_C const IID IID_IAppxPackageReader;
         HRESULT ( STDMETHODCALLTYPE *GetBlockMap )( 
             __RPC__in IAppxPackageReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapReader **blockMapReader);
+            _Out_  IAppxBlockMapReader **blockMapReader);
         
         DECLSPEC_XFGVIRT(IAppxPackageReader, GetFootprintFile)
         HRESULT ( STDMETHODCALLTYPE *GetFootprintFile )( 
@@ -1570,7 +1633,7 @@ EXTERN_C const IID IID_IAppxPackageReader;
             /* [annotation][in] */ 
             _In_  APPX_FOOTPRINT_FILE_TYPE type,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxFile **file);
+            _Out_  IAppxFile **file);
         
         DECLSPEC_XFGVIRT(IAppxPackageReader, GetPayloadFile)
         HRESULT ( STDMETHODCALLTYPE *GetPayloadFile )( 
@@ -1578,19 +1641,19 @@ EXTERN_C const IID IID_IAppxPackageReader;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR fileName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxFile **file);
+            _Out_  IAppxFile **file);
         
         DECLSPEC_XFGVIRT(IAppxPackageReader, GetPayloadFiles)
         HRESULT ( STDMETHODCALLTYPE *GetPayloadFiles )( 
             __RPC__in IAppxPackageReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxFilesEnumerator **filesEnumerator);
+            _Out_  IAppxFilesEnumerator **filesEnumerator);
         
         DECLSPEC_XFGVIRT(IAppxPackageReader, GetManifest)
         HRESULT ( STDMETHODCALLTYPE *GetManifest )( 
             __RPC__in IAppxPackageReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestReader **manifestReader);
+            _Out_  IAppxManifestReader **manifestReader);
         
         END_INTERFACE
     } IAppxPackageReaderVtbl;
@@ -1956,23 +2019,23 @@ EXTERN_C const IID IID_IAppxFile;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCompressionOption( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  APPX_COMPRESSION_OPTION *compressionOption) = 0;
+            _Out_  APPX_COMPRESSION_OPTION *compressionOption) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetContentType( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *contentType) = 0;
+            _Out_  LPWSTR *contentType) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *fileName) = 0;
+            _Out_  LPWSTR *fileName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *size) = 0;
+            _Out_  UINT64 *size) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream) = 0;
+            _Out_  IStream **stream) = 0;
         
     };
     
@@ -2003,31 +2066,31 @@ EXTERN_C const IID IID_IAppxFile;
         HRESULT ( STDMETHODCALLTYPE *GetCompressionOption )( 
             __RPC__in IAppxFile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  APPX_COMPRESSION_OPTION *compressionOption);
+            _Out_  APPX_COMPRESSION_OPTION *compressionOption);
         
         DECLSPEC_XFGVIRT(IAppxFile, GetContentType)
         HRESULT ( STDMETHODCALLTYPE *GetContentType )( 
             __RPC__in IAppxFile * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *contentType);
+            _Out_  LPWSTR *contentType);
         
         DECLSPEC_XFGVIRT(IAppxFile, GetName)
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IAppxFile * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *fileName);
+            _Out_  LPWSTR *fileName);
         
         DECLSPEC_XFGVIRT(IAppxFile, GetSize)
         HRESULT ( STDMETHODCALLTYPE *GetSize )( 
             __RPC__in IAppxFile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *size);
+            _Out_  UINT64 *size);
         
         DECLSPEC_XFGVIRT(IAppxFile, GetStream)
         HRESULT ( STDMETHODCALLTYPE *GetStream )( 
             __RPC__in IAppxFile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream);
+            _Out_  IStream **stream);
         
         END_INTERFACE
     } IAppxFileVtbl;
@@ -2095,7 +2158,7 @@ EXTERN_C const IID IID_IAppxFile2;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetBlockSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *blockSize) = 0;
+            _Out_  UINT64 *blockSize) = 0;
         
     };
     
@@ -2126,37 +2189,37 @@ EXTERN_C const IID IID_IAppxFile2;
         HRESULT ( STDMETHODCALLTYPE *GetCompressionOption )( 
             __RPC__in IAppxFile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  APPX_COMPRESSION_OPTION *compressionOption);
+            _Out_  APPX_COMPRESSION_OPTION *compressionOption);
         
         DECLSPEC_XFGVIRT(IAppxFile, GetContentType)
         HRESULT ( STDMETHODCALLTYPE *GetContentType )( 
             __RPC__in IAppxFile2 * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *contentType);
+            _Out_  LPWSTR *contentType);
         
         DECLSPEC_XFGVIRT(IAppxFile, GetName)
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IAppxFile2 * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *fileName);
+            _Out_  LPWSTR *fileName);
         
         DECLSPEC_XFGVIRT(IAppxFile, GetSize)
         HRESULT ( STDMETHODCALLTYPE *GetSize )( 
             __RPC__in IAppxFile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *size);
+            _Out_  UINT64 *size);
         
         DECLSPEC_XFGVIRT(IAppxFile, GetStream)
         HRESULT ( STDMETHODCALLTYPE *GetStream )( 
             __RPC__in IAppxFile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream);
+            _Out_  IStream **stream);
         
         DECLSPEC_XFGVIRT(IAppxFile2, GetBlockSize)
         HRESULT ( STDMETHODCALLTYPE *GetBlockSize )( 
             __RPC__in IAppxFile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *blockSize);
+            _Out_  UINT64 *blockSize);
         
         END_INTERFACE
     } IAppxFile2Vtbl;
@@ -2228,15 +2291,15 @@ EXTERN_C const IID IID_IAppxFilesEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxFile **file) = 0;
+            _Out_  IAppxFile **file) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
     };
     
@@ -2267,19 +2330,19 @@ EXTERN_C const IID IID_IAppxFilesEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxFilesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxFile **file);
+            _Out_  IAppxFile **file);
         
         DECLSPEC_XFGVIRT(IAppxFilesEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxFilesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxFilesEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxFilesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         END_INTERFACE
     } IAppxFilesEnumeratorVtbl;
@@ -2343,19 +2406,19 @@ EXTERN_C const IID IID_IAppxBlockMapReader;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR filename,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapFile **file) = 0;
+            _Out_  IAppxBlockMapFile **file) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFiles( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapFilesEnumerator **enumerator) = 0;
+            _Out_  IAppxBlockMapFilesEnumerator **enumerator) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHashMethod( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUri **hashMethod) = 0;
+            _Out_  IUri **hashMethod) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **blockMapStream) = 0;
+            _Out_  IStream **blockMapStream) = 0;
         
     };
     
@@ -2388,25 +2451,25 @@ EXTERN_C const IID IID_IAppxBlockMapReader;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR filename,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapFile **file);
+            _Out_  IAppxBlockMapFile **file);
         
         DECLSPEC_XFGVIRT(IAppxBlockMapReader, GetFiles)
         HRESULT ( STDMETHODCALLTYPE *GetFiles )( 
             __RPC__in IAppxBlockMapReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapFilesEnumerator **enumerator);
+            _Out_  IAppxBlockMapFilesEnumerator **enumerator);
         
         DECLSPEC_XFGVIRT(IAppxBlockMapReader, GetHashMethod)
         HRESULT ( STDMETHODCALLTYPE *GetHashMethod )( 
             __RPC__in IAppxBlockMapReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUri **hashMethod);
+            _Out_  IUri **hashMethod);
         
         DECLSPEC_XFGVIRT(IAppxBlockMapReader, GetStream)
         HRESULT ( STDMETHODCALLTYPE *GetStream )( 
             __RPC__in IAppxBlockMapReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **blockMapStream);
+            _Out_  IStream **blockMapStream);
         
         END_INTERFACE
     } IAppxBlockMapReaderVtbl;
@@ -2471,25 +2534,25 @@ EXTERN_C const IID IID_IAppxBlockMapFile;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetBlocks( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapBlocksEnumerator **blocks) = 0;
+            _Out_  IAppxBlockMapBlocksEnumerator **blocks) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetLocalFileHeaderSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *lfhSize) = 0;
+            _Out_  UINT32 *lfhSize) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name) = 0;
+            _Out_  LPWSTR *name) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetUncompressedSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *size) = 0;
+            _Out_  UINT64 *size) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ValidateFileHash( 
             /* [annotation][in] */ 
             _In_  IStream *fileStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isValid) = 0;
+            _Out_  BOOL *isValid) = 0;
         
     };
     
@@ -2520,25 +2583,25 @@ EXTERN_C const IID IID_IAppxBlockMapFile;
         HRESULT ( STDMETHODCALLTYPE *GetBlocks )( 
             __RPC__in IAppxBlockMapFile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapBlocksEnumerator **blocks);
+            _Out_  IAppxBlockMapBlocksEnumerator **blocks);
         
         DECLSPEC_XFGVIRT(IAppxBlockMapFile, GetLocalFileHeaderSize)
         HRESULT ( STDMETHODCALLTYPE *GetLocalFileHeaderSize )( 
             __RPC__in IAppxBlockMapFile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *lfhSize);
+            _Out_  UINT32 *lfhSize);
         
         DECLSPEC_XFGVIRT(IAppxBlockMapFile, GetName)
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IAppxBlockMapFile * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name);
+            _Out_  LPWSTR *name);
         
         DECLSPEC_XFGVIRT(IAppxBlockMapFile, GetUncompressedSize)
         HRESULT ( STDMETHODCALLTYPE *GetUncompressedSize )( 
             __RPC__in IAppxBlockMapFile * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *size);
+            _Out_  UINT64 *size);
         
         DECLSPEC_XFGVIRT(IAppxBlockMapFile, ValidateFileHash)
         HRESULT ( STDMETHODCALLTYPE *ValidateFileHash )( 
@@ -2546,7 +2609,7 @@ EXTERN_C const IID IID_IAppxBlockMapFile;
             /* [annotation][in] */ 
             _In_  IStream *fileStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isValid);
+            _Out_  BOOL *isValid);
         
         END_INTERFACE
     } IAppxBlockMapFileVtbl;
@@ -2614,7 +2677,7 @@ EXTERN_C const IID IID_IAppxBlockMapFile2;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetBlockSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *blockSize) = 0;
+            _Out_  UINT64 *blockSize) = 0;
         
     };
     
@@ -2645,25 +2708,25 @@ EXTERN_C const IID IID_IAppxBlockMapFile2;
         HRESULT ( STDMETHODCALLTYPE *GetBlocks )( 
             __RPC__in IAppxBlockMapFile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapBlocksEnumerator **blocks);
+            _Out_  IAppxBlockMapBlocksEnumerator **blocks);
         
         DECLSPEC_XFGVIRT(IAppxBlockMapFile, GetLocalFileHeaderSize)
         HRESULT ( STDMETHODCALLTYPE *GetLocalFileHeaderSize )( 
             __RPC__in IAppxBlockMapFile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *lfhSize);
+            _Out_  UINT32 *lfhSize);
         
         DECLSPEC_XFGVIRT(IAppxBlockMapFile, GetName)
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IAppxBlockMapFile2 * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name);
+            _Out_  LPWSTR *name);
         
         DECLSPEC_XFGVIRT(IAppxBlockMapFile, GetUncompressedSize)
         HRESULT ( STDMETHODCALLTYPE *GetUncompressedSize )( 
             __RPC__in IAppxBlockMapFile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *size);
+            _Out_  UINT64 *size);
         
         DECLSPEC_XFGVIRT(IAppxBlockMapFile, ValidateFileHash)
         HRESULT ( STDMETHODCALLTYPE *ValidateFileHash )( 
@@ -2671,13 +2734,13 @@ EXTERN_C const IID IID_IAppxBlockMapFile2;
             /* [annotation][in] */ 
             _In_  IStream *fileStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isValid);
+            _Out_  BOOL *isValid);
         
         DECLSPEC_XFGVIRT(IAppxBlockMapFile2, GetBlockSize)
         HRESULT ( STDMETHODCALLTYPE *GetBlockSize )( 
             __RPC__in IAppxBlockMapFile2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *blockSize);
+            _Out_  UINT64 *blockSize);
         
         END_INTERFACE
     } IAppxBlockMapFile2Vtbl;
@@ -2749,15 +2812,15 @@ EXTERN_C const IID IID_IAppxBlockMapFilesEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapFile **file) = 0;
+            _Out_  IAppxBlockMapFile **file) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
     };
     
@@ -2788,19 +2851,19 @@ EXTERN_C const IID IID_IAppxBlockMapFilesEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxBlockMapFilesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapFile **file);
+            _Out_  IAppxBlockMapFile **file);
         
         DECLSPEC_XFGVIRT(IAppxBlockMapFilesEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxBlockMapFilesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxBlockMapFilesEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxBlockMapFilesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         END_INTERFACE
     } IAppxBlockMapFilesEnumeratorVtbl;
@@ -2864,11 +2927,11 @@ EXTERN_C const IID IID_IAppxBlockMapBlock;
             /* [annotation][out] */ 
             _Out_  UINT32 *bufferSize,
             /* [annotation][retval][size_is][size_is][out] */ 
-            _Out_retval_  BYTE **buffer) = 0;
+            _Out_writes_(*bufferSize)  BYTE **buffer) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCompressedSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *size) = 0;
+            _Out_  UINT32 *size) = 0;
         
     };
     
@@ -2901,13 +2964,13 @@ EXTERN_C const IID IID_IAppxBlockMapBlock;
             /* [annotation][out] */ 
             _Out_  UINT32 *bufferSize,
             /* [annotation][retval][size_is][size_is][out] */ 
-            _Out_retval_  BYTE **buffer);
+            _Out_writes_(*bufferSize)  BYTE **buffer);
         
         DECLSPEC_XFGVIRT(IAppxBlockMapBlock, GetCompressedSize)
         HRESULT ( STDMETHODCALLTYPE *GetCompressedSize )( 
             __RPC__in IAppxBlockMapBlock * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *size);
+            _Out_  UINT32 *size);
         
         END_INTERFACE
     } IAppxBlockMapBlockVtbl;
@@ -2966,15 +3029,15 @@ EXTERN_C const IID IID_IAppxBlockMapBlocksEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapBlock **block) = 0;
+            _Out_  IAppxBlockMapBlock **block) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
     };
     
@@ -3005,19 +3068,19 @@ EXTERN_C const IID IID_IAppxBlockMapBlocksEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxBlockMapBlocksEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapBlock **block);
+            _Out_  IAppxBlockMapBlock **block);
         
         DECLSPEC_XFGVIRT(IAppxBlockMapBlocksEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxBlockMapBlocksEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxBlockMapBlocksEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxBlockMapBlocksEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         END_INTERFACE
     } IAppxBlockMapBlocksEnumeratorVtbl;
@@ -3079,41 +3142,41 @@ EXTERN_C const IID IID_IAppxManifestReader;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetPackageId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestPackageId **packageId) = 0;
+            _Out_  IAppxManifestPackageId **packageId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestProperties **packageProperties) = 0;
+            _Out_  IAppxManifestProperties **packageProperties) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPackageDependencies( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestPackageDependenciesEnumerator **dependencies) = 0;
+            _Out_  IAppxManifestPackageDependenciesEnumerator **dependencies) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCapabilities( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  APPX_CAPABILITIES *capabilities) = 0;
+            _Out_  APPX_CAPABILITIES *capabilities) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetResources( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestResourcesEnumerator **resources) = 0;
+            _Out_  IAppxManifestResourcesEnumerator **resources) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDeviceCapabilities( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestDeviceCapabilitiesEnumerator **deviceCapabilities) = 0;
+            _Out_  IAppxManifestDeviceCapabilitiesEnumerator **deviceCapabilities) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPrerequisite( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *value) = 0;
+            _Out_  UINT64 *value) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetApplications( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestApplicationsEnumerator **applications) = 0;
+            _Out_  IAppxManifestApplicationsEnumerator **applications) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **manifestStream) = 0;
+            _Out_  IStream **manifestStream) = 0;
         
     };
     
@@ -3144,37 +3207,37 @@ EXTERN_C const IID IID_IAppxManifestReader;
         HRESULT ( STDMETHODCALLTYPE *GetPackageId )( 
             __RPC__in IAppxManifestReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestPackageId **packageId);
+            _Out_  IAppxManifestPackageId **packageId);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetProperties)
         HRESULT ( STDMETHODCALLTYPE *GetProperties )( 
             __RPC__in IAppxManifestReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestProperties **packageProperties);
+            _Out_  IAppxManifestProperties **packageProperties);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetPackageDependencies)
         HRESULT ( STDMETHODCALLTYPE *GetPackageDependencies )( 
             __RPC__in IAppxManifestReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestPackageDependenciesEnumerator **dependencies);
+            _Out_  IAppxManifestPackageDependenciesEnumerator **dependencies);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetCapabilities)
         HRESULT ( STDMETHODCALLTYPE *GetCapabilities )( 
             __RPC__in IAppxManifestReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  APPX_CAPABILITIES *capabilities);
+            _Out_  APPX_CAPABILITIES *capabilities);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetResources)
         HRESULT ( STDMETHODCALLTYPE *GetResources )( 
             __RPC__in IAppxManifestReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestResourcesEnumerator **resources);
+            _Out_  IAppxManifestResourcesEnumerator **resources);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetDeviceCapabilities)
         HRESULT ( STDMETHODCALLTYPE *GetDeviceCapabilities )( 
             __RPC__in IAppxManifestReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestDeviceCapabilitiesEnumerator **deviceCapabilities);
+            _Out_  IAppxManifestDeviceCapabilitiesEnumerator **deviceCapabilities);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetPrerequisite)
         HRESULT ( STDMETHODCALLTYPE *GetPrerequisite )( 
@@ -3182,19 +3245,19 @@ EXTERN_C const IID IID_IAppxManifestReader;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *value);
+            _Out_  UINT64 *value);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetApplications)
         HRESULT ( STDMETHODCALLTYPE *GetApplications )( 
             __RPC__in IAppxManifestReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestApplicationsEnumerator **applications);
+            _Out_  IAppxManifestApplicationsEnumerator **applications);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetStream)
         HRESULT ( STDMETHODCALLTYPE *GetStream )( 
             __RPC__in IAppxManifestReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **manifestStream);
+            _Out_  IStream **manifestStream);
         
         END_INTERFACE
     } IAppxManifestReaderVtbl;
@@ -3274,7 +3337,7 @@ EXTERN_C const IID IID_IAppxManifestReader2;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetQualifiedResources( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestQualifiedResourcesEnumerator **resources) = 0;
+            _Out_  IAppxManifestQualifiedResourcesEnumerator **resources) = 0;
         
     };
     
@@ -3305,37 +3368,37 @@ EXTERN_C const IID IID_IAppxManifestReader2;
         HRESULT ( STDMETHODCALLTYPE *GetPackageId )( 
             __RPC__in IAppxManifestReader2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestPackageId **packageId);
+            _Out_  IAppxManifestPackageId **packageId);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetProperties)
         HRESULT ( STDMETHODCALLTYPE *GetProperties )( 
             __RPC__in IAppxManifestReader2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestProperties **packageProperties);
+            _Out_  IAppxManifestProperties **packageProperties);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetPackageDependencies)
         HRESULT ( STDMETHODCALLTYPE *GetPackageDependencies )( 
             __RPC__in IAppxManifestReader2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestPackageDependenciesEnumerator **dependencies);
+            _Out_  IAppxManifestPackageDependenciesEnumerator **dependencies);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetCapabilities)
         HRESULT ( STDMETHODCALLTYPE *GetCapabilities )( 
             __RPC__in IAppxManifestReader2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  APPX_CAPABILITIES *capabilities);
+            _Out_  APPX_CAPABILITIES *capabilities);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetResources)
         HRESULT ( STDMETHODCALLTYPE *GetResources )( 
             __RPC__in IAppxManifestReader2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestResourcesEnumerator **resources);
+            _Out_  IAppxManifestResourcesEnumerator **resources);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetDeviceCapabilities)
         HRESULT ( STDMETHODCALLTYPE *GetDeviceCapabilities )( 
             __RPC__in IAppxManifestReader2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestDeviceCapabilitiesEnumerator **deviceCapabilities);
+            _Out_  IAppxManifestDeviceCapabilitiesEnumerator **deviceCapabilities);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetPrerequisite)
         HRESULT ( STDMETHODCALLTYPE *GetPrerequisite )( 
@@ -3343,25 +3406,25 @@ EXTERN_C const IID IID_IAppxManifestReader2;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *value);
+            _Out_  UINT64 *value);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetApplications)
         HRESULT ( STDMETHODCALLTYPE *GetApplications )( 
             __RPC__in IAppxManifestReader2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestApplicationsEnumerator **applications);
+            _Out_  IAppxManifestApplicationsEnumerator **applications);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetStream)
         HRESULT ( STDMETHODCALLTYPE *GetStream )( 
             __RPC__in IAppxManifestReader2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **manifestStream);
+            _Out_  IStream **manifestStream);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader2, GetQualifiedResources)
         HRESULT ( STDMETHODCALLTYPE *GetQualifiedResources )( 
             __RPC__in IAppxManifestReader2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestQualifiedResourcesEnumerator **resources);
+            _Out_  IAppxManifestQualifiedResourcesEnumerator **resources);
         
         END_INTERFACE
     } IAppxManifestReader2Vtbl;
@@ -3447,11 +3510,11 @@ EXTERN_C const IID IID_IAppxManifestReader3;
             /* [annotation][in] */ 
             _In_  APPX_CAPABILITY_CLASS_TYPE capabilityClass,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestCapabilitiesEnumerator **capabilities) = 0;
+            _Out_  IAppxManifestCapabilitiesEnumerator **capabilities) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetTargetDeviceFamilies( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestTargetDeviceFamiliesEnumerator **targetDeviceFamilies) = 0;
+            _Out_  IAppxManifestTargetDeviceFamiliesEnumerator **targetDeviceFamilies) = 0;
         
     };
     
@@ -3482,37 +3545,37 @@ EXTERN_C const IID IID_IAppxManifestReader3;
         HRESULT ( STDMETHODCALLTYPE *GetPackageId )( 
             __RPC__in IAppxManifestReader3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestPackageId **packageId);
+            _Out_  IAppxManifestPackageId **packageId);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetProperties)
         HRESULT ( STDMETHODCALLTYPE *GetProperties )( 
             __RPC__in IAppxManifestReader3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestProperties **packageProperties);
+            _Out_  IAppxManifestProperties **packageProperties);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetPackageDependencies)
         HRESULT ( STDMETHODCALLTYPE *GetPackageDependencies )( 
             __RPC__in IAppxManifestReader3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestPackageDependenciesEnumerator **dependencies);
+            _Out_  IAppxManifestPackageDependenciesEnumerator **dependencies);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetCapabilities)
         HRESULT ( STDMETHODCALLTYPE *GetCapabilities )( 
             __RPC__in IAppxManifestReader3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  APPX_CAPABILITIES *capabilities);
+            _Out_  APPX_CAPABILITIES *capabilities);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetResources)
         HRESULT ( STDMETHODCALLTYPE *GetResources )( 
             __RPC__in IAppxManifestReader3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestResourcesEnumerator **resources);
+            _Out_  IAppxManifestResourcesEnumerator **resources);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetDeviceCapabilities)
         HRESULT ( STDMETHODCALLTYPE *GetDeviceCapabilities )( 
             __RPC__in IAppxManifestReader3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestDeviceCapabilitiesEnumerator **deviceCapabilities);
+            _Out_  IAppxManifestDeviceCapabilitiesEnumerator **deviceCapabilities);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetPrerequisite)
         HRESULT ( STDMETHODCALLTYPE *GetPrerequisite )( 
@@ -3520,25 +3583,25 @@ EXTERN_C const IID IID_IAppxManifestReader3;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *value);
+            _Out_  UINT64 *value);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetApplications)
         HRESULT ( STDMETHODCALLTYPE *GetApplications )( 
             __RPC__in IAppxManifestReader3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestApplicationsEnumerator **applications);
+            _Out_  IAppxManifestApplicationsEnumerator **applications);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetStream)
         HRESULT ( STDMETHODCALLTYPE *GetStream )( 
             __RPC__in IAppxManifestReader3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **manifestStream);
+            _Out_  IStream **manifestStream);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader2, GetQualifiedResources)
         HRESULT ( STDMETHODCALLTYPE *GetQualifiedResources )( 
             __RPC__in IAppxManifestReader3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestQualifiedResourcesEnumerator **resources);
+            _Out_  IAppxManifestQualifiedResourcesEnumerator **resources);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader3, GetCapabilitiesByCapabilityClass)
         HRESULT ( STDMETHODCALLTYPE *GetCapabilitiesByCapabilityClass )( 
@@ -3546,13 +3609,13 @@ EXTERN_C const IID IID_IAppxManifestReader3;
             /* [annotation][in] */ 
             _In_  APPX_CAPABILITY_CLASS_TYPE capabilityClass,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestCapabilitiesEnumerator **capabilities);
+            _Out_  IAppxManifestCapabilitiesEnumerator **capabilities);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader3, GetTargetDeviceFamilies)
         HRESULT ( STDMETHODCALLTYPE *GetTargetDeviceFamilies )( 
             __RPC__in IAppxManifestReader3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestTargetDeviceFamiliesEnumerator **targetDeviceFamilies);
+            _Out_  IAppxManifestTargetDeviceFamiliesEnumerator **targetDeviceFamilies);
         
         END_INTERFACE
     } IAppxManifestReader3Vtbl;
@@ -3643,7 +3706,7 @@ EXTERN_C const IID IID_IAppxManifestReader4;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetOptionalPackageInfo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestOptionalPackageInfo **optionalPackageInfo) = 0;
+            _Out_  IAppxManifestOptionalPackageInfo **optionalPackageInfo) = 0;
         
     };
     
@@ -3674,37 +3737,37 @@ EXTERN_C const IID IID_IAppxManifestReader4;
         HRESULT ( STDMETHODCALLTYPE *GetPackageId )( 
             __RPC__in IAppxManifestReader4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestPackageId **packageId);
+            _Out_  IAppxManifestPackageId **packageId);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetProperties)
         HRESULT ( STDMETHODCALLTYPE *GetProperties )( 
             __RPC__in IAppxManifestReader4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestProperties **packageProperties);
+            _Out_  IAppxManifestProperties **packageProperties);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetPackageDependencies)
         HRESULT ( STDMETHODCALLTYPE *GetPackageDependencies )( 
             __RPC__in IAppxManifestReader4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestPackageDependenciesEnumerator **dependencies);
+            _Out_  IAppxManifestPackageDependenciesEnumerator **dependencies);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetCapabilities)
         HRESULT ( STDMETHODCALLTYPE *GetCapabilities )( 
             __RPC__in IAppxManifestReader4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  APPX_CAPABILITIES *capabilities);
+            _Out_  APPX_CAPABILITIES *capabilities);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetResources)
         HRESULT ( STDMETHODCALLTYPE *GetResources )( 
             __RPC__in IAppxManifestReader4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestResourcesEnumerator **resources);
+            _Out_  IAppxManifestResourcesEnumerator **resources);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetDeviceCapabilities)
         HRESULT ( STDMETHODCALLTYPE *GetDeviceCapabilities )( 
             __RPC__in IAppxManifestReader4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestDeviceCapabilitiesEnumerator **deviceCapabilities);
+            _Out_  IAppxManifestDeviceCapabilitiesEnumerator **deviceCapabilities);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetPrerequisite)
         HRESULT ( STDMETHODCALLTYPE *GetPrerequisite )( 
@@ -3712,25 +3775,25 @@ EXTERN_C const IID IID_IAppxManifestReader4;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *value);
+            _Out_  UINT64 *value);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetApplications)
         HRESULT ( STDMETHODCALLTYPE *GetApplications )( 
             __RPC__in IAppxManifestReader4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestApplicationsEnumerator **applications);
+            _Out_  IAppxManifestApplicationsEnumerator **applications);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader, GetStream)
         HRESULT ( STDMETHODCALLTYPE *GetStream )( 
             __RPC__in IAppxManifestReader4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **manifestStream);
+            _Out_  IStream **manifestStream);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader2, GetQualifiedResources)
         HRESULT ( STDMETHODCALLTYPE *GetQualifiedResources )( 
             __RPC__in IAppxManifestReader4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestQualifiedResourcesEnumerator **resources);
+            _Out_  IAppxManifestQualifiedResourcesEnumerator **resources);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader3, GetCapabilitiesByCapabilityClass)
         HRESULT ( STDMETHODCALLTYPE *GetCapabilitiesByCapabilityClass )( 
@@ -3738,19 +3801,19 @@ EXTERN_C const IID IID_IAppxManifestReader4;
             /* [annotation][in] */ 
             _In_  APPX_CAPABILITY_CLASS_TYPE capabilityClass,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestCapabilitiesEnumerator **capabilities);
+            _Out_  IAppxManifestCapabilitiesEnumerator **capabilities);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader3, GetTargetDeviceFamilies)
         HRESULT ( STDMETHODCALLTYPE *GetTargetDeviceFamilies )( 
             __RPC__in IAppxManifestReader4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestTargetDeviceFamiliesEnumerator **targetDeviceFamilies);
+            _Out_  IAppxManifestTargetDeviceFamiliesEnumerator **targetDeviceFamilies);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader4, GetOptionalPackageInfo)
         HRESULT ( STDMETHODCALLTYPE *GetOptionalPackageInfo )( 
             __RPC__in IAppxManifestReader4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestOptionalPackageInfo **optionalPackageInfo);
+            _Out_  IAppxManifestOptionalPackageInfo **optionalPackageInfo);
         
         END_INTERFACE
     } IAppxManifestReader4Vtbl;
@@ -3845,7 +3908,7 @@ EXTERN_C const IID IID_IAppxManifestReader5;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetMainPackageDependencies( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestMainPackageDependenciesEnumerator **mainPackageDependencies) = 0;
+            _Out_  IAppxManifestMainPackageDependenciesEnumerator **mainPackageDependencies) = 0;
         
     };
     
@@ -3876,7 +3939,7 @@ EXTERN_C const IID IID_IAppxManifestReader5;
         HRESULT ( STDMETHODCALLTYPE *GetMainPackageDependencies )( 
             __RPC__in IAppxManifestReader5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestMainPackageDependenciesEnumerator **mainPackageDependencies);
+            _Out_  IAppxManifestMainPackageDependenciesEnumerator **mainPackageDependencies);
         
         END_INTERFACE
     } IAppxManifestReader5Vtbl;
@@ -3932,7 +3995,7 @@ EXTERN_C const IID IID_IAppxManifestReader6;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetIsNonQualifiedResourcePackage( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isNonQualifiedResourcePackage) = 0;
+            _Out_  BOOL *isNonQualifiedResourcePackage) = 0;
         
     };
     
@@ -3963,7 +4026,7 @@ EXTERN_C const IID IID_IAppxManifestReader6;
         HRESULT ( STDMETHODCALLTYPE *GetIsNonQualifiedResourcePackage )( 
             __RPC__in IAppxManifestReader6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isNonQualifiedResourcePackage);
+            _Out_  BOOL *isNonQualifiedResourcePackage);
         
         END_INTERFACE
     } IAppxManifestReader6Vtbl;
@@ -4019,15 +4082,15 @@ EXTERN_C const IID IID_IAppxManifestReader7;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetDriverDependencies( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestDriverDependenciesEnumerator **driverDependencies) = 0;
+            _Out_  IAppxManifestDriverDependenciesEnumerator **driverDependencies) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetOSPackageDependencies( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestOSPackageDependenciesEnumerator **osPackageDependencies) = 0;
+            _Out_  IAppxManifestOSPackageDependenciesEnumerator **osPackageDependencies) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHostRuntimeDependencies( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestHostRuntimeDependenciesEnumerator **hostRuntimeDependencies) = 0;
+            _Out_  IAppxManifestHostRuntimeDependenciesEnumerator **hostRuntimeDependencies) = 0;
         
     };
     
@@ -4058,19 +4121,19 @@ EXTERN_C const IID IID_IAppxManifestReader7;
         HRESULT ( STDMETHODCALLTYPE *GetDriverDependencies )( 
             __RPC__in IAppxManifestReader7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestDriverDependenciesEnumerator **driverDependencies);
+            _Out_  IAppxManifestDriverDependenciesEnumerator **driverDependencies);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader7, GetOSPackageDependencies)
         HRESULT ( STDMETHODCALLTYPE *GetOSPackageDependencies )( 
             __RPC__in IAppxManifestReader7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestOSPackageDependenciesEnumerator **osPackageDependencies);
+            _Out_  IAppxManifestOSPackageDependenciesEnumerator **osPackageDependencies);
         
         DECLSPEC_XFGVIRT(IAppxManifestReader7, GetHostRuntimeDependencies)
         HRESULT ( STDMETHODCALLTYPE *GetHostRuntimeDependencies )( 
             __RPC__in IAppxManifestReader7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestHostRuntimeDependenciesEnumerator **hostRuntimeDependencies);
+            _Out_  IAppxManifestHostRuntimeDependenciesEnumerator **hostRuntimeDependencies);
         
         END_INTERFACE
     } IAppxManifestReader7Vtbl;
@@ -4132,15 +4195,15 @@ EXTERN_C const IID IID_IAppxManifestDriverDependenciesEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestDriverDependency **driverDependency) = 0;
+            _Out_  IAppxManifestDriverDependency **driverDependency) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
     };
     
@@ -4171,19 +4234,19 @@ EXTERN_C const IID IID_IAppxManifestDriverDependenciesEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxManifestDriverDependenciesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestDriverDependency **driverDependency);
+            _Out_  IAppxManifestDriverDependency **driverDependency);
         
         DECLSPEC_XFGVIRT(IAppxManifestDriverDependenciesEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxManifestDriverDependenciesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxManifestDriverDependenciesEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxManifestDriverDependenciesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         END_INTERFACE
     } IAppxManifestDriverDependenciesEnumeratorVtbl;
@@ -4245,7 +4308,7 @@ EXTERN_C const IID IID_IAppxManifestDriverDependency;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetDriverConstraints( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestDriverConstraintsEnumerator **driverConstraints) = 0;
+            _Out_  IAppxManifestDriverConstraintsEnumerator **driverConstraints) = 0;
         
     };
     
@@ -4276,7 +4339,7 @@ EXTERN_C const IID IID_IAppxManifestDriverDependency;
         HRESULT ( STDMETHODCALLTYPE *GetDriverConstraints )( 
             __RPC__in IAppxManifestDriverDependency * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestDriverConstraintsEnumerator **driverConstraints);
+            _Out_  IAppxManifestDriverConstraintsEnumerator **driverConstraints);
         
         END_INTERFACE
     } IAppxManifestDriverDependencyVtbl;
@@ -4332,15 +4395,15 @@ EXTERN_C const IID IID_IAppxManifestDriverConstraintsEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestDriverConstraint **driverConstraint) = 0;
+            _Out_  IAppxManifestDriverConstraint **driverConstraint) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
     };
     
@@ -4371,19 +4434,19 @@ EXTERN_C const IID IID_IAppxManifestDriverConstraintsEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxManifestDriverConstraintsEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestDriverConstraint **driverConstraint);
+            _Out_  IAppxManifestDriverConstraint **driverConstraint);
         
         DECLSPEC_XFGVIRT(IAppxManifestDriverConstraintsEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxManifestDriverConstraintsEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxManifestDriverConstraintsEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxManifestDriverConstraintsEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         END_INTERFACE
     } IAppxManifestDriverConstraintsEnumeratorVtbl;
@@ -4445,15 +4508,15 @@ EXTERN_C const IID IID_IAppxManifestDriverConstraint;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name) = 0;
+            _Out_  LPWSTR *name) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMinVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *minVersion) = 0;
+            _Out_  UINT64 *minVersion) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMinDate( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *minDate) = 0;
+            _Out_  LPWSTR *minDate) = 0;
         
     };
     
@@ -4484,19 +4547,19 @@ EXTERN_C const IID IID_IAppxManifestDriverConstraint;
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IAppxManifestDriverConstraint * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name);
+            _Out_  LPWSTR *name);
         
         DECLSPEC_XFGVIRT(IAppxManifestDriverConstraint, GetMinVersion)
         HRESULT ( STDMETHODCALLTYPE *GetMinVersion )( 
             __RPC__in IAppxManifestDriverConstraint * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *minVersion);
+            _Out_  UINT64 *minVersion);
         
         DECLSPEC_XFGVIRT(IAppxManifestDriverConstraint, GetMinDate)
         HRESULT ( STDMETHODCALLTYPE *GetMinDate )( 
             __RPC__in IAppxManifestDriverConstraint * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *minDate);
+            _Out_  LPWSTR *minDate);
         
         END_INTERFACE
     } IAppxManifestDriverConstraintVtbl;
@@ -4558,15 +4621,15 @@ EXTERN_C const IID IID_IAppxManifestOSPackageDependenciesEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestOSPackageDependency **osPackageDependency) = 0;
+            _Out_  IAppxManifestOSPackageDependency **osPackageDependency) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
     };
     
@@ -4597,19 +4660,19 @@ EXTERN_C const IID IID_IAppxManifestOSPackageDependenciesEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxManifestOSPackageDependenciesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestOSPackageDependency **osPackageDependency);
+            _Out_  IAppxManifestOSPackageDependency **osPackageDependency);
         
         DECLSPEC_XFGVIRT(IAppxManifestOSPackageDependenciesEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxManifestOSPackageDependenciesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxManifestOSPackageDependenciesEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxManifestOSPackageDependenciesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         END_INTERFACE
     } IAppxManifestOSPackageDependenciesEnumeratorVtbl;
@@ -4671,11 +4734,11 @@ EXTERN_C const IID IID_IAppxManifestOSPackageDependency;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name) = 0;
+            _Out_  LPWSTR *name) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *version) = 0;
+            _Out_  UINT64 *version) = 0;
         
     };
     
@@ -4706,13 +4769,13 @@ EXTERN_C const IID IID_IAppxManifestOSPackageDependency;
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IAppxManifestOSPackageDependency * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name);
+            _Out_  LPWSTR *name);
         
         DECLSPEC_XFGVIRT(IAppxManifestOSPackageDependency, GetVersion)
         HRESULT ( STDMETHODCALLTYPE *GetVersion )( 
             __RPC__in IAppxManifestOSPackageDependency * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *version);
+            _Out_  UINT64 *version);
         
         END_INTERFACE
     } IAppxManifestOSPackageDependencyVtbl;
@@ -4771,15 +4834,15 @@ EXTERN_C const IID IID_IAppxManifestHostRuntimeDependenciesEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestHostRuntimeDependency **hostRuntimeDependency) = 0;
+            _Out_  IAppxManifestHostRuntimeDependency **hostRuntimeDependency) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
     };
     
@@ -4810,19 +4873,19 @@ EXTERN_C const IID IID_IAppxManifestHostRuntimeDependenciesEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxManifestHostRuntimeDependenciesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestHostRuntimeDependency **hostRuntimeDependency);
+            _Out_  IAppxManifestHostRuntimeDependency **hostRuntimeDependency);
         
         DECLSPEC_XFGVIRT(IAppxManifestHostRuntimeDependenciesEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxManifestHostRuntimeDependenciesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxManifestHostRuntimeDependenciesEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxManifestHostRuntimeDependenciesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         END_INTERFACE
     } IAppxManifestHostRuntimeDependenciesEnumeratorVtbl;
@@ -4884,15 +4947,15 @@ EXTERN_C const IID IID_IAppxManifestHostRuntimeDependency;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name) = 0;
+            _Out_  LPWSTR *name) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPublisher( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *publisher) = 0;
+            _Out_  LPWSTR *publisher) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMinVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *minVersion) = 0;
+            _Out_  UINT64 *minVersion) = 0;
         
     };
     
@@ -4923,19 +4986,19 @@ EXTERN_C const IID IID_IAppxManifestHostRuntimeDependency;
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IAppxManifestHostRuntimeDependency * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name);
+            _Out_  LPWSTR *name);
         
         DECLSPEC_XFGVIRT(IAppxManifestHostRuntimeDependency, GetPublisher)
         HRESULT ( STDMETHODCALLTYPE *GetPublisher )( 
             __RPC__in IAppxManifestHostRuntimeDependency * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *publisher);
+            _Out_  LPWSTR *publisher);
         
         DECLSPEC_XFGVIRT(IAppxManifestHostRuntimeDependency, GetMinVersion)
         HRESULT ( STDMETHODCALLTYPE *GetMinVersion )( 
             __RPC__in IAppxManifestHostRuntimeDependency * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *minVersion);
+            _Out_  UINT64 *minVersion);
         
         END_INTERFACE
     } IAppxManifestHostRuntimeDependencyVtbl;
@@ -4997,7 +5060,7 @@ EXTERN_C const IID IID_IAppxManifestHostRuntimeDependency2;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetPackageFamilyName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *packageFamilyName) = 0;
+            _Out_  LPWSTR *packageFamilyName) = 0;
         
     };
     
@@ -5028,7 +5091,7 @@ EXTERN_C const IID IID_IAppxManifestHostRuntimeDependency2;
         HRESULT ( STDMETHODCALLTYPE *GetPackageFamilyName )( 
             __RPC__in IAppxManifestHostRuntimeDependency2 * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *packageFamilyName);
+            _Out_  LPWSTR *packageFamilyName);
         
         END_INTERFACE
     } IAppxManifestHostRuntimeDependency2Vtbl;
@@ -5084,11 +5147,11 @@ EXTERN_C const IID IID_IAppxManifestOptionalPackageInfo;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetIsOptionalPackage( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isOptionalPackage) = 0;
+            _Out_  BOOL *isOptionalPackage) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMainPackageName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *mainPackageName) = 0;
+            _Out_  LPWSTR *mainPackageName) = 0;
         
     };
     
@@ -5119,13 +5182,13 @@ EXTERN_C const IID IID_IAppxManifestOptionalPackageInfo;
         HRESULT ( STDMETHODCALLTYPE *GetIsOptionalPackage )( 
             __RPC__in IAppxManifestOptionalPackageInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isOptionalPackage);
+            _Out_  BOOL *isOptionalPackage);
         
         DECLSPEC_XFGVIRT(IAppxManifestOptionalPackageInfo, GetMainPackageName)
         HRESULT ( STDMETHODCALLTYPE *GetMainPackageName )( 
             __RPC__in IAppxManifestOptionalPackageInfo * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *mainPackageName);
+            _Out_  LPWSTR *mainPackageName);
         
         END_INTERFACE
     } IAppxManifestOptionalPackageInfoVtbl;
@@ -5184,15 +5247,15 @@ EXTERN_C const IID IID_IAppxManifestMainPackageDependenciesEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestMainPackageDependency **mainPackageDependency) = 0;
+            _Out_  IAppxManifestMainPackageDependency **mainPackageDependency) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
     };
     
@@ -5223,19 +5286,19 @@ EXTERN_C const IID IID_IAppxManifestMainPackageDependenciesEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxManifestMainPackageDependenciesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestMainPackageDependency **mainPackageDependency);
+            _Out_  IAppxManifestMainPackageDependency **mainPackageDependency);
         
         DECLSPEC_XFGVIRT(IAppxManifestMainPackageDependenciesEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxManifestMainPackageDependenciesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxManifestMainPackageDependenciesEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxManifestMainPackageDependenciesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         END_INTERFACE
     } IAppxManifestMainPackageDependenciesEnumeratorVtbl;
@@ -5297,15 +5360,15 @@ EXTERN_C const IID IID_IAppxManifestMainPackageDependency;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name) = 0;
+            _Out_  LPWSTR *name) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPublisher( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *publisher) = 0;
+            _Out_  LPWSTR *publisher) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPackageFamilyName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *packageFamilyName) = 0;
+            _Out_  LPWSTR *packageFamilyName) = 0;
         
     };
     
@@ -5336,19 +5399,19 @@ EXTERN_C const IID IID_IAppxManifestMainPackageDependency;
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IAppxManifestMainPackageDependency * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name);
+            _Out_  LPWSTR *name);
         
         DECLSPEC_XFGVIRT(IAppxManifestMainPackageDependency, GetPublisher)
         HRESULT ( STDMETHODCALLTYPE *GetPublisher )( 
             __RPC__in IAppxManifestMainPackageDependency * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *publisher);
+            _Out_  LPWSTR *publisher);
         
         DECLSPEC_XFGVIRT(IAppxManifestMainPackageDependency, GetPackageFamilyName)
         HRESULT ( STDMETHODCALLTYPE *GetPackageFamilyName )( 
             __RPC__in IAppxManifestMainPackageDependency * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *packageFamilyName);
+            _Out_  LPWSTR *packageFamilyName);
         
         END_INTERFACE
     } IAppxManifestMainPackageDependencyVtbl;
@@ -5410,37 +5473,37 @@ EXTERN_C const IID IID_IAppxManifestPackageId;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name) = 0;
+            _Out_  LPWSTR *name) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetArchitecture( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  APPX_PACKAGE_ARCHITECTURE *architecture) = 0;
+            _Out_  APPX_PACKAGE_ARCHITECTURE *architecture) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPublisher( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *publisher) = 0;
+            _Out_  LPWSTR *publisher) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *packageVersion) = 0;
+            _Out_  UINT64 *packageVersion) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetResourceId( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *resourceId) = 0;
+            _Out_  LPWSTR *resourceId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ComparePublisher( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR other,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isSame) = 0;
+            _Out_  BOOL *isSame) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPackageFullName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *packageFullName) = 0;
+            _Out_  LPWSTR *packageFullName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPackageFamilyName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *packageFamilyName) = 0;
+            _Out_  LPWSTR *packageFamilyName) = 0;
         
     };
     
@@ -5471,31 +5534,31 @@ EXTERN_C const IID IID_IAppxManifestPackageId;
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IAppxManifestPackageId * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name);
+            _Out_  LPWSTR *name);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageId, GetArchitecture)
         HRESULT ( STDMETHODCALLTYPE *GetArchitecture )( 
             __RPC__in IAppxManifestPackageId * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  APPX_PACKAGE_ARCHITECTURE *architecture);
+            _Out_  APPX_PACKAGE_ARCHITECTURE *architecture);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageId, GetPublisher)
         HRESULT ( STDMETHODCALLTYPE *GetPublisher )( 
             __RPC__in IAppxManifestPackageId * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *publisher);
+            _Out_  LPWSTR *publisher);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageId, GetVersion)
         HRESULT ( STDMETHODCALLTYPE *GetVersion )( 
             __RPC__in IAppxManifestPackageId * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *packageVersion);
+            _Out_  UINT64 *packageVersion);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageId, GetResourceId)
         HRESULT ( STDMETHODCALLTYPE *GetResourceId )( 
             __RPC__in IAppxManifestPackageId * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *resourceId);
+            _Out_  LPWSTR *resourceId);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageId, ComparePublisher)
         HRESULT ( STDMETHODCALLTYPE *ComparePublisher )( 
@@ -5503,19 +5566,19 @@ EXTERN_C const IID IID_IAppxManifestPackageId;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR other,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isSame);
+            _Out_  BOOL *isSame);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageId, GetPackageFullName)
         HRESULT ( STDMETHODCALLTYPE *GetPackageFullName )( 
             __RPC__in IAppxManifestPackageId * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *packageFullName);
+            _Out_  LPWSTR *packageFullName);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageId, GetPackageFamilyName)
         HRESULT ( STDMETHODCALLTYPE *GetPackageFamilyName )( 
             __RPC__in IAppxManifestPackageId * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *packageFamilyName);
+            _Out_  LPWSTR *packageFamilyName);
         
         END_INTERFACE
     } IAppxManifestPackageIdVtbl;
@@ -5592,7 +5655,7 @@ EXTERN_C const IID IID_IAppxManifestPackageId2;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetArchitecture2( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  APPX_PACKAGE_ARCHITECTURE2 *architecture) = 0;
+            _Out_  APPX_PACKAGE_ARCHITECTURE2 *architecture) = 0;
         
     };
     
@@ -5623,31 +5686,31 @@ EXTERN_C const IID IID_IAppxManifestPackageId2;
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IAppxManifestPackageId2 * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name);
+            _Out_  LPWSTR *name);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageId, GetArchitecture)
         HRESULT ( STDMETHODCALLTYPE *GetArchitecture )( 
             __RPC__in IAppxManifestPackageId2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  APPX_PACKAGE_ARCHITECTURE *architecture);
+            _Out_  APPX_PACKAGE_ARCHITECTURE *architecture);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageId, GetPublisher)
         HRESULT ( STDMETHODCALLTYPE *GetPublisher )( 
             __RPC__in IAppxManifestPackageId2 * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *publisher);
+            _Out_  LPWSTR *publisher);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageId, GetVersion)
         HRESULT ( STDMETHODCALLTYPE *GetVersion )( 
             __RPC__in IAppxManifestPackageId2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *packageVersion);
+            _Out_  UINT64 *packageVersion);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageId, GetResourceId)
         HRESULT ( STDMETHODCALLTYPE *GetResourceId )( 
             __RPC__in IAppxManifestPackageId2 * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *resourceId);
+            _Out_  LPWSTR *resourceId);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageId, ComparePublisher)
         HRESULT ( STDMETHODCALLTYPE *ComparePublisher )( 
@@ -5655,25 +5718,25 @@ EXTERN_C const IID IID_IAppxManifestPackageId2;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR other,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isSame);
+            _Out_  BOOL *isSame);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageId, GetPackageFullName)
         HRESULT ( STDMETHODCALLTYPE *GetPackageFullName )( 
             __RPC__in IAppxManifestPackageId2 * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *packageFullName);
+            _Out_  LPWSTR *packageFullName);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageId, GetPackageFamilyName)
         HRESULT ( STDMETHODCALLTYPE *GetPackageFamilyName )( 
             __RPC__in IAppxManifestPackageId2 * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *packageFamilyName);
+            _Out_  LPWSTR *packageFamilyName);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageId2, GetArchitecture2)
         HRESULT ( STDMETHODCALLTYPE *GetArchitecture2 )( 
             __RPC__in IAppxManifestPackageId2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  APPX_PACKAGE_ARCHITECTURE2 *architecture);
+            _Out_  APPX_PACKAGE_ARCHITECTURE2 *architecture);
         
         END_INTERFACE
     } IAppxManifestPackageId2Vtbl;
@@ -5756,13 +5819,13 @@ EXTERN_C const IID IID_IAppxManifestProperties;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *value) = 0;
+            _Out_  BOOL *value) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetStringValue( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR name,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
     };
     
@@ -5795,7 +5858,7 @@ EXTERN_C const IID IID_IAppxManifestProperties;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *value);
+            _Out_  BOOL *value);
         
         DECLSPEC_XFGVIRT(IAppxManifestProperties, GetStringValue)
         HRESULT ( STDMETHODCALLTYPE *GetStringValue )( 
@@ -5803,7 +5866,7 @@ EXTERN_C const IID IID_IAppxManifestProperties;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR name,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         END_INTERFACE
     } IAppxManifestPropertiesVtbl;
@@ -5862,15 +5925,15 @@ EXTERN_C const IID IID_IAppxManifestTargetDeviceFamiliesEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestTargetDeviceFamily **targetDeviceFamily) = 0;
+            _Out_  IAppxManifestTargetDeviceFamily **targetDeviceFamily) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
     };
     
@@ -5901,19 +5964,19 @@ EXTERN_C const IID IID_IAppxManifestTargetDeviceFamiliesEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxManifestTargetDeviceFamiliesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestTargetDeviceFamily **targetDeviceFamily);
+            _Out_  IAppxManifestTargetDeviceFamily **targetDeviceFamily);
         
         DECLSPEC_XFGVIRT(IAppxManifestTargetDeviceFamiliesEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxManifestTargetDeviceFamiliesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxManifestTargetDeviceFamiliesEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxManifestTargetDeviceFamiliesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         END_INTERFACE
     } IAppxManifestTargetDeviceFamiliesEnumeratorVtbl;
@@ -5975,15 +6038,15 @@ EXTERN_C const IID IID_IAppxManifestTargetDeviceFamily;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name) = 0;
+            _Out_  LPWSTR *name) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMinVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *minVersion) = 0;
+            _Out_  UINT64 *minVersion) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMaxVersionTested( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *maxVersionTested) = 0;
+            _Out_  UINT64 *maxVersionTested) = 0;
         
     };
     
@@ -6014,19 +6077,19 @@ EXTERN_C const IID IID_IAppxManifestTargetDeviceFamily;
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IAppxManifestTargetDeviceFamily * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name);
+            _Out_  LPWSTR *name);
         
         DECLSPEC_XFGVIRT(IAppxManifestTargetDeviceFamily, GetMinVersion)
         HRESULT ( STDMETHODCALLTYPE *GetMinVersion )( 
             __RPC__in IAppxManifestTargetDeviceFamily * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *minVersion);
+            _Out_  UINT64 *minVersion);
         
         DECLSPEC_XFGVIRT(IAppxManifestTargetDeviceFamily, GetMaxVersionTested)
         HRESULT ( STDMETHODCALLTYPE *GetMaxVersionTested )( 
             __RPC__in IAppxManifestTargetDeviceFamily * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *maxVersionTested);
+            _Out_  UINT64 *maxVersionTested);
         
         END_INTERFACE
     } IAppxManifestTargetDeviceFamilyVtbl;
@@ -6088,15 +6151,15 @@ EXTERN_C const IID IID_IAppxManifestPackageDependenciesEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestPackageDependency **dependency) = 0;
+            _Out_  IAppxManifestPackageDependency **dependency) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
     };
     
@@ -6127,19 +6190,19 @@ EXTERN_C const IID IID_IAppxManifestPackageDependenciesEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxManifestPackageDependenciesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestPackageDependency **dependency);
+            _Out_  IAppxManifestPackageDependency **dependency);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageDependenciesEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxManifestPackageDependenciesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageDependenciesEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxManifestPackageDependenciesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         END_INTERFACE
     } IAppxManifestPackageDependenciesEnumeratorVtbl;
@@ -6201,15 +6264,15 @@ EXTERN_C const IID IID_IAppxManifestPackageDependency;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name) = 0;
+            _Out_  LPWSTR *name) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPublisher( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *publisher) = 0;
+            _Out_  LPWSTR *publisher) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMinVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *minVersion) = 0;
+            _Out_  UINT64 *minVersion) = 0;
         
     };
     
@@ -6240,19 +6303,19 @@ EXTERN_C const IID IID_IAppxManifestPackageDependency;
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IAppxManifestPackageDependency * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name);
+            _Out_  LPWSTR *name);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageDependency, GetPublisher)
         HRESULT ( STDMETHODCALLTYPE *GetPublisher )( 
             __RPC__in IAppxManifestPackageDependency * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *publisher);
+            _Out_  LPWSTR *publisher);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageDependency, GetMinVersion)
         HRESULT ( STDMETHODCALLTYPE *GetMinVersion )( 
             __RPC__in IAppxManifestPackageDependency * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *minVersion);
+            _Out_  UINT64 *minVersion);
         
         END_INTERFACE
     } IAppxManifestPackageDependencyVtbl;
@@ -6314,7 +6377,7 @@ EXTERN_C const IID IID_IAppxManifestPackageDependency2;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetMaxMajorVersionTested( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT16 *maxMajorVersionTested) = 0;
+            _Out_  UINT16 *maxMajorVersionTested) = 0;
         
     };
     
@@ -6345,25 +6408,25 @@ EXTERN_C const IID IID_IAppxManifestPackageDependency2;
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IAppxManifestPackageDependency2 * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name);
+            _Out_  LPWSTR *name);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageDependency, GetPublisher)
         HRESULT ( STDMETHODCALLTYPE *GetPublisher )( 
             __RPC__in IAppxManifestPackageDependency2 * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *publisher);
+            _Out_  LPWSTR *publisher);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageDependency, GetMinVersion)
         HRESULT ( STDMETHODCALLTYPE *GetMinVersion )( 
             __RPC__in IAppxManifestPackageDependency2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *minVersion);
+            _Out_  UINT64 *minVersion);
         
         DECLSPEC_XFGVIRT(IAppxManifestPackageDependency2, GetMaxMajorVersionTested)
         HRESULT ( STDMETHODCALLTYPE *GetMaxMajorVersionTested )( 
             __RPC__in IAppxManifestPackageDependency2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT16 *maxMajorVersionTested);
+            _Out_  UINT16 *maxMajorVersionTested);
         
         END_INTERFACE
     } IAppxManifestPackageDependency2Vtbl;
@@ -6429,7 +6492,7 @@ EXTERN_C const IID IID_IAppxManifestPackageDependency3;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetIsOptional( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isOptional) = 0;
+            _Out_  BOOL *isOptional) = 0;
         
     };
     
@@ -6460,7 +6523,7 @@ EXTERN_C const IID IID_IAppxManifestPackageDependency3;
         HRESULT ( STDMETHODCALLTYPE *GetIsOptional )( 
             __RPC__in IAppxManifestPackageDependency3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isOptional);
+            _Out_  BOOL *isOptional);
         
         END_INTERFACE
     } IAppxManifestPackageDependency3Vtbl;
@@ -6516,15 +6579,15 @@ EXTERN_C const IID IID_IAppxManifestResourcesEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *resource) = 0;
+            _Out_  LPWSTR *resource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
     };
     
@@ -6555,19 +6618,19 @@ EXTERN_C const IID IID_IAppxManifestResourcesEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxManifestResourcesEnumerator * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *resource);
+            _Out_  LPWSTR *resource);
         
         DECLSPEC_XFGVIRT(IAppxManifestResourcesEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxManifestResourcesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxManifestResourcesEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxManifestResourcesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         END_INTERFACE
     } IAppxManifestResourcesEnumeratorVtbl;
@@ -6629,15 +6692,15 @@ EXTERN_C const IID IID_IAppxManifestDeviceCapabilitiesEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *deviceCapability) = 0;
+            _Out_  LPWSTR *deviceCapability) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
     };
     
@@ -6668,19 +6731,19 @@ EXTERN_C const IID IID_IAppxManifestDeviceCapabilitiesEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxManifestDeviceCapabilitiesEnumerator * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *deviceCapability);
+            _Out_  LPWSTR *deviceCapability);
         
         DECLSPEC_XFGVIRT(IAppxManifestDeviceCapabilitiesEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxManifestDeviceCapabilitiesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxManifestDeviceCapabilitiesEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxManifestDeviceCapabilitiesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         END_INTERFACE
     } IAppxManifestDeviceCapabilitiesEnumeratorVtbl;
@@ -6742,15 +6805,15 @@ EXTERN_C const IID IID_IAppxManifestCapabilitiesEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *capability) = 0;
+            _Out_  LPWSTR *capability) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
     };
     
@@ -6781,19 +6844,19 @@ EXTERN_C const IID IID_IAppxManifestCapabilitiesEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxManifestCapabilitiesEnumerator * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *capability);
+            _Out_  LPWSTR *capability);
         
         DECLSPEC_XFGVIRT(IAppxManifestCapabilitiesEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxManifestCapabilitiesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxManifestCapabilitiesEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxManifestCapabilitiesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         END_INTERFACE
     } IAppxManifestCapabilitiesEnumeratorVtbl;
@@ -6855,15 +6918,15 @@ EXTERN_C const IID IID_IAppxManifestApplicationsEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestApplication **application) = 0;
+            _Out_  IAppxManifestApplication **application) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
     };
     
@@ -6894,19 +6957,19 @@ EXTERN_C const IID IID_IAppxManifestApplicationsEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxManifestApplicationsEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestApplication **application);
+            _Out_  IAppxManifestApplication **application);
         
         DECLSPEC_XFGVIRT(IAppxManifestApplicationsEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxManifestApplicationsEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxManifestApplicationsEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxManifestApplicationsEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         END_INTERFACE
     } IAppxManifestApplicationsEnumeratorVtbl;
@@ -6970,11 +7033,11 @@ EXTERN_C const IID IID_IAppxManifestApplication;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR name,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value) = 0;
+            _Out_  LPWSTR *value) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAppUserModelId( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *appUserModelId) = 0;
+            _Out_  LPWSTR *appUserModelId) = 0;
         
     };
     
@@ -7007,13 +7070,13 @@ EXTERN_C const IID IID_IAppxManifestApplication;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR name,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *value);
+            _Out_  LPWSTR *value);
         
         DECLSPEC_XFGVIRT(IAppxManifestApplication, GetAppUserModelId)
         HRESULT ( STDMETHODCALLTYPE *GetAppUserModelId )( 
             __RPC__in IAppxManifestApplication * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *appUserModelId);
+            _Out_  LPWSTR *appUserModelId);
         
         END_INTERFACE
     } IAppxManifestApplicationVtbl;
@@ -7072,15 +7135,15 @@ EXTERN_C const IID IID_IAppxManifestQualifiedResourcesEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestQualifiedResource **resource) = 0;
+            _Out_  IAppxManifestQualifiedResource **resource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
     };
     
@@ -7111,19 +7174,19 @@ EXTERN_C const IID IID_IAppxManifestQualifiedResourcesEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxManifestQualifiedResourcesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestQualifiedResource **resource);
+            _Out_  IAppxManifestQualifiedResource **resource);
         
         DECLSPEC_XFGVIRT(IAppxManifestQualifiedResourcesEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxManifestQualifiedResourcesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxManifestQualifiedResourcesEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxManifestQualifiedResourcesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         END_INTERFACE
     } IAppxManifestQualifiedResourcesEnumeratorVtbl;
@@ -7185,15 +7248,15 @@ EXTERN_C const IID IID_IAppxManifestQualifiedResource;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetLanguage( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *language) = 0;
+            _Out_  LPWSTR *language) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetScale( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *scale) = 0;
+            _Out_  UINT32 *scale) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDXFeatureLevel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DX_FEATURE_LEVEL *dxFeatureLevel) = 0;
+            _Out_  DX_FEATURE_LEVEL *dxFeatureLevel) = 0;
         
     };
     
@@ -7224,19 +7287,19 @@ EXTERN_C const IID IID_IAppxManifestQualifiedResource;
         HRESULT ( STDMETHODCALLTYPE *GetLanguage )( 
             __RPC__in IAppxManifestQualifiedResource * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *language);
+            _Out_  LPWSTR *language);
         
         DECLSPEC_XFGVIRT(IAppxManifestQualifiedResource, GetScale)
         HRESULT ( STDMETHODCALLTYPE *GetScale )( 
             __RPC__in IAppxManifestQualifiedResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *scale);
+            _Out_  UINT32 *scale);
         
         DECLSPEC_XFGVIRT(IAppxManifestQualifiedResource, GetDXFeatureLevel)
         HRESULT ( STDMETHODCALLTYPE *GetDXFeatureLevel )( 
             __RPC__in IAppxManifestQualifiedResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DX_FEATURE_LEVEL *dxFeatureLevel);
+            _Out_  DX_FEATURE_LEVEL *dxFeatureLevel);
         
         END_INTERFACE
     } IAppxManifestQualifiedResourceVtbl;
@@ -7302,19 +7365,19 @@ EXTERN_C const IID IID_IAppxBundleFactory;
             /* [annotation][in] */ 
             _In_  UINT64 bundleVersion,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleWriter **bundleWriter) = 0;
+            _Out_  IAppxBundleWriter **bundleWriter) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateBundleReader( 
             /* [annotation][in] */ 
             _In_  IStream *inputStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleReader **bundleReader) = 0;
+            _Out_  IAppxBundleReader **bundleReader) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateBundleManifestReader( 
             /* [annotation][in] */ 
             _In_  IStream *inputStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleManifestReader **manifestReader) = 0;
+            _Out_  IAppxBundleManifestReader **manifestReader) = 0;
         
     };
     
@@ -7349,7 +7412,7 @@ EXTERN_C const IID IID_IAppxBundleFactory;
             /* [annotation][in] */ 
             _In_  UINT64 bundleVersion,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleWriter **bundleWriter);
+            _Out_  IAppxBundleWriter **bundleWriter);
         
         DECLSPEC_XFGVIRT(IAppxBundleFactory, CreateBundleReader)
         HRESULT ( STDMETHODCALLTYPE *CreateBundleReader )( 
@@ -7357,7 +7420,7 @@ EXTERN_C const IID IID_IAppxBundleFactory;
             /* [annotation][in] */ 
             _In_  IStream *inputStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleReader **bundleReader);
+            _Out_  IAppxBundleReader **bundleReader);
         
         DECLSPEC_XFGVIRT(IAppxBundleFactory, CreateBundleManifestReader)
         HRESULT ( STDMETHODCALLTYPE *CreateBundleManifestReader )( 
@@ -7365,7 +7428,7 @@ EXTERN_C const IID IID_IAppxBundleFactory;
             /* [annotation][in] */ 
             _In_  IStream *inputStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleManifestReader **manifestReader);
+            _Out_  IAppxBundleManifestReader **manifestReader);
         
         END_INTERFACE
     } IAppxBundleFactoryVtbl;
@@ -7430,7 +7493,7 @@ EXTERN_C const IID IID_IAppxBundleFactory2;
             _In_  IStream *inputStream,
             /* [optional][in] */ __RPC__in LPCWSTR expectedDigest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleReader **bundleReader) = 0;
+            _Out_  IAppxBundleReader **bundleReader) = 0;
         
     };
     
@@ -7464,7 +7527,7 @@ EXTERN_C const IID IID_IAppxBundleFactory2;
             _In_  IStream *inputStream,
             /* [optional][in] */ __RPC__in LPCWSTR expectedDigest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleReader **bundleReader);
+            _Out_  IAppxBundleReader **bundleReader);
         
         END_INTERFACE
     } IAppxBundleFactory2Vtbl;
@@ -7522,9 +7585,9 @@ EXTERN_C const IID IID_IAppxBundleFactory3;
             /* [annotation][in] */ 
             _In_  LPCWSTR uri,
             /* [annotation][string][unique][in] */ 
-            _In_  LPCWSTR expectedDigest,
+            _In_opt_  LPCWSTR expectedDigest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleReader **bundleReader) = 0;
+            _Out_  IAppxBundleReader **bundleReader) = 0;
         
     };
     
@@ -7557,9 +7620,9 @@ EXTERN_C const IID IID_IAppxBundleFactory3;
             /* [annotation][in] */ 
             _In_  LPCWSTR uri,
             /* [annotation][string][unique][in] */ 
-            _In_  LPCWSTR expectedDigest,
+            _In_opt_  LPCWSTR expectedDigest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleReader **bundleReader);
+            _Out_  IAppxBundleReader **bundleReader);
         
         END_INTERFACE
     } IAppxBundleFactory3Vtbl;
@@ -8049,25 +8112,25 @@ EXTERN_C const IID IID_IAppxBundleReader;
             /* [annotation][in] */ 
             _In_  APPX_BUNDLE_FOOTPRINT_FILE_TYPE fileType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxFile **footprintFile) = 0;
+            _Out_  IAppxFile **footprintFile) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetBlockMap( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapReader **blockMapReader) = 0;
+            _Out_  IAppxBlockMapReader **blockMapReader) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetManifest( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleManifestReader **manifestReader) = 0;
+            _Out_  IAppxBundleManifestReader **manifestReader) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPayloadPackages( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxFilesEnumerator **payloadPackages) = 0;
+            _Out_  IAppxFilesEnumerator **payloadPackages) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPayloadPackage( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR fileName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxFile **payloadPackage) = 0;
+            _Out_  IAppxFile **payloadPackage) = 0;
         
     };
     
@@ -8100,25 +8163,25 @@ EXTERN_C const IID IID_IAppxBundleReader;
             /* [annotation][in] */ 
             _In_  APPX_BUNDLE_FOOTPRINT_FILE_TYPE fileType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxFile **footprintFile);
+            _Out_  IAppxFile **footprintFile);
         
         DECLSPEC_XFGVIRT(IAppxBundleReader, GetBlockMap)
         HRESULT ( STDMETHODCALLTYPE *GetBlockMap )( 
             __RPC__in IAppxBundleReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBlockMapReader **blockMapReader);
+            _Out_  IAppxBlockMapReader **blockMapReader);
         
         DECLSPEC_XFGVIRT(IAppxBundleReader, GetManifest)
         HRESULT ( STDMETHODCALLTYPE *GetManifest )( 
             __RPC__in IAppxBundleReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleManifestReader **manifestReader);
+            _Out_  IAppxBundleManifestReader **manifestReader);
         
         DECLSPEC_XFGVIRT(IAppxBundleReader, GetPayloadPackages)
         HRESULT ( STDMETHODCALLTYPE *GetPayloadPackages )( 
             __RPC__in IAppxBundleReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxFilesEnumerator **payloadPackages);
+            _Out_  IAppxFilesEnumerator **payloadPackages);
         
         DECLSPEC_XFGVIRT(IAppxBundleReader, GetPayloadPackage)
         HRESULT ( STDMETHODCALLTYPE *GetPayloadPackage )( 
@@ -8126,7 +8189,7 @@ EXTERN_C const IID IID_IAppxBundleReader;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR fileName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxFile **payloadPackage);
+            _Out_  IAppxFile **payloadPackage);
         
         END_INTERFACE
     } IAppxBundleReaderVtbl;
@@ -8196,7 +8259,7 @@ EXTERN_C const IID IID_IAppxBundleReader2;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR fileName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxPackageReader **payloadPackageReader) = 0;
+            _Out_  IAppxPackageReader **payloadPackageReader) = 0;
         
     };
     
@@ -8229,7 +8292,7 @@ EXTERN_C const IID IID_IAppxBundleReader2;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR fileName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxPackageReader **payloadPackageReader);
+            _Out_  IAppxPackageReader **payloadPackageReader);
         
         END_INTERFACE
     } IAppxBundleReader2Vtbl;
@@ -8285,15 +8348,15 @@ EXTERN_C const IID IID_IAppxBundleManifestReader;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetPackageId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestPackageId **packageId) = 0;
+            _Out_  IAppxManifestPackageId **packageId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPackageInfoItems( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleManifestPackageInfoEnumerator **packageInfoItems) = 0;
+            _Out_  IAppxBundleManifestPackageInfoEnumerator **packageInfoItems) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **manifestStream) = 0;
+            _Out_  IStream **manifestStream) = 0;
         
     };
     
@@ -8324,19 +8387,19 @@ EXTERN_C const IID IID_IAppxBundleManifestReader;
         HRESULT ( STDMETHODCALLTYPE *GetPackageId )( 
             __RPC__in IAppxBundleManifestReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestPackageId **packageId);
+            _Out_  IAppxManifestPackageId **packageId);
         
         DECLSPEC_XFGVIRT(IAppxBundleManifestReader, GetPackageInfoItems)
         HRESULT ( STDMETHODCALLTYPE *GetPackageInfoItems )( 
             __RPC__in IAppxBundleManifestReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleManifestPackageInfoEnumerator **packageInfoItems);
+            _Out_  IAppxBundleManifestPackageInfoEnumerator **packageInfoItems);
         
         DECLSPEC_XFGVIRT(IAppxBundleManifestReader, GetStream)
         HRESULT ( STDMETHODCALLTYPE *GetStream )( 
             __RPC__in IAppxBundleManifestReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **manifestStream);
+            _Out_  IStream **manifestStream);
         
         END_INTERFACE
     } IAppxBundleManifestReaderVtbl;
@@ -8398,7 +8461,7 @@ EXTERN_C const IID IID_IAppxBundleManifestReader2;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetOptionalBundles( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleManifestOptionalBundleInfoEnumerator **optionalBundles) = 0;
+            _Out_  IAppxBundleManifestOptionalBundleInfoEnumerator **optionalBundles) = 0;
         
     };
     
@@ -8429,7 +8492,7 @@ EXTERN_C const IID IID_IAppxBundleManifestReader2;
         HRESULT ( STDMETHODCALLTYPE *GetOptionalBundles )( 
             __RPC__in IAppxBundleManifestReader2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleManifestOptionalBundleInfoEnumerator **optionalBundles);
+            _Out_  IAppxBundleManifestOptionalBundleInfoEnumerator **optionalBundles);
         
         END_INTERFACE
     } IAppxBundleManifestReader2Vtbl;
@@ -8485,15 +8548,15 @@ EXTERN_C const IID IID_IAppxBundleManifestPackageInfoEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleManifestPackageInfo **packageInfo) = 0;
+            _Out_  IAppxBundleManifestPackageInfo **packageInfo) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
     };
     
@@ -8524,19 +8587,19 @@ EXTERN_C const IID IID_IAppxBundleManifestPackageInfoEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxBundleManifestPackageInfoEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleManifestPackageInfo **packageInfo);
+            _Out_  IAppxBundleManifestPackageInfo **packageInfo);
         
         DECLSPEC_XFGVIRT(IAppxBundleManifestPackageInfoEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxBundleManifestPackageInfoEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxBundleManifestPackageInfoEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxBundleManifestPackageInfoEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         END_INTERFACE
     } IAppxBundleManifestPackageInfoEnumeratorVtbl;
@@ -8598,27 +8661,27 @@ EXTERN_C const IID IID_IAppxBundleManifestPackageInfo;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetPackageType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  APPX_BUNDLE_PAYLOAD_PACKAGE_TYPE *packageType) = 0;
+            _Out_  APPX_BUNDLE_PAYLOAD_PACKAGE_TYPE *packageType) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPackageId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestPackageId **packageId) = 0;
+            _Out_  IAppxManifestPackageId **packageId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFileName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *fileName) = 0;
+            _Out_  LPWSTR *fileName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetOffset( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *offset) = 0;
+            _Out_  UINT64 *offset) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *size) = 0;
+            _Out_  UINT64 *size) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetResources( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestQualifiedResourcesEnumerator **resources) = 0;
+            _Out_  IAppxManifestQualifiedResourcesEnumerator **resources) = 0;
         
     };
     
@@ -8649,37 +8712,37 @@ EXTERN_C const IID IID_IAppxBundleManifestPackageInfo;
         HRESULT ( STDMETHODCALLTYPE *GetPackageType )( 
             __RPC__in IAppxBundleManifestPackageInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  APPX_BUNDLE_PAYLOAD_PACKAGE_TYPE *packageType);
+            _Out_  APPX_BUNDLE_PAYLOAD_PACKAGE_TYPE *packageType);
         
         DECLSPEC_XFGVIRT(IAppxBundleManifestPackageInfo, GetPackageId)
         HRESULT ( STDMETHODCALLTYPE *GetPackageId )( 
             __RPC__in IAppxBundleManifestPackageInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestPackageId **packageId);
+            _Out_  IAppxManifestPackageId **packageId);
         
         DECLSPEC_XFGVIRT(IAppxBundleManifestPackageInfo, GetFileName)
         HRESULT ( STDMETHODCALLTYPE *GetFileName )( 
             __RPC__in IAppxBundleManifestPackageInfo * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *fileName);
+            _Out_  LPWSTR *fileName);
         
         DECLSPEC_XFGVIRT(IAppxBundleManifestPackageInfo, GetOffset)
         HRESULT ( STDMETHODCALLTYPE *GetOffset )( 
             __RPC__in IAppxBundleManifestPackageInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *offset);
+            _Out_  UINT64 *offset);
         
         DECLSPEC_XFGVIRT(IAppxBundleManifestPackageInfo, GetSize)
         HRESULT ( STDMETHODCALLTYPE *GetSize )( 
             __RPC__in IAppxBundleManifestPackageInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT64 *size);
+            _Out_  UINT64 *size);
         
         DECLSPEC_XFGVIRT(IAppxBundleManifestPackageInfo, GetResources)
         HRESULT ( STDMETHODCALLTYPE *GetResources )( 
             __RPC__in IAppxBundleManifestPackageInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestQualifiedResourcesEnumerator **resources);
+            _Out_  IAppxManifestQualifiedResourcesEnumerator **resources);
         
         END_INTERFACE
     } IAppxBundleManifestPackageInfoVtbl;
@@ -8750,15 +8813,15 @@ EXTERN_C const IID IID_IAppxBundleManifestPackageInfo2;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetIsPackageReference( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isPackageReference) = 0;
+            _Out_  BOOL *isPackageReference) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetIsNonQualifiedResourcePackage( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isNonQualifiedResourcePackage) = 0;
+            _Out_  BOOL *isNonQualifiedResourcePackage) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetIsDefaultApplicablePackage( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isDefaultApplicablePackage) = 0;
+            _Out_  BOOL *isDefaultApplicablePackage) = 0;
         
     };
     
@@ -8789,19 +8852,19 @@ EXTERN_C const IID IID_IAppxBundleManifestPackageInfo2;
         HRESULT ( STDMETHODCALLTYPE *GetIsPackageReference )( 
             __RPC__in IAppxBundleManifestPackageInfo2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isPackageReference);
+            _Out_  BOOL *isPackageReference);
         
         DECLSPEC_XFGVIRT(IAppxBundleManifestPackageInfo2, GetIsNonQualifiedResourcePackage)
         HRESULT ( STDMETHODCALLTYPE *GetIsNonQualifiedResourcePackage )( 
             __RPC__in IAppxBundleManifestPackageInfo2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isNonQualifiedResourcePackage);
+            _Out_  BOOL *isNonQualifiedResourcePackage);
         
         DECLSPEC_XFGVIRT(IAppxBundleManifestPackageInfo2, GetIsDefaultApplicablePackage)
         HRESULT ( STDMETHODCALLTYPE *GetIsDefaultApplicablePackage )( 
             __RPC__in IAppxBundleManifestPackageInfo2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isDefaultApplicablePackage);
+            _Out_  BOOL *isDefaultApplicablePackage);
         
         END_INTERFACE
     } IAppxBundleManifestPackageInfo2Vtbl;
@@ -8863,7 +8926,7 @@ EXTERN_C const IID IID_IAppxBundleManifestPackageInfo3;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetTargetDeviceFamilies( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestTargetDeviceFamiliesEnumerator **targetDeviceFamilies) = 0;
+            _Out_  IAppxManifestTargetDeviceFamiliesEnumerator **targetDeviceFamilies) = 0;
         
     };
     
@@ -8894,7 +8957,7 @@ EXTERN_C const IID IID_IAppxBundleManifestPackageInfo3;
         HRESULT ( STDMETHODCALLTYPE *GetTargetDeviceFamilies )( 
             __RPC__in IAppxBundleManifestPackageInfo3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestTargetDeviceFamiliesEnumerator **targetDeviceFamilies);
+            _Out_  IAppxManifestTargetDeviceFamiliesEnumerator **targetDeviceFamilies);
         
         END_INTERFACE
     } IAppxBundleManifestPackageInfo3Vtbl;
@@ -8950,7 +9013,7 @@ EXTERN_C const IID IID_IAppxBundleManifestPackageInfo4;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetIsStub( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isStub) = 0;
+            _Out_  BOOL *isStub) = 0;
         
     };
     
@@ -8981,7 +9044,7 @@ EXTERN_C const IID IID_IAppxBundleManifestPackageInfo4;
         HRESULT ( STDMETHODCALLTYPE *GetIsStub )( 
             __RPC__in IAppxBundleManifestPackageInfo4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isStub);
+            _Out_  BOOL *isStub);
         
         END_INTERFACE
     } IAppxBundleManifestPackageInfo4Vtbl;
@@ -9037,15 +9100,15 @@ EXTERN_C const IID IID_IAppxBundleManifestOptionalBundleInfoEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleManifestOptionalBundleInfo **optionalBundle) = 0;
+            _Out_  IAppxBundleManifestOptionalBundleInfo **optionalBundle) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
     };
     
@@ -9076,19 +9139,19 @@ EXTERN_C const IID IID_IAppxBundleManifestOptionalBundleInfoEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxBundleManifestOptionalBundleInfoEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleManifestOptionalBundleInfo **optionalBundle);
+            _Out_  IAppxBundleManifestOptionalBundleInfo **optionalBundle);
         
         DECLSPEC_XFGVIRT(IAppxBundleManifestOptionalBundleInfoEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxBundleManifestOptionalBundleInfoEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxBundleManifestOptionalBundleInfoEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxBundleManifestOptionalBundleInfoEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         END_INTERFACE
     } IAppxBundleManifestOptionalBundleInfoEnumeratorVtbl;
@@ -9150,15 +9213,15 @@ EXTERN_C const IID IID_IAppxBundleManifestOptionalBundleInfo;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetPackageId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestPackageId **packageId) = 0;
+            _Out_  IAppxManifestPackageId **packageId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFileName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *fileName) = 0;
+            _Out_  LPWSTR *fileName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPackageInfoItems( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleManifestPackageInfoEnumerator **packageInfoItems) = 0;
+            _Out_  IAppxBundleManifestPackageInfoEnumerator **packageInfoItems) = 0;
         
     };
     
@@ -9189,19 +9252,19 @@ EXTERN_C const IID IID_IAppxBundleManifestOptionalBundleInfo;
         HRESULT ( STDMETHODCALLTYPE *GetPackageId )( 
             __RPC__in IAppxBundleManifestOptionalBundleInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxManifestPackageId **packageId);
+            _Out_  IAppxManifestPackageId **packageId);
         
         DECLSPEC_XFGVIRT(IAppxBundleManifestOptionalBundleInfo, GetFileName)
         HRESULT ( STDMETHODCALLTYPE *GetFileName )( 
             __RPC__in IAppxBundleManifestOptionalBundleInfo * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *fileName);
+            _Out_  LPWSTR *fileName);
         
         DECLSPEC_XFGVIRT(IAppxBundleManifestOptionalBundleInfo, GetPackageInfoItems)
         HRESULT ( STDMETHODCALLTYPE *GetPackageInfoItems )( 
             __RPC__in IAppxBundleManifestOptionalBundleInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleManifestPackageInfoEnumerator **packageInfoItems);
+            _Out_  IAppxBundleManifestPackageInfoEnumerator **packageInfoItems);
         
         END_INTERFACE
     } IAppxBundleManifestOptionalBundleInfoVtbl;
@@ -9263,15 +9326,15 @@ EXTERN_C const IID IID_IAppxContentGroupFilesEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *file) = 0;
+            _Out_  LPWSTR *file) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
     };
     
@@ -9302,19 +9365,19 @@ EXTERN_C const IID IID_IAppxContentGroupFilesEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxContentGroupFilesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *file);
+            _Out_  LPWSTR *file);
         
         DECLSPEC_XFGVIRT(IAppxContentGroupFilesEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxContentGroupFilesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxContentGroupFilesEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxContentGroupFilesEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         END_INTERFACE
     } IAppxContentGroupFilesEnumeratorVtbl;
@@ -9376,11 +9439,11 @@ EXTERN_C const IID IID_IAppxContentGroup;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *groupName) = 0;
+            _Out_  LPWSTR *groupName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFiles( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxContentGroupFilesEnumerator **enumerator) = 0;
+            _Out_  IAppxContentGroupFilesEnumerator **enumerator) = 0;
         
     };
     
@@ -9411,13 +9474,13 @@ EXTERN_C const IID IID_IAppxContentGroup;
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IAppxContentGroup * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *groupName);
+            _Out_  LPWSTR *groupName);
         
         DECLSPEC_XFGVIRT(IAppxContentGroup, GetFiles)
         HRESULT ( STDMETHODCALLTYPE *GetFiles )( 
             __RPC__in IAppxContentGroup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxContentGroupFilesEnumerator **enumerator);
+            _Out_  IAppxContentGroupFilesEnumerator **enumerator);
         
         END_INTERFACE
     } IAppxContentGroupVtbl;
@@ -9476,15 +9539,15 @@ EXTERN_C const IID IID_IAppxContentGroupsEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxContentGroup **stream) = 0;
+            _Out_  IAppxContentGroup **stream) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHasCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent) = 0;
+            _Out_  BOOL *hasCurrent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
     };
     
@@ -9515,19 +9578,19 @@ EXTERN_C const IID IID_IAppxContentGroupsEnumerator;
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IAppxContentGroupsEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxContentGroup **stream);
+            _Out_  IAppxContentGroup **stream);
         
         DECLSPEC_XFGVIRT(IAppxContentGroupsEnumerator, GetHasCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetHasCurrent )( 
             __RPC__in IAppxContentGroupsEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasCurrent);
+            _Out_  BOOL *hasCurrent);
         
         DECLSPEC_XFGVIRT(IAppxContentGroupsEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IAppxContentGroupsEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         END_INTERFACE
     } IAppxContentGroupsEnumeratorVtbl;
@@ -9589,11 +9652,11 @@ EXTERN_C const IID IID_IAppxContentGroupMapReader;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetRequiredGroup( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxContentGroup **requiredGroup) = 0;
+            _Out_  IAppxContentGroup **requiredGroup) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAutomaticGroups( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxContentGroupsEnumerator **automaticGroupsEnumerator) = 0;
+            _Out_  IAppxContentGroupsEnumerator **automaticGroupsEnumerator) = 0;
         
     };
     
@@ -9624,13 +9687,13 @@ EXTERN_C const IID IID_IAppxContentGroupMapReader;
         HRESULT ( STDMETHODCALLTYPE *GetRequiredGroup )( 
             __RPC__in IAppxContentGroupMapReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxContentGroup **requiredGroup);
+            _Out_  IAppxContentGroup **requiredGroup);
         
         DECLSPEC_XFGVIRT(IAppxContentGroupMapReader, GetAutomaticGroups)
         HRESULT ( STDMETHODCALLTYPE *GetAutomaticGroups )( 
             __RPC__in IAppxContentGroupMapReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxContentGroupsEnumerator **automaticGroupsEnumerator);
+            _Out_  IAppxContentGroupsEnumerator **automaticGroupsEnumerator);
         
         END_INTERFACE
     } IAppxContentGroupMapReaderVtbl;
@@ -9689,11 +9752,11 @@ EXTERN_C const IID IID_IAppxSourceContentGroupMapReader;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetRequiredGroup( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxContentGroup **requiredGroup) = 0;
+            _Out_  IAppxContentGroup **requiredGroup) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAutomaticGroups( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxContentGroupsEnumerator **automaticGroupsEnumerator) = 0;
+            _Out_  IAppxContentGroupsEnumerator **automaticGroupsEnumerator) = 0;
         
     };
     
@@ -9724,13 +9787,13 @@ EXTERN_C const IID IID_IAppxSourceContentGroupMapReader;
         HRESULT ( STDMETHODCALLTYPE *GetRequiredGroup )( 
             __RPC__in IAppxSourceContentGroupMapReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxContentGroup **requiredGroup);
+            _Out_  IAppxContentGroup **requiredGroup);
         
         DECLSPEC_XFGVIRT(IAppxSourceContentGroupMapReader, GetAutomaticGroups)
         HRESULT ( STDMETHODCALLTYPE *GetAutomaticGroups )( 
             __RPC__in IAppxSourceContentGroupMapReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxContentGroupsEnumerator **automaticGroupsEnumerator);
+            _Out_  IAppxContentGroupsEnumerator **automaticGroupsEnumerator);
         
         END_INTERFACE
     } IAppxSourceContentGroupMapReaderVtbl;
@@ -10101,7 +10164,7 @@ EXTERN_C const IID IID_IAppxAppInstallerReader;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetXmlDom( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **dom) = 0;
+            _Out_  IXMLDOMDocument **dom) = 0;
         
     };
     
@@ -10132,7 +10195,7 @@ EXTERN_C const IID IID_IAppxAppInstallerReader;
         HRESULT ( STDMETHODCALLTYPE *GetXmlDom )( 
             __RPC__in IAppxAppInstallerReader * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXMLDOMDocument **dom);
+            _Out_  IXMLDOMDocument **dom);
         
         END_INTERFACE
     } IAppxAppInstallerReaderVtbl;
@@ -10188,7 +10251,7 @@ EXTERN_C const IID IID_IAppxDigestProvider;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetDigest( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *digest) = 0;
+            _Out_  LPWSTR *digest) = 0;
         
     };
     
@@ -10219,7 +10282,7 @@ EXTERN_C const IID IID_IAppxDigestProvider;
         HRESULT ( STDMETHODCALLTYPE *GetDigest )( 
             __RPC__in IAppxDigestProvider * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *digest);
+            _Out_  LPWSTR *digest);
         
         END_INTERFACE
     } IAppxDigestProviderVtbl;
@@ -10356,7 +10419,7 @@ EXTERN_C const IID IID_IAppxEncryptionFactory;
             /* [annotation][in] */ 
             _In_  const APPX_ENCRYPTED_EXEMPTIONS *exemptedFiles,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxEncryptedPackageWriter **packageWriter) = 0;
+            _Out_  IAppxEncryptedPackageWriter **packageWriter) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateEncryptedPackageReader( 
             /* [annotation][in] */ 
@@ -10364,7 +10427,7 @@ EXTERN_C const IID IID_IAppxEncryptionFactory;
             /* [annotation][in] */ 
             _In_  const APPX_KEY_INFO *keyInfo,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxPackageReader **packageReader) = 0;
+            _Out_  IAppxPackageReader **packageReader) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE EncryptBundle( 
             /* [annotation][in] */ 
@@ -10398,7 +10461,7 @@ EXTERN_C const IID IID_IAppxEncryptionFactory;
             /* [annotation][in] */ 
             _In_  const APPX_ENCRYPTED_EXEMPTIONS *exemptedFiles,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxEncryptedBundleWriter **bundleWriter) = 0;
+            _Out_  IAppxEncryptedBundleWriter **bundleWriter) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateEncryptedBundleReader( 
             /* [annotation][in] */ 
@@ -10406,7 +10469,7 @@ EXTERN_C const IID IID_IAppxEncryptionFactory;
             /* [annotation][in] */ 
             _In_  const APPX_KEY_INFO *keyInfo,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleReader **bundleReader) = 0;
+            _Out_  IAppxBundleReader **bundleReader) = 0;
         
     };
     
@@ -10471,7 +10534,7 @@ EXTERN_C const IID IID_IAppxEncryptionFactory;
             /* [annotation][in] */ 
             _In_  const APPX_ENCRYPTED_EXEMPTIONS *exemptedFiles,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxEncryptedPackageWriter **packageWriter);
+            _Out_  IAppxEncryptedPackageWriter **packageWriter);
         
         DECLSPEC_XFGVIRT(IAppxEncryptionFactory, CreateEncryptedPackageReader)
         HRESULT ( STDMETHODCALLTYPE *CreateEncryptedPackageReader )( 
@@ -10481,7 +10544,7 @@ EXTERN_C const IID IID_IAppxEncryptionFactory;
             /* [annotation][in] */ 
             _In_  const APPX_KEY_INFO *keyInfo,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxPackageReader **packageReader);
+            _Out_  IAppxPackageReader **packageReader);
         
         DECLSPEC_XFGVIRT(IAppxEncryptionFactory, EncryptBundle)
         HRESULT ( STDMETHODCALLTYPE *EncryptBundle )( 
@@ -10521,7 +10584,7 @@ EXTERN_C const IID IID_IAppxEncryptionFactory;
             /* [annotation][in] */ 
             _In_  const APPX_ENCRYPTED_EXEMPTIONS *exemptedFiles,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxEncryptedBundleWriter **bundleWriter);
+            _Out_  IAppxEncryptedBundleWriter **bundleWriter);
         
         DECLSPEC_XFGVIRT(IAppxEncryptionFactory, CreateEncryptedBundleReader)
         HRESULT ( STDMETHODCALLTYPE *CreateEncryptedBundleReader )( 
@@ -10531,7 +10594,7 @@ EXTERN_C const IID IID_IAppxEncryptionFactory;
             /* [annotation][in] */ 
             _In_  const APPX_KEY_INFO *keyInfo,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleReader **bundleReader);
+            _Out_  IAppxBundleReader **bundleReader);
         
         END_INTERFACE
     } IAppxEncryptionFactoryVtbl;
@@ -10620,7 +10683,7 @@ EXTERN_C const IID IID_IAppxEncryptionFactory2;
             /* [annotation][in] */ 
             _In_  const APPX_ENCRYPTED_EXEMPTIONS *exemptedFiles,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxEncryptedPackageWriter **packageWriter) = 0;
+            _Out_  IAppxEncryptedPackageWriter **packageWriter) = 0;
         
     };
     
@@ -10663,7 +10726,7 @@ EXTERN_C const IID IID_IAppxEncryptionFactory2;
             /* [annotation][in] */ 
             _In_  const APPX_ENCRYPTED_EXEMPTIONS *exemptedFiles,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxEncryptedPackageWriter **packageWriter);
+            _Out_  IAppxEncryptedPackageWriter **packageWriter);
         
         END_INTERFACE
     } IAppxEncryptionFactory2Vtbl;
@@ -10743,7 +10806,7 @@ EXTERN_C const IID IID_IAppxEncryptionFactory3;
             /* [annotation][in] */ 
             _In_  const APPX_ENCRYPTED_EXEMPTIONS *exemptedFiles,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxEncryptedPackageWriter **packageWriter) = 0;
+            _Out_  IAppxEncryptedPackageWriter **packageWriter) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE EncryptBundle( 
             /* [annotation][in] */ 
@@ -10769,7 +10832,7 @@ EXTERN_C const IID IID_IAppxEncryptionFactory3;
             /* [annotation][in] */ 
             _In_  const APPX_ENCRYPTED_EXEMPTIONS *exemptedFiles,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxEncryptedBundleWriter **bundleWriter) = 0;
+            _Out_  IAppxEncryptedBundleWriter **bundleWriter) = 0;
         
     };
     
@@ -10826,7 +10889,7 @@ EXTERN_C const IID IID_IAppxEncryptionFactory3;
             /* [annotation][in] */ 
             _In_  const APPX_ENCRYPTED_EXEMPTIONS *exemptedFiles,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxEncryptedPackageWriter **packageWriter);
+            _Out_  IAppxEncryptedPackageWriter **packageWriter);
         
         DECLSPEC_XFGVIRT(IAppxEncryptionFactory3, EncryptBundle)
         HRESULT ( STDMETHODCALLTYPE *EncryptBundle )( 
@@ -10856,7 +10919,7 @@ EXTERN_C const IID IID_IAppxEncryptionFactory3;
             /* [annotation][in] */ 
             _In_  const APPX_ENCRYPTED_EXEMPTIONS *exemptedFiles,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxEncryptedBundleWriter **bundleWriter);
+            _Out_  IAppxEncryptedBundleWriter **bundleWriter);
         
         END_INTERFACE
     } IAppxEncryptionFactory3Vtbl;
@@ -11032,7 +11095,7 @@ EXTERN_C const IID IID_IAppxEncryptionFactory5;
             /* [optional][in] */ __RPC__in const APPX_KEY_INFO *keyInfo,
             /* [optional][in] */ __RPC__in LPCWSTR expectedDigest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxPackageReader **packageReader) = 0;
+            _Out_  IAppxPackageReader **packageReader) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateEncryptedBundleReader2( 
             /* [annotation][in] */ 
@@ -11040,7 +11103,7 @@ EXTERN_C const IID IID_IAppxEncryptionFactory5;
             /* [optional][in] */ __RPC__in const APPX_KEY_INFO *keyInfo,
             /* [optional][in] */ __RPC__in LPCWSTR expectedDigest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleReader **bundleReader) = 0;
+            _Out_  IAppxBundleReader **bundleReader) = 0;
         
     };
     
@@ -11075,7 +11138,7 @@ EXTERN_C const IID IID_IAppxEncryptionFactory5;
             /* [optional][in] */ __RPC__in const APPX_KEY_INFO *keyInfo,
             /* [optional][in] */ __RPC__in LPCWSTR expectedDigest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxPackageReader **packageReader);
+            _Out_  IAppxPackageReader **packageReader);
         
         DECLSPEC_XFGVIRT(IAppxEncryptionFactory5, CreateEncryptedBundleReader2)
         HRESULT ( STDMETHODCALLTYPE *CreateEncryptedBundleReader2 )( 
@@ -11085,7 +11148,7 @@ EXTERN_C const IID IID_IAppxEncryptionFactory5;
             /* [optional][in] */ __RPC__in const APPX_KEY_INFO *keyInfo,
             /* [optional][in] */ __RPC__in LPCWSTR expectedDigest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IAppxBundleReader **bundleReader);
+            _Out_  IAppxBundleReader **bundleReader);
         
         END_INTERFACE
     } IAppxEncryptionFactory5Vtbl;

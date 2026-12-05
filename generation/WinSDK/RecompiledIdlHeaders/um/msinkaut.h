@@ -1,3 +1,27 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IInkCursor;
+struct _Win32_SupportedOS_WindowsXP_ IInkCursorButton;
+struct _Win32_SupportedOS_WindowsXP_ IInkCursorButtons;
+struct _Win32_SupportedOS_WindowsXP_ IInkCursors;
+struct _Win32_SupportedOS_WindowsXP_ IInkCustomStrokes;
+struct _Win32_SupportedOS_WindowsXP_ IInkExtendedProperties;
+struct _Win32_SupportedOS_WindowsXP_ IInkExtendedProperty;
+struct _Win32_SupportedOS_WindowsXP_ IInkGesture;
+struct _Win32_SupportedOS_WindowsXP_ IInkLineInfo;
+struct _Win32_SupportedOS_WindowsXP_ IInkRecognitionAlternate;
+struct _Win32_SupportedOS_WindowsXP_ IInkRecognitionAlternates;
+struct _Win32_SupportedOS_WindowsXP_ IInkRecognitionResult;
+struct _Win32_SupportedOS_WindowsXP_ IInkRecognizer;
+struct _Win32_SupportedOS_WindowsXP_ IInkRecognizer2;
+struct _Win32_SupportedOS_WindowsXP_ IInkRecognizerContext2;
+struct _Win32_SupportedOS_WindowsXP_ IInkStrokeDisp;
+struct _Win32_SupportedOS_WindowsXP_ IInkTablet;
+struct _Win32_SupportedOS_WindowsXP_ IInkTablet2;
+struct _Win32_SupportedOS_Windows7_ IInkTablet3;
+struct _Win32_SupportedOS_WindowsXP_ IInkWordList2;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

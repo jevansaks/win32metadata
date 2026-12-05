@@ -1,0 +1,52 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/gpmgmt.idl b/generation/WinSDK/RecompiledIdlHeaders/um/gpmgmt.idl
+index d9ca07c9..302d86a4 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/gpmgmt.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/gpmgmt.idl
+@@ -1,3 +1,46 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPM;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPM2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMAsyncCancel;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMAsyncProgress;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMBackup;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMBackupCollection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMBackupDir;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMBackupDirEx;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMClientSideExtension;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMConstants;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMConstants2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMCSECollection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMDomain;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMDomain2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMGPO;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMGPO2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMGPOCollection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMGPOLink;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMGPOLinksCollection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMMapEntry;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMMapEntryCollection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMMigrationTable;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMPermission;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMResult;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMRSOP;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMSearchCriteria;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMSecurityInfo;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMSitesContainer;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMSOM;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMSOMCollection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMStarterGPO;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMStarterGPOBackup;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMStarterGPOBackupCollection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMStarterGPOCollection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMStatusMessage;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMStatusMsgCollection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMTrustee;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMWMIFilter;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGPMWMIFilterCollection;")
++cpp_quote("#endif")
++
+ // gpmgmt.idl : IDL source for gpmgmt.dll
+ //
+ 

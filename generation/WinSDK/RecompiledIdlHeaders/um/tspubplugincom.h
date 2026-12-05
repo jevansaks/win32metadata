@@ -66,6 +66,10 @@ extern "C"{
 /* interface __MIDL_itf_tspubplugincom_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Server2008_ ItsPubPlugin;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -125,11 +129,11 @@ EXTERN_C const IID IID_ItsPubPlugin;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_pluginName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [propget] */ HRESULT STDMETHODCALLTYPE get_pluginVersion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ResolveResource( 
             /* [annotation][out] */ 
@@ -197,13 +201,13 @@ EXTERN_C const IID IID_ItsPubPlugin;
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_pluginName )( 
             __RPC__in ItsPubPlugin * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ItsPubPlugin, get_pluginVersion)
         /* [propget] */ HRESULT ( STDMETHODCALLTYPE *get_pluginVersion )( 
             __RPC__in ItsPubPlugin * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ItsPubPlugin, ResolveResource)
         HRESULT ( STDMETHODCALLTYPE *ResolveResource )( 

@@ -1,0 +1,21 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MsCtfMonitorApi.h b/generation/WinSDK/RecompiledIdlHeaders/um/MsCtfMonitorApi.h
+index 54e963eb..db9fd55f 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/MsCtfMonitorApi.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/MsCtfMonitorApi.h
+@@ -59,6 +59,7 @@ EXTERN_C BOOL WINAPI DoMsCtfMonitor(DWORD dwFlags, HANDLE hEventForServiceStop);
+ // InitLocalMsCtfMonitor
+ //
+ ////////////////////////////////////////////////////////////////////////////
++_Win32_SupportedOS_WindowsVista_
+ EXTERN_C HRESULT WINAPI InitLocalMsCtfMonitor(DWORD dwFlags);
+ 
+ ////////////////////////////////////////////////////////////////////////////
+@@ -66,6 +67,7 @@ EXTERN_C HRESULT WINAPI InitLocalMsCtfMonitor(DWORD dwFlags);
+ // UninitLocalMsCtfMonitor
+ //
+ ////////////////////////////////////////////////////////////////////////////
++_Win32_SupportedOS_WindowsVista_
+ EXTERN_C HRESULT WINAPI UninitLocalMsCtfMonitor();
+ 
+ #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */

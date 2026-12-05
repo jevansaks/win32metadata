@@ -1,0 +1,23 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/tsvirtualchannels.idl b/generation/WinSDK/RecompiledIdlHeaders/um/tsvirtualchannels.idl
+index 87a422f3..9cb2bb4d 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/tsvirtualchannels.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/tsvirtualchannels.idl
+@@ -1,3 +1,17 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IWTSBitmapRenderer;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IWTSBitmapRendererCallback;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IWTSBitmapRenderService;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWTSListener;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWTSListenerCallback;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWTSPlugin;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IWTSPluginServiceProvider;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWTSVirtualChannel;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWTSVirtualChannelCallback;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWTSVirtualChannelManager;")
++cpp_quote("#endif")
++
+ cpp_quote("#include <winapifamily.h>")
+ 
+ #pragma region Desktop Family

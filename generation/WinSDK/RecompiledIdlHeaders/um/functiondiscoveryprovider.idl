@@ -1,3 +1,15 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFunctionDiscoveryProvider;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFunctionDiscoveryProviderFactory;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFunctionDiscoveryProviderQuery;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFunctionDiscoveryServiceProvider;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IProviderProperties;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IProviderPropertyConstraintCollection;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IProviderPublishing;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IProviderQueryConstraintCollection;")
+cpp_quote("#endif")
+
 //
 //  Copyright (c) Microsoft Corporation. All rights reserved.
 //

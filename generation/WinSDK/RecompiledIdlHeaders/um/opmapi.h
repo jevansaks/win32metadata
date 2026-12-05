@@ -66,6 +66,13 @@ extern "C"{
 /* interface __MIDL_itf_opmapi_0000_0000 */
 /* [local] */ 
 
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] __MIDL___MIDL_itf_opmapi_0000_0000_0002;
+#endif
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IOPMVideoOutput;
+#endif
 #include <winapifamily.h>
 #ifndef OPM_API_DEFINED
 #define OPM_API_DEFINED
@@ -488,7 +495,7 @@ EXTERN_C const IID IID_IOPMVideoOutput;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IOPMVideoOutput * This,
+            __RPC__in IOPMVideoOutput * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -496,15 +503,15 @@ EXTERN_C const IID IID_IOPMVideoOutput;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IOPMVideoOutput * This);
+            __RPC__in IOPMVideoOutput * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IOPMVideoOutput * This);
+            __RPC__in IOPMVideoOutput * This);
         
         DECLSPEC_XFGVIRT(IOPMVideoOutput, StartInitialization)
         HRESULT ( STDMETHODCALLTYPE *StartInitialization )( 
-            IOPMVideoOutput * This,
+            __RPC__in IOPMVideoOutput * This,
             /* [annotation][out] */ 
             _Out_  OPM_RANDOM_NUMBER *prnRandomNumber,
             /* [annotation][out] */ 
@@ -514,13 +521,13 @@ EXTERN_C const IID IID_IOPMVideoOutput;
         
         DECLSPEC_XFGVIRT(IOPMVideoOutput, FinishInitialization)
         HRESULT ( STDMETHODCALLTYPE *FinishInitialization )( 
-            IOPMVideoOutput * This,
+            __RPC__in IOPMVideoOutput * This,
             /* [annotation][in] */ 
             _In_  const OPM_ENCRYPTED_INITIALIZATION_PARAMETERS *pParameters);
         
         DECLSPEC_XFGVIRT(IOPMVideoOutput, GetInformation)
         HRESULT ( STDMETHODCALLTYPE *GetInformation )( 
-            IOPMVideoOutput * This,
+            __RPC__in IOPMVideoOutput * This,
             /* [annotation][in] */ 
             _In_  const OPM_GET_INFO_PARAMETERS *pParameters,
             /* [annotation][out] */ 
@@ -528,7 +535,7 @@ EXTERN_C const IID IID_IOPMVideoOutput;
         
         DECLSPEC_XFGVIRT(IOPMVideoOutput, COPPCompatibleGetInformation)
         HRESULT ( STDMETHODCALLTYPE *COPPCompatibleGetInformation )( 
-            IOPMVideoOutput * This,
+            __RPC__in IOPMVideoOutput * This,
             /* [annotation][in] */ 
             _In_  const OPM_COPP_COMPATIBLE_GET_INFO_PARAMETERS *pParameters,
             /* [annotation][out] */ 
@@ -536,7 +543,7 @@ EXTERN_C const IID IID_IOPMVideoOutput;
         
         DECLSPEC_XFGVIRT(IOPMVideoOutput, Configure)
         HRESULT ( STDMETHODCALLTYPE *Configure )( 
-            IOPMVideoOutput * This,
+            __RPC__in IOPMVideoOutput * This,
             /* [annotation][in] */ 
             _In_  const OPM_CONFIGURE_PARAMETERS *pParameters,
             /* [annotation][in] */ 
@@ -618,12 +625,14 @@ typedef enum {
 #define GetBusType( ulBusTypeAndImplementation )                        ((ulBusTypeAndImplementation) & OPM_BUS_TYPE_MASK)
 #define GetBusImplementation( ulBusTypeAndImplementation )              (((ulBusTypeAndImplementation) & OPM_BUS_IMPLEMENTATION_MODIFIER_MASK) >> 16) 
 #define IsNonStandardBusImplementation( ulBusTypeAndImplementation )    ((ulBusTypeAndImplementation) & OPM_BUS_IMPLEMENTATION_MODIFIER_NON_STANDARD) 
+_Win32_SupportedOS_WindowsVista_
 STDAPI OPMGetVideoOutputsFromHMONITOR(                                                      
     _In_ HMONITOR hMonitor,                                                                 
     _In_ OPM_VIDEO_OUTPUT_SEMANTICS vos,                                                    
     _Out_ ULONG* pulNumVideoOutputs,                                                        
     _Outptr_result_buffer_(*pulNumVideoOutputs) IOPMVideoOutput*** pppOPMVideoOutputArray       
     );                                                                                      
+_Win32_SupportedOS_WindowsVista_
 STDAPI OPMGetVideoOutputForTarget(                                                          
     _In_ LUID* pAdapterLuid,                                                                
     _In_ ULONG VidPnTarget,                                                                 
@@ -631,6 +640,7 @@ STDAPI OPMGetVideoOutputForTarget(
     _COM_Outptr_ IOPMVideoOutput** ppOPMVideoOutput                                         
     );                                                                                      
 #ifndef DO_NOT_USE_DIRECTX_OR_DXVA2
+_Win32_SupportedOS_WindowsVista_
 STDAPI OPMGetVideoOutputsFromIDirect3DDevice9Object(                                        
     _In_ IDirect3DDevice9* pDirect3DDevice9,                                                
     _In_ OPM_VIDEO_OUTPUT_SEMANTICS vos,                                                    

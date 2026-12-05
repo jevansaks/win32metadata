@@ -1,0 +1,29 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/vmrender.idl b/generation/WinSDK/RecompiledIdlHeaders/um/vmrender.idl
+index 6c082c77..7c5ea74d 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/vmrender.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/vmrender.idl
+@@ -1,3 +1,23 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVMRAspectRatioControl;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVMRDeinterlaceControl;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVMRFilterConfig;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVMRImageCompositor;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVMRImagePresenter;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVMRImagePresenterConfig;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVMRImagePresenterExclModeConfig;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVMRMixerBitmap;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVMRMixerControl;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVMRMonitorConfig;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVMRSurface;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVMRSurfaceAllocator;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVMRSurfaceAllocatorNotify;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVMRVideoStreamControl;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVMRWindowlessControl;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVPManager;")
++cpp_quote("#endif")
++
+ ///////////////////////////////////////////////////////////////////////////////
+ //
+ // Public Interfaces for the Video Mixing Renderer DShow filter

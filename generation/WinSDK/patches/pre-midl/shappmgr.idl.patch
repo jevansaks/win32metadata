@@ -1,0 +1,18 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/shappmgr.idl b/generation/WinSDK/RecompiledIdlHeaders/um/shappmgr.idl
+index 1a7da685..c1aba92c 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/shappmgr.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/shappmgr.idl
+@@ -1,3 +1,12 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAppPublisher;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IEnumPublishedApps;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IPublishedApp;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IPublishedApp2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IShellApp;")
++cpp_quote("#endif")
++
+ //+-------------------------------------------------------------------------
+ //
+ //  Microsoft Windows

@@ -1,3 +1,8 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEAPProviderConfig;")
+cpp_quote("#endif")
+
 //+---------------------------------------------------------------------------
 //
 //  (C) Copyright 1998 Microsoft Corporation. All Rights Reserved.
@@ -274,8 +279,8 @@ interface IEAPProviderConfig2 : IEAPProviderConfig
               HWND hWnd,
               const BYTE* pConfigDataIn,
               DWORD dwSizeOfConfigDataIn,
-              BYTE** ppConfigDataOut,
-              DWORD* pdwSizeOfConfigDataOut
+              [out] BYTE** ppConfigDataOut,
+              [out] DWORD* pdwSizeOfConfigDataOut
               );
 
    // Called during upgrade to retrieve the EAP type's global config, so that
@@ -287,8 +292,8 @@ interface IEAPProviderConfig2 : IEAPProviderConfig
    // will not first call Initialize or later call Uninitialize.
    HRESULT GetGlobalConfig(
               DWORD dwEapTypeId,
-              BYTE** ppConfigDataOut,
-              DWORD* pdwSizeOfConfigDataOut
+              [out] BYTE** ppConfigDataOut,
+              [out] DWORD* pdwSizeOfConfigDataOut
               );
 };
 
@@ -306,8 +311,8 @@ interface IEAPProviderConfig3 : IEAPProviderConfig2
               HWND hWnd,
               const BYTE* pConfigDataIn,
               DWORD dwSizeOfConfigDataIn,
-              BYTE** ppConfigDataOut,
-              DWORD* pdwSizeOfConfigDataOut,
+              [out] BYTE** ppConfigDataOut,
+              [out] DWORD* pdwSizeOfConfigDataOut,
               ULONG_PTR uReserved
               );
 };

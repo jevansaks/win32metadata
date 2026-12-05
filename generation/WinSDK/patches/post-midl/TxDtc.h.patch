@@ -1,77 +1,55 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/TxDtc.h b/generation/WinSDK/RecompiledIdlHeaders/um/TxDtc.h
-index 85a912d3..df98ed4f 100644
+index 85a912d3..07515192 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/TxDtc.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/TxDtc.h
-@@ -715,7 +715,7 @@ EXTERN_C const IID IID_IResourceManager;
-         
-         virtual HRESULT STDMETHODCALLTYPE GetDistributedTransactionManager( 
+@@ -21,2 +21,3 @@
+ #include "rpc.h"
++#include <win32metadata_annotations.h>
+ #include "rpcndr.h"
+@@ -697,3 +698,3 @@ EXTERN_C const IID IID_IResourceManager;
+     MIDL_INTERFACE("13741d21-87eb-11ce-8081-0080c758527e")
+-    IResourceManager : public IUnknown
++    _Win32_SupportedOS_Windows2000_ IResourceManager : public IUnknown
+     {
+@@ -717,3 +718,3 @@ EXTERN_C const IID IID_IResourceManager;
              /* [in] */ __RPC__in REFIID iid,
 -            /* [iid_is][out] */ __RPC__deref_out_opt void **ppvObject) = 0;
 +            /* [iid_is][out] */ _COM_Outptr_result_maybenull_ void **ppvObject) = 0;
          
-     };
-     
-@@ -766,7 +766,7 @@ EXTERN_C const IID IID_IResourceManager;
-         HRESULT ( STDMETHODCALLTYPE *GetDistributedTransactionManager )( 
-             __RPC__in IResourceManager * This,
+@@ -768,3 +769,3 @@ EXTERN_C const IID IID_IResourceManager;
              /* [in] */ __RPC__in REFIID iid,
 -            /* [iid_is][out] */ __RPC__deref_out_opt void **ppvObject);
 +            /* [iid_is][out] */ _COM_Outptr_result_maybenull_ void **ppvObject);
          
-         END_INTERFACE
-     } IResourceManagerVtbl;
-@@ -986,7 +986,7 @@ EXTERN_C const IID IID_IResourceManager2;
-         HRESULT ( STDMETHODCALLTYPE *GetDistributedTransactionManager )( 
-             __RPC__in IResourceManager2 * This,
+@@ -988,3 +989,3 @@ EXTERN_C const IID IID_IResourceManager2;
              /* [in] */ __RPC__in REFIID iid,
 -            /* [iid_is][out] */ __RPC__deref_out_opt void **ppvObject);
 +            /* [iid_is][out] */ _COM_Outptr_result_maybenull_ void **ppvObject);
          
-         DECLSPEC_XFGVIRT(IResourceManager2, Enlist2)
-         HRESULT ( STDMETHODCALLTYPE *Enlist2 )( 
-@@ -1128,7 +1128,7 @@ EXTERN_C const IID IID_IResourceManagerRejoinable;
-         HRESULT ( STDMETHODCALLTYPE *GetDistributedTransactionManager )( 
-             __RPC__in IResourceManagerRejoinable * This,
+@@ -1130,3 +1131,3 @@ EXTERN_C const IID IID_IResourceManagerRejoinable;
              /* [in] */ __RPC__in REFIID iid,
 -            /* [iid_is][out] */ __RPC__deref_out_opt void **ppvObject);
 +            /* [iid_is][out] */ _COM_Outptr_result_maybenull_ void **ppvObject);
          
-         DECLSPEC_XFGVIRT(IResourceManager2, Enlist2)
-         HRESULT ( STDMETHODCALLTYPE *Enlist2 )( 
-@@ -1606,7 +1606,7 @@ EXTERN_C const IID IID_IResourceManagerFactory2;
-             /* [string][in] */ __RPC__in_string CHAR *pszRMName,
-             /* [in] */ __RPC__in_opt IResourceManagerSink *pIResMgrSink,
+@@ -1608,3 +1609,3 @@ EXTERN_C const IID IID_IResourceManagerFactory2;
              /* [in] */ __RPC__in REFIID riidRequested,
 -            /* [iid_is][out] */ __RPC__deref_out_opt void **ppvResMgr) = 0;
 +            /* [iid_is][out] */ _COM_Outptr_result_maybenull_ void **ppvResMgr) = 0;
          
-     };
-     
-@@ -1647,7 +1647,7 @@ EXTERN_C const IID IID_IResourceManagerFactory2;
-             /* [string][in] */ __RPC__in_string CHAR *pszRMName,
-             /* [in] */ __RPC__in_opt IResourceManagerSink *pIResMgrSink,
+@@ -1649,3 +1650,3 @@ EXTERN_C const IID IID_IResourceManagerFactory2;
              /* [in] */ __RPC__in REFIID riidRequested,
 -            /* [iid_is][out] */ __RPC__deref_out_opt void **ppvResMgr);
 +            /* [iid_is][out] */ _COM_Outptr_result_maybenull_ void **ppvResMgr);
          
-         END_INTERFACE
-     } IResourceManagerFactory2Vtbl;
-@@ -1899,7 +1899,7 @@ EXTERN_C const IID IID_IGetDispenser;
-     public:
-         virtual HRESULT STDMETHODCALLTYPE GetDispenser( 
+@@ -1901,3 +1902,3 @@ EXTERN_C const IID IID_IGetDispenser;
              /* [in] */ __RPC__in REFIID iid,
 -            /* [iid_is][out] */ __RPC__deref_out_opt void **ppvObject) = 0;
 +            /* [iid_is][out] */ _COM_Outptr_result_maybenull_ void **ppvObject) = 0;
          
-     };
-     
-@@ -1929,7 +1929,7 @@ EXTERN_C const IID IID_IGetDispenser;
-         HRESULT ( STDMETHODCALLTYPE *GetDispenser )( 
-             __RPC__in IGetDispenser * This,
+@@ -1931,4 +1932,4 @@ EXTERN_C const IID IID_IGetDispenser;
              /* [in] */ __RPC__in REFIID iid,
 -            /* [iid_is][out] */ __RPC__deref_out_opt void **ppvObject);
 +            /* [iid_is][out] */ _COM_Outptr_result_maybenull_ void **ppvObject);
          
          END_INTERFACE
-     } IGetDispenserVtbl;

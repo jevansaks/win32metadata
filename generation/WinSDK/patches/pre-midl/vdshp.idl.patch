@@ -1,0 +1,40 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/vdshp.idl b/generation/WinSDK/RecompiledIdlHeaders/um/vdshp.idl
+index c973b9c6..afa7a3a6 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/vdshp.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/vdshp.idl
+@@ -1,3 +1,34 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsController;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsControllerControllerPort;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsControllerPort;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsDrive;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IVdsDrive2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsHwProvider;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IVdsHwProviderStoragePools;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsHwProviderType;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IVdsHwProviderType2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsIscsiPortal;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsIscsiPortalGroup;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsIscsiTarget;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsLun;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IVdsLun2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsLunControllerPorts;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsLunIscsi;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsLunMpio;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsLunNaming;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IVdsLunNumber;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsLunPlex;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsMaintenance;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IVdsStoragePool;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsSubSystem;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IVdsSubSystem2;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IVdsSubSystemInterconnect;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsSubSystemIscsi;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsSubSystemNaming;")
++cpp_quote("#endif")
++
+ //+---------------------------------------------------------------------------
+ //
+ //    Microsoft Windows

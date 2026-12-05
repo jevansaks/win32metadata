@@ -576,6 +576,41 @@ extern "C"{
 /* interface __MIDL_itf_imapi2_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ DDiscFormat2DataEvents;
+struct _Win32_SupportedOS_WindowsVista_ DDiscFormat2EraseEvents;
+struct _Win32_SupportedOS_WindowsVista_ DDiscFormat2RawCDEvents;
+struct _Win32_SupportedOS_WindowsVista_ DDiscFormat2TrackAtOnceEvents;
+struct _Win32_SupportedOS_WindowsVista_ DDiscMaster2Events;
+struct _Win32_SupportedOS_WindowsVista_ DWriteEngine2Events;
+struct _Win32_SupportedOS_Windows7_ IBlockRange;
+struct _Win32_SupportedOS_Windows7_ IBlockRangeList;
+struct _Win32_SupportedOS_WindowsVista_ IBurnVerification;
+struct _Win32_SupportedOS_WindowsVista_ IDiscFormat2;
+struct _Win32_SupportedOS_WindowsVista_ IDiscFormat2Data;
+struct _Win32_SupportedOS_WindowsVista_ IDiscFormat2DataEventArgs;
+struct _Win32_SupportedOS_WindowsVista_ IDiscFormat2Erase;
+struct _Win32_SupportedOS_WindowsVista_ IDiscFormat2RawCD;
+struct _Win32_SupportedOS_WindowsVista_ IDiscFormat2RawCDEventArgs;
+struct _Win32_SupportedOS_WindowsVista_ IDiscFormat2TrackAtOnce;
+struct _Win32_SupportedOS_WindowsVista_ IDiscFormat2TrackAtOnceEventArgs;
+struct _Win32_SupportedOS_WindowsVista_ IDiscMaster2;
+struct _Win32_SupportedOS_WindowsVista_ IDiscRecorder2;
+struct _Win32_SupportedOS_WindowsVista_ IDiscRecorder2Ex;
+struct _Win32_SupportedOS_WindowsVista_ IMultisession;
+struct _Win32_SupportedOS_Windows7_ IMultisessionRandomWrite;
+struct _Win32_SupportedOS_WindowsVista_ IMultisessionSequential;
+struct _Win32_SupportedOS_Windows7_ IMultisessionSequential2;
+struct _Win32_SupportedOS_WindowsVista_ IRawCDImageCreator;
+struct _Win32_SupportedOS_WindowsVista_ IRawCDImageTrackInfo;
+struct _Win32_SupportedOS_WindowsVista_ IStreamConcatenate;
+struct _Win32_SupportedOS_WindowsVista_ IStreamInterleave;
+struct _Win32_SupportedOS_WindowsVista_ IStreamPseudoRandomBased;
+struct _Win32_SupportedOS_WindowsVista_ IWriteEngine2;
+struct _Win32_SupportedOS_WindowsVista_ IWriteEngine2EventArgs;
+struct _Win32_SupportedOS_WindowsVista_ IWriteSpeedDescriptor;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -994,7 +1029,7 @@ EXTERN_C const IID IID_IDiscMaster2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDiscMaster2 * This,
+            __RPC__in IDiscMaster2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1186,7 +1221,7 @@ EXTERN_C const IID IID_DDiscMaster2Events;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            DDiscMaster2Events * This,
+            __RPC__in DDiscMaster2Events * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1857,7 +1892,7 @@ EXTERN_C const IID IID_IDiscRecorder2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDiscRecorder2 * This,
+            __RPC__in IDiscRecorder2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2224,7 +2259,7 @@ EXTERN_C const IID IID_IWriteEngine2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IWriteEngine2 * This,
+            __RPC__in IWriteEngine2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2511,7 +2546,7 @@ EXTERN_C const IID IID_IWriteEngine2EventArgs;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IWriteEngine2EventArgs * This,
+            __RPC__in IWriteEngine2EventArgs * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2718,7 +2753,7 @@ EXTERN_C const IID IID_DWriteEngine2Events;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            DWriteEngine2Events * This,
+            __RPC__in DWriteEngine2Events * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2897,7 +2932,7 @@ EXTERN_C const IID IID_IDiscFormat2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDiscFormat2 * This,
+            __RPC__in IDiscFormat2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3116,7 +3151,7 @@ EXTERN_C const IID IID_IDiscFormat2Erase;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDiscFormat2Erase * This,
+            __RPC__in IDiscFormat2Erase * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3380,7 +3415,7 @@ EXTERN_C const IID IID_DDiscFormat2EraseEvents;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            DDiscFormat2EraseEvents * This,
+            __RPC__in DDiscFormat2EraseEvents * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3668,7 +3703,7 @@ EXTERN_C const IID IID_IDiscFormat2Data;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDiscFormat2Data * This,
+            __RPC__in IDiscFormat2Data * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -4130,7 +4165,7 @@ EXTERN_C const IID IID_DDiscFormat2DataEvents;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            DDiscFormat2DataEvents * This,
+            __RPC__in DDiscFormat2DataEvents * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -4301,7 +4336,7 @@ EXTERN_C const IID IID_IDiscFormat2DataEventArgs;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDiscFormat2DataEventArgs * This,
+            __RPC__in IDiscFormat2DataEventArgs * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -4635,7 +4670,7 @@ EXTERN_C const IID IID_IDiscFormat2TrackAtOnce;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDiscFormat2TrackAtOnce * This,
+            __RPC__in IDiscFormat2TrackAtOnce * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5036,7 +5071,7 @@ EXTERN_C const IID IID_DDiscFormat2TrackAtOnceEvents;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            DDiscFormat2TrackAtOnceEvents * This,
+            __RPC__in DDiscFormat2TrackAtOnceEvents * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5208,7 +5243,7 @@ EXTERN_C const IID IID_IDiscFormat2TrackAtOnceEventArgs;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDiscFormat2TrackAtOnceEventArgs * This,
+            __RPC__in IDiscFormat2TrackAtOnceEventArgs * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5541,7 +5576,7 @@ EXTERN_C const IID IID_IDiscFormat2RawCD;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDiscFormat2RawCD * This,
+            __RPC__in IDiscFormat2RawCD * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5937,7 +5972,7 @@ EXTERN_C const IID IID_DDiscFormat2RawCDEvents;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            DDiscFormat2RawCDEvents * This,
+            __RPC__in DDiscFormat2RawCDEvents * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -6106,7 +6141,7 @@ EXTERN_C const IID IID_IDiscFormat2RawCDEventArgs;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDiscFormat2RawCDEventArgs * This,
+            __RPC__in IDiscFormat2RawCDEventArgs * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -6442,7 +6477,7 @@ EXTERN_C const IID IID_IWriteSpeedDescriptor;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IWriteSpeedDescriptor * This,
+            __RPC__in IWriteSpeedDescriptor * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -6626,7 +6661,7 @@ EXTERN_C const IID IID_IMultisession;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IMultisession * This,
+            __RPC__in IMultisession * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -6824,7 +6859,7 @@ EXTERN_C const IID IID_IMultisessionSequential;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IMultisessionSequential * This,
+            __RPC__in IMultisessionSequential * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -7037,7 +7072,7 @@ EXTERN_C const IID IID_IMultisessionSequential2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IMultisessionSequential2 * This,
+            __RPC__in IMultisessionSequential2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -7275,7 +7310,7 @@ EXTERN_C const IID IID_IMultisessionRandomWrite;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IMultisessionRandomWrite * This,
+            __RPC__in IMultisessionRandomWrite * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -7460,7 +7495,7 @@ EXTERN_C const IID IID_IStreamPseudoRandomBased;
         
         DECLSPEC_XFGVIRT(ISequentialStream, Read)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Read )( 
-            IStreamPseudoRandomBased * This,
+            __RPC__in IStreamPseudoRandomBased * This,
             /* [annotation] */ 
             _Out_writes_bytes_to_(cb, *pcbRead)  void *pv,
             /* [annotation][in] */ 
@@ -7470,7 +7505,7 @@ EXTERN_C const IID IID_IStreamPseudoRandomBased;
         
         DECLSPEC_XFGVIRT(ISequentialStream, Write)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Write )( 
-            IStreamPseudoRandomBased * This,
+            __RPC__in IStreamPseudoRandomBased * This,
             /* [annotation] */ 
             _In_reads_bytes_(cb)  const void *pv,
             /* [annotation][in] */ 
@@ -7480,7 +7515,7 @@ EXTERN_C const IID IID_IStreamPseudoRandomBased;
         
         DECLSPEC_XFGVIRT(IStream, Seek)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Seek )( 
-            IStreamPseudoRandomBased * This,
+            __RPC__in IStreamPseudoRandomBased * This,
             /* [annotation][in] */ 
             _In_  LARGE_INTEGER dlibMove,
             /* [annotation][in] */ 
@@ -7496,7 +7531,7 @@ EXTERN_C const IID IID_IStreamPseudoRandomBased;
         
         DECLSPEC_XFGVIRT(IStream, CopyTo)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *CopyTo )( 
-            IStreamPseudoRandomBased * This,
+            __RPC__in IStreamPseudoRandomBased * This,
             /* [annotation][unique][in] */ 
             _In_  IStream *pstm,
             /* [annotation][in] */ 
@@ -7510,7 +7545,7 @@ EXTERN_C const IID IID_IStreamPseudoRandomBased;
         HRESULT ( STDMETHODCALLTYPE *Commit )( 
             __RPC__in IStreamPseudoRandomBased * This,
             /* [annotation][in] */ 
-            _In_  DWORD grfCommitFlags);
+            _In_ _Win32_AssociatedEnum_(STGC)  DWORD grfCommitFlags);
         
         DECLSPEC_XFGVIRT(IStream, Revert)
         HRESULT ( STDMETHODCALLTYPE *Revert )( 
@@ -7524,7 +7559,7 @@ EXTERN_C const IID IID_IStreamPseudoRandomBased;
             /* [annotation][in] */ 
             _In_  ULARGE_INTEGER cb,
             /* [annotation][in] */ 
-            _In_  DWORD dwLockType);
+            _In_ _Win32_AssociatedEnum_(LOCKTYPE)  DWORD dwLockType);
         
         DECLSPEC_XFGVIRT(IStream, UnlockRegion)
         HRESULT ( STDMETHODCALLTYPE *UnlockRegion )( 
@@ -7542,7 +7577,7 @@ EXTERN_C const IID IID_IStreamPseudoRandomBased;
             /* [annotation][out] */ 
             _Out_  STATSTG *pstatstg,
             /* [annotation][in] */ 
-            _In_  DWORD grfStatFlag);
+            _In_ _Win32_AssociatedEnum_(STATFLAG)  DWORD grfStatFlag);
         
         DECLSPEC_XFGVIRT(IStream, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
@@ -7723,7 +7758,7 @@ EXTERN_C const IID IID_IStreamConcatenate;
         
         DECLSPEC_XFGVIRT(ISequentialStream, Read)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Read )( 
-            IStreamConcatenate * This,
+            __RPC__in IStreamConcatenate * This,
             /* [annotation] */ 
             _Out_writes_bytes_to_(cb, *pcbRead)  void *pv,
             /* [annotation][in] */ 
@@ -7733,7 +7768,7 @@ EXTERN_C const IID IID_IStreamConcatenate;
         
         DECLSPEC_XFGVIRT(ISequentialStream, Write)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Write )( 
-            IStreamConcatenate * This,
+            __RPC__in IStreamConcatenate * This,
             /* [annotation] */ 
             _In_reads_bytes_(cb)  const void *pv,
             /* [annotation][in] */ 
@@ -7743,7 +7778,7 @@ EXTERN_C const IID IID_IStreamConcatenate;
         
         DECLSPEC_XFGVIRT(IStream, Seek)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Seek )( 
-            IStreamConcatenate * This,
+            __RPC__in IStreamConcatenate * This,
             /* [annotation][in] */ 
             _In_  LARGE_INTEGER dlibMove,
             /* [annotation][in] */ 
@@ -7759,7 +7794,7 @@ EXTERN_C const IID IID_IStreamConcatenate;
         
         DECLSPEC_XFGVIRT(IStream, CopyTo)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *CopyTo )( 
-            IStreamConcatenate * This,
+            __RPC__in IStreamConcatenate * This,
             /* [annotation][unique][in] */ 
             _In_  IStream *pstm,
             /* [annotation][in] */ 
@@ -7773,7 +7808,7 @@ EXTERN_C const IID IID_IStreamConcatenate;
         HRESULT ( STDMETHODCALLTYPE *Commit )( 
             __RPC__in IStreamConcatenate * This,
             /* [annotation][in] */ 
-            _In_  DWORD grfCommitFlags);
+            _In_ _Win32_AssociatedEnum_(STGC)  DWORD grfCommitFlags);
         
         DECLSPEC_XFGVIRT(IStream, Revert)
         HRESULT ( STDMETHODCALLTYPE *Revert )( 
@@ -7787,7 +7822,7 @@ EXTERN_C const IID IID_IStreamConcatenate;
             /* [annotation][in] */ 
             _In_  ULARGE_INTEGER cb,
             /* [annotation][in] */ 
-            _In_  DWORD dwLockType);
+            _In_ _Win32_AssociatedEnum_(LOCKTYPE)  DWORD dwLockType);
         
         DECLSPEC_XFGVIRT(IStream, UnlockRegion)
         HRESULT ( STDMETHODCALLTYPE *UnlockRegion )( 
@@ -7805,7 +7840,7 @@ EXTERN_C const IID IID_IStreamConcatenate;
             /* [annotation][out] */ 
             _Out_  STATSTG *pstatstg,
             /* [annotation][in] */ 
-            _In_  DWORD grfStatFlag);
+            _In_ _Win32_AssociatedEnum_(STATFLAG)  DWORD grfStatFlag);
         
         DECLSPEC_XFGVIRT(IStream, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
@@ -7973,7 +8008,7 @@ EXTERN_C const IID IID_IStreamInterleave;
         
         DECLSPEC_XFGVIRT(ISequentialStream, Read)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Read )( 
-            IStreamInterleave * This,
+            __RPC__in IStreamInterleave * This,
             /* [annotation] */ 
             _Out_writes_bytes_to_(cb, *pcbRead)  void *pv,
             /* [annotation][in] */ 
@@ -7983,7 +8018,7 @@ EXTERN_C const IID IID_IStreamInterleave;
         
         DECLSPEC_XFGVIRT(ISequentialStream, Write)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Write )( 
-            IStreamInterleave * This,
+            __RPC__in IStreamInterleave * This,
             /* [annotation] */ 
             _In_reads_bytes_(cb)  const void *pv,
             /* [annotation][in] */ 
@@ -7993,7 +8028,7 @@ EXTERN_C const IID IID_IStreamInterleave;
         
         DECLSPEC_XFGVIRT(IStream, Seek)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Seek )( 
-            IStreamInterleave * This,
+            __RPC__in IStreamInterleave * This,
             /* [annotation][in] */ 
             _In_  LARGE_INTEGER dlibMove,
             /* [annotation][in] */ 
@@ -8009,7 +8044,7 @@ EXTERN_C const IID IID_IStreamInterleave;
         
         DECLSPEC_XFGVIRT(IStream, CopyTo)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *CopyTo )( 
-            IStreamInterleave * This,
+            __RPC__in IStreamInterleave * This,
             /* [annotation][unique][in] */ 
             _In_  IStream *pstm,
             /* [annotation][in] */ 
@@ -8023,7 +8058,7 @@ EXTERN_C const IID IID_IStreamInterleave;
         HRESULT ( STDMETHODCALLTYPE *Commit )( 
             __RPC__in IStreamInterleave * This,
             /* [annotation][in] */ 
-            _In_  DWORD grfCommitFlags);
+            _In_ _Win32_AssociatedEnum_(STGC)  DWORD grfCommitFlags);
         
         DECLSPEC_XFGVIRT(IStream, Revert)
         HRESULT ( STDMETHODCALLTYPE *Revert )( 
@@ -8037,7 +8072,7 @@ EXTERN_C const IID IID_IStreamInterleave;
             /* [annotation][in] */ 
             _In_  ULARGE_INTEGER cb,
             /* [annotation][in] */ 
-            _In_  DWORD dwLockType);
+            _In_ _Win32_AssociatedEnum_(LOCKTYPE)  DWORD dwLockType);
         
         DECLSPEC_XFGVIRT(IStream, UnlockRegion)
         HRESULT ( STDMETHODCALLTYPE *UnlockRegion )( 
@@ -8055,7 +8090,7 @@ EXTERN_C const IID IID_IStreamInterleave;
             /* [annotation][out] */ 
             _Out_  STATSTG *pstatstg,
             /* [annotation][in] */ 
-            _In_  DWORD grfStatFlag);
+            _In_ _Win32_AssociatedEnum_(STATFLAG)  DWORD grfStatFlag);
         
         DECLSPEC_XFGVIRT(IStream, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
@@ -8183,7 +8218,7 @@ EXTERN_C const IID IID_IRawCDImageCreator;
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateResultImage( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **resultStream) = 0;
+            _Out_  IStream **resultStream) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AddTrack( 
             /* [annotation][in] */ 
@@ -8191,7 +8226,7 @@ EXTERN_C const IID IID_IRawCDImageCreator;
             /* [annotation][in] */ 
             _In_  IStream *data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *trackIndex) = 0;
+            _Out_  LONG *trackIndex) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AddSpecialPregap( 
             /* [annotation][in] */ 
@@ -8308,7 +8343,7 @@ EXTERN_C const IID IID_IRawCDImageCreator;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IRawCDImageCreator * This,
+            __RPC__in IRawCDImageCreator * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -8330,7 +8365,7 @@ EXTERN_C const IID IID_IRawCDImageCreator;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateResultImage )( 
             __RPC__in IRawCDImageCreator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **resultStream);
+            _Out_  IStream **resultStream);
         
         DECLSPEC_XFGVIRT(IRawCDImageCreator, AddTrack)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddTrack )( 
@@ -8340,7 +8375,7 @@ EXTERN_C const IID IID_IRawCDImageCreator;
             /* [annotation][in] */ 
             _In_  IStream *data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *trackIndex);
+            _Out_  LONG *trackIndex);
         
         DECLSPEC_XFGVIRT(IRawCDImageCreator, AddSpecialPregap)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddSpecialPregap )( 
@@ -8667,7 +8702,7 @@ EXTERN_C const IID IID_IRawCDImageTrackInfo;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IRawCDImageTrackInfo * This,
+            __RPC__in IRawCDImageTrackInfo * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -8926,7 +8961,7 @@ EXTERN_C const IID IID_IBlockRange;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IBlockRange * This,
+            __RPC__in IBlockRange * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -9090,7 +9125,7 @@ EXTERN_C const IID IID_IBlockRangeList;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IBlockRangeList * This,
+            __RPC__in IBlockRangeList * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 

@@ -1,0 +1,53 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mbnapi.idl b/generation/WinSDK/RecompiledIdlHeaders/um/mbnapi.idl
+index 686756ae..d8a540c9 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/mbnapi.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/mbnapi.idl
+@@ -1,3 +1,47 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnConnection;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnConnectionContext;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnConnectionContextEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnConnectionEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnConnectionManager;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnConnectionManagerEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnConnectionProfile;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnConnectionProfileEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnConnectionProfileManager;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnConnectionProfileManagerEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMbnDeviceService;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMbnDeviceServicesContext;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMbnDeviceServicesEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMbnDeviceServicesManager;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnInterface;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnInterfaceEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnInterfaceManager;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnInterfaceManagerEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMbnMultiCarrier;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMbnMultiCarrierEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnPin;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnPinEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnPinManager;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnPinManagerEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnRadio;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnRadioEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnRegistration;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnRegistrationEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnServiceActivation;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnServiceActivationEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnSignal;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnSignalEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnSms;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnSmsConfiguration;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnSmsEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnSmsReadMsgPdu;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnSmsReadMsgTextCdma;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnSubscriberInformation;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnVendorSpecificEvents;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMbnVendorSpecificOperation;")
++cpp_quote("#endif")
++
+ // The GUIDs present in this file are just placeholders. The proper values will be generated later
+ 
+ //

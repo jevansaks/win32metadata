@@ -1,0 +1,15 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/bits10_1.idl b/generation/WinSDK/RecompiledIdlHeaders/um/bits10_1.idl
+index d732a8ce..63c83bdf 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/bits10_1.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/bits10_1.idl
+@@ -1,3 +1,9 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_15063_ IBackgroundCopyCallback3;")
++cpp_quote("struct _Win32_SupportedOS_15063_ IBackgroundCopyFile6;")
++cpp_quote("#endif")
++
+ /*********************************************************
+ *                                                        *
+ *   Copyright (c) Microsoft. All rights reserved.        *

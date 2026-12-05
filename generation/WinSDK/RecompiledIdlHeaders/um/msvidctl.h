@@ -836,6 +836,10 @@ extern "C"{
 /* interface __MIDL_itf_msvidctl_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IMSVidCtl;
+#endif
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -924,7 +928,7 @@ EXTERN_C const IID IID_IMSVidCtl;
     public:
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_AutoSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbool) = 0;
+            _Out_  VARIANT_BOOL *pbool) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_AutoSize( 
             /* [annotation][in] */ 
@@ -932,7 +936,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_BackColor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OLE_COLOR *backcolor) = 0;
+            _Out_  OLE_COLOR *backcolor) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_BackColor( 
             /* [annotation][in] */ 
@@ -940,7 +944,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Enabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbool) = 0;
+            _Out_  VARIANT_BOOL *pbool) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_Enabled( 
             /* [annotation][in] */ 
@@ -948,7 +952,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_TabStop( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbool) = 0;
+            _Out_  VARIANT_BOOL *pbool) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_TabStop( 
             /* [annotation][in] */ 
@@ -956,13 +960,13 @@ EXTERN_C const IID IID_IMSVidCtl;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_Window( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HWND *phwnd) = 0;
+            _Out_  HWND *phwnd) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE Refresh( void) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_DisplaySize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DisplaySizeList *CurrentValue) = 0;
+            _Out_  DisplaySizeList *CurrentValue) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_DisplaySize( 
             /* [annotation][in] */ 
@@ -970,7 +974,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_MaintainAspectRatio( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *CurrentValue) = 0;
+            _Out_  VARIANT_BOOL *CurrentValue) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_MaintainAspectRatio( 
             /* [annotation][in] */ 
@@ -978,7 +982,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_ColorKey( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OLE_COLOR *CurrentValue) = 0;
+            _Out_  OLE_COLOR *CurrentValue) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_ColorKey( 
             /* [annotation][in] */ 
@@ -988,41 +992,41 @@ EXTERN_C const IID IID_IMSVidCtl;
             /* [annotation][in] */ 
             _In_  BSTR CategoryGuid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidInputDevices **pVal) = 0;
+            _Out_  IMSVidInputDevices **pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_OutputsAvailable( 
             /* [annotation][in] */ 
             _In_  BSTR CategoryGuid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidOutputDevices **pVal) = 0;
+            _Out_  IMSVidOutputDevices **pVal) = 0;
         
         virtual /* [helpstring][restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get__InputsAvailable( 
             /* [annotation][in] */ 
             _In_  LPCGUID CategoryGuid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidInputDevices **pVal) = 0;
+            _Out_  IMSVidInputDevices **pVal) = 0;
         
         virtual /* [helpstring][restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get__OutputsAvailable( 
             /* [annotation][in] */ 
             _In_  LPCGUID CategoryGuid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidOutputDevices **pVal) = 0;
+            _Out_  IMSVidOutputDevices **pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_VideoRenderersAvailable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidVideoRendererDevices **pVal) = 0;
+            _Out_  IMSVidVideoRendererDevices **pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AudioRenderersAvailable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidAudioRendererDevices **pVal) = 0;
+            _Out_  IMSVidAudioRendererDevices **pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FeaturesAvailable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidFeatures **pVal) = 0;
+            _Out_  IMSVidFeatures **pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InputActive( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidInputDevice **pVal) = 0;
+            _Out_  IMSVidInputDevice **pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_InputActive( 
             /* [annotation][in] */ 
@@ -1030,7 +1034,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_OutputsActive( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidOutputDevices **pVal) = 0;
+            _Out_  IMSVidOutputDevices **pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_OutputsActive( 
             /* [annotation][in] */ 
@@ -1038,7 +1042,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_VideoRendererActive( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidVideoRenderer **pVal) = 0;
+            _Out_  IMSVidVideoRenderer **pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_VideoRendererActive( 
             /* [annotation][in] */ 
@@ -1046,7 +1050,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AudioRendererActive( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidAudioRenderer **pVal) = 0;
+            _Out_  IMSVidAudioRenderer **pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AudioRendererActive( 
             /* [annotation][in] */ 
@@ -1054,7 +1058,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FeaturesActive( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidFeatures **pVal) = 0;
+            _Out_  IMSVidFeatures **pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_FeaturesActive( 
             /* [annotation][in] */ 
@@ -1062,7 +1066,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_State( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  MSVidCtlStateList *lState) = 0;
+            _Out_  MSVidCtlStateList *lState) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE View( 
             /* [annotation][in] */ 
@@ -1142,7 +1146,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IMSVidCtl * This,
+            __RPC__in IMSVidCtl * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1164,7 +1168,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AutoSize )( 
             __RPC__in IMSVidCtl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbool);
+            _Out_  VARIANT_BOOL *pbool);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, put_AutoSize)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AutoSize )( 
@@ -1176,7 +1180,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_BackColor )( 
             __RPC__in IMSVidCtl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OLE_COLOR *backcolor);
+            _Out_  OLE_COLOR *backcolor);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, put_BackColor)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_BackColor )( 
@@ -1188,7 +1192,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Enabled )( 
             __RPC__in IMSVidCtl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbool);
+            _Out_  VARIANT_BOOL *pbool);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, put_Enabled)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Enabled )( 
@@ -1200,7 +1204,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TabStop )( 
             __RPC__in IMSVidCtl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbool);
+            _Out_  VARIANT_BOOL *pbool);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, put_TabStop)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TabStop )( 
@@ -1212,7 +1216,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Window )( 
             __RPC__in IMSVidCtl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HWND *phwnd);
+            _Out_  HWND *phwnd);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, Refresh)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *Refresh )( 
@@ -1222,7 +1226,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DisplaySize )( 
             __RPC__in IMSVidCtl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DisplaySizeList *CurrentValue);
+            _Out_  DisplaySizeList *CurrentValue);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, put_DisplaySize)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DisplaySize )( 
@@ -1234,7 +1238,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaintainAspectRatio )( 
             __RPC__in IMSVidCtl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *CurrentValue);
+            _Out_  VARIANT_BOOL *CurrentValue);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, put_MaintainAspectRatio)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MaintainAspectRatio )( 
@@ -1246,7 +1250,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ColorKey )( 
             __RPC__in IMSVidCtl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OLE_COLOR *CurrentValue);
+            _Out_  OLE_COLOR *CurrentValue);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, put_ColorKey)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ColorKey )( 
@@ -1260,7 +1264,7 @@ EXTERN_C const IID IID_IMSVidCtl;
             /* [annotation][in] */ 
             _In_  BSTR CategoryGuid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidInputDevices **pVal);
+            _Out_  IMSVidInputDevices **pVal);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, get_OutputsAvailable)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OutputsAvailable )( 
@@ -1268,7 +1272,7 @@ EXTERN_C const IID IID_IMSVidCtl;
             /* [annotation][in] */ 
             _In_  BSTR CategoryGuid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidOutputDevices **pVal);
+            _Out_  IMSVidOutputDevices **pVal);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, get__InputsAvailable)
         /* [helpstring][restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__InputsAvailable )( 
@@ -1276,7 +1280,7 @@ EXTERN_C const IID IID_IMSVidCtl;
             /* [annotation][in] */ 
             _In_  LPCGUID CategoryGuid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidInputDevices **pVal);
+            _Out_  IMSVidInputDevices **pVal);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, get__OutputsAvailable)
         /* [helpstring][restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__OutputsAvailable )( 
@@ -1284,31 +1288,31 @@ EXTERN_C const IID IID_IMSVidCtl;
             /* [annotation][in] */ 
             _In_  LPCGUID CategoryGuid,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidOutputDevices **pVal);
+            _Out_  IMSVidOutputDevices **pVal);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, get_VideoRenderersAvailable)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VideoRenderersAvailable )( 
             __RPC__in IMSVidCtl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidVideoRendererDevices **pVal);
+            _Out_  IMSVidVideoRendererDevices **pVal);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, get_AudioRenderersAvailable)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AudioRenderersAvailable )( 
             __RPC__in IMSVidCtl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidAudioRendererDevices **pVal);
+            _Out_  IMSVidAudioRendererDevices **pVal);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, get_FeaturesAvailable)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FeaturesAvailable )( 
             __RPC__in IMSVidCtl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidFeatures **pVal);
+            _Out_  IMSVidFeatures **pVal);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, get_InputActive)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InputActive )( 
             __RPC__in IMSVidCtl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidInputDevice **pVal);
+            _Out_  IMSVidInputDevice **pVal);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, put_InputActive)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InputActive )( 
@@ -1320,7 +1324,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OutputsActive )( 
             __RPC__in IMSVidCtl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidOutputDevices **pVal);
+            _Out_  IMSVidOutputDevices **pVal);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, put_OutputsActive)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OutputsActive )( 
@@ -1332,7 +1336,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VideoRendererActive )( 
             __RPC__in IMSVidCtl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidVideoRenderer **pVal);
+            _Out_  IMSVidVideoRenderer **pVal);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, put_VideoRendererActive)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_VideoRendererActive )( 
@@ -1344,7 +1348,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AudioRendererActive )( 
             __RPC__in IMSVidCtl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidAudioRenderer **pVal);
+            _Out_  IMSVidAudioRenderer **pVal);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, put_AudioRendererActive)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AudioRendererActive )( 
@@ -1356,7 +1360,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FeaturesActive )( 
             __RPC__in IMSVidCtl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMSVidFeatures **pVal);
+            _Out_  IMSVidFeatures **pVal);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, put_FeaturesActive)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FeaturesActive )( 
@@ -1368,7 +1372,7 @@ EXTERN_C const IID IID_IMSVidCtl;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_State )( 
             __RPC__in IMSVidCtl * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  MSVidCtlStateList *lState);
+            _Out_  MSVidCtlStateList *lState);
         
         DECLSPEC_XFGVIRT(IMSVidCtl, View)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *View )( 
@@ -1609,7 +1613,7 @@ EXTERN_C const IID IID_IMSEventBinder;
             /* [annotation][in] */ 
             _In_  BSTR EventHandler,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *CancelID) = 0;
+            _Out_  LONG *CancelID) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Unbind( 
             /* [annotation][in] */ 
@@ -1671,7 +1675,7 @@ EXTERN_C const IID IID_IMSEventBinder;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IMSEventBinder * This,
+            __RPC__in IMSEventBinder * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1699,7 +1703,7 @@ EXTERN_C const IID IID_IMSEventBinder;
             /* [annotation][in] */ 
             _In_  BSTR EventHandler,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *CancelID);
+            _Out_  LONG *CancelID);
         
         DECLSPEC_XFGVIRT(IMSEventBinder, Unbind)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Unbind )( 
@@ -1841,7 +1845,7 @@ EXTERN_C const IID DIID__IMSVidCtlEvents;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            _IMSVidCtlEvents * This,
+            __RPC__in _IMSVidCtlEvents * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 

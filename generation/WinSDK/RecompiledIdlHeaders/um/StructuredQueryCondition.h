@@ -81,6 +81,12 @@ extern "C"{
 /* interface __MIDL_itf_structuredquerycondition_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ ICondition;
+struct _Win32_SupportedOS_Windows7_ ICondition2;
+struct _Win32_SupportedOS_WindowsXP_ IRichChunk;
+#endif
 #include <winapifamily.h>
 typedef /* [v1_enum] */ 
 enum tagCONDITION_TYPE
@@ -170,7 +176,7 @@ EXTERN_C const IID IID_IRichChunk;
         
         DECLSPEC_XFGVIRT(IRichChunk, GetData)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetData )( 
-            IRichChunk * This,
+            __RPC__in IRichChunk * This,
             /* [annotation][unique][out] */ 
             _Out_opt_  ULONG *pFirstPos,
             /* [annotation][unique][out] */ 
@@ -253,13 +259,13 @@ EXTERN_C const IID IID_ICondition;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetConditionType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONDITION_TYPE *pNodeType) = 0;
+            _Out_  CONDITION_TYPE *pNodeType) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSubConditions( 
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **ppv) = 0;
+            _COM_Outptr_  void **ppv) = 0;
         
         virtual /* [local] */ HRESULT STDMETHODCALLTYPE GetComparisonInfo( 
             /* [annotation][unique][out] */ 
@@ -271,11 +277,11 @@ EXTERN_C const IID IID_ICondition;
         
         virtual HRESULT STDMETHODCALLTYPE GetValueType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszValueTypeName) = 0;
+            _Out_  LPWSTR *ppszValueTypeName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetValueNormalization( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszNormalization) = 0;
+            _Out_  LPWSTR *ppszNormalization) = 0;
         
         virtual /* [local] */ HRESULT STDMETHODCALLTYPE GetInputTerms( 
             /* [annotation][unique][out] */ 
@@ -287,7 +293,7 @@ EXTERN_C const IID IID_ICondition;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppc) = 0;
+            _Out_  ICondition **ppc) = 0;
         
     };
     
@@ -328,13 +334,13 @@ EXTERN_C const IID IID_ICondition;
         HRESULT ( STDMETHODCALLTYPE *Load )( 
             __RPC__in ICondition * This,
             /* [annotation][unique][in] */ 
-            _In_  IStream *pStm);
+            _In_opt_  IStream *pStm);
         
         DECLSPEC_XFGVIRT(IPersistStream, Save)
         HRESULT ( STDMETHODCALLTYPE *Save )( 
             __RPC__in ICondition * This,
             /* [annotation][unique][in] */ 
-            _In_  IStream *pStm,
+            _In_opt_  IStream *pStm,
             /* [annotation][in] */ 
             _In_  BOOL fClearDirty);
         
@@ -348,7 +354,7 @@ EXTERN_C const IID IID_ICondition;
         HRESULT ( STDMETHODCALLTYPE *GetConditionType )( 
             __RPC__in ICondition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONDITION_TYPE *pNodeType);
+            _Out_  CONDITION_TYPE *pNodeType);
         
         DECLSPEC_XFGVIRT(ICondition, GetSubConditions)
         HRESULT ( STDMETHODCALLTYPE *GetSubConditions )( 
@@ -356,11 +362,11 @@ EXTERN_C const IID IID_ICondition;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **ppv);
+            _COM_Outptr_  void **ppv);
         
         DECLSPEC_XFGVIRT(ICondition, GetComparisonInfo)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetComparisonInfo )( 
-            ICondition * This,
+            __RPC__in ICondition * This,
             /* [annotation][unique][out] */ 
             _Outptr_opt_result_maybenull_  LPWSTR *ppszPropertyName,
             /* [annotation][unique][out] */ 
@@ -372,17 +378,17 @@ EXTERN_C const IID IID_ICondition;
         HRESULT ( STDMETHODCALLTYPE *GetValueType )( 
             __RPC__in ICondition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszValueTypeName);
+            _Out_  LPWSTR *ppszValueTypeName);
         
         DECLSPEC_XFGVIRT(ICondition, GetValueNormalization)
         HRESULT ( STDMETHODCALLTYPE *GetValueNormalization )( 
             __RPC__in ICondition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszNormalization);
+            _Out_  LPWSTR *ppszNormalization);
         
         DECLSPEC_XFGVIRT(ICondition, GetInputTerms)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetInputTerms )( 
-            ICondition * This,
+            __RPC__in ICondition * This,
             /* [annotation][unique][out] */ 
             _Out_opt_  IRichChunk **ppPropertyTerm,
             /* [annotation][unique][out] */ 
@@ -394,7 +400,7 @@ EXTERN_C const IID IID_ICondition;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in ICondition * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppc);
+            _Out_  ICondition **ppc);
         
         END_INTERFACE
     } IConditionVtbl;
@@ -568,13 +574,13 @@ EXTERN_C const IID IID_ICondition2;
         HRESULT ( STDMETHODCALLTYPE *Load )( 
             __RPC__in ICondition2 * This,
             /* [annotation][unique][in] */ 
-            _In_  IStream *pStm);
+            _In_opt_  IStream *pStm);
         
         DECLSPEC_XFGVIRT(IPersistStream, Save)
         HRESULT ( STDMETHODCALLTYPE *Save )( 
             __RPC__in ICondition2 * This,
             /* [annotation][unique][in] */ 
-            _In_  IStream *pStm,
+            _In_opt_  IStream *pStm,
             /* [annotation][in] */ 
             _In_  BOOL fClearDirty);
         
@@ -588,7 +594,7 @@ EXTERN_C const IID IID_ICondition2;
         HRESULT ( STDMETHODCALLTYPE *GetConditionType )( 
             __RPC__in ICondition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  CONDITION_TYPE *pNodeType);
+            _Out_  CONDITION_TYPE *pNodeType);
         
         DECLSPEC_XFGVIRT(ICondition, GetSubConditions)
         HRESULT ( STDMETHODCALLTYPE *GetSubConditions )( 
@@ -596,11 +602,11 @@ EXTERN_C const IID IID_ICondition2;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **ppv);
+            _COM_Outptr_  void **ppv);
         
         DECLSPEC_XFGVIRT(ICondition, GetComparisonInfo)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetComparisonInfo )( 
-            ICondition2 * This,
+            __RPC__in ICondition2 * This,
             /* [annotation][unique][out] */ 
             _Outptr_opt_result_maybenull_  LPWSTR *ppszPropertyName,
             /* [annotation][unique][out] */ 
@@ -612,17 +618,17 @@ EXTERN_C const IID IID_ICondition2;
         HRESULT ( STDMETHODCALLTYPE *GetValueType )( 
             __RPC__in ICondition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszValueTypeName);
+            _Out_  LPWSTR *ppszValueTypeName);
         
         DECLSPEC_XFGVIRT(ICondition, GetValueNormalization)
         HRESULT ( STDMETHODCALLTYPE *GetValueNormalization )( 
             __RPC__in ICondition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LPWSTR *ppszNormalization);
+            _Out_  LPWSTR *ppszNormalization);
         
         DECLSPEC_XFGVIRT(ICondition, GetInputTerms)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetInputTerms )( 
-            ICondition2 * This,
+            __RPC__in ICondition2 * This,
             /* [annotation][unique][out] */ 
             _Out_opt_  IRichChunk **ppPropertyTerm,
             /* [annotation][unique][out] */ 
@@ -634,7 +640,7 @@ EXTERN_C const IID IID_ICondition2;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in ICondition2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICondition **ppc);
+            _Out_  ICondition **ppc);
         
         DECLSPEC_XFGVIRT(ICondition2, GetLocale)
         HRESULT ( STDMETHODCALLTYPE *GetLocale )( 
@@ -644,7 +650,7 @@ EXTERN_C const IID IID_ICondition2;
         
         DECLSPEC_XFGVIRT(ICondition2, GetLeafConditionInfo)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetLeafConditionInfo )( 
-            ICondition2 * This,
+            __RPC__in ICondition2 * This,
             /* [annotation][out] */ 
             _Out_opt_  PROPERTYKEY *ppropkey,
             /* [annotation][out] */ 
@@ -781,7 +787,7 @@ unsigned char * __RPC_USER  LPSAFEARRAY_UserUnmarshal64(__RPC__in unsigned long 
 void                      __RPC_USER  LPSAFEARRAY_UserFree64(     __RPC__in unsigned long *, __RPC__in LPSAFEARRAY * ); 
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IRichChunk_GetData_Proxy( 
-    IRichChunk * This,
+    __RPC__in IRichChunk * This,
     /* [annotation][unique][out] */ 
     _Out_opt_  ULONG *pFirstPos,
     /* [annotation][unique][out] */ 
@@ -804,7 +810,7 @@ void                      __RPC_USER  LPSAFEARRAY_UserFree64(     __RPC__in unsi
     _Out_  PROPVARIANT *pValue);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE ICondition_GetComparisonInfo_Proxy( 
-    ICondition * This,
+    __RPC__in ICondition * This,
     /* [annotation][unique][out] */ 
     _Outptr_opt_result_maybenull_  LPWSTR *ppszPropertyName,
     /* [annotation][unique][out] */ 
@@ -823,7 +829,7 @@ void                      __RPC_USER  LPSAFEARRAY_UserFree64(     __RPC__in unsi
     _Out_  PROPVARIANT *ppropvar);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE ICondition_GetInputTerms_Proxy( 
-    ICondition * This,
+    __RPC__in ICondition * This,
     /* [annotation][unique][out] */ 
     _Out_opt_  IRichChunk **ppPropertyTerm,
     /* [annotation][unique][out] */ 
@@ -842,7 +848,7 @@ void                      __RPC_USER  LPSAFEARRAY_UserFree64(     __RPC__in unsi
     _Out_  IRichChunk **ppValueTerm);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE ICondition2_GetLeafConditionInfo_Proxy( 
-    ICondition2 * This,
+    __RPC__in ICondition2 * This,
     /* [annotation][out] */ 
     _Out_opt_  PROPERTYKEY *ppropkey,
     /* [annotation][out] */ 

@@ -1,3 +1,14 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IDDrawExclModeVideo;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IDDrawExclModeVideoCallback;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IDvdCmd;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IDvdControl2;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IDvdGraphBuilder;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IDvdInfo2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IDvdState;")
+cpp_quote("#endif")
+
 //------------------------------------------------------------------------------
 // File: DVDIf.idl
 //

@@ -1,3 +1,10 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IWeakReference;
+struct _Win32_SupportedOS_Windows8_ IWeakReference;
+struct _Win32_SupportedOS_Windows8_ IWeakReferenceSource;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

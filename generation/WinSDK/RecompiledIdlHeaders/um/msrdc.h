@@ -370,6 +370,26 @@ extern "C"{
 /* interface __MIDL_itf_msrdc_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IFindSimilarResults;
+struct _Win32_SupportedOS_WindowsVista_ IRdcComparator;
+struct _Win32_SupportedOS_WindowsVista_ IRdcFileReader;
+struct _Win32_SupportedOS_WindowsVista_ IRdcFileWriter;
+struct _Win32_SupportedOS_WindowsVista_ IRdcGenerator;
+struct _Win32_SupportedOS_WindowsVista_ IRdcGeneratorFilterMaxParameters;
+struct _Win32_SupportedOS_WindowsVista_ IRdcGeneratorParameters;
+struct _Win32_SupportedOS_WindowsVista_ IRdcLibrary;
+struct _Win32_SupportedOS_WindowsVista_ IRdcSignatureReader;
+struct _Win32_SupportedOS_WindowsVista_ IRdcSimilarityGenerator;
+struct _Win32_SupportedOS_WindowsVista_ ISimilarity;
+struct _Win32_SupportedOS_WindowsVista_ ISimilarityFileIdTable;
+struct _Win32_SupportedOS_WindowsVista_ ISimilarityReportProgress;
+struct _Win32_SupportedOS_WindowsVista_ ISimilarityTableDumpState;
+struct _Win32_SupportedOS_WindowsVista_ ISimilarityTraitsMappedView;
+struct _Win32_SupportedOS_WindowsVista_ ISimilarityTraitsMapping;
+struct _Win32_SupportedOS_WindowsVista_ ISimilarityTraitsTable;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -701,7 +721,7 @@ EXTERN_C const IID IID_IRdcGeneratorFilterMaxParameters;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IRdcGeneratorFilterMaxParameters * This,
+            __RPC__in IRdcGeneratorFilterMaxParameters * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -709,33 +729,33 @@ EXTERN_C const IID IID_IRdcGeneratorFilterMaxParameters;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IRdcGeneratorFilterMaxParameters * This);
+            __RPC__in IRdcGeneratorFilterMaxParameters * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IRdcGeneratorFilterMaxParameters * This);
+            __RPC__in IRdcGeneratorFilterMaxParameters * This);
         
         DECLSPEC_XFGVIRT(IRdcGeneratorFilterMaxParameters, GetHorizonSize)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetHorizonSize )( 
-            IRdcGeneratorFilterMaxParameters * This,
+            __RPC__in IRdcGeneratorFilterMaxParameters * This,
             /* [annotation][out] */ 
             _Out_  ULONG *horizonSize);
         
         DECLSPEC_XFGVIRT(IRdcGeneratorFilterMaxParameters, SetHorizonSize)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetHorizonSize )( 
-            IRdcGeneratorFilterMaxParameters * This,
+            __RPC__in IRdcGeneratorFilterMaxParameters * This,
             /* [annotation][in] */ 
             _In_  ULONG horizonSize);
         
         DECLSPEC_XFGVIRT(IRdcGeneratorFilterMaxParameters, GetHashWindowSize)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetHashWindowSize )( 
-            IRdcGeneratorFilterMaxParameters * This,
+            __RPC__in IRdcGeneratorFilterMaxParameters * This,
             /* [annotation][out] */ 
             _Out_  ULONG *hashWindowSize);
         
         DECLSPEC_XFGVIRT(IRdcGeneratorFilterMaxParameters, SetHashWindowSize)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetHashWindowSize )( 
-            IRdcGeneratorFilterMaxParameters * This,
+            __RPC__in IRdcGeneratorFilterMaxParameters * This,
             /* [annotation][in] */ 
             _In_  ULONG hashWindowSize);
         
@@ -831,7 +851,7 @@ EXTERN_C const IID IID_IRdcGenerator;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IRdcGenerator * This,
+            __RPC__in IRdcGenerator * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -839,15 +859,15 @@ EXTERN_C const IID IID_IRdcGenerator;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IRdcGenerator * This);
+            __RPC__in IRdcGenerator * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IRdcGenerator * This);
+            __RPC__in IRdcGenerator * This);
         
         DECLSPEC_XFGVIRT(IRdcGenerator, GetGeneratorParameters)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetGeneratorParameters )( 
-            IRdcGenerator * This,
+            __RPC__in IRdcGenerator * This,
             /* [annotation][in] */ 
             _In_  ULONG level,
             /* [annotation][out] */ 
@@ -855,7 +875,7 @@ EXTERN_C const IID IID_IRdcGenerator;
         
         DECLSPEC_XFGVIRT(IRdcGenerator, Process)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Process )( 
-            IRdcGenerator * This,
+            __RPC__in IRdcGenerator * This,
             /* [annotation][in] */ 
             _In_  BOOL endOfInput,
             /* [annotation][out] */ 
@@ -955,7 +975,7 @@ EXTERN_C const IID IID_IRdcFileReader;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IRdcFileReader * This,
+            __RPC__in IRdcFileReader * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -963,21 +983,21 @@ EXTERN_C const IID IID_IRdcFileReader;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IRdcFileReader * This);
+            __RPC__in IRdcFileReader * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IRdcFileReader * This);
+            __RPC__in IRdcFileReader * This);
         
         DECLSPEC_XFGVIRT(IRdcFileReader, GetFileSize)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetFileSize )( 
-            IRdcFileReader * This,
+            __RPC__in IRdcFileReader * This,
             /* [annotation][out] */ 
             _Out_  ULONGLONG *fileSize);
         
         DECLSPEC_XFGVIRT(IRdcFileReader, Read)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Read )( 
-            IRdcFileReader * This,
+            __RPC__in IRdcFileReader * This,
             /* [annotation][in] */ 
             _In_  ULONGLONG offsetFileStart,
             /* [annotation][in] */ 
@@ -991,7 +1011,7 @@ EXTERN_C const IID IID_IRdcFileReader;
         
         DECLSPEC_XFGVIRT(IRdcFileReader, GetFilePosition)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetFilePosition )( 
-            IRdcFileReader * This,
+            __RPC__in IRdcFileReader * This,
             /* [annotation][out] */ 
             _Out_  ULONGLONG *offsetFromStart);
         
@@ -1076,7 +1096,7 @@ EXTERN_C const IID IID_IRdcFileWriter;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IRdcFileWriter * This,
+            __RPC__in IRdcFileWriter * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1084,21 +1104,21 @@ EXTERN_C const IID IID_IRdcFileWriter;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IRdcFileWriter * This);
+            __RPC__in IRdcFileWriter * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IRdcFileWriter * This);
+            __RPC__in IRdcFileWriter * This);
         
         DECLSPEC_XFGVIRT(IRdcFileReader, GetFileSize)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetFileSize )( 
-            IRdcFileWriter * This,
+            __RPC__in IRdcFileWriter * This,
             /* [annotation][out] */ 
             _Out_  ULONGLONG *fileSize);
         
         DECLSPEC_XFGVIRT(IRdcFileReader, Read)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Read )( 
-            IRdcFileWriter * This,
+            __RPC__in IRdcFileWriter * This,
             /* [annotation][in] */ 
             _In_  ULONGLONG offsetFileStart,
             /* [annotation][in] */ 
@@ -1112,13 +1132,13 @@ EXTERN_C const IID IID_IRdcFileWriter;
         
         DECLSPEC_XFGVIRT(IRdcFileReader, GetFilePosition)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetFilePosition )( 
-            IRdcFileWriter * This,
+            __RPC__in IRdcFileWriter * This,
             /* [annotation][out] */ 
             _Out_  ULONGLONG *offsetFromStart);
         
         DECLSPEC_XFGVIRT(IRdcFileWriter, Write)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Write )( 
-            IRdcFileWriter * This,
+            __RPC__in IRdcFileWriter * This,
             /* [annotation][in] */ 
             _In_  ULONGLONG offsetFileStart,
             /* [annotation][in] */ 
@@ -1128,11 +1148,11 @@ EXTERN_C const IID IID_IRdcFileWriter;
         
         DECLSPEC_XFGVIRT(IRdcFileWriter, Truncate)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Truncate )( 
-            IRdcFileWriter * This);
+            __RPC__in IRdcFileWriter * This);
         
         DECLSPEC_XFGVIRT(IRdcFileWriter, DeleteOnClose)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *DeleteOnClose )( 
-            IRdcFileWriter * This);
+            __RPC__in IRdcFileWriter * This);
         
         END_INTERFACE
     } IRdcFileWriterVtbl;
@@ -1223,7 +1243,7 @@ EXTERN_C const IID IID_IRdcSignatureReader;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IRdcSignatureReader * This,
+            __RPC__in IRdcSignatureReader * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1231,21 +1251,21 @@ EXTERN_C const IID IID_IRdcSignatureReader;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IRdcSignatureReader * This);
+            __RPC__in IRdcSignatureReader * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IRdcSignatureReader * This);
+            __RPC__in IRdcSignatureReader * This);
         
         DECLSPEC_XFGVIRT(IRdcSignatureReader, ReadHeader)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *ReadHeader )( 
-            IRdcSignatureReader * This,
+            __RPC__in IRdcSignatureReader * This,
             /* [annotation][out] */ 
             _Out_  RDC_ErrorCode *rdc_ErrorCode);
         
         DECLSPEC_XFGVIRT(IRdcSignatureReader, ReadSignatures)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *ReadSignatures )( 
-            IRdcSignatureReader * This,
+            __RPC__in IRdcSignatureReader * This,
             /* [annotation][out][in] */ 
             _Inout_  RdcSignaturePointer *rdcSignaturePointer,
             /* [annotation][out] */ 
@@ -1329,7 +1349,7 @@ EXTERN_C const IID IID_IRdcComparator;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IRdcComparator * This,
+            __RPC__in IRdcComparator * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1337,15 +1357,15 @@ EXTERN_C const IID IID_IRdcComparator;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IRdcComparator * This);
+            __RPC__in IRdcComparator * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IRdcComparator * This);
+            __RPC__in IRdcComparator * This);
         
         DECLSPEC_XFGVIRT(IRdcComparator, Process)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Process )( 
-            IRdcComparator * This,
+            __RPC__in IRdcComparator * This,
             /* [annotation][in] */ 
             _In_  BOOL endOfInput,
             /* [annotation][out] */ 
@@ -1470,7 +1490,7 @@ EXTERN_C const IID IID_IRdcLibrary;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IRdcLibrary * This,
+            __RPC__in IRdcLibrary * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1478,15 +1498,15 @@ EXTERN_C const IID IID_IRdcLibrary;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IRdcLibrary * This);
+            __RPC__in IRdcLibrary * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IRdcLibrary * This);
+            __RPC__in IRdcLibrary * This);
         
         DECLSPEC_XFGVIRT(IRdcLibrary, ComputeDefaultRecursionDepth)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *ComputeDefaultRecursionDepth )( 
-            IRdcLibrary * This,
+            __RPC__in IRdcLibrary * This,
             /* [annotation][in] */ 
             _In_  ULONGLONG fileSize,
             /* [annotation][out] */ 
@@ -1494,7 +1514,7 @@ EXTERN_C const IID IID_IRdcLibrary;
         
         DECLSPEC_XFGVIRT(IRdcLibrary, CreateGeneratorParameters)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateGeneratorParameters )( 
-            IRdcLibrary * This,
+            __RPC__in IRdcLibrary * This,
             /* [annotation][in] */ 
             _In_  GeneratorParametersType parametersType,
             /* [annotation][in] */ 
@@ -1504,7 +1524,7 @@ EXTERN_C const IID IID_IRdcLibrary;
         
         DECLSPEC_XFGVIRT(IRdcLibrary, OpenGeneratorParameters)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *OpenGeneratorParameters )( 
-            IRdcLibrary * This,
+            __RPC__in IRdcLibrary * This,
             /* [annotation][in] */ 
             _In_  ULONG size,
             /* [annotation][in] */ 
@@ -1514,7 +1534,7 @@ EXTERN_C const IID IID_IRdcLibrary;
         
         DECLSPEC_XFGVIRT(IRdcLibrary, CreateGenerator)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateGenerator )( 
-            IRdcLibrary * This,
+            __RPC__in IRdcLibrary * This,
             /* [annotation][in] */ 
             _In_  ULONG depth,
             /* [annotation][size_is][in] */ 
@@ -1524,7 +1544,7 @@ EXTERN_C const IID IID_IRdcLibrary;
         
         DECLSPEC_XFGVIRT(IRdcLibrary, CreateComparator)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateComparator )( 
-            IRdcLibrary * This,
+            __RPC__in IRdcLibrary * This,
             /* [annotation][in] */ 
             _In_  IRdcFileReader *iSeedSignaturesFile,
             /* [annotation][in] */ 
@@ -1534,7 +1554,7 @@ EXTERN_C const IID IID_IRdcLibrary;
         
         DECLSPEC_XFGVIRT(IRdcLibrary, CreateSignatureReader)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateSignatureReader )( 
-            IRdcLibrary * This,
+            __RPC__in IRdcLibrary * This,
             /* [annotation][in] */ 
             _In_  IRdcFileReader *iFileReader,
             /* [annotation][out] */ 
@@ -1542,7 +1562,7 @@ EXTERN_C const IID IID_IRdcLibrary;
         
         DECLSPEC_XFGVIRT(IRdcLibrary, GetRDCVersion)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetRDCVersion )( 
-            IRdcLibrary * This,
+            __RPC__in IRdcLibrary * This,
             /* [annotation][out] */ 
             _Out_  ULONG *currentVersion,
             /* [annotation][out] */ 
@@ -1633,7 +1653,7 @@ EXTERN_C const IID IID_ISimilarityReportProgress;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISimilarityReportProgress * This,
+            __RPC__in ISimilarityReportProgress * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1641,15 +1661,15 @@ EXTERN_C const IID IID_ISimilarityReportProgress;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISimilarityReportProgress * This);
+            __RPC__in ISimilarityReportProgress * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISimilarityReportProgress * This);
+            __RPC__in ISimilarityReportProgress * This);
         
         DECLSPEC_XFGVIRT(ISimilarityReportProgress, ReportProgress)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *ReportProgress )( 
-            ISimilarityReportProgress * This,
+            __RPC__in ISimilarityReportProgress * This,
             /* [annotation][in] */ 
             _In_  DWORD percentCompleted);
         
@@ -1726,7 +1746,7 @@ EXTERN_C const IID IID_ISimilarityTableDumpState;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISimilarityTableDumpState * This,
+            __RPC__in ISimilarityTableDumpState * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1734,15 +1754,15 @@ EXTERN_C const IID IID_ISimilarityTableDumpState;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISimilarityTableDumpState * This);
+            __RPC__in ISimilarityTableDumpState * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISimilarityTableDumpState * This);
+            __RPC__in ISimilarityTableDumpState * This);
         
         DECLSPEC_XFGVIRT(ISimilarityTableDumpState, GetNextData)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetNextData )( 
-            ISimilarityTableDumpState * This,
+            __RPC__in ISimilarityTableDumpState * This,
             /* [annotation][in] */ 
             _In_  DWORD resultsSize,
             /* [annotation][out] */ 
@@ -1835,7 +1855,7 @@ EXTERN_C const IID IID_ISimilarityTraitsMappedView;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISimilarityTraitsMappedView * This,
+            __RPC__in ISimilarityTraitsMappedView * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1843,23 +1863,23 @@ EXTERN_C const IID IID_ISimilarityTraitsMappedView;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISimilarityTraitsMappedView * This);
+            __RPC__in ISimilarityTraitsMappedView * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISimilarityTraitsMappedView * This);
+            __RPC__in ISimilarityTraitsMappedView * This);
         
         DECLSPEC_XFGVIRT(ISimilarityTraitsMappedView, Flush)
         /* [local][helpstring] */ HRESULT ( STDMETHODCALLTYPE *Flush )( 
-            ISimilarityTraitsMappedView * This);
+            __RPC__in ISimilarityTraitsMappedView * This);
         
         DECLSPEC_XFGVIRT(ISimilarityTraitsMappedView, Unmap)
         /* [local][helpstring] */ HRESULT ( STDMETHODCALLTYPE *Unmap )( 
-            ISimilarityTraitsMappedView * This);
+            __RPC__in ISimilarityTraitsMappedView * This);
         
         DECLSPEC_XFGVIRT(ISimilarityTraitsMappedView, Get)
         /* [local][helpstring] */ HRESULT ( STDMETHODCALLTYPE *Get )( 
-            ISimilarityTraitsMappedView * This,
+            __RPC__in ISimilarityTraitsMappedView * This,
             /* [annotation][in] */ 
             _In_  unsigned __int64 index,
             /* [annotation][in] */ 
@@ -1871,7 +1891,7 @@ EXTERN_C const IID IID_ISimilarityTraitsMappedView;
         
         DECLSPEC_XFGVIRT(ISimilarityTraitsMappedView, GetView)
         /* [local][helpstring] */ void ( STDMETHODCALLTYPE *GetView )( 
-            ISimilarityTraitsMappedView * This,
+            __RPC__in ISimilarityTraitsMappedView * This,
             /* [annotation][out] */ 
             _Out_  const unsigned char **mappedPageBegin,
             /* [annotation][out] */ 
@@ -1991,7 +2011,7 @@ EXTERN_C const IID IID_ISimilarityTraitsMapping;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISimilarityTraitsMapping * This,
+            __RPC__in ISimilarityTraitsMapping * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1999,31 +2019,31 @@ EXTERN_C const IID IID_ISimilarityTraitsMapping;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISimilarityTraitsMapping * This);
+            __RPC__in ISimilarityTraitsMapping * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISimilarityTraitsMapping * This);
+            __RPC__in ISimilarityTraitsMapping * This);
         
         DECLSPEC_XFGVIRT(ISimilarityTraitsMapping, CloseMapping)
         /* [local][helpstring] */ void ( STDMETHODCALLTYPE *CloseMapping )( 
-            ISimilarityTraitsMapping * This);
+            __RPC__in ISimilarityTraitsMapping * This);
         
         DECLSPEC_XFGVIRT(ISimilarityTraitsMapping, SetFileSize)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetFileSize )( 
-            ISimilarityTraitsMapping * This,
+            __RPC__in ISimilarityTraitsMapping * This,
             /* [annotation][in] */ 
             _In_  unsigned __int64 fileSize);
         
         DECLSPEC_XFGVIRT(ISimilarityTraitsMapping, GetFileSize)
         /* [local][helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetFileSize )( 
-            ISimilarityTraitsMapping * This,
+            __RPC__in ISimilarityTraitsMapping * This,
             /* [annotation][out] */ 
             _Out_  unsigned __int64 *fileSize);
         
         DECLSPEC_XFGVIRT(ISimilarityTraitsMapping, OpenMapping)
         /* [local][helpstring] */ HRESULT ( STDMETHODCALLTYPE *OpenMapping )( 
-            ISimilarityTraitsMapping * This,
+            __RPC__in ISimilarityTraitsMapping * This,
             /* [annotation][in] */ 
             _In_  RdcMappingAccessMode accessMode,
             /* [annotation][in] */ 
@@ -2035,7 +2055,7 @@ EXTERN_C const IID IID_ISimilarityTraitsMapping;
         
         DECLSPEC_XFGVIRT(ISimilarityTraitsMapping, ResizeMapping)
         /* [local][helpstring] */ HRESULT ( STDMETHODCALLTYPE *ResizeMapping )( 
-            ISimilarityTraitsMapping * This,
+            __RPC__in ISimilarityTraitsMapping * This,
             /* [annotation][in] */ 
             _In_  RdcMappingAccessMode accessMode,
             /* [annotation][in] */ 
@@ -2047,13 +2067,13 @@ EXTERN_C const IID IID_ISimilarityTraitsMapping;
         
         DECLSPEC_XFGVIRT(ISimilarityTraitsMapping, GetPageSize)
         /* [local][helpstring] */ void ( STDMETHODCALLTYPE *GetPageSize )( 
-            ISimilarityTraitsMapping * This,
+            __RPC__in ISimilarityTraitsMapping * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pageSize);
         
         DECLSPEC_XFGVIRT(ISimilarityTraitsMapping, CreateView)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateView )( 
-            ISimilarityTraitsMapping * This,
+            __RPC__in ISimilarityTraitsMapping * This,
             /* [annotation][in] */ 
             _In_  DWORD minimumMappedPages,
             /* [annotation][in] */ 
@@ -2189,7 +2209,7 @@ EXTERN_C const IID IID_ISimilarityTraitsTable;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISimilarityTraitsTable * This,
+            __RPC__in ISimilarityTraitsTable * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2197,15 +2217,15 @@ EXTERN_C const IID IID_ISimilarityTraitsTable;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISimilarityTraitsTable * This);
+            __RPC__in ISimilarityTraitsTable * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISimilarityTraitsTable * This);
+            __RPC__in ISimilarityTraitsTable * This);
         
         DECLSPEC_XFGVIRT(ISimilarityTraitsTable, CreateTable)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateTable )( 
-            ISimilarityTraitsTable * This,
+            __RPC__in ISimilarityTraitsTable * This,
             /* [annotation][in] */ 
             _In_  wchar_t *path,
             /* [annotation][in] */ 
@@ -2217,7 +2237,7 @@ EXTERN_C const IID IID_ISimilarityTraitsTable;
         
         DECLSPEC_XFGVIRT(ISimilarityTraitsTable, CreateTableIndirect)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateTableIndirect )( 
-            ISimilarityTraitsTable * This,
+            __RPC__in ISimilarityTraitsTable * This,
             /* [annotation][in] */ 
             _In_  ISimilarityTraitsMapping *mapping,
             /* [annotation][in] */ 
@@ -2227,12 +2247,12 @@ EXTERN_C const IID IID_ISimilarityTraitsTable;
         
         DECLSPEC_XFGVIRT(ISimilarityTraitsTable, CloseTable)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CloseTable )( 
-            ISimilarityTraitsTable * This,
+            __RPC__in ISimilarityTraitsTable * This,
             BOOL isValid);
         
         DECLSPEC_XFGVIRT(ISimilarityTraitsTable, Append)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Append )( 
-            ISimilarityTraitsTable * This,
+            __RPC__in ISimilarityTraitsTable * This,
             /* [annotation][in] */ 
             _In_  SimilarityData *data,
             /* [annotation][in] */ 
@@ -2240,7 +2260,7 @@ EXTERN_C const IID IID_ISimilarityTraitsTable;
         
         DECLSPEC_XFGVIRT(ISimilarityTraitsTable, FindSimilarFileIndex)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *FindSimilarFileIndex )( 
-            ISimilarityTraitsTable * This,
+            __RPC__in ISimilarityTraitsTable * This,
             /* [annotation][in] */ 
             _In_  SimilarityData *similarityData,
             /* [annotation][in] */ 
@@ -2254,13 +2274,13 @@ EXTERN_C const IID IID_ISimilarityTraitsTable;
         
         DECLSPEC_XFGVIRT(ISimilarityTraitsTable, BeginDump)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *BeginDump )( 
-            ISimilarityTraitsTable * This,
+            __RPC__in ISimilarityTraitsTable * This,
             /* [annotation][out] */ 
             _Out_  ISimilarityTableDumpState **similarityTableDumpState);
         
         DECLSPEC_XFGVIRT(ISimilarityTraitsTable, GetLastIndex)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetLastIndex )( 
-            ISimilarityTraitsTable * This,
+            __RPC__in ISimilarityTraitsTable * This,
             /* [annotation][out] */ 
             _Out_  SimilarityFileIndexT *fileIndex);
         
@@ -2390,7 +2410,7 @@ EXTERN_C const IID IID_ISimilarityFileIdTable;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISimilarityFileIdTable * This,
+            __RPC__in ISimilarityFileIdTable * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2398,15 +2418,15 @@ EXTERN_C const IID IID_ISimilarityFileIdTable;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISimilarityFileIdTable * This);
+            __RPC__in ISimilarityFileIdTable * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISimilarityFileIdTable * This);
+            __RPC__in ISimilarityFileIdTable * This);
         
         DECLSPEC_XFGVIRT(ISimilarityFileIdTable, CreateTable)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateTable )( 
-            ISimilarityFileIdTable * This,
+            __RPC__in ISimilarityFileIdTable * This,
             /* [annotation][in] */ 
             _In_  wchar_t *path,
             /* [annotation][in] */ 
@@ -2420,7 +2440,7 @@ EXTERN_C const IID IID_ISimilarityFileIdTable;
         
         DECLSPEC_XFGVIRT(ISimilarityFileIdTable, CreateTableIndirect)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateTableIndirect )( 
-            ISimilarityFileIdTable * This,
+            __RPC__in ISimilarityFileIdTable * This,
             /* [annotation][in] */ 
             _In_  IRdcFileWriter *fileIdFile,
             /* [annotation][in] */ 
@@ -2432,12 +2452,12 @@ EXTERN_C const IID IID_ISimilarityFileIdTable;
         
         DECLSPEC_XFGVIRT(ISimilarityFileIdTable, CloseTable)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CloseTable )( 
-            ISimilarityFileIdTable * This,
+            __RPC__in ISimilarityFileIdTable * This,
             BOOL isValid);
         
         DECLSPEC_XFGVIRT(ISimilarityFileIdTable, Append)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Append )( 
-            ISimilarityFileIdTable * This,
+            __RPC__in ISimilarityFileIdTable * This,
             /* [annotation][in] */ 
             _In_  SimilarityFileId *similarityFileId,
             /* [annotation][out] */ 
@@ -2445,7 +2465,7 @@ EXTERN_C const IID IID_ISimilarityFileIdTable;
         
         DECLSPEC_XFGVIRT(ISimilarityFileIdTable, Lookup)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Lookup )( 
-            ISimilarityFileIdTable * This,
+            __RPC__in ISimilarityFileIdTable * This,
             /* [annotation][in] */ 
             _In_  SimilarityFileIndexT similarityFileIndex,
             /* [annotation][out] */ 
@@ -2453,13 +2473,13 @@ EXTERN_C const IID IID_ISimilarityFileIdTable;
         
         DECLSPEC_XFGVIRT(ISimilarityFileIdTable, Invalidate)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Invalidate )( 
-            ISimilarityFileIdTable * This,
+            __RPC__in ISimilarityFileIdTable * This,
             /* [annotation][in] */ 
             _In_  SimilarityFileIndexT similarityFileIndex);
         
         DECLSPEC_XFGVIRT(ISimilarityFileIdTable, GetRecordCount)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetRecordCount )( 
-            ISimilarityFileIdTable * This,
+            __RPC__in ISimilarityFileIdTable * This,
             /* [annotation][out] */ 
             _Out_  DWORD *recordCount);
         
@@ -2550,7 +2570,7 @@ EXTERN_C const IID IID_IRdcSimilarityGenerator;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IRdcSimilarityGenerator * This,
+            __RPC__in IRdcSimilarityGenerator * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2558,19 +2578,19 @@ EXTERN_C const IID IID_IRdcSimilarityGenerator;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IRdcSimilarityGenerator * This);
+            __RPC__in IRdcSimilarityGenerator * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IRdcSimilarityGenerator * This);
+            __RPC__in IRdcSimilarityGenerator * This);
         
         DECLSPEC_XFGVIRT(IRdcSimilarityGenerator, EnableSimilarity)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *EnableSimilarity )( 
-            IRdcSimilarityGenerator * This);
+            __RPC__in IRdcSimilarityGenerator * This);
         
         DECLSPEC_XFGVIRT(IRdcSimilarityGenerator, Results)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Results )( 
-            IRdcSimilarityGenerator * This,
+            __RPC__in IRdcSimilarityGenerator * This,
             /* [annotation][out] */ 
             _Out_  SimilarityData *similarityData);
         
@@ -2650,7 +2670,7 @@ EXTERN_C const IID IID_IFindSimilarResults;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IFindSimilarResults * This,
+            __RPC__in IFindSimilarResults * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2658,21 +2678,21 @@ EXTERN_C const IID IID_IFindSimilarResults;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IFindSimilarResults * This);
+            __RPC__in IFindSimilarResults * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IFindSimilarResults * This);
+            __RPC__in IFindSimilarResults * This);
         
         DECLSPEC_XFGVIRT(IFindSimilarResults, GetSize)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetSize )( 
-            IFindSimilarResults * This,
+            __RPC__in IFindSimilarResults * This,
             /* [annotation][out] */ 
             _Out_  DWORD *size);
         
         DECLSPEC_XFGVIRT(IFindSimilarResults, GetNextFileId)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetNextFileId )( 
-            IFindSimilarResults * This,
+            __RPC__in IFindSimilarResults * This,
             /* [annotation][out] */ 
             _Out_  DWORD *numTraitsMatched,
             /* [annotation][out] */ 
@@ -2798,7 +2818,7 @@ EXTERN_C const IID IID_ISimilarity;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISimilarity * This,
+            __RPC__in ISimilarity * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2806,15 +2826,15 @@ EXTERN_C const IID IID_ISimilarity;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISimilarity * This);
+            __RPC__in ISimilarity * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISimilarity * This);
+            __RPC__in ISimilarity * This);
         
         DECLSPEC_XFGVIRT(ISimilarity, CreateTable)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateTable )( 
-            ISimilarity * This,
+            __RPC__in ISimilarity * This,
             /* [annotation][in] */ 
             _In_  wchar_t *path,
             /* [annotation][in] */ 
@@ -2828,7 +2848,7 @@ EXTERN_C const IID IID_ISimilarity;
         
         DECLSPEC_XFGVIRT(ISimilarity, CreateTableIndirect)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateTableIndirect )( 
-            ISimilarity * This,
+            __RPC__in ISimilarity * This,
             /* [annotation][in] */ 
             _In_  ISimilarityTraitsMapping *mapping,
             /* [annotation][in] */ 
@@ -2842,13 +2862,13 @@ EXTERN_C const IID IID_ISimilarity;
         
         DECLSPEC_XFGVIRT(ISimilarity, CloseTable)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CloseTable )( 
-            ISimilarity * This,
+            __RPC__in ISimilarity * This,
             /* [annotation][in] */ 
             _In_  BOOL isValid);
         
         DECLSPEC_XFGVIRT(ISimilarity, Append)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Append )( 
-            ISimilarity * This,
+            __RPC__in ISimilarity * This,
             /* [annotation][in] */ 
             _In_  SimilarityFileId *similarityFileId,
             /* [annotation][in] */ 
@@ -2856,7 +2876,7 @@ EXTERN_C const IID IID_ISimilarity;
         
         DECLSPEC_XFGVIRT(ISimilarity, FindSimilarFileId)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *FindSimilarFileId )( 
-            ISimilarity * This,
+            __RPC__in ISimilarity * This,
             /* [annotation][in] */ 
             _In_  SimilarityData *similarityData,
             /* [annotation][in] */ 
@@ -2868,7 +2888,7 @@ EXTERN_C const IID IID_ISimilarity;
         
         DECLSPEC_XFGVIRT(ISimilarity, CopyAndSwap)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CopyAndSwap )( 
-            ISimilarity * This,
+            __RPC__in ISimilarity * This,
             /* [annotation][in] */ 
             _In_  ISimilarity *newSimilarityTables,
             /* [annotation][in] */ 
@@ -2876,7 +2896,7 @@ EXTERN_C const IID IID_ISimilarity;
         
         DECLSPEC_XFGVIRT(ISimilarity, GetRecordCount)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetRecordCount )( 
-            ISimilarity * This,
+            __RPC__in ISimilarity * This,
             /* [annotation][out] */ 
             _Out_  DWORD *recordCount);
         

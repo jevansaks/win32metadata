@@ -80,6 +80,12 @@ extern "C"{
 /* interface __MIDL_itf_wsbapp_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Server2008_ IWsbApplicationAsync;
+struct _Win32_SupportedOS_Server2008_ IWsbApplicationBackupSupport;
+struct _Win32_SupportedOS_Server2008_ IWsbApplicationRestoreSupport;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -106,17 +112,17 @@ EXTERN_C const IID IID_IWsbApplicationBackupSupport;
     public:
         virtual HRESULT STDMETHODCALLTYPE CheckConsistency( 
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszWriterMetadata,
+            _In_opt_  LPWSTR wszWriterMetadata,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszComponentName,
+            _In_opt_  LPWSTR wszComponentName,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszComponentLogicalPath,
+            _In_opt_  LPWSTR wszComponentLogicalPath,
             /* [annotation][in][range] */ 
             _In_  DWORD cVolumes,
             /* [annotation][size_is][string][unique][in] */ 
-            _In_reads_(cVolumes)  LPWSTR *rgwszSourceVolumePath,
+            _In_reads_opt_(cVolumes)  LPWSTR *rgwszSourceVolumePath,
             /* [annotation][size_is][string][unique][in] */ 
-            _In_reads_(cVolumes)  LPWSTR *rgwszSnapshotVolumePath,
+            _In_reads_opt_(cVolumes)  LPWSTR *rgwszSnapshotVolumePath,
             /* [annotation][out] */ 
             _Out_  IWsbApplicationAsync **ppAsync) = 0;
         
@@ -149,17 +155,17 @@ EXTERN_C const IID IID_IWsbApplicationBackupSupport;
         HRESULT ( STDMETHODCALLTYPE *CheckConsistency )( 
             __RPC__in IWsbApplicationBackupSupport * This,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszWriterMetadata,
+            _In_opt_  LPWSTR wszWriterMetadata,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszComponentName,
+            _In_opt_  LPWSTR wszComponentName,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszComponentLogicalPath,
+            _In_opt_  LPWSTR wszComponentLogicalPath,
             /* [annotation][in][range] */ 
             _In_  DWORD cVolumes,
             /* [annotation][size_is][string][unique][in] */ 
-            _In_reads_(cVolumes)  LPWSTR *rgwszSourceVolumePath,
+            _In_reads_opt_(cVolumes)  LPWSTR *rgwszSourceVolumePath,
             /* [annotation][size_is][string][unique][in] */ 
-            _In_reads_(cVolumes)  LPWSTR *rgwszSnapshotVolumePath,
+            _In_reads_opt_(cVolumes)  LPWSTR *rgwszSnapshotVolumePath,
             /* [annotation][out] */ 
             _Out_  IWsbApplicationAsync **ppAsync);
         
@@ -217,21 +223,21 @@ EXTERN_C const IID IID_IWsbApplicationRestoreSupport;
     public:
         virtual HRESULT STDMETHODCALLTYPE PreRestore( 
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszWriterMetadata,
+            _In_opt_  LPWSTR wszWriterMetadata,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszComponentName,
+            _In_opt_  LPWSTR wszComponentName,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszComponentLogicalPath,
+            _In_opt_  LPWSTR wszComponentLogicalPath,
             /* [annotation][in] */ 
             _In_  BOOLEAN bNoRollForward) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE PostRestore( 
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszWriterMetadata,
+            _In_opt_  LPWSTR wszWriterMetadata,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszComponentName,
+            _In_opt_  LPWSTR wszComponentName,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszComponentLogicalPath,
+            _In_opt_  LPWSTR wszComponentLogicalPath,
             /* [annotation][in] */ 
             _In_  BOOLEAN bNoRollForward) = 0;
         
@@ -280,11 +286,11 @@ EXTERN_C const IID IID_IWsbApplicationRestoreSupport;
         HRESULT ( STDMETHODCALLTYPE *PreRestore )( 
             __RPC__in IWsbApplicationRestoreSupport * This,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszWriterMetadata,
+            _In_opt_  LPWSTR wszWriterMetadata,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszComponentName,
+            _In_opt_  LPWSTR wszComponentName,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszComponentLogicalPath,
+            _In_opt_  LPWSTR wszComponentLogicalPath,
             /* [annotation][in] */ 
             _In_  BOOLEAN bNoRollForward);
         
@@ -292,11 +298,11 @@ EXTERN_C const IID IID_IWsbApplicationRestoreSupport;
         HRESULT ( STDMETHODCALLTYPE *PostRestore )( 
             __RPC__in IWsbApplicationRestoreSupport * This,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszWriterMetadata,
+            _In_opt_  LPWSTR wszWriterMetadata,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszComponentName,
+            _In_opt_  LPWSTR wszComponentName,
             /* [annotation][string][unique][in] */ 
-            _In_  LPWSTR wszComponentLogicalPath,
+            _In_opt_  LPWSTR wszComponentLogicalPath,
             /* [annotation][in] */ 
             _In_  BOOLEAN bNoRollForward);
         

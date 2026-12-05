@@ -1,3 +1,10 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ INotifyReplica;
+struct _Win32_SupportedOS_WindowsXP_ IReconcilableObject;
+struct _Win32_SupportedOS_WindowsXP_ IReconcileInitiator;
+#endif
+
 //
 //    Copyright (C) Microsoft.  All rights reserved.
 //

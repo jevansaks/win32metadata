@@ -1,3 +1,24 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IFsrmClassificationManager;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IFsrmClassificationManager2;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmClassificationRule;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmClassifierModuleDefinition;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmClassifierModuleImplementation;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmPipelineModuleConnector;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmPipelineModuleDefinition;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmPipelineModuleImplementation;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmProperty;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmPropertyBag;")
+cpp_quote("struct _Win32_SupportedOS_Server2012_ IFsrmPropertyBag2;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmPropertyDefinition;")
+cpp_quote("struct _Win32_SupportedOS_Server2012_ IFsrmPropertyDefinition2;")
+cpp_quote("struct _Win32_SupportedOS_Server2012_ IFsrmPropertyDefinitionValue;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmRule;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmStorageModuleDefinition;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmStorageModuleImplementation;")
+cpp_quote("#endif")
+
 //////////////////////////////////////
 //        Imports
 //

@@ -1,3 +1,10 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ ICommonQuery;
+struct _Win32_SupportedOS_WindowsVista_ IPersistQuery;
+struct _Win32_SupportedOS_WindowsVista_ IQueryForm;
+#endif
+
 //
 //    Copyright (C) Microsoft.  All rights reserved.
 //

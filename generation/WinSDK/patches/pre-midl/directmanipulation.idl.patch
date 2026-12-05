@@ -1,0 +1,31 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/directmanipulation.idl b/generation/WinSDK/RecompiledIdlHeaders/um/directmanipulation.idl
+index 00c2f9cf..63c15248 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/directmanipulation.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/directmanipulation.idl
+@@ -1,3 +1,25 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IDirectManipulationAutoScrollBehavior;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IDirectManipulationCompositor;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IDirectManipulationCompositor2;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IDirectManipulationContent;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IDirectManipulationDeferContactService;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IDirectManipulationDragDropBehavior;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IDirectManipulationDragDropEventHandler;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IDirectManipulationFrameInfoProvider;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IDirectManipulationInteractionEventHandler;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IDirectManipulationManager;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IDirectManipulationManager2;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IDirectManipulationManager3;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IDirectManipulationPrimaryContent;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IDirectManipulationUpdateHandler;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IDirectManipulationUpdateManager;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IDirectManipulationViewport;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IDirectManipulationViewport2;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IDirectManipulationViewportEventHandler;")
++cpp_quote("#endif")
++
+ //****************************************************************************
+ //
+ //  Copyright (c) Microsoft Corporation. All rights reserved.

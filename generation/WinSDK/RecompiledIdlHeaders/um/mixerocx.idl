@@ -1,3 +1,9 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMixerOCX;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMixerOCXNotify;")
+cpp_quote("#endif")
+
 // Copyright (c) 1998  Microsoft Corporation.  All Rights Reserved.
 cpp_quote("#include <winapifamily.h>")
 

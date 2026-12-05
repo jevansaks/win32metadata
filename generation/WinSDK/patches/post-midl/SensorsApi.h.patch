@@ -1,0 +1,20 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/SensorsApi.h b/generation/WinSDK/RecompiledIdlHeaders/um/SensorsApi.h
+index b785a60d..fa4f2a30 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/SensorsApi.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/SensorsApi.h
+@@ -1,3 +1,14 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows8_ ILocationPermissions;
++struct _Win32_SupportedOS_Windows7_ ISensor;
++struct _Win32_SupportedOS_Windows7_ ISensorCollection;
++struct _Win32_SupportedOS_Windows7_ ISensorDataReport;
++struct _Win32_SupportedOS_Windows7_ ISensorEvents;
++struct _Win32_SupportedOS_Windows7_ ISensorManager;
++struct _Win32_SupportedOS_Windows7_ ISensorManagerEvents;
++#endif
++
+ 
+ 
+ /* this ALWAYS GENERATED file contains the definitions for the interfaces */

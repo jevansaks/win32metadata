@@ -3366,6 +3366,7 @@ LsaSetCAPs(
     _In_ ULONG Flags
     );
 
+_Win32_SupportedOS_Windows8_
 NTSTATUS
 NTAPI
 LsaGetAppliedCAPIDs(
@@ -3374,6 +3375,7 @@ LsaGetAppliedCAPIDs(
     _Out_ PULONG CAPIDCount
     );
 
+_Win32_SupportedOS_Windows8_
 NTSTATUS
 NTAPI
 LsaQueryCAPs(
@@ -3875,6 +3877,7 @@ LsaOpenTrustedDomainByName(
     );
 
 
+_Win32_SupportedOS_WindowsXP_
 NTSTATUS
 NTAPI
 LsaQueryTrustedDomainInfo(

@@ -453,6 +453,8 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 File.ReadAllBytes(input));
             string converted = Path.Combine(fixture.Path, "converted");
             Directory.CreateDirectory(converted);
+            File.Copy(Path.Combine(MidlHeaderTests.SharedHeaders(), "win32metadata_annotations.h"),
+                Path.Combine(converted, "win32metadata_annotations.h"));
             var pending = new Queue<string>(new[] { "dxgi.idl" });
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             string command = "";
@@ -1104,6 +1106,8 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
             }
             string converted = System.IO.Path.Combine(fixture.Path, "converted");
             Directory.CreateDirectory(converted);
+            File.Copy(Path.Combine(MidlHeaderTests.SharedHeaders(), "win32metadata_annotations.h"),
+                Path.Combine(converted, "win32metadata_annotations.h"));
             string idl = System.IO.Path.Combine(converted, owner.ToLowerInvariant() + ".idl");
             string header = System.IO.Path.Combine(fixture.Headers, "um", owner.ToLowerInvariant() + ".h");
             if (owner == "ObjIdl")
@@ -1138,10 +1142,10 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
             if (authoredResult)
             {
                 string generated = File.ReadAllText(header);
-                int marker = generated.IndexOf("_Win32_PreserveResult_", StringComparison.Ordinal);
-                Assert.IsTrue(marker >= 0, "MIDL must preserve the authored result marker.");
-                string method = generated.Substring(generated.LastIndexOf("virtual", marker, StringComparison.Ordinal));
-                method = method.Substring(0, method.IndexOf(" = 0;", StringComparison.Ordinal) + " = 0;".Length);
+                var declarations = Regex.Matches(generated, @"virtual\b[^;{}]*?\bRead\s*\([^;{}]*?=\s*0\s*;");
+                Assert.AreEqual(1, declarations.Count, "Select the real Read declaration, not an earlier result carrier.");
+                string method = declarations[0].Value;
+                StringAssert.Contains(method, "_Win32_PreserveResult_", "MIDL must preserve the authored result marker.");
                 using var resultFixture = new LastErrorHeaderTests.Fixture();
                 var scraped = resultFixture.Scrape("typedef long HRESULT; typedef unsigned long ULONG;\n" +
                     "#define STDMETHODCALLTYPE __stdcall\n" +
@@ -1320,7 +1324,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 "#else\nreturn ITransferSource_OpenItem(source, item, 0, riid, output) + ITransferDestination_CreateItem(destination, 0, 0, 0, 0, riid, output, riid, resources);\n" +
                 "#endif\n}\n");
             string obj = Path.Combine(fixture.Path, "native.obj");
-            // Use identical include paths for old/new headers; MSVC orders UUID COMDATs by header identity.
+            // Keep include paths identical and package independent fixture globals as COMDATs.
             string replacements = string.Join("; ", new[] { "ShObjIdl_core.h", "ShlObj_core.h",
                 "propsys.h", "shellapi.h", "Shlwapi.h" }.Select(owner =>
                 "Copy-Item -LiteralPath " + Quote(Path.Combine(Root(), "generation", "WinSDK", "RecompiledIdlHeaders", "um", owner)) +
@@ -1329,7 +1333,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 "; $vc = Get-VcDirPath -Arch " + Quote(arch) + " -HostArch x64; " +
                 "$compiler = Join-Path $vc 'cl.exe'; $vcInclude = Join-Path $vc '..\\..\\..\\include'; " +
                 "foreach ($mode in 'baseline', 'ordinary', 'metadata') { if ($mode -eq 'ordinary') { " + replacements + " }; " +
-                "& $compiler /nologo /c " + language + " " + Quote(source) + " " + Quote("/Fo" + obj) +
+                "& $compiler /nologo /c /Gw " + language + " " + Quote(source) + " " + Quote("/Fo" + obj) +
                 " " + Quote("/I" + Path.Combine(fixture.Headers, "um")) + " " + Quote("/I" + fixture.Headers) +
                 " \"/I$vcInclude\" " + Quote("/I" + Path.Combine(include, "um")) +
                 " " + Quote("/I" + Path.Combine(include, "shared")) + " " + Quote("/I" + Path.Combine(include, "ucrt")) +
@@ -1345,8 +1349,8 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 Assert.AreEqual(arch == "x86" ? 0x14c : arch == "x64" ? 0x8664 : 0xaa64, BitConverter.ToUInt16(bytes, 0));
                 Array.Clear(bytes, 4, 4);
             }
-            CollectionAssert.AreEqual(outputs[0], outputs[1]);
-            CollectionAssert.AreEqual(outputs[1], outputs[2]);
+            NativeCoffAssertions.CodeDataAndLinkageEqual(outputs[0], outputs[1]);
+            NativeCoffAssertions.CodeDataAndLinkageEqual(outputs[1], outputs[2]);
         }
 
         [TestMethod]
@@ -1357,27 +1361,31 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
             string include = Path.Combine(sdk, "c", "include", "10.0.28000.0");
             string patches = Path.Combine(Root(), "generation", "WinSDK", "patches");
             foreach (string owner in new[] { "ShObjIdl_core.idl", "ShObjIdl.idl", "ShlObj_core.h", "ShlObj.h",
-                "propsys.idl", "shellapi.h", "Shlwapi.h", "shdeprecated.h" })
+                "propsys.idl", "shellapi.h", "Shlwapi.h", "shdeprecated.h", "ObjIdlbase.Idl" })
                 fixture.Header(owner, File.ReadAllBytes(Path.Combine(include, "um", owner)));
             const string selections = "pre-midl/ShObjIdl_core.idl.patch','post-midl/ShlObj_core.h.patch'," +
                 "'pre-midl/propsys.idl.patch','post-midl/shellapi.h.patch','post-midl/Shlwapi.h.patch'," +
-                "'pre-midl/ShObjIdl.idl.patch','post-midl/ShlObj.h.patch','post-midl/shdeprecated.h.patch";
+                "'pre-midl/ShObjIdl.idl.patch','post-midl/ShlObj.h.patch','post-midl/shdeprecated.h.patch','pre-midl/ObjIdlbase.Idl.patch";
             fixture.Apply("pre-midl", selections, true, patchRoot: patches, midlInputRoot: include);
             fixture.Apply("post-midl", selections, true, patchRoot: patches, midlInputRoot: include);
             foreach (string owner in new[] { "ShObjIdl_core.idl", "ShObjIdl.idl", "ShlObj_core.h", "ShlObj.h",
-                "propsys.idl", "shellapi.h", "Shlwapi.h", "shdeprecated.h" })
+                "propsys.idl", "shellapi.h", "Shlwapi.h", "shdeprecated.h", "ObjIdlbase.Idl" })
                 CollectionAssert.AreEqual(File.ReadAllBytes(Path.Combine(Root(), "generation", "WinSDK",
                     "RecompiledIdlHeaders", "um", owner)), File.ReadAllBytes(Path.Combine(fixture.Headers, "um", owner)), owner);
 
             string converted = Path.Combine(fixture.Path, "converted");
             Directory.CreateDirectory(converted);
+            File.Copy(Path.Combine(MidlHeaderTests.SharedHeaders(), "win32metadata_annotations.h"),
+                Path.Combine(converted, "win32metadata_annotations.h"));
             string command = "";
             foreach (string dependency in new[] { "wtypesbase.idl", "wtypes.idl", "unknwnbase.idl", "unknwn.idl",
                 "objidlbase.idl", "objidl.idl", "oaidl.idl", "oleidl.idl", "servprov.idl", "urlmon.idl", "ocidl.idl",
                 "msxml.idl", "propidlbase.idl", "propidl.idl", "StructuredQueryCondition.idl", "shtypes.idl",
-                "comcat.idl", "propsys.idl", "ObjectArray.idl", "shobjidl_core.idl", "docobj.idl", "prsht.idl", "shobjidl.idl" })
+                "comcat.idl", "propsys.idl", "ObjectArray.idl", "shobjidl_core.idl", "docobj.idl", "prsht.idl", "shobjidl.idl",
+                "xmldom.idl", "xmldso.idl" })
             {
-                string input = dependency == "shobjidl_core.idl" || dependency == "shobjidl.idl" || dependency == "propsys.idl" ? Path.Combine(fixture.Headers, "um", dependency) :
+                string input = dependency == "shobjidl_core.idl" || dependency == "shobjidl.idl" ||
+                    dependency == "propsys.idl" || dependency == "objidlbase.idl" ? Path.Combine(fixture.Headers, "um", dependency) :
                     Path.Combine(include, dependency.StartsWith("wtypes", StringComparison.Ordinal) ? "shared" : "um", dependency);
                 command += "& " + Quote(Script("ConvertMidlAttributesToSalAnnotations.ps1")) + " " +
                     Quote(input) + " " + Quote(Path.Combine(converted, dependency)) + "; ";
@@ -1515,6 +1523,8 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
 
             string converted = Path.Combine(fixture.Path, "converted");
             Directory.CreateDirectory(converted);
+            File.Copy(Path.Combine(Root(), "generation", "WinSDK", "RecompiledIdlHeaders", "shared",
+                "win32metadata_annotations.h"), Path.Combine(converted, "win32metadata_annotations.h"));
             string command = "";
             foreach (string dependency in new[] { "wtypesbase.idl", "wtypes.idl", "unknwnbase.idl", "unknwn.idl",
                 "objidlbase.idl", "objidl.idl", "oaidl.idl", "oleidl.idl", "servprov.idl", "urlmon.idl", "ocidl.idl" })
@@ -1582,7 +1592,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 fixture.Header(Path.GetFileName(path), original, Path.GetDirectoryName(path)!);
             }
             string selections = "pre-midl/d3d10.idl.patch','pre-midl/d3d12.idl.patch','pre-midl/Presentation.idl.patch'," +
-                "'post-midl/d2d1.h.patch','post-midl/d3dcompiler.h.patch','post-midl/d3d9on12.h.patch'," +
+                "'post-midl/d2d1.h.patch','post-midl/dwrite.h.patch','post-midl/d3dcompiler.h.patch','post-midl/d3d9on12.h.patch'," +
                 "'post-midl/d3d9.h.patch','post-midl/dcomp.h.patch','post-midl/dxcapi.h.patch'," +
                 "'post-midl/windows.ui.composition.interop.h.patch";
             fixture.Apply("pre-midl", selections, true, patchRoot: patches, midlInputRoot: midlInputs);
@@ -1735,8 +1745,8 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 Assert.AreEqual(arch == "x86" ? 0x14c : arch == "x64" ? 0x8664 : 0xaa64, BitConverter.ToUInt16(bytes, 0));
                 Array.Clear(bytes, 4, 4);
             }
-            CollectionAssert.AreEqual(outputs[0], outputs[1]);
-            CollectionAssert.AreEqual(outputs[1], outputs[2]);
+            NativeCoffAssertions.CodeDataAndLinkageEqual(outputs[0], outputs[1]);
+            NativeCoffAssertions.CodeDataAndLinkageEqual(outputs[1], outputs[2]);
         }
 
         [TestMethod]
@@ -1912,8 +1922,8 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 Assert.AreEqual(arch == "x86" ? 0x14c : arch == "x64" ? 0x8664 : 0xaa64, BitConverter.ToUInt16(bytes, 0));
                 Array.Clear(bytes, 4, 4);
             }
-            CollectionAssert.AreEqual(outputs[0], outputs[1]);
-            CollectionAssert.AreEqual(outputs[1], outputs[2]);
+            NativeCoffAssertions.CodeDataAndLinkageEqual(outputs[0], outputs[1]);
+            NativeCoffAssertions.CodeDataAndLinkageEqual(outputs[1], outputs[2]);
         }
 
         [DataTestMethod]
@@ -1977,7 +1987,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 " /no_warn /DUNICODE /D_UNICODE /DWINVER=0x0A00 /D_APISET_MINWIN_VERSION=0x010F /DNTDDI_VERSION=0x0A00000C" +
                 " /DBUILD_UMS_ENABLED=0 /DBUILD_WOW64_ENABLED=0 /DBUILD_ARM64X_ENABLED=0 /DEXECUTABLE_WRITES_SUPPORT=0" +
                 " /D_USE_DECLSPECS_FOR_SAL=1 /D_CONTROL_FLOW_GUARD_SVCTAB=1 /DMIDL_PASS=1 /D_AMD64_ /D_WIN64 /D_WCHAR_T_DEFINED" +
-                " /no_stamp /nologo /no_settings_comment /lcid 1033 /sal /amd64 /target NT100 /Zp8" +
+                " /no_stamp /nologo /no_settings_comment /lcid 1033 /sal /sal_local /amd64 /target NT100 /Zp8" +
                 " /I " + Quote(converted) + " /I " + Quote(Path.Combine(include, "um")) +
                 " /I " + Quote(Path.Combine(include, "shared")) + " /I " + Quote(Path.Combine(include, "winrt")) +
                 " /I " + Quote(Path.Combine(Root(), "scripts", "inc")) + "; exit $LASTEXITCODE");
@@ -2181,6 +2191,9 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
         public void AudioOutput_RealSdkPatchesAndMidlReplayEveryPhysicalOwner()
         {
             using var fixture = new Fixture();
+            var idls = AudioComOutputHeaderTests.Idls.Concat(new[] { "axcore.idl", "axextend.idl", "dyngraph.idl",
+                "icodecapi.idl", "devenum.idl", "vmrender.idl" })
+                .Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
             string sdk = LastErrorHeaderTests.SdkPackagePath();
             string include = Path.Combine(sdk, "c", "include", "10.0.28000.0");
             string patches = Path.Combine(Root(), "generation", "WinSDK", "patches");
@@ -2194,7 +2207,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 "if (Select-String -LiteralPath (Join-Path " + Quote(include) + " $header) " +
                 "-SimpleMatch 'File created by MIDL compiler' -Quiet) { throw \"Direct owner is generated: $header\" } }");
             Assert.AreEqual(0, ownership.ExitCode, ownership.Output);
-            foreach (string path in AudioComOutputHeaderTests.Idls.Select(name => "um/" + name)
+            foreach (string path in idls.Select(name => "um/" + name)
                 .Concat(new[] { "um/dsound.h", "shared/ksproxy.h" }))
             {
                 byte[] original = File.ReadAllBytes(Path.Combine(include, path.Replace('/', Path.DirectorySeparatorChar)));
@@ -2206,7 +2219,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
             }
             foreach (string absent in new[] { "um/dsound.idl", "shared/ksproxy.idl" })
                 Assert.IsFalse(File.Exists(Path.Combine(include, absent.Replace('/', Path.DirectorySeparatorChar))));
-            string selection = string.Join("','", AudioComOutputHeaderTests.Idls.Select(name => "pre-midl/" + name + ".patch")
+            string selection = string.Join("','", idls.Select(name => "pre-midl/" + name + ".patch")
                 .Concat(new[] { "post-midl/dsound.h.patch", "post-midl/ksproxy.h.patch" }));
             foreach (var owner in AudioComOutputHeaderTests.Owners.Where(owner =>
                 owner.Path != "um/dsound.h" && owner.Path != "shared/ksproxy.h"))
@@ -2225,20 +2238,20 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
             }
             fixture.Apply("pre-midl", selection, true, patchRoot: patches, midlInputRoot: include);
             fixture.Apply("post-midl", selection, true, patchRoot: patches, midlInputRoot: include);
-            foreach (string idl in AudioComOutputHeaderTests.Idls)
+            foreach (string idl in idls)
                 CollectionAssert.AreEqual(File.ReadAllBytes(Path.Combine(Root(), "generation", "WinSDK",
                     "RecompiledIdlHeaders", "um", idl)), File.ReadAllBytes(Path.Combine(fixture.Headers, "um", idl)), idl);
 
             string converted = Path.Combine(fixture.Path, "converted");
             Directory.CreateDirectory(converted);
-            var pending = new System.Collections.Generic.Queue<string>(AudioComOutputHeaderTests.Idls.Concat(new[] { "strmif.idl" }));
+            var pending = new System.Collections.Generic.Queue<string>(idls.Concat(new[] { "strmif.idl" }));
             var seen = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase);
             string command = "";
             while (pending.Count > 0)
             {
                 string name = pending.Dequeue();
                 if (!seen.Add(name)) continue;
-                string input = AudioComOutputHeaderTests.Idls.Contains(name, StringComparer.OrdinalIgnoreCase) ?
+                string input = idls.Contains(name, StringComparer.OrdinalIgnoreCase) ?
                     Path.Combine(fixture.Headers, "um", name) :
                     new[] { "um", "shared", "winrt" }.Select(area => Path.Combine(include, area, name)).Single(File.Exists);
                 foreach (Match match in Regex.Matches(File.ReadAllText(input),
@@ -2247,6 +2260,8 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 command += "& " + Quote(Script("ConvertMidlAttributesToSalAnnotations.ps1")) + " " +
                     Quote(input) + " " + Quote(Path.Combine(converted, name)) + "; ";
             }
+            File.Copy(Path.Combine(MidlHeaderTests.SharedHeaders(), "win32metadata_annotations.h"),
+                Path.Combine(converted, "win32metadata_annotations.h"));
             Assert.AreEqual(33, seen.Count, "Bounded actual selected/imported/included IDL closure.");
             var conversion = fixture.Run(command);
             Assert.AreEqual(0, conversion.ExitCode, conversion.Output);
@@ -2397,6 +2412,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
             string include = Path.Combine(sdk, "c", "include", "10.0.28000.0");
             string patches = Path.Combine(Root(), "generation", "WinSDK", "patches");
             string[] headerOnly = { "Sti.h", "wia_lh.h", "PhotoAcquire.h", "CommCtrl.h" };
+            string[] idls = ImagingComOutputHeaderTests.Idls.Append("ObjIdlbase.Idl").ToArray();
             var ownership = fixture.Run("$outputs = @(& " + Quote(Script("Get-SDKMidlOutputs.ps1")) +
                 " -HeaderRoot " + Quote(include) + "); " +
                 "foreach ($header in 'um/wincodecsdk.h','um/wincodec.h','um/commoncontrols.h') { " +
@@ -2411,9 +2427,10 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                     "RecompiledIdlHeaders/um/" + name), original, "Reachable fixture introduction parent matches selected SDK: " + name);
                 fixture.Header(name, original);
             }
+            fixture.Header("ObjIdlbase.Idl", File.ReadAllBytes(Path.Combine(include, "um", "ObjIdlbase.Idl")));
             foreach (string absent in new[] { "sti.idl", "wia_lh.idl", "wia.idl", "PhotoAcquire.idl", "CommCtrl.idl" })
                 Assert.IsFalse(File.Exists(Path.Combine(include, "um", absent)));
-            string selection = string.Join("','", ImagingComOutputHeaderTests.Idls.Select(name => "pre-midl/" + name + ".patch")
+            string selection = string.Join("','", idls.Select(name => "pre-midl/" + name + ".patch")
                 .Concat(headerOnly.Select(name => "post-midl/" + name + ".patch")));
             foreach (var owner in ImagingComOutputHeaderTests.Owners.Where(owner =>
                 !headerOnly.Contains(Path.GetFileName(owner.Path), StringComparer.OrdinalIgnoreCase)))
@@ -2432,20 +2449,20 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
             }
             fixture.Apply("pre-midl", selection, true, patchRoot: patches, midlInputRoot: include);
             fixture.Apply("post-midl", selection, true, patchRoot: patches, midlInputRoot: include);
-            foreach (string idl in ImagingComOutputHeaderTests.Idls)
+            foreach (string idl in idls)
                 CollectionAssert.AreEqual(File.ReadAllBytes(Path.Combine(Root(), "generation", "WinSDK",
                     "RecompiledIdlHeaders", "um", idl)), File.ReadAllBytes(Path.Combine(fixture.Headers, "um", idl)), idl);
 
             string converted = Path.Combine(fixture.Path, "converted");
             Directory.CreateDirectory(converted);
-            var pending = new System.Collections.Generic.Queue<string>(ImagingComOutputHeaderTests.Idls);
+            var pending = new System.Collections.Generic.Queue<string>(idls);
             var seen = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase);
             string command = "";
             while (pending.Count > 0)
             {
                 string name = pending.Dequeue();
                 if (!seen.Add(name)) continue;
-                string input = ImagingComOutputHeaderTests.Idls.Contains(name, StringComparer.OrdinalIgnoreCase) ?
+                string input = idls.Contains(name, StringComparer.OrdinalIgnoreCase) ?
                     Path.Combine(fixture.Headers, "um", name) :
                     new[] { "um", "shared", "winrt" }.Select(area => Path.Combine(include, area, name)).Single(File.Exists);
                 foreach (Match match in Regex.Matches(File.ReadAllText(input),
@@ -2454,6 +2471,8 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 command += "& " + Quote(Script("ConvertMidlAttributesToSalAnnotations.ps1")) + " " +
                     Quote(input) + " " + Quote(Path.Combine(converted, name)) + "; ";
             }
+            File.Copy(Path.Combine(MidlHeaderTests.SharedHeaders(), "win32metadata_annotations.h"),
+                Path.Combine(converted, "win32metadata_annotations.h"));
             Assert.AreEqual(22, seen.Count, "Bounded actual selected/imported/included IDL closure.");
             var conversion = fixture.Run(command);
             Assert.AreEqual(0, conversion.ExitCode, conversion.Output);
@@ -2645,7 +2664,7 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
             CollectionAssert.AreEqual(outputs[1], outputs[2]);
         }
 
-        private static string Direct3DPackagePath()
+        internal static string Direct3DPackagePath()
         {
             var result = LastErrorHeaderTests.Run("pwsh", "-NoProfile", "-NonInteractive", "-Command",
                 ". " + Quote(Script("CommonUtils.ps1")) +

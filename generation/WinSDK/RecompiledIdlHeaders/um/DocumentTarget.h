@@ -132,6 +132,12 @@ extern "C"{
 /* interface __MIDL_itf_documenttarget_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IPrintDocumentPackageStatusEvent;
+struct _Win32_SupportedOS_Windows8_ IPrintDocumentPackageTarget;
+struct _Win32_SupportedOS_Windows8_ IPrintDocumentPackageTargetFactory;
+#endif
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -477,7 +483,7 @@ EXTERN_C const IID IID_IPrintDocumentPackageStatusEvent;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IPrintDocumentPackageStatusEvent * This,
+            __RPC__in IPrintDocumentPackageStatusEvent * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 

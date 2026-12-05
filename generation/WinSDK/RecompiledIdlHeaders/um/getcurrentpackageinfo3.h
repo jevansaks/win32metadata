@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 #include <windows.h>
 #include <appmodel.h>
 
@@ -10,6 +11,7 @@ enum PackageInfo3Type
 	PackageInfo3Type_PackageInfoGeneration = 16,
 } PackageInfoType;
 
+_Win32_ImportLibrary_("KERNEL32.dll")
 HRESULT GetCurrentPackageInfo3(
   _In_ UINT32                                 flags,
   _In_ PackageInfo3Type                       packageInfoType,

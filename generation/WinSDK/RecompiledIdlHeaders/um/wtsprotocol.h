@@ -235,6 +235,28 @@ extern "C"{
 /* interface __MIDL_itf_wtsprotocol_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Server2012_ IWRdsProtocolConnection;
+struct _Win32_SupportedOS_Server2012_ IWRdsProtocolConnectionCallback;
+struct _Win32_SupportedOS_Server2012_ IWRdsProtocolLicenseConnection;
+struct _Win32_SupportedOS_Server2012_ IWRdsProtocolListener;
+struct _Win32_SupportedOS_Server2012_ IWRdsProtocolListenerCallback;
+struct _Win32_SupportedOS_Server2012_ IWRdsProtocolLogonErrorRedirector;
+struct _Win32_SupportedOS_Server2012_ IWRdsProtocolManager;
+struct _Win32_SupportedOS_Server2012_ IWRdsProtocolSettings;
+struct _Win32_SupportedOS_Server2012_ IWRdsProtocolShadowCallback;
+struct _Win32_SupportedOS_Server2012_ IWRdsProtocolShadowConnection;
+struct _Win32_SupportedOS_Server2008_ IWTSProtocolConnection;
+struct _Win32_SupportedOS_Server2008_ IWTSProtocolConnectionCallback;
+struct _Win32_SupportedOS_Server2008_ IWTSProtocolLicenseConnection;
+struct _Win32_SupportedOS_Server2008_ IWTSProtocolListener;
+struct _Win32_SupportedOS_Server2008_ IWTSProtocolListenerCallback;
+struct _Win32_SupportedOS_Server2008_ IWTSProtocolLogonErrorRedirector;
+struct _Win32_SupportedOS_Server2008_ IWTSProtocolManager;
+struct _Win32_SupportedOS_Server2008_ IWTSProtocolShadowCallback;
+struct _Win32_SupportedOS_Server2008_ IWTSProtocolShadowConnection;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)

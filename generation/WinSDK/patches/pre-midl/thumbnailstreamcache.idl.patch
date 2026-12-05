@@ -1,0 +1,14 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/thumbnailstreamcache.idl b/generation/WinSDK/RecompiledIdlHeaders/um/thumbnailstreamcache.idl
+index ab228d4a..05cdcfda 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/thumbnailstreamcache.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/thumbnailstreamcache.idl
+@@ -1,3 +1,8 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_10240_ IThumbnailStreamCache;")
++cpp_quote("#endif")
++
+ cpp_quote("#include <winapifamily.h>")
+ 
+ #pragma region App Family

@@ -73,6 +73,11 @@ extern "C"{
 /* interface __MIDL_itf_vss_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IVssAsync;
+struct _Win32_SupportedOS_WindowsXP_ IVssEnumObject;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -565,7 +570,7 @@ EXTERN_C const IID IID_IVssAsync;
             /* [annotation][out] */ 
             _Out_  HRESULT *pHrResult,
             /* [annotation][unique][out][in] */ 
-            _Inout_  INT *pReserved) = 0;
+            _Inout_opt_  INT *pReserved) = 0;
         
     };
     
@@ -608,7 +613,7 @@ EXTERN_C const IID IID_IVssAsync;
             /* [annotation][out] */ 
             _Out_  HRESULT *pHrResult,
             /* [annotation][unique][out][in] */ 
-            _Inout_  INT *pReserved);
+            _Inout_opt_  INT *pReserved);
         
         END_INTERFACE
     } IVssAsyncVtbl;

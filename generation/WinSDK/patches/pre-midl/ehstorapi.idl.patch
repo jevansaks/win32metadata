@@ -1,0 +1,18 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ehstorapi.idl b/generation/WinSDK/RecompiledIdlHeaders/um/ehstorapi.idl
+index d505720e..c794504a 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/ehstorapi.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/ehstorapi.idl
+@@ -1,3 +1,12 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnhancedStorageACT;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IEnhancedStorageACT2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnhancedStorageSilo;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnhancedStorageSiloAction;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumEnhancedStorageACT;")
++cpp_quote("#endif")
++
+ //-----------------------------------------------------------------------------
+ //
+ // This file contains interface description for EnhancedStorage API which

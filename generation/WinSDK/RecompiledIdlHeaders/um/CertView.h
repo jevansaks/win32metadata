@@ -1,3 +1,13 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Server2003_ ICertView;
+struct _Win32_SupportedOS_Server2003_ ICertView2;
+struct _Win32_SupportedOS_Server2003_ IEnumCERTVIEWATTRIBUTE;
+struct _Win32_SupportedOS_Server2003_ IEnumCERTVIEWCOLUMN;
+struct _Win32_SupportedOS_Server2003_ IEnumCERTVIEWEXTENSION;
+struct _Win32_SupportedOS_Server2003_ IEnumCERTVIEWROW;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

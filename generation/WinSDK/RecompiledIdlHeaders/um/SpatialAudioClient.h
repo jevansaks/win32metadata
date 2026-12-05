@@ -118,6 +118,15 @@ extern "C"{
 /* interface __MIDL_itf_spatialaudioclient_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_15063_ ISpatialAudioClient;
+struct _Win32_SupportedOS_15063_ ISpatialAudioObject;
+struct _Win32_SupportedOS_15063_ ISpatialAudioObjectBase;
+struct _Win32_SupportedOS_15063_ ISpatialAudioObjectRenderStream;
+struct _Win32_SupportedOS_15063_ ISpatialAudioObjectRenderStreamBase;
+struct _Win32_SupportedOS_15063_ ISpatialAudioObjectRenderStreamNotify;
+#endif
 #include <winapifamily.h>
 #pragma region Application and Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_GAMES)
@@ -225,7 +234,7 @@ EXTERN_C const IID IID_IAudioFormatEnumerator;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IAudioFormatEnumerator * This,
+            __RPC__in IAudioFormatEnumerator * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -233,21 +242,21 @@ EXTERN_C const IID IID_IAudioFormatEnumerator;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IAudioFormatEnumerator * This);
+            __RPC__in IAudioFormatEnumerator * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IAudioFormatEnumerator * This);
+            __RPC__in IAudioFormatEnumerator * This);
         
         DECLSPEC_XFGVIRT(IAudioFormatEnumerator, GetCount)
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
-            IAudioFormatEnumerator * This,
+            __RPC__in IAudioFormatEnumerator * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *count);
         
         DECLSPEC_XFGVIRT(IAudioFormatEnumerator, GetFormat)
         HRESULT ( STDMETHODCALLTYPE *GetFormat )( 
-            IAudioFormatEnumerator * This,
+            __RPC__in IAudioFormatEnumerator * This,
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][out] */ 
@@ -337,7 +346,7 @@ EXTERN_C const IID IID_ISpatialAudioObjectBase;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISpatialAudioObjectBase * This,
+            __RPC__in ISpatialAudioObjectBase * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -345,15 +354,15 @@ EXTERN_C const IID IID_ISpatialAudioObjectBase;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISpatialAudioObjectBase * This);
+            __RPC__in ISpatialAudioObjectBase * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISpatialAudioObjectBase * This);
+            __RPC__in ISpatialAudioObjectBase * This);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectBase, GetBuffer)
         HRESULT ( STDMETHODCALLTYPE *GetBuffer )( 
-            ISpatialAudioObjectBase * This,
+            __RPC__in ISpatialAudioObjectBase * This,
             /* [annotation][size_is][size_is][out] */ 
             _Outptr_result_bytebuffer_(*bufferLength)  BYTE **buffer,
             /* [annotation][out] */ 
@@ -361,19 +370,19 @@ EXTERN_C const IID IID_ISpatialAudioObjectBase;
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectBase, SetEndOfStream)
         HRESULT ( STDMETHODCALLTYPE *SetEndOfStream )( 
-            ISpatialAudioObjectBase * This,
+            __RPC__in ISpatialAudioObjectBase * This,
             /* [annotation][in] */ 
             _In_  UINT32 frameCount);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectBase, IsActive)
         HRESULT ( STDMETHODCALLTYPE *IsActive )( 
-            ISpatialAudioObjectBase * This,
+            __RPC__in ISpatialAudioObjectBase * This,
             /* [annotation][out] */ 
             _Out_  BOOL *isActive);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectBase, GetAudioObjectType)
         HRESULT ( STDMETHODCALLTYPE *GetAudioObjectType )( 
-            ISpatialAudioObjectBase * This,
+            __RPC__in ISpatialAudioObjectBase * This,
             /* [annotation][out] */ 
             _Out_  AudioObjectType *audioObjectType);
         
@@ -461,7 +470,7 @@ EXTERN_C const IID IID_ISpatialAudioObject;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISpatialAudioObject * This,
+            __RPC__in ISpatialAudioObject * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -469,15 +478,15 @@ EXTERN_C const IID IID_ISpatialAudioObject;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISpatialAudioObject * This);
+            __RPC__in ISpatialAudioObject * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISpatialAudioObject * This);
+            __RPC__in ISpatialAudioObject * This);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectBase, GetBuffer)
         HRESULT ( STDMETHODCALLTYPE *GetBuffer )( 
-            ISpatialAudioObject * This,
+            __RPC__in ISpatialAudioObject * This,
             /* [annotation][size_is][size_is][out] */ 
             _Outptr_result_bytebuffer_(*bufferLength)  BYTE **buffer,
             /* [annotation][out] */ 
@@ -485,25 +494,25 @@ EXTERN_C const IID IID_ISpatialAudioObject;
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectBase, SetEndOfStream)
         HRESULT ( STDMETHODCALLTYPE *SetEndOfStream )( 
-            ISpatialAudioObject * This,
+            __RPC__in ISpatialAudioObject * This,
             /* [annotation][in] */ 
             _In_  UINT32 frameCount);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectBase, IsActive)
         HRESULT ( STDMETHODCALLTYPE *IsActive )( 
-            ISpatialAudioObject * This,
+            __RPC__in ISpatialAudioObject * This,
             /* [annotation][out] */ 
             _Out_  BOOL *isActive);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectBase, GetAudioObjectType)
         HRESULT ( STDMETHODCALLTYPE *GetAudioObjectType )( 
-            ISpatialAudioObject * This,
+            __RPC__in ISpatialAudioObject * This,
             /* [annotation][out] */ 
             _Out_  AudioObjectType *audioObjectType);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObject, SetPosition)
         HRESULT ( STDMETHODCALLTYPE *SetPosition )( 
-            ISpatialAudioObject * This,
+            __RPC__in ISpatialAudioObject * This,
             /* [annotation][in] */ 
             _In_  float x,
             /* [annotation][in] */ 
@@ -513,7 +522,7 @@ EXTERN_C const IID IID_ISpatialAudioObject;
         
         DECLSPEC_XFGVIRT(ISpatialAudioObject, SetVolume)
         HRESULT ( STDMETHODCALLTYPE *SetVolume )( 
-            ISpatialAudioObject * This,
+            __RPC__in ISpatialAudioObject * This,
             /* [annotation][in] */ 
             _In_  float volume);
         
@@ -620,7 +629,7 @@ EXTERN_C const IID IID_ISpatialAudioObjectRenderStreamBase;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISpatialAudioObjectRenderStreamBase * This,
+            __RPC__in ISpatialAudioObjectRenderStreamBase * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -628,21 +637,21 @@ EXTERN_C const IID IID_ISpatialAudioObjectRenderStreamBase;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISpatialAudioObjectRenderStreamBase * This);
+            __RPC__in ISpatialAudioObjectRenderStreamBase * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISpatialAudioObjectRenderStreamBase * This);
+            __RPC__in ISpatialAudioObjectRenderStreamBase * This);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectRenderStreamBase, GetAvailableDynamicObjectCount)
         HRESULT ( STDMETHODCALLTYPE *GetAvailableDynamicObjectCount )( 
-            ISpatialAudioObjectRenderStreamBase * This,
+            __RPC__in ISpatialAudioObjectRenderStreamBase * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *value);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectRenderStreamBase, GetService)
         HRESULT ( STDMETHODCALLTYPE *GetService )( 
-            ISpatialAudioObjectRenderStreamBase * This,
+            __RPC__in ISpatialAudioObjectRenderStreamBase * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -650,19 +659,19 @@ EXTERN_C const IID IID_ISpatialAudioObjectRenderStreamBase;
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectRenderStreamBase, Start)
         HRESULT ( STDMETHODCALLTYPE *Start )( 
-            ISpatialAudioObjectRenderStreamBase * This);
+            __RPC__in ISpatialAudioObjectRenderStreamBase * This);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectRenderStreamBase, Stop)
         HRESULT ( STDMETHODCALLTYPE *Stop )( 
-            ISpatialAudioObjectRenderStreamBase * This);
+            __RPC__in ISpatialAudioObjectRenderStreamBase * This);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectRenderStreamBase, Reset)
         HRESULT ( STDMETHODCALLTYPE *Reset )( 
-            ISpatialAudioObjectRenderStreamBase * This);
+            __RPC__in ISpatialAudioObjectRenderStreamBase * This);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectRenderStreamBase, BeginUpdatingAudioObjects)
         HRESULT ( STDMETHODCALLTYPE *BeginUpdatingAudioObjects )( 
-            ISpatialAudioObjectRenderStreamBase * This,
+            __RPC__in ISpatialAudioObjectRenderStreamBase * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *availableDynamicObjectCount,
             /* [annotation][out] */ 
@@ -670,7 +679,7 @@ EXTERN_C const IID IID_ISpatialAudioObjectRenderStreamBase;
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectRenderStreamBase, EndUpdatingAudioObjects)
         HRESULT ( STDMETHODCALLTYPE *EndUpdatingAudioObjects )( 
-            ISpatialAudioObjectRenderStreamBase * This);
+            __RPC__in ISpatialAudioObjectRenderStreamBase * This);
         
         END_INTERFACE
     } ISpatialAudioObjectRenderStreamBaseVtbl;
@@ -759,7 +768,7 @@ EXTERN_C const IID IID_ISpatialAudioObjectRenderStream;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISpatialAudioObjectRenderStream * This,
+            __RPC__in ISpatialAudioObjectRenderStream * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -767,21 +776,21 @@ EXTERN_C const IID IID_ISpatialAudioObjectRenderStream;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISpatialAudioObjectRenderStream * This);
+            __RPC__in ISpatialAudioObjectRenderStream * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISpatialAudioObjectRenderStream * This);
+            __RPC__in ISpatialAudioObjectRenderStream * This);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectRenderStreamBase, GetAvailableDynamicObjectCount)
         HRESULT ( STDMETHODCALLTYPE *GetAvailableDynamicObjectCount )( 
-            ISpatialAudioObjectRenderStream * This,
+            __RPC__in ISpatialAudioObjectRenderStream * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *value);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectRenderStreamBase, GetService)
         HRESULT ( STDMETHODCALLTYPE *GetService )( 
-            ISpatialAudioObjectRenderStream * This,
+            __RPC__in ISpatialAudioObjectRenderStream * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -789,19 +798,19 @@ EXTERN_C const IID IID_ISpatialAudioObjectRenderStream;
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectRenderStreamBase, Start)
         HRESULT ( STDMETHODCALLTYPE *Start )( 
-            ISpatialAudioObjectRenderStream * This);
+            __RPC__in ISpatialAudioObjectRenderStream * This);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectRenderStreamBase, Stop)
         HRESULT ( STDMETHODCALLTYPE *Stop )( 
-            ISpatialAudioObjectRenderStream * This);
+            __RPC__in ISpatialAudioObjectRenderStream * This);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectRenderStreamBase, Reset)
         HRESULT ( STDMETHODCALLTYPE *Reset )( 
-            ISpatialAudioObjectRenderStream * This);
+            __RPC__in ISpatialAudioObjectRenderStream * This);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectRenderStreamBase, BeginUpdatingAudioObjects)
         HRESULT ( STDMETHODCALLTYPE *BeginUpdatingAudioObjects )( 
-            ISpatialAudioObjectRenderStream * This,
+            __RPC__in ISpatialAudioObjectRenderStream * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *availableDynamicObjectCount,
             /* [annotation][out] */ 
@@ -809,11 +818,11 @@ EXTERN_C const IID IID_ISpatialAudioObjectRenderStream;
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectRenderStreamBase, EndUpdatingAudioObjects)
         HRESULT ( STDMETHODCALLTYPE *EndUpdatingAudioObjects )( 
-            ISpatialAudioObjectRenderStream * This);
+            __RPC__in ISpatialAudioObjectRenderStream * This);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectRenderStream, ActivateSpatialAudioObject)
         HRESULT ( STDMETHODCALLTYPE *ActivateSpatialAudioObject )( 
-            ISpatialAudioObjectRenderStream * This,
+            __RPC__in ISpatialAudioObjectRenderStream * This,
             /* [annotation][in] */ 
             _In_  AudioObjectType type,
             /* [annotation][out] */ 
@@ -912,7 +921,7 @@ EXTERN_C const IID IID_ISpatialAudioObjectRenderStreamNotify;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISpatialAudioObjectRenderStreamNotify * This,
+            __RPC__in ISpatialAudioObjectRenderStreamNotify * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -920,15 +929,15 @@ EXTERN_C const IID IID_ISpatialAudioObjectRenderStreamNotify;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISpatialAudioObjectRenderStreamNotify * This);
+            __RPC__in ISpatialAudioObjectRenderStreamNotify * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISpatialAudioObjectRenderStreamNotify * This);
+            __RPC__in ISpatialAudioObjectRenderStreamNotify * This);
         
         DECLSPEC_XFGVIRT(ISpatialAudioObjectRenderStreamNotify, OnAvailableDynamicObjectCountChange)
         HRESULT ( STDMETHODCALLTYPE *OnAvailableDynamicObjectCountChange )( 
-            ISpatialAudioObjectRenderStreamNotify * This,
+            __RPC__in ISpatialAudioObjectRenderStreamNotify * This,
             /* [annotation][in] */ 
             _In_  ISpatialAudioObjectRenderStreamBase *sender,
             /* [annotation][in] */ 
@@ -1045,7 +1054,7 @@ EXTERN_C const IID IID_ISpatialAudioClient;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISpatialAudioClient * This,
+            __RPC__in ISpatialAudioClient * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1053,15 +1062,15 @@ EXTERN_C const IID IID_ISpatialAudioClient;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISpatialAudioClient * This);
+            __RPC__in ISpatialAudioClient * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISpatialAudioClient * This);
+            __RPC__in ISpatialAudioClient * This);
         
         DECLSPEC_XFGVIRT(ISpatialAudioClient, GetStaticObjectPosition)
         HRESULT ( STDMETHODCALLTYPE *GetStaticObjectPosition )( 
-            ISpatialAudioClient * This,
+            __RPC__in ISpatialAudioClient * This,
             /* [annotation][in] */ 
             _In_  AudioObjectType type,
             /* [annotation][out] */ 
@@ -1073,25 +1082,25 @@ EXTERN_C const IID IID_ISpatialAudioClient;
         
         DECLSPEC_XFGVIRT(ISpatialAudioClient, GetNativeStaticObjectTypeMask)
         HRESULT ( STDMETHODCALLTYPE *GetNativeStaticObjectTypeMask )( 
-            ISpatialAudioClient * This,
+            __RPC__in ISpatialAudioClient * This,
             /* [annotation][out] */ 
             _Out_  AudioObjectType *mask);
         
         DECLSPEC_XFGVIRT(ISpatialAudioClient, GetMaxDynamicObjectCount)
         HRESULT ( STDMETHODCALLTYPE *GetMaxDynamicObjectCount )( 
-            ISpatialAudioClient * This,
+            __RPC__in ISpatialAudioClient * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *value);
         
         DECLSPEC_XFGVIRT(ISpatialAudioClient, GetSupportedAudioObjectFormatEnumerator)
         HRESULT ( STDMETHODCALLTYPE *GetSupportedAudioObjectFormatEnumerator )( 
-            ISpatialAudioClient * This,
+            __RPC__in ISpatialAudioClient * This,
             /* [annotation][out] */ 
             _COM_Outptr_  IAudioFormatEnumerator **enumerator);
         
         DECLSPEC_XFGVIRT(ISpatialAudioClient, GetMaxFrameCount)
         HRESULT ( STDMETHODCALLTYPE *GetMaxFrameCount )( 
-            ISpatialAudioClient * This,
+            __RPC__in ISpatialAudioClient * This,
             /* [annotation][in] */ 
             _In_  const WAVEFORMATEX *objectFormat,
             /* [annotation][out] */ 
@@ -1099,13 +1108,13 @@ EXTERN_C const IID IID_ISpatialAudioClient;
         
         DECLSPEC_XFGVIRT(ISpatialAudioClient, IsAudioObjectFormatSupported)
         HRESULT ( STDMETHODCALLTYPE *IsAudioObjectFormatSupported )( 
-            ISpatialAudioClient * This,
+            __RPC__in ISpatialAudioClient * This,
             /* [annotation][in] */ 
             _In_  const WAVEFORMATEX *objectFormat);
         
         DECLSPEC_XFGVIRT(ISpatialAudioClient, IsSpatialAudioStreamAvailable)
         HRESULT ( STDMETHODCALLTYPE *IsSpatialAudioStreamAvailable )( 
-            ISpatialAudioClient * This,
+            __RPC__in ISpatialAudioClient * This,
             /* [annotation][in] */ 
             _In_  REFIID streamUuid,
             /* [annotation][in] */ 
@@ -1113,7 +1122,7 @@ EXTERN_C const IID IID_ISpatialAudioClient;
         
         DECLSPEC_XFGVIRT(ISpatialAudioClient, ActivateSpatialAudioStream)
         HRESULT ( STDMETHODCALLTYPE *ActivateSpatialAudioStream )( 
-            ISpatialAudioClient * This,
+            __RPC__in ISpatialAudioClient * This,
             /* [annotation][in] */ 
             _In_  const PROPVARIANT *activationParams,
             /* [annotation][in] */ 
@@ -1221,7 +1230,7 @@ EXTERN_C const IID IID_ISpatialAudioClient2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISpatialAudioClient2 * This,
+            __RPC__in ISpatialAudioClient2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1229,15 +1238,15 @@ EXTERN_C const IID IID_ISpatialAudioClient2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISpatialAudioClient2 * This);
+            __RPC__in ISpatialAudioClient2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISpatialAudioClient2 * This);
+            __RPC__in ISpatialAudioClient2 * This);
         
         DECLSPEC_XFGVIRT(ISpatialAudioClient, GetStaticObjectPosition)
         HRESULT ( STDMETHODCALLTYPE *GetStaticObjectPosition )( 
-            ISpatialAudioClient2 * This,
+            __RPC__in ISpatialAudioClient2 * This,
             /* [annotation][in] */ 
             _In_  AudioObjectType type,
             /* [annotation][out] */ 
@@ -1249,25 +1258,25 @@ EXTERN_C const IID IID_ISpatialAudioClient2;
         
         DECLSPEC_XFGVIRT(ISpatialAudioClient, GetNativeStaticObjectTypeMask)
         HRESULT ( STDMETHODCALLTYPE *GetNativeStaticObjectTypeMask )( 
-            ISpatialAudioClient2 * This,
+            __RPC__in ISpatialAudioClient2 * This,
             /* [annotation][out] */ 
             _Out_  AudioObjectType *mask);
         
         DECLSPEC_XFGVIRT(ISpatialAudioClient, GetMaxDynamicObjectCount)
         HRESULT ( STDMETHODCALLTYPE *GetMaxDynamicObjectCount )( 
-            ISpatialAudioClient2 * This,
+            __RPC__in ISpatialAudioClient2 * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *value);
         
         DECLSPEC_XFGVIRT(ISpatialAudioClient, GetSupportedAudioObjectFormatEnumerator)
         HRESULT ( STDMETHODCALLTYPE *GetSupportedAudioObjectFormatEnumerator )( 
-            ISpatialAudioClient2 * This,
+            __RPC__in ISpatialAudioClient2 * This,
             /* [annotation][out] */ 
             _COM_Outptr_  IAudioFormatEnumerator **enumerator);
         
         DECLSPEC_XFGVIRT(ISpatialAudioClient, GetMaxFrameCount)
         HRESULT ( STDMETHODCALLTYPE *GetMaxFrameCount )( 
-            ISpatialAudioClient2 * This,
+            __RPC__in ISpatialAudioClient2 * This,
             /* [annotation][in] */ 
             _In_  const WAVEFORMATEX *objectFormat,
             /* [annotation][out] */ 
@@ -1275,13 +1284,13 @@ EXTERN_C const IID IID_ISpatialAudioClient2;
         
         DECLSPEC_XFGVIRT(ISpatialAudioClient, IsAudioObjectFormatSupported)
         HRESULT ( STDMETHODCALLTYPE *IsAudioObjectFormatSupported )( 
-            ISpatialAudioClient2 * This,
+            __RPC__in ISpatialAudioClient2 * This,
             /* [annotation][in] */ 
             _In_  const WAVEFORMATEX *objectFormat);
         
         DECLSPEC_XFGVIRT(ISpatialAudioClient, IsSpatialAudioStreamAvailable)
         HRESULT ( STDMETHODCALLTYPE *IsSpatialAudioStreamAvailable )( 
-            ISpatialAudioClient2 * This,
+            __RPC__in ISpatialAudioClient2 * This,
             /* [annotation][in] */ 
             _In_  REFIID streamUuid,
             /* [annotation][in] */ 
@@ -1289,7 +1298,7 @@ EXTERN_C const IID IID_ISpatialAudioClient2;
         
         DECLSPEC_XFGVIRT(ISpatialAudioClient, ActivateSpatialAudioStream)
         HRESULT ( STDMETHODCALLTYPE *ActivateSpatialAudioStream )( 
-            ISpatialAudioClient2 * This,
+            __RPC__in ISpatialAudioClient2 * This,
             /* [annotation][in] */ 
             _In_  const PROPVARIANT *activationParams,
             /* [annotation][in] */ 
@@ -1299,7 +1308,7 @@ EXTERN_C const IID IID_ISpatialAudioClient2;
         
         DECLSPEC_XFGVIRT(ISpatialAudioClient2, IsOffloadCapable)
         HRESULT ( STDMETHODCALLTYPE *IsOffloadCapable )( 
-            ISpatialAudioClient2 * This,
+            __RPC__in ISpatialAudioClient2 * This,
             /* [annotation][in] */ 
             _In_  AUDIO_STREAM_CATEGORY category,
             /* [annotation][out] */ 
@@ -1307,7 +1316,7 @@ EXTERN_C const IID IID_ISpatialAudioClient2;
         
         DECLSPEC_XFGVIRT(ISpatialAudioClient2, GetMaxFrameCountForCategory)
         HRESULT ( STDMETHODCALLTYPE *GetMaxFrameCountForCategory )( 
-            ISpatialAudioClient2 * This,
+            __RPC__in ISpatialAudioClient2 * This,
             /* [annotation][in] */ 
             _In_  AUDIO_STREAM_CATEGORY category,
             /* [annotation][in] */ 

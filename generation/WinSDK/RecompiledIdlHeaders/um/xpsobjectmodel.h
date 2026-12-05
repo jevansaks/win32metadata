@@ -455,6 +455,62 @@ extern "C"{
 /* interface __MIDL_itf_xpsobjectmodel_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IXpsOMBrush;
+struct _Win32_SupportedOS_Windows7_ IXpsOMCanvas;
+struct _Win32_SupportedOS_Windows7_ IXpsOMColorProfileResource;
+struct _Win32_SupportedOS_Windows7_ IXpsOMColorProfileResourceCollection;
+struct _Win32_SupportedOS_Windows7_ IXpsOMCoreProperties;
+struct _Win32_SupportedOS_Windows7_ IXpsOMDashCollection;
+struct _Win32_SupportedOS_Windows7_ IXpsOMDictionary;
+struct _Win32_SupportedOS_Windows7_ IXpsOMDocument;
+struct _Win32_SupportedOS_Windows7_ IXpsOMDocumentCollection;
+struct _Win32_SupportedOS_Windows7_ IXpsOMDocumentSequence;
+struct _Win32_SupportedOS_Windows7_ IXpsOMDocumentStructureResource;
+struct _Win32_SupportedOS_Windows7_ IXpsOMFontResource;
+struct _Win32_SupportedOS_Windows7_ IXpsOMFontResourceCollection;
+struct _Win32_SupportedOS_Windows7_ IXpsOMGeometry;
+struct _Win32_SupportedOS_Windows7_ IXpsOMGeometryFigure;
+struct _Win32_SupportedOS_Windows7_ IXpsOMGeometryFigureCollection;
+struct _Win32_SupportedOS_Windows7_ IXpsOMGlyphs;
+struct _Win32_SupportedOS_Windows7_ IXpsOMGlyphsEditor;
+struct _Win32_SupportedOS_Windows7_ IXpsOMGradientBrush;
+struct _Win32_SupportedOS_Windows7_ IXpsOMGradientStop;
+struct _Win32_SupportedOS_Windows7_ IXpsOMGradientStopCollection;
+struct _Win32_SupportedOS_Windows7_ IXpsOMImageBrush;
+struct _Win32_SupportedOS_Windows7_ IXpsOMImageResource;
+struct _Win32_SupportedOS_Windows7_ IXpsOMImageResourceCollection;
+struct _Win32_SupportedOS_Windows7_ IXpsOMLinearGradientBrush;
+struct _Win32_SupportedOS_Windows7_ IXpsOMMatrixTransform;
+struct _Win32_SupportedOS_Windows7_ IXpsOMNameCollection;
+struct _Win32_SupportedOS_Windows7_ IXpsOMObjectFactory;
+struct _Win32_SupportedOS_Windows7_ IXpsOMPackage;
+struct _Win32_SupportedOS_Windows7_ IXpsOMPackageTarget;
+struct _Win32_SupportedOS_Windows7_ IXpsOMPackageWriter;
+struct _Win32_SupportedOS_Windows7_ IXpsOMPage;
+struct _Win32_SupportedOS_Windows7_ IXpsOMPageReference;
+struct _Win32_SupportedOS_Windows7_ IXpsOMPageReferenceCollection;
+struct _Win32_SupportedOS_Windows7_ IXpsOMPart;
+struct _Win32_SupportedOS_Windows7_ IXpsOMPartResources;
+struct _Win32_SupportedOS_Windows7_ IXpsOMPartUriCollection;
+struct _Win32_SupportedOS_Windows7_ IXpsOMPath;
+struct _Win32_SupportedOS_Windows7_ IXpsOMPrintTicketResource;
+struct _Win32_SupportedOS_Windows7_ IXpsOMRadialGradientBrush;
+struct _Win32_SupportedOS_Windows7_ IXpsOMRemoteDictionaryResource;
+struct _Win32_SupportedOS_Windows7_ IXpsOMRemoteDictionaryResourceCollection;
+struct _Win32_SupportedOS_Windows7_ IXpsOMResource;
+struct _Win32_SupportedOS_Windows7_ IXpsOMShareable;
+struct _Win32_SupportedOS_Windows7_ IXpsOMSignatureBlockResource;
+struct _Win32_SupportedOS_Windows7_ IXpsOMSignatureBlockResourceCollection;
+struct _Win32_SupportedOS_Windows7_ IXpsOMSolidColorBrush;
+struct _Win32_SupportedOS_Windows7_ IXpsOMStoryFragmentsResource;
+struct _Win32_SupportedOS_Windows7_ IXpsOMThumbnailGenerator;
+struct _Win32_SupportedOS_Windows7_ IXpsOMTileBrush;
+struct _Win32_SupportedOS_Windows7_ IXpsOMVisual;
+struct _Win32_SupportedOS_Windows7_ IXpsOMVisualBrush;
+struct _Win32_SupportedOS_Windows7_ IXpsOMVisualCollection;
+#endif
 #include <winapifamily.h>
 //+-------------------------------------------------------------------------
 //
@@ -761,11 +817,11 @@ EXTERN_C const IID IID_IXpsOMShareable;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetOwner( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **owner) = 0;
+            _Out_  IUnknown **owner) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_OBJECT_TYPE *type) = 0;
+            _Out_  XPS_OBJECT_TYPE *type) = 0;
         
     };
     
@@ -796,13 +852,13 @@ EXTERN_C const IID IID_IXpsOMShareable;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMShareable * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **owner);
+            _Out_  IUnknown **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMShareable, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
             __RPC__in IXpsOMShareable * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_OBJECT_TYPE *type);
+            _Out_  XPS_OBJECT_TYPE *type);
         
         END_INTERFACE
     } IXpsOMShareableVtbl;
@@ -861,11 +917,11 @@ EXTERN_C const IID IID_IXpsOMVisual;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetTransform( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **matrixTransform) = 0;
+            _Out_  IXpsOMMatrixTransform **matrixTransform) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetTransformLocal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **matrixTransform) = 0;
+            _Out_  IXpsOMMatrixTransform **matrixTransform) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetTransformLocal( 
             /* [annotation][in] */ 
@@ -873,7 +929,7 @@ EXTERN_C const IID IID_IXpsOMVisual;
         
         virtual HRESULT STDMETHODCALLTYPE GetTransformLookup( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key) = 0;
+            _Out_  LPWSTR *key) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetTransformLookup( 
             /* [annotation][string][in] */ 
@@ -881,11 +937,11 @@ EXTERN_C const IID IID_IXpsOMVisual;
         
         virtual HRESULT STDMETHODCALLTYPE GetClipGeometry( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **clipGeometry) = 0;
+            _Out_  IXpsOMGeometry **clipGeometry) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetClipGeometryLocal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **clipGeometry) = 0;
+            _Out_  IXpsOMGeometry **clipGeometry) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetClipGeometryLocal( 
             /* [annotation][in] */ 
@@ -893,7 +949,7 @@ EXTERN_C const IID IID_IXpsOMVisual;
         
         virtual HRESULT STDMETHODCALLTYPE GetClipGeometryLookup( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key) = 0;
+            _Out_  LPWSTR *key) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetClipGeometryLookup( 
             /* [annotation][string][in] */ 
@@ -901,7 +957,7 @@ EXTERN_C const IID IID_IXpsOMVisual;
         
         virtual HRESULT STDMETHODCALLTYPE GetOpacity( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *opacity) = 0;
+            _Out_  FLOAT *opacity) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetOpacity( 
             /* [annotation][in] */ 
@@ -909,11 +965,11 @@ EXTERN_C const IID IID_IXpsOMVisual;
         
         virtual HRESULT STDMETHODCALLTYPE GetOpacityMaskBrush( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **opacityMaskBrush) = 0;
+            _Out_  IXpsOMBrush **opacityMaskBrush) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetOpacityMaskBrushLocal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **opacityMaskBrush) = 0;
+            _Out_  IXpsOMBrush **opacityMaskBrush) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetOpacityMaskBrushLocal( 
             /* [annotation][in] */ 
@@ -921,7 +977,7 @@ EXTERN_C const IID IID_IXpsOMVisual;
         
         virtual HRESULT STDMETHODCALLTYPE GetOpacityMaskBrushLookup( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key) = 0;
+            _Out_  LPWSTR *key) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetOpacityMaskBrushLookup( 
             /* [annotation][string][in] */ 
@@ -929,7 +985,7 @@ EXTERN_C const IID IID_IXpsOMVisual;
         
         virtual HRESULT STDMETHODCALLTYPE GetName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name) = 0;
+            _Out_  LPWSTR *name) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetName( 
             /* [annotation][string][in] */ 
@@ -937,7 +993,7 @@ EXTERN_C const IID IID_IXpsOMVisual;
         
         virtual HRESULT STDMETHODCALLTYPE GetIsHyperlinkTarget( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isHyperlink) = 0;
+            _Out_  BOOL *isHyperlink) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetIsHyperlinkTarget( 
             /* [annotation][in] */ 
@@ -945,7 +1001,7 @@ EXTERN_C const IID IID_IXpsOMVisual;
         
         virtual HRESULT STDMETHODCALLTYPE GetHyperlinkNavigateUri( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUri **hyperlinkUri) = 0;
+            _Out_  IUri **hyperlinkUri) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetHyperlinkNavigateUri( 
             /* [annotation][in] */ 
@@ -953,7 +1009,7 @@ EXTERN_C const IID IID_IXpsOMVisual;
         
         virtual HRESULT STDMETHODCALLTYPE GetLanguage( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *language) = 0;
+            _Out_  LPWSTR *language) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetLanguage( 
             /* [annotation][string][in] */ 
@@ -988,25 +1044,25 @@ EXTERN_C const IID IID_IXpsOMVisual;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMVisual * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **owner);
+            _Out_  IUnknown **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMShareable, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
             __RPC__in IXpsOMVisual * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_OBJECT_TYPE *type);
+            _Out_  XPS_OBJECT_TYPE *type);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, GetTransform)
         HRESULT ( STDMETHODCALLTYPE *GetTransform )( 
             __RPC__in IXpsOMVisual * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **matrixTransform);
+            _Out_  IXpsOMMatrixTransform **matrixTransform);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, GetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *GetTransformLocal )( 
             __RPC__in IXpsOMVisual * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **matrixTransform);
+            _Out_  IXpsOMMatrixTransform **matrixTransform);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLocal )( 
@@ -1018,7 +1074,7 @@ EXTERN_C const IID IID_IXpsOMVisual;
         HRESULT ( STDMETHODCALLTYPE *GetTransformLookup )( 
             __RPC__in IXpsOMVisual * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetTransformLookup)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLookup )( 
@@ -1030,13 +1086,13 @@ EXTERN_C const IID IID_IXpsOMVisual;
         HRESULT ( STDMETHODCALLTYPE *GetClipGeometry )( 
             __RPC__in IXpsOMVisual * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **clipGeometry);
+            _Out_  IXpsOMGeometry **clipGeometry);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, GetClipGeometryLocal)
         HRESULT ( STDMETHODCALLTYPE *GetClipGeometryLocal )( 
             __RPC__in IXpsOMVisual * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **clipGeometry);
+            _Out_  IXpsOMGeometry **clipGeometry);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetClipGeometryLocal)
         HRESULT ( STDMETHODCALLTYPE *SetClipGeometryLocal )( 
@@ -1048,7 +1104,7 @@ EXTERN_C const IID IID_IXpsOMVisual;
         HRESULT ( STDMETHODCALLTYPE *GetClipGeometryLookup )( 
             __RPC__in IXpsOMVisual * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetClipGeometryLookup)
         HRESULT ( STDMETHODCALLTYPE *SetClipGeometryLookup )( 
@@ -1060,7 +1116,7 @@ EXTERN_C const IID IID_IXpsOMVisual;
         HRESULT ( STDMETHODCALLTYPE *GetOpacity )( 
             __RPC__in IXpsOMVisual * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *opacity);
+            _Out_  FLOAT *opacity);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetOpacity)
         HRESULT ( STDMETHODCALLTYPE *SetOpacity )( 
@@ -1072,13 +1128,13 @@ EXTERN_C const IID IID_IXpsOMVisual;
         HRESULT ( STDMETHODCALLTYPE *GetOpacityMaskBrush )( 
             __RPC__in IXpsOMVisual * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **opacityMaskBrush);
+            _Out_  IXpsOMBrush **opacityMaskBrush);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, GetOpacityMaskBrushLocal)
         HRESULT ( STDMETHODCALLTYPE *GetOpacityMaskBrushLocal )( 
             __RPC__in IXpsOMVisual * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **opacityMaskBrush);
+            _Out_  IXpsOMBrush **opacityMaskBrush);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetOpacityMaskBrushLocal)
         HRESULT ( STDMETHODCALLTYPE *SetOpacityMaskBrushLocal )( 
@@ -1090,7 +1146,7 @@ EXTERN_C const IID IID_IXpsOMVisual;
         HRESULT ( STDMETHODCALLTYPE *GetOpacityMaskBrushLookup )( 
             __RPC__in IXpsOMVisual * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetOpacityMaskBrushLookup)
         HRESULT ( STDMETHODCALLTYPE *SetOpacityMaskBrushLookup )( 
@@ -1102,7 +1158,7 @@ EXTERN_C const IID IID_IXpsOMVisual;
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IXpsOMVisual * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name);
+            _Out_  LPWSTR *name);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetName)
         HRESULT ( STDMETHODCALLTYPE *SetName )( 
@@ -1114,7 +1170,7 @@ EXTERN_C const IID IID_IXpsOMVisual;
         HRESULT ( STDMETHODCALLTYPE *GetIsHyperlinkTarget )( 
             __RPC__in IXpsOMVisual * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isHyperlink);
+            _Out_  BOOL *isHyperlink);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetIsHyperlinkTarget)
         HRESULT ( STDMETHODCALLTYPE *SetIsHyperlinkTarget )( 
@@ -1126,7 +1182,7 @@ EXTERN_C const IID IID_IXpsOMVisual;
         HRESULT ( STDMETHODCALLTYPE *GetHyperlinkNavigateUri )( 
             __RPC__in IXpsOMVisual * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUri **hyperlinkUri);
+            _Out_  IUri **hyperlinkUri);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetHyperlinkNavigateUri)
         HRESULT ( STDMETHODCALLTYPE *SetHyperlinkNavigateUri )( 
@@ -1138,7 +1194,7 @@ EXTERN_C const IID IID_IXpsOMVisual;
         HRESULT ( STDMETHODCALLTYPE *GetLanguage )( 
             __RPC__in IXpsOMVisual * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *language);
+            _Out_  LPWSTR *language);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetLanguage)
         HRESULT ( STDMETHODCALLTYPE *SetLanguage )( 
@@ -1279,7 +1335,7 @@ EXTERN_C const IID IID_IXpsOMPart;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetPartName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri) = 0;
+            _Out_  IOpcPartUri **partUri) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetPartName( 
             /* [annotation][in] */ 
@@ -1314,7 +1370,7 @@ EXTERN_C const IID IID_IXpsOMPart;
         HRESULT ( STDMETHODCALLTYPE *GetPartName )( 
             __RPC__in IXpsOMPart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri);
+            _Out_  IOpcPartUri **partUri);
         
         DECLSPEC_XFGVIRT(IXpsOMPart, SetPartName)
         HRESULT ( STDMETHODCALLTYPE *SetPartName )( 
@@ -1381,7 +1437,7 @@ EXTERN_C const IID IID_IXpsOMGlyphsEditor;
         
         virtual HRESULT STDMETHODCALLTYPE GetUnicodeString( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *unicodeString) = 0;
+            _Out_  LPWSTR *unicodeString) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetUnicodeString( 
             /* [annotation][string][in] */ 
@@ -1389,7 +1445,7 @@ EXTERN_C const IID IID_IXpsOMGlyphsEditor;
         
         virtual HRESULT STDMETHODCALLTYPE GetGlyphIndexCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *indexCount) = 0;
+            _Out_  UINT32 *indexCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetGlyphIndices( 
             /* [annotation][out][in] */ 
@@ -1405,7 +1461,7 @@ EXTERN_C const IID IID_IXpsOMGlyphsEditor;
         
         virtual HRESULT STDMETHODCALLTYPE GetGlyphMappingCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *glyphMappingCount) = 0;
+            _Out_  UINT32 *glyphMappingCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetGlyphMappings( 
             /* [annotation][out][in] */ 
@@ -1421,7 +1477,7 @@ EXTERN_C const IID IID_IXpsOMGlyphsEditor;
         
         virtual HRESULT STDMETHODCALLTYPE GetProhibitedCaretStopCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *prohibitedCaretStopCount) = 0;
+            _Out_  UINT32 *prohibitedCaretStopCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetProhibitedCaretStops( 
             /* [annotation][out][in] */ 
@@ -1437,7 +1493,7 @@ EXTERN_C const IID IID_IXpsOMGlyphsEditor;
         
         virtual HRESULT STDMETHODCALLTYPE GetBidiLevel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *bidiLevel) = 0;
+            _Out_  UINT32 *bidiLevel) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetBidiLevel( 
             /* [annotation][in] */ 
@@ -1445,7 +1501,7 @@ EXTERN_C const IID IID_IXpsOMGlyphsEditor;
         
         virtual HRESULT STDMETHODCALLTYPE GetIsSideways( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isSideways) = 0;
+            _Out_  BOOL *isSideways) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetIsSideways( 
             /* [annotation][in] */ 
@@ -1453,7 +1509,7 @@ EXTERN_C const IID IID_IXpsOMGlyphsEditor;
         
         virtual HRESULT STDMETHODCALLTYPE GetDeviceFontName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *deviceFontName) = 0;
+            _Out_  LPWSTR *deviceFontName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetDeviceFontName( 
             /* [annotation][string][in] */ 
@@ -1492,7 +1548,7 @@ EXTERN_C const IID IID_IXpsOMGlyphsEditor;
         HRESULT ( STDMETHODCALLTYPE *GetUnicodeString )( 
             __RPC__in IXpsOMGlyphsEditor * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *unicodeString);
+            _Out_  LPWSTR *unicodeString);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphsEditor, SetUnicodeString)
         HRESULT ( STDMETHODCALLTYPE *SetUnicodeString )( 
@@ -1504,7 +1560,7 @@ EXTERN_C const IID IID_IXpsOMGlyphsEditor;
         HRESULT ( STDMETHODCALLTYPE *GetGlyphIndexCount )( 
             __RPC__in IXpsOMGlyphsEditor * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *indexCount);
+            _Out_  UINT32 *indexCount);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphsEditor, GetGlyphIndices)
         HRESULT ( STDMETHODCALLTYPE *GetGlyphIndices )( 
@@ -1526,7 +1582,7 @@ EXTERN_C const IID IID_IXpsOMGlyphsEditor;
         HRESULT ( STDMETHODCALLTYPE *GetGlyphMappingCount )( 
             __RPC__in IXpsOMGlyphsEditor * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *glyphMappingCount);
+            _Out_  UINT32 *glyphMappingCount);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphsEditor, GetGlyphMappings)
         HRESULT ( STDMETHODCALLTYPE *GetGlyphMappings )( 
@@ -1548,7 +1604,7 @@ EXTERN_C const IID IID_IXpsOMGlyphsEditor;
         HRESULT ( STDMETHODCALLTYPE *GetProhibitedCaretStopCount )( 
             __RPC__in IXpsOMGlyphsEditor * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *prohibitedCaretStopCount);
+            _Out_  UINT32 *prohibitedCaretStopCount);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphsEditor, GetProhibitedCaretStops)
         HRESULT ( STDMETHODCALLTYPE *GetProhibitedCaretStops )( 
@@ -1570,7 +1626,7 @@ EXTERN_C const IID IID_IXpsOMGlyphsEditor;
         HRESULT ( STDMETHODCALLTYPE *GetBidiLevel )( 
             __RPC__in IXpsOMGlyphsEditor * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *bidiLevel);
+            _Out_  UINT32 *bidiLevel);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphsEditor, SetBidiLevel)
         HRESULT ( STDMETHODCALLTYPE *SetBidiLevel )( 
@@ -1582,7 +1638,7 @@ EXTERN_C const IID IID_IXpsOMGlyphsEditor;
         HRESULT ( STDMETHODCALLTYPE *GetIsSideways )( 
             __RPC__in IXpsOMGlyphsEditor * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isSideways);
+            _Out_  BOOL *isSideways);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphsEditor, SetIsSideways)
         HRESULT ( STDMETHODCALLTYPE *SetIsSideways )( 
@@ -1594,7 +1650,7 @@ EXTERN_C const IID IID_IXpsOMGlyphsEditor;
         HRESULT ( STDMETHODCALLTYPE *GetDeviceFontName )( 
             __RPC__in IXpsOMGlyphsEditor * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *deviceFontName);
+            _Out_  LPWSTR *deviceFontName);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphsEditor, SetDeviceFontName)
         HRESULT ( STDMETHODCALLTYPE *SetDeviceFontName )( 
@@ -1707,11 +1763,11 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetUnicodeString( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *unicodeString) = 0;
+            _Out_  LPWSTR *unicodeString) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetGlyphIndexCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *indexCount) = 0;
+            _Out_  UINT32 *indexCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetGlyphIndices( 
             /* [annotation][out][in] */ 
@@ -1721,7 +1777,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         
         virtual HRESULT STDMETHODCALLTYPE GetGlyphMappingCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *glyphMappingCount) = 0;
+            _Out_  UINT32 *glyphMappingCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetGlyphMappings( 
             /* [annotation][out][in] */ 
@@ -1731,7 +1787,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         
         virtual HRESULT STDMETHODCALLTYPE GetProhibitedCaretStopCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *prohibitedCaretStopCount) = 0;
+            _Out_  UINT32 *prohibitedCaretStopCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetProhibitedCaretStops( 
             /* [annotation][out][in] */ 
@@ -1741,19 +1797,19 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         
         virtual HRESULT STDMETHODCALLTYPE GetBidiLevel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *bidiLevel) = 0;
+            _Out_  UINT32 *bidiLevel) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetIsSideways( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isSideways) = 0;
+            _Out_  BOOL *isSideways) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDeviceFontName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *deviceFontName) = 0;
+            _Out_  LPWSTR *deviceFontName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetStyleSimulations( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_STYLE_SIMULATION *styleSimulations) = 0;
+            _Out_  XPS_STYLE_SIMULATION *styleSimulations) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetStyleSimulations( 
             /* [annotation][in] */ 
@@ -1761,7 +1817,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         
         virtual HRESULT STDMETHODCALLTYPE GetOrigin( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_POINT *origin) = 0;
+            _Out_  XPS_POINT *origin) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetOrigin( 
             /* [annotation][in] */ 
@@ -1769,7 +1825,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         
         virtual HRESULT STDMETHODCALLTYPE GetFontRenderingEmSize( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *fontRenderingEmSize) = 0;
+            _Out_  FLOAT *fontRenderingEmSize) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetFontRenderingEmSize( 
             /* [annotation][in] */ 
@@ -1777,7 +1833,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         
         virtual HRESULT STDMETHODCALLTYPE GetFontResource( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMFontResource **fontResource) = 0;
+            _Out_  IXpsOMFontResource **fontResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetFontResource( 
             /* [annotation][in] */ 
@@ -1785,7 +1841,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         
         virtual HRESULT STDMETHODCALLTYPE GetFontFaceIndex( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SHORT *fontFaceIndex) = 0;
+            _Out_  SHORT *fontFaceIndex) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetFontFaceIndex( 
             /* [annotation][in] */ 
@@ -1793,11 +1849,11 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         
         virtual HRESULT STDMETHODCALLTYPE GetFillBrush( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **fillBrush) = 0;
+            _Out_  IXpsOMBrush **fillBrush) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFillBrushLocal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **fillBrush) = 0;
+            _Out_  IXpsOMBrush **fillBrush) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetFillBrushLocal( 
             /* [annotation][in] */ 
@@ -1805,7 +1861,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         
         virtual HRESULT STDMETHODCALLTYPE GetFillBrushLookup( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key) = 0;
+            _Out_  LPWSTR *key) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetFillBrushLookup( 
             /* [annotation][string][in] */ 
@@ -1813,11 +1869,11 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         
         virtual HRESULT STDMETHODCALLTYPE GetGlyphsEditor( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGlyphsEditor **editor) = 0;
+            _Out_  IXpsOMGlyphsEditor **editor) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGlyphs **glyphs) = 0;
+            _Out_  IXpsOMGlyphs **glyphs) = 0;
         
     };
     
@@ -1848,25 +1904,25 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **owner);
+            _Out_  IUnknown **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMShareable, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_OBJECT_TYPE *type);
+            _Out_  XPS_OBJECT_TYPE *type);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, GetTransform)
         HRESULT ( STDMETHODCALLTYPE *GetTransform )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **matrixTransform);
+            _Out_  IXpsOMMatrixTransform **matrixTransform);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, GetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *GetTransformLocal )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **matrixTransform);
+            _Out_  IXpsOMMatrixTransform **matrixTransform);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLocal )( 
@@ -1878,7 +1934,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetTransformLookup )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetTransformLookup)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLookup )( 
@@ -1890,13 +1946,13 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetClipGeometry )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **clipGeometry);
+            _Out_  IXpsOMGeometry **clipGeometry);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, GetClipGeometryLocal)
         HRESULT ( STDMETHODCALLTYPE *GetClipGeometryLocal )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **clipGeometry);
+            _Out_  IXpsOMGeometry **clipGeometry);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetClipGeometryLocal)
         HRESULT ( STDMETHODCALLTYPE *SetClipGeometryLocal )( 
@@ -1908,7 +1964,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetClipGeometryLookup )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetClipGeometryLookup)
         HRESULT ( STDMETHODCALLTYPE *SetClipGeometryLookup )( 
@@ -1920,7 +1976,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetOpacity )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *opacity);
+            _Out_  FLOAT *opacity);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetOpacity)
         HRESULT ( STDMETHODCALLTYPE *SetOpacity )( 
@@ -1932,13 +1988,13 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetOpacityMaskBrush )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **opacityMaskBrush);
+            _Out_  IXpsOMBrush **opacityMaskBrush);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, GetOpacityMaskBrushLocal)
         HRESULT ( STDMETHODCALLTYPE *GetOpacityMaskBrushLocal )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **opacityMaskBrush);
+            _Out_  IXpsOMBrush **opacityMaskBrush);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetOpacityMaskBrushLocal)
         HRESULT ( STDMETHODCALLTYPE *SetOpacityMaskBrushLocal )( 
@@ -1950,7 +2006,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetOpacityMaskBrushLookup )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetOpacityMaskBrushLookup)
         HRESULT ( STDMETHODCALLTYPE *SetOpacityMaskBrushLookup )( 
@@ -1962,7 +2018,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name);
+            _Out_  LPWSTR *name);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetName)
         HRESULT ( STDMETHODCALLTYPE *SetName )( 
@@ -1974,7 +2030,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetIsHyperlinkTarget )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isHyperlink);
+            _Out_  BOOL *isHyperlink);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetIsHyperlinkTarget)
         HRESULT ( STDMETHODCALLTYPE *SetIsHyperlinkTarget )( 
@@ -1986,7 +2042,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetHyperlinkNavigateUri )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUri **hyperlinkUri);
+            _Out_  IUri **hyperlinkUri);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetHyperlinkNavigateUri)
         HRESULT ( STDMETHODCALLTYPE *SetHyperlinkNavigateUri )( 
@@ -1998,7 +2054,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetLanguage )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *language);
+            _Out_  LPWSTR *language);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetLanguage)
         HRESULT ( STDMETHODCALLTYPE *SetLanguage )( 
@@ -2010,13 +2066,13 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetUnicodeString )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *unicodeString);
+            _Out_  LPWSTR *unicodeString);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphs, GetGlyphIndexCount)
         HRESULT ( STDMETHODCALLTYPE *GetGlyphIndexCount )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *indexCount);
+            _Out_  UINT32 *indexCount);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphs, GetGlyphIndices)
         HRESULT ( STDMETHODCALLTYPE *GetGlyphIndices )( 
@@ -2030,7 +2086,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetGlyphMappingCount )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *glyphMappingCount);
+            _Out_  UINT32 *glyphMappingCount);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphs, GetGlyphMappings)
         HRESULT ( STDMETHODCALLTYPE *GetGlyphMappings )( 
@@ -2044,7 +2100,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetProhibitedCaretStopCount )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *prohibitedCaretStopCount);
+            _Out_  UINT32 *prohibitedCaretStopCount);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphs, GetProhibitedCaretStops)
         HRESULT ( STDMETHODCALLTYPE *GetProhibitedCaretStops )( 
@@ -2058,25 +2114,25 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetBidiLevel )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *bidiLevel);
+            _Out_  UINT32 *bidiLevel);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphs, GetIsSideways)
         HRESULT ( STDMETHODCALLTYPE *GetIsSideways )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isSideways);
+            _Out_  BOOL *isSideways);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphs, GetDeviceFontName)
         HRESULT ( STDMETHODCALLTYPE *GetDeviceFontName )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *deviceFontName);
+            _Out_  LPWSTR *deviceFontName);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphs, GetStyleSimulations)
         HRESULT ( STDMETHODCALLTYPE *GetStyleSimulations )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_STYLE_SIMULATION *styleSimulations);
+            _Out_  XPS_STYLE_SIMULATION *styleSimulations);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphs, SetStyleSimulations)
         HRESULT ( STDMETHODCALLTYPE *SetStyleSimulations )( 
@@ -2088,7 +2144,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetOrigin )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_POINT *origin);
+            _Out_  XPS_POINT *origin);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphs, SetOrigin)
         HRESULT ( STDMETHODCALLTYPE *SetOrigin )( 
@@ -2100,7 +2156,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetFontRenderingEmSize )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *fontRenderingEmSize);
+            _Out_  FLOAT *fontRenderingEmSize);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphs, SetFontRenderingEmSize)
         HRESULT ( STDMETHODCALLTYPE *SetFontRenderingEmSize )( 
@@ -2112,7 +2168,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetFontResource )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMFontResource **fontResource);
+            _Out_  IXpsOMFontResource **fontResource);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphs, SetFontResource)
         HRESULT ( STDMETHODCALLTYPE *SetFontResource )( 
@@ -2124,7 +2180,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetFontFaceIndex )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SHORT *fontFaceIndex);
+            _Out_  SHORT *fontFaceIndex);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphs, SetFontFaceIndex)
         HRESULT ( STDMETHODCALLTYPE *SetFontFaceIndex )( 
@@ -2136,13 +2192,13 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetFillBrush )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **fillBrush);
+            _Out_  IXpsOMBrush **fillBrush);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphs, GetFillBrushLocal)
         HRESULT ( STDMETHODCALLTYPE *GetFillBrushLocal )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **fillBrush);
+            _Out_  IXpsOMBrush **fillBrush);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphs, SetFillBrushLocal)
         HRESULT ( STDMETHODCALLTYPE *SetFillBrushLocal )( 
@@ -2154,7 +2210,7 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetFillBrushLookup )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphs, SetFillBrushLookup)
         HRESULT ( STDMETHODCALLTYPE *SetFillBrushLookup )( 
@@ -2166,13 +2222,13 @@ EXTERN_C const IID IID_IXpsOMGlyphs;
         HRESULT ( STDMETHODCALLTYPE *GetGlyphsEditor )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGlyphsEditor **editor);
+            _Out_  IXpsOMGlyphsEditor **editor);
         
         DECLSPEC_XFGVIRT(IXpsOMGlyphs, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IXpsOMGlyphs * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGlyphs **glyphs);
+            _Out_  IXpsOMGlyphs **glyphs);
         
         END_INTERFACE
     } IXpsOMGlyphsVtbl;
@@ -2389,13 +2445,13 @@ EXTERN_C const IID IID_IXpsOMDashCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count) = 0;
+            _Out_  UINT32 *count) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_DASH *dash) = 0;
+            _Out_  XPS_DASH *dash) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE InsertAt( 
             /* [annotation][in] */ 
@@ -2446,7 +2502,7 @@ EXTERN_C const IID IID_IXpsOMDashCollection;
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IXpsOMDashCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count);
+            _Out_  UINT32 *count);
         
         DECLSPEC_XFGVIRT(IXpsOMDashCollection, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -2454,7 +2510,7 @@ EXTERN_C const IID IID_IXpsOMDashCollection;
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_DASH *dash);
+            _Out_  XPS_DASH *dash);
         
         DECLSPEC_XFGVIRT(IXpsOMDashCollection, InsertAt)
         HRESULT ( STDMETHODCALLTYPE *InsertAt )( 
@@ -2553,7 +2609,7 @@ EXTERN_C const IID IID_IXpsOMMatrixTransform;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetMatrix( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_MATRIX *matrix) = 0;
+            _Out_  XPS_MATRIX *matrix) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetMatrix( 
             /* [annotation][in] */ 
@@ -2561,7 +2617,7 @@ EXTERN_C const IID IID_IXpsOMMatrixTransform;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **matrixTransform) = 0;
+            _Out_  IXpsOMMatrixTransform **matrixTransform) = 0;
         
     };
     
@@ -2592,19 +2648,19 @@ EXTERN_C const IID IID_IXpsOMMatrixTransform;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMMatrixTransform * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **owner);
+            _Out_  IUnknown **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMShareable, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
             __RPC__in IXpsOMMatrixTransform * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_OBJECT_TYPE *type);
+            _Out_  XPS_OBJECT_TYPE *type);
         
         DECLSPEC_XFGVIRT(IXpsOMMatrixTransform, GetMatrix)
         HRESULT ( STDMETHODCALLTYPE *GetMatrix )( 
             __RPC__in IXpsOMMatrixTransform * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_MATRIX *matrix);
+            _Out_  XPS_MATRIX *matrix);
         
         DECLSPEC_XFGVIRT(IXpsOMMatrixTransform, SetMatrix)
         HRESULT ( STDMETHODCALLTYPE *SetMatrix )( 
@@ -2616,7 +2672,7 @@ EXTERN_C const IID IID_IXpsOMMatrixTransform;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IXpsOMMatrixTransform * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **matrixTransform);
+            _Out_  IXpsOMMatrixTransform **matrixTransform);
         
         END_INTERFACE
     } IXpsOMMatrixTransformVtbl;
@@ -2685,11 +2741,11 @@ EXTERN_C const IID IID_IXpsOMGeometry;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetFigures( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometryFigureCollection **figures) = 0;
+            _Out_  IXpsOMGeometryFigureCollection **figures) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFillRule( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_FILL_RULE *fillRule) = 0;
+            _Out_  XPS_FILL_RULE *fillRule) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetFillRule( 
             /* [annotation][in] */ 
@@ -2697,11 +2753,11 @@ EXTERN_C const IID IID_IXpsOMGeometry;
         
         virtual HRESULT STDMETHODCALLTYPE GetTransform( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform) = 0;
+            _Out_  IXpsOMMatrixTransform **transform) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetTransformLocal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform) = 0;
+            _Out_  IXpsOMMatrixTransform **transform) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetTransformLocal( 
             /* [annotation][in] */ 
@@ -2709,7 +2765,7 @@ EXTERN_C const IID IID_IXpsOMGeometry;
         
         virtual HRESULT STDMETHODCALLTYPE GetTransformLookup( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *lookup) = 0;
+            _Out_  LPWSTR *lookup) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetTransformLookup( 
             /* [annotation][string][in] */ 
@@ -2717,7 +2773,7 @@ EXTERN_C const IID IID_IXpsOMGeometry;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **geometry) = 0;
+            _Out_  IXpsOMGeometry **geometry) = 0;
         
     };
     
@@ -2748,25 +2804,25 @@ EXTERN_C const IID IID_IXpsOMGeometry;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMGeometry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **owner);
+            _Out_  IUnknown **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMShareable, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
             __RPC__in IXpsOMGeometry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_OBJECT_TYPE *type);
+            _Out_  XPS_OBJECT_TYPE *type);
         
         DECLSPEC_XFGVIRT(IXpsOMGeometry, GetFigures)
         HRESULT ( STDMETHODCALLTYPE *GetFigures )( 
             __RPC__in IXpsOMGeometry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometryFigureCollection **figures);
+            _Out_  IXpsOMGeometryFigureCollection **figures);
         
         DECLSPEC_XFGVIRT(IXpsOMGeometry, GetFillRule)
         HRESULT ( STDMETHODCALLTYPE *GetFillRule )( 
             __RPC__in IXpsOMGeometry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_FILL_RULE *fillRule);
+            _Out_  XPS_FILL_RULE *fillRule);
         
         DECLSPEC_XFGVIRT(IXpsOMGeometry, SetFillRule)
         HRESULT ( STDMETHODCALLTYPE *SetFillRule )( 
@@ -2778,13 +2834,13 @@ EXTERN_C const IID IID_IXpsOMGeometry;
         HRESULT ( STDMETHODCALLTYPE *GetTransform )( 
             __RPC__in IXpsOMGeometry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform);
+            _Out_  IXpsOMMatrixTransform **transform);
         
         DECLSPEC_XFGVIRT(IXpsOMGeometry, GetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *GetTransformLocal )( 
             __RPC__in IXpsOMGeometry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform);
+            _Out_  IXpsOMMatrixTransform **transform);
         
         DECLSPEC_XFGVIRT(IXpsOMGeometry, SetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLocal )( 
@@ -2796,7 +2852,7 @@ EXTERN_C const IID IID_IXpsOMGeometry;
         HRESULT ( STDMETHODCALLTYPE *GetTransformLookup )( 
             __RPC__in IXpsOMGeometry * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *lookup);
+            _Out_  LPWSTR *lookup);
         
         DECLSPEC_XFGVIRT(IXpsOMGeometry, SetTransformLookup)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLookup )( 
@@ -2808,7 +2864,7 @@ EXTERN_C const IID IID_IXpsOMGeometry;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IXpsOMGeometry * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **geometry);
+            _Out_  IXpsOMGeometry **geometry);
         
         END_INTERFACE
     } IXpsOMGeometryVtbl;
@@ -2895,7 +2951,7 @@ EXTERN_C const IID IID_IXpsOMGeometryFigure;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetOwner( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **owner) = 0;
+            _Out_  IXpsOMGeometry **owner) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSegmentData( 
             /* [annotation][out][in] */ 
@@ -2929,7 +2985,7 @@ EXTERN_C const IID IID_IXpsOMGeometryFigure;
         
         virtual HRESULT STDMETHODCALLTYPE GetStartPoint( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_POINT *startPoint) = 0;
+            _Out_  XPS_POINT *startPoint) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetStartPoint( 
             /* [annotation][in] */ 
@@ -2937,7 +2993,7 @@ EXTERN_C const IID IID_IXpsOMGeometryFigure;
         
         virtual HRESULT STDMETHODCALLTYPE GetIsClosed( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isClosed) = 0;
+            _Out_  BOOL *isClosed) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetIsClosed( 
             /* [annotation][in] */ 
@@ -2945,7 +3001,7 @@ EXTERN_C const IID IID_IXpsOMGeometryFigure;
         
         virtual HRESULT STDMETHODCALLTYPE GetIsFilled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isFilled) = 0;
+            _Out_  BOOL *isFilled) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetIsFilled( 
             /* [annotation][in] */ 
@@ -2953,19 +3009,19 @@ EXTERN_C const IID IID_IXpsOMGeometryFigure;
         
         virtual HRESULT STDMETHODCALLTYPE GetSegmentCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *segmentCount) = 0;
+            _Out_  UINT32 *segmentCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSegmentDataCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *segmentDataCount) = 0;
+            _Out_  UINT32 *segmentDataCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSegmentStrokePattern( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SEGMENT_STROKE_PATTERN *segmentStrokePattern) = 0;
+            _Out_  XPS_SEGMENT_STROKE_PATTERN *segmentStrokePattern) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometryFigure **geometryFigure) = 0;
+            _Out_  IXpsOMGeometryFigure **geometryFigure) = 0;
         
     };
     
@@ -2996,7 +3052,7 @@ EXTERN_C const IID IID_IXpsOMGeometryFigure;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMGeometryFigure * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **owner);
+            _Out_  IXpsOMGeometry **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMGeometryFigure, GetSegmentData)
         HRESULT ( STDMETHODCALLTYPE *GetSegmentData )( 
@@ -3040,7 +3096,7 @@ EXTERN_C const IID IID_IXpsOMGeometryFigure;
         HRESULT ( STDMETHODCALLTYPE *GetStartPoint )( 
             __RPC__in IXpsOMGeometryFigure * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_POINT *startPoint);
+            _Out_  XPS_POINT *startPoint);
         
         DECLSPEC_XFGVIRT(IXpsOMGeometryFigure, SetStartPoint)
         HRESULT ( STDMETHODCALLTYPE *SetStartPoint )( 
@@ -3052,7 +3108,7 @@ EXTERN_C const IID IID_IXpsOMGeometryFigure;
         HRESULT ( STDMETHODCALLTYPE *GetIsClosed )( 
             __RPC__in IXpsOMGeometryFigure * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isClosed);
+            _Out_  BOOL *isClosed);
         
         DECLSPEC_XFGVIRT(IXpsOMGeometryFigure, SetIsClosed)
         HRESULT ( STDMETHODCALLTYPE *SetIsClosed )( 
@@ -3064,7 +3120,7 @@ EXTERN_C const IID IID_IXpsOMGeometryFigure;
         HRESULT ( STDMETHODCALLTYPE *GetIsFilled )( 
             __RPC__in IXpsOMGeometryFigure * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isFilled);
+            _Out_  BOOL *isFilled);
         
         DECLSPEC_XFGVIRT(IXpsOMGeometryFigure, SetIsFilled)
         HRESULT ( STDMETHODCALLTYPE *SetIsFilled )( 
@@ -3076,25 +3132,25 @@ EXTERN_C const IID IID_IXpsOMGeometryFigure;
         HRESULT ( STDMETHODCALLTYPE *GetSegmentCount )( 
             __RPC__in IXpsOMGeometryFigure * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *segmentCount);
+            _Out_  UINT32 *segmentCount);
         
         DECLSPEC_XFGVIRT(IXpsOMGeometryFigure, GetSegmentDataCount)
         HRESULT ( STDMETHODCALLTYPE *GetSegmentDataCount )( 
             __RPC__in IXpsOMGeometryFigure * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *segmentDataCount);
+            _Out_  UINT32 *segmentDataCount);
         
         DECLSPEC_XFGVIRT(IXpsOMGeometryFigure, GetSegmentStrokePattern)
         HRESULT ( STDMETHODCALLTYPE *GetSegmentStrokePattern )( 
             __RPC__in IXpsOMGeometryFigure * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SEGMENT_STROKE_PATTERN *segmentStrokePattern);
+            _Out_  XPS_SEGMENT_STROKE_PATTERN *segmentStrokePattern);
         
         DECLSPEC_XFGVIRT(IXpsOMGeometryFigure, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IXpsOMGeometryFigure * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometryFigure **geometryFigure);
+            _Out_  IXpsOMGeometryFigure **geometryFigure);
         
         END_INTERFACE
     } IXpsOMGeometryFigureVtbl;
@@ -3192,13 +3248,13 @@ EXTERN_C const IID IID_IXpsOMGeometryFigureCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count) = 0;
+            _Out_  UINT32 *count) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometryFigure **geometryFigure) = 0;
+            _Out_  IXpsOMGeometryFigure **geometryFigure) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE InsertAt( 
             /* [annotation][in] */ 
@@ -3249,7 +3305,7 @@ EXTERN_C const IID IID_IXpsOMGeometryFigureCollection;
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IXpsOMGeometryFigureCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count);
+            _Out_  UINT32 *count);
         
         DECLSPEC_XFGVIRT(IXpsOMGeometryFigureCollection, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -3257,7 +3313,7 @@ EXTERN_C const IID IID_IXpsOMGeometryFigureCollection;
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometryFigure **geometryFigure);
+            _Out_  IXpsOMGeometryFigure **geometryFigure);
         
         DECLSPEC_XFGVIRT(IXpsOMGeometryFigureCollection, InsertAt)
         HRESULT ( STDMETHODCALLTYPE *InsertAt )( 
@@ -3356,11 +3412,11 @@ EXTERN_C const IID IID_IXpsOMPath;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetGeometry( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **geometry) = 0;
+            _Out_  IXpsOMGeometry **geometry) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetGeometryLocal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **geometry) = 0;
+            _Out_  IXpsOMGeometry **geometry) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetGeometryLocal( 
             /* [annotation][in] */ 
@@ -3368,7 +3424,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         
         virtual HRESULT STDMETHODCALLTYPE GetGeometryLookup( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *lookup) = 0;
+            _Out_  LPWSTR *lookup) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetGeometryLookup( 
             /* [annotation][string][in] */ 
@@ -3376,7 +3432,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         
         virtual HRESULT STDMETHODCALLTYPE GetAccessibilityShortDescription( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *shortDescription) = 0;
+            _Out_  LPWSTR *shortDescription) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetAccessibilityShortDescription( 
             /* [annotation][string][in] */ 
@@ -3384,7 +3440,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         
         virtual HRESULT STDMETHODCALLTYPE GetAccessibilityLongDescription( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *longDescription) = 0;
+            _Out_  LPWSTR *longDescription) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetAccessibilityLongDescription( 
             /* [annotation][string][in] */ 
@@ -3392,7 +3448,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         
         virtual HRESULT STDMETHODCALLTYPE GetSnapsToPixels( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *snapsToPixels) = 0;
+            _Out_  BOOL *snapsToPixels) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetSnapsToPixels( 
             /* [annotation][in] */ 
@@ -3400,11 +3456,11 @@ EXTERN_C const IID IID_IXpsOMPath;
         
         virtual HRESULT STDMETHODCALLTYPE GetStrokeBrush( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **brush) = 0;
+            _Out_  IXpsOMBrush **brush) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetStrokeBrushLocal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **brush) = 0;
+            _Out_  IXpsOMBrush **brush) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetStrokeBrushLocal( 
             /* [annotation][in] */ 
@@ -3412,7 +3468,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         
         virtual HRESULT STDMETHODCALLTYPE GetStrokeBrushLookup( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *lookup) = 0;
+            _Out_  LPWSTR *lookup) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetStrokeBrushLookup( 
             /* [annotation][string][in] */ 
@@ -3420,11 +3476,11 @@ EXTERN_C const IID IID_IXpsOMPath;
         
         virtual HRESULT STDMETHODCALLTYPE GetStrokeDashes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDashCollection **strokeDashes) = 0;
+            _Out_  IXpsOMDashCollection **strokeDashes) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetStrokeDashCap( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_DASH_CAP *strokeDashCap) = 0;
+            _Out_  XPS_DASH_CAP *strokeDashCap) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetStrokeDashCap( 
             /* [annotation][in] */ 
@@ -3432,7 +3488,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         
         virtual HRESULT STDMETHODCALLTYPE GetStrokeDashOffset( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *strokeDashOffset) = 0;
+            _Out_  FLOAT *strokeDashOffset) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetStrokeDashOffset( 
             /* [annotation][in] */ 
@@ -3440,7 +3496,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         
         virtual HRESULT STDMETHODCALLTYPE GetStrokeStartLineCap( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_LINE_CAP *strokeStartLineCap) = 0;
+            _Out_  XPS_LINE_CAP *strokeStartLineCap) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetStrokeStartLineCap( 
             /* [annotation][in] */ 
@@ -3448,7 +3504,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         
         virtual HRESULT STDMETHODCALLTYPE GetStrokeEndLineCap( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_LINE_CAP *strokeEndLineCap) = 0;
+            _Out_  XPS_LINE_CAP *strokeEndLineCap) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetStrokeEndLineCap( 
             /* [annotation][in] */ 
@@ -3456,7 +3512,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         
         virtual HRESULT STDMETHODCALLTYPE GetStrokeLineJoin( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_LINE_JOIN *strokeLineJoin) = 0;
+            _Out_  XPS_LINE_JOIN *strokeLineJoin) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetStrokeLineJoin( 
             /* [annotation][in] */ 
@@ -3464,7 +3520,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         
         virtual HRESULT STDMETHODCALLTYPE GetStrokeMiterLimit( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *strokeMiterLimit) = 0;
+            _Out_  FLOAT *strokeMiterLimit) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetStrokeMiterLimit( 
             /* [annotation][in] */ 
@@ -3472,7 +3528,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         
         virtual HRESULT STDMETHODCALLTYPE GetStrokeThickness( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *strokeThickness) = 0;
+            _Out_  FLOAT *strokeThickness) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetStrokeThickness( 
             /* [annotation][in] */ 
@@ -3480,11 +3536,11 @@ EXTERN_C const IID IID_IXpsOMPath;
         
         virtual HRESULT STDMETHODCALLTYPE GetFillBrush( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **brush) = 0;
+            _Out_  IXpsOMBrush **brush) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFillBrushLocal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **brush) = 0;
+            _Out_  IXpsOMBrush **brush) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetFillBrushLocal( 
             /* [annotation][in] */ 
@@ -3492,7 +3548,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         
         virtual HRESULT STDMETHODCALLTYPE GetFillBrushLookup( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *lookup) = 0;
+            _Out_  LPWSTR *lookup) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetFillBrushLookup( 
             /* [annotation][string][in] */ 
@@ -3500,7 +3556,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPath **path) = 0;
+            _Out_  IXpsOMPath **path) = 0;
         
     };
     
@@ -3531,25 +3587,25 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **owner);
+            _Out_  IUnknown **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMShareable, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_OBJECT_TYPE *type);
+            _Out_  XPS_OBJECT_TYPE *type);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, GetTransform)
         HRESULT ( STDMETHODCALLTYPE *GetTransform )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **matrixTransform);
+            _Out_  IXpsOMMatrixTransform **matrixTransform);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, GetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *GetTransformLocal )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **matrixTransform);
+            _Out_  IXpsOMMatrixTransform **matrixTransform);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLocal )( 
@@ -3561,7 +3617,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetTransformLookup )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetTransformLookup)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLookup )( 
@@ -3573,13 +3629,13 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetClipGeometry )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **clipGeometry);
+            _Out_  IXpsOMGeometry **clipGeometry);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, GetClipGeometryLocal)
         HRESULT ( STDMETHODCALLTYPE *GetClipGeometryLocal )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **clipGeometry);
+            _Out_  IXpsOMGeometry **clipGeometry);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetClipGeometryLocal)
         HRESULT ( STDMETHODCALLTYPE *SetClipGeometryLocal )( 
@@ -3591,7 +3647,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetClipGeometryLookup )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetClipGeometryLookup)
         HRESULT ( STDMETHODCALLTYPE *SetClipGeometryLookup )( 
@@ -3603,7 +3659,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetOpacity )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *opacity);
+            _Out_  FLOAT *opacity);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetOpacity)
         HRESULT ( STDMETHODCALLTYPE *SetOpacity )( 
@@ -3615,13 +3671,13 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetOpacityMaskBrush )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **opacityMaskBrush);
+            _Out_  IXpsOMBrush **opacityMaskBrush);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, GetOpacityMaskBrushLocal)
         HRESULT ( STDMETHODCALLTYPE *GetOpacityMaskBrushLocal )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **opacityMaskBrush);
+            _Out_  IXpsOMBrush **opacityMaskBrush);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetOpacityMaskBrushLocal)
         HRESULT ( STDMETHODCALLTYPE *SetOpacityMaskBrushLocal )( 
@@ -3633,7 +3689,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetOpacityMaskBrushLookup )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetOpacityMaskBrushLookup)
         HRESULT ( STDMETHODCALLTYPE *SetOpacityMaskBrushLookup )( 
@@ -3645,7 +3701,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name);
+            _Out_  LPWSTR *name);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetName)
         HRESULT ( STDMETHODCALLTYPE *SetName )( 
@@ -3657,7 +3713,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetIsHyperlinkTarget )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isHyperlink);
+            _Out_  BOOL *isHyperlink);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetIsHyperlinkTarget)
         HRESULT ( STDMETHODCALLTYPE *SetIsHyperlinkTarget )( 
@@ -3669,7 +3725,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetHyperlinkNavigateUri )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUri **hyperlinkUri);
+            _Out_  IUri **hyperlinkUri);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetHyperlinkNavigateUri)
         HRESULT ( STDMETHODCALLTYPE *SetHyperlinkNavigateUri )( 
@@ -3681,7 +3737,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetLanguage )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *language);
+            _Out_  LPWSTR *language);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetLanguage)
         HRESULT ( STDMETHODCALLTYPE *SetLanguage )( 
@@ -3693,13 +3749,13 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetGeometry )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **geometry);
+            _Out_  IXpsOMGeometry **geometry);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, GetGeometryLocal)
         HRESULT ( STDMETHODCALLTYPE *GetGeometryLocal )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **geometry);
+            _Out_  IXpsOMGeometry **geometry);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, SetGeometryLocal)
         HRESULT ( STDMETHODCALLTYPE *SetGeometryLocal )( 
@@ -3711,7 +3767,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetGeometryLookup )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *lookup);
+            _Out_  LPWSTR *lookup);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, SetGeometryLookup)
         HRESULT ( STDMETHODCALLTYPE *SetGeometryLookup )( 
@@ -3723,7 +3779,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetAccessibilityShortDescription )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *shortDescription);
+            _Out_  LPWSTR *shortDescription);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, SetAccessibilityShortDescription)
         HRESULT ( STDMETHODCALLTYPE *SetAccessibilityShortDescription )( 
@@ -3735,7 +3791,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetAccessibilityLongDescription )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *longDescription);
+            _Out_  LPWSTR *longDescription);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, SetAccessibilityLongDescription)
         HRESULT ( STDMETHODCALLTYPE *SetAccessibilityLongDescription )( 
@@ -3747,7 +3803,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetSnapsToPixels )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *snapsToPixels);
+            _Out_  BOOL *snapsToPixels);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, SetSnapsToPixels)
         HRESULT ( STDMETHODCALLTYPE *SetSnapsToPixels )( 
@@ -3759,13 +3815,13 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetStrokeBrush )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **brush);
+            _Out_  IXpsOMBrush **brush);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, GetStrokeBrushLocal)
         HRESULT ( STDMETHODCALLTYPE *GetStrokeBrushLocal )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **brush);
+            _Out_  IXpsOMBrush **brush);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, SetStrokeBrushLocal)
         HRESULT ( STDMETHODCALLTYPE *SetStrokeBrushLocal )( 
@@ -3777,7 +3833,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetStrokeBrushLookup )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *lookup);
+            _Out_  LPWSTR *lookup);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, SetStrokeBrushLookup)
         HRESULT ( STDMETHODCALLTYPE *SetStrokeBrushLookup )( 
@@ -3789,13 +3845,13 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetStrokeDashes )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDashCollection **strokeDashes);
+            _Out_  IXpsOMDashCollection **strokeDashes);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, GetStrokeDashCap)
         HRESULT ( STDMETHODCALLTYPE *GetStrokeDashCap )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_DASH_CAP *strokeDashCap);
+            _Out_  XPS_DASH_CAP *strokeDashCap);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, SetStrokeDashCap)
         HRESULT ( STDMETHODCALLTYPE *SetStrokeDashCap )( 
@@ -3807,7 +3863,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetStrokeDashOffset )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *strokeDashOffset);
+            _Out_  FLOAT *strokeDashOffset);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, SetStrokeDashOffset)
         HRESULT ( STDMETHODCALLTYPE *SetStrokeDashOffset )( 
@@ -3819,7 +3875,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetStrokeStartLineCap )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_LINE_CAP *strokeStartLineCap);
+            _Out_  XPS_LINE_CAP *strokeStartLineCap);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, SetStrokeStartLineCap)
         HRESULT ( STDMETHODCALLTYPE *SetStrokeStartLineCap )( 
@@ -3831,7 +3887,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetStrokeEndLineCap )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_LINE_CAP *strokeEndLineCap);
+            _Out_  XPS_LINE_CAP *strokeEndLineCap);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, SetStrokeEndLineCap)
         HRESULT ( STDMETHODCALLTYPE *SetStrokeEndLineCap )( 
@@ -3843,7 +3899,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetStrokeLineJoin )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_LINE_JOIN *strokeLineJoin);
+            _Out_  XPS_LINE_JOIN *strokeLineJoin);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, SetStrokeLineJoin)
         HRESULT ( STDMETHODCALLTYPE *SetStrokeLineJoin )( 
@@ -3855,7 +3911,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetStrokeMiterLimit )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *strokeMiterLimit);
+            _Out_  FLOAT *strokeMiterLimit);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, SetStrokeMiterLimit)
         HRESULT ( STDMETHODCALLTYPE *SetStrokeMiterLimit )( 
@@ -3867,7 +3923,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetStrokeThickness )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *strokeThickness);
+            _Out_  FLOAT *strokeThickness);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, SetStrokeThickness)
         HRESULT ( STDMETHODCALLTYPE *SetStrokeThickness )( 
@@ -3879,13 +3935,13 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetFillBrush )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **brush);
+            _Out_  IXpsOMBrush **brush);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, GetFillBrushLocal)
         HRESULT ( STDMETHODCALLTYPE *GetFillBrushLocal )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **brush);
+            _Out_  IXpsOMBrush **brush);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, SetFillBrushLocal)
         HRESULT ( STDMETHODCALLTYPE *SetFillBrushLocal )( 
@@ -3897,7 +3953,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *GetFillBrushLookup )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *lookup);
+            _Out_  LPWSTR *lookup);
         
         DECLSPEC_XFGVIRT(IXpsOMPath, SetFillBrushLookup)
         HRESULT ( STDMETHODCALLTYPE *SetFillBrushLookup )( 
@@ -3909,7 +3965,7 @@ EXTERN_C const IID IID_IXpsOMPath;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IXpsOMPath * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPath **path);
+            _Out_  IXpsOMPath **path);
         
         END_INTERFACE
     } IXpsOMPathVtbl;
@@ -4156,7 +4212,7 @@ EXTERN_C const IID IID_IXpsOMBrush;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetOpacity( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *opacity) = 0;
+            _Out_  FLOAT *opacity) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetOpacity( 
             /* [annotation][in] */ 
@@ -4191,19 +4247,19 @@ EXTERN_C const IID IID_IXpsOMBrush;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **owner);
+            _Out_  IUnknown **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMShareable, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
             __RPC__in IXpsOMBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_OBJECT_TYPE *type);
+            _Out_  XPS_OBJECT_TYPE *type);
         
         DECLSPEC_XFGVIRT(IXpsOMBrush, GetOpacity)
         HRESULT ( STDMETHODCALLTYPE *GetOpacity )( 
             __RPC__in IXpsOMBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *opacity);
+            _Out_  FLOAT *opacity);
         
         DECLSPEC_XFGVIRT(IXpsOMBrush, SetOpacity)
         HRESULT ( STDMETHODCALLTYPE *SetOpacity )( 
@@ -4275,13 +4331,13 @@ EXTERN_C const IID IID_IXpsOMGradientStopCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count) = 0;
+            _Out_  UINT32 *count) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGradientStop **stop) = 0;
+            _Out_  IXpsOMGradientStop **stop) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE InsertAt( 
             /* [annotation][in] */ 
@@ -4332,7 +4388,7 @@ EXTERN_C const IID IID_IXpsOMGradientStopCollection;
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IXpsOMGradientStopCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count);
+            _Out_  UINT32 *count);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientStopCollection, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -4340,7 +4396,7 @@ EXTERN_C const IID IID_IXpsOMGradientStopCollection;
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGradientStop **stop);
+            _Out_  IXpsOMGradientStop **stop);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientStopCollection, InsertAt)
         HRESULT ( STDMETHODCALLTYPE *InsertAt )( 
@@ -4441,7 +4497,7 @@ EXTERN_C const IID IID_IXpsOMSolidColorBrush;
             /* [annotation][out] */ 
             _Out_  XPS_COLOR *color,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMColorProfileResource **colorProfile) = 0;
+            _Out_  IXpsOMColorProfileResource **colorProfile) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetColor( 
             /* [annotation][in] */ 
@@ -4451,7 +4507,7 @@ EXTERN_C const IID IID_IXpsOMSolidColorBrush;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMSolidColorBrush **solidColorBrush) = 0;
+            _Out_  IXpsOMSolidColorBrush **solidColorBrush) = 0;
         
     };
     
@@ -4482,19 +4538,19 @@ EXTERN_C const IID IID_IXpsOMSolidColorBrush;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMSolidColorBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **owner);
+            _Out_  IUnknown **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMShareable, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
             __RPC__in IXpsOMSolidColorBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_OBJECT_TYPE *type);
+            _Out_  XPS_OBJECT_TYPE *type);
         
         DECLSPEC_XFGVIRT(IXpsOMBrush, GetOpacity)
         HRESULT ( STDMETHODCALLTYPE *GetOpacity )( 
             __RPC__in IXpsOMSolidColorBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *opacity);
+            _Out_  FLOAT *opacity);
         
         DECLSPEC_XFGVIRT(IXpsOMBrush, SetOpacity)
         HRESULT ( STDMETHODCALLTYPE *SetOpacity )( 
@@ -4508,7 +4564,7 @@ EXTERN_C const IID IID_IXpsOMSolidColorBrush;
             /* [annotation][out] */ 
             _Out_  XPS_COLOR *color,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMColorProfileResource **colorProfile);
+            _Out_  IXpsOMColorProfileResource **colorProfile);
         
         DECLSPEC_XFGVIRT(IXpsOMSolidColorBrush, SetColor)
         HRESULT ( STDMETHODCALLTYPE *SetColor )( 
@@ -4522,7 +4578,7 @@ EXTERN_C const IID IID_IXpsOMSolidColorBrush;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IXpsOMSolidColorBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMSolidColorBrush **solidColorBrush);
+            _Out_  IXpsOMSolidColorBrush **solidColorBrush);
         
         END_INTERFACE
     } IXpsOMSolidColorBrushVtbl;
@@ -4598,11 +4654,11 @@ EXTERN_C const IID IID_IXpsOMTileBrush;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetTransform( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform) = 0;
+            _Out_  IXpsOMMatrixTransform **transform) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetTransformLocal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform) = 0;
+            _Out_  IXpsOMMatrixTransform **transform) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetTransformLocal( 
             /* [annotation][in] */ 
@@ -4610,7 +4666,7 @@ EXTERN_C const IID IID_IXpsOMTileBrush;
         
         virtual HRESULT STDMETHODCALLTYPE GetTransformLookup( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key) = 0;
+            _Out_  LPWSTR *key) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetTransformLookup( 
             /* [annotation][string][in] */ 
@@ -4618,7 +4674,7 @@ EXTERN_C const IID IID_IXpsOMTileBrush;
         
         virtual HRESULT STDMETHODCALLTYPE GetViewbox( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_RECT *viewbox) = 0;
+            _Out_  XPS_RECT *viewbox) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetViewbox( 
             /* [annotation][in] */ 
@@ -4626,7 +4682,7 @@ EXTERN_C const IID IID_IXpsOMTileBrush;
         
         virtual HRESULT STDMETHODCALLTYPE GetViewport( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_RECT *viewport) = 0;
+            _Out_  XPS_RECT *viewport) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetViewport( 
             /* [annotation][in] */ 
@@ -4634,7 +4690,7 @@ EXTERN_C const IID IID_IXpsOMTileBrush;
         
         virtual HRESULT STDMETHODCALLTYPE GetTileMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_TILE_MODE *tileMode) = 0;
+            _Out_  XPS_TILE_MODE *tileMode) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetTileMode( 
             /* [annotation][in] */ 
@@ -4669,19 +4725,19 @@ EXTERN_C const IID IID_IXpsOMTileBrush;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMTileBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **owner);
+            _Out_  IUnknown **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMShareable, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
             __RPC__in IXpsOMTileBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_OBJECT_TYPE *type);
+            _Out_  XPS_OBJECT_TYPE *type);
         
         DECLSPEC_XFGVIRT(IXpsOMBrush, GetOpacity)
         HRESULT ( STDMETHODCALLTYPE *GetOpacity )( 
             __RPC__in IXpsOMTileBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *opacity);
+            _Out_  FLOAT *opacity);
         
         DECLSPEC_XFGVIRT(IXpsOMBrush, SetOpacity)
         HRESULT ( STDMETHODCALLTYPE *SetOpacity )( 
@@ -4693,13 +4749,13 @@ EXTERN_C const IID IID_IXpsOMTileBrush;
         HRESULT ( STDMETHODCALLTYPE *GetTransform )( 
             __RPC__in IXpsOMTileBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform);
+            _Out_  IXpsOMMatrixTransform **transform);
         
         DECLSPEC_XFGVIRT(IXpsOMTileBrush, GetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *GetTransformLocal )( 
             __RPC__in IXpsOMTileBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform);
+            _Out_  IXpsOMMatrixTransform **transform);
         
         DECLSPEC_XFGVIRT(IXpsOMTileBrush, SetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLocal )( 
@@ -4711,7 +4767,7 @@ EXTERN_C const IID IID_IXpsOMTileBrush;
         HRESULT ( STDMETHODCALLTYPE *GetTransformLookup )( 
             __RPC__in IXpsOMTileBrush * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMTileBrush, SetTransformLookup)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLookup )( 
@@ -4723,7 +4779,7 @@ EXTERN_C const IID IID_IXpsOMTileBrush;
         HRESULT ( STDMETHODCALLTYPE *GetViewbox )( 
             __RPC__in IXpsOMTileBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_RECT *viewbox);
+            _Out_  XPS_RECT *viewbox);
         
         DECLSPEC_XFGVIRT(IXpsOMTileBrush, SetViewbox)
         HRESULT ( STDMETHODCALLTYPE *SetViewbox )( 
@@ -4735,7 +4791,7 @@ EXTERN_C const IID IID_IXpsOMTileBrush;
         HRESULT ( STDMETHODCALLTYPE *GetViewport )( 
             __RPC__in IXpsOMTileBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_RECT *viewport);
+            _Out_  XPS_RECT *viewport);
         
         DECLSPEC_XFGVIRT(IXpsOMTileBrush, SetViewport)
         HRESULT ( STDMETHODCALLTYPE *SetViewport )( 
@@ -4747,7 +4803,7 @@ EXTERN_C const IID IID_IXpsOMTileBrush;
         HRESULT ( STDMETHODCALLTYPE *GetTileMode )( 
             __RPC__in IXpsOMTileBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_TILE_MODE *tileMode);
+            _Out_  XPS_TILE_MODE *tileMode);
         
         DECLSPEC_XFGVIRT(IXpsOMTileBrush, SetTileMode)
         HRESULT ( STDMETHODCALLTYPE *SetTileMode )( 
@@ -4853,11 +4909,11 @@ EXTERN_C const IID IID_IXpsOMVisualBrush;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetVisual( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMVisual **visual) = 0;
+            _Out_  IXpsOMVisual **visual) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetVisualLocal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMVisual **visual) = 0;
+            _Out_  IXpsOMVisual **visual) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetVisualLocal( 
             /* [annotation][in] */ 
@@ -4865,7 +4921,7 @@ EXTERN_C const IID IID_IXpsOMVisualBrush;
         
         virtual HRESULT STDMETHODCALLTYPE GetVisualLookup( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *lookup) = 0;
+            _Out_  LPWSTR *lookup) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetVisualLookup( 
             /* [annotation][string][in] */ 
@@ -4873,7 +4929,7 @@ EXTERN_C const IID IID_IXpsOMVisualBrush;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMVisualBrush **visualBrush) = 0;
+            _Out_  IXpsOMVisualBrush **visualBrush) = 0;
         
     };
     
@@ -4904,19 +4960,19 @@ EXTERN_C const IID IID_IXpsOMVisualBrush;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMVisualBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **owner);
+            _Out_  IUnknown **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMShareable, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
             __RPC__in IXpsOMVisualBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_OBJECT_TYPE *type);
+            _Out_  XPS_OBJECT_TYPE *type);
         
         DECLSPEC_XFGVIRT(IXpsOMBrush, GetOpacity)
         HRESULT ( STDMETHODCALLTYPE *GetOpacity )( 
             __RPC__in IXpsOMVisualBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *opacity);
+            _Out_  FLOAT *opacity);
         
         DECLSPEC_XFGVIRT(IXpsOMBrush, SetOpacity)
         HRESULT ( STDMETHODCALLTYPE *SetOpacity )( 
@@ -4928,13 +4984,13 @@ EXTERN_C const IID IID_IXpsOMVisualBrush;
         HRESULT ( STDMETHODCALLTYPE *GetTransform )( 
             __RPC__in IXpsOMVisualBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform);
+            _Out_  IXpsOMMatrixTransform **transform);
         
         DECLSPEC_XFGVIRT(IXpsOMTileBrush, GetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *GetTransformLocal )( 
             __RPC__in IXpsOMVisualBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform);
+            _Out_  IXpsOMMatrixTransform **transform);
         
         DECLSPEC_XFGVIRT(IXpsOMTileBrush, SetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLocal )( 
@@ -4946,7 +5002,7 @@ EXTERN_C const IID IID_IXpsOMVisualBrush;
         HRESULT ( STDMETHODCALLTYPE *GetTransformLookup )( 
             __RPC__in IXpsOMVisualBrush * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMTileBrush, SetTransformLookup)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLookup )( 
@@ -4958,7 +5014,7 @@ EXTERN_C const IID IID_IXpsOMVisualBrush;
         HRESULT ( STDMETHODCALLTYPE *GetViewbox )( 
             __RPC__in IXpsOMVisualBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_RECT *viewbox);
+            _Out_  XPS_RECT *viewbox);
         
         DECLSPEC_XFGVIRT(IXpsOMTileBrush, SetViewbox)
         HRESULT ( STDMETHODCALLTYPE *SetViewbox )( 
@@ -4970,7 +5026,7 @@ EXTERN_C const IID IID_IXpsOMVisualBrush;
         HRESULT ( STDMETHODCALLTYPE *GetViewport )( 
             __RPC__in IXpsOMVisualBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_RECT *viewport);
+            _Out_  XPS_RECT *viewport);
         
         DECLSPEC_XFGVIRT(IXpsOMTileBrush, SetViewport)
         HRESULT ( STDMETHODCALLTYPE *SetViewport )( 
@@ -4982,7 +5038,7 @@ EXTERN_C const IID IID_IXpsOMVisualBrush;
         HRESULT ( STDMETHODCALLTYPE *GetTileMode )( 
             __RPC__in IXpsOMVisualBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_TILE_MODE *tileMode);
+            _Out_  XPS_TILE_MODE *tileMode);
         
         DECLSPEC_XFGVIRT(IXpsOMTileBrush, SetTileMode)
         HRESULT ( STDMETHODCALLTYPE *SetTileMode )( 
@@ -4994,13 +5050,13 @@ EXTERN_C const IID IID_IXpsOMVisualBrush;
         HRESULT ( STDMETHODCALLTYPE *GetVisual )( 
             __RPC__in IXpsOMVisualBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMVisual **visual);
+            _Out_  IXpsOMVisual **visual);
         
         DECLSPEC_XFGVIRT(IXpsOMVisualBrush, GetVisualLocal)
         HRESULT ( STDMETHODCALLTYPE *GetVisualLocal )( 
             __RPC__in IXpsOMVisualBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMVisual **visual);
+            _Out_  IXpsOMVisual **visual);
         
         DECLSPEC_XFGVIRT(IXpsOMVisualBrush, SetVisualLocal)
         HRESULT ( STDMETHODCALLTYPE *SetVisualLocal )( 
@@ -5012,7 +5068,7 @@ EXTERN_C const IID IID_IXpsOMVisualBrush;
         HRESULT ( STDMETHODCALLTYPE *GetVisualLookup )( 
             __RPC__in IXpsOMVisualBrush * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *lookup);
+            _Out_  LPWSTR *lookup);
         
         DECLSPEC_XFGVIRT(IXpsOMVisualBrush, SetVisualLookup)
         HRESULT ( STDMETHODCALLTYPE *SetVisualLookup )( 
@@ -5024,7 +5080,7 @@ EXTERN_C const IID IID_IXpsOMVisualBrush;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IXpsOMVisualBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMVisualBrush **visualBrush);
+            _Out_  IXpsOMVisualBrush **visualBrush);
         
         END_INTERFACE
     } IXpsOMVisualBrushVtbl;
@@ -5143,7 +5199,7 @@ EXTERN_C const IID IID_IXpsOMImageBrush;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetImageResource( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageResource **imageResource) = 0;
+            _Out_  IXpsOMImageResource **imageResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetImageResource( 
             /* [annotation][in] */ 
@@ -5151,7 +5207,7 @@ EXTERN_C const IID IID_IXpsOMImageBrush;
         
         virtual HRESULT STDMETHODCALLTYPE GetColorProfileResource( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMColorProfileResource **colorProfileResource) = 0;
+            _Out_  IXpsOMColorProfileResource **colorProfileResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetColorProfileResource( 
             /* [annotation][in] */ 
@@ -5159,7 +5215,7 @@ EXTERN_C const IID IID_IXpsOMImageBrush;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageBrush **imageBrush) = 0;
+            _Out_  IXpsOMImageBrush **imageBrush) = 0;
         
     };
     
@@ -5190,19 +5246,19 @@ EXTERN_C const IID IID_IXpsOMImageBrush;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMImageBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **owner);
+            _Out_  IUnknown **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMShareable, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
             __RPC__in IXpsOMImageBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_OBJECT_TYPE *type);
+            _Out_  XPS_OBJECT_TYPE *type);
         
         DECLSPEC_XFGVIRT(IXpsOMBrush, GetOpacity)
         HRESULT ( STDMETHODCALLTYPE *GetOpacity )( 
             __RPC__in IXpsOMImageBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *opacity);
+            _Out_  FLOAT *opacity);
         
         DECLSPEC_XFGVIRT(IXpsOMBrush, SetOpacity)
         HRESULT ( STDMETHODCALLTYPE *SetOpacity )( 
@@ -5214,13 +5270,13 @@ EXTERN_C const IID IID_IXpsOMImageBrush;
         HRESULT ( STDMETHODCALLTYPE *GetTransform )( 
             __RPC__in IXpsOMImageBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform);
+            _Out_  IXpsOMMatrixTransform **transform);
         
         DECLSPEC_XFGVIRT(IXpsOMTileBrush, GetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *GetTransformLocal )( 
             __RPC__in IXpsOMImageBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform);
+            _Out_  IXpsOMMatrixTransform **transform);
         
         DECLSPEC_XFGVIRT(IXpsOMTileBrush, SetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLocal )( 
@@ -5232,7 +5288,7 @@ EXTERN_C const IID IID_IXpsOMImageBrush;
         HRESULT ( STDMETHODCALLTYPE *GetTransformLookup )( 
             __RPC__in IXpsOMImageBrush * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMTileBrush, SetTransformLookup)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLookup )( 
@@ -5244,7 +5300,7 @@ EXTERN_C const IID IID_IXpsOMImageBrush;
         HRESULT ( STDMETHODCALLTYPE *GetViewbox )( 
             __RPC__in IXpsOMImageBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_RECT *viewbox);
+            _Out_  XPS_RECT *viewbox);
         
         DECLSPEC_XFGVIRT(IXpsOMTileBrush, SetViewbox)
         HRESULT ( STDMETHODCALLTYPE *SetViewbox )( 
@@ -5256,7 +5312,7 @@ EXTERN_C const IID IID_IXpsOMImageBrush;
         HRESULT ( STDMETHODCALLTYPE *GetViewport )( 
             __RPC__in IXpsOMImageBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_RECT *viewport);
+            _Out_  XPS_RECT *viewport);
         
         DECLSPEC_XFGVIRT(IXpsOMTileBrush, SetViewport)
         HRESULT ( STDMETHODCALLTYPE *SetViewport )( 
@@ -5268,7 +5324,7 @@ EXTERN_C const IID IID_IXpsOMImageBrush;
         HRESULT ( STDMETHODCALLTYPE *GetTileMode )( 
             __RPC__in IXpsOMImageBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_TILE_MODE *tileMode);
+            _Out_  XPS_TILE_MODE *tileMode);
         
         DECLSPEC_XFGVIRT(IXpsOMTileBrush, SetTileMode)
         HRESULT ( STDMETHODCALLTYPE *SetTileMode )( 
@@ -5280,7 +5336,7 @@ EXTERN_C const IID IID_IXpsOMImageBrush;
         HRESULT ( STDMETHODCALLTYPE *GetImageResource )( 
             __RPC__in IXpsOMImageBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageResource **imageResource);
+            _Out_  IXpsOMImageResource **imageResource);
         
         DECLSPEC_XFGVIRT(IXpsOMImageBrush, SetImageResource)
         HRESULT ( STDMETHODCALLTYPE *SetImageResource )( 
@@ -5292,7 +5348,7 @@ EXTERN_C const IID IID_IXpsOMImageBrush;
         HRESULT ( STDMETHODCALLTYPE *GetColorProfileResource )( 
             __RPC__in IXpsOMImageBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMColorProfileResource **colorProfileResource);
+            _Out_  IXpsOMColorProfileResource **colorProfileResource);
         
         DECLSPEC_XFGVIRT(IXpsOMImageBrush, SetColorProfileResource)
         HRESULT ( STDMETHODCALLTYPE *SetColorProfileResource )( 
@@ -5304,7 +5360,7 @@ EXTERN_C const IID IID_IXpsOMImageBrush;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IXpsOMImageBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageBrush **imageBrush);
+            _Out_  IXpsOMImageBrush **imageBrush);
         
         END_INTERFACE
     } IXpsOMImageBrushVtbl;
@@ -5420,11 +5476,11 @@ EXTERN_C const IID IID_IXpsOMGradientStop;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetOwner( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGradientBrush **owner) = 0;
+            _Out_  IXpsOMGradientBrush **owner) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetOffset( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *offset) = 0;
+            _Out_  FLOAT *offset) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetOffset( 
             /* [annotation][in] */ 
@@ -5434,7 +5490,7 @@ EXTERN_C const IID IID_IXpsOMGradientStop;
             /* [annotation][out] */ 
             _Out_  XPS_COLOR *color,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMColorProfileResource **colorProfile) = 0;
+            _Out_  IXpsOMColorProfileResource **colorProfile) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetColor( 
             /* [annotation][in] */ 
@@ -5444,7 +5500,7 @@ EXTERN_C const IID IID_IXpsOMGradientStop;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGradientStop **gradientStop) = 0;
+            _Out_  IXpsOMGradientStop **gradientStop) = 0;
         
     };
     
@@ -5475,13 +5531,13 @@ EXTERN_C const IID IID_IXpsOMGradientStop;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMGradientStop * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGradientBrush **owner);
+            _Out_  IXpsOMGradientBrush **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientStop, GetOffset)
         HRESULT ( STDMETHODCALLTYPE *GetOffset )( 
             __RPC__in IXpsOMGradientStop * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *offset);
+            _Out_  FLOAT *offset);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientStop, SetOffset)
         HRESULT ( STDMETHODCALLTYPE *SetOffset )( 
@@ -5495,7 +5551,7 @@ EXTERN_C const IID IID_IXpsOMGradientStop;
             /* [annotation][out] */ 
             _Out_  XPS_COLOR *color,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMColorProfileResource **colorProfile);
+            _Out_  IXpsOMColorProfileResource **colorProfile);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientStop, SetColor)
         HRESULT ( STDMETHODCALLTYPE *SetColor )( 
@@ -5509,7 +5565,7 @@ EXTERN_C const IID IID_IXpsOMGradientStop;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IXpsOMGradientStop * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGradientStop **gradientStop);
+            _Out_  IXpsOMGradientStop **gradientStop);
         
         END_INTERFACE
     } IXpsOMGradientStopVtbl;
@@ -5580,15 +5636,15 @@ EXTERN_C const IID IID_IXpsOMGradientBrush;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetGradientStops( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGradientStopCollection **gradientStops) = 0;
+            _Out_  IXpsOMGradientStopCollection **gradientStops) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetTransform( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform) = 0;
+            _Out_  IXpsOMMatrixTransform **transform) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetTransformLocal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform) = 0;
+            _Out_  IXpsOMMatrixTransform **transform) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetTransformLocal( 
             /* [annotation][in] */ 
@@ -5596,7 +5652,7 @@ EXTERN_C const IID IID_IXpsOMGradientBrush;
         
         virtual HRESULT STDMETHODCALLTYPE GetTransformLookup( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key) = 0;
+            _Out_  LPWSTR *key) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetTransformLookup( 
             /* [annotation][string][in] */ 
@@ -5604,7 +5660,7 @@ EXTERN_C const IID IID_IXpsOMGradientBrush;
         
         virtual HRESULT STDMETHODCALLTYPE GetSpreadMethod( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SPREAD_METHOD *spreadMethod) = 0;
+            _Out_  XPS_SPREAD_METHOD *spreadMethod) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetSpreadMethod( 
             /* [annotation][in] */ 
@@ -5612,7 +5668,7 @@ EXTERN_C const IID IID_IXpsOMGradientBrush;
         
         virtual HRESULT STDMETHODCALLTYPE GetColorInterpolationMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_COLOR_INTERPOLATION *colorInterpolationMode) = 0;
+            _Out_  XPS_COLOR_INTERPOLATION *colorInterpolationMode) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetColorInterpolationMode( 
             /* [annotation][in] */ 
@@ -5647,19 +5703,19 @@ EXTERN_C const IID IID_IXpsOMGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **owner);
+            _Out_  IUnknown **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMShareable, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
             __RPC__in IXpsOMGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_OBJECT_TYPE *type);
+            _Out_  XPS_OBJECT_TYPE *type);
         
         DECLSPEC_XFGVIRT(IXpsOMBrush, GetOpacity)
         HRESULT ( STDMETHODCALLTYPE *GetOpacity )( 
             __RPC__in IXpsOMGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *opacity);
+            _Out_  FLOAT *opacity);
         
         DECLSPEC_XFGVIRT(IXpsOMBrush, SetOpacity)
         HRESULT ( STDMETHODCALLTYPE *SetOpacity )( 
@@ -5671,19 +5727,19 @@ EXTERN_C const IID IID_IXpsOMGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetGradientStops )( 
             __RPC__in IXpsOMGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGradientStopCollection **gradientStops);
+            _Out_  IXpsOMGradientStopCollection **gradientStops);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientBrush, GetTransform)
         HRESULT ( STDMETHODCALLTYPE *GetTransform )( 
             __RPC__in IXpsOMGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform);
+            _Out_  IXpsOMMatrixTransform **transform);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientBrush, GetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *GetTransformLocal )( 
             __RPC__in IXpsOMGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform);
+            _Out_  IXpsOMMatrixTransform **transform);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientBrush, SetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLocal )( 
@@ -5695,7 +5751,7 @@ EXTERN_C const IID IID_IXpsOMGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetTransformLookup )( 
             __RPC__in IXpsOMGradientBrush * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientBrush, SetTransformLookup)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLookup )( 
@@ -5707,7 +5763,7 @@ EXTERN_C const IID IID_IXpsOMGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetSpreadMethod )( 
             __RPC__in IXpsOMGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SPREAD_METHOD *spreadMethod);
+            _Out_  XPS_SPREAD_METHOD *spreadMethod);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientBrush, SetSpreadMethod)
         HRESULT ( STDMETHODCALLTYPE *SetSpreadMethod )( 
@@ -5719,7 +5775,7 @@ EXTERN_C const IID IID_IXpsOMGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetColorInterpolationMode )( 
             __RPC__in IXpsOMGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_COLOR_INTERPOLATION *colorInterpolationMode);
+            _Out_  XPS_COLOR_INTERPOLATION *colorInterpolationMode);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientBrush, SetColorInterpolationMode)
         HRESULT ( STDMETHODCALLTYPE *SetColorInterpolationMode )( 
@@ -5822,7 +5878,7 @@ EXTERN_C const IID IID_IXpsOMLinearGradientBrush;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetStartPoint( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_POINT *startPoint) = 0;
+            _Out_  XPS_POINT *startPoint) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetStartPoint( 
             /* [annotation][in] */ 
@@ -5830,7 +5886,7 @@ EXTERN_C const IID IID_IXpsOMLinearGradientBrush;
         
         virtual HRESULT STDMETHODCALLTYPE GetEndPoint( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_POINT *endPoint) = 0;
+            _Out_  XPS_POINT *endPoint) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetEndPoint( 
             /* [annotation][in] */ 
@@ -5838,7 +5894,7 @@ EXTERN_C const IID IID_IXpsOMLinearGradientBrush;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMLinearGradientBrush **linearGradientBrush) = 0;
+            _Out_  IXpsOMLinearGradientBrush **linearGradientBrush) = 0;
         
     };
     
@@ -5869,19 +5925,19 @@ EXTERN_C const IID IID_IXpsOMLinearGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMLinearGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **owner);
+            _Out_  IUnknown **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMShareable, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
             __RPC__in IXpsOMLinearGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_OBJECT_TYPE *type);
+            _Out_  XPS_OBJECT_TYPE *type);
         
         DECLSPEC_XFGVIRT(IXpsOMBrush, GetOpacity)
         HRESULT ( STDMETHODCALLTYPE *GetOpacity )( 
             __RPC__in IXpsOMLinearGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *opacity);
+            _Out_  FLOAT *opacity);
         
         DECLSPEC_XFGVIRT(IXpsOMBrush, SetOpacity)
         HRESULT ( STDMETHODCALLTYPE *SetOpacity )( 
@@ -5893,19 +5949,19 @@ EXTERN_C const IID IID_IXpsOMLinearGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetGradientStops )( 
             __RPC__in IXpsOMLinearGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGradientStopCollection **gradientStops);
+            _Out_  IXpsOMGradientStopCollection **gradientStops);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientBrush, GetTransform)
         HRESULT ( STDMETHODCALLTYPE *GetTransform )( 
             __RPC__in IXpsOMLinearGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform);
+            _Out_  IXpsOMMatrixTransform **transform);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientBrush, GetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *GetTransformLocal )( 
             __RPC__in IXpsOMLinearGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform);
+            _Out_  IXpsOMMatrixTransform **transform);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientBrush, SetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLocal )( 
@@ -5917,7 +5973,7 @@ EXTERN_C const IID IID_IXpsOMLinearGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetTransformLookup )( 
             __RPC__in IXpsOMLinearGradientBrush * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientBrush, SetTransformLookup)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLookup )( 
@@ -5929,7 +5985,7 @@ EXTERN_C const IID IID_IXpsOMLinearGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetSpreadMethod )( 
             __RPC__in IXpsOMLinearGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SPREAD_METHOD *spreadMethod);
+            _Out_  XPS_SPREAD_METHOD *spreadMethod);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientBrush, SetSpreadMethod)
         HRESULT ( STDMETHODCALLTYPE *SetSpreadMethod )( 
@@ -5941,7 +5997,7 @@ EXTERN_C const IID IID_IXpsOMLinearGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetColorInterpolationMode )( 
             __RPC__in IXpsOMLinearGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_COLOR_INTERPOLATION *colorInterpolationMode);
+            _Out_  XPS_COLOR_INTERPOLATION *colorInterpolationMode);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientBrush, SetColorInterpolationMode)
         HRESULT ( STDMETHODCALLTYPE *SetColorInterpolationMode )( 
@@ -5953,7 +6009,7 @@ EXTERN_C const IID IID_IXpsOMLinearGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetStartPoint )( 
             __RPC__in IXpsOMLinearGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_POINT *startPoint);
+            _Out_  XPS_POINT *startPoint);
         
         DECLSPEC_XFGVIRT(IXpsOMLinearGradientBrush, SetStartPoint)
         HRESULT ( STDMETHODCALLTYPE *SetStartPoint )( 
@@ -5965,7 +6021,7 @@ EXTERN_C const IID IID_IXpsOMLinearGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetEndPoint )( 
             __RPC__in IXpsOMLinearGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_POINT *endPoint);
+            _Out_  XPS_POINT *endPoint);
         
         DECLSPEC_XFGVIRT(IXpsOMLinearGradientBrush, SetEndPoint)
         HRESULT ( STDMETHODCALLTYPE *SetEndPoint )( 
@@ -5977,7 +6033,7 @@ EXTERN_C const IID IID_IXpsOMLinearGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IXpsOMLinearGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMLinearGradientBrush **linearGradientBrush);
+            _Out_  IXpsOMLinearGradientBrush **linearGradientBrush);
         
         END_INTERFACE
     } IXpsOMLinearGradientBrushVtbl;
@@ -6090,7 +6146,7 @@ EXTERN_C const IID IID_IXpsOMRadialGradientBrush;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCenter( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_POINT *center) = 0;
+            _Out_  XPS_POINT *center) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetCenter( 
             /* [annotation][in] */ 
@@ -6098,7 +6154,7 @@ EXTERN_C const IID IID_IXpsOMRadialGradientBrush;
         
         virtual HRESULT STDMETHODCALLTYPE GetRadiiSizes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SIZE *radiiSizes) = 0;
+            _Out_  XPS_SIZE *radiiSizes) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetRadiiSizes( 
             /* [annotation][in] */ 
@@ -6106,7 +6162,7 @@ EXTERN_C const IID IID_IXpsOMRadialGradientBrush;
         
         virtual HRESULT STDMETHODCALLTYPE GetGradientOrigin( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_POINT *origin) = 0;
+            _Out_  XPS_POINT *origin) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetGradientOrigin( 
             /* [annotation][in] */ 
@@ -6114,7 +6170,7 @@ EXTERN_C const IID IID_IXpsOMRadialGradientBrush;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMRadialGradientBrush **radialGradientBrush) = 0;
+            _Out_  IXpsOMRadialGradientBrush **radialGradientBrush) = 0;
         
     };
     
@@ -6145,19 +6201,19 @@ EXTERN_C const IID IID_IXpsOMRadialGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMRadialGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **owner);
+            _Out_  IUnknown **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMShareable, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
             __RPC__in IXpsOMRadialGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_OBJECT_TYPE *type);
+            _Out_  XPS_OBJECT_TYPE *type);
         
         DECLSPEC_XFGVIRT(IXpsOMBrush, GetOpacity)
         HRESULT ( STDMETHODCALLTYPE *GetOpacity )( 
             __RPC__in IXpsOMRadialGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *opacity);
+            _Out_  FLOAT *opacity);
         
         DECLSPEC_XFGVIRT(IXpsOMBrush, SetOpacity)
         HRESULT ( STDMETHODCALLTYPE *SetOpacity )( 
@@ -6169,19 +6225,19 @@ EXTERN_C const IID IID_IXpsOMRadialGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetGradientStops )( 
             __RPC__in IXpsOMRadialGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGradientStopCollection **gradientStops);
+            _Out_  IXpsOMGradientStopCollection **gradientStops);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientBrush, GetTransform)
         HRESULT ( STDMETHODCALLTYPE *GetTransform )( 
             __RPC__in IXpsOMRadialGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform);
+            _Out_  IXpsOMMatrixTransform **transform);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientBrush, GetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *GetTransformLocal )( 
             __RPC__in IXpsOMRadialGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform);
+            _Out_  IXpsOMMatrixTransform **transform);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientBrush, SetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLocal )( 
@@ -6193,7 +6249,7 @@ EXTERN_C const IID IID_IXpsOMRadialGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetTransformLookup )( 
             __RPC__in IXpsOMRadialGradientBrush * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientBrush, SetTransformLookup)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLookup )( 
@@ -6205,7 +6261,7 @@ EXTERN_C const IID IID_IXpsOMRadialGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetSpreadMethod )( 
             __RPC__in IXpsOMRadialGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SPREAD_METHOD *spreadMethod);
+            _Out_  XPS_SPREAD_METHOD *spreadMethod);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientBrush, SetSpreadMethod)
         HRESULT ( STDMETHODCALLTYPE *SetSpreadMethod )( 
@@ -6217,7 +6273,7 @@ EXTERN_C const IID IID_IXpsOMRadialGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetColorInterpolationMode )( 
             __RPC__in IXpsOMRadialGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_COLOR_INTERPOLATION *colorInterpolationMode);
+            _Out_  XPS_COLOR_INTERPOLATION *colorInterpolationMode);
         
         DECLSPEC_XFGVIRT(IXpsOMGradientBrush, SetColorInterpolationMode)
         HRESULT ( STDMETHODCALLTYPE *SetColorInterpolationMode )( 
@@ -6229,7 +6285,7 @@ EXTERN_C const IID IID_IXpsOMRadialGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetCenter )( 
             __RPC__in IXpsOMRadialGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_POINT *center);
+            _Out_  XPS_POINT *center);
         
         DECLSPEC_XFGVIRT(IXpsOMRadialGradientBrush, SetCenter)
         HRESULT ( STDMETHODCALLTYPE *SetCenter )( 
@@ -6241,7 +6297,7 @@ EXTERN_C const IID IID_IXpsOMRadialGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetRadiiSizes )( 
             __RPC__in IXpsOMRadialGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SIZE *radiiSizes);
+            _Out_  XPS_SIZE *radiiSizes);
         
         DECLSPEC_XFGVIRT(IXpsOMRadialGradientBrush, SetRadiiSizes)
         HRESULT ( STDMETHODCALLTYPE *SetRadiiSizes )( 
@@ -6253,7 +6309,7 @@ EXTERN_C const IID IID_IXpsOMRadialGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *GetGradientOrigin )( 
             __RPC__in IXpsOMRadialGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_POINT *origin);
+            _Out_  XPS_POINT *origin);
         
         DECLSPEC_XFGVIRT(IXpsOMRadialGradientBrush, SetGradientOrigin)
         HRESULT ( STDMETHODCALLTYPE *SetGradientOrigin )( 
@@ -6265,7 +6321,7 @@ EXTERN_C const IID IID_IXpsOMRadialGradientBrush;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IXpsOMRadialGradientBrush * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMRadialGradientBrush **radialGradientBrush);
+            _Out_  IXpsOMRadialGradientBrush **radialGradientBrush);
         
         END_INTERFACE
     } IXpsOMRadialGradientBrushVtbl;
@@ -6411,7 +6467,7 @@ EXTERN_C const IID IID_IXpsOMResource;
         HRESULT ( STDMETHODCALLTYPE *GetPartName )( 
             __RPC__in IXpsOMResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri);
+            _Out_  IOpcPartUri **partUri);
         
         DECLSPEC_XFGVIRT(IXpsOMPart, SetPartName)
         HRESULT ( STDMETHODCALLTYPE *SetPartName )( 
@@ -6477,19 +6533,19 @@ EXTERN_C const IID IID_IXpsOMPartResources;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetFontResources( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMFontResourceCollection **fontResources) = 0;
+            _Out_  IXpsOMFontResourceCollection **fontResources) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetImageResources( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageResourceCollection **imageResources) = 0;
+            _Out_  IXpsOMImageResourceCollection **imageResources) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetColorProfileResources( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMColorProfileResourceCollection **colorProfileResources) = 0;
+            _Out_  IXpsOMColorProfileResourceCollection **colorProfileResources) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetRemoteDictionaryResources( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMRemoteDictionaryResourceCollection **dictionaryResources) = 0;
+            _Out_  IXpsOMRemoteDictionaryResourceCollection **dictionaryResources) = 0;
         
     };
     
@@ -6520,25 +6576,25 @@ EXTERN_C const IID IID_IXpsOMPartResources;
         HRESULT ( STDMETHODCALLTYPE *GetFontResources )( 
             __RPC__in IXpsOMPartResources * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMFontResourceCollection **fontResources);
+            _Out_  IXpsOMFontResourceCollection **fontResources);
         
         DECLSPEC_XFGVIRT(IXpsOMPartResources, GetImageResources)
         HRESULT ( STDMETHODCALLTYPE *GetImageResources )( 
             __RPC__in IXpsOMPartResources * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageResourceCollection **imageResources);
+            _Out_  IXpsOMImageResourceCollection **imageResources);
         
         DECLSPEC_XFGVIRT(IXpsOMPartResources, GetColorProfileResources)
         HRESULT ( STDMETHODCALLTYPE *GetColorProfileResources )( 
             __RPC__in IXpsOMPartResources * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMColorProfileResourceCollection **colorProfileResources);
+            _Out_  IXpsOMColorProfileResourceCollection **colorProfileResources);
         
         DECLSPEC_XFGVIRT(IXpsOMPartResources, GetRemoteDictionaryResources)
         HRESULT ( STDMETHODCALLTYPE *GetRemoteDictionaryResources )( 
             __RPC__in IXpsOMPartResources * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMRemoteDictionaryResourceCollection **dictionaryResources);
+            _Out_  IXpsOMRemoteDictionaryResourceCollection **dictionaryResources);
         
         END_INTERFACE
     } IXpsOMPartResourcesVtbl;
@@ -6603,11 +6659,11 @@ EXTERN_C const IID IID_IXpsOMDictionary;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetOwner( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **owner) = 0;
+            _Out_  IUnknown **owner) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count) = 0;
+            _Out_  UINT32 *count) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
@@ -6615,7 +6671,7 @@ EXTERN_C const IID IID_IXpsOMDictionary;
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *key,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMShareable **entry) = 0;
+            _Out_  IXpsOMShareable **entry) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetByKey( 
             /* [annotation][string][in] */ 
@@ -6623,13 +6679,13 @@ EXTERN_C const IID IID_IXpsOMDictionary;
             /* [annotation][in] */ 
             _In_  IXpsOMShareable *beforeEntry,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMShareable **entry) = 0;
+            _Out_  IXpsOMShareable **entry) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetIndex( 
             /* [annotation][in] */ 
             _In_  IXpsOMShareable *entry,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *index) = 0;
+            _Out_  UINT32 *index) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Append( 
             /* [annotation][string][in] */ 
@@ -6659,7 +6715,7 @@ EXTERN_C const IID IID_IXpsOMDictionary;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDictionary **dictionary) = 0;
+            _Out_  IXpsOMDictionary **dictionary) = 0;
         
     };
     
@@ -6690,13 +6746,13 @@ EXTERN_C const IID IID_IXpsOMDictionary;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMDictionary * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **owner);
+            _Out_  IUnknown **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMDictionary, GetCount)
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IXpsOMDictionary * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count);
+            _Out_  UINT32 *count);
         
         DECLSPEC_XFGVIRT(IXpsOMDictionary, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -6706,7 +6762,7 @@ EXTERN_C const IID IID_IXpsOMDictionary;
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *key,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMShareable **entry);
+            _Out_  IXpsOMShareable **entry);
         
         DECLSPEC_XFGVIRT(IXpsOMDictionary, GetByKey)
         HRESULT ( STDMETHODCALLTYPE *GetByKey )( 
@@ -6716,7 +6772,7 @@ EXTERN_C const IID IID_IXpsOMDictionary;
             /* [annotation][in] */ 
             _In_  IXpsOMShareable *beforeEntry,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMShareable **entry);
+            _Out_  IXpsOMShareable **entry);
         
         DECLSPEC_XFGVIRT(IXpsOMDictionary, GetIndex)
         HRESULT ( STDMETHODCALLTYPE *GetIndex )( 
@@ -6724,7 +6780,7 @@ EXTERN_C const IID IID_IXpsOMDictionary;
             /* [annotation][in] */ 
             _In_  IXpsOMShareable *entry,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *index);
+            _Out_  UINT32 *index);
         
         DECLSPEC_XFGVIRT(IXpsOMDictionary, Append)
         HRESULT ( STDMETHODCALLTYPE *Append )( 
@@ -6764,7 +6820,7 @@ EXTERN_C const IID IID_IXpsOMDictionary;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IXpsOMDictionary * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDictionary **dictionary);
+            _Out_  IXpsOMDictionary **dictionary);
         
         END_INTERFACE
     } IXpsOMDictionaryVtbl;
@@ -6847,7 +6903,7 @@ EXTERN_C const IID IID_IXpsOMFontResource;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **readerStream) = 0;
+            _Out_  IStream **readerStream) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetContent( 
             /* [annotation][in] */ 
@@ -6859,7 +6915,7 @@ EXTERN_C const IID IID_IXpsOMFontResource;
         
         virtual HRESULT STDMETHODCALLTYPE GetEmbeddingOption( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_FONT_EMBEDDING *embeddingOption) = 0;
+            _Out_  XPS_FONT_EMBEDDING *embeddingOption) = 0;
         
     };
     
@@ -6890,7 +6946,7 @@ EXTERN_C const IID IID_IXpsOMFontResource;
         HRESULT ( STDMETHODCALLTYPE *GetPartName )( 
             __RPC__in IXpsOMFontResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri);
+            _Out_  IOpcPartUri **partUri);
         
         DECLSPEC_XFGVIRT(IXpsOMPart, SetPartName)
         HRESULT ( STDMETHODCALLTYPE *SetPartName )( 
@@ -6902,7 +6958,7 @@ EXTERN_C const IID IID_IXpsOMFontResource;
         HRESULT ( STDMETHODCALLTYPE *GetStream )( 
             __RPC__in IXpsOMFontResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **readerStream);
+            _Out_  IStream **readerStream);
         
         DECLSPEC_XFGVIRT(IXpsOMFontResource, SetContent)
         HRESULT ( STDMETHODCALLTYPE *SetContent )( 
@@ -6918,7 +6974,7 @@ EXTERN_C const IID IID_IXpsOMFontResource;
         HRESULT ( STDMETHODCALLTYPE *GetEmbeddingOption )( 
             __RPC__in IXpsOMFontResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_FONT_EMBEDDING *embeddingOption);
+            _Out_  XPS_FONT_EMBEDDING *embeddingOption);
         
         END_INTERFACE
     } IXpsOMFontResourceVtbl;
@@ -6988,13 +7044,13 @@ EXTERN_C const IID IID_IXpsOMFontResourceCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count) = 0;
+            _Out_  UINT32 *count) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMFontResource **value) = 0;
+            _Out_  IXpsOMFontResource **value) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetAt( 
             /* [annotation][in] */ 
@@ -7020,7 +7076,7 @@ EXTERN_C const IID IID_IXpsOMFontResourceCollection;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMFontResource **part) = 0;
+            _Out_  IXpsOMFontResource **part) = 0;
         
     };
     
@@ -7051,7 +7107,7 @@ EXTERN_C const IID IID_IXpsOMFontResourceCollection;
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IXpsOMFontResourceCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count);
+            _Out_  UINT32 *count);
         
         DECLSPEC_XFGVIRT(IXpsOMFontResourceCollection, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -7059,7 +7115,7 @@ EXTERN_C const IID IID_IXpsOMFontResourceCollection;
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMFontResource **value);
+            _Out_  IXpsOMFontResource **value);
         
         DECLSPEC_XFGVIRT(IXpsOMFontResourceCollection, SetAt)
         HRESULT ( STDMETHODCALLTYPE *SetAt )( 
@@ -7095,7 +7151,7 @@ EXTERN_C const IID IID_IXpsOMFontResourceCollection;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMFontResource **part);
+            _Out_  IXpsOMFontResource **part);
         
         END_INTERFACE
     } IXpsOMFontResourceCollectionVtbl;
@@ -7169,7 +7225,7 @@ EXTERN_C const IID IID_IXpsOMImageResource;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **readerStream) = 0;
+            _Out_  IStream **readerStream) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetContent( 
             /* [annotation][in] */ 
@@ -7181,7 +7237,7 @@ EXTERN_C const IID IID_IXpsOMImageResource;
         
         virtual HRESULT STDMETHODCALLTYPE GetImageType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_IMAGE_TYPE *imageType) = 0;
+            _Out_  XPS_IMAGE_TYPE *imageType) = 0;
         
     };
     
@@ -7212,7 +7268,7 @@ EXTERN_C const IID IID_IXpsOMImageResource;
         HRESULT ( STDMETHODCALLTYPE *GetPartName )( 
             __RPC__in IXpsOMImageResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri);
+            _Out_  IOpcPartUri **partUri);
         
         DECLSPEC_XFGVIRT(IXpsOMPart, SetPartName)
         HRESULT ( STDMETHODCALLTYPE *SetPartName )( 
@@ -7224,7 +7280,7 @@ EXTERN_C const IID IID_IXpsOMImageResource;
         HRESULT ( STDMETHODCALLTYPE *GetStream )( 
             __RPC__in IXpsOMImageResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **readerStream);
+            _Out_  IStream **readerStream);
         
         DECLSPEC_XFGVIRT(IXpsOMImageResource, SetContent)
         HRESULT ( STDMETHODCALLTYPE *SetContent )( 
@@ -7240,7 +7296,7 @@ EXTERN_C const IID IID_IXpsOMImageResource;
         HRESULT ( STDMETHODCALLTYPE *GetImageType )( 
             __RPC__in IXpsOMImageResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_IMAGE_TYPE *imageType);
+            _Out_  XPS_IMAGE_TYPE *imageType);
         
         END_INTERFACE
     } IXpsOMImageResourceVtbl;
@@ -7310,13 +7366,13 @@ EXTERN_C const IID IID_IXpsOMImageResourceCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count) = 0;
+            _Out_  UINT32 *count) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageResource **object) = 0;
+            _Out_  IXpsOMImageResource **object) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE InsertAt( 
             /* [annotation][in] */ 
@@ -7342,7 +7398,7 @@ EXTERN_C const IID IID_IXpsOMImageResourceCollection;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageResource **part) = 0;
+            _Out_  IXpsOMImageResource **part) = 0;
         
     };
     
@@ -7373,7 +7429,7 @@ EXTERN_C const IID IID_IXpsOMImageResourceCollection;
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IXpsOMImageResourceCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count);
+            _Out_  UINT32 *count);
         
         DECLSPEC_XFGVIRT(IXpsOMImageResourceCollection, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -7381,7 +7437,7 @@ EXTERN_C const IID IID_IXpsOMImageResourceCollection;
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageResource **object);
+            _Out_  IXpsOMImageResource **object);
         
         DECLSPEC_XFGVIRT(IXpsOMImageResourceCollection, InsertAt)
         HRESULT ( STDMETHODCALLTYPE *InsertAt )( 
@@ -7417,7 +7473,7 @@ EXTERN_C const IID IID_IXpsOMImageResourceCollection;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageResource **part);
+            _Out_  IXpsOMImageResource **part);
         
         END_INTERFACE
     } IXpsOMImageResourceCollectionVtbl;
@@ -7491,7 +7547,7 @@ EXTERN_C const IID IID_IXpsOMColorProfileResource;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream) = 0;
+            _Out_  IStream **stream) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetContent( 
             /* [annotation][in] */ 
@@ -7528,7 +7584,7 @@ EXTERN_C const IID IID_IXpsOMColorProfileResource;
         HRESULT ( STDMETHODCALLTYPE *GetPartName )( 
             __RPC__in IXpsOMColorProfileResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri);
+            _Out_  IOpcPartUri **partUri);
         
         DECLSPEC_XFGVIRT(IXpsOMPart, SetPartName)
         HRESULT ( STDMETHODCALLTYPE *SetPartName )( 
@@ -7540,7 +7596,7 @@ EXTERN_C const IID IID_IXpsOMColorProfileResource;
         HRESULT ( STDMETHODCALLTYPE *GetStream )( 
             __RPC__in IXpsOMColorProfileResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream);
+            _Out_  IStream **stream);
         
         DECLSPEC_XFGVIRT(IXpsOMColorProfileResource, SetContent)
         HRESULT ( STDMETHODCALLTYPE *SetContent )( 
@@ -7615,13 +7671,13 @@ EXTERN_C const IID IID_IXpsOMColorProfileResourceCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count) = 0;
+            _Out_  UINT32 *count) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMColorProfileResource **object) = 0;
+            _Out_  IXpsOMColorProfileResource **object) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE InsertAt( 
             /* [annotation][in] */ 
@@ -7647,7 +7703,7 @@ EXTERN_C const IID IID_IXpsOMColorProfileResourceCollection;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMColorProfileResource **part) = 0;
+            _Out_  IXpsOMColorProfileResource **part) = 0;
         
     };
     
@@ -7678,7 +7734,7 @@ EXTERN_C const IID IID_IXpsOMColorProfileResourceCollection;
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IXpsOMColorProfileResourceCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count);
+            _Out_  UINT32 *count);
         
         DECLSPEC_XFGVIRT(IXpsOMColorProfileResourceCollection, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -7686,7 +7742,7 @@ EXTERN_C const IID IID_IXpsOMColorProfileResourceCollection;
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMColorProfileResource **object);
+            _Out_  IXpsOMColorProfileResource **object);
         
         DECLSPEC_XFGVIRT(IXpsOMColorProfileResourceCollection, InsertAt)
         HRESULT ( STDMETHODCALLTYPE *InsertAt )( 
@@ -7722,7 +7778,7 @@ EXTERN_C const IID IID_IXpsOMColorProfileResourceCollection;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMColorProfileResource **part);
+            _Out_  IXpsOMColorProfileResource **part);
         
         END_INTERFACE
     } IXpsOMColorProfileResourceCollectionVtbl;
@@ -7796,7 +7852,7 @@ EXTERN_C const IID IID_IXpsOMPrintTicketResource;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream) = 0;
+            _Out_  IStream **stream) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetContent( 
             /* [annotation][in] */ 
@@ -7833,7 +7889,7 @@ EXTERN_C const IID IID_IXpsOMPrintTicketResource;
         HRESULT ( STDMETHODCALLTYPE *GetPartName )( 
             __RPC__in IXpsOMPrintTicketResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri);
+            _Out_  IOpcPartUri **partUri);
         
         DECLSPEC_XFGVIRT(IXpsOMPart, SetPartName)
         HRESULT ( STDMETHODCALLTYPE *SetPartName )( 
@@ -7845,7 +7901,7 @@ EXTERN_C const IID IID_IXpsOMPrintTicketResource;
         HRESULT ( STDMETHODCALLTYPE *GetStream )( 
             __RPC__in IXpsOMPrintTicketResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream);
+            _Out_  IStream **stream);
         
         DECLSPEC_XFGVIRT(IXpsOMPrintTicketResource, SetContent)
         HRESULT ( STDMETHODCALLTYPE *SetContent )( 
@@ -7920,7 +7976,7 @@ EXTERN_C const IID IID_IXpsOMRemoteDictionaryResource;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetDictionary( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDictionary **dictionary) = 0;
+            _Out_  IXpsOMDictionary **dictionary) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetDictionary( 
             /* [annotation][in] */ 
@@ -7955,7 +8011,7 @@ EXTERN_C const IID IID_IXpsOMRemoteDictionaryResource;
         HRESULT ( STDMETHODCALLTYPE *GetPartName )( 
             __RPC__in IXpsOMRemoteDictionaryResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri);
+            _Out_  IOpcPartUri **partUri);
         
         DECLSPEC_XFGVIRT(IXpsOMPart, SetPartName)
         HRESULT ( STDMETHODCALLTYPE *SetPartName )( 
@@ -7967,7 +8023,7 @@ EXTERN_C const IID IID_IXpsOMRemoteDictionaryResource;
         HRESULT ( STDMETHODCALLTYPE *GetDictionary )( 
             __RPC__in IXpsOMRemoteDictionaryResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDictionary **dictionary);
+            _Out_  IXpsOMDictionary **dictionary);
         
         DECLSPEC_XFGVIRT(IXpsOMRemoteDictionaryResource, SetDictionary)
         HRESULT ( STDMETHODCALLTYPE *SetDictionary )( 
@@ -8040,13 +8096,13 @@ EXTERN_C const IID IID_IXpsOMRemoteDictionaryResourceCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count) = 0;
+            _Out_  UINT32 *count) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMRemoteDictionaryResource **object) = 0;
+            _Out_  IXpsOMRemoteDictionaryResource **object) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE InsertAt( 
             /* [annotation][in] */ 
@@ -8072,7 +8128,7 @@ EXTERN_C const IID IID_IXpsOMRemoteDictionaryResourceCollection;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMRemoteDictionaryResource **remoteDictionaryResource) = 0;
+            _Out_  IXpsOMRemoteDictionaryResource **remoteDictionaryResource) = 0;
         
     };
     
@@ -8103,7 +8159,7 @@ EXTERN_C const IID IID_IXpsOMRemoteDictionaryResourceCollection;
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IXpsOMRemoteDictionaryResourceCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count);
+            _Out_  UINT32 *count);
         
         DECLSPEC_XFGVIRT(IXpsOMRemoteDictionaryResourceCollection, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -8111,7 +8167,7 @@ EXTERN_C const IID IID_IXpsOMRemoteDictionaryResourceCollection;
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMRemoteDictionaryResource **object);
+            _Out_  IXpsOMRemoteDictionaryResource **object);
         
         DECLSPEC_XFGVIRT(IXpsOMRemoteDictionaryResourceCollection, InsertAt)
         HRESULT ( STDMETHODCALLTYPE *InsertAt )( 
@@ -8147,7 +8203,7 @@ EXTERN_C const IID IID_IXpsOMRemoteDictionaryResourceCollection;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMRemoteDictionaryResource **remoteDictionaryResource);
+            _Out_  IXpsOMRemoteDictionaryResource **remoteDictionaryResource);
         
         END_INTERFACE
     } IXpsOMRemoteDictionaryResourceCollectionVtbl;
@@ -8221,13 +8277,13 @@ EXTERN_C const IID IID_IXpsOMSignatureBlockResourceCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count) = 0;
+            _Out_  UINT32 *count) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMSignatureBlockResource **signatureBlockResource) = 0;
+            _Out_  IXpsOMSignatureBlockResource **signatureBlockResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE InsertAt( 
             /* [annotation][in] */ 
@@ -8253,7 +8309,7 @@ EXTERN_C const IID IID_IXpsOMSignatureBlockResourceCollection;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMSignatureBlockResource **signatureBlockResource) = 0;
+            _Out_  IXpsOMSignatureBlockResource **signatureBlockResource) = 0;
         
     };
     
@@ -8284,7 +8340,7 @@ EXTERN_C const IID IID_IXpsOMSignatureBlockResourceCollection;
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IXpsOMSignatureBlockResourceCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count);
+            _Out_  UINT32 *count);
         
         DECLSPEC_XFGVIRT(IXpsOMSignatureBlockResourceCollection, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -8292,7 +8348,7 @@ EXTERN_C const IID IID_IXpsOMSignatureBlockResourceCollection;
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMSignatureBlockResource **signatureBlockResource);
+            _Out_  IXpsOMSignatureBlockResource **signatureBlockResource);
         
         DECLSPEC_XFGVIRT(IXpsOMSignatureBlockResourceCollection, InsertAt)
         HRESULT ( STDMETHODCALLTYPE *InsertAt )( 
@@ -8328,7 +8384,7 @@ EXTERN_C const IID IID_IXpsOMSignatureBlockResourceCollection;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMSignatureBlockResource **signatureBlockResource);
+            _Out_  IXpsOMSignatureBlockResource **signatureBlockResource);
         
         END_INTERFACE
     } IXpsOMSignatureBlockResourceCollectionVtbl;
@@ -8402,11 +8458,11 @@ EXTERN_C const IID IID_IXpsOMDocumentStructureResource;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetOwner( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocument **owner) = 0;
+            _Out_  IXpsOMDocument **owner) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream) = 0;
+            _Out_  IStream **stream) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetContent( 
             /* [annotation][in] */ 
@@ -8443,7 +8499,7 @@ EXTERN_C const IID IID_IXpsOMDocumentStructureResource;
         HRESULT ( STDMETHODCALLTYPE *GetPartName )( 
             __RPC__in IXpsOMDocumentStructureResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri);
+            _Out_  IOpcPartUri **partUri);
         
         DECLSPEC_XFGVIRT(IXpsOMPart, SetPartName)
         HRESULT ( STDMETHODCALLTYPE *SetPartName )( 
@@ -8455,13 +8511,13 @@ EXTERN_C const IID IID_IXpsOMDocumentStructureResource;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMDocumentStructureResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocument **owner);
+            _Out_  IXpsOMDocument **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMDocumentStructureResource, GetStream)
         HRESULT ( STDMETHODCALLTYPE *GetStream )( 
             __RPC__in IXpsOMDocumentStructureResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream);
+            _Out_  IStream **stream);
         
         DECLSPEC_XFGVIRT(IXpsOMDocumentStructureResource, SetContent)
         HRESULT ( STDMETHODCALLTYPE *SetContent )( 
@@ -8539,11 +8595,11 @@ EXTERN_C const IID IID_IXpsOMStoryFragmentsResource;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetOwner( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPageReference **owner) = 0;
+            _Out_  IXpsOMPageReference **owner) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream) = 0;
+            _Out_  IStream **stream) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetContent( 
             /* [annotation][in] */ 
@@ -8580,7 +8636,7 @@ EXTERN_C const IID IID_IXpsOMStoryFragmentsResource;
         HRESULT ( STDMETHODCALLTYPE *GetPartName )( 
             __RPC__in IXpsOMStoryFragmentsResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri);
+            _Out_  IOpcPartUri **partUri);
         
         DECLSPEC_XFGVIRT(IXpsOMPart, SetPartName)
         HRESULT ( STDMETHODCALLTYPE *SetPartName )( 
@@ -8592,13 +8648,13 @@ EXTERN_C const IID IID_IXpsOMStoryFragmentsResource;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMStoryFragmentsResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPageReference **owner);
+            _Out_  IXpsOMPageReference **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMStoryFragmentsResource, GetStream)
         HRESULT ( STDMETHODCALLTYPE *GetStream )( 
             __RPC__in IXpsOMStoryFragmentsResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream);
+            _Out_  IStream **stream);
         
         DECLSPEC_XFGVIRT(IXpsOMStoryFragmentsResource, SetContent)
         HRESULT ( STDMETHODCALLTYPE *SetContent )( 
@@ -8676,11 +8732,11 @@ EXTERN_C const IID IID_IXpsOMSignatureBlockResource;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetOwner( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocument **owner) = 0;
+            _Out_  IXpsOMDocument **owner) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream) = 0;
+            _Out_  IStream **stream) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetContent( 
             /* [annotation][in] */ 
@@ -8717,7 +8773,7 @@ EXTERN_C const IID IID_IXpsOMSignatureBlockResource;
         HRESULT ( STDMETHODCALLTYPE *GetPartName )( 
             __RPC__in IXpsOMSignatureBlockResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri);
+            _Out_  IOpcPartUri **partUri);
         
         DECLSPEC_XFGVIRT(IXpsOMPart, SetPartName)
         HRESULT ( STDMETHODCALLTYPE *SetPartName )( 
@@ -8729,13 +8785,13 @@ EXTERN_C const IID IID_IXpsOMSignatureBlockResource;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMSignatureBlockResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocument **owner);
+            _Out_  IXpsOMDocument **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMSignatureBlockResource, GetStream)
         HRESULT ( STDMETHODCALLTYPE *GetStream )( 
             __RPC__in IXpsOMSignatureBlockResource * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream);
+            _Out_  IStream **stream);
         
         DECLSPEC_XFGVIRT(IXpsOMSignatureBlockResource, SetContent)
         HRESULT ( STDMETHODCALLTYPE *SetContent )( 
@@ -8813,13 +8869,13 @@ EXTERN_C const IID IID_IXpsOMVisualCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count) = 0;
+            _Out_  UINT32 *count) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMVisual **object) = 0;
+            _Out_  IXpsOMVisual **object) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE InsertAt( 
             /* [annotation][in] */ 
@@ -8870,7 +8926,7 @@ EXTERN_C const IID IID_IXpsOMVisualCollection;
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IXpsOMVisualCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count);
+            _Out_  UINT32 *count);
         
         DECLSPEC_XFGVIRT(IXpsOMVisualCollection, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -8878,7 +8934,7 @@ EXTERN_C const IID IID_IXpsOMVisualCollection;
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMVisual **object);
+            _Out_  IXpsOMVisual **object);
         
         DECLSPEC_XFGVIRT(IXpsOMVisualCollection, InsertAt)
         HRESULT ( STDMETHODCALLTYPE *InsertAt )( 
@@ -8977,11 +9033,11 @@ EXTERN_C const IID IID_IXpsOMCanvas;
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetVisuals( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMVisualCollection **visuals) = 0;
+            _Out_  IXpsOMVisualCollection **visuals) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetUseAliasedEdgeMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *useAliasedEdgeMode) = 0;
+            _Out_  BOOL *useAliasedEdgeMode) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetUseAliasedEdgeMode( 
             /* [annotation][in] */ 
@@ -8989,7 +9045,7 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         
         virtual HRESULT STDMETHODCALLTYPE GetAccessibilityShortDescription( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *shortDescription) = 0;
+            _Out_  LPWSTR *shortDescription) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetAccessibilityShortDescription( 
             /* [annotation][string][in] */ 
@@ -8997,7 +9053,7 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         
         virtual HRESULT STDMETHODCALLTYPE GetAccessibilityLongDescription( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *longDescription) = 0;
+            _Out_  LPWSTR *longDescription) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetAccessibilityLongDescription( 
             /* [annotation][string][in] */ 
@@ -9005,11 +9061,11 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         
         virtual HRESULT STDMETHODCALLTYPE GetDictionary( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDictionary **resourceDictionary) = 0;
+            _Out_  IXpsOMDictionary **resourceDictionary) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDictionaryLocal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDictionary **resourceDictionary) = 0;
+            _Out_  IXpsOMDictionary **resourceDictionary) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetDictionaryLocal( 
             /* [annotation][in] */ 
@@ -9017,7 +9073,7 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         
         virtual HRESULT STDMETHODCALLTYPE GetDictionaryResource( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMRemoteDictionaryResource **remoteDictionaryResource) = 0;
+            _Out_  IXpsOMRemoteDictionaryResource **remoteDictionaryResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetDictionaryResource( 
             /* [annotation][in] */ 
@@ -9025,7 +9081,7 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMCanvas **canvas) = 0;
+            _Out_  IXpsOMCanvas **canvas) = 0;
         
     };
     
@@ -9056,25 +9112,25 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **owner);
+            _Out_  IUnknown **owner);
         
         DECLSPEC_XFGVIRT(IXpsOMShareable, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_OBJECT_TYPE *type);
+            _Out_  XPS_OBJECT_TYPE *type);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, GetTransform)
         HRESULT ( STDMETHODCALLTYPE *GetTransform )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **matrixTransform);
+            _Out_  IXpsOMMatrixTransform **matrixTransform);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, GetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *GetTransformLocal )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **matrixTransform);
+            _Out_  IXpsOMMatrixTransform **matrixTransform);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetTransformLocal)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLocal )( 
@@ -9086,7 +9142,7 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         HRESULT ( STDMETHODCALLTYPE *GetTransformLookup )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetTransformLookup)
         HRESULT ( STDMETHODCALLTYPE *SetTransformLookup )( 
@@ -9098,13 +9154,13 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         HRESULT ( STDMETHODCALLTYPE *GetClipGeometry )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **clipGeometry);
+            _Out_  IXpsOMGeometry **clipGeometry);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, GetClipGeometryLocal)
         HRESULT ( STDMETHODCALLTYPE *GetClipGeometryLocal )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **clipGeometry);
+            _Out_  IXpsOMGeometry **clipGeometry);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetClipGeometryLocal)
         HRESULT ( STDMETHODCALLTYPE *SetClipGeometryLocal )( 
@@ -9116,7 +9172,7 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         HRESULT ( STDMETHODCALLTYPE *GetClipGeometryLookup )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetClipGeometryLookup)
         HRESULT ( STDMETHODCALLTYPE *SetClipGeometryLookup )( 
@@ -9128,7 +9184,7 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         HRESULT ( STDMETHODCALLTYPE *GetOpacity )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FLOAT *opacity);
+            _Out_  FLOAT *opacity);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetOpacity)
         HRESULT ( STDMETHODCALLTYPE *SetOpacity )( 
@@ -9140,13 +9196,13 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         HRESULT ( STDMETHODCALLTYPE *GetOpacityMaskBrush )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **opacityMaskBrush);
+            _Out_  IXpsOMBrush **opacityMaskBrush);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, GetOpacityMaskBrushLocal)
         HRESULT ( STDMETHODCALLTYPE *GetOpacityMaskBrushLocal )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMBrush **opacityMaskBrush);
+            _Out_  IXpsOMBrush **opacityMaskBrush);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetOpacityMaskBrushLocal)
         HRESULT ( STDMETHODCALLTYPE *SetOpacityMaskBrushLocal )( 
@@ -9158,7 +9214,7 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         HRESULT ( STDMETHODCALLTYPE *GetOpacityMaskBrushLookup )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetOpacityMaskBrushLookup)
         HRESULT ( STDMETHODCALLTYPE *SetOpacityMaskBrushLookup )( 
@@ -9170,7 +9226,7 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name);
+            _Out_  LPWSTR *name);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetName)
         HRESULT ( STDMETHODCALLTYPE *SetName )( 
@@ -9182,7 +9238,7 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         HRESULT ( STDMETHODCALLTYPE *GetIsHyperlinkTarget )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isHyperlink);
+            _Out_  BOOL *isHyperlink);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetIsHyperlinkTarget)
         HRESULT ( STDMETHODCALLTYPE *SetIsHyperlinkTarget )( 
@@ -9194,7 +9250,7 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         HRESULT ( STDMETHODCALLTYPE *GetHyperlinkNavigateUri )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUri **hyperlinkUri);
+            _Out_  IUri **hyperlinkUri);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetHyperlinkNavigateUri)
         HRESULT ( STDMETHODCALLTYPE *SetHyperlinkNavigateUri )( 
@@ -9206,7 +9262,7 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         HRESULT ( STDMETHODCALLTYPE *GetLanguage )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *language);
+            _Out_  LPWSTR *language);
         
         DECLSPEC_XFGVIRT(IXpsOMVisual, SetLanguage)
         HRESULT ( STDMETHODCALLTYPE *SetLanguage )( 
@@ -9218,13 +9274,13 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetVisuals )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMVisualCollection **visuals);
+            _Out_  IXpsOMVisualCollection **visuals);
         
         DECLSPEC_XFGVIRT(IXpsOMCanvas, GetUseAliasedEdgeMode)
         HRESULT ( STDMETHODCALLTYPE *GetUseAliasedEdgeMode )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *useAliasedEdgeMode);
+            _Out_  BOOL *useAliasedEdgeMode);
         
         DECLSPEC_XFGVIRT(IXpsOMCanvas, SetUseAliasedEdgeMode)
         HRESULT ( STDMETHODCALLTYPE *SetUseAliasedEdgeMode )( 
@@ -9236,7 +9292,7 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         HRESULT ( STDMETHODCALLTYPE *GetAccessibilityShortDescription )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *shortDescription);
+            _Out_  LPWSTR *shortDescription);
         
         DECLSPEC_XFGVIRT(IXpsOMCanvas, SetAccessibilityShortDescription)
         HRESULT ( STDMETHODCALLTYPE *SetAccessibilityShortDescription )( 
@@ -9248,7 +9304,7 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         HRESULT ( STDMETHODCALLTYPE *GetAccessibilityLongDescription )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *longDescription);
+            _Out_  LPWSTR *longDescription);
         
         DECLSPEC_XFGVIRT(IXpsOMCanvas, SetAccessibilityLongDescription)
         HRESULT ( STDMETHODCALLTYPE *SetAccessibilityLongDescription )( 
@@ -9260,13 +9316,13 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         HRESULT ( STDMETHODCALLTYPE *GetDictionary )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDictionary **resourceDictionary);
+            _Out_  IXpsOMDictionary **resourceDictionary);
         
         DECLSPEC_XFGVIRT(IXpsOMCanvas, GetDictionaryLocal)
         HRESULT ( STDMETHODCALLTYPE *GetDictionaryLocal )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDictionary **resourceDictionary);
+            _Out_  IXpsOMDictionary **resourceDictionary);
         
         DECLSPEC_XFGVIRT(IXpsOMCanvas, SetDictionaryLocal)
         HRESULT ( STDMETHODCALLTYPE *SetDictionaryLocal )( 
@@ -9278,7 +9334,7 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         HRESULT ( STDMETHODCALLTYPE *GetDictionaryResource )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMRemoteDictionaryResource **remoteDictionaryResource);
+            _Out_  IXpsOMRemoteDictionaryResource **remoteDictionaryResource);
         
         DECLSPEC_XFGVIRT(IXpsOMCanvas, SetDictionaryResource)
         HRESULT ( STDMETHODCALLTYPE *SetDictionaryResource )( 
@@ -9290,7 +9346,7 @@ EXTERN_C const IID IID_IXpsOMCanvas;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IXpsOMCanvas * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMCanvas **canvas);
+            _Out_  IXpsOMCanvas **canvas);
         
         END_INTERFACE
     } IXpsOMCanvasVtbl;
@@ -9465,15 +9521,15 @@ EXTERN_C const IID IID_IXpsOMPage;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetOwner( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPageReference **pageReference) = 0;
+            _Out_  IXpsOMPageReference **pageReference) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetVisuals( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMVisualCollection **visuals) = 0;
+            _Out_  IXpsOMVisualCollection **visuals) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPageDimensions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SIZE *pageDimensions) = 0;
+            _Out_  XPS_SIZE *pageDimensions) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetPageDimensions( 
             /* [annotation][in] */ 
@@ -9481,7 +9537,7 @@ EXTERN_C const IID IID_IXpsOMPage;
         
         virtual HRESULT STDMETHODCALLTYPE GetContentBox( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_RECT *contentBox) = 0;
+            _Out_  XPS_RECT *contentBox) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetContentBox( 
             /* [annotation][in] */ 
@@ -9489,7 +9545,7 @@ EXTERN_C const IID IID_IXpsOMPage;
         
         virtual HRESULT STDMETHODCALLTYPE GetBleedBox( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_RECT *bleedBox) = 0;
+            _Out_  XPS_RECT *bleedBox) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetBleedBox( 
             /* [annotation][in] */ 
@@ -9497,7 +9553,7 @@ EXTERN_C const IID IID_IXpsOMPage;
         
         virtual HRESULT STDMETHODCALLTYPE GetLanguage( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *language) = 0;
+            _Out_  LPWSTR *language) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetLanguage( 
             /* [annotation][string][in] */ 
@@ -9505,7 +9561,7 @@ EXTERN_C const IID IID_IXpsOMPage;
         
         virtual HRESULT STDMETHODCALLTYPE GetName( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name) = 0;
+            _Out_  LPWSTR *name) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetName( 
             /* [annotation][string][in] */ 
@@ -9513,7 +9569,7 @@ EXTERN_C const IID IID_IXpsOMPage;
         
         virtual HRESULT STDMETHODCALLTYPE GetIsHyperlinkTarget( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isHyperlinkTarget) = 0;
+            _Out_  BOOL *isHyperlinkTarget) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetIsHyperlinkTarget( 
             /* [annotation][in] */ 
@@ -9521,11 +9577,11 @@ EXTERN_C const IID IID_IXpsOMPage;
         
         virtual HRESULT STDMETHODCALLTYPE GetDictionary( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDictionary **resourceDictionary) = 0;
+            _Out_  IXpsOMDictionary **resourceDictionary) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDictionaryLocal( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDictionary **resourceDictionary) = 0;
+            _Out_  IXpsOMDictionary **resourceDictionary) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetDictionaryLocal( 
             /* [annotation][in] */ 
@@ -9533,7 +9589,7 @@ EXTERN_C const IID IID_IXpsOMPage;
         
         virtual HRESULT STDMETHODCALLTYPE GetDictionaryResource( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMRemoteDictionaryResource **remoteDictionaryResource) = 0;
+            _Out_  IXpsOMRemoteDictionaryResource **remoteDictionaryResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetDictionaryResource( 
             /* [annotation][in] */ 
@@ -9549,11 +9605,11 @@ EXTERN_C const IID IID_IXpsOMPage;
             /* [annotation][in] */ 
             _In_  XPS_OBJECT_TYPE type,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key) = 0;
+            _Out_  LPWSTR *key) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPage **page) = 0;
+            _Out_  IXpsOMPage **page) = 0;
         
     };
     
@@ -9584,7 +9640,7 @@ EXTERN_C const IID IID_IXpsOMPage;
         HRESULT ( STDMETHODCALLTYPE *GetPartName )( 
             __RPC__in IXpsOMPage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri);
+            _Out_  IOpcPartUri **partUri);
         
         DECLSPEC_XFGVIRT(IXpsOMPart, SetPartName)
         HRESULT ( STDMETHODCALLTYPE *SetPartName )( 
@@ -9596,19 +9652,19 @@ EXTERN_C const IID IID_IXpsOMPage;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMPage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPageReference **pageReference);
+            _Out_  IXpsOMPageReference **pageReference);
         
         DECLSPEC_XFGVIRT(IXpsOMPage, GetVisuals)
         HRESULT ( STDMETHODCALLTYPE *GetVisuals )( 
             __RPC__in IXpsOMPage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMVisualCollection **visuals);
+            _Out_  IXpsOMVisualCollection **visuals);
         
         DECLSPEC_XFGVIRT(IXpsOMPage, GetPageDimensions)
         HRESULT ( STDMETHODCALLTYPE *GetPageDimensions )( 
             __RPC__in IXpsOMPage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SIZE *pageDimensions);
+            _Out_  XPS_SIZE *pageDimensions);
         
         DECLSPEC_XFGVIRT(IXpsOMPage, SetPageDimensions)
         HRESULT ( STDMETHODCALLTYPE *SetPageDimensions )( 
@@ -9620,7 +9676,7 @@ EXTERN_C const IID IID_IXpsOMPage;
         HRESULT ( STDMETHODCALLTYPE *GetContentBox )( 
             __RPC__in IXpsOMPage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_RECT *contentBox);
+            _Out_  XPS_RECT *contentBox);
         
         DECLSPEC_XFGVIRT(IXpsOMPage, SetContentBox)
         HRESULT ( STDMETHODCALLTYPE *SetContentBox )( 
@@ -9632,7 +9688,7 @@ EXTERN_C const IID IID_IXpsOMPage;
         HRESULT ( STDMETHODCALLTYPE *GetBleedBox )( 
             __RPC__in IXpsOMPage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_RECT *bleedBox);
+            _Out_  XPS_RECT *bleedBox);
         
         DECLSPEC_XFGVIRT(IXpsOMPage, SetBleedBox)
         HRESULT ( STDMETHODCALLTYPE *SetBleedBox )( 
@@ -9644,7 +9700,7 @@ EXTERN_C const IID IID_IXpsOMPage;
         HRESULT ( STDMETHODCALLTYPE *GetLanguage )( 
             __RPC__in IXpsOMPage * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *language);
+            _Out_  LPWSTR *language);
         
         DECLSPEC_XFGVIRT(IXpsOMPage, SetLanguage)
         HRESULT ( STDMETHODCALLTYPE *SetLanguage )( 
@@ -9656,7 +9712,7 @@ EXTERN_C const IID IID_IXpsOMPage;
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IXpsOMPage * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name);
+            _Out_  LPWSTR *name);
         
         DECLSPEC_XFGVIRT(IXpsOMPage, SetName)
         HRESULT ( STDMETHODCALLTYPE *SetName )( 
@@ -9668,7 +9724,7 @@ EXTERN_C const IID IID_IXpsOMPage;
         HRESULT ( STDMETHODCALLTYPE *GetIsHyperlinkTarget )( 
             __RPC__in IXpsOMPage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isHyperlinkTarget);
+            _Out_  BOOL *isHyperlinkTarget);
         
         DECLSPEC_XFGVIRT(IXpsOMPage, SetIsHyperlinkTarget)
         HRESULT ( STDMETHODCALLTYPE *SetIsHyperlinkTarget )( 
@@ -9680,13 +9736,13 @@ EXTERN_C const IID IID_IXpsOMPage;
         HRESULT ( STDMETHODCALLTYPE *GetDictionary )( 
             __RPC__in IXpsOMPage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDictionary **resourceDictionary);
+            _Out_  IXpsOMDictionary **resourceDictionary);
         
         DECLSPEC_XFGVIRT(IXpsOMPage, GetDictionaryLocal)
         HRESULT ( STDMETHODCALLTYPE *GetDictionaryLocal )( 
             __RPC__in IXpsOMPage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDictionary **resourceDictionary);
+            _Out_  IXpsOMDictionary **resourceDictionary);
         
         DECLSPEC_XFGVIRT(IXpsOMPage, SetDictionaryLocal)
         HRESULT ( STDMETHODCALLTYPE *SetDictionaryLocal )( 
@@ -9698,7 +9754,7 @@ EXTERN_C const IID IID_IXpsOMPage;
         HRESULT ( STDMETHODCALLTYPE *GetDictionaryResource )( 
             __RPC__in IXpsOMPage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMRemoteDictionaryResource **remoteDictionaryResource);
+            _Out_  IXpsOMRemoteDictionaryResource **remoteDictionaryResource);
         
         DECLSPEC_XFGVIRT(IXpsOMPage, SetDictionaryResource)
         HRESULT ( STDMETHODCALLTYPE *SetDictionaryResource )( 
@@ -9720,13 +9776,13 @@ EXTERN_C const IID IID_IXpsOMPage;
             /* [annotation][in] */ 
             _In_  XPS_OBJECT_TYPE type,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *key);
+            _Out_  LPWSTR *key);
         
         DECLSPEC_XFGVIRT(IXpsOMPage, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IXpsOMPage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPage **page);
+            _Out_  IXpsOMPage **page);
         
         END_INTERFACE
     } IXpsOMPageVtbl;
@@ -9852,11 +9908,11 @@ EXTERN_C const IID IID_IXpsOMPageReference;
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetOwner( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocument **document) = 0;
+            _Out_  IXpsOMDocument **document) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetPage( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPage **page) = 0;
+            _Out_  IXpsOMPage **page) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetPage( 
             /* [annotation][in] */ 
@@ -9866,11 +9922,11 @@ EXTERN_C const IID IID_IXpsOMPageReference;
         
         virtual HRESULT STDMETHODCALLTYPE IsPageLoaded( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isPageLoaded) = 0;
+            _Out_  BOOL *isPageLoaded) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAdvisoryPageDimensions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SIZE *pageDimensions) = 0;
+            _Out_  XPS_SIZE *pageDimensions) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetAdvisoryPageDimensions( 
             /* [annotation][in] */ 
@@ -9878,7 +9934,7 @@ EXTERN_C const IID IID_IXpsOMPageReference;
         
         virtual HRESULT STDMETHODCALLTYPE GetStoryFragmentsResource( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMStoryFragmentsResource **storyFragmentsResource) = 0;
+            _Out_  IXpsOMStoryFragmentsResource **storyFragmentsResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetStoryFragmentsResource( 
             /* [annotation][in] */ 
@@ -9886,7 +9942,7 @@ EXTERN_C const IID IID_IXpsOMPageReference;
         
         virtual HRESULT STDMETHODCALLTYPE GetPrintTicketResource( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPrintTicketResource **printTicketResource) = 0;
+            _Out_  IXpsOMPrintTicketResource **printTicketResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetPrintTicketResource( 
             /* [annotation][in] */ 
@@ -9894,7 +9950,7 @@ EXTERN_C const IID IID_IXpsOMPageReference;
         
         virtual HRESULT STDMETHODCALLTYPE GetThumbnailResource( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageResource **imageResource) = 0;
+            _Out_  IXpsOMImageResource **imageResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetThumbnailResource( 
             /* [annotation][in] */ 
@@ -9902,19 +9958,19 @@ EXTERN_C const IID IID_IXpsOMPageReference;
         
         virtual HRESULT STDMETHODCALLTYPE CollectLinkTargets( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMNameCollection **linkTargets) = 0;
+            _Out_  IXpsOMNameCollection **linkTargets) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CollectPartResources( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPartResources **partResources) = 0;
+            _Out_  IXpsOMPartResources **partResources) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE HasRestrictedFonts( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *restrictedFonts) = 0;
+            _Out_  BOOL *restrictedFonts) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPageReference **pageReference) = 0;
+            _Out_  IXpsOMPageReference **pageReference) = 0;
         
     };
     
@@ -9945,13 +10001,13 @@ EXTERN_C const IID IID_IXpsOMPageReference;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMPageReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocument **document);
+            _Out_  IXpsOMDocument **document);
         
         DECLSPEC_XFGVIRT(IXpsOMPageReference, GetPage)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetPage )( 
             __RPC__in IXpsOMPageReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPage **page);
+            _Out_  IXpsOMPage **page);
         
         DECLSPEC_XFGVIRT(IXpsOMPageReference, SetPage)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetPage )( 
@@ -9967,13 +10023,13 @@ EXTERN_C const IID IID_IXpsOMPageReference;
         HRESULT ( STDMETHODCALLTYPE *IsPageLoaded )( 
             __RPC__in IXpsOMPageReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isPageLoaded);
+            _Out_  BOOL *isPageLoaded);
         
         DECLSPEC_XFGVIRT(IXpsOMPageReference, GetAdvisoryPageDimensions)
         HRESULT ( STDMETHODCALLTYPE *GetAdvisoryPageDimensions )( 
             __RPC__in IXpsOMPageReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  XPS_SIZE *pageDimensions);
+            _Out_  XPS_SIZE *pageDimensions);
         
         DECLSPEC_XFGVIRT(IXpsOMPageReference, SetAdvisoryPageDimensions)
         HRESULT ( STDMETHODCALLTYPE *SetAdvisoryPageDimensions )( 
@@ -9985,7 +10041,7 @@ EXTERN_C const IID IID_IXpsOMPageReference;
         HRESULT ( STDMETHODCALLTYPE *GetStoryFragmentsResource )( 
             __RPC__in IXpsOMPageReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMStoryFragmentsResource **storyFragmentsResource);
+            _Out_  IXpsOMStoryFragmentsResource **storyFragmentsResource);
         
         DECLSPEC_XFGVIRT(IXpsOMPageReference, SetStoryFragmentsResource)
         HRESULT ( STDMETHODCALLTYPE *SetStoryFragmentsResource )( 
@@ -9997,7 +10053,7 @@ EXTERN_C const IID IID_IXpsOMPageReference;
         HRESULT ( STDMETHODCALLTYPE *GetPrintTicketResource )( 
             __RPC__in IXpsOMPageReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPrintTicketResource **printTicketResource);
+            _Out_  IXpsOMPrintTicketResource **printTicketResource);
         
         DECLSPEC_XFGVIRT(IXpsOMPageReference, SetPrintTicketResource)
         HRESULT ( STDMETHODCALLTYPE *SetPrintTicketResource )( 
@@ -10009,7 +10065,7 @@ EXTERN_C const IID IID_IXpsOMPageReference;
         HRESULT ( STDMETHODCALLTYPE *GetThumbnailResource )( 
             __RPC__in IXpsOMPageReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageResource **imageResource);
+            _Out_  IXpsOMImageResource **imageResource);
         
         DECLSPEC_XFGVIRT(IXpsOMPageReference, SetThumbnailResource)
         HRESULT ( STDMETHODCALLTYPE *SetThumbnailResource )( 
@@ -10021,25 +10077,25 @@ EXTERN_C const IID IID_IXpsOMPageReference;
         HRESULT ( STDMETHODCALLTYPE *CollectLinkTargets )( 
             __RPC__in IXpsOMPageReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMNameCollection **linkTargets);
+            _Out_  IXpsOMNameCollection **linkTargets);
         
         DECLSPEC_XFGVIRT(IXpsOMPageReference, CollectPartResources)
         HRESULT ( STDMETHODCALLTYPE *CollectPartResources )( 
             __RPC__in IXpsOMPageReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPartResources **partResources);
+            _Out_  IXpsOMPartResources **partResources);
         
         DECLSPEC_XFGVIRT(IXpsOMPageReference, HasRestrictedFonts)
         HRESULT ( STDMETHODCALLTYPE *HasRestrictedFonts )( 
             __RPC__in IXpsOMPageReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *restrictedFonts);
+            _Out_  BOOL *restrictedFonts);
         
         DECLSPEC_XFGVIRT(IXpsOMPageReference, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IXpsOMPageReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPageReference **pageReference);
+            _Out_  IXpsOMPageReference **pageReference);
         
         END_INTERFACE
     } IXpsOMPageReferenceVtbl;
@@ -10143,13 +10199,13 @@ EXTERN_C const IID IID_IXpsOMPageReferenceCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count) = 0;
+            _Out_  UINT32 *count) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPageReference **pageReference) = 0;
+            _Out_  IXpsOMPageReference **pageReference) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE InsertAt( 
             /* [annotation][in] */ 
@@ -10200,7 +10256,7 @@ EXTERN_C const IID IID_IXpsOMPageReferenceCollection;
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IXpsOMPageReferenceCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count);
+            _Out_  UINT32 *count);
         
         DECLSPEC_XFGVIRT(IXpsOMPageReferenceCollection, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -10208,7 +10264,7 @@ EXTERN_C const IID IID_IXpsOMPageReferenceCollection;
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPageReference **pageReference);
+            _Out_  IXpsOMPageReference **pageReference);
         
         DECLSPEC_XFGVIRT(IXpsOMPageReferenceCollection, InsertAt)
         HRESULT ( STDMETHODCALLTYPE *InsertAt )( 
@@ -10307,15 +10363,15 @@ EXTERN_C const IID IID_IXpsOMDocument;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetOwner( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocumentSequence **documentSequence) = 0;
+            _Out_  IXpsOMDocumentSequence **documentSequence) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPageReferences( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPageReferenceCollection **pageReferences) = 0;
+            _Out_  IXpsOMPageReferenceCollection **pageReferences) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPrintTicketResource( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPrintTicketResource **printTicketResource) = 0;
+            _Out_  IXpsOMPrintTicketResource **printTicketResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetPrintTicketResource( 
             /* [annotation][in] */ 
@@ -10323,7 +10379,7 @@ EXTERN_C const IID IID_IXpsOMDocument;
         
         virtual HRESULT STDMETHODCALLTYPE GetDocumentStructureResource( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocumentStructureResource **documentStructureResource) = 0;
+            _Out_  IXpsOMDocumentStructureResource **documentStructureResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetDocumentStructureResource( 
             /* [annotation][in] */ 
@@ -10331,11 +10387,11 @@ EXTERN_C const IID IID_IXpsOMDocument;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignatureBlockResources( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMSignatureBlockResourceCollection **signatureBlockResources) = 0;
+            _Out_  IXpsOMSignatureBlockResourceCollection **signatureBlockResources) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocument **document) = 0;
+            _Out_  IXpsOMDocument **document) = 0;
         
     };
     
@@ -10366,7 +10422,7 @@ EXTERN_C const IID IID_IXpsOMDocument;
         HRESULT ( STDMETHODCALLTYPE *GetPartName )( 
             __RPC__in IXpsOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri);
+            _Out_  IOpcPartUri **partUri);
         
         DECLSPEC_XFGVIRT(IXpsOMPart, SetPartName)
         HRESULT ( STDMETHODCALLTYPE *SetPartName )( 
@@ -10378,19 +10434,19 @@ EXTERN_C const IID IID_IXpsOMDocument;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocumentSequence **documentSequence);
+            _Out_  IXpsOMDocumentSequence **documentSequence);
         
         DECLSPEC_XFGVIRT(IXpsOMDocument, GetPageReferences)
         HRESULT ( STDMETHODCALLTYPE *GetPageReferences )( 
             __RPC__in IXpsOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPageReferenceCollection **pageReferences);
+            _Out_  IXpsOMPageReferenceCollection **pageReferences);
         
         DECLSPEC_XFGVIRT(IXpsOMDocument, GetPrintTicketResource)
         HRESULT ( STDMETHODCALLTYPE *GetPrintTicketResource )( 
             __RPC__in IXpsOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPrintTicketResource **printTicketResource);
+            _Out_  IXpsOMPrintTicketResource **printTicketResource);
         
         DECLSPEC_XFGVIRT(IXpsOMDocument, SetPrintTicketResource)
         HRESULT ( STDMETHODCALLTYPE *SetPrintTicketResource )( 
@@ -10402,7 +10458,7 @@ EXTERN_C const IID IID_IXpsOMDocument;
         HRESULT ( STDMETHODCALLTYPE *GetDocumentStructureResource )( 
             __RPC__in IXpsOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocumentStructureResource **documentStructureResource);
+            _Out_  IXpsOMDocumentStructureResource **documentStructureResource);
         
         DECLSPEC_XFGVIRT(IXpsOMDocument, SetDocumentStructureResource)
         HRESULT ( STDMETHODCALLTYPE *SetDocumentStructureResource )( 
@@ -10414,13 +10470,13 @@ EXTERN_C const IID IID_IXpsOMDocument;
         HRESULT ( STDMETHODCALLTYPE *GetSignatureBlockResources )( 
             __RPC__in IXpsOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMSignatureBlockResourceCollection **signatureBlockResources);
+            _Out_  IXpsOMSignatureBlockResourceCollection **signatureBlockResources);
         
         DECLSPEC_XFGVIRT(IXpsOMDocument, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IXpsOMDocument * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocument **document);
+            _Out_  IXpsOMDocument **document);
         
         END_INTERFACE
     } IXpsOMDocumentVtbl;
@@ -10504,13 +10560,13 @@ EXTERN_C const IID IID_IXpsOMDocumentCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count) = 0;
+            _Out_  UINT32 *count) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocument **document) = 0;
+            _Out_  IXpsOMDocument **document) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE InsertAt( 
             /* [annotation][in] */ 
@@ -10561,7 +10617,7 @@ EXTERN_C const IID IID_IXpsOMDocumentCollection;
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IXpsOMDocumentCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count);
+            _Out_  UINT32 *count);
         
         DECLSPEC_XFGVIRT(IXpsOMDocumentCollection, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -10569,7 +10625,7 @@ EXTERN_C const IID IID_IXpsOMDocumentCollection;
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocument **document);
+            _Out_  IXpsOMDocument **document);
         
         DECLSPEC_XFGVIRT(IXpsOMDocumentCollection, InsertAt)
         HRESULT ( STDMETHODCALLTYPE *InsertAt )( 
@@ -10668,15 +10724,15 @@ EXTERN_C const IID IID_IXpsOMDocumentSequence;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetOwner( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPackage **package) = 0;
+            _Out_  IXpsOMPackage **package) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetDocuments( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocumentCollection **documents) = 0;
+            _Out_  IXpsOMDocumentCollection **documents) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPrintTicketResource( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPrintTicketResource **printTicketResource) = 0;
+            _Out_  IXpsOMPrintTicketResource **printTicketResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetPrintTicketResource( 
             /* [annotation][in] */ 
@@ -10711,7 +10767,7 @@ EXTERN_C const IID IID_IXpsOMDocumentSequence;
         HRESULT ( STDMETHODCALLTYPE *GetPartName )( 
             __RPC__in IXpsOMDocumentSequence * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri);
+            _Out_  IOpcPartUri **partUri);
         
         DECLSPEC_XFGVIRT(IXpsOMPart, SetPartName)
         HRESULT ( STDMETHODCALLTYPE *SetPartName )( 
@@ -10723,19 +10779,19 @@ EXTERN_C const IID IID_IXpsOMDocumentSequence;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMDocumentSequence * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPackage **package);
+            _Out_  IXpsOMPackage **package);
         
         DECLSPEC_XFGVIRT(IXpsOMDocumentSequence, GetDocuments)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetDocuments )( 
             __RPC__in IXpsOMDocumentSequence * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocumentCollection **documents);
+            _Out_  IXpsOMDocumentCollection **documents);
         
         DECLSPEC_XFGVIRT(IXpsOMDocumentSequence, GetPrintTicketResource)
         HRESULT ( STDMETHODCALLTYPE *GetPrintTicketResource )( 
             __RPC__in IXpsOMDocumentSequence * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPrintTicketResource **printTicketResource);
+            _Out_  IXpsOMPrintTicketResource **printTicketResource);
         
         DECLSPEC_XFGVIRT(IXpsOMDocumentSequence, SetPrintTicketResource)
         HRESULT ( STDMETHODCALLTYPE *SetPrintTicketResource )( 
@@ -10813,11 +10869,11 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetOwner( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPackage **package) = 0;
+            _Out_  IXpsOMPackage **package) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCategory( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *category) = 0;
+            _Out_  LPWSTR *category) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetCategory( 
             /* [annotation][string][in] */ 
@@ -10825,7 +10881,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         
         virtual HRESULT STDMETHODCALLTYPE GetContentStatus( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *contentStatus) = 0;
+            _Out_  LPWSTR *contentStatus) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetContentStatus( 
             /* [annotation][string][in] */ 
@@ -10833,7 +10889,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         
         virtual HRESULT STDMETHODCALLTYPE GetContentType( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *contentType) = 0;
+            _Out_  LPWSTR *contentType) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetContentType( 
             /* [annotation][string][in] */ 
@@ -10841,7 +10897,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         
         virtual HRESULT STDMETHODCALLTYPE GetCreated( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SYSTEMTIME *created) = 0;
+            _Out_  SYSTEMTIME *created) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetCreated( 
             /* [annotation][in] */ 
@@ -10849,7 +10905,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         
         virtual HRESULT STDMETHODCALLTYPE GetCreator( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *creator) = 0;
+            _Out_  LPWSTR *creator) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetCreator( 
             /* [annotation][string][in] */ 
@@ -10857,7 +10913,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         
         virtual HRESULT STDMETHODCALLTYPE GetDescription( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *description) = 0;
+            _Out_  LPWSTR *description) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetDescription( 
             /* [annotation][string][in] */ 
@@ -10865,7 +10921,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         
         virtual HRESULT STDMETHODCALLTYPE GetIdentifier( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *identifier) = 0;
+            _Out_  LPWSTR *identifier) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetIdentifier( 
             /* [annotation][string][in] */ 
@@ -10873,7 +10929,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         
         virtual HRESULT STDMETHODCALLTYPE GetKeywords( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *keywords) = 0;
+            _Out_  LPWSTR *keywords) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetKeywords( 
             /* [annotation][string][in] */ 
@@ -10881,7 +10937,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         
         virtual HRESULT STDMETHODCALLTYPE GetLanguage( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *language) = 0;
+            _Out_  LPWSTR *language) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetLanguage( 
             /* [annotation][string][in] */ 
@@ -10889,7 +10945,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         
         virtual HRESULT STDMETHODCALLTYPE GetLastModifiedBy( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *lastModifiedBy) = 0;
+            _Out_  LPWSTR *lastModifiedBy) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetLastModifiedBy( 
             /* [annotation][string][in] */ 
@@ -10897,7 +10953,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         
         virtual HRESULT STDMETHODCALLTYPE GetLastPrinted( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SYSTEMTIME *lastPrinted) = 0;
+            _Out_  SYSTEMTIME *lastPrinted) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetLastPrinted( 
             /* [annotation][in] */ 
@@ -10905,7 +10961,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         
         virtual HRESULT STDMETHODCALLTYPE GetModified( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SYSTEMTIME *modified) = 0;
+            _Out_  SYSTEMTIME *modified) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetModified( 
             /* [annotation][in] */ 
@@ -10913,7 +10969,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         
         virtual HRESULT STDMETHODCALLTYPE GetRevision( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *revision) = 0;
+            _Out_  LPWSTR *revision) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetRevision( 
             /* [annotation][string][in] */ 
@@ -10921,7 +10977,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         
         virtual HRESULT STDMETHODCALLTYPE GetSubject( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *subject) = 0;
+            _Out_  LPWSTR *subject) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetSubject( 
             /* [annotation][string][in] */ 
@@ -10929,7 +10985,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         
         virtual HRESULT STDMETHODCALLTYPE GetTitle( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *title) = 0;
+            _Out_  LPWSTR *title) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetTitle( 
             /* [annotation][string][in] */ 
@@ -10937,7 +10993,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         
         virtual HRESULT STDMETHODCALLTYPE GetVersion( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *version) = 0;
+            _Out_  LPWSTR *version) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetVersion( 
             /* [annotation][string][in] */ 
@@ -10945,7 +11001,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMCoreProperties **coreProperties) = 0;
+            _Out_  IXpsOMCoreProperties **coreProperties) = 0;
         
     };
     
@@ -10976,7 +11032,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         HRESULT ( STDMETHODCALLTYPE *GetPartName )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri);
+            _Out_  IOpcPartUri **partUri);
         
         DECLSPEC_XFGVIRT(IXpsOMPart, SetPartName)
         HRESULT ( STDMETHODCALLTYPE *SetPartName )( 
@@ -10988,13 +11044,13 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         HRESULT ( STDMETHODCALLTYPE *GetOwner )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPackage **package);
+            _Out_  IXpsOMPackage **package);
         
         DECLSPEC_XFGVIRT(IXpsOMCoreProperties, GetCategory)
         HRESULT ( STDMETHODCALLTYPE *GetCategory )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *category);
+            _Out_  LPWSTR *category);
         
         DECLSPEC_XFGVIRT(IXpsOMCoreProperties, SetCategory)
         HRESULT ( STDMETHODCALLTYPE *SetCategory )( 
@@ -11006,7 +11062,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         HRESULT ( STDMETHODCALLTYPE *GetContentStatus )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *contentStatus);
+            _Out_  LPWSTR *contentStatus);
         
         DECLSPEC_XFGVIRT(IXpsOMCoreProperties, SetContentStatus)
         HRESULT ( STDMETHODCALLTYPE *SetContentStatus )( 
@@ -11018,7 +11074,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         HRESULT ( STDMETHODCALLTYPE *GetContentType )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *contentType);
+            _Out_  LPWSTR *contentType);
         
         DECLSPEC_XFGVIRT(IXpsOMCoreProperties, SetContentType)
         HRESULT ( STDMETHODCALLTYPE *SetContentType )( 
@@ -11030,7 +11086,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         HRESULT ( STDMETHODCALLTYPE *GetCreated )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SYSTEMTIME *created);
+            _Out_  SYSTEMTIME *created);
         
         DECLSPEC_XFGVIRT(IXpsOMCoreProperties, SetCreated)
         HRESULT ( STDMETHODCALLTYPE *SetCreated )( 
@@ -11042,7 +11098,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         HRESULT ( STDMETHODCALLTYPE *GetCreator )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *creator);
+            _Out_  LPWSTR *creator);
         
         DECLSPEC_XFGVIRT(IXpsOMCoreProperties, SetCreator)
         HRESULT ( STDMETHODCALLTYPE *SetCreator )( 
@@ -11054,7 +11110,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *description);
+            _Out_  LPWSTR *description);
         
         DECLSPEC_XFGVIRT(IXpsOMCoreProperties, SetDescription)
         HRESULT ( STDMETHODCALLTYPE *SetDescription )( 
@@ -11066,7 +11122,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         HRESULT ( STDMETHODCALLTYPE *GetIdentifier )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *identifier);
+            _Out_  LPWSTR *identifier);
         
         DECLSPEC_XFGVIRT(IXpsOMCoreProperties, SetIdentifier)
         HRESULT ( STDMETHODCALLTYPE *SetIdentifier )( 
@@ -11078,7 +11134,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         HRESULT ( STDMETHODCALLTYPE *GetKeywords )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *keywords);
+            _Out_  LPWSTR *keywords);
         
         DECLSPEC_XFGVIRT(IXpsOMCoreProperties, SetKeywords)
         HRESULT ( STDMETHODCALLTYPE *SetKeywords )( 
@@ -11090,7 +11146,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         HRESULT ( STDMETHODCALLTYPE *GetLanguage )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *language);
+            _Out_  LPWSTR *language);
         
         DECLSPEC_XFGVIRT(IXpsOMCoreProperties, SetLanguage)
         HRESULT ( STDMETHODCALLTYPE *SetLanguage )( 
@@ -11102,7 +11158,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         HRESULT ( STDMETHODCALLTYPE *GetLastModifiedBy )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *lastModifiedBy);
+            _Out_  LPWSTR *lastModifiedBy);
         
         DECLSPEC_XFGVIRT(IXpsOMCoreProperties, SetLastModifiedBy)
         HRESULT ( STDMETHODCALLTYPE *SetLastModifiedBy )( 
@@ -11114,7 +11170,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         HRESULT ( STDMETHODCALLTYPE *GetLastPrinted )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SYSTEMTIME *lastPrinted);
+            _Out_  SYSTEMTIME *lastPrinted);
         
         DECLSPEC_XFGVIRT(IXpsOMCoreProperties, SetLastPrinted)
         HRESULT ( STDMETHODCALLTYPE *SetLastPrinted )( 
@@ -11126,7 +11182,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         HRESULT ( STDMETHODCALLTYPE *GetModified )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SYSTEMTIME *modified);
+            _Out_  SYSTEMTIME *modified);
         
         DECLSPEC_XFGVIRT(IXpsOMCoreProperties, SetModified)
         HRESULT ( STDMETHODCALLTYPE *SetModified )( 
@@ -11138,7 +11194,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         HRESULT ( STDMETHODCALLTYPE *GetRevision )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *revision);
+            _Out_  LPWSTR *revision);
         
         DECLSPEC_XFGVIRT(IXpsOMCoreProperties, SetRevision)
         HRESULT ( STDMETHODCALLTYPE *SetRevision )( 
@@ -11150,7 +11206,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         HRESULT ( STDMETHODCALLTYPE *GetSubject )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *subject);
+            _Out_  LPWSTR *subject);
         
         DECLSPEC_XFGVIRT(IXpsOMCoreProperties, SetSubject)
         HRESULT ( STDMETHODCALLTYPE *SetSubject )( 
@@ -11162,7 +11218,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         HRESULT ( STDMETHODCALLTYPE *GetTitle )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *title);
+            _Out_  LPWSTR *title);
         
         DECLSPEC_XFGVIRT(IXpsOMCoreProperties, SetTitle)
         HRESULT ( STDMETHODCALLTYPE *SetTitle )( 
@@ -11174,7 +11230,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         HRESULT ( STDMETHODCALLTYPE *GetVersion )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *version);
+            _Out_  LPWSTR *version);
         
         DECLSPEC_XFGVIRT(IXpsOMCoreProperties, SetVersion)
         HRESULT ( STDMETHODCALLTYPE *SetVersion )( 
@@ -11186,7 +11242,7 @@ EXTERN_C const IID IID_IXpsOMCoreProperties;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IXpsOMCoreProperties * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMCoreProperties **coreProperties);
+            _Out_  IXpsOMCoreProperties **coreProperties);
         
         END_INTERFACE
     } IXpsOMCorePropertiesVtbl;
@@ -11348,7 +11404,7 @@ EXTERN_C const IID IID_IXpsOMPackage;
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetDocumentSequence( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocumentSequence **documentSequence) = 0;
+            _Out_  IXpsOMDocumentSequence **documentSequence) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetDocumentSequence( 
             /* [annotation][in] */ 
@@ -11356,7 +11412,7 @@ EXTERN_C const IID IID_IXpsOMPackage;
         
         virtual HRESULT STDMETHODCALLTYPE GetCoreProperties( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMCoreProperties **coreProperties) = 0;
+            _Out_  IXpsOMCoreProperties **coreProperties) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetCoreProperties( 
             /* [annotation][in] */ 
@@ -11364,7 +11420,7 @@ EXTERN_C const IID IID_IXpsOMPackage;
         
         virtual HRESULT STDMETHODCALLTYPE GetDiscardControlPartName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **discardControlPartUri) = 0;
+            _Out_  IOpcPartUri **discardControlPartUri) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetDiscardControlPartName( 
             /* [annotation][in] */ 
@@ -11372,7 +11428,7 @@ EXTERN_C const IID IID_IXpsOMPackage;
         
         virtual HRESULT STDMETHODCALLTYPE GetThumbnailResource( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageResource **imageResource) = 0;
+            _Out_  IXpsOMImageResource **imageResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetThumbnailResource( 
             /* [annotation][in] */ 
@@ -11382,7 +11438,7 @@ EXTERN_C const IID IID_IXpsOMPackage;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR fileName,
             /* [annotation][unique][in] */ 
-            _In_  LPSECURITY_ATTRIBUTES securityAttributes,
+            _In_opt_  LPSECURITY_ATTRIBUTES securityAttributes,
             /* [annotation][in] */ 
             _In_  DWORD flagsAndAttributes,
             /* [annotation][in] */ 
@@ -11405,7 +11461,7 @@ EXTERN_C const IID IID_IXpsOMPackage;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXpsOMPackage * This,
+            __RPC__in IXpsOMPackage * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11413,67 +11469,67 @@ EXTERN_C const IID IID_IXpsOMPackage;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXpsOMPackage * This);
+            __RPC__in IXpsOMPackage * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXpsOMPackage * This);
+            __RPC__in IXpsOMPackage * This);
         
         DECLSPEC_XFGVIRT(IXpsOMPackage, GetDocumentSequence)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetDocumentSequence )( 
-            IXpsOMPackage * This,
+            __RPC__in IXpsOMPackage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocumentSequence **documentSequence);
+            _Out_  IXpsOMDocumentSequence **documentSequence);
         
         DECLSPEC_XFGVIRT(IXpsOMPackage, SetDocumentSequence)
         HRESULT ( STDMETHODCALLTYPE *SetDocumentSequence )( 
-            IXpsOMPackage * This,
+            __RPC__in IXpsOMPackage * This,
             /* [annotation][in] */ 
             _In_  IXpsOMDocumentSequence *documentSequence);
         
         DECLSPEC_XFGVIRT(IXpsOMPackage, GetCoreProperties)
         HRESULT ( STDMETHODCALLTYPE *GetCoreProperties )( 
-            IXpsOMPackage * This,
+            __RPC__in IXpsOMPackage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMCoreProperties **coreProperties);
+            _Out_  IXpsOMCoreProperties **coreProperties);
         
         DECLSPEC_XFGVIRT(IXpsOMPackage, SetCoreProperties)
         HRESULT ( STDMETHODCALLTYPE *SetCoreProperties )( 
-            IXpsOMPackage * This,
+            __RPC__in IXpsOMPackage * This,
             /* [annotation][in] */ 
             _In_  IXpsOMCoreProperties *coreProperties);
         
         DECLSPEC_XFGVIRT(IXpsOMPackage, GetDiscardControlPartName)
         HRESULT ( STDMETHODCALLTYPE *GetDiscardControlPartName )( 
-            IXpsOMPackage * This,
+            __RPC__in IXpsOMPackage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **discardControlPartUri);
+            _Out_  IOpcPartUri **discardControlPartUri);
         
         DECLSPEC_XFGVIRT(IXpsOMPackage, SetDiscardControlPartName)
         HRESULT ( STDMETHODCALLTYPE *SetDiscardControlPartName )( 
-            IXpsOMPackage * This,
+            __RPC__in IXpsOMPackage * This,
             /* [annotation][in] */ 
             _In_  IOpcPartUri *discardControlPartUri);
         
         DECLSPEC_XFGVIRT(IXpsOMPackage, GetThumbnailResource)
         HRESULT ( STDMETHODCALLTYPE *GetThumbnailResource )( 
-            IXpsOMPackage * This,
+            __RPC__in IXpsOMPackage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageResource **imageResource);
+            _Out_  IXpsOMImageResource **imageResource);
         
         DECLSPEC_XFGVIRT(IXpsOMPackage, SetThumbnailResource)
         HRESULT ( STDMETHODCALLTYPE *SetThumbnailResource )( 
-            IXpsOMPackage * This,
+            __RPC__in IXpsOMPackage * This,
             /* [annotation][in] */ 
             _In_  IXpsOMImageResource *imageResource);
         
         DECLSPEC_XFGVIRT(IXpsOMPackage, WriteToFile)
         HRESULT ( STDMETHODCALLTYPE *WriteToFile )( 
-            IXpsOMPackage * This,
+            __RPC__in IXpsOMPackage * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR fileName,
             /* [annotation][unique][in] */ 
-            _In_  LPSECURITY_ATTRIBUTES securityAttributes,
+            _In_opt_  LPSECURITY_ATTRIBUTES securityAttributes,
             /* [annotation][in] */ 
             _In_  DWORD flagsAndAttributes,
             /* [annotation][in] */ 
@@ -11481,7 +11537,7 @@ EXTERN_C const IID IID_IXpsOMPackage;
         
         DECLSPEC_XFGVIRT(IXpsOMPackage, WriteToStream)
         HRESULT ( STDMETHODCALLTYPE *WriteToStream )( 
-            IXpsOMPackage * This,
+            __RPC__in IXpsOMPackage * This,
             /* [annotation][in] */ 
             _In_  ISequentialStream *stream,
             /* [annotation][in] */ 
@@ -11568,7 +11624,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
     public:
         virtual HRESULT STDMETHODCALLTYPE CreatePackage( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPackage **package) = 0;
+            _Out_  IXpsOMPackage **package) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePackageFromFile( 
             /* [annotation][string][in] */ 
@@ -11576,7 +11632,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  BOOL reuseObjects,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPackage **package) = 0;
+            _Out_  IXpsOMPackage **package) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePackageFromStream( 
             /* [annotation][in] */ 
@@ -11584,7 +11640,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  BOOL reuseObjects,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPackage **package) = 0;
+            _Out_  IXpsOMPackage **package) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateStoryFragmentsResource( 
             /* [annotation][in] */ 
@@ -11592,7 +11648,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMStoryFragmentsResource **storyFragmentsResource) = 0;
+            _Out_  IXpsOMStoryFragmentsResource **storyFragmentsResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateDocumentStructureResource( 
             /* [annotation][in] */ 
@@ -11600,7 +11656,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocumentStructureResource **documentStructureResource) = 0;
+            _Out_  IXpsOMDocumentStructureResource **documentStructureResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateSignatureBlockResource( 
             /* [annotation][in] */ 
@@ -11608,7 +11664,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMSignatureBlockResource **signatureBlockResource) = 0;
+            _Out_  IXpsOMSignatureBlockResource **signatureBlockResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateRemoteDictionaryResource( 
             /* [annotation][in] */ 
@@ -11616,7 +11672,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMRemoteDictionaryResource **remoteDictionaryResource) = 0;
+            _Out_  IXpsOMRemoteDictionaryResource **remoteDictionaryResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateRemoteDictionaryResourceFromStream( 
             /* [annotation][in] */ 
@@ -11626,29 +11682,29 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  IXpsOMPartResources *resources,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMRemoteDictionaryResource **dictionaryResource) = 0;
+            _Out_  IXpsOMRemoteDictionaryResource **dictionaryResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePartResources( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPartResources **partResources) = 0;
+            _Out_  IXpsOMPartResources **partResources) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateDocumentSequence( 
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocumentSequence **documentSequence) = 0;
+            _Out_  IXpsOMDocumentSequence **documentSequence) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateDocument( 
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocument **document) = 0;
+            _Out_  IXpsOMDocument **document) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePageReference( 
             /* [annotation][in] */ 
             _In_  const XPS_SIZE *advisoryPageDimensions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPageReference **pageReference) = 0;
+            _Out_  IXpsOMPageReference **pageReference) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePage( 
             /* [annotation][in] */ 
@@ -11658,7 +11714,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPage **page) = 0;
+            _Out_  IXpsOMPage **page) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePageFromStream( 
             /* [annotation][in] */ 
@@ -11670,37 +11726,37 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  BOOL reuseObjects,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPage **page) = 0;
+            _Out_  IXpsOMPage **page) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateCanvas( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMCanvas **canvas) = 0;
+            _Out_  IXpsOMCanvas **canvas) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateGlyphs( 
             /* [annotation][in] */ 
             _In_  IXpsOMFontResource *fontResource,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGlyphs **glyphs) = 0;
+            _Out_  IXpsOMGlyphs **glyphs) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPath **path) = 0;
+            _Out_  IXpsOMPath **path) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateGeometry( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **geometry) = 0;
+            _Out_  IXpsOMGeometry **geometry) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateGeometryFigure( 
             /* [annotation][in] */ 
             _In_  const XPS_POINT *startPoint,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometryFigure **figure) = 0;
+            _Out_  IXpsOMGeometryFigure **figure) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateMatrixTransform( 
             /* [annotation][in] */ 
             _In_  const XPS_MATRIX *matrix,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform) = 0;
+            _Out_  IXpsOMMatrixTransform **transform) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateSolidColorBrush( 
             /* [annotation][in] */ 
@@ -11708,7 +11764,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  IXpsOMColorProfileResource *colorProfile,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMSolidColorBrush **solidColorBrush) = 0;
+            _Out_  IXpsOMSolidColorBrush **solidColorBrush) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateColorProfileResource( 
             /* [annotation][in] */ 
@@ -11716,7 +11772,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMColorProfileResource **colorProfileResource) = 0;
+            _Out_  IXpsOMColorProfileResource **colorProfileResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateImageBrush( 
             /* [annotation][in] */ 
@@ -11726,7 +11782,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  const XPS_RECT *viewPort,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageBrush **imageBrush) = 0;
+            _Out_  IXpsOMImageBrush **imageBrush) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateVisualBrush( 
             /* [annotation][in] */ 
@@ -11734,7 +11790,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  const XPS_RECT *viewPort,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMVisualBrush **visualBrush) = 0;
+            _Out_  IXpsOMVisualBrush **visualBrush) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateImageResource( 
             /* [annotation][in] */ 
@@ -11744,7 +11800,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageResource **imageResource) = 0;
+            _Out_  IXpsOMImageResource **imageResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePrintTicketResource( 
             /* [annotation][in] */ 
@@ -11752,7 +11808,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPrintTicketResource **printTicketResource) = 0;
+            _Out_  IXpsOMPrintTicketResource **printTicketResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateFontResource( 
             /* [annotation][in] */ 
@@ -11764,7 +11820,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  BOOL isObfSourceStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMFontResource **fontResource) = 0;
+            _Out_  IXpsOMFontResource **fontResource) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateGradientStop( 
             /* [annotation][in] */ 
@@ -11774,7 +11830,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  FLOAT offset,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGradientStop **gradientStop) = 0;
+            _Out_  IXpsOMGradientStop **gradientStop) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateLinearGradientBrush( 
             /* [annotation][in] */ 
@@ -11786,7 +11842,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  const XPS_POINT *endPoint,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMLinearGradientBrush **linearGradientBrush) = 0;
+            _Out_  IXpsOMLinearGradientBrush **linearGradientBrush) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateRadialGradientBrush( 
             /* [annotation][in] */ 
@@ -11800,27 +11856,27 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  const XPS_SIZE *radiiSizes,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMRadialGradientBrush **radialGradientBrush) = 0;
+            _Out_  IXpsOMRadialGradientBrush **radialGradientBrush) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateCoreProperties( 
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMCoreProperties **coreProperties) = 0;
+            _Out_  IXpsOMCoreProperties **coreProperties) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateDictionary( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDictionary **dictionary) = 0;
+            _Out_  IXpsOMDictionary **dictionary) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePartUriCollection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPartUriCollection **partUriCollection) = 0;
+            _Out_  IXpsOMPartUriCollection **partUriCollection) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePackageWriterOnFile( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR fileName,
             /* [annotation][unique][in] */ 
-            _In_  LPSECURITY_ATTRIBUTES securityAttributes,
+            _In_opt_  LPSECURITY_ATTRIBUTES securityAttributes,
             /* [annotation][in] */ 
             _In_  DWORD flagsAndAttributes,
             /* [annotation][in] */ 
@@ -11838,7 +11894,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *discardControlPartName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPackageWriter **packageWriter) = 0;
+            _Out_  IXpsOMPackageWriter **packageWriter) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePackageWriterOnStream( 
             /* [annotation][in] */ 
@@ -11858,19 +11914,19 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *discardControlPartName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPackageWriter **packageWriter) = 0;
+            _Out_  IXpsOMPackageWriter **packageWriter) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePartUri( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR uri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri) = 0;
+            _Out_  IOpcPartUri **partUri) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateReadOnlyStreamOnFile( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR filename,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream) = 0;
+            _Out_  IStream **stream) = 0;
         
     };
     
@@ -11883,7 +11939,7 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11891,81 +11947,81 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXpsOMObjectFactory * This);
+            __RPC__in IXpsOMObjectFactory * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXpsOMObjectFactory * This);
+            __RPC__in IXpsOMObjectFactory * This);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreatePackage)
         HRESULT ( STDMETHODCALLTYPE *CreatePackage )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPackage **package);
+            _Out_  IXpsOMPackage **package);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreatePackageFromFile)
         HRESULT ( STDMETHODCALLTYPE *CreatePackageFromFile )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR filename,
             /* [annotation][in] */ 
             _In_  BOOL reuseObjects,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPackage **package);
+            _Out_  IXpsOMPackage **package);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreatePackageFromStream)
         HRESULT ( STDMETHODCALLTYPE *CreatePackageFromStream )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  IStream *stream,
             /* [annotation][in] */ 
             _In_  BOOL reuseObjects,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPackage **package);
+            _Out_  IXpsOMPackage **package);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateStoryFragmentsResource)
         HRESULT ( STDMETHODCALLTYPE *CreateStoryFragmentsResource )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  IStream *acquiredStream,
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMStoryFragmentsResource **storyFragmentsResource);
+            _Out_  IXpsOMStoryFragmentsResource **storyFragmentsResource);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateDocumentStructureResource)
         HRESULT ( STDMETHODCALLTYPE *CreateDocumentStructureResource )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  IStream *acquiredStream,
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocumentStructureResource **documentStructureResource);
+            _Out_  IXpsOMDocumentStructureResource **documentStructureResource);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateSignatureBlockResource)
         HRESULT ( STDMETHODCALLTYPE *CreateSignatureBlockResource )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  IStream *acquiredStream,
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMSignatureBlockResource **signatureBlockResource);
+            _Out_  IXpsOMSignatureBlockResource **signatureBlockResource);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateRemoteDictionaryResource)
         HRESULT ( STDMETHODCALLTYPE *CreateRemoteDictionaryResource )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  IXpsOMDictionary *dictionary,
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMRemoteDictionaryResource **remoteDictionaryResource);
+            _Out_  IXpsOMRemoteDictionaryResource **remoteDictionaryResource);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateRemoteDictionaryResourceFromStream)
         HRESULT ( STDMETHODCALLTYPE *CreateRemoteDictionaryResourceFromStream )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  IStream *dictionaryMarkupStream,
             /* [annotation][in] */ 
@@ -11973,41 +12029,41 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  IXpsOMPartResources *resources,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMRemoteDictionaryResource **dictionaryResource);
+            _Out_  IXpsOMRemoteDictionaryResource **dictionaryResource);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreatePartResources)
         HRESULT ( STDMETHODCALLTYPE *CreatePartResources )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPartResources **partResources);
+            _Out_  IXpsOMPartResources **partResources);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateDocumentSequence)
         HRESULT ( STDMETHODCALLTYPE *CreateDocumentSequence )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocumentSequence **documentSequence);
+            _Out_  IXpsOMDocumentSequence **documentSequence);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateDocument)
         HRESULT ( STDMETHODCALLTYPE *CreateDocument )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDocument **document);
+            _Out_  IXpsOMDocument **document);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreatePageReference)
         HRESULT ( STDMETHODCALLTYPE *CreatePageReference )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  const XPS_SIZE *advisoryPageDimensions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPageReference **pageReference);
+            _Out_  IXpsOMPageReference **pageReference);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreatePage)
         HRESULT ( STDMETHODCALLTYPE *CreatePage )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  const XPS_SIZE *pageDimensions,
             /* [annotation][string][in] */ 
@@ -12015,11 +12071,11 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPage **page);
+            _Out_  IXpsOMPage **page);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreatePageFromStream)
         HRESULT ( STDMETHODCALLTYPE *CreatePageFromStream )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  IStream *pageMarkupStream,
             /* [annotation][in] */ 
@@ -12029,73 +12085,73 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  BOOL reuseObjects,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPage **page);
+            _Out_  IXpsOMPage **page);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateCanvas)
         HRESULT ( STDMETHODCALLTYPE *CreateCanvas )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMCanvas **canvas);
+            _Out_  IXpsOMCanvas **canvas);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateGlyphs)
         HRESULT ( STDMETHODCALLTYPE *CreateGlyphs )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  IXpsOMFontResource *fontResource,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGlyphs **glyphs);
+            _Out_  IXpsOMGlyphs **glyphs);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreatePath)
         HRESULT ( STDMETHODCALLTYPE *CreatePath )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPath **path);
+            _Out_  IXpsOMPath **path);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateGeometry)
         HRESULT ( STDMETHODCALLTYPE *CreateGeometry )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometry **geometry);
+            _Out_  IXpsOMGeometry **geometry);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateGeometryFigure)
         HRESULT ( STDMETHODCALLTYPE *CreateGeometryFigure )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  const XPS_POINT *startPoint,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGeometryFigure **figure);
+            _Out_  IXpsOMGeometryFigure **figure);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateMatrixTransform)
         HRESULT ( STDMETHODCALLTYPE *CreateMatrixTransform )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  const XPS_MATRIX *matrix,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMMatrixTransform **transform);
+            _Out_  IXpsOMMatrixTransform **transform);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateSolidColorBrush)
         HRESULT ( STDMETHODCALLTYPE *CreateSolidColorBrush )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  const XPS_COLOR *color,
             /* [annotation][in] */ 
             _In_  IXpsOMColorProfileResource *colorProfile,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMSolidColorBrush **solidColorBrush);
+            _Out_  IXpsOMSolidColorBrush **solidColorBrush);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateColorProfileResource)
         HRESULT ( STDMETHODCALLTYPE *CreateColorProfileResource )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  IStream *acquiredStream,
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMColorProfileResource **colorProfileResource);
+            _Out_  IXpsOMColorProfileResource **colorProfileResource);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateImageBrush)
         HRESULT ( STDMETHODCALLTYPE *CreateImageBrush )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  IXpsOMImageResource *image,
             /* [annotation][in] */ 
@@ -12103,21 +12159,21 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  const XPS_RECT *viewPort,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageBrush **imageBrush);
+            _Out_  IXpsOMImageBrush **imageBrush);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateVisualBrush)
         HRESULT ( STDMETHODCALLTYPE *CreateVisualBrush )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  const XPS_RECT *viewBox,
             /* [annotation][in] */ 
             _In_  const XPS_RECT *viewPort,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMVisualBrush **visualBrush);
+            _Out_  IXpsOMVisualBrush **visualBrush);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateImageResource)
         HRESULT ( STDMETHODCALLTYPE *CreateImageResource )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  IStream *acquiredStream,
             /* [annotation][in] */ 
@@ -12125,21 +12181,21 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageResource **imageResource);
+            _Out_  IXpsOMImageResource **imageResource);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreatePrintTicketResource)
         HRESULT ( STDMETHODCALLTYPE *CreatePrintTicketResource )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  IStream *acquiredStream,
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPrintTicketResource **printTicketResource);
+            _Out_  IXpsOMPrintTicketResource **printTicketResource);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateFontResource)
         HRESULT ( STDMETHODCALLTYPE *CreateFontResource )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  IStream *acquiredStream,
             /* [annotation][in] */ 
@@ -12149,11 +12205,11 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  BOOL isObfSourceStream,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMFontResource **fontResource);
+            _Out_  IXpsOMFontResource **fontResource);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateGradientStop)
         HRESULT ( STDMETHODCALLTYPE *CreateGradientStop )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  const XPS_COLOR *color,
             /* [annotation][in] */ 
@@ -12161,11 +12217,11 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  FLOAT offset,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMGradientStop **gradientStop);
+            _Out_  IXpsOMGradientStop **gradientStop);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateLinearGradientBrush)
         HRESULT ( STDMETHODCALLTYPE *CreateLinearGradientBrush )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  IXpsOMGradientStop *gradStop1,
             /* [annotation][in] */ 
@@ -12175,11 +12231,11 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  const XPS_POINT *endPoint,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMLinearGradientBrush **linearGradientBrush);
+            _Out_  IXpsOMLinearGradientBrush **linearGradientBrush);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateRadialGradientBrush)
         HRESULT ( STDMETHODCALLTYPE *CreateRadialGradientBrush )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  IXpsOMGradientStop *gradStop1,
             /* [annotation][in] */ 
@@ -12191,35 +12247,35 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  const XPS_SIZE *radiiSizes,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMRadialGradientBrush **radialGradientBrush);
+            _Out_  IXpsOMRadialGradientBrush **radialGradientBrush);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateCoreProperties)
         HRESULT ( STDMETHODCALLTYPE *CreateCoreProperties )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMCoreProperties **coreProperties);
+            _Out_  IXpsOMCoreProperties **coreProperties);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateDictionary)
         HRESULT ( STDMETHODCALLTYPE *CreateDictionary )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMDictionary **dictionary);
+            _Out_  IXpsOMDictionary **dictionary);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreatePartUriCollection)
         HRESULT ( STDMETHODCALLTYPE *CreatePartUriCollection )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPartUriCollection **partUriCollection);
+            _Out_  IXpsOMPartUriCollection **partUriCollection);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreatePackageWriterOnFile)
         HRESULT ( STDMETHODCALLTYPE *CreatePackageWriterOnFile )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR fileName,
             /* [annotation][unique][in] */ 
-            _In_  LPSECURITY_ATTRIBUTES securityAttributes,
+            _In_opt_  LPSECURITY_ATTRIBUTES securityAttributes,
             /* [annotation][in] */ 
             _In_  DWORD flagsAndAttributes,
             /* [annotation][in] */ 
@@ -12237,11 +12293,11 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *discardControlPartName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPackageWriter **packageWriter);
+            _Out_  IXpsOMPackageWriter **packageWriter);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreatePackageWriterOnStream)
         HRESULT ( STDMETHODCALLTYPE *CreatePackageWriterOnStream )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][in] */ 
             _In_  ISequentialStream *outputStream,
             /* [annotation][in] */ 
@@ -12259,23 +12315,23 @@ EXTERN_C const IID IID_IXpsOMObjectFactory;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *discardControlPartName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMPackageWriter **packageWriter);
+            _Out_  IXpsOMPackageWriter **packageWriter);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreatePartUri)
         HRESULT ( STDMETHODCALLTYPE *CreatePartUri )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR uri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri);
+            _Out_  IOpcPartUri **partUri);
         
         DECLSPEC_XFGVIRT(IXpsOMObjectFactory, CreateReadOnlyStreamOnFile)
         HRESULT ( STDMETHODCALLTYPE *CreateReadOnlyStreamOnFile )( 
-            IXpsOMObjectFactory * This,
+            __RPC__in IXpsOMObjectFactory * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR filename,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream);
+            _Out_  IStream **stream);
         
         END_INTERFACE
     } IXpsOMObjectFactoryVtbl;
@@ -12439,13 +12495,13 @@ EXTERN_C const IID IID_IXpsOMNameCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count) = 0;
+            _Out_  UINT32 *count) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name) = 0;
+            _Out_  LPWSTR *name) = 0;
         
     };
     
@@ -12476,7 +12532,7 @@ EXTERN_C const IID IID_IXpsOMNameCollection;
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IXpsOMNameCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count);
+            _Out_  UINT32 *count);
         
         DECLSPEC_XFGVIRT(IXpsOMNameCollection, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -12484,7 +12540,7 @@ EXTERN_C const IID IID_IXpsOMNameCollection;
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *name);
+            _Out_  LPWSTR *name);
         
         END_INTERFACE
     } IXpsOMNameCollectionVtbl;
@@ -12543,13 +12599,13 @@ EXTERN_C const IID IID_IXpsOMPartUriCollection;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count) = 0;
+            _Out_  UINT32 *count) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetAt( 
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri) = 0;
+            _Out_  IOpcPartUri **partUri) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE InsertAt( 
             /* [annotation][in] */ 
@@ -12600,7 +12656,7 @@ EXTERN_C const IID IID_IXpsOMPartUriCollection;
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
             __RPC__in IXpsOMPartUriCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT32 *count);
+            _Out_  UINT32 *count);
         
         DECLSPEC_XFGVIRT(IXpsOMPartUriCollection, GetAt)
         HRESULT ( STDMETHODCALLTYPE *GetAt )( 
@@ -12608,7 +12664,7 @@ EXTERN_C const IID IID_IXpsOMPartUriCollection;
             /* [annotation][in] */ 
             _In_  UINT32 index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri);
+            _Out_  IOpcPartUri **partUri);
         
         DECLSPEC_XFGVIRT(IXpsOMPartUriCollection, InsertAt)
         HRESULT ( STDMETHODCALLTYPE *InsertAt )( 
@@ -12739,7 +12795,7 @@ EXTERN_C const IID IID_IXpsOMPackageWriter;
         
         virtual HRESULT STDMETHODCALLTYPE IsClosed( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isClosed) = 0;
+            _Out_  BOOL *isClosed) = 0;
         
     };
     
@@ -12810,7 +12866,7 @@ EXTERN_C const IID IID_IXpsOMPackageWriter;
         HRESULT ( STDMETHODCALLTYPE *IsClosed )( 
             __RPC__in IXpsOMPackageWriter * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isClosed);
+            _Out_  BOOL *isClosed);
         
         END_INTERFACE
     } IXpsOMPackageWriterVtbl;
@@ -12997,7 +13053,7 @@ EXTERN_C const IID IID_IXpsOMThumbnailGenerator;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *imageResourcePartName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageResource **imageResource) = 0;
+            _Out_  IXpsOMImageResource **imageResource) = 0;
         
     };
     
@@ -13010,7 +13066,7 @@ EXTERN_C const IID IID_IXpsOMThumbnailGenerator;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IXpsOMThumbnailGenerator * This,
+            __RPC__in IXpsOMThumbnailGenerator * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -13018,15 +13074,15 @@ EXTERN_C const IID IID_IXpsOMThumbnailGenerator;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IXpsOMThumbnailGenerator * This);
+            __RPC__in IXpsOMThumbnailGenerator * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IXpsOMThumbnailGenerator * This);
+            __RPC__in IXpsOMThumbnailGenerator * This);
         
         DECLSPEC_XFGVIRT(IXpsOMThumbnailGenerator, GenerateThumbnail)
         HRESULT ( STDMETHODCALLTYPE *GenerateThumbnail )( 
-            IXpsOMThumbnailGenerator * This,
+            __RPC__in IXpsOMThumbnailGenerator * This,
             /* [annotation][in] */ 
             _In_  IXpsOMPage *page,
             /* [annotation][in] */ 
@@ -13036,7 +13092,7 @@ EXTERN_C const IID IID_IXpsOMThumbnailGenerator;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *imageResourcePartName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IXpsOMImageResource **imageResource);
+            _Out_  IXpsOMImageResource **imageResource);
         
         END_INTERFACE
     } IXpsOMThumbnailGeneratorVtbl;

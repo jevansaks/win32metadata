@@ -86,6 +86,12 @@ extern "C"{
 /* interface __MIDL_itf_mftransform_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_15063_ IMFDeviceTransform;
+struct _Win32_SupportedOS_17134_ IMFDeviceTransformCallback;
+struct _Win32_SupportedOS_WindowsVista_ IMFTransform;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_GAMES)
@@ -371,7 +377,7 @@ EXTERN_C const IID IID_IMFTransform;
         
         virtual /* [local] */ HRESULT STDMETHODCALLTYPE ProcessInput( 
             DWORD dwInputStreamID,
-            IMFSample *pSample,
+            __RPC__in_opt IMFSample *pSample,
             DWORD dwFlags) = 0;
         
         virtual /* [local] */ HRESULT STDMETHODCALLTYPE ProcessOutput( 
@@ -563,14 +569,14 @@ EXTERN_C const IID IID_IMFTransform;
         
         DECLSPEC_XFGVIRT(IMFTransform, ProcessInput)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *ProcessInput )( 
-            IMFTransform * This,
+            __RPC__in IMFTransform * This,
             DWORD dwInputStreamID,
-            IMFSample *pSample,
+            __RPC__in_opt IMFSample *pSample,
             DWORD dwFlags);
         
         DECLSPEC_XFGVIRT(IMFTransform, ProcessOutput)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *ProcessOutput )( 
-            IMFTransform * This,
+            __RPC__in IMFTransform * This,
             DWORD dwFlags,
             DWORD cOutputBufferCount,
             /* [annotation][size_is][out][in] */ 
@@ -926,7 +932,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -934,21 +940,21 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IMFDeviceTransform * This);
+            __RPC__in IMFDeviceTransform * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IMFDeviceTransform * This);
+            __RPC__in IMFDeviceTransform * This);
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, InitializeTransform)
         HRESULT ( STDMETHODCALLTYPE *InitializeTransform )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  IMFAttributes *pAttributes);
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetInputAvailableType)
         HRESULT ( STDMETHODCALLTYPE *GetInputAvailableType )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputStreamID,
             /* [annotation][in] */ 
@@ -958,7 +964,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetInputCurrentType)
         HRESULT ( STDMETHODCALLTYPE *GetInputCurrentType )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputStreamID,
             /* [annotation][out] */ 
@@ -966,7 +972,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetInputStreamAttributes)
         HRESULT ( STDMETHODCALLTYPE *GetInputStreamAttributes )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputStreamID,
             /* [annotation][out] */ 
@@ -974,7 +980,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetOutputAvailableType)
         HRESULT ( STDMETHODCALLTYPE *GetOutputAvailableType )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputStreamID,
             /* [annotation][in] */ 
@@ -984,7 +990,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetOutputCurrentType)
         HRESULT ( STDMETHODCALLTYPE *GetOutputCurrentType )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputStreamID,
             /* [annotation][out] */ 
@@ -992,7 +998,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetOutputStreamAttributes)
         HRESULT ( STDMETHODCALLTYPE *GetOutputStreamAttributes )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputStreamID,
             /* [annotation][out] */ 
@@ -1000,7 +1006,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetStreamCount)
         HRESULT ( STDMETHODCALLTYPE *GetStreamCount )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcInputStreams,
             /* [annotation][out] */ 
@@ -1008,7 +1014,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetStreamIDs)
         HRESULT ( STDMETHODCALLTYPE *GetStreamIDs )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputIDArraySize,
             /* [annotation][out] */ 
@@ -1020,7 +1026,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, ProcessEvent)
         HRESULT ( STDMETHODCALLTYPE *ProcessEvent )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputStreamID,
             /* [annotation][in] */ 
@@ -1028,7 +1034,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, ProcessInput)
         HRESULT ( STDMETHODCALLTYPE *ProcessInput )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputStreamID,
             /* [annotation][in] */ 
@@ -1038,7 +1044,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, ProcessMessage)
         HRESULT ( STDMETHODCALLTYPE *ProcessMessage )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  MFT_MESSAGE_TYPE eMessage,
             /* [annotation][in] */ 
@@ -1046,7 +1052,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, ProcessOutput)
         HRESULT ( STDMETHODCALLTYPE *ProcessOutput )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][in] */ 
@@ -1058,7 +1064,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, SetInputStreamState)
         HRESULT ( STDMETHODCALLTYPE *SetInputStreamState )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamID,
             /* [annotation][in] */ 
@@ -1070,7 +1076,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetInputStreamState)
         HRESULT ( STDMETHODCALLTYPE *GetInputStreamState )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamID,
             /* [annotation][out] */ 
@@ -1078,7 +1084,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, SetOutputStreamState)
         HRESULT ( STDMETHODCALLTYPE *SetOutputStreamState )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamID,
             /* [annotation][in] */ 
@@ -1090,7 +1096,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetOutputStreamState)
         HRESULT ( STDMETHODCALLTYPE *GetOutputStreamState )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamID,
             /* [annotation][out] */ 
@@ -1098,7 +1104,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetInputStreamPreferredState)
         HRESULT ( STDMETHODCALLTYPE *GetInputStreamPreferredState )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamID,
             /* [annotation][out] */ 
@@ -1108,7 +1114,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, FlushInputStream)
         HRESULT ( STDMETHODCALLTYPE *FlushInputStream )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamIndex,
             /* [annotation][in] */ 
@@ -1116,7 +1122,7 @@ EXTERN_C const IID IID_IMFDeviceTransform;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, FlushOutputStream)
         HRESULT ( STDMETHODCALLTYPE *FlushOutputStream )( 
-            IMFDeviceTransform * This,
+            __RPC__in IMFDeviceTransform * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamIndex,
             /* [annotation][in] */ 
@@ -1246,7 +1252,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1254,21 +1260,21 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IMFDeviceTransform2 * This);
+            __RPC__in IMFDeviceTransform2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IMFDeviceTransform2 * This);
+            __RPC__in IMFDeviceTransform2 * This);
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, InitializeTransform)
         HRESULT ( STDMETHODCALLTYPE *InitializeTransform )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  IMFAttributes *pAttributes);
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetInputAvailableType)
         HRESULT ( STDMETHODCALLTYPE *GetInputAvailableType )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputStreamID,
             /* [annotation][in] */ 
@@ -1278,7 +1284,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetInputCurrentType)
         HRESULT ( STDMETHODCALLTYPE *GetInputCurrentType )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputStreamID,
             /* [annotation][out] */ 
@@ -1286,7 +1292,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetInputStreamAttributes)
         HRESULT ( STDMETHODCALLTYPE *GetInputStreamAttributes )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputStreamID,
             /* [annotation][out] */ 
@@ -1294,7 +1300,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetOutputAvailableType)
         HRESULT ( STDMETHODCALLTYPE *GetOutputAvailableType )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputStreamID,
             /* [annotation][in] */ 
@@ -1304,7 +1310,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetOutputCurrentType)
         HRESULT ( STDMETHODCALLTYPE *GetOutputCurrentType )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputStreamID,
             /* [annotation][out] */ 
@@ -1312,7 +1318,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetOutputStreamAttributes)
         HRESULT ( STDMETHODCALLTYPE *GetOutputStreamAttributes )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwOutputStreamID,
             /* [annotation][out] */ 
@@ -1320,7 +1326,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetStreamCount)
         HRESULT ( STDMETHODCALLTYPE *GetStreamCount )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcInputStreams,
             /* [annotation][out] */ 
@@ -1328,7 +1334,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetStreamIDs)
         HRESULT ( STDMETHODCALLTYPE *GetStreamIDs )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputIDArraySize,
             /* [annotation][out] */ 
@@ -1340,7 +1346,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, ProcessEvent)
         HRESULT ( STDMETHODCALLTYPE *ProcessEvent )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputStreamID,
             /* [annotation][in] */ 
@@ -1348,7 +1354,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, ProcessInput)
         HRESULT ( STDMETHODCALLTYPE *ProcessInput )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwInputStreamID,
             /* [annotation][in] */ 
@@ -1358,7 +1364,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, ProcessMessage)
         HRESULT ( STDMETHODCALLTYPE *ProcessMessage )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  MFT_MESSAGE_TYPE eMessage,
             /* [annotation][in] */ 
@@ -1366,7 +1372,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, ProcessOutput)
         HRESULT ( STDMETHODCALLTYPE *ProcessOutput )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][in] */ 
@@ -1378,7 +1384,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, SetInputStreamState)
         HRESULT ( STDMETHODCALLTYPE *SetInputStreamState )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamID,
             /* [annotation][in] */ 
@@ -1390,7 +1396,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetInputStreamState)
         HRESULT ( STDMETHODCALLTYPE *GetInputStreamState )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamID,
             /* [annotation][out] */ 
@@ -1398,7 +1404,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, SetOutputStreamState)
         HRESULT ( STDMETHODCALLTYPE *SetOutputStreamState )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamID,
             /* [annotation][in] */ 
@@ -1410,7 +1416,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetOutputStreamState)
         HRESULT ( STDMETHODCALLTYPE *GetOutputStreamState )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamID,
             /* [annotation][out] */ 
@@ -1418,7 +1424,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, GetInputStreamPreferredState)
         HRESULT ( STDMETHODCALLTYPE *GetInputStreamPreferredState )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamID,
             /* [annotation][out] */ 
@@ -1428,7 +1434,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, FlushInputStream)
         HRESULT ( STDMETHODCALLTYPE *FlushInputStream )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamIndex,
             /* [annotation][in] */ 
@@ -1436,7 +1442,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform, FlushOutputStream)
         HRESULT ( STDMETHODCALLTYPE *FlushOutputStream )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwStreamIndex,
             /* [annotation][in] */ 
@@ -1444,7 +1450,7 @@ EXTERN_C const IID IID_IMFDeviceTransform2;
         
         DECLSPEC_XFGVIRT(IMFDeviceTransform2, GetTransformAttributes)
         HRESULT ( STDMETHODCALLTYPE *GetTransformAttributes )( 
-            IMFDeviceTransform2 * This,
+            __RPC__in IMFDeviceTransform2 * This,
             /* [annotation][out] */ 
             _COM_Outptr_  IMFAttributes **ppAttributes);
         
@@ -1589,7 +1595,7 @@ EXTERN_C const IID IID_IMFDeviceTransformCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IMFDeviceTransformCallback * This,
+            __RPC__in IMFDeviceTransformCallback * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1597,15 +1603,15 @@ EXTERN_C const IID IID_IMFDeviceTransformCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IMFDeviceTransformCallback * This);
+            __RPC__in IMFDeviceTransformCallback * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IMFDeviceTransformCallback * This);
+            __RPC__in IMFDeviceTransformCallback * This);
         
         DECLSPEC_XFGVIRT(IMFDeviceTransformCallback, OnBufferSent)
         HRESULT ( STDMETHODCALLTYPE *OnBufferSent )( 
-            IMFDeviceTransformCallback * This,
+            __RPC__in IMFDeviceTransformCallback * This,
             /* [annotation][in] */ 
             _In_  IMFAttributes *pCallbackAttributes,
             /* [annotation][in] */ 
@@ -1713,6 +1719,7 @@ EXTERN_C const DECLSPEC_SELECTANY GUID MFT_ENUM_TRANSCODE_ONLY_ATTRIBUTE = { 0x1
 #pragma endregion
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
+_Win32_SupportedOS_Windows7_
 STDAPI
 MFCreateTransformActivate(
     _Out_ IMFActivate** ppActivate

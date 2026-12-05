@@ -107,6 +107,16 @@ extern "C"{
 /* interface __MIDL_itf_dxva2api_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IDirect3DDeviceManager9;
+struct _Win32_SupportedOS_WindowsVista_ IDirectXVideoAccelerationService;
+struct _Win32_SupportedOS_WindowsVista_ IDirectXVideoDecoder;
+struct _Win32_SupportedOS_WindowsVista_ IDirectXVideoDecoderService;
+struct _Win32_SupportedOS_WindowsVista_ IDirectXVideoMemoryConfiguration;
+struct _Win32_SupportedOS_WindowsVista_ IDirectXVideoProcessor;
+struct _Win32_SupportedOS_WindowsVista_ IDirectXVideoProcessorService;
+#endif
 #include <winapifamily.h>
 //
 //   The following declarations within the 'if 0' block are dummy typedefs used to make
@@ -1971,10 +1981,12 @@ EXTERN_C const IID IID_IDirectXVideoMemoryConfiguration;
 /* interface __MIDL_itf_dxva2api_0000_0007 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI DXVA2CreateDirect3DDeviceManager9(
     _Out_ UINT* pResetToken,
     _Outptr_ IDirect3DDeviceManager9** ppDeviceManager
     );
+_Win32_SupportedOS_WindowsVista_
 STDAPI DXVA2CreateVideoService(
     _In_ IDirect3DDevice9* pDD,
     _In_ REFIID riid,

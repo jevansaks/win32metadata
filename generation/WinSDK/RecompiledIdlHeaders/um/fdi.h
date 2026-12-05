@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /***    fdi_int.h - Diamond File Decompression Interface definitions
  *                      
  *      Copyright (C) Microsoft Corporation 1993-1997
@@ -928,6 +929,7 @@ typedef FDISPILLFILE *PFDISPILLFILE; /* pfdisf */
 #define     cpuUNKNOWN         (-1)    /* FDI does detection */
 #define     cpu80286           (0)     /* '286 opcodes only */
 #define     cpu80386           (1)     /* '386 opcodes used */
+_Win32_SupportedOS_Windows2000_
 
 
 /***    FDICreate - Create an FDI context
@@ -970,6 +972,7 @@ HFDI FAR DIAMONDAPI FDICreate(__callback PFNALLOC pfnalloc,
                               __callback PFNSEEK  pfnseek,
                               int                 cpuType,
                               _Inout_    PERF     perf);
+_Win32_SupportedOS_Windows2000_
 
 
 /***    FDIIsCabinet - Determines if file is a cabinet, returns info if it is
@@ -1018,6 +1021,7 @@ BOOL FAR DIAMONDAPI FDIIsCabinet(_In_  HFDI             hfdi,
  *      it will not be in a valid state (since there was an error while
  *      writing it out).
  */
+_Win32_SupportedOS_Windows2000_
 BOOL FAR DIAMONDAPI FDICopy(_In_ HFDI                   hfdi,
                             _In_ LPSTR                  pszCabinet,
                             _In_ LPSTR                  pszCabPath,
@@ -1038,6 +1042,7 @@ BOOL FAR DIAMONDAPI FDICopy(_In_ HFDI                   hfdi,
  *  Exit-Failure:
  *      Returns FALSE;
  */
+_Win32_SupportedOS_Windows2000_
 BOOL FAR DIAMONDAPI FDIDestroy(_In_ HFDI hfdi);
 
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM) */

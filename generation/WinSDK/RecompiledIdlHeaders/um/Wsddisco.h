@@ -102,6 +102,15 @@ extern "C"{
 /* interface __MIDL_itf_wsddisco_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IWSDiscoveredService;
+struct _Win32_SupportedOS_WindowsVista_ IWSDiscoveryProvider;
+struct _Win32_SupportedOS_WindowsVista_ IWSDiscoveryProviderNotify;
+struct _Win32_SupportedOS_WindowsVista_ IWSDiscoveryPublisher;
+struct _Win32_SupportedOS_WindowsVista_ IWSDiscoveryPublisherNotify;
+struct _Win32_SupportedOS_WindowsVista_ IWSDScopeMatchingRule;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -112,11 +121,13 @@ extern "C"{
 
 
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDCreateDiscoveryProvider(
     IWSDXMLContext* pContext,
     _Outptr_ IWSDiscoveryProvider** ppProvider);
 #if (WINVER >= _WIN32_WINNT_WIN7)
+_Win32_SupportedOS_Windows7_
 HRESULT WINAPI
 WSDCreateDiscoveryProvider2(
     IWSDXMLContext* pContext,
@@ -191,7 +202,7 @@ EXTERN_C const IID IID_IWSDiscoveryProvider;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDiscoveryProvider * This,
+            __RPC__in IWSDiscoveryProvider * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -199,31 +210,31 @@ EXTERN_C const IID IID_IWSDiscoveryProvider;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDiscoveryProvider * This);
+            __RPC__in IWSDiscoveryProvider * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDiscoveryProvider * This);
+            __RPC__in IWSDiscoveryProvider * This);
         
         DECLSPEC_XFGVIRT(IWSDiscoveryProvider, SetAddressFamily)
         HRESULT ( STDMETHODCALLTYPE *SetAddressFamily )( 
-            IWSDiscoveryProvider * This,
+            __RPC__in IWSDiscoveryProvider * This,
             /* [annotation][in] */ 
             _In_  DWORD dwAddressFamily);
         
         DECLSPEC_XFGVIRT(IWSDiscoveryProvider, Attach)
         HRESULT ( STDMETHODCALLTYPE *Attach )( 
-            IWSDiscoveryProvider * This,
+            __RPC__in IWSDiscoveryProvider * This,
             /* [annotation][in] */ 
             _In_  IWSDiscoveryProviderNotify *pSink);
         
         DECLSPEC_XFGVIRT(IWSDiscoveryProvider, Detach)
         HRESULT ( STDMETHODCALLTYPE *Detach )( 
-            IWSDiscoveryProvider * This);
+            __RPC__in IWSDiscoveryProvider * This);
         
         DECLSPEC_XFGVIRT(IWSDiscoveryProvider, SearchById)
         HRESULT ( STDMETHODCALLTYPE *SearchById )( 
-            IWSDiscoveryProvider * This,
+            __RPC__in IWSDiscoveryProvider * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszId,
             /* [annotation][optional][in] */ 
@@ -231,7 +242,7 @@ EXTERN_C const IID IID_IWSDiscoveryProvider;
         
         DECLSPEC_XFGVIRT(IWSDiscoveryProvider, SearchByAddress)
         HRESULT ( STDMETHODCALLTYPE *SearchByAddress )( 
-            IWSDiscoveryProvider * This,
+            __RPC__in IWSDiscoveryProvider * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszAddress,
             /* [annotation][optional][in] */ 
@@ -239,7 +250,7 @@ EXTERN_C const IID IID_IWSDiscoveryProvider;
         
         DECLSPEC_XFGVIRT(IWSDiscoveryProvider, SearchByType)
         HRESULT ( STDMETHODCALLTYPE *SearchByType )( 
-            IWSDiscoveryProvider * This,
+            __RPC__in IWSDiscoveryProvider * This,
             /* [annotation][optional][in] */ 
             _In_opt_  const WSD_NAME_LIST *pTypesList,
             /* [annotation][optional][in] */ 
@@ -251,7 +262,7 @@ EXTERN_C const IID IID_IWSDiscoveryProvider;
         
         DECLSPEC_XFGVIRT(IWSDiscoveryProvider, GetXMLContext)
         HRESULT ( STDMETHODCALLTYPE *GetXMLContext )( 
-            IWSDiscoveryProvider * This,
+            __RPC__in IWSDiscoveryProvider * This,
             /* [annotation][out] */ 
             _Outptr_  IWSDXMLContext **ppContext);
         
@@ -354,7 +365,7 @@ EXTERN_C const IID IID_IWSDiscoveryProviderNotify;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDiscoveryProviderNotify * This,
+            __RPC__in IWSDiscoveryProviderNotify * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -362,27 +373,27 @@ EXTERN_C const IID IID_IWSDiscoveryProviderNotify;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDiscoveryProviderNotify * This);
+            __RPC__in IWSDiscoveryProviderNotify * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDiscoveryProviderNotify * This);
+            __RPC__in IWSDiscoveryProviderNotify * This);
         
         DECLSPEC_XFGVIRT(IWSDiscoveryProviderNotify, Add)
         HRESULT ( STDMETHODCALLTYPE *Add )( 
-            IWSDiscoveryProviderNotify * This,
+            __RPC__in IWSDiscoveryProviderNotify * This,
             /* [annotation][in] */ 
             _In_  IWSDiscoveredService *pService);
         
         DECLSPEC_XFGVIRT(IWSDiscoveryProviderNotify, Remove)
         HRESULT ( STDMETHODCALLTYPE *Remove )( 
-            IWSDiscoveryProviderNotify * This,
+            __RPC__in IWSDiscoveryProviderNotify * This,
             /* [annotation][in] */ 
             _In_  IWSDiscoveredService *pService);
         
         DECLSPEC_XFGVIRT(IWSDiscoveryProviderNotify, SearchFailed)
         HRESULT ( STDMETHODCALLTYPE *SearchFailed )( 
-            IWSDiscoveryProviderNotify * This,
+            __RPC__in IWSDiscoveryProviderNotify * This,
             /* [annotation][in] */ 
             _In_  HRESULT hr,
             /* [annotation][optional][in] */ 
@@ -390,7 +401,7 @@ EXTERN_C const IID IID_IWSDiscoveryProviderNotify;
         
         DECLSPEC_XFGVIRT(IWSDiscoveryProviderNotify, SearchComplete)
         HRESULT ( STDMETHODCALLTYPE *SearchComplete )( 
-            IWSDiscoveryProviderNotify * This,
+            __RPC__in IWSDiscoveryProviderNotify * This,
             /* [annotation][optional][in] */ 
             _In_opt_  LPCWSTR pszTag);
         
@@ -512,7 +523,7 @@ EXTERN_C const IID IID_IWSDiscoveredService;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDiscoveredService * This,
+            __RPC__in IWSDiscoveredService * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -520,45 +531,45 @@ EXTERN_C const IID IID_IWSDiscoveredService;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDiscoveredService * This);
+            __RPC__in IWSDiscoveredService * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDiscoveredService * This);
+            __RPC__in IWSDiscoveredService * This);
         
         DECLSPEC_XFGVIRT(IWSDiscoveredService, GetEndpointReference)
         HRESULT ( STDMETHODCALLTYPE *GetEndpointReference )( 
-            IWSDiscoveredService * This,
+            __RPC__in IWSDiscoveredService * This,
             /* [annotation][out] */ 
             _Outptr_  WSD_ENDPOINT_REFERENCE **ppEndpointReference);
         
         DECLSPEC_XFGVIRT(IWSDiscoveredService, GetTypes)
         HRESULT ( STDMETHODCALLTYPE *GetTypes )( 
-            IWSDiscoveredService * This,
+            __RPC__in IWSDiscoveredService * This,
             /* [annotation][out] */ 
             _Outptr_  WSD_NAME_LIST **ppTypesList);
         
         DECLSPEC_XFGVIRT(IWSDiscoveredService, GetScopes)
         HRESULT ( STDMETHODCALLTYPE *GetScopes )( 
-            IWSDiscoveredService * This,
+            __RPC__in IWSDiscoveredService * This,
             /* [annotation][out] */ 
             _Outptr_  WSD_URI_LIST **ppScopesList);
         
         DECLSPEC_XFGVIRT(IWSDiscoveredService, GetXAddrs)
         HRESULT ( STDMETHODCALLTYPE *GetXAddrs )( 
-            IWSDiscoveredService * This,
+            __RPC__in IWSDiscoveredService * This,
             /* [annotation][out] */ 
             _Outptr_  WSD_URI_LIST **ppXAddrsList);
         
         DECLSPEC_XFGVIRT(IWSDiscoveredService, GetMetadataVersion)
         HRESULT ( STDMETHODCALLTYPE *GetMetadataVersion )( 
-            IWSDiscoveredService * This,
+            __RPC__in IWSDiscoveredService * This,
             /* [annotation][out] */ 
             _Out_  ULONGLONG *pullMetadataVersion);
         
         DECLSPEC_XFGVIRT(IWSDiscoveredService, GetExtendedDiscoXML)
         HRESULT ( STDMETHODCALLTYPE *GetExtendedDiscoXML )( 
-            IWSDiscoveredService * This,
+            __RPC__in IWSDiscoveredService * This,
             /* [annotation][out] */ 
             _Outptr_  WSDXML_ELEMENT **ppHeaderAny,
             /* [annotation][out] */ 
@@ -566,31 +577,31 @@ EXTERN_C const IID IID_IWSDiscoveredService;
         
         DECLSPEC_XFGVIRT(IWSDiscoveredService, GetProbeResolveTag)
         HRESULT ( STDMETHODCALLTYPE *GetProbeResolveTag )( 
-            IWSDiscoveredService * This,
+            __RPC__in IWSDiscoveredService * This,
             /* [annotation][out] */ 
             _Outptr_  LPCWSTR *ppszTag);
         
         DECLSPEC_XFGVIRT(IWSDiscoveredService, GetRemoteTransportAddress)
         HRESULT ( STDMETHODCALLTYPE *GetRemoteTransportAddress )( 
-            IWSDiscoveredService * This,
+            __RPC__in IWSDiscoveredService * This,
             /* [annotation][out] */ 
             _Outptr_  LPCWSTR *ppszRemoteTransportAddress);
         
         DECLSPEC_XFGVIRT(IWSDiscoveredService, GetLocalTransportAddress)
         HRESULT ( STDMETHODCALLTYPE *GetLocalTransportAddress )( 
-            IWSDiscoveredService * This,
+            __RPC__in IWSDiscoveredService * This,
             /* [annotation][out] */ 
             _Outptr_  LPCWSTR *ppszLocalTransportAddress);
         
         DECLSPEC_XFGVIRT(IWSDiscoveredService, GetLocalInterfaceGUID)
         HRESULT ( STDMETHODCALLTYPE *GetLocalInterfaceGUID )( 
-            IWSDiscoveredService * This,
+            __RPC__in IWSDiscoveredService * This,
             /* [annotation][out] */ 
             _Out_  GUID *pGuid);
         
         DECLSPEC_XFGVIRT(IWSDiscoveredService, GetInstanceId)
         HRESULT ( STDMETHODCALLTYPE *GetInstanceId )( 
-            IWSDiscoveredService * This,
+            __RPC__in IWSDiscoveredService * This,
             /* [annotation][out] */ 
             _Out_  ULONGLONG *pullInstanceId);
         
@@ -664,11 +675,13 @@ EXTERN_C const IID IID_IWSDiscoveredService;
 /* interface __MIDL_itf_wsddisco_0000_0003 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDCreateDiscoveryPublisher(
     IWSDXMLContext* pContext,
     _Outptr_ IWSDiscoveryPublisher** ppPublisher);
 #if (WINVER >= _WIN32_WINNT_WIN7)
+_Win32_SupportedOS_Windows7_
 HRESULT WINAPI
 WSDCreateDiscoveryPublisher2(
     IWSDXMLContext* pContext,
@@ -897,7 +910,7 @@ EXTERN_C const IID IID_IWSDiscoveryPublisher;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDiscoveryPublisher * This,
+            __RPC__in IWSDiscoveryPublisher * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -905,33 +918,33 @@ EXTERN_C const IID IID_IWSDiscoveryPublisher;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDiscoveryPublisher * This);
+            __RPC__in IWSDiscoveryPublisher * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDiscoveryPublisher * This);
+            __RPC__in IWSDiscoveryPublisher * This);
         
         DECLSPEC_XFGVIRT(IWSDiscoveryPublisher, SetAddressFamily)
         HRESULT ( STDMETHODCALLTYPE *SetAddressFamily )( 
-            IWSDiscoveryPublisher * This,
+            __RPC__in IWSDiscoveryPublisher * This,
             /* [annotation][in] */ 
             _In_  DWORD dwAddressFamily);
         
         DECLSPEC_XFGVIRT(IWSDiscoveryPublisher, RegisterNotificationSink)
         HRESULT ( STDMETHODCALLTYPE *RegisterNotificationSink )( 
-            IWSDiscoveryPublisher * This,
+            __RPC__in IWSDiscoveryPublisher * This,
             /* [annotation][in] */ 
             _In_  IWSDiscoveryPublisherNotify *pSink);
         
         DECLSPEC_XFGVIRT(IWSDiscoveryPublisher, UnRegisterNotificationSink)
         HRESULT ( STDMETHODCALLTYPE *UnRegisterNotificationSink )( 
-            IWSDiscoveryPublisher * This,
+            __RPC__in IWSDiscoveryPublisher * This,
             /* [annotation][in] */ 
             _In_  IWSDiscoveryPublisherNotify *pSink);
         
         DECLSPEC_XFGVIRT(IWSDiscoveryPublisher, Publish)
         HRESULT ( STDMETHODCALLTYPE *Publish )( 
-            IWSDiscoveryPublisher * This,
+            __RPC__in IWSDiscoveryPublisher * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszId,
             /* [annotation][in] */ 
@@ -951,7 +964,7 @@ EXTERN_C const IID IID_IWSDiscoveryPublisher;
         
         DECLSPEC_XFGVIRT(IWSDiscoveryPublisher, UnPublish)
         HRESULT ( STDMETHODCALLTYPE *UnPublish )( 
-            IWSDiscoveryPublisher * This,
+            __RPC__in IWSDiscoveryPublisher * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszId,
             /* [annotation][in] */ 
@@ -965,7 +978,7 @@ EXTERN_C const IID IID_IWSDiscoveryPublisher;
         
         DECLSPEC_XFGVIRT(IWSDiscoveryPublisher, MatchProbe)
         HRESULT ( STDMETHODCALLTYPE *MatchProbe )( 
-            IWSDiscoveryPublisher * This,
+            __RPC__in IWSDiscoveryPublisher * This,
             /* [annotation][in] */ 
             _In_  const WSD_SOAP_MESSAGE *pProbeMessage,
             /* [annotation][in] */ 
@@ -989,7 +1002,7 @@ EXTERN_C const IID IID_IWSDiscoveryPublisher;
         
         DECLSPEC_XFGVIRT(IWSDiscoveryPublisher, MatchResolve)
         HRESULT ( STDMETHODCALLTYPE *MatchResolve )( 
-            IWSDiscoveryPublisher * This,
+            __RPC__in IWSDiscoveryPublisher * This,
             /* [annotation][in] */ 
             _In_  const WSD_SOAP_MESSAGE *pResolveMessage,
             /* [annotation][in] */ 
@@ -1013,7 +1026,7 @@ EXTERN_C const IID IID_IWSDiscoveryPublisher;
         
         DECLSPEC_XFGVIRT(IWSDiscoveryPublisher, PublishEx)
         HRESULT ( STDMETHODCALLTYPE *PublishEx )( 
-            IWSDiscoveryPublisher * This,
+            __RPC__in IWSDiscoveryPublisher * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszId,
             /* [annotation][in] */ 
@@ -1043,7 +1056,7 @@ EXTERN_C const IID IID_IWSDiscoveryPublisher;
         
         DECLSPEC_XFGVIRT(IWSDiscoveryPublisher, MatchProbeEx)
         HRESULT ( STDMETHODCALLTYPE *MatchProbeEx )( 
-            IWSDiscoveryPublisher * This,
+            __RPC__in IWSDiscoveryPublisher * This,
             /* [annotation][in] */ 
             _In_  const WSD_SOAP_MESSAGE *pProbeMessage,
             /* [annotation][in] */ 
@@ -1077,7 +1090,7 @@ EXTERN_C const IID IID_IWSDiscoveryPublisher;
         
         DECLSPEC_XFGVIRT(IWSDiscoveryPublisher, MatchResolveEx)
         HRESULT ( STDMETHODCALLTYPE *MatchResolveEx )( 
-            IWSDiscoveryPublisher * This,
+            __RPC__in IWSDiscoveryPublisher * This,
             /* [annotation][in] */ 
             _In_  const WSD_SOAP_MESSAGE *pResolveMessage,
             /* [annotation][in] */ 
@@ -1111,19 +1124,19 @@ EXTERN_C const IID IID_IWSDiscoveryPublisher;
         
         DECLSPEC_XFGVIRT(IWSDiscoveryPublisher, RegisterScopeMatchingRule)
         HRESULT ( STDMETHODCALLTYPE *RegisterScopeMatchingRule )( 
-            IWSDiscoveryPublisher * This,
+            __RPC__in IWSDiscoveryPublisher * This,
             /* [annotation][in] */ 
             _In_  IWSDScopeMatchingRule *pScopeMatchingRule);
         
         DECLSPEC_XFGVIRT(IWSDiscoveryPublisher, UnRegisterScopeMatchingRule)
         HRESULT ( STDMETHODCALLTYPE *UnRegisterScopeMatchingRule )( 
-            IWSDiscoveryPublisher * This,
+            __RPC__in IWSDiscoveryPublisher * This,
             /* [annotation][in] */ 
             _In_  IWSDScopeMatchingRule *pScopeMatchingRule);
         
         DECLSPEC_XFGVIRT(IWSDiscoveryPublisher, GetXMLContext)
         HRESULT ( STDMETHODCALLTYPE *GetXMLContext )( 
-            IWSDiscoveryPublisher * This,
+            __RPC__in IWSDiscoveryPublisher * This,
             /* [annotation][out] */ 
             _Outptr_  IWSDXMLContext **ppContext);
         
@@ -1238,7 +1251,7 @@ EXTERN_C const IID IID_IWSDiscoveryPublisherNotify;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDiscoveryPublisherNotify * This,
+            __RPC__in IWSDiscoveryPublisherNotify * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1246,15 +1259,15 @@ EXTERN_C const IID IID_IWSDiscoveryPublisherNotify;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDiscoveryPublisherNotify * This);
+            __RPC__in IWSDiscoveryPublisherNotify * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDiscoveryPublisherNotify * This);
+            __RPC__in IWSDiscoveryPublisherNotify * This);
         
         DECLSPEC_XFGVIRT(IWSDiscoveryPublisherNotify, ProbeHandler)
         HRESULT ( STDMETHODCALLTYPE *ProbeHandler )( 
-            IWSDiscoveryPublisherNotify * This,
+            __RPC__in IWSDiscoveryPublisherNotify * This,
             /* [annotation][in] */ 
             _In_  const WSD_SOAP_MESSAGE *pSoap,
             /* [annotation][in] */ 
@@ -1262,7 +1275,7 @@ EXTERN_C const IID IID_IWSDiscoveryPublisherNotify;
         
         DECLSPEC_XFGVIRT(IWSDiscoveryPublisherNotify, ResolveHandler)
         HRESULT ( STDMETHODCALLTYPE *ResolveHandler )( 
-            IWSDiscoveryPublisherNotify * This,
+            __RPC__in IWSDiscoveryPublisherNotify * This,
             /* [annotation][in] */ 
             _In_  const WSD_SOAP_MESSAGE *pSoap,
             /* [annotation][in] */ 
@@ -1346,7 +1359,7 @@ EXTERN_C const IID IID_IWSDScopeMatchingRule;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDScopeMatchingRule * This,
+            __RPC__in IWSDScopeMatchingRule * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1354,21 +1367,21 @@ EXTERN_C const IID IID_IWSDScopeMatchingRule;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDScopeMatchingRule * This);
+            __RPC__in IWSDScopeMatchingRule * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDScopeMatchingRule * This);
+            __RPC__in IWSDScopeMatchingRule * This);
         
         DECLSPEC_XFGVIRT(IWSDScopeMatchingRule, GetScopeRule)
         HRESULT ( STDMETHODCALLTYPE *GetScopeRule )( 
-            IWSDScopeMatchingRule * This,
+            __RPC__in IWSDScopeMatchingRule * This,
             /* [annotation][out] */ 
             _Outptr_  LPCWSTR *ppszScopeMatchingRule);
         
         DECLSPEC_XFGVIRT(IWSDScopeMatchingRule, MatchScopes)
         HRESULT ( STDMETHODCALLTYPE *MatchScopes )( 
-            IWSDScopeMatchingRule * This,
+            __RPC__in IWSDScopeMatchingRule * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszScope1,
             /* [annotation][in] */ 

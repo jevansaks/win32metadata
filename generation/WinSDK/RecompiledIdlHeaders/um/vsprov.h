@@ -103,6 +103,15 @@ extern "C"{
 /* interface __MIDL_itf_vsprov_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows81_ IVssFileShareSnapshotProvider;
+struct _Win32_SupportedOS_Server2003_ IVssHardwareSnapshotProvider;
+struct _Win32_SupportedOS_Server2008_ IVssHardwareSnapshotProviderEx;
+struct _Win32_SupportedOS_WindowsVista_ IVssProviderCreateSnapshotSet;
+struct _Win32_SupportedOS_WindowsVista_ IVssProviderNotifications;
+struct _Win32_SupportedOS_WindowsVista_ IVssSoftwareSnapshotProvider;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -573,7 +582,7 @@ EXTERN_C const IID IID_IVssProviderNotifications;
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnLoad( 
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *pCallback) = 0;
+            _In_opt_  IUnknown *pCallback) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnUnload( 
             /* [annotation][in] */ 
@@ -608,7 +617,7 @@ EXTERN_C const IID IID_IVssProviderNotifications;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *OnLoad )( 
             __RPC__in IVssProviderNotifications * This,
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *pCallback);
+            _In_opt_  IUnknown *pCallback);
         
         DECLSPEC_XFGVIRT(IVssProviderNotifications, OnUnload)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *OnUnload )( 
@@ -677,7 +686,7 @@ EXTERN_C const IID IID_IVssHardwareSnapshotProvider;
             /* [annotation][in] */ 
             _In_  LONG lContext,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lLunCount)  VSS_PWSZ *rgwszDevices,
+            _In_reads_opt_(lLunCount)  VSS_PWSZ *rgwszDevices,
             /* [annotation][size_is][out][in] */ 
             _Inout_updates_(lLunCount)  VDS_LUN_INFORMATION *pLunInformation,
             /* [annotation][out] */ 
@@ -701,7 +710,7 @@ EXTERN_C const IID IID_IVssHardwareSnapshotProvider;
             /* [annotation][in] */ 
             _In_  LONG lLunCount,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lLunCount)  VSS_PWSZ *rgDeviceNames,
+            _In_reads_opt_(lLunCount)  VSS_PWSZ *rgDeviceNames,
             /* [annotation][size_is][out][in] */ 
             _Inout_updates_(lLunCount)  VDS_LUN_INFORMATION *rgLunInformation) = 0;
         
@@ -709,9 +718,9 @@ EXTERN_C const IID IID_IVssHardwareSnapshotProvider;
             /* [annotation][in] */ 
             _In_  LONG lLunCount,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lLunCount)  VSS_PWSZ *rgDeviceNames,
+            _In_reads_opt_(lLunCount)  VSS_PWSZ *rgDeviceNames,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lLunCount)  VDS_LUN_INFORMATION *rgSourceLuns,
+            _In_reads_opt_(lLunCount)  VDS_LUN_INFORMATION *rgSourceLuns,
             /* [annotation][size_is][out][in] */ 
             _Inout_updates_(lLunCount)  VDS_LUN_INFORMATION *rgDestinationLuns) = 0;
         
@@ -719,13 +728,13 @@ EXTERN_C const IID IID_IVssHardwareSnapshotProvider;
             /* [annotation][in] */ 
             _In_  LONG lLunCount,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lLunCount)  VDS_LUN_INFORMATION *rgSourceLuns) = 0;
+            _In_reads_opt_(lLunCount)  VDS_LUN_INFORMATION *rgSourceLuns) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnLunEmpty( 
             /* [annotation][unique][in] */ 
-            _In_  VSS_PWSZ wszDeviceName,
+            _In_opt_  VSS_PWSZ wszDeviceName,
             /* [annotation][unique][in] */ 
-            _In_  VDS_LUN_INFORMATION *pInformation) = 0;
+            _In_opt_  VDS_LUN_INFORMATION *pInformation) = 0;
         
     };
     
@@ -760,7 +769,7 @@ EXTERN_C const IID IID_IVssHardwareSnapshotProvider;
             /* [annotation][in] */ 
             _In_  LONG lContext,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lLunCount)  VSS_PWSZ *rgwszDevices,
+            _In_reads_opt_(lLunCount)  VSS_PWSZ *rgwszDevices,
             /* [annotation][size_is][out][in] */ 
             _Inout_updates_(lLunCount)  VDS_LUN_INFORMATION *pLunInformation,
             /* [annotation][out] */ 
@@ -788,7 +797,7 @@ EXTERN_C const IID IID_IVssHardwareSnapshotProvider;
             /* [annotation][in] */ 
             _In_  LONG lLunCount,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lLunCount)  VSS_PWSZ *rgDeviceNames,
+            _In_reads_opt_(lLunCount)  VSS_PWSZ *rgDeviceNames,
             /* [annotation][size_is][out][in] */ 
             _Inout_updates_(lLunCount)  VDS_LUN_INFORMATION *rgLunInformation);
         
@@ -798,9 +807,9 @@ EXTERN_C const IID IID_IVssHardwareSnapshotProvider;
             /* [annotation][in] */ 
             _In_  LONG lLunCount,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lLunCount)  VSS_PWSZ *rgDeviceNames,
+            _In_reads_opt_(lLunCount)  VSS_PWSZ *rgDeviceNames,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lLunCount)  VDS_LUN_INFORMATION *rgSourceLuns,
+            _In_reads_opt_(lLunCount)  VDS_LUN_INFORMATION *rgSourceLuns,
             /* [annotation][size_is][out][in] */ 
             _Inout_updates_(lLunCount)  VDS_LUN_INFORMATION *rgDestinationLuns);
         
@@ -810,15 +819,15 @@ EXTERN_C const IID IID_IVssHardwareSnapshotProvider;
             /* [annotation][in] */ 
             _In_  LONG lLunCount,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lLunCount)  VDS_LUN_INFORMATION *rgSourceLuns);
+            _In_reads_opt_(lLunCount)  VDS_LUN_INFORMATION *rgSourceLuns);
         
         DECLSPEC_XFGVIRT(IVssHardwareSnapshotProvider, OnLunEmpty)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *OnLunEmpty )( 
             __RPC__in IVssHardwareSnapshotProvider * This,
             /* [annotation][unique][in] */ 
-            _In_  VSS_PWSZ wszDeviceName,
+            _In_opt_  VSS_PWSZ wszDeviceName,
             /* [annotation][unique][in] */ 
-            _In_  VDS_LUN_INFORMATION *pInformation);
+            _In_opt_  VDS_LUN_INFORMATION *pInformation);
         
         END_INTERFACE
     } IVssHardwareSnapshotProviderVtbl;
@@ -893,9 +902,9 @@ EXTERN_C const IID IID_IVssHardwareSnapshotProviderEx;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnLunStateChange( 
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(dwCount)  VDS_LUN_INFORMATION *pSnapshotLuns,
+            _In_reads_opt_(dwCount)  VDS_LUN_INFORMATION *pSnapshotLuns,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(dwCount)  VDS_LUN_INFORMATION *pOriginalLuns,
+            _In_reads_opt_(dwCount)  VDS_LUN_INFORMATION *pOriginalLuns,
             /* [annotation][in] */ 
             _In_  DWORD dwCount,
             /* [annotation][in] */ 
@@ -903,9 +912,9 @@ EXTERN_C const IID IID_IVssHardwareSnapshotProviderEx;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE ResyncLuns( 
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(dwCount)  VDS_LUN_INFORMATION *pSourceLuns,
+            _In_reads_opt_(dwCount)  VDS_LUN_INFORMATION *pSourceLuns,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(dwCount)  VDS_LUN_INFORMATION *pTargetLuns,
+            _In_reads_opt_(dwCount)  VDS_LUN_INFORMATION *pTargetLuns,
             /* [annotation][in] */ 
             _In_  DWORD dwCount,
             /* [annotation][out] */ 
@@ -913,9 +922,9 @@ EXTERN_C const IID IID_IVssHardwareSnapshotProviderEx;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE OnReuseLuns( 
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(dwCount)  VDS_LUN_INFORMATION *pSnapshotLuns,
+            _In_reads_opt_(dwCount)  VDS_LUN_INFORMATION *pSnapshotLuns,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(dwCount)  VDS_LUN_INFORMATION *pOriginalLuns,
+            _In_reads_opt_(dwCount)  VDS_LUN_INFORMATION *pOriginalLuns,
             /* [annotation][in] */ 
             _In_  DWORD dwCount) = 0;
         
@@ -952,7 +961,7 @@ EXTERN_C const IID IID_IVssHardwareSnapshotProviderEx;
             /* [annotation][in] */ 
             _In_  LONG lContext,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lLunCount)  VSS_PWSZ *rgwszDevices,
+            _In_reads_opt_(lLunCount)  VSS_PWSZ *rgwszDevices,
             /* [annotation][size_is][out][in] */ 
             _Inout_updates_(lLunCount)  VDS_LUN_INFORMATION *pLunInformation,
             /* [annotation][out] */ 
@@ -980,7 +989,7 @@ EXTERN_C const IID IID_IVssHardwareSnapshotProviderEx;
             /* [annotation][in] */ 
             _In_  LONG lLunCount,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lLunCount)  VSS_PWSZ *rgDeviceNames,
+            _In_reads_opt_(lLunCount)  VSS_PWSZ *rgDeviceNames,
             /* [annotation][size_is][out][in] */ 
             _Inout_updates_(lLunCount)  VDS_LUN_INFORMATION *rgLunInformation);
         
@@ -990,9 +999,9 @@ EXTERN_C const IID IID_IVssHardwareSnapshotProviderEx;
             /* [annotation][in] */ 
             _In_  LONG lLunCount,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lLunCount)  VSS_PWSZ *rgDeviceNames,
+            _In_reads_opt_(lLunCount)  VSS_PWSZ *rgDeviceNames,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lLunCount)  VDS_LUN_INFORMATION *rgSourceLuns,
+            _In_reads_opt_(lLunCount)  VDS_LUN_INFORMATION *rgSourceLuns,
             /* [annotation][size_is][out][in] */ 
             _Inout_updates_(lLunCount)  VDS_LUN_INFORMATION *rgDestinationLuns);
         
@@ -1002,15 +1011,15 @@ EXTERN_C const IID IID_IVssHardwareSnapshotProviderEx;
             /* [annotation][in] */ 
             _In_  LONG lLunCount,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(lLunCount)  VDS_LUN_INFORMATION *rgSourceLuns);
+            _In_reads_opt_(lLunCount)  VDS_LUN_INFORMATION *rgSourceLuns);
         
         DECLSPEC_XFGVIRT(IVssHardwareSnapshotProvider, OnLunEmpty)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *OnLunEmpty )( 
             __RPC__in IVssHardwareSnapshotProviderEx * This,
             /* [annotation][unique][in] */ 
-            _In_  VSS_PWSZ wszDeviceName,
+            _In_opt_  VSS_PWSZ wszDeviceName,
             /* [annotation][unique][in] */ 
-            _In_  VDS_LUN_INFORMATION *pInformation);
+            _In_opt_  VDS_LUN_INFORMATION *pInformation);
         
         DECLSPEC_XFGVIRT(IVssHardwareSnapshotProviderEx, GetProviderCapabilities)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetProviderCapabilities )( 
@@ -1022,9 +1031,9 @@ EXTERN_C const IID IID_IVssHardwareSnapshotProviderEx;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *OnLunStateChange )( 
             __RPC__in IVssHardwareSnapshotProviderEx * This,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(dwCount)  VDS_LUN_INFORMATION *pSnapshotLuns,
+            _In_reads_opt_(dwCount)  VDS_LUN_INFORMATION *pSnapshotLuns,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(dwCount)  VDS_LUN_INFORMATION *pOriginalLuns,
+            _In_reads_opt_(dwCount)  VDS_LUN_INFORMATION *pOriginalLuns,
             /* [annotation][in] */ 
             _In_  DWORD dwCount,
             /* [annotation][in] */ 
@@ -1034,9 +1043,9 @@ EXTERN_C const IID IID_IVssHardwareSnapshotProviderEx;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *ResyncLuns )( 
             __RPC__in IVssHardwareSnapshotProviderEx * This,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(dwCount)  VDS_LUN_INFORMATION *pSourceLuns,
+            _In_reads_opt_(dwCount)  VDS_LUN_INFORMATION *pSourceLuns,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(dwCount)  VDS_LUN_INFORMATION *pTargetLuns,
+            _In_reads_opt_(dwCount)  VDS_LUN_INFORMATION *pTargetLuns,
             /* [annotation][in] */ 
             _In_  DWORD dwCount,
             /* [annotation][out] */ 
@@ -1046,9 +1055,9 @@ EXTERN_C const IID IID_IVssHardwareSnapshotProviderEx;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *OnReuseLuns )( 
             __RPC__in IVssHardwareSnapshotProviderEx * This,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(dwCount)  VDS_LUN_INFORMATION *pSnapshotLuns,
+            _In_reads_opt_(dwCount)  VDS_LUN_INFORMATION *pSnapshotLuns,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(dwCount)  VDS_LUN_INFORMATION *pOriginalLuns,
+            _In_reads_opt_(dwCount)  VDS_LUN_INFORMATION *pOriginalLuns,
             /* [annotation][in] */ 
             _In_  DWORD dwCount);
         

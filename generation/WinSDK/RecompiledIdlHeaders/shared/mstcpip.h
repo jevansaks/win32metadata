@@ -1907,6 +1907,7 @@ INET_UNCANONICALIZE_SCOPE_ID(
 #pragma region Desktop Family or Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsVista_
 NTSYSAPI
 PSTR
 NTAPI
@@ -1925,6 +1926,7 @@ RtlIpv4AddressToStringExA(
     _Inout_ PULONG AddressStringLength
     );
 
+_Win32_SupportedOS_WindowsVista_
 NTSYSAPI
 PWSTR
 NTAPI
@@ -1933,6 +1935,7 @@ RtlIpv4AddressToStringW (
     _Out_writes_(16) PWSTR S
     );
 
+_Win32_SupportedOS_WindowsVista_
 NTSYSAPI
 LONG
 NTAPI
@@ -1943,6 +1946,7 @@ RtlIpv4AddressToStringExW(
     _Inout_ PULONG AddressStringLength
     );
 
+_Win32_SupportedOS_WindowsVista_
 NTSYSAPI
 LONG
 NTAPI
@@ -1963,6 +1967,7 @@ RtlIpv4StringToAddressExA (
     _Out_ PUSHORT Port
     );
 
+_Win32_SupportedOS_WindowsVista_
 NTSYSAPI
 LONG
 NTAPI
@@ -1973,6 +1978,7 @@ RtlIpv4StringToAddressW (
     _Out_ struct in_addr *Addr
     );
 
+_Win32_SupportedOS_WindowsVista_
 NTSYSAPI
 LONG
 NTAPI
@@ -2004,6 +2010,7 @@ RtlIpv4StringToAddressExW (
 #pragma region Desktop Family or Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
+_Win32_SupportedOS_WindowsVista_
 NTSYSAPI
 PSTR
 NTAPI
@@ -2023,6 +2030,7 @@ RtlIpv6AddressToStringExA(
     _Inout_ PULONG AddressStringLength
     );
 
+_Win32_SupportedOS_WindowsVista_
 NTSYSAPI
 PWSTR
 NTAPI
@@ -2031,6 +2039,7 @@ RtlIpv6AddressToStringW (
     _Out_writes_(46) PWSTR S
     );
 
+_Win32_SupportedOS_WindowsVista_
 NTSYSAPI
 LONG
 NTAPI
@@ -2042,6 +2051,7 @@ RtlIpv6AddressToStringExW(
     _Inout_ PULONG AddressStringLength
     );
 
+_Win32_SupportedOS_WindowsVista_
 NTSYSAPI
 LONG
 NTAPI
@@ -2061,6 +2071,7 @@ RtlIpv6StringToAddressExA (
     _Out_ PUSHORT Port
     );
 
+_Win32_SupportedOS_WindowsVista_
 NTSYSAPI
 LONG
 NTAPI
@@ -2070,6 +2081,7 @@ RtlIpv6StringToAddressW (
     _Out_ struct in6_addr *Addr
     );
 
+_Win32_SupportedOS_WindowsVista_
 NTSYSAPI
 LONG
 NTAPI
@@ -2107,6 +2119,7 @@ RtlIpv6StringToAddressExW (
 union _DL_EUI48;
 typedef union _DL_EUI48 DL_EUI48, *PDL_EUI48;
 
+_Win32_SupportedOS_Windows7_
 NTSYSAPI
 PSTR
 NTAPI
@@ -2115,6 +2128,7 @@ RtlEthernetAddressToStringA (
     _Out_writes_(18) PSTR S
     );
 
+_Win32_SupportedOS_Windows7_
 NTSYSAPI
 PWSTR
 NTAPI
@@ -2123,6 +2137,7 @@ RtlEthernetAddressToStringW (
     _Out_writes_(18) PWSTR S
     );
 
+_Win32_SupportedOS_Windows7_
 NTSYSAPI
 LONG
 NTAPI
@@ -2132,6 +2147,7 @@ RtlEthernetStringToAddressA (
     _Out_ DL_EUI48 *Addr
     );
 
+_Win32_SupportedOS_Windows7_
 NTSYSAPI
 LONG
 NTAPI

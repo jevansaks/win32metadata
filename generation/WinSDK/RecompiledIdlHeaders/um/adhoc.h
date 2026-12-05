@@ -140,6 +140,19 @@ extern "C"{
 /* interface __MIDL_itf_adhoc_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IDot11AdHocInterface;
+struct _Win32_SupportedOS_WindowsVista_ IDot11AdHocInterfaceNotificationSink;
+struct _Win32_SupportedOS_WindowsVista_ IDot11AdHocManager;
+struct _Win32_SupportedOS_WindowsVista_ IDot11AdHocManagerNotificationSink;
+struct _Win32_SupportedOS_WindowsVista_ IDot11AdHocNetwork;
+struct _Win32_SupportedOS_WindowsVista_ IDot11AdHocNetworkNotificationSink;
+struct _Win32_SupportedOS_WindowsVista_ IDot11AdHocSecuritySettings;
+struct _Win32_SupportedOS_WindowsVista_ IEnumDot11AdHocInterfaces;
+struct _Win32_SupportedOS_WindowsVista_ IEnumDot11AdHocNetworks;
+struct _Win32_SupportedOS_WindowsVista_ IEnumDot11AdHocSecuritySettings;
+#endif
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -266,7 +279,7 @@ EXTERN_C const IID IID_IDot11AdHocManager;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDot11AdHocManager * This,
+            __RPC__in IDot11AdHocManager * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -274,15 +287,15 @@ EXTERN_C const IID IID_IDot11AdHocManager;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDot11AdHocManager * This);
+            __RPC__in IDot11AdHocManager * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDot11AdHocManager * This);
+            __RPC__in IDot11AdHocManager * This);
         
         DECLSPEC_XFGVIRT(IDot11AdHocManager, CreateNetwork)
         HRESULT ( STDMETHODCALLTYPE *CreateNetwork )( 
-            IDot11AdHocManager * This,
+            __RPC__in IDot11AdHocManager * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR Name,
             /* [annotation][string][in] */ 
@@ -300,7 +313,7 @@ EXTERN_C const IID IID_IDot11AdHocManager;
         
         DECLSPEC_XFGVIRT(IDot11AdHocManager, CommitCreatedNetwork)
         HRESULT ( STDMETHODCALLTYPE *CommitCreatedNetwork )( 
-            IDot11AdHocManager * This,
+            __RPC__in IDot11AdHocManager * This,
             /* [annotation][in] */ 
             _In_  IDot11AdHocNetwork *pIAdHoc,
             /* [annotation][in] */ 
@@ -310,7 +323,7 @@ EXTERN_C const IID IID_IDot11AdHocManager;
         
         DECLSPEC_XFGVIRT(IDot11AdHocManager, GetIEnumDot11AdHocNetworks)
         HRESULT ( STDMETHODCALLTYPE *GetIEnumDot11AdHocNetworks )( 
-            IDot11AdHocManager * This,
+            __RPC__in IDot11AdHocManager * This,
             /* [annotation][in] */ 
             _In_  GUID *pContextGuid,
             /* [annotation][out] */ 
@@ -318,13 +331,13 @@ EXTERN_C const IID IID_IDot11AdHocManager;
         
         DECLSPEC_XFGVIRT(IDot11AdHocManager, GetIEnumDot11AdHocInterfaces)
         HRESULT ( STDMETHODCALLTYPE *GetIEnumDot11AdHocInterfaces )( 
-            IDot11AdHocManager * This,
+            __RPC__in IDot11AdHocManager * This,
             /* [annotation][out] */ 
             _Out_  IEnumDot11AdHocInterfaces **ppEnum);
         
         DECLSPEC_XFGVIRT(IDot11AdHocManager, GetNetwork)
         HRESULT ( STDMETHODCALLTYPE *GetNetwork )( 
-            IDot11AdHocManager * This,
+            __RPC__in IDot11AdHocManager * This,
             /* [annotation][in] */ 
             _In_  GUID *NetworkSignature,
             /* [annotation][out] */ 
@@ -421,7 +434,7 @@ EXTERN_C const IID IID_IDot11AdHocManagerNotificationSink;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDot11AdHocManagerNotificationSink * This,
+            __RPC__in IDot11AdHocManagerNotificationSink * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -429,33 +442,33 @@ EXTERN_C const IID IID_IDot11AdHocManagerNotificationSink;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDot11AdHocManagerNotificationSink * This);
+            __RPC__in IDot11AdHocManagerNotificationSink * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDot11AdHocManagerNotificationSink * This);
+            __RPC__in IDot11AdHocManagerNotificationSink * This);
         
         DECLSPEC_XFGVIRT(IDot11AdHocManagerNotificationSink, OnNetworkAdd)
         HRESULT ( STDMETHODCALLTYPE *OnNetworkAdd )( 
-            IDot11AdHocManagerNotificationSink * This,
+            __RPC__in IDot11AdHocManagerNotificationSink * This,
             /* [annotation][in] */ 
             _In_  IDot11AdHocNetwork *pIAdHocNetwork);
         
         DECLSPEC_XFGVIRT(IDot11AdHocManagerNotificationSink, OnNetworkRemove)
         HRESULT ( STDMETHODCALLTYPE *OnNetworkRemove )( 
-            IDot11AdHocManagerNotificationSink * This,
+            __RPC__in IDot11AdHocManagerNotificationSink * This,
             /* [annotation][in] */ 
             _In_  GUID *Signature);
         
         DECLSPEC_XFGVIRT(IDot11AdHocManagerNotificationSink, OnInterfaceAdd)
         HRESULT ( STDMETHODCALLTYPE *OnInterfaceAdd )( 
-            IDot11AdHocManagerNotificationSink * This,
+            __RPC__in IDot11AdHocManagerNotificationSink * This,
             /* [annotation][in] */ 
             _In_  IDot11AdHocInterface *pIAdHocInterface);
         
         DECLSPEC_XFGVIRT(IDot11AdHocManagerNotificationSink, OnInterfaceRemove)
         HRESULT ( STDMETHODCALLTYPE *OnInterfaceRemove )( 
-            IDot11AdHocManagerNotificationSink * This,
+            __RPC__in IDot11AdHocManagerNotificationSink * This,
             /* [annotation][in] */ 
             _In_  GUID *Signature);
         
@@ -549,7 +562,7 @@ EXTERN_C const IID IID_IEnumDot11AdHocNetworks;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IEnumDot11AdHocNetworks * This,
+            __RPC__in IEnumDot11AdHocNetworks * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -557,15 +570,15 @@ EXTERN_C const IID IID_IEnumDot11AdHocNetworks;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IEnumDot11AdHocNetworks * This);
+            __RPC__in IEnumDot11AdHocNetworks * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IEnumDot11AdHocNetworks * This);
+            __RPC__in IEnumDot11AdHocNetworks * This);
         
         DECLSPEC_XFGVIRT(IEnumDot11AdHocNetworks, Next)
         HRESULT ( STDMETHODCALLTYPE *Next )( 
-            IEnumDot11AdHocNetworks * This,
+            __RPC__in IEnumDot11AdHocNetworks * This,
             /* [annotation][in] */ 
             _In_  ULONG cElt,
             /* [annotation][length_is][size_is][out] */ 
@@ -575,17 +588,17 @@ EXTERN_C const IID IID_IEnumDot11AdHocNetworks;
         
         DECLSPEC_XFGVIRT(IEnumDot11AdHocNetworks, Skip)
         HRESULT ( STDMETHODCALLTYPE *Skip )( 
-            IEnumDot11AdHocNetworks * This,
+            __RPC__in IEnumDot11AdHocNetworks * This,
             /* [annotation][in] */ 
             _In_  ULONG cElt);
         
         DECLSPEC_XFGVIRT(IEnumDot11AdHocNetworks, Reset)
         HRESULT ( STDMETHODCALLTYPE *Reset )( 
-            IEnumDot11AdHocNetworks * This);
+            __RPC__in IEnumDot11AdHocNetworks * This);
         
         DECLSPEC_XFGVIRT(IEnumDot11AdHocNetworks, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
-            IEnumDot11AdHocNetworks * This,
+            __RPC__in IEnumDot11AdHocNetworks * This,
             /* [annotation][out] */ 
             _Out_  IEnumDot11AdHocNetworks **ppEnum);
         
@@ -713,7 +726,7 @@ EXTERN_C const IID IID_IDot11AdHocNetwork;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDot11AdHocNetwork * This,
+            __RPC__in IDot11AdHocNetwork * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -721,43 +734,43 @@ EXTERN_C const IID IID_IDot11AdHocNetwork;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDot11AdHocNetwork * This);
+            __RPC__in IDot11AdHocNetwork * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDot11AdHocNetwork * This);
+            __RPC__in IDot11AdHocNetwork * This);
         
         DECLSPEC_XFGVIRT(IDot11AdHocNetwork, GetStatus)
         HRESULT ( STDMETHODCALLTYPE *GetStatus )( 
-            IDot11AdHocNetwork * This,
+            __RPC__in IDot11AdHocNetwork * This,
             /* [annotation][out][in] */ 
             _Inout_  DOT11_ADHOC_NETWORK_CONNECTION_STATUS *eStatus);
         
         DECLSPEC_XFGVIRT(IDot11AdHocNetwork, GetSSID)
         HRESULT ( STDMETHODCALLTYPE *GetSSID )( 
-            IDot11AdHocNetwork * This,
+            __RPC__in IDot11AdHocNetwork * This,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppszwSSID);
         
         DECLSPEC_XFGVIRT(IDot11AdHocNetwork, HasProfile)
         HRESULT ( STDMETHODCALLTYPE *HasProfile )( 
-            IDot11AdHocNetwork * This,
+            __RPC__in IDot11AdHocNetwork * This,
             /* [annotation][out][in] */ 
             _Inout_  BOOLEAN *pf11d);
         
         DECLSPEC_XFGVIRT(IDot11AdHocNetwork, GetProfileName)
         HRESULT ( STDMETHODCALLTYPE *GetProfileName )( 
-            IDot11AdHocNetwork * This,
+            __RPC__in IDot11AdHocNetwork * This,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppszwProfileName);
         
         DECLSPEC_XFGVIRT(IDot11AdHocNetwork, DeleteProfile)
         HRESULT ( STDMETHODCALLTYPE *DeleteProfile )( 
-            IDot11AdHocNetwork * This);
+            __RPC__in IDot11AdHocNetwork * This);
         
         DECLSPEC_XFGVIRT(IDot11AdHocNetwork, GetSignalQuality)
         HRESULT ( STDMETHODCALLTYPE *GetSignalQuality )( 
-            IDot11AdHocNetwork * This,
+            __RPC__in IDot11AdHocNetwork * This,
             /* [annotation][out] */ 
             _Out_  ULONG *puStrengthValue,
             /* [annotation][out] */ 
@@ -765,31 +778,31 @@ EXTERN_C const IID IID_IDot11AdHocNetwork;
         
         DECLSPEC_XFGVIRT(IDot11AdHocNetwork, GetSecuritySetting)
         HRESULT ( STDMETHODCALLTYPE *GetSecuritySetting )( 
-            IDot11AdHocNetwork * This,
+            __RPC__in IDot11AdHocNetwork * This,
             /* [annotation][out] */ 
             _Out_  IDot11AdHocSecuritySettings **pAdHocSecuritySetting);
         
         DECLSPEC_XFGVIRT(IDot11AdHocNetwork, GetContextGuid)
         HRESULT ( STDMETHODCALLTYPE *GetContextGuid )( 
-            IDot11AdHocNetwork * This,
+            __RPC__in IDot11AdHocNetwork * This,
             /* [annotation][out][in] */ 
             _Inout_  GUID *pContextGuid);
         
         DECLSPEC_XFGVIRT(IDot11AdHocNetwork, GetSignature)
         HRESULT ( STDMETHODCALLTYPE *GetSignature )( 
-            IDot11AdHocNetwork * This,
+            __RPC__in IDot11AdHocNetwork * This,
             /* [annotation][out][in] */ 
             _Inout_  GUID *pSignature);
         
         DECLSPEC_XFGVIRT(IDot11AdHocNetwork, GetInterface)
         HRESULT ( STDMETHODCALLTYPE *GetInterface )( 
-            IDot11AdHocNetwork * This,
+            __RPC__in IDot11AdHocNetwork * This,
             /* [annotation][out] */ 
             _Out_  IDot11AdHocInterface **pAdHocInterface);
         
         DECLSPEC_XFGVIRT(IDot11AdHocNetwork, Connect)
         HRESULT ( STDMETHODCALLTYPE *Connect )( 
-            IDot11AdHocNetwork * This,
+            __RPC__in IDot11AdHocNetwork * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR Passphrase,
             /* [annotation][in] */ 
@@ -801,7 +814,7 @@ EXTERN_C const IID IID_IDot11AdHocNetwork;
         
         DECLSPEC_XFGVIRT(IDot11AdHocNetwork, Disconnect)
         HRESULT ( STDMETHODCALLTYPE *Disconnect )( 
-            IDot11AdHocNetwork * This);
+            __RPC__in IDot11AdHocNetwork * This);
         
         END_INTERFACE
     } IDot11AdHocNetworkVtbl;
@@ -905,7 +918,7 @@ EXTERN_C const IID IID_IDot11AdHocNetworkNotificationSink;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDot11AdHocNetworkNotificationSink * This,
+            __RPC__in IDot11AdHocNetworkNotificationSink * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -913,20 +926,20 @@ EXTERN_C const IID IID_IDot11AdHocNetworkNotificationSink;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDot11AdHocNetworkNotificationSink * This);
+            __RPC__in IDot11AdHocNetworkNotificationSink * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDot11AdHocNetworkNotificationSink * This);
+            __RPC__in IDot11AdHocNetworkNotificationSink * This);
         
         DECLSPEC_XFGVIRT(IDot11AdHocNetworkNotificationSink, OnStatusChange)
         HRESULT ( STDMETHODCALLTYPE *OnStatusChange )( 
-            IDot11AdHocNetworkNotificationSink * This,
+            __RPC__in IDot11AdHocNetworkNotificationSink * This,
             DOT11_ADHOC_NETWORK_CONNECTION_STATUS eStatus);
         
         DECLSPEC_XFGVIRT(IDot11AdHocNetworkNotificationSink, OnConnectFail)
         HRESULT ( STDMETHODCALLTYPE *OnConnectFail )( 
-            IDot11AdHocNetworkNotificationSink * This,
+            __RPC__in IDot11AdHocNetworkNotificationSink * This,
             DOT11_ADHOC_CONNECT_FAIL_REASON eFailReason);
         
         END_INTERFACE
@@ -1033,7 +1046,7 @@ EXTERN_C const IID IID_IDot11AdHocInterface;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDot11AdHocInterface * This,
+            __RPC__in IDot11AdHocInterface * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1041,57 +1054,57 @@ EXTERN_C const IID IID_IDot11AdHocInterface;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDot11AdHocInterface * This);
+            __RPC__in IDot11AdHocInterface * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDot11AdHocInterface * This);
+            __RPC__in IDot11AdHocInterface * This);
         
         DECLSPEC_XFGVIRT(IDot11AdHocInterface, GetDeviceSignature)
         HRESULT ( STDMETHODCALLTYPE *GetDeviceSignature )( 
-            IDot11AdHocInterface * This,
+            __RPC__in IDot11AdHocInterface * This,
             /* [annotation][out][in] */ 
             _Inout_  GUID *pSignature);
         
         DECLSPEC_XFGVIRT(IDot11AdHocInterface, GetFriendlyName)
         HRESULT ( STDMETHODCALLTYPE *GetFriendlyName )( 
-            IDot11AdHocInterface * This,
+            __RPC__in IDot11AdHocInterface * This,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppszName);
         
         DECLSPEC_XFGVIRT(IDot11AdHocInterface, IsDot11d)
         HRESULT ( STDMETHODCALLTYPE *IsDot11d )( 
-            IDot11AdHocInterface * This,
+            __RPC__in IDot11AdHocInterface * This,
             /* [annotation][out][in] */ 
             _Inout_  BOOLEAN *pf11d);
         
         DECLSPEC_XFGVIRT(IDot11AdHocInterface, IsAdHocCapable)
         HRESULT ( STDMETHODCALLTYPE *IsAdHocCapable )( 
-            IDot11AdHocInterface * This,
+            __RPC__in IDot11AdHocInterface * This,
             /* [annotation][out][in] */ 
             _Inout_  BOOLEAN *pfAdHocCapable);
         
         DECLSPEC_XFGVIRT(IDot11AdHocInterface, IsRadioOn)
         HRESULT ( STDMETHODCALLTYPE *IsRadioOn )( 
-            IDot11AdHocInterface * This,
+            __RPC__in IDot11AdHocInterface * This,
             /* [annotation][out][in] */ 
             _Inout_  BOOLEAN *pfIsRadioOn);
         
         DECLSPEC_XFGVIRT(IDot11AdHocInterface, GetActiveNetwork)
         HRESULT ( STDMETHODCALLTYPE *GetActiveNetwork )( 
-            IDot11AdHocInterface * This,
+            __RPC__in IDot11AdHocInterface * This,
             /* [annotation][out] */ 
             _Out_  IDot11AdHocNetwork **ppNetwork);
         
         DECLSPEC_XFGVIRT(IDot11AdHocInterface, GetIEnumSecuritySettings)
         HRESULT ( STDMETHODCALLTYPE *GetIEnumSecuritySettings )( 
-            IDot11AdHocInterface * This,
+            __RPC__in IDot11AdHocInterface * This,
             /* [annotation][out] */ 
             _Out_  IEnumDot11AdHocSecuritySettings **ppEnum);
         
         DECLSPEC_XFGVIRT(IDot11AdHocInterface, GetIEnumDot11AdHocNetworks)
         HRESULT ( STDMETHODCALLTYPE *GetIEnumDot11AdHocNetworks )( 
-            IDot11AdHocInterface * This,
+            __RPC__in IDot11AdHocInterface * This,
             /* [annotation][in] */ 
             _In_  GUID *pFilterGuid,
             /* [annotation][out] */ 
@@ -1099,7 +1112,7 @@ EXTERN_C const IID IID_IDot11AdHocInterface;
         
         DECLSPEC_XFGVIRT(IDot11AdHocInterface, GetStatus)
         HRESULT ( STDMETHODCALLTYPE *GetStatus )( 
-            IDot11AdHocInterface * This,
+            __RPC__in IDot11AdHocInterface * This,
             /* [annotation][out][in] */ 
             _Inout_  DOT11_ADHOC_NETWORK_CONNECTION_STATUS *pState);
         
@@ -1208,7 +1221,7 @@ EXTERN_C const IID IID_IEnumDot11AdHocInterfaces;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IEnumDot11AdHocInterfaces * This,
+            __RPC__in IEnumDot11AdHocInterfaces * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1216,15 +1229,15 @@ EXTERN_C const IID IID_IEnumDot11AdHocInterfaces;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IEnumDot11AdHocInterfaces * This);
+            __RPC__in IEnumDot11AdHocInterfaces * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IEnumDot11AdHocInterfaces * This);
+            __RPC__in IEnumDot11AdHocInterfaces * This);
         
         DECLSPEC_XFGVIRT(IEnumDot11AdHocInterfaces, Next)
         HRESULT ( STDMETHODCALLTYPE *Next )( 
-            IEnumDot11AdHocInterfaces * This,
+            __RPC__in IEnumDot11AdHocInterfaces * This,
             /* [annotation][in] */ 
             _In_  ULONG cElt,
             /* [annotation][length_is][size_is][out] */ 
@@ -1234,17 +1247,17 @@ EXTERN_C const IID IID_IEnumDot11AdHocInterfaces;
         
         DECLSPEC_XFGVIRT(IEnumDot11AdHocInterfaces, Skip)
         HRESULT ( STDMETHODCALLTYPE *Skip )( 
-            IEnumDot11AdHocInterfaces * This,
+            __RPC__in IEnumDot11AdHocInterfaces * This,
             /* [annotation][in] */ 
             _In_  ULONG cElt);
         
         DECLSPEC_XFGVIRT(IEnumDot11AdHocInterfaces, Reset)
         HRESULT ( STDMETHODCALLTYPE *Reset )( 
-            IEnumDot11AdHocInterfaces * This);
+            __RPC__in IEnumDot11AdHocInterfaces * This);
         
         DECLSPEC_XFGVIRT(IEnumDot11AdHocInterfaces, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
-            IEnumDot11AdHocInterfaces * This,
+            __RPC__in IEnumDot11AdHocInterfaces * This,
             /* [annotation][out] */ 
             _Out_  IEnumDot11AdHocInterfaces **ppEnum);
         
@@ -1338,7 +1351,7 @@ EXTERN_C const IID IID_IEnumDot11AdHocSecuritySettings;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IEnumDot11AdHocSecuritySettings * This,
+            __RPC__in IEnumDot11AdHocSecuritySettings * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1346,15 +1359,15 @@ EXTERN_C const IID IID_IEnumDot11AdHocSecuritySettings;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IEnumDot11AdHocSecuritySettings * This);
+            __RPC__in IEnumDot11AdHocSecuritySettings * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IEnumDot11AdHocSecuritySettings * This);
+            __RPC__in IEnumDot11AdHocSecuritySettings * This);
         
         DECLSPEC_XFGVIRT(IEnumDot11AdHocSecuritySettings, Next)
         HRESULT ( STDMETHODCALLTYPE *Next )( 
-            IEnumDot11AdHocSecuritySettings * This,
+            __RPC__in IEnumDot11AdHocSecuritySettings * This,
             /* [annotation][in] */ 
             _In_  ULONG cElt,
             /* [annotation][length_is][size_is][out] */ 
@@ -1364,17 +1377,17 @@ EXTERN_C const IID IID_IEnumDot11AdHocSecuritySettings;
         
         DECLSPEC_XFGVIRT(IEnumDot11AdHocSecuritySettings, Skip)
         HRESULT ( STDMETHODCALLTYPE *Skip )( 
-            IEnumDot11AdHocSecuritySettings * This,
+            __RPC__in IEnumDot11AdHocSecuritySettings * This,
             /* [annotation][in] */ 
             _In_  ULONG cElt);
         
         DECLSPEC_XFGVIRT(IEnumDot11AdHocSecuritySettings, Reset)
         HRESULT ( STDMETHODCALLTYPE *Reset )( 
-            IEnumDot11AdHocSecuritySettings * This);
+            __RPC__in IEnumDot11AdHocSecuritySettings * This);
         
         DECLSPEC_XFGVIRT(IEnumDot11AdHocSecuritySettings, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
-            IEnumDot11AdHocSecuritySettings * This,
+            __RPC__in IEnumDot11AdHocSecuritySettings * This,
             /* [annotation][out] */ 
             _Out_  IEnumDot11AdHocSecuritySettings **ppEnum);
         
@@ -1458,7 +1471,7 @@ EXTERN_C const IID IID_IDot11AdHocSecuritySettings;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDot11AdHocSecuritySettings * This,
+            __RPC__in IDot11AdHocSecuritySettings * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1466,21 +1479,21 @@ EXTERN_C const IID IID_IDot11AdHocSecuritySettings;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDot11AdHocSecuritySettings * This);
+            __RPC__in IDot11AdHocSecuritySettings * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDot11AdHocSecuritySettings * This);
+            __RPC__in IDot11AdHocSecuritySettings * This);
         
         DECLSPEC_XFGVIRT(IDot11AdHocSecuritySettings, GetDot11AuthAlgorithm)
         HRESULT ( STDMETHODCALLTYPE *GetDot11AuthAlgorithm )( 
-            IDot11AdHocSecuritySettings * This,
+            __RPC__in IDot11AdHocSecuritySettings * This,
             /* [annotation][out][in] */ 
             _Inout_  DOT11_ADHOC_AUTH_ALGORITHM *pAuth);
         
         DECLSPEC_XFGVIRT(IDot11AdHocSecuritySettings, GetDot11CipherAlgorithm)
         HRESULT ( STDMETHODCALLTYPE *GetDot11CipherAlgorithm )( 
-            IDot11AdHocSecuritySettings * This,
+            __RPC__in IDot11AdHocSecuritySettings * This,
             /* [annotation][out][in] */ 
             _Inout_  DOT11_ADHOC_CIPHER_ALGORITHM *pCipher);
         
@@ -1553,7 +1566,7 @@ EXTERN_C const IID IID_IDot11AdHocInterfaceNotificationSink;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDot11AdHocInterfaceNotificationSink * This,
+            __RPC__in IDot11AdHocInterfaceNotificationSink * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1561,15 +1574,15 @@ EXTERN_C const IID IID_IDot11AdHocInterfaceNotificationSink;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDot11AdHocInterfaceNotificationSink * This);
+            __RPC__in IDot11AdHocInterfaceNotificationSink * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDot11AdHocInterfaceNotificationSink * This);
+            __RPC__in IDot11AdHocInterfaceNotificationSink * This);
         
         DECLSPEC_XFGVIRT(IDot11AdHocInterfaceNotificationSink, OnConnectionStatusChange)
         HRESULT ( STDMETHODCALLTYPE *OnConnectionStatusChange )( 
-            IDot11AdHocInterfaceNotificationSink * This,
+            __RPC__in IDot11AdHocInterfaceNotificationSink * This,
             DOT11_ADHOC_NETWORK_CONNECTION_STATUS eStatus);
         
         END_INTERFACE

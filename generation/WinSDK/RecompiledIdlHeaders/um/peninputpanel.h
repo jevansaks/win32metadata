@@ -1,3 +1,11 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IHandwrittenTextInsertion;
+struct _Win32_SupportedOS_WindowsXP_ ITextInputPanel;
+struct _Win32_SupportedOS_WindowsXP_ ITextInputPanelEventSink;
+struct _Win32_SupportedOS_WindowsXP_ ITextInputPanelRunInfo;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

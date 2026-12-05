@@ -1,0 +1,16 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mfmediacapture.idl b/generation/WinSDK/RecompiledIdlHeaders/um/mfmediacapture.idl
+index 9abb9a3c..ad7fc047 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/mfmediacapture.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/mfmediacapture.idl
+@@ -1,3 +1,10 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IAdvancedMediaCapture;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IAdvancedMediaCaptureInitializationSettings;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IAdvancedMediaCaptureSettings;")
++cpp_quote("#endif")
++
+ cpp_quote("#include <winapifamily.h>")
+ 
+ //*@@@+++@@@@******************************************************************

@@ -29,7 +29,11 @@
 #include <coml2api.h>
 
 // COM initialization flags; passed to CoInitialize.
-typedef enum tagCOINIT
+typedef enum
+#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
+[[clang::flag_enum]]
+#endif
+tagCOINIT
 {
   COINIT_APARTMENTTHREADED  = 0x2,      // Apartment model
 
@@ -79,6 +83,7 @@ WINOLEAPI_(DWORD) CoBuildVersion( VOID );
 /* init/uninit */
 
 _Win32_SupportedOS_Windows2000_
+_Win32_PreserveResult_
 _Check_return_ WINOLEAPI  CoInitialize(_In_opt_ _Reserved_ LPVOID pvReserved);
 
 #define COM_SUPPORT_MALLOC_SPIES

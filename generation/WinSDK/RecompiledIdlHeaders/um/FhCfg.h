@@ -111,6 +111,13 @@ extern "C"{
 /* interface __MIDL_itf_fhcfg_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IFhConfigMgr;
+struct _Win32_SupportedOS_Windows8_ IFhReassociation;
+struct _Win32_SupportedOS_Windows8_ IFhScopeIterator;
+struct _Win32_SupportedOS_Windows8_ IFhTarget;
+#endif
 /*******************************************************************************/
 /*                                                                             */
 /*    Copyright (C) 2010 Microsoft Corporation.  All rights reserved.          */

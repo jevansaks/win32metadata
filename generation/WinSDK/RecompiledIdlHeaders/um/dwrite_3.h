@@ -1,3 +1,20 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_10240_ IDWriteFactory3;
+struct _Win32_SupportedOS_10240_ IDWriteFont3;
+struct _Win32_SupportedOS_Windows7_ IDWriteFontCollection1;
+struct _Win32_SupportedOS_Windows81_ IDWriteFontDownloadListener;
+struct _Win32_SupportedOS_Windows81_ IDWriteFontDownloadQueue;
+struct _Win32_SupportedOS_10240_ IDWriteFontFace3;
+struct _Win32_SupportedOS_10240_ IDWriteFontFaceReference;
+struct _Win32_SupportedOS_10240_ IDWriteFontFamily1;
+struct _Win32_SupportedOS_10240_ IDWriteFontList1;
+struct _Win32_SupportedOS_10240_ IDWriteFontSet;
+struct _Win32_SupportedOS_10240_ IDWriteRenderingParams3;
+struct _Win32_SupportedOS_Windows81_ IDWriteTextFormat2;
+struct _Win32_SupportedOS_Windows81_ IDWriteTextLayout3;
+#endif
+
 //+--------------------------------------------------------------------------
 //
 //  Copyright (c) Microsoft Corporation.  All rights reserved.

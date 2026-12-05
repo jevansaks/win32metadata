@@ -1,0 +1,42 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NetCon.Idl b/generation/WinSDK/RecompiledIdlHeaders/um/NetCon.Idl
+index 700dd7f3..e2db4ae3 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/NetCon.Idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/NetCon.Idl
+@@ -1,3 +1,21 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IEnumNetSharingEveryConnection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IEnumNetSharingPortMapping;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IEnumNetSharingPrivateConnection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IEnumNetSharingPublicConnection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INetConnection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INetConnectionProps;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INetSharingConfiguration;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INetSharingEveryConnectionCollection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INetSharingManager;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INetSharingPortMapping;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INetSharingPortMappingCollection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INetSharingPortMappingProps;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INetSharingPrivateConnectionCollection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INetSharingPublicConnectionCollection;")
++cpp_quote("#endif")
++
+ //+---------------------------------------------------------------------------
+ //
+ //  Microsoft Windows
+@@ -213,10 +231,14 @@ cpp_quote("#define S_OBJECT_NO_LONGER_VALID ((HRESULT)0x00000002L)")
+ };
+ 
+ cpp_quote("")
++cpp_quote("_Win32_ImportLibrary_(\"Netshell.dll\")")
++cpp_quote("_Win32_SupportedOS_WindowsXP_")
+ cpp_quote("STDAPI_(VOID) NcFreeNetconProperties (NETCON_PROPERTIES* pProps);")
+ cpp_quote("")
+ 
+ cpp_quote("")
++cpp_quote("_Win32_ImportLibrary_(\"Netshell.dll\")")
++cpp_quote("_Win32_SupportedOS_WindowsXP_")
+ cpp_quote("STDAPI_(BOOL) NcIsValidConnectionName (PCWSTR pszwName);")
+ cpp_quote("")
+ 

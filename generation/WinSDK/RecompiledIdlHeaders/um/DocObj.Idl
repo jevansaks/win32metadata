@@ -1,3 +1,18 @@
+cpp_quote("#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)")
+cpp_quote("enum [[clang::flag_enum]] __MIDL_IPrint_0001;")
+cpp_quote("#endif")
+
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IContinueCallback;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumOleDocumentViews;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleCommandTarget;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleDocument;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleDocumentSite;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleDocumentView;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPrint;")
+cpp_quote("#endif")
+
 //+---------------------------------------------------------------------------
 //
 //  Copyright Microsoft Corporation. All Rights Reserved.

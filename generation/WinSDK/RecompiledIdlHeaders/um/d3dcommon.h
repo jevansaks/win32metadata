@@ -73,6 +73,10 @@ extern "C"{
 /* interface __MIDL_itf_d3dcommon_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ ID3DDestructionNotifier;
+#endif
 typedef 
 enum D3D_DRIVER_TYPE
     {
@@ -432,7 +436,7 @@ EXTERN_C const IID IID_ID3D10Blob;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3D10Blob * This,
+            __RPC__in ID3D10Blob * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -440,19 +444,19 @@ EXTERN_C const IID IID_ID3D10Blob;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3D10Blob * This);
+            __RPC__in ID3D10Blob * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3D10Blob * This);
+            __RPC__in ID3D10Blob * This);
         
         DECLSPEC_XFGVIRT(ID3D10Blob, GetBufferPointer)
         LPVOID ( STDMETHODCALLTYPE *GetBufferPointer )( 
-            ID3D10Blob * This);
+            __RPC__in ID3D10Blob * This);
         
         DECLSPEC_XFGVIRT(ID3D10Blob, GetBufferSize)
         SIZE_T ( STDMETHODCALLTYPE *GetBufferSize )( 
-            ID3D10Blob * This);
+            __RPC__in ID3D10Blob * This);
         
         END_INTERFACE
     } ID3D10BlobVtbl;
@@ -548,7 +552,7 @@ EXTERN_C const IID IID_ID3DDestructionNotifier;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ID3DDestructionNotifier * This,
+            __RPC__in ID3DDestructionNotifier * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -556,15 +560,15 @@ EXTERN_C const IID IID_ID3DDestructionNotifier;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ID3DDestructionNotifier * This);
+            __RPC__in ID3DDestructionNotifier * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ID3DDestructionNotifier * This);
+            __RPC__in ID3DDestructionNotifier * This);
         
         DECLSPEC_XFGVIRT(ID3DDestructionNotifier, RegisterDestructionCallback)
         HRESULT ( STDMETHODCALLTYPE *RegisterDestructionCallback )( 
-            ID3DDestructionNotifier * This,
+            __RPC__in ID3DDestructionNotifier * This,
             /* [annotation] */ 
             _In_  PFN_DESTRUCTION_CALLBACK callbackFn,
             /* [annotation] */ 
@@ -574,7 +578,7 @@ EXTERN_C const IID IID_ID3DDestructionNotifier;
         
         DECLSPEC_XFGVIRT(ID3DDestructionNotifier, UnregisterDestructionCallback)
         HRESULT ( STDMETHODCALLTYPE *UnregisterDestructionCallback )( 
-            ID3DDestructionNotifier * This,
+            __RPC__in ID3DDestructionNotifier * This,
             /* [annotation] */ 
             _In_  UINT callbackID);
         

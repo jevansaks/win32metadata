@@ -1,0 +1,125 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/timezoneapi.h b/generation/WinSDK/RecompiledIdlHeaders/um/timezoneapi.h
+index 0a3847b6..6d7f7cef 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/timezoneapi.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/timezoneapi.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ // begin_1_0
+ /********************************************************************************
+ *                                                                               *
+@@ -53,6 +54,8 @@ typedef struct _TIME_DYNAMIC_ZONE_INFORMATION {
+     WCHAR TimeZoneKeyName[ 128 ];
+     BOOLEAN DynamicDaylightTimeDisabled;
+ } DYNAMIC_TIME_ZONE_INFORMATION, *PDYNAMIC_TIME_ZONE_INFORMATION;
++_Win32_SetLastError_
++_Win32_SupportedOS_Windows2000_
+ 
+ WINBASEAPI
+ _Success_(return != FALSE)
+@@ -64,6 +67,8 @@ SystemTimeToTzSpecificLocalTime(
+     _Out_ LPSYSTEMTIME lpLocalTime
+     );
+ 
++_Win32_SetLastError_
++_Win32_SupportedOS_WindowsXP_
+ WINBASEAPI
+ _Success_(return != FALSE)
+ BOOL
+@@ -73,6 +78,8 @@ TzSpecificLocalTimeToSystemTime(
+     _In_ CONST SYSTEMTIME* lpLocalTime,
+     _Out_ LPSYSTEMTIME lpUniversalTime
+     );
++_Win32_SupportedOS_WindowsXP_
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ _Success_(return != FALSE)
+@@ -83,6 +90,8 @@ FileTimeToSystemTime(
+     _Out_ LPSYSTEMTIME lpSystemTime
+     );
+ 
++_Win32_SetLastError_
++_Win32_SupportedOS_Windows2000_
+ WINBASEAPI
+ _Success_(return != FALSE)
+ BOOL
+@@ -91,6 +100,8 @@ SystemTimeToFileTime(
+     _In_ CONST SYSTEMTIME* lpSystemTime,
+     _Out_ LPFILETIME lpFileTime
+     );
++_Win32_SupportedOS_Windows2000_
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ _Success_(return != TIME_ZONE_ID_INVALID)
+@@ -99,6 +110,8 @@ WINAPI
+ GetTimeZoneInformation(
+     _Out_ LPTIME_ZONE_INFORMATION lpTimeZoneInformation
+     );
++_Win32_SupportedOS_Windows2000_
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ BOOL
+@@ -108,6 +121,8 @@ SetTimeZoneInformation(
+     );
+ 
+ #if (_WIN32_WINNT >= 0x0600)
++_Win32_SupportedOS_WindowsVista_
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ BOOL
+@@ -119,6 +134,8 @@ SetDynamicTimeZoneInformation(
+ #endif // _WIN32_WINNT >= 0x0600
+ 
+ #if (_WIN32_WINNT >= 0x0600)
++_Win32_SupportedOS_WindowsVista_
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ _Success_(return != TIME_ZONE_ID_INVALID)
+@@ -131,6 +148,8 @@ GetDynamicTimeZoneInformation(
+ #endif // _WIN32_WINNT >= 0x0600
+ 
+ #if (_WIN32_WINNT >= 0x0601)
++_Win32_SupportedOS_WindowsVista_
++_Win32_SetLastError_
+ 
+ _Success_(return != FALSE)
+ BOOL
+@@ -147,6 +166,7 @@ GetTimeZoneInformationForYear(
+ 
+ #if (_WIN32_WINNT >= _WIN32_WINNT_WIN8)
+ 
++_Win32_SupportedOS_Windows8_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ DWORD
+@@ -156,6 +176,7 @@ EnumDynamicTimeZoneInformation(
+     _Out_ PDYNAMIC_TIME_ZONE_INFORMATION lpTimeZoneInformation
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ WINBASEAPI
+ _Success_(return == ERROR_SUCCESS)
+ DWORD
+@@ -166,6 +187,8 @@ GetDynamicTimeZoneInformationEffectiveYears(
+     _Out_ LPDWORD LastYear
+     );
+ 
++_Win32_SetLastError_
++_Win32_SupportedOS_Windows7_
+ WINBASEAPI
+ _Success_(return != FALSE)
+ BOOL
+@@ -175,6 +198,8 @@ SystemTimeToTzSpecificLocalTimeEx(
+     _In_ CONST SYSTEMTIME* lpUniversalTime,
+     _Out_ LPSYSTEMTIME lpLocalTime
+     );
++_Win32_SupportedOS_Windows7_
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ _Success_(return != FALSE)

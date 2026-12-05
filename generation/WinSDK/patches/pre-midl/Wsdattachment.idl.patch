@@ -1,0 +1,24 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Wsdattachment.idl b/generation/WinSDK/RecompiledIdlHeaders/um/Wsdattachment.idl
+index 9b43ff45..15488e58 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/Wsdattachment.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/Wsdattachment.idl
+@@ -1,3 +1,10 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDAttachment;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDInboundAttachment;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDOutboundAttachment;")
++cpp_quote("#endif")
++
+ //+-------------------------------------------------------------------------
+ //
+ //  Microsoft Windows
+@@ -25,6 +32,7 @@ interface IWSDAttachment;
+ interface IWSDOutboundAttachment;
+ interface IWSDInboundAttachment;
+ 
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote("HRESULT WINAPI")
+ cpp_quote("WSDCreateOutboundAttachment(")
+ cpp_quote("    _Outptr_ IWSDOutboundAttachment** ppAttachment);")

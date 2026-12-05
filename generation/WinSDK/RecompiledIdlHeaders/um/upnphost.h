@@ -194,6 +194,16 @@ extern "C"{
 /* interface __MIDL_itf_upnphost_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IUPnPDeviceControl;
+struct _Win32_SupportedOS_WindowsXP_ IUPnPDeviceProvider;
+struct _Win32_SupportedOS_WindowsXP_ IUPnPEventSink;
+struct _Win32_SupportedOS_WindowsXP_ IUPnPEventSource;
+struct _Win32_SupportedOS_WindowsXP_ IUPnPRegistrar;
+struct _Win32_SupportedOS_WindowsVista_ IUPnPRemoteEndpointInfo;
+struct _Win32_SupportedOS_WindowsXP_ IUPnPReregistrar;
+#endif
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -466,7 +476,7 @@ EXTERN_C const IID IID_IUPnPRegistrar;
             /* [annotation][in] */ 
             _In_  long nLifeTime,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDeviceIdentifier) = 0;
+            _Out_  BSTR *pbstrDeviceIdentifier) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RegisterRunningDevice( 
             /* [annotation][in] */ 
@@ -480,7 +490,7 @@ EXTERN_C const IID IID_IUPnPRegistrar;
             /* [annotation][in] */ 
             _In_  long nLifeTime,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDeviceIdentifier) = 0;
+            _Out_  BSTR *pbstrDeviceIdentifier) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RegisterDeviceProvider( 
             /* [annotation][in] */ 
@@ -498,7 +508,7 @@ EXTERN_C const IID IID_IUPnPRegistrar;
             /* [annotation][in] */ 
             _In_  BSTR bstrTemplateUDN,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUDN) = 0;
+            _Out_  BSTR *pbstrUDN) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE UnregisterDevice( 
             /* [annotation][in] */ 
@@ -551,7 +561,7 @@ EXTERN_C const IID IID_IUPnPRegistrar;
             /* [annotation][in] */ 
             _In_  long nLifeTime,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDeviceIdentifier);
+            _Out_  BSTR *pbstrDeviceIdentifier);
         
         DECLSPEC_XFGVIRT(IUPnPRegistrar, RegisterRunningDevice)
         HRESULT ( STDMETHODCALLTYPE *RegisterRunningDevice )( 
@@ -567,7 +577,7 @@ EXTERN_C const IID IID_IUPnPRegistrar;
             /* [annotation][in] */ 
             _In_  long nLifeTime,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrDeviceIdentifier);
+            _Out_  BSTR *pbstrDeviceIdentifier);
         
         DECLSPEC_XFGVIRT(IUPnPRegistrar, RegisterDeviceProvider)
         HRESULT ( STDMETHODCALLTYPE *RegisterDeviceProvider )( 
@@ -589,7 +599,7 @@ EXTERN_C const IID IID_IUPnPRegistrar;
             /* [annotation][in] */ 
             _In_  BSTR bstrTemplateUDN,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUDN);
+            _Out_  BSTR *pbstrUDN);
         
         DECLSPEC_XFGVIRT(IUPnPRegistrar, UnregisterDevice)
         HRESULT ( STDMETHODCALLTYPE *UnregisterDevice )( 
@@ -830,7 +840,7 @@ EXTERN_C const IID IID_IUPnPDeviceControl;
             /* [annotation][in] */ 
             _In_  BSTR bstrServiceId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppdispService) = 0;
+            _Out_  IDispatch **ppdispService) = 0;
         
     };
     
@@ -875,7 +885,7 @@ EXTERN_C const IID IID_IUPnPDeviceControl;
             /* [annotation][in] */ 
             _In_  BSTR bstrServiceId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppdispService);
+            _Out_  IDispatch **ppdispService);
         
         END_INTERFACE
     } IUPnPDeviceControlVtbl;
@@ -934,7 +944,7 @@ EXTERN_C const IID IID_IUPnPDeviceControlHttpHeaders;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetAdditionalResponseHeaders( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrHttpResponseHeaders) = 0;
+            _Out_  BSTR *bstrHttpResponseHeaders) = 0;
         
     };
     
@@ -965,7 +975,7 @@ EXTERN_C const IID IID_IUPnPDeviceControlHttpHeaders;
         HRESULT ( STDMETHODCALLTYPE *GetAdditionalResponseHeaders )( 
             __RPC__in IUPnPDeviceControlHttpHeaders * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrHttpResponseHeaders);
+            _Out_  BSTR *bstrHttpResponseHeaders);
         
         END_INTERFACE
     } IUPnPDeviceControlHttpHeadersVtbl;

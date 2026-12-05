@@ -1,0 +1,16 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/winrt/WeakReference.h b/generation/WinSDK/RecompiledIdlHeaders/winrt/WeakReference.h
+index 71c46115..4da73850 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/winrt/WeakReference.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/winrt/WeakReference.h
+@@ -1,3 +1,10 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows8_ IWeakReference;
++struct _Win32_SupportedOS_Windows8_ IWeakReference;
++struct _Win32_SupportedOS_Windows8_ IWeakReferenceSource;
++#endif
++
+ 
+ 
+ /* this ALWAYS GENERATED file contains the definitions for the interfaces */

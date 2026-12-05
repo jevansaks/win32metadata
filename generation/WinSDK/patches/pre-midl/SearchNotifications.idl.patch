@@ -1,0 +1,16 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/SearchNotifications.idl b/generation/WinSDK/RecompiledIdlHeaders/um/SearchNotifications.idl
+index 3d6ba03f..f47e7d22 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/SearchNotifications.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/SearchNotifications.idl
+@@ -1,3 +1,10 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ISearchItemsChangedSink;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ISearchPersistentItemsChangedSink;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ISearchViewChangedSink;")
++cpp_quote("#endif")
++
+ //+----------------------------------------------------------------------------
+ //
+ //    Copyright (c) 2005 Microsoft Corporation.

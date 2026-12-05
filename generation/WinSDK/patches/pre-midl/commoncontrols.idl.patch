@@ -1,9 +1,19 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/commoncontrols.idl b/generation/WinSDK/RecompiledIdlHeaders/um/commoncontrols.idl
-index a80d15b4..4dcfa680 100644
+index a80d15b4..801a1351 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/commoncontrols.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/commoncontrols.idl
-@@ -62,7 +62,7 @@ cpp_quote("WINCOMMCTRLAPI HRESULT WINAPI ImageList_CoCreateInstance(")
+@@ -1,3 +1,9 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IImageList;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IImageList2;")
++cpp_quote("#endif")
++
+ // CommonControls.idl
+ //
+ cpp_quote("#include <winapifamily.h>")
+@@ -62,7 +68,7 @@ cpp_quote("WINCOMMCTRLAPI HRESULT WINAPI ImageList_CoCreateInstance(")
  cpp_quote("         _In_  REFCLSID rclsid,")
  cpp_quote("     _In_opt_  const IUnknown *punkOuter,")
  cpp_quote("         _In_  REFIID riid,")
@@ -12,7 +22,7 @@ index a80d15b4..4dcfa680 100644
  cpp_quote("#endif")
  
  // flags returned by GetItemFlags
-@@ -89,8 +89,8 @@ interface IImageList : IUnknown
+@@ -89,8 +95,8 @@ interface IImageList : IUnknown
      HRESULT GetIcon(int i, UINT flags, [out, annotation("_Out_")] HICON* picon);
      HRESULT GetImageInfo(int i, [out, annotation("_Out_")] IMAGEINFO* pImageInfo);
      HRESULT Copy(int iDst, [in, annotation("_In_")] IUnknown* punkSrc, int iSrc, UINT uFlags);
@@ -23,7 +33,7 @@ index a80d15b4..4dcfa680 100644
      HRESULT GetImageRect(int i, [out, annotation("_Out_")] RECT* prc);
      HRESULT GetIconSize([out, annotation("_Out_")] int* cx, [out, annotation("_Out_")] int* cy);
      HRESULT SetIconSize(int cx, int cy);
-@@ -105,7 +105,7 @@ interface IImageList : IUnknown
+@@ -105,7 +111,7 @@ interface IImageList : IUnknown
      HRESULT DragMove(int x, int y);
      HRESULT SetDragCursorImage([in, annotation("_In_")] IUnknown* punk, int iDrag, int dxHotspot, int dyHotspot);
      HRESULT DragShowNolock(BOOL fShow);
@@ -32,7 +42,7 @@ index a80d15b4..4dcfa680 100644
      HRESULT GetItemFlags(int i, [out, annotation("_Out_")] DWORD *dwFlags);
      HRESULT GetOverlayImage(int iOverlay, [out, annotation("_Out_")] int* piIndex);
  };
-@@ -164,7 +164,7 @@ cpp_quote("#define ILDI_QUERYACCESS 0x00000008") // ask whether access flag is s
+@@ -164,7 +170,7 @@ cpp_quote("#define ILDI_QUERYACCESS 0x00000008") // ask whether access flag is s
      HRESULT GetOriginalSize([in] int iImage, [in] DWORD dwFlags, [out, annotation("_Out_")] int *pcx, [out, annotation("_Out_")] int *pcy);
      HRESULT SetOriginalSize([in] int iImage, [in] int cx, [in] int cy);
      HRESULT SetCallback([in, unique, annotation("_In_opt_")] IUnknown *punk);

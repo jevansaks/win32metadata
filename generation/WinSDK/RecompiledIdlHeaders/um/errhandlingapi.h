@@ -93,6 +93,7 @@ GetLastError(
 
 #endif
 
+_Win32_SetLastError_
 _Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 VOID
@@ -253,6 +254,7 @@ GetThreadErrorMode(
     VOID
     );
 
+_Win32_SetLastError_
 _Win32_SupportedOS_Windows7_
 WINBASEAPI
 BOOL

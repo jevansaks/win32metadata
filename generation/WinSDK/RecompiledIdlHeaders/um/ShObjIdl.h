@@ -768,6 +768,60 @@ extern "C"{
 /* interface __MIDL_itf_shobjidl_0000_0000 */
 /* [local] */ 
 
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] SYNC_ENGINE_STATE_FLAGS;
+#endif
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IAccessibleObject;
+struct _Win32_SupportedOS_WindowsVista_ IApplicationAssociationRegistrationUI;
+struct _Win32_SupportedOS_WindowsXP_ IAutoCompleteDropDown;
+struct _Win32_SupportedOS_WindowsVista_ IBandHost;
+struct _Win32_SupportedOS_WindowsXP_ ICDBurn;
+struct _Win32_SupportedOS_WindowsXP_ ICDBurnExt;
+struct _Win32_SupportedOS_WindowsVista_ ICommDlgBrowser3;
+struct _Win32_SupportedOS_WindowsVista_ IComputerInfoChangeNotify;
+struct _Win32_SupportedOS_WindowsVista_ IDeskBand2;
+struct _Win32_SupportedOS_Windows7_ IDesktopGadget;
+struct _Win32_SupportedOS_WindowsVista_ IDragSourceHelper2;
+struct _Win32_SupportedOS_WindowsVista_ IDynamicHWHandler;
+struct _Win32_SupportedOS_WindowsVista_ IEnumerableView;
+struct _Win32_SupportedOS_WindowsVista_ IEnumReadyCallback;
+struct _Win32_SupportedOS_Windows7_ IFileDialog2;
+struct _Win32_SupportedOS_WindowsVista_ IFileDialogControlEvents;
+struct _Win32_SupportedOS_WindowsXP_ IFolderBandPriv;
+struct _Win32_SupportedOS_WindowsXP_ IFolderViewHost;
+struct _Win32_SupportedOS_Windows7_ IFolderViewOptions;
+struct _Win32_SupportedOS_WindowsXP_ IHWEventHandler;
+struct _Win32_SupportedOS_WindowsVista_ IHWEventHandler2;
+struct _Win32_SupportedOS_Windows2000_ IImageRecompress;
+struct _Win32_SupportedOS_WindowsXP_ IInsertItem;
+struct _Win32_SupportedOS_WindowsVista_ INameSpaceTreeAccessible;
+struct _Win32_SupportedOS_Windows7_ INameSpaceTreeControl2;
+struct _Win32_SupportedOS_WindowsVista_ INameSpaceTreeControlCustomDraw;
+struct _Win32_SupportedOS_WindowsVista_ INameSpaceTreeControlDropHandler;
+struct _Win32_SupportedOS_WindowsVista_ INameSpaceTreeControlEvents;
+struct _Win32_SupportedOS_WindowsXP_ IPreviousVersionsInfo;
+struct _Win32_SupportedOS_WindowsXP_ IPublishingWizard;
+struct _Win32_SupportedOS_WindowsXP_ IQueryCancelAutoPlay;
+struct _Win32_SupportedOS_Windows7_ IQueryCodePage;
+struct _Win32_SupportedOS_WindowsVista_ IResultsFolder;
+struct _Win32_SupportedOS_Windows7_ ISearchBoxInfo;
+struct _Win32_SupportedOS_WindowsVista_ IShellRunDll;
+struct _Win32_SupportedOS_WindowsVista_ IShellView3;
+struct _Win32_SupportedOS_WindowsVista_ IStartMenuPinnedList;
+struct _Win32_SupportedOS_WindowsVista_ IStreamAsync;
+struct _Win32_SupportedOS_WindowsVista_ IStreamUnbufferedInfo;
+struct _Win32_SupportedOS_WindowsVista_ ITrayDeskBand;
+struct _Win32_SupportedOS_Windows7_ IUserAccountChangeCallback;
+struct _Win32_SupportedOS_WindowsVista_ IUserNotification2;
+struct _Win32_SupportedOS_WindowsVista_ IUserNotificationCallback;
+struct _Win32_SupportedOS_WindowsVista_ IUseToBrowseItem;
+struct _Win32_SupportedOS_WindowsVista_ IVisualProperties;
+struct _Win32_SupportedOS_WindowsXP_ IWebWizardExtension;
+struct _Win32_SupportedOS_WindowsXP_ IWizardExtension;
+struct _Win32_SupportedOS_WindowsXP_ IWizardSite;
+#endif
 #include <winapifamily.h>
 #if _MSC_VER >= 1200
 #pragma warning(push)
@@ -2123,7 +2177,7 @@ EXTERN_C const IID IID_IStreamAsync;
         HRESULT ( STDMETHODCALLTYPE *Commit )( 
             __RPC__in IStreamAsync * This,
             /* [annotation][in] */ 
-            _In_  DWORD grfCommitFlags);
+            _In_ _Win32_AssociatedEnum_(STGC)  DWORD grfCommitFlags);
         
         DECLSPEC_XFGVIRT(IStream, Revert)
         HRESULT ( STDMETHODCALLTYPE *Revert )( 
@@ -2137,7 +2191,7 @@ EXTERN_C const IID IID_IStreamAsync;
             /* [annotation][in] */ 
             _In_  ULARGE_INTEGER cb,
             /* [annotation][in] */ 
-            _In_  DWORD dwLockType);
+            _In_ _Win32_AssociatedEnum_(LOCKTYPE)  DWORD dwLockType);
         
         DECLSPEC_XFGVIRT(IStream, UnlockRegion)
         HRESULT ( STDMETHODCALLTYPE *UnlockRegion )( 
@@ -2155,7 +2209,7 @@ EXTERN_C const IID IID_IStreamAsync;
             /* [annotation][out] */ 
             _Out_  STATSTG *pstatstg,
             /* [annotation][in] */ 
-            _In_  DWORD grfStatFlag);
+            _In_ _Win32_AssociatedEnum_(STATFLAG)  DWORD grfStatFlag);
         
         DECLSPEC_XFGVIRT(IStream, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
@@ -2374,8 +2428,11 @@ EXTERN_C const IID IID_IStreamUnbufferedInfo;
 
 #if (_WIN32_IE >= _WIN32_IE_IE70)
 SHSTDAPI SHRemovePersonalPropertyValues(_In_ IShellItemArray *psia);
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHAddDefaultPropertiesByExt(_In_ PCWSTR pszExt, _In_ IPropertyStore *pPropStore);
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHCreateDefaultPropertiesOp(_In_ IShellItem *psi, _Outptr_ IFileOperation **ppFileOp);
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHSetDefaultProperties(_In_opt_ HWND hwnd, _In_ IShellItem *psi, DWORD dwFileOpFlags, _In_opt_ IFileOperationProgressSink *pfops);
 #endif  // (_WIN32_IE >= _WIN32_IE_IE70)
 #if (NTDDI_VERSION >= NTDDI_WIN2K)

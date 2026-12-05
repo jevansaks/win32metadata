@@ -72,6 +72,11 @@ extern "C"{
 /* interface __MIDL_itf_dxvahd_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IDXVAHD_Device;
+struct _Win32_SupportedOS_Windows7_ IDXVAHD_VideoProcessor;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -587,7 +592,7 @@ EXTERN_C const IID IID_IDXVAHD_Device;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDXVAHD_Device * This,
+            __RPC__in IDXVAHD_Device * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -595,15 +600,15 @@ EXTERN_C const IID IID_IDXVAHD_Device;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDXVAHD_Device * This);
+            __RPC__in IDXVAHD_Device * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDXVAHD_Device * This);
+            __RPC__in IDXVAHD_Device * This);
         
         DECLSPEC_XFGVIRT(IDXVAHD_Device, CreateVideoSurface)
         HRESULT ( STDMETHODCALLTYPE *CreateVideoSurface )( 
-            IDXVAHD_Device * This,
+            __RPC__in IDXVAHD_Device * This,
             /* [annotation][in] */ 
             _In_  UINT Width,
             /* [annotation][in] */ 
@@ -625,13 +630,13 @@ EXTERN_C const IID IID_IDXVAHD_Device;
         
         DECLSPEC_XFGVIRT(IDXVAHD_Device, GetVideoProcessorDeviceCaps)
         HRESULT ( STDMETHODCALLTYPE *GetVideoProcessorDeviceCaps )( 
-            IDXVAHD_Device * This,
+            __RPC__in IDXVAHD_Device * This,
             /* [annotation][out] */ 
             _Out_  DXVAHD_VPDEVCAPS *pCaps);
         
         DECLSPEC_XFGVIRT(IDXVAHD_Device, GetVideoProcessorOutputFormats)
         HRESULT ( STDMETHODCALLTYPE *GetVideoProcessorOutputFormats )( 
-            IDXVAHD_Device * This,
+            __RPC__in IDXVAHD_Device * This,
             /* [annotation][in] */ 
             _In_  UINT Count,
             /* [annotation][size_is][out] */ 
@@ -639,7 +644,7 @@ EXTERN_C const IID IID_IDXVAHD_Device;
         
         DECLSPEC_XFGVIRT(IDXVAHD_Device, GetVideoProcessorInputFormats)
         HRESULT ( STDMETHODCALLTYPE *GetVideoProcessorInputFormats )( 
-            IDXVAHD_Device * This,
+            __RPC__in IDXVAHD_Device * This,
             /* [annotation][in] */ 
             _In_  UINT Count,
             /* [annotation][size_is][out] */ 
@@ -647,7 +652,7 @@ EXTERN_C const IID IID_IDXVAHD_Device;
         
         DECLSPEC_XFGVIRT(IDXVAHD_Device, GetVideoProcessorCaps)
         HRESULT ( STDMETHODCALLTYPE *GetVideoProcessorCaps )( 
-            IDXVAHD_Device * This,
+            __RPC__in IDXVAHD_Device * This,
             /* [annotation][in] */ 
             _In_  UINT Count,
             /* [annotation][size_is][out] */ 
@@ -655,7 +660,7 @@ EXTERN_C const IID IID_IDXVAHD_Device;
         
         DECLSPEC_XFGVIRT(IDXVAHD_Device, GetVideoProcessorCustomRates)
         HRESULT ( STDMETHODCALLTYPE *GetVideoProcessorCustomRates )( 
-            IDXVAHD_Device * This,
+            __RPC__in IDXVAHD_Device * This,
             /* [annotation][in] */ 
             _In_  const GUID *pVPGuid,
             /* [annotation][in] */ 
@@ -665,7 +670,7 @@ EXTERN_C const IID IID_IDXVAHD_Device;
         
         DECLSPEC_XFGVIRT(IDXVAHD_Device, GetVideoProcessorFilterRange)
         HRESULT ( STDMETHODCALLTYPE *GetVideoProcessorFilterRange )( 
-            IDXVAHD_Device * This,
+            __RPC__in IDXVAHD_Device * This,
             /* [annotation][in] */ 
             _In_  DXVAHD_FILTER Filter,
             /* [annotation][out] */ 
@@ -673,7 +678,7 @@ EXTERN_C const IID IID_IDXVAHD_Device;
         
         DECLSPEC_XFGVIRT(IDXVAHD_Device, CreateVideoProcessor)
         HRESULT ( STDMETHODCALLTYPE *CreateVideoProcessor )( 
-            IDXVAHD_Device * This,
+            __RPC__in IDXVAHD_Device * This,
             /* [annotation][in] */ 
             _In_  const GUID *pVPGuid,
             /* [annotation][out] */ 
@@ -809,7 +814,7 @@ EXTERN_C const IID IID_IDXVAHD_VideoProcessor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDXVAHD_VideoProcessor * This,
+            __RPC__in IDXVAHD_VideoProcessor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -817,15 +822,15 @@ EXTERN_C const IID IID_IDXVAHD_VideoProcessor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDXVAHD_VideoProcessor * This);
+            __RPC__in IDXVAHD_VideoProcessor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDXVAHD_VideoProcessor * This);
+            __RPC__in IDXVAHD_VideoProcessor * This);
         
         DECLSPEC_XFGVIRT(IDXVAHD_VideoProcessor, SetVideoProcessBltState)
         HRESULT ( STDMETHODCALLTYPE *SetVideoProcessBltState )( 
-            IDXVAHD_VideoProcessor * This,
+            __RPC__in IDXVAHD_VideoProcessor * This,
             /* [annotation][in] */ 
             _In_  DXVAHD_BLT_STATE State,
             /* [annotation][in] */ 
@@ -835,7 +840,7 @@ EXTERN_C const IID IID_IDXVAHD_VideoProcessor;
         
         DECLSPEC_XFGVIRT(IDXVAHD_VideoProcessor, GetVideoProcessBltState)
         HRESULT ( STDMETHODCALLTYPE *GetVideoProcessBltState )( 
-            IDXVAHD_VideoProcessor * This,
+            __RPC__in IDXVAHD_VideoProcessor * This,
             /* [annotation][in] */ 
             _In_  DXVAHD_BLT_STATE State,
             /* [annotation][in] */ 
@@ -845,7 +850,7 @@ EXTERN_C const IID IID_IDXVAHD_VideoProcessor;
         
         DECLSPEC_XFGVIRT(IDXVAHD_VideoProcessor, SetVideoProcessStreamState)
         HRESULT ( STDMETHODCALLTYPE *SetVideoProcessStreamState )( 
-            IDXVAHD_VideoProcessor * This,
+            __RPC__in IDXVAHD_VideoProcessor * This,
             /* [annotation][in] */ 
             _In_  UINT StreamNumber,
             /* [annotation][in] */ 
@@ -857,7 +862,7 @@ EXTERN_C const IID IID_IDXVAHD_VideoProcessor;
         
         DECLSPEC_XFGVIRT(IDXVAHD_VideoProcessor, GetVideoProcessStreamState)
         HRESULT ( STDMETHODCALLTYPE *GetVideoProcessStreamState )( 
-            IDXVAHD_VideoProcessor * This,
+            __RPC__in IDXVAHD_VideoProcessor * This,
             /* [annotation][in] */ 
             _In_  UINT StreamNumber,
             /* [annotation][in] */ 
@@ -869,7 +874,7 @@ EXTERN_C const IID IID_IDXVAHD_VideoProcessor;
         
         DECLSPEC_XFGVIRT(IDXVAHD_VideoProcessor, VideoProcessBltHD)
         HRESULT ( STDMETHODCALLTYPE *VideoProcessBltHD )( 
-            IDXVAHD_VideoProcessor * This,
+            __RPC__in IDXVAHD_VideoProcessor * This,
             /* [annotation][in] */ 
             _In_  IDirect3DSurface9 *pOutputSurface,
             /* [annotation][in] */ 

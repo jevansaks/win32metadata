@@ -1,3 +1,28 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcCertificateEnumerator;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcCertificateSet;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcDigitalSignature;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcDigitalSignatureEnumerator;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcDigitalSignatureManager;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcRelationshipSelector;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcRelationshipSelectorEnumerator;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcRelationshipSelectorSet;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcSignatureCustomObject;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcSignatureCustomObjectEnumerator;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcSignatureCustomObjectSet;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcSignaturePartReference;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcSignaturePartReferenceEnumerator;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcSignaturePartReferenceSet;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcSignatureReference;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcSignatureReferenceEnumerator;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcSignatureReferenceSet;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcSignatureRelationshipReference;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcSignatureRelationshipReferenceEnumerator;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcSignatureRelationshipReferenceSet;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpcSigningOptions;")
+cpp_quote("#endif")
+
 //+--------------------------------------------------------------------------
 //
 //  Copyright (c) Microsoft Corporation.  All rights reserved.

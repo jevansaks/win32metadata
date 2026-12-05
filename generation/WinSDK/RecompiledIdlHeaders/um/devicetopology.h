@@ -359,6 +359,33 @@ extern "C"{
 /* interface __MIDL_itf_devicetopology_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IAudioAutoGainControl;
+struct _Win32_SupportedOS_WindowsVista_ IAudioBass;
+struct _Win32_SupportedOS_WindowsVista_ IAudioChannelConfig;
+struct _Win32_SupportedOS_WindowsVista_ IAudioInputSelector;
+struct _Win32_SupportedOS_WindowsVista_ IAudioLoudness;
+struct _Win32_SupportedOS_WindowsVista_ IAudioMidrange;
+struct _Win32_SupportedOS_WindowsVista_ IAudioMute;
+struct _Win32_SupportedOS_WindowsVista_ IAudioOutputSelector;
+struct _Win32_SupportedOS_WindowsVista_ IAudioPeakMeter;
+struct _Win32_SupportedOS_WindowsVista_ IAudioTreble;
+struct _Win32_SupportedOS_WindowsVista_ IAudioVolumeLevel;
+struct _Win32_SupportedOS_WindowsVista_ IConnector;
+struct _Win32_SupportedOS_WindowsVista_ IControlChangeNotify;
+struct _Win32_SupportedOS_WindowsVista_ IControlInterface;
+struct _Win32_SupportedOS_WindowsVista_ IDeviceSpecificProperty;
+struct _Win32_SupportedOS_WindowsVista_ IDeviceTopology;
+struct _Win32_SupportedOS_WindowsVista_ IKsFormatSupport;
+struct _Win32_SupportedOS_WindowsVista_ IKsJackDescription;
+struct _Win32_SupportedOS_Windows7_ IKsJackDescription2;
+struct _Win32_SupportedOS_Windows7_ IKsJackSinkInformation;
+struct _Win32_SupportedOS_WindowsVista_ IPart;
+struct _Win32_SupportedOS_WindowsVista_ IPartsList;
+struct _Win32_SupportedOS_WindowsVista_ IPerChannelDbLevel;
+struct _Win32_SupportedOS_WindowsVista_ ISubunit;
+#endif
 #include <winapifamily.h>
 #pragma region Application Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP)

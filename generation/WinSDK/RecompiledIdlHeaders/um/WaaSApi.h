@@ -77,6 +77,10 @@ extern "C"{
 /* interface __MIDL_itf_waasapi_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_15063_ IWaaSAssessor;
+#endif
 //+-------------------------------------------------------------------------
 //
 //  Copyright (c) Microsoft Corporation. All rights reserved.
@@ -111,7 +115,7 @@ EXTERN_C const IID IID_IWaaSAssessor;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetOSUpdateAssessment( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OSUpdateAssessment *result) = 0;
+            _Out_  OSUpdateAssessment *result) = 0;
         
     };
     
@@ -142,7 +146,7 @@ EXTERN_C const IID IID_IWaaSAssessor;
         HRESULT ( STDMETHODCALLTYPE *GetOSUpdateAssessment )( 
             __RPC__in IWaaSAssessor * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OSUpdateAssessment *result);
+            _Out_  OSUpdateAssessment *result);
         
         END_INTERFACE
     } IWaaSAssessorVtbl;

@@ -178,6 +178,26 @@ extern "C"{
 /* interface __MIDL_itf_cluadmex_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Server2003_ IGetClusterDataInfo;
+struct _Win32_SupportedOS_Server2003_ IGetClusterGroupInfo;
+struct _Win32_SupportedOS_Server2003_ IGetClusterNetInterfaceInfo;
+struct _Win32_SupportedOS_Server2003_ IGetClusterNetworkInfo;
+struct _Win32_SupportedOS_Server2003_ IGetClusterNodeInfo;
+struct _Win32_SupportedOS_Server2003_ IGetClusterObjectInfo;
+struct _Win32_SupportedOS_Server2003_ IGetClusterResourceInfo;
+struct _Win32_SupportedOS_Server2003_ IGetClusterUIInfo;
+struct _Win32_SupportedOS_Server2003_ IWCContextMenuCallback;
+struct _Win32_SupportedOS_Server2008_ IWCPropertySheetCallback;
+struct _Win32_SupportedOS_Server2003_ IWCWizard97Callback;
+struct _Win32_SupportedOS_Server2003_ IWCWizardCallback;
+struct _Win32_SupportedOS_Server2003_ IWEExtendContextMenu;
+struct _Win32_SupportedOS_Server2008_ IWEExtendPropertySheet;
+struct _Win32_SupportedOS_Server2003_ IWEExtendWizard;
+struct _Win32_SupportedOS_Server2003_ IWEExtendWizard97;
+struct _Win32_SupportedOS_Server2003_ IWEInvokeCommand;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -253,7 +273,7 @@ EXTERN_C const IID IID_IGetClusterUIInfo;
         
         DECLSPEC_XFGVIRT(IGetClusterUIInfo, GetClusterName)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetClusterName )( 
-            IGetClusterUIInfo * This,
+            __RPC__in IGetClusterUIInfo * This,
             /* [annotation][out] */ 
             _Out_  BSTR lpszName,
             /* [annotation][out][in] */ 
@@ -261,15 +281,15 @@ EXTERN_C const IID IID_IGetClusterUIInfo;
         
         DECLSPEC_XFGVIRT(IGetClusterUIInfo, GetLocale)
         /* [local] */ LCID ( STDMETHODCALLTYPE *GetLocale )( 
-            IGetClusterUIInfo * This);
+            __RPC__in IGetClusterUIInfo * This);
         
         DECLSPEC_XFGVIRT(IGetClusterUIInfo, GetFont)
         /* [local] */ HFONT ( STDMETHODCALLTYPE *GetFont )( 
-            IGetClusterUIInfo * This);
+            __RPC__in IGetClusterUIInfo * This);
         
         DECLSPEC_XFGVIRT(IGetClusterUIInfo, GetIcon)
         /* [local] */ HICON ( STDMETHODCALLTYPE *GetIcon )( 
-            IGetClusterUIInfo * This);
+            __RPC__in IGetClusterUIInfo * This);
         
         END_INTERFACE
     } IGetClusterUIInfoVtbl;
@@ -369,7 +389,7 @@ EXTERN_C const IID IID_IGetClusterDataInfo;
         
         DECLSPEC_XFGVIRT(IGetClusterDataInfo, GetClusterName)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetClusterName )( 
-            IGetClusterDataInfo * This,
+            __RPC__in IGetClusterDataInfo * This,
             /* [annotation][out] */ 
             _Out_  BSTR lpszName,
             /* [annotation][out][in] */ 
@@ -377,11 +397,11 @@ EXTERN_C const IID IID_IGetClusterDataInfo;
         
         DECLSPEC_XFGVIRT(IGetClusterDataInfo, GetClusterHandle)
         /* [local] */ HCLUSTER ( STDMETHODCALLTYPE *GetClusterHandle )( 
-            IGetClusterDataInfo * This);
+            __RPC__in IGetClusterDataInfo * This);
         
         DECLSPEC_XFGVIRT(IGetClusterDataInfo, GetObjectCount)
         /* [local] */ LONG ( STDMETHODCALLTYPE *GetObjectCount )( 
-            IGetClusterDataInfo * This);
+            __RPC__in IGetClusterDataInfo * This);
         
         END_INTERFACE
     } IGetClusterDataInfoVtbl;
@@ -480,7 +500,7 @@ EXTERN_C const IID IID_IGetClusterObjectInfo;
         
         DECLSPEC_XFGVIRT(IGetClusterObjectInfo, GetObjectName)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetObjectName )( 
-            IGetClusterObjectInfo * This,
+            __RPC__in IGetClusterObjectInfo * This,
             /* [annotation][in] */ 
             _In_  LONG lObjIndex,
             /* [annotation][out] */ 
@@ -490,7 +510,7 @@ EXTERN_C const IID IID_IGetClusterObjectInfo;
         
         DECLSPEC_XFGVIRT(IGetClusterObjectInfo, GetObjectType)
         /* [local] */ CLUADMEX_OBJECT_TYPE ( STDMETHODCALLTYPE *GetObjectType )( 
-            IGetClusterObjectInfo * This,
+            __RPC__in IGetClusterObjectInfo * This,
             /* [annotation][in] */ 
             _In_  LONG lObjIndex);
         
@@ -580,7 +600,7 @@ EXTERN_C const IID IID_IGetClusterNodeInfo;
         
         DECLSPEC_XFGVIRT(IGetClusterNodeInfo, GetNodeHandle)
         /* [local] */ HNODE ( STDMETHODCALLTYPE *GetNodeHandle )( 
-            IGetClusterNodeInfo * This,
+            __RPC__in IGetClusterNodeInfo * This,
             /* [annotation][in] */ 
             _In_  LONG lObjIndex);
         
@@ -667,7 +687,7 @@ EXTERN_C const IID IID_IGetClusterGroupInfo;
         
         DECLSPEC_XFGVIRT(IGetClusterGroupInfo, GetGroupHandle)
         /* [local] */ HGROUP ( STDMETHODCALLTYPE *GetGroupHandle )( 
-            IGetClusterGroupInfo * This,
+            __RPC__in IGetClusterGroupInfo * This,
             /* [annotation][in] */ 
             _In_  LONG lObjIndex);
         
@@ -770,13 +790,13 @@ EXTERN_C const IID IID_IGetClusterResourceInfo;
         
         DECLSPEC_XFGVIRT(IGetClusterResourceInfo, GetResourceHandle)
         /* [local] */ HRESOURCE ( STDMETHODCALLTYPE *GetResourceHandle )( 
-            IGetClusterResourceInfo * This,
+            __RPC__in IGetClusterResourceInfo * This,
             /* [annotation][in] */ 
             _In_  LONG lObjIndex);
         
         DECLSPEC_XFGVIRT(IGetClusterResourceInfo, GetResourceTypeName)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetResourceTypeName )( 
-            IGetClusterResourceInfo * This,
+            __RPC__in IGetClusterResourceInfo * This,
             /* [annotation][in] */ 
             _In_  LONG lObjIndex,
             /* [annotation][out] */ 
@@ -786,7 +806,7 @@ EXTERN_C const IID IID_IGetClusterResourceInfo;
         
         DECLSPEC_XFGVIRT(IGetClusterResourceInfo, GetResourceNetworkName)
         /* [local] */ BOOL ( STDMETHODCALLTYPE *GetResourceNetworkName )( 
-            IGetClusterResourceInfo * This,
+            __RPC__in IGetClusterResourceInfo * This,
             /* [annotation][in] */ 
             _In_  LONG lObjIndex,
             /* [annotation][out] */ 
@@ -883,7 +903,7 @@ EXTERN_C const IID IID_IGetClusterNetworkInfo;
         
         DECLSPEC_XFGVIRT(IGetClusterNetworkInfo, GetNetworkHandle)
         /* [local] */ HNETWORK ( STDMETHODCALLTYPE *GetNetworkHandle )( 
-            IGetClusterNetworkInfo * This,
+            __RPC__in IGetClusterNetworkInfo * This,
             /* [annotation][in] */ 
             _In_  LONG lObjIndex);
         
@@ -970,7 +990,7 @@ EXTERN_C const IID IID_IGetClusterNetInterfaceInfo;
         
         DECLSPEC_XFGVIRT(IGetClusterNetInterfaceInfo, GetNetInterfaceHandle)
         /* [local] */ HNETINTERFACE ( STDMETHODCALLTYPE *GetNetInterfaceHandle )( 
-            IGetClusterNetInterfaceInfo * This,
+            __RPC__in IGetClusterNetInterfaceInfo * This,
             /* [annotation][in] */ 
             _In_  LONG lObjIndex);
         

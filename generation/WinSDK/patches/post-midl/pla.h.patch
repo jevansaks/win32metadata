@@ -1,0 +1,31 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/pla.h b/generation/WinSDK/RecompiledIdlHeaders/um/pla.h
+index d39d9d14..a749221f 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/pla.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/pla.h
+@@ -1,3 +1,25 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_WindowsVista_ IAlertDataCollector;
++struct _Win32_SupportedOS_WindowsVista_ IApiTracingDataCollector;
++struct _Win32_SupportedOS_WindowsVista_ IConfigurationDataCollector;
++struct _Win32_SupportedOS_WindowsVista_ IDataCollector;
++struct _Win32_SupportedOS_WindowsVista_ IDataCollectorCollection;
++struct _Win32_SupportedOS_WindowsVista_ IDataCollectorSet;
++struct _Win32_SupportedOS_WindowsVista_ IDataCollectorSetCollection;
++struct _Win32_SupportedOS_WindowsVista_ IDataManager;
++struct _Win32_SupportedOS_WindowsVista_ IFolderAction;
++struct _Win32_SupportedOS_WindowsVista_ IFolderActionCollection;
++struct _Win32_SupportedOS_WindowsVista_ IPerformanceCounterDataCollector;
++struct _Win32_SupportedOS_WindowsVista_ ISchedule;
++struct _Win32_SupportedOS_WindowsVista_ IScheduleCollection;
++struct _Win32_SupportedOS_WindowsVista_ ITraceDataCollector;
++struct _Win32_SupportedOS_WindowsVista_ ITraceDataProvider;
++struct _Win32_SupportedOS_WindowsVista_ ITraceDataProviderCollection;
++struct _Win32_SupportedOS_WindowsVista_ IValueMap;
++struct _Win32_SupportedOS_WindowsVista_ IValueMapItem;
++#endif
++
+ 
+ 
+ /* this ALWAYS GENERATED file contains the definitions for the interfaces */

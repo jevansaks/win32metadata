@@ -7,6 +7,9 @@ using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Text;
 using System.Text.RegularExpressions;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace ClangSharpSourceToWinmdTests
@@ -82,6 +85,37 @@ namespace ClangSharpSourceToWinmdTests
             Assert.AreNotEqual(0, result.ExitCode, result.Output);
             StringAssert.Contains(result.Output, "Legacy SupportedOSPlatform conflicts");
             StringAssert.Contains(result.Output, "input.h:");
+            Assert.IsFalse(File.Exists(fixture.GeneratedSource));
+        }
+
+        [TestMethod]
+        public void NativeInlineConstCallbackOverload_RetainsExactLegacyAvailabilityFallback()
+        {
+            string path = Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK",
+                "RecompiledIdlHeaders", "um", "dpa_dsa.h");
+            string owner = File.ReadAllText(path);
+            string callbacks = Regex.Match(owner,
+                @"typedef int \(CALLBACK \*PFNDAENUMCALLBACK\).*?;\s*" +
+                @"typedef int \(CALLBACK \*PFNDAENUMCALLBACKCONST\).*?;").Value;
+            string handle = Regex.Match(owner, @"struct _DSA;\s*typedef struct _DSA \*HDSA;").Value;
+            string declaration = Regex.Match(owner,
+                @"WINCOMMCTRLAPI void\s+WINAPI DSA_DestroyCallback\([^;]+;").Value;
+            string overload = Regex.Match(owner,
+                @"extern ""C\+\+"" __inline void DSA_DestroyCallback\([^{]+\{[^}]+\}").Value;
+            foreach (string part in new[] { callbacks, handle, declaration, overload })
+                Assert.IsFalse(string.IsNullOrEmpty(part), "Missing complete native DSA owner.");
+            string prefix = "#define CALLBACK __stdcall\n#define WINAPI __stdcall\n" +
+                "#define WINCOMMCTRLAPI\n" + callbacks + "\n" + handle + "\n";
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var legacy = fixture.Scrape(prefix + declaration + "\n" + overload, sal: true,
+                extraSettings: "--with-attribute\nDSA_DestroyCallback=SupportedOSPlatform(\"windows6.0.6000\")");
+            Assert.AreEqual(0, legacy.ExitCode, legacy.Output);
+            StringAssert.Contains(File.ReadAllText(fixture.GeneratedSource),
+                "SupportedOSPlatform(\"windows6.0.6000\")");
+            var native = fixture.Scrape(prefix + "_Win32_SupportedOS_WindowsVista_\n" +
+                declaration + "\n" + overload, sal: true);
+            Assert.AreNotEqual(0, native.ExitCode, native.Output);
+            StringAssert.Contains(native.Output, "overload");
             Assert.IsFalse(File.Exists(fixture.GeneratedSource));
         }
 
@@ -204,18 +238,23 @@ IUnknown {
             CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
         }
 
-        [TestMethod]
-        public void AnnotatedForwardDeclaration_ReachesFinalInterface()
+        [DataTestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void AnnotatedForwardDeclaration_ReachesFinalInterface(bool repeatInclude)
         {
             using var fixture = new LastErrorHeaderTests.Fixture();
             var result = fixture.Scrape(@"
 struct _Win32_SupportedOS_Windows2000_ IMalloc;
+#ifndef FIXTURE_INTERFACES_DEFINED
+#define FIXTURE_INTERFACES_DEFINED
 struct __declspec(uuid(""00000000-0000-0000-C000-000000000046"")) IUnknown {
     virtual int __stdcall Query(void) = 0;
 };
 struct __declspec(uuid(""00000002-0000-0000-C000-000000000046"")) IMalloc : public IUnknown {
     virtual int __stdcall Method(void) = 0;
-};", sal: true, extraSettings: "--config\ngenerate-native-inheritance-attribute");
+};
+#endif", sal: true, repeatInclude: repeatInclude, extraSettings: "--config\ngenerate-native-inheritance-attribute");
             Assert.AreEqual(0, result.ExitCode, result.Output);
             using var pe = new PEReader(File.OpenRead(fixture.Emit()));
             var reader = pe.GetMetadataReader();
@@ -295,7 +334,8 @@ struct __declspec(uuid(""00000002-0000-0000-C000-000000000046"")) IMalloc : publ
             foreach (string owner in new[] { "winhttp.h", "errhandlingapi.h", "handleapi.h", "combaseapi.h", "objbase.h", "ObjIdlbase.h", "ObjIdl.h" })
             {
                 string path = "generation/WinSDK/RecompiledIdlHeaders/um/" + owner;
-                string current = File.ReadAllText(Path.Combine(root, path.Replace('/', Path.DirectorySeparatorChar))).Replace("\r\n", "\n");
+                string current = FullHeaderMigrationExperimentTests.ReadRecoveryText(
+                    "RecompiledIdlHeaders/um/" + owner).Replace("\r\n", "\n");
                 if (owner is not "ObjIdlbase.h" and not "ObjIdl.h")
                     AssertOnlyAvailabilityEdits(Legacy(path), current);
                 foreach (Match match in Regex.Matches(current,
@@ -322,14 +362,14 @@ struct __declspec(uuid(""00000002-0000-0000-C000-000000000046"")) IMalloc : publ
             Assert.AreEqual(182, declarationCount);
             foreach (string owner in new[] { "ObjIdl", "ObjIdlbase" })
                 Assert.IsFalse(File.Exists(Path.Combine(root, "generation", "WinSDK", "patches", "post-midl", owner + ".h.patch")));
-            string idl = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "ObjIdlbase.Idl"));
+            string idl = FullHeaderMigrationExperimentTests.ReadRecoveryText("RecompiledIdlHeaders/um/ObjIdlbase.Idl");
             foreach (string name in new[] { "IMalloc", "ISequentialStream", "IStream" })
                 StringAssert.Contains(idl, "cpp_quote(\"struct _Win32_SupportedOS_Windows2000_ " + name + ";\")");
             foreach (var fact in retired)
                 StringAssert.Contains(oldSidecar, fact.Key + "=" + fact.Value + "\n");
             string expected = string.Join("\n", oldSidecar.Split('\n').Where(line =>
                 !retired.ContainsKey(line.Split('=')[0])));
-            Assert.AreEqual(expected, File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "supportedOS.rsp")).Replace("\r\n", "\n"));
+            Assert.AreEqual(expected, FullHeaderMigrationExperimentTests.ReadRecoveryText("supportedOS.rsp").Replace("\r\n", "\n"));
         }
 
         [DataTestMethod]
@@ -375,6 +415,127 @@ typedef void VOID;
         [DataRow("i686-pc-windows-msvc")]
         [DataRow("x86_64-pc-windows-msvc")]
         [DataRow("aarch64-pc-windows-msvc")]
+        public void WsdFactories_AllNativeDeclarationsPreserveFinalMetadata(string target)
+        {
+            const string predecessor = "e12b5a4aa7b4136880b00b3cc2cdc853de3463a8";
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string oldSidecar = Encoding.UTF8.GetString(PropertyComOutputHeaderTests.ReadOriginalBytes(
+                "supportedOS.rsp", predecessor));
+            string currentSidecar = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "supportedOS.rsp"));
+            string source = "";
+            var facts = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var owner in new[] { ("Wsdattachment", 1), ("Wsdbase", 4), ("Wsdclient", 3),
+                ("Wsddisco", 4), ("Wsdhost", 3), ("Wsdxml", 2) })
+            {
+                string path = "RecompiledIdlHeaders/um/" + owner.Item1 + ".h";
+                string header = Encoding.Latin1.GetString(File.ReadAllBytes(Path.Combine(root, "generation",
+                    "WinSDK", path.Replace('/', Path.DirectorySeparatorChar))));
+                var declarations = Regex.Matches(header,
+                    @"(?m)^(_Win32_SupportedOS_(WindowsVista|Windows7)_)\r?\n(HRESULT WINAPI\r?\n(WSD\w+)\([^;]+;)")
+                    .Cast<Match>().ToArray();
+                Assert.AreEqual(owner.Item2, declarations.Length, owner.Item1);
+                string restored = header;
+                foreach (var declaration in declarations)
+                {
+                    string name = declaration.Groups[4].Value;
+                    string version = declaration.Groups[2].Value == "Windows7" ? "windows6.1" : "windows6.0.6000";
+                    StringAssert.Contains(oldSidecar, name + "=SupportedOSPlatform(\"" + version + "\")");
+                    Assert.IsFalse(Regex.IsMatch(currentSidecar, @"(?m)^" + name + "="), name);
+                    facts.Add(name, version);
+                    source += declaration.Value + "\n";
+                    restored = restored.Replace(declaration.Value, declaration.Groups[3].Value, StringComparison.Ordinal);
+                }
+                CollectionAssert.AreEqual(PropertyComOutputHeaderTests.ReadOriginalBytes(path, predecessor),
+                    Encoding.Latin1.GetBytes(restored), owner.Item1 + ": conserve every other native byte.");
+            }
+            Assert.AreEqual(17, facts.Count);
+            string include = Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0");
+            var compilerInclude = LastErrorHeaderTests.Run("pwsh", "-NoProfile", "-NonInteractive", "-Command",
+                ". '" + Path.Combine(root, "scripts", "CommonUtils.ps1").Replace("'", "''") +
+                "'; [IO.Path]::GetFullPath((Join-Path (Get-VcDirPath -Arch x64 -HostArch x64) '..\\..\\..\\include'))");
+            Assert.AreEqual(0, compilerInclude.ExitCode, compilerInclude.Output);
+            string settings = "--include-directory\n" + string.Join("\n",
+                new[] { "um", "shared", "ucrt", "winrt" }.Select(folder => Path.Combine(include, folder))) +
+                "\n" + compilerInclude.Output.Trim() +
+                "\n--traverse\n" + string.Join("\n", new[] { "wsdxmldom.h", "wsdtypes.h", "Wsdutil.h",
+                    "Wsdbase.h", "Wsdhost.h", "Wsdclient.h", "Wsddisco.h", "Wsdattachment.h", "Wsdxml.h",
+                    "unknwnbase.h", "objidlbase.h", "winnt.h", "wincrypt.h", "minwinbase.h" }
+                    .Select(header => Path.Combine(include, "um", header))
+                    .Concat(new[] { "wtypesbase.h", "minwindef.h" }
+                        .Select(header => Path.Combine(include, "shared", header)))
+                    .Append(Path.Combine(compilerInclude.Output.Trim(), "excpt.h"))) +
+                "\n--config\nexclude-com-proxies\nexclude-funcs-with-body" +
+                "\n--additional\n-DWINVER=0x0A00\n-D_WIN32_WINNT=0x0A00\n-DNTDDI_VERSION=0x0A00000C";
+            const string prefix = "#include <windows.h>\n#include <wsdapi.h>\n";
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var legacy = fixture.Scrape(prefix + Regex.Replace(source, @"(?m)^_Win32_SupportedOS_\w+_\r?\n", ""),
+                target, sal: true, libraryPath: "wsdapi.dll", extraSettings: settings + "\n--with-attribute\n" +
+                string.Join("\n", facts.Select(fact => fact.Key + "=SupportedOSPlatform(\"" + fact.Value + "\")")));
+            Assert.AreEqual(0, legacy.ExitCode, legacy.Output);
+            RetainFactoryDependencyClosure();
+            byte[] expected = File.ReadAllBytes(fixture.Emit());
+            var native = fixture.Scrape(prefix + source, target, sal: true, libraryPath: "wsdapi.dll", extraSettings: settings);
+            Assert.AreEqual(0, native.ExitCode, native.Output);
+            RetainFactoryDependencyClosure();
+            string output = fixture.Emit();
+            CollectionAssert.AreEqual(expected, File.ReadAllBytes(output));
+            using var pe = new PEReader(File.OpenRead(output));
+            var reader = pe.GetMetadataReader();
+            foreach (var fact in facts)
+            {
+                var method = reader.MethodDefinitions.Select(reader.GetMethodDefinition)
+                    .Single(method => reader.GetString(method.Name) == fact.Key);
+                Assert.AreEqual(fact.Value, Platform(reader, method.GetCustomAttributes().ToArray()), fact.Key);
+                ImportLibraryHeaderTests.AssertImport(output, fact.Key, fact.Key, "wsdapi.dll");
+            }
+
+            void RetainFactoryDependencyClosure()
+            {
+                var unit = CSharpSyntaxTree.ParseText(File.ReadAllText(fixture.GeneratedSource)).GetCompilationUnitRoot();
+                var ns = unit.Members.OfType<NamespaceDeclarationSyntax>().Single();
+                var declarations = ns.Members.Where(member => member is BaseTypeDeclarationSyntax or DelegateDeclarationSyntax)
+                    .ToDictionary(member => member is BaseTypeDeclarationSyntax type ? type.Identifier.ValueText :
+                        ((DelegateDeclarationSyntax)member).Identifier.ValueText, StringComparer.Ordinal);
+                var originalApis = (ClassDeclarationSyntax)declarations["Apis"];
+                var groups = originalApis.Members.OfType<MethodDeclarationSyntax>()
+                    .Where(method => facts.ContainsKey(method.Identifier.ValueText) &&
+                        method.Modifiers.Any(SyntaxKind.ExternKeyword))
+                    .GroupBy(method => method.Identifier.ValueText).ToArray();
+                Assert.AreEqual(facts.Count, groups.Length);
+                foreach (var group in groups)
+                {
+                    Assert.AreEqual(2, group.Count(), group.Key + ": SDK declaration and replayed owner.");
+                    Assert.AreEqual(group.First().ReturnType.ToString(), group.Last().ReturnType.ToString(), group.Key);
+                    Assert.AreEqual(group.First().ParameterList.ToString(), group.Last().ParameterList.ToString(), group.Key);
+                }
+                var methods = groups.Select(group => group.Last()).ToArray();
+                var apis = originalApis.WithMembers(new SyntaxList<MemberDeclarationSyntax>(methods));
+                var retained = new HashSet<string>(StringComparer.Ordinal) { "Apis" };
+                var pending = new Queue<MemberDeclarationSyntax>();
+                pending.Enqueue(apis);
+                while (pending.TryDequeue(out var declaration))
+                {
+                    foreach (var name in declaration.DescendantNodes().OfType<IdentifierNameSyntax>()
+                        .Select(identifier => identifier.Identifier.ValueText))
+                    {
+                        if (declarations.TryGetValue(name, out var dependency) && retained.Add(name))
+                            pending.Enqueue(dependency);
+                    }
+                }
+
+                // Keep complete genuine dependency definitions, not unrelated SDK APIs or fabricated pointer types.
+                var members = ns.Members.Where(member => declarations.Any(entry =>
+                    entry.Value == member && retained.Contains(entry.Key)))
+                    .Select(member => member == originalApis ? apis : member);
+                File.WriteAllText(fixture.GeneratedSource,
+                    unit.ReplaceNode(ns, ns.WithMembers(new SyntaxList<MemberDeclarationSyntax>(members))).ToFullString());
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
         public void NativeUseSites_ReachFinalWinmd(string target)
         {
             using var fixture = new LastErrorHeaderTests.Fixture();
@@ -410,7 +571,45 @@ int __stdcall Unannotated(void);
             Assert.AreEqual("Interface", reader.GetString(reader.GetTypeDefinition(interfaceMethod.GetDeclaringType()).Name));
         }
 
-        private static string? Platform(MetadataReader reader, CustomAttributeHandle[] attributes)
+        [DataTestMethod]
+        [DataRow("DirectML.h", "DML_CREATE_DEVICE_FLAGS", "DMLCreateDevice", "windows10.0.10240")]
+        [DataRow("ShlObj_core.h", "KNOWN_FOLDER_FLAG", "SHGetKnownFolderIDList", "windows6.0.6000")]
+        public void NativeEnumOperatorBoundary_LeavesAvailabilityOnTheFollowingExport(
+            string owner, string flags, string name, string version)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string headers = Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um");
+            string header = File.ReadAllText(Path.Combine(headers, owner));
+            var following = Regex.Match(header, @"DEFINE_ENUM_FLAG_OPERATORS\(" + flags + @"\)([^;]+;)");
+            Assert.IsTrue(following.Success, "Missing complete native export after enum operators.");
+            StringAssert.Contains(following.Groups[1].Value, name + "(");
+            string sdk = Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0");
+            var compilerInclude = LastErrorHeaderTests.Run("pwsh", "-NoProfile", "-NonInteractive", "-Command",
+                ". '" + Path.Combine(root, "scripts", "CommonUtils.ps1").Replace("'", "''") +
+                "'; [IO.Path]::GetFullPath((Join-Path (Get-VcDirPath -Arch x64 -HostArch x64) '..\\..\\..\\include'))");
+            Assert.AreEqual(0, compilerInclude.ExitCode, compilerInclude.Output);
+            string settings = "--include-directory\n" + string.Join("\n",
+                new[] { "um", "shared", "ucrt", "winrt" }.Select(folder => Path.Combine(sdk, folder))) +
+                "\n" + compilerInclude.Output.Trim() +
+                "\n--remap\nHANDLE__=void\n--additional\n-DWINVER=0x0A00\n-D_WIN32_WINNT=0x0A00\n-DNTDDI_VERSION=0x0A00000C";
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape("#include <windows.h>\n#include \"" + owner + "\"\n" +
+                following.Groups[1].Value, sal: true, extraSettings: settings,
+                headers: new Dictionary<string, string>
+                {
+                    [owner] = header,
+                    ["winnt.h"] = File.ReadAllText(Path.Combine(headers, "winnt.h")),
+                });
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            string generated = File.ReadAllText(fixture.GeneratedSource);
+            int declaration = generated.IndexOf(" " + name + "(", StringComparison.Ordinal);
+            Assert.IsTrue(declaration >= 0, "The native exported declaration must be generated.");
+            int start = generated.LastIndexOf("\n\n", declaration, StringComparison.Ordinal);
+            StringAssert.Contains(generated.Substring(start < 0 ? 0 : start,
+                declaration - (start < 0 ? 0 : start)), "SupportedOSPlatform(\"" + version + "\")");
+        }
+
+        internal static string? Platform(MetadataReader reader, CustomAttributeHandle[] attributes)
         {
             var values = attributes.Select(reader.GetCustomAttribute).Where(attribute =>
             {

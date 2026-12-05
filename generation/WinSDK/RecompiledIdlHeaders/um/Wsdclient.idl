@@ -1,3 +1,15 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDAsyncCallback;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDAsyncResult;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDDeviceProxy;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDEndpointProxy;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDEventingStatus;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDMetadataExchange;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDServiceProxy;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IWSDServiceProxyEventing;")
+cpp_quote("#endif")
+
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -37,6 +49,7 @@ interface IWSDAsyncCallback;
 interface IWSDMetadataExchange;
 interface IWSDEventingStatus;
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("HRESULT WINAPI")
 cpp_quote("WSDCreateDeviceProxy(")
 cpp_quote("    _In_ LPCWSTR pszDeviceId,")
@@ -44,6 +57,7 @@ cpp_quote("    _In_ LPCWSTR pszLocalId,")
 cpp_quote("    IWSDXMLContext* pContext,")
 cpp_quote("    _Outptr_ IWSDDeviceProxy** ppDeviceProxy);")
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("HRESULT WINAPI")
 cpp_quote("WSDCreateDeviceProxyAdvanced(")
 cpp_quote("    _In_ LPCWSTR pszDeviceId,")
@@ -53,6 +67,7 @@ cpp_quote("    IWSDXMLContext* pContext,")
 cpp_quote("    _Outptr_ IWSDDeviceProxy** ppDeviceProxy);")
 
 cpp_quote("#if (WINVER >= _WIN32_WINNT_WIN7)")
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote("HRESULT WINAPI")
 cpp_quote("WSDCreateDeviceProxy2(")
 cpp_quote("    _In_ LPCWSTR pszDeviceId,")

@@ -1,0 +1,14 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/il21dec.h b/generation/WinSDK/RecompiledIdlHeaders/um/il21dec.h
+index bf6c443f..9255050d 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/il21dec.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/il21dec.h
+@@ -1,3 +1,8 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows2000_ IAMLine21Decoder;
++#endif
++
+ //------------------------------------------------------------------------------
+ // File: IL21Dec.h
+ //

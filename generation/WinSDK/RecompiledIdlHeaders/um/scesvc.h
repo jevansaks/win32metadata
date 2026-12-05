@@ -1,3 +1,10 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ ISceSvcAttachmentData;
+struct _Win32_SupportedOS_WindowsXP_ ISceSvcAttachmentPersistInfo;
+#endif
+
+#include <win32metadata_annotations.h>
 /*++
 
 Copyright (c) 1996-1999 Microsoft Corporation
@@ -259,6 +266,7 @@ typedef ISceSvcAttachmentPersistInfo __RPC_FAR *LPSCESVCATTACHMENTPERSISTINFO;
             /* [out] */ PVOID *ppvData,
             /* [out] */ PBOOL pbOverwriteAll ) = 0;
 
+        _Win32_PreserveResult_
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE IsDirty(
             /* [in] */  LPTSTR lpTemplateName ) = 0;
 

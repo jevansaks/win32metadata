@@ -1,0 +1,14 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/MSClus.Idl b/generation/WinSDK/RecompiledIdlHeaders/um/MSClus.Idl
+index 5420b708..2aa62b46 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/MSClus.Idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/MSClus.Idl
+@@ -1,3 +1,8 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ ISClusPartitionEx;")
++cpp_quote("#endif")
++
+ /////////////////////////////////////////////////////////////////////////////
+ //
+ //  Copyright (c) 1997 Microsoft Corporation

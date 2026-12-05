@@ -1,0 +1,30 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/msrdc.idl b/generation/WinSDK/RecompiledIdlHeaders/um/msrdc.idl
+index 8fb71473..b2fd01a4 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/msrdc.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/msrdc.idl
+@@ -1,3 +1,24 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFindSimilarResults;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IRdcComparator;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IRdcFileReader;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IRdcFileWriter;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IRdcGenerator;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IRdcGeneratorFilterMaxParameters;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IRdcGeneratorParameters;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IRdcLibrary;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IRdcSignatureReader;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IRdcSimilarityGenerator;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISimilarity;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISimilarityFileIdTable;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISimilarityReportProgress;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISimilarityTableDumpState;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISimilarityTraitsMappedView;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISimilarityTraitsMapping;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISimilarityTraitsTable;")
++cpp_quote("#endif")
++
+ // MSRDC.idl : IDL source for MSRDC
+ // Updated 2/14/2005 10:25am
+ //

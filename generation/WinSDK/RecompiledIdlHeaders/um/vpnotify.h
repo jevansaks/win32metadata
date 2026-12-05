@@ -1,3 +1,10 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IVPNotify;
+struct _Win32_SupportedOS_Windows2000_ IVPNotify2;
+struct _Win32_SupportedOS_Windows2000_ IVPBaseNotify;
+#endif
+
 //------------------------------------------------------------------------------
 // File: VPNotify.h
 //

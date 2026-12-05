@@ -303,6 +303,10 @@ extern "C"{
 /* interface __MIDL_itf_exdisp_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IWebBrowser2;
+#endif
 //=--------------------------------------------------------------------------=
 // exdisp.h
 //=--------------------------------------------------------------------------=
@@ -481,31 +485,31 @@ EXTERN_C const IID IID_IWebBrowser;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Application( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppDisp) = 0;
+            _Out_  IDispatch **ppDisp) = 0;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Parent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppDisp) = 0;
+            _Out_  IDispatch **ppDisp) = 0;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Container( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppDisp) = 0;
+            _Out_  IDispatch **ppDisp) = 0;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Document( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppDisp) = 0;
+            _Out_  IDispatch **ppDisp) = 0;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_TopLevelContainer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool) = 0;
+            _Out_  VARIANT_BOOL *pBool) = 0;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Type) = 0;
+            _Out_  BSTR *Type) = 0;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Left( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pl) = 0;
+            _Out_  long *pl) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Left( 
             /* [annotation][in] */ 
@@ -513,7 +517,7 @@ EXTERN_C const IID IID_IWebBrowser;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Top( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pl) = 0;
+            _Out_  long *pl) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Top( 
             /* [annotation][in] */ 
@@ -521,7 +525,7 @@ EXTERN_C const IID IID_IWebBrowser;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Width( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pl) = 0;
+            _Out_  long *pl) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Width( 
             /* [annotation][in] */ 
@@ -529,7 +533,7 @@ EXTERN_C const IID IID_IWebBrowser;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Height( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pl) = 0;
+            _Out_  long *pl) = 0;
         
         virtual /* [propput][id] */ HRESULT STDMETHODCALLTYPE put_Height( 
             /* [annotation][in] */ 
@@ -537,15 +541,15 @@ EXTERN_C const IID IID_IWebBrowser;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_LocationName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *LocationName) = 0;
+            _Out_  BSTR *LocationName) = 0;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_LocationURL( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *LocationURL) = 0;
+            _Out_  BSTR *LocationURL) = 0;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Busy( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool) = 0;
+            _Out_  VARIANT_BOOL *pBool) = 0;
         
     };
     
@@ -603,7 +607,7 @@ EXTERN_C const IID IID_IWebBrowser;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IWebBrowser * This,
+            __RPC__in IWebBrowser * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -664,43 +668,43 @@ EXTERN_C const IID IID_IWebBrowser;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Application )( 
             __RPC__in IWebBrowser * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppDisp);
+            _Out_  IDispatch **ppDisp);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_Parent)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Parent )( 
             __RPC__in IWebBrowser * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppDisp);
+            _Out_  IDispatch **ppDisp);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_Container)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Container )( 
             __RPC__in IWebBrowser * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppDisp);
+            _Out_  IDispatch **ppDisp);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_Document)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Document )( 
             __RPC__in IWebBrowser * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppDisp);
+            _Out_  IDispatch **ppDisp);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_TopLevelContainer)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_TopLevelContainer )( 
             __RPC__in IWebBrowser * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_Type)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IWebBrowser * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Type);
+            _Out_  BSTR *Type);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_Left)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Left )( 
             __RPC__in IWebBrowser * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pl);
+            _Out_  long *pl);
         
         DECLSPEC_XFGVIRT(IWebBrowser, put_Left)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Left )( 
@@ -712,7 +716,7 @@ EXTERN_C const IID IID_IWebBrowser;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Top )( 
             __RPC__in IWebBrowser * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pl);
+            _Out_  long *pl);
         
         DECLSPEC_XFGVIRT(IWebBrowser, put_Top)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Top )( 
@@ -724,7 +728,7 @@ EXTERN_C const IID IID_IWebBrowser;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Width )( 
             __RPC__in IWebBrowser * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pl);
+            _Out_  long *pl);
         
         DECLSPEC_XFGVIRT(IWebBrowser, put_Width)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Width )( 
@@ -736,7 +740,7 @@ EXTERN_C const IID IID_IWebBrowser;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Height )( 
             __RPC__in IWebBrowser * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pl);
+            _Out_  long *pl);
         
         DECLSPEC_XFGVIRT(IWebBrowser, put_Height)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Height )( 
@@ -748,19 +752,19 @@ EXTERN_C const IID IID_IWebBrowser;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocationName )( 
             __RPC__in IWebBrowser * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *LocationName);
+            _Out_  BSTR *LocationName);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_LocationURL)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocationURL )( 
             __RPC__in IWebBrowser * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *LocationURL);
+            _Out_  BSTR *LocationURL);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_Busy)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Busy )( 
             __RPC__in IWebBrowser * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         END_INTERFACE
     } IWebBrowserVtbl;
@@ -953,7 +957,7 @@ EXTERN_C const IID DIID_DWebBrowserEvents;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            DWebBrowserEvents * This,
+            __RPC__in DWebBrowserEvents * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1048,27 +1052,27 @@ EXTERN_C const IID IID_IWebBrowserApp;
             /* [annotation][in] */ 
             _In_  BSTR Property,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvtValue) = 0;
+            _Out_  VARIANT *pvtValue) = 0;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name) = 0;
+            _Out_  BSTR *Name) = 0;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_HWND( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SHANDLE_PTR *pHWND) = 0;
+            _Out_  SHANDLE_PTR *pHWND) = 0;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_FullName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *FullName) = 0;
+            _Out_  BSTR *FullName) = 0;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Path( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Path) = 0;
+            _Out_  BSTR *Path) = 0;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Visible( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool) = 0;
+            _Out_  VARIANT_BOOL *pBool) = 0;
         
         virtual /* [helpcontext][helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Visible( 
             /* [annotation][in] */ 
@@ -1076,7 +1080,7 @@ EXTERN_C const IID IID_IWebBrowserApp;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_StatusBar( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool) = 0;
+            _Out_  VARIANT_BOOL *pBool) = 0;
         
         virtual /* [helpcontext][helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_StatusBar( 
             /* [annotation][in] */ 
@@ -1084,7 +1088,7 @@ EXTERN_C const IID IID_IWebBrowserApp;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_StatusText( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *StatusText) = 0;
+            _Out_  BSTR *StatusText) = 0;
         
         virtual /* [helpcontext][helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_StatusText( 
             /* [annotation][in] */ 
@@ -1092,7 +1096,7 @@ EXTERN_C const IID IID_IWebBrowserApp;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_ToolBar( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *Value) = 0;
+            _Out_  int *Value) = 0;
         
         virtual /* [helpcontext][helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_ToolBar( 
             /* [annotation][in] */ 
@@ -1100,7 +1104,7 @@ EXTERN_C const IID IID_IWebBrowserApp;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_MenuBar( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *Value) = 0;
+            _Out_  VARIANT_BOOL *Value) = 0;
         
         virtual /* [helpcontext][helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_MenuBar( 
             /* [annotation][in] */ 
@@ -1108,7 +1112,7 @@ EXTERN_C const IID IID_IWebBrowserApp;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_FullScreen( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbFullScreen) = 0;
+            _Out_  VARIANT_BOOL *pbFullScreen) = 0;
         
         virtual /* [helpcontext][helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_FullScreen( 
             /* [annotation][in] */ 
@@ -1170,7 +1174,7 @@ EXTERN_C const IID IID_IWebBrowserApp;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IWebBrowserApp * This,
+            __RPC__in IWebBrowserApp * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1231,43 +1235,43 @@ EXTERN_C const IID IID_IWebBrowserApp;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Application )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppDisp);
+            _Out_  IDispatch **ppDisp);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_Parent)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Parent )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppDisp);
+            _Out_  IDispatch **ppDisp);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_Container)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Container )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppDisp);
+            _Out_  IDispatch **ppDisp);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_Document)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Document )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppDisp);
+            _Out_  IDispatch **ppDisp);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_TopLevelContainer)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_TopLevelContainer )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_Type)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Type);
+            _Out_  BSTR *Type);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_Left)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Left )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pl);
+            _Out_  long *pl);
         
         DECLSPEC_XFGVIRT(IWebBrowser, put_Left)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Left )( 
@@ -1279,7 +1283,7 @@ EXTERN_C const IID IID_IWebBrowserApp;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Top )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pl);
+            _Out_  long *pl);
         
         DECLSPEC_XFGVIRT(IWebBrowser, put_Top)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Top )( 
@@ -1291,7 +1295,7 @@ EXTERN_C const IID IID_IWebBrowserApp;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Width )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pl);
+            _Out_  long *pl);
         
         DECLSPEC_XFGVIRT(IWebBrowser, put_Width)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Width )( 
@@ -1303,7 +1307,7 @@ EXTERN_C const IID IID_IWebBrowserApp;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Height )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pl);
+            _Out_  long *pl);
         
         DECLSPEC_XFGVIRT(IWebBrowser, put_Height)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Height )( 
@@ -1315,19 +1319,19 @@ EXTERN_C const IID IID_IWebBrowserApp;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocationName )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *LocationName);
+            _Out_  BSTR *LocationName);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_LocationURL)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocationURL )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *LocationURL);
+            _Out_  BSTR *LocationURL);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_Busy)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Busy )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, Quit)
         /* [helpcontext][helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Quit )( 
@@ -1355,37 +1359,37 @@ EXTERN_C const IID IID_IWebBrowserApp;
             /* [annotation][in] */ 
             _In_  BSTR Property,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvtValue);
+            _Out_  VARIANT *pvtValue);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, get_Name)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, get_HWND)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HWND )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SHANDLE_PTR *pHWND);
+            _Out_  SHANDLE_PTR *pHWND);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, get_FullName)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_FullName )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *FullName);
+            _Out_  BSTR *FullName);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, get_Path)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Path )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Path);
+            _Out_  BSTR *Path);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, get_Visible)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Visible )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, put_Visible)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Visible )( 
@@ -1397,7 +1401,7 @@ EXTERN_C const IID IID_IWebBrowserApp;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_StatusBar )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, put_StatusBar)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_StatusBar )( 
@@ -1409,7 +1413,7 @@ EXTERN_C const IID IID_IWebBrowserApp;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_StatusText )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *StatusText);
+            _Out_  BSTR *StatusText);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, put_StatusText)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_StatusText )( 
@@ -1421,7 +1425,7 @@ EXTERN_C const IID IID_IWebBrowserApp;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ToolBar )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *Value);
+            _Out_  int *Value);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, put_ToolBar)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ToolBar )( 
@@ -1433,7 +1437,7 @@ EXTERN_C const IID IID_IWebBrowserApp;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MenuBar )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *Value);
+            _Out_  VARIANT_BOOL *Value);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, put_MenuBar)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_MenuBar )( 
@@ -1445,7 +1449,7 @@ EXTERN_C const IID IID_IWebBrowserApp;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_FullScreen )( 
             __RPC__in IWebBrowserApp * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbFullScreen);
+            _Out_  VARIANT_BOOL *pbFullScreen);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, put_FullScreen)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_FullScreen )( 
@@ -1663,7 +1667,7 @@ EXTERN_C const IID IID_IWebBrowser2;
             /* [annotation][in] */ 
             _In_  OLECMDID cmdID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OLECMDF *pcmdf) = 0;
+            _Out_  OLECMDF *pcmdf) = 0;
         
         virtual /* [helpcontext][helpstring][id] */ HRESULT STDMETHODCALLTYPE ExecWB( 
             /* [annotation][in] */ 
@@ -1681,11 +1685,11 @@ EXTERN_C const IID IID_IWebBrowser2;
         
         virtual /* [bindable][propget][id] */ HRESULT STDMETHODCALLTYPE get_ReadyState( 
             /* [annotation][out][retval] */ 
-            _Out_retval_  READYSTATE *plReadyState) = 0;
+            _Out_  READYSTATE *plReadyState) = 0;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Offline( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbOffline) = 0;
+            _Out_  VARIANT_BOOL *pbOffline) = 0;
         
         virtual /* [helpcontext][helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Offline( 
             /* [annotation][in] */ 
@@ -1693,7 +1697,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Silent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbSilent) = 0;
+            _Out_  VARIANT_BOOL *pbSilent) = 0;
         
         virtual /* [helpcontext][helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Silent( 
             /* [annotation][in] */ 
@@ -1701,7 +1705,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RegisterAsBrowser( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbRegister) = 0;
+            _Out_  VARIANT_BOOL *pbRegister) = 0;
         
         virtual /* [helpcontext][helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_RegisterAsBrowser( 
             /* [annotation][in] */ 
@@ -1709,7 +1713,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_RegisterAsDropTarget( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbRegister) = 0;
+            _Out_  VARIANT_BOOL *pbRegister) = 0;
         
         virtual /* [helpcontext][helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_RegisterAsDropTarget( 
             /* [annotation][in] */ 
@@ -1717,7 +1721,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_TheaterMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbRegister) = 0;
+            _Out_  VARIANT_BOOL *pbRegister) = 0;
         
         virtual /* [helpcontext][helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_TheaterMode( 
             /* [annotation][in] */ 
@@ -1725,7 +1729,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_AddressBar( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *Value) = 0;
+            _Out_  VARIANT_BOOL *Value) = 0;
         
         virtual /* [helpcontext][helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_AddressBar( 
             /* [annotation][in] */ 
@@ -1733,7 +1737,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         
         virtual /* [helpcontext][helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Resizable( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *Value) = 0;
+            _Out_  VARIANT_BOOL *Value) = 0;
         
         virtual /* [helpcontext][helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Resizable( 
             /* [annotation][in] */ 
@@ -1795,7 +1799,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IWebBrowser2 * This,
+            __RPC__in IWebBrowser2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1856,43 +1860,43 @@ EXTERN_C const IID IID_IWebBrowser2;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Application )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppDisp);
+            _Out_  IDispatch **ppDisp);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_Parent)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Parent )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppDisp);
+            _Out_  IDispatch **ppDisp);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_Container)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Container )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppDisp);
+            _Out_  IDispatch **ppDisp);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_Document)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Document )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppDisp);
+            _Out_  IDispatch **ppDisp);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_TopLevelContainer)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_TopLevelContainer )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_Type)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Type);
+            _Out_  BSTR *Type);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_Left)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Left )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pl);
+            _Out_  long *pl);
         
         DECLSPEC_XFGVIRT(IWebBrowser, put_Left)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Left )( 
@@ -1904,7 +1908,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Top )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pl);
+            _Out_  long *pl);
         
         DECLSPEC_XFGVIRT(IWebBrowser, put_Top)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Top )( 
@@ -1916,7 +1920,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Width )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pl);
+            _Out_  long *pl);
         
         DECLSPEC_XFGVIRT(IWebBrowser, put_Width)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Width )( 
@@ -1928,7 +1932,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Height )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pl);
+            _Out_  long *pl);
         
         DECLSPEC_XFGVIRT(IWebBrowser, put_Height)
         /* [propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Height )( 
@@ -1940,19 +1944,19 @@ EXTERN_C const IID IID_IWebBrowser2;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocationName )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *LocationName);
+            _Out_  BSTR *LocationName);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_LocationURL)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_LocationURL )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *LocationURL);
+            _Out_  BSTR *LocationURL);
         
         DECLSPEC_XFGVIRT(IWebBrowser, get_Busy)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Busy )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, Quit)
         /* [helpcontext][helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Quit )( 
@@ -1980,37 +1984,37 @@ EXTERN_C const IID IID_IWebBrowser2;
             /* [annotation][in] */ 
             _In_  BSTR Property,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvtValue);
+            _Out_  VARIANT *pvtValue);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, get_Name)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, get_HWND)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_HWND )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SHANDLE_PTR *pHWND);
+            _Out_  SHANDLE_PTR *pHWND);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, get_FullName)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_FullName )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *FullName);
+            _Out_  BSTR *FullName);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, get_Path)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Path )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Path);
+            _Out_  BSTR *Path);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, get_Visible)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Visible )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, put_Visible)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Visible )( 
@@ -2022,7 +2026,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_StatusBar )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, put_StatusBar)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_StatusBar )( 
@@ -2034,7 +2038,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_StatusText )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *StatusText);
+            _Out_  BSTR *StatusText);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, put_StatusText)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_StatusText )( 
@@ -2046,7 +2050,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ToolBar )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *Value);
+            _Out_  int *Value);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, put_ToolBar)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_ToolBar )( 
@@ -2058,7 +2062,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_MenuBar )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *Value);
+            _Out_  VARIANT_BOOL *Value);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, put_MenuBar)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_MenuBar )( 
@@ -2070,7 +2074,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_FullScreen )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbFullScreen);
+            _Out_  VARIANT_BOOL *pbFullScreen);
         
         DECLSPEC_XFGVIRT(IWebBrowserApp, put_FullScreen)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_FullScreen )( 
@@ -2094,7 +2098,7 @@ EXTERN_C const IID IID_IWebBrowser2;
             /* [annotation][in] */ 
             _In_  OLECMDID cmdID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OLECMDF *pcmdf);
+            _Out_  OLECMDF *pcmdf);
         
         DECLSPEC_XFGVIRT(IWebBrowser2, ExecWB)
         /* [helpcontext][helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExecWB )( 
@@ -2118,13 +2122,13 @@ EXTERN_C const IID IID_IWebBrowser2;
         /* [bindable][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_ReadyState )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][out][retval] */ 
-            _Out_retval_  READYSTATE *plReadyState);
+            _Out_  READYSTATE *plReadyState);
         
         DECLSPEC_XFGVIRT(IWebBrowser2, get_Offline)
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Offline )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbOffline);
+            _Out_  VARIANT_BOOL *pbOffline);
         
         DECLSPEC_XFGVIRT(IWebBrowser2, put_Offline)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Offline )( 
@@ -2136,7 +2140,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Silent )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbSilent);
+            _Out_  VARIANT_BOOL *pbSilent);
         
         DECLSPEC_XFGVIRT(IWebBrowser2, put_Silent)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Silent )( 
@@ -2148,7 +2152,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RegisterAsBrowser )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbRegister);
+            _Out_  VARIANT_BOOL *pbRegister);
         
         DECLSPEC_XFGVIRT(IWebBrowser2, put_RegisterAsBrowser)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_RegisterAsBrowser )( 
@@ -2160,7 +2164,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_RegisterAsDropTarget )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbRegister);
+            _Out_  VARIANT_BOOL *pbRegister);
         
         DECLSPEC_XFGVIRT(IWebBrowser2, put_RegisterAsDropTarget)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_RegisterAsDropTarget )( 
@@ -2172,7 +2176,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_TheaterMode )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbRegister);
+            _Out_  VARIANT_BOOL *pbRegister);
         
         DECLSPEC_XFGVIRT(IWebBrowser2, put_TheaterMode)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_TheaterMode )( 
@@ -2184,7 +2188,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_AddressBar )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *Value);
+            _Out_  VARIANT_BOOL *Value);
         
         DECLSPEC_XFGVIRT(IWebBrowser2, put_AddressBar)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_AddressBar )( 
@@ -2196,7 +2200,7 @@ EXTERN_C const IID IID_IWebBrowser2;
         /* [helpcontext][helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Resizable )( 
             __RPC__in IWebBrowser2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *Value);
+            _Out_  VARIANT_BOOL *Value);
         
         DECLSPEC_XFGVIRT(IWebBrowser2, put_Resizable)
         /* [helpcontext][helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Resizable )( 
@@ -2514,7 +2518,7 @@ EXTERN_C const IID DIID_DWebBrowserEvents2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            DWebBrowserEvents2 * This,
+            __RPC__in DWebBrowserEvents2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2685,7 +2689,7 @@ EXTERN_C const IID DIID_DShellWindowsEvents;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            DShellWindowsEvents * This,
+            __RPC__in DShellWindowsEvents * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2764,16 +2768,16 @@ EXTERN_C const IID IID_IShellWindows;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Count) = 0;
+            _Out_  long *Count) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Item( 
             /* [optional][in] */ VARIANT index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **Folder) = 0;
+            _Out_  IDispatch **Folder) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE _NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppunk) = 0;
+            _Out_  IUnknown **ppunk) = 0;
         
         virtual /* [hidden][helpstring] */ HRESULT STDMETHODCALLTYPE Register( 
             /* [annotation][in] */ 
@@ -2825,7 +2829,7 @@ EXTERN_C const IID IID_IShellWindows;
             /* [annotation][in] */ 
             _In_  int swfwOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppdispOut) = 0;
+            _Out_  IDispatch **ppdispOut) = 0;
         
         virtual /* [hidden][helpstring] */ HRESULT STDMETHODCALLTYPE OnCreated( 
             /* [annotation][in] */ 
@@ -2893,7 +2897,7 @@ EXTERN_C const IID IID_IShellWindows;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IShellWindows * This,
+            __RPC__in IShellWindows * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2915,20 +2919,20 @@ EXTERN_C const IID IID_IShellWindows;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IShellWindows * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Count);
+            _Out_  long *Count);
         
         DECLSPEC_XFGVIRT(IShellWindows, Item)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Item )( 
             __RPC__in IShellWindows * This,
             /* [optional][in] */ VARIANT index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **Folder);
+            _Out_  IDispatch **Folder);
         
         DECLSPEC_XFGVIRT(IShellWindows, _NewEnum)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *_NewEnum )( 
             __RPC__in IShellWindows * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppunk);
+            _Out_  IUnknown **ppunk);
         
         DECLSPEC_XFGVIRT(IShellWindows, Register)
         /* [hidden][helpstring] */ HRESULT ( STDMETHODCALLTYPE *Register )( 
@@ -2992,7 +2996,7 @@ EXTERN_C const IID IID_IShellWindows;
             /* [annotation][in] */ 
             _In_  int swfwOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppdispOut);
+            _Out_  IDispatch **ppdispOut);
         
         DECLSPEC_XFGVIRT(IShellWindows, OnCreated)
         /* [hidden][helpstring] */ HRESULT ( STDMETHODCALLTYPE *OnCreated )( 
@@ -3140,7 +3144,7 @@ EXTERN_C const IID IID_IShellUIHelper;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool) = 0;
+            _Out_  VARIANT_BOOL *pBool) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE NavigateAndFind( 
             /* [annotation][in] */ 
@@ -3175,7 +3179,7 @@ EXTERN_C const IID IID_IShellUIHelper;
             /* [annotation][in] */ 
             _In_  VARIANT *pvarIn,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarOut) = 0;
+            _Out_  VARIANT *pvarOut) = 0;
         
     };
     
@@ -3233,7 +3237,7 @@ EXTERN_C const IID IID_IShellUIHelper;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IShellUIHelper * This,
+            __RPC__in IShellUIHelper * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3294,7 +3298,7 @@ EXTERN_C const IID IID_IShellUIHelper;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IShellUIHelper, NavigateAndFind)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *NavigateAndFind )( 
@@ -3341,7 +3345,7 @@ EXTERN_C const IID IID_IShellUIHelper;
             /* [annotation][in] */ 
             _In_  VARIANT *pvarIn,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarOut);
+            _Out_  VARIANT *pvarOut);
         
         END_INTERFACE
     } IShellUIHelperVtbl;
@@ -3462,15 +3466,15 @@ EXTERN_C const IID IID_IShellUIHelper2;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SqmEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled) = 0;
+            _Out_  VARIANT_BOOL *pfEnabled) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE PhishingEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled) = 0;
+            _Out_  VARIANT_BOOL *pfEnabled) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE BrandImageUri( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUri) = 0;
+            _Out_  BSTR *pbstrUri) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SkipTabsWelcome( void) = 0;
         
@@ -3484,15 +3488,15 @@ EXTERN_C const IID IID_IShellUIHelper2;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult) = 0;
+            _Out_  DWORD *pdwResult) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE IsSearchMigrated( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfMigrated) = 0;
+            _Out_  VARIANT_BOOL *pfMigrated) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE DefaultSearchProvider( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE RunOnceRequiredSettingsComplete( 
             /* [annotation][in] */ 
@@ -3500,11 +3504,11 @@ EXTERN_C const IID IID_IShellUIHelper2;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE RunOnceHasShown( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfShown) = 0;
+            _Out_  VARIANT_BOOL *pfShown) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SearchGuideUrl( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUrl) = 0;
+            _Out_  BSTR *pbstrUrl) = 0;
         
     };
     
@@ -3562,7 +3566,7 @@ EXTERN_C const IID IID_IShellUIHelper2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IShellUIHelper2 * This,
+            __RPC__in IShellUIHelper2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3623,7 +3627,7 @@ EXTERN_C const IID IID_IShellUIHelper2;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IShellUIHelper, NavigateAndFind)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *NavigateAndFind )( 
@@ -3670,7 +3674,7 @@ EXTERN_C const IID IID_IShellUIHelper2;
             /* [annotation][in] */ 
             _In_  VARIANT *pvarIn,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarOut);
+            _Out_  VARIANT *pvarOut);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, AddSearchProvider)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddSearchProvider )( 
@@ -3700,19 +3704,19 @@ EXTERN_C const IID IID_IShellUIHelper2;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SqmEnabled )( 
             __RPC__in IShellUIHelper2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, PhishingEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *PhishingEnabled )( 
             __RPC__in IShellUIHelper2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, BrandImageUri)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *BrandImageUri )( 
             __RPC__in IShellUIHelper2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUri);
+            _Out_  BSTR *pbstrUri);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, SkipTabsWelcome)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SkipTabsWelcome )( 
@@ -3734,19 +3738,19 @@ EXTERN_C const IID IID_IShellUIHelper2;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult);
+            _Out_  DWORD *pdwResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, IsSearchMigrated)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsSearchMigrated )( 
             __RPC__in IShellUIHelper2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfMigrated);
+            _Out_  VARIANT_BOOL *pfMigrated);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, DefaultSearchProvider)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *DefaultSearchProvider )( 
             __RPC__in IShellUIHelper2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, RunOnceRequiredSettingsComplete)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RunOnceRequiredSettingsComplete )( 
@@ -3758,13 +3762,13 @@ EXTERN_C const IID IID_IShellUIHelper2;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RunOnceHasShown )( 
             __RPC__in IShellUIHelper2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfShown);
+            _Out_  VARIANT_BOOL *pfShown);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, SearchGuideUrl)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SearchGuideUrl )( 
             __RPC__in IShellUIHelper2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUrl);
+            _Out_  BSTR *pbstrUrl);
         
         END_INTERFACE
     } IShellUIHelper2Vtbl;
@@ -3926,11 +3930,11 @@ EXTERN_C const IID IID_IShellUIHelper3;
             /* [annotation][in] */ 
             _In_  BSTR Verb,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult) = 0;
+            _Out_  DWORD *pdwResult) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE InPrivateFilteringEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled) = 0;
+            _Out_  VARIANT_BOOL *pfEnabled) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE AddToFavoritesBar( 
             /* [annotation][in] */ 
@@ -3953,7 +3957,7 @@ EXTERN_C const IID IID_IShellUIHelper3;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE IsSuggestedSitesEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled) = 0;
+            _Out_  VARIANT_BOOL *pfEnabled) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE EnableSuggestedSites( 
             /* [annotation][in] */ 
@@ -4023,7 +4027,7 @@ EXTERN_C const IID IID_IShellUIHelper3;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IShellUIHelper3 * This,
+            __RPC__in IShellUIHelper3 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -4084,7 +4088,7 @@ EXTERN_C const IID IID_IShellUIHelper3;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IShellUIHelper, NavigateAndFind)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *NavigateAndFind )( 
@@ -4131,7 +4135,7 @@ EXTERN_C const IID IID_IShellUIHelper3;
             /* [annotation][in] */ 
             _In_  VARIANT *pvarIn,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarOut);
+            _Out_  VARIANT *pvarOut);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, AddSearchProvider)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddSearchProvider )( 
@@ -4161,19 +4165,19 @@ EXTERN_C const IID IID_IShellUIHelper3;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SqmEnabled )( 
             __RPC__in IShellUIHelper3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, PhishingEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *PhishingEnabled )( 
             __RPC__in IShellUIHelper3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, BrandImageUri)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *BrandImageUri )( 
             __RPC__in IShellUIHelper3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUri);
+            _Out_  BSTR *pbstrUri);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, SkipTabsWelcome)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SkipTabsWelcome )( 
@@ -4195,19 +4199,19 @@ EXTERN_C const IID IID_IShellUIHelper3;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult);
+            _Out_  DWORD *pdwResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, IsSearchMigrated)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsSearchMigrated )( 
             __RPC__in IShellUIHelper3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfMigrated);
+            _Out_  VARIANT_BOOL *pfMigrated);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, DefaultSearchProvider)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *DefaultSearchProvider )( 
             __RPC__in IShellUIHelper3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, RunOnceRequiredSettingsComplete)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RunOnceRequiredSettingsComplete )( 
@@ -4219,13 +4223,13 @@ EXTERN_C const IID IID_IShellUIHelper3;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RunOnceHasShown )( 
             __RPC__in IShellUIHelper3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfShown);
+            _Out_  VARIANT_BOOL *pfShown);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, SearchGuideUrl)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SearchGuideUrl )( 
             __RPC__in IShellUIHelper3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUrl);
+            _Out_  BSTR *pbstrUrl);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, AddService)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddService )( 
@@ -4241,13 +4245,13 @@ EXTERN_C const IID IID_IShellUIHelper3;
             /* [annotation][in] */ 
             _In_  BSTR Verb,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult);
+            _Out_  DWORD *pdwResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, InPrivateFilteringEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *InPrivateFilteringEnabled )( 
             __RPC__in IShellUIHelper3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, AddToFavoritesBar)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddToFavoritesBar )( 
@@ -4282,7 +4286,7 @@ EXTERN_C const IID IID_IShellUIHelper3;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsSuggestedSitesEnabled )( 
             __RPC__in IShellUIHelper3 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, EnableSuggestedSites)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnableSuggestedSites )( 
@@ -4496,7 +4500,7 @@ EXTERN_C const IID IID_IShellUIHelper4;
     public:
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE msIsSiteMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfSiteMode) = 0;
+            _Out_  VARIANT_BOOL *pfSiteMode) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE msSiteModeShowThumbBar( void) = 0;
         
@@ -4506,7 +4510,7 @@ EXTERN_C const IID IID_IShellUIHelper4;
             /* [annotation][in] */ 
             _In_  BSTR bstrTooltip,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarButtonID) = 0;
+            _Out_  VARIANT *pvarButtonID) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE msSiteModeUpdateThumbBarButton( 
             /* [annotation][in] */ 
@@ -4550,7 +4554,7 @@ EXTERN_C const IID IID_IShellUIHelper4;
             /* [annotation][in] */ 
             _In_  BSTR bstrTooltip,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarStyleID) = 0;
+            _Out_  VARIANT *pvarStyleID) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE msSiteModeShowButtonStyle( 
             /* [annotation][in] */ 
@@ -4564,7 +4568,7 @@ EXTERN_C const IID IID_IShellUIHelper4;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fPreserveState,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *puiFirstRun) = 0;
+            _Out_  VARIANT *puiFirstRun) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE msAddTrackingProtectionList( 
             /* [annotation][in] */ 
@@ -4574,11 +4578,11 @@ EXTERN_C const IID IID_IShellUIHelper4;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE msTrackingProtectionEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled) = 0;
+            _Out_  VARIANT_BOOL *pfEnabled) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE msActiveXFilteringEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled) = 0;
+            _Out_  VARIANT_BOOL *pfEnabled) = 0;
         
     };
     
@@ -4636,7 +4640,7 @@ EXTERN_C const IID IID_IShellUIHelper4;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IShellUIHelper4 * This,
+            __RPC__in IShellUIHelper4 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -4697,7 +4701,7 @@ EXTERN_C const IID IID_IShellUIHelper4;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IShellUIHelper, NavigateAndFind)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *NavigateAndFind )( 
@@ -4744,7 +4748,7 @@ EXTERN_C const IID IID_IShellUIHelper4;
             /* [annotation][in] */ 
             _In_  VARIANT *pvarIn,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarOut);
+            _Out_  VARIANT *pvarOut);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, AddSearchProvider)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddSearchProvider )( 
@@ -4774,19 +4778,19 @@ EXTERN_C const IID IID_IShellUIHelper4;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SqmEnabled )( 
             __RPC__in IShellUIHelper4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, PhishingEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *PhishingEnabled )( 
             __RPC__in IShellUIHelper4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, BrandImageUri)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *BrandImageUri )( 
             __RPC__in IShellUIHelper4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUri);
+            _Out_  BSTR *pbstrUri);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, SkipTabsWelcome)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SkipTabsWelcome )( 
@@ -4808,19 +4812,19 @@ EXTERN_C const IID IID_IShellUIHelper4;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult);
+            _Out_  DWORD *pdwResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, IsSearchMigrated)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsSearchMigrated )( 
             __RPC__in IShellUIHelper4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfMigrated);
+            _Out_  VARIANT_BOOL *pfMigrated);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, DefaultSearchProvider)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *DefaultSearchProvider )( 
             __RPC__in IShellUIHelper4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, RunOnceRequiredSettingsComplete)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RunOnceRequiredSettingsComplete )( 
@@ -4832,13 +4836,13 @@ EXTERN_C const IID IID_IShellUIHelper4;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RunOnceHasShown )( 
             __RPC__in IShellUIHelper4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfShown);
+            _Out_  VARIANT_BOOL *pfShown);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, SearchGuideUrl)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SearchGuideUrl )( 
             __RPC__in IShellUIHelper4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUrl);
+            _Out_  BSTR *pbstrUrl);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, AddService)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddService )( 
@@ -4854,13 +4858,13 @@ EXTERN_C const IID IID_IShellUIHelper4;
             /* [annotation][in] */ 
             _In_  BSTR Verb,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult);
+            _Out_  DWORD *pdwResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, InPrivateFilteringEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *InPrivateFilteringEnabled )( 
             __RPC__in IShellUIHelper4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, AddToFavoritesBar)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddToFavoritesBar )( 
@@ -4895,7 +4899,7 @@ EXTERN_C const IID IID_IShellUIHelper4;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsSuggestedSitesEnabled )( 
             __RPC__in IShellUIHelper4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, EnableSuggestedSites)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnableSuggestedSites )( 
@@ -4921,7 +4925,7 @@ EXTERN_C const IID IID_IShellUIHelper4;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msIsSiteMode )( 
             __RPC__in IShellUIHelper4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfSiteMode);
+            _Out_  VARIANT_BOOL *pfSiteMode);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msSiteModeShowThumbBar)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msSiteModeShowThumbBar )( 
@@ -4935,7 +4939,7 @@ EXTERN_C const IID IID_IShellUIHelper4;
             /* [annotation][in] */ 
             _In_  BSTR bstrTooltip,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarButtonID);
+            _Out_  VARIANT *pvarButtonID);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msSiteModeUpdateThumbBarButton)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msSiteModeUpdateThumbBarButton )( 
@@ -4997,7 +5001,7 @@ EXTERN_C const IID IID_IShellUIHelper4;
             /* [annotation][in] */ 
             _In_  BSTR bstrTooltip,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarStyleID);
+            _Out_  VARIANT *pvarStyleID);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msSiteModeShowButtonStyle)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msSiteModeShowButtonStyle )( 
@@ -5017,7 +5021,7 @@ EXTERN_C const IID IID_IShellUIHelper4;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fPreserveState,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *puiFirstRun);
+            _Out_  VARIANT *puiFirstRun);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msAddTrackingProtectionList)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msAddTrackingProtectionList )( 
@@ -5031,13 +5035,13 @@ EXTERN_C const IID IID_IShellUIHelper4;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msTrackingProtectionEnabled )( 
             __RPC__in IShellUIHelper4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msActiveXFilteringEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msActiveXFilteringEnabled )( 
             __RPC__in IShellUIHelper4 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         END_INTERFACE
     } IShellUIHelper4Vtbl;
@@ -5288,7 +5292,7 @@ EXTERN_C const IID IID_IShellUIHelper5;
             /* [annotation][in] */ 
             _In_  BSTR bstrProvisioningXml,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *puiResult) = 0;
+            _Out_  VARIANT *puiResult) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE msReportSafeUrl( void) = 0;
         
@@ -5360,7 +5364,7 @@ EXTERN_C const IID IID_IShellUIHelper5;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IShellUIHelper5 * This,
+            __RPC__in IShellUIHelper5 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5421,7 +5425,7 @@ EXTERN_C const IID IID_IShellUIHelper5;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IShellUIHelper, NavigateAndFind)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *NavigateAndFind )( 
@@ -5468,7 +5472,7 @@ EXTERN_C const IID IID_IShellUIHelper5;
             /* [annotation][in] */ 
             _In_  VARIANT *pvarIn,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarOut);
+            _Out_  VARIANT *pvarOut);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, AddSearchProvider)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddSearchProvider )( 
@@ -5498,19 +5502,19 @@ EXTERN_C const IID IID_IShellUIHelper5;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SqmEnabled )( 
             __RPC__in IShellUIHelper5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, PhishingEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *PhishingEnabled )( 
             __RPC__in IShellUIHelper5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, BrandImageUri)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *BrandImageUri )( 
             __RPC__in IShellUIHelper5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUri);
+            _Out_  BSTR *pbstrUri);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, SkipTabsWelcome)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SkipTabsWelcome )( 
@@ -5532,19 +5536,19 @@ EXTERN_C const IID IID_IShellUIHelper5;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult);
+            _Out_  DWORD *pdwResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, IsSearchMigrated)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsSearchMigrated )( 
             __RPC__in IShellUIHelper5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfMigrated);
+            _Out_  VARIANT_BOOL *pfMigrated);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, DefaultSearchProvider)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *DefaultSearchProvider )( 
             __RPC__in IShellUIHelper5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, RunOnceRequiredSettingsComplete)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RunOnceRequiredSettingsComplete )( 
@@ -5556,13 +5560,13 @@ EXTERN_C const IID IID_IShellUIHelper5;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RunOnceHasShown )( 
             __RPC__in IShellUIHelper5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfShown);
+            _Out_  VARIANT_BOOL *pfShown);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, SearchGuideUrl)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SearchGuideUrl )( 
             __RPC__in IShellUIHelper5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUrl);
+            _Out_  BSTR *pbstrUrl);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, AddService)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddService )( 
@@ -5578,13 +5582,13 @@ EXTERN_C const IID IID_IShellUIHelper5;
             /* [annotation][in] */ 
             _In_  BSTR Verb,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult);
+            _Out_  DWORD *pdwResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, InPrivateFilteringEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *InPrivateFilteringEnabled )( 
             __RPC__in IShellUIHelper5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, AddToFavoritesBar)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddToFavoritesBar )( 
@@ -5619,7 +5623,7 @@ EXTERN_C const IID IID_IShellUIHelper5;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsSuggestedSitesEnabled )( 
             __RPC__in IShellUIHelper5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, EnableSuggestedSites)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnableSuggestedSites )( 
@@ -5645,7 +5649,7 @@ EXTERN_C const IID IID_IShellUIHelper5;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msIsSiteMode )( 
             __RPC__in IShellUIHelper5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfSiteMode);
+            _Out_  VARIANT_BOOL *pfSiteMode);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msSiteModeShowThumbBar)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msSiteModeShowThumbBar )( 
@@ -5659,7 +5663,7 @@ EXTERN_C const IID IID_IShellUIHelper5;
             /* [annotation][in] */ 
             _In_  BSTR bstrTooltip,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarButtonID);
+            _Out_  VARIANT *pvarButtonID);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msSiteModeUpdateThumbBarButton)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msSiteModeUpdateThumbBarButton )( 
@@ -5721,7 +5725,7 @@ EXTERN_C const IID IID_IShellUIHelper5;
             /* [annotation][in] */ 
             _In_  BSTR bstrTooltip,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarStyleID);
+            _Out_  VARIANT *pvarStyleID);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msSiteModeShowButtonStyle)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msSiteModeShowButtonStyle )( 
@@ -5741,7 +5745,7 @@ EXTERN_C const IID IID_IShellUIHelper5;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fPreserveState,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *puiFirstRun);
+            _Out_  VARIANT *puiFirstRun);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msAddTrackingProtectionList)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msAddTrackingProtectionList )( 
@@ -5755,13 +5759,13 @@ EXTERN_C const IID IID_IShellUIHelper5;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msTrackingProtectionEnabled )( 
             __RPC__in IShellUIHelper5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msActiveXFilteringEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msActiveXFilteringEnabled )( 
             __RPC__in IShellUIHelper5 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper5, msProvisionNetworks)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msProvisionNetworks )( 
@@ -5769,7 +5773,7 @@ EXTERN_C const IID IID_IShellUIHelper5;
             /* [annotation][in] */ 
             _In_  BSTR bstrProvisioningXml,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *puiResult);
+            _Out_  VARIANT *puiResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper5, msReportSafeUrl)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msReportSafeUrl )( 
@@ -6086,7 +6090,7 @@ EXTERN_C const IID IID_IShellUIHelper6;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE msPinnedSiteState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarSiteState) = 0;
+            _Out_  VARIANT *pvarSiteState) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE msEnableTileNotificationQueueForSquare150x150( 
             /* [annotation][in] */ 
@@ -6180,7 +6184,7 @@ EXTERN_C const IID IID_IShellUIHelper6;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IShellUIHelper6 * This,
+            __RPC__in IShellUIHelper6 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -6241,7 +6245,7 @@ EXTERN_C const IID IID_IShellUIHelper6;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IShellUIHelper, NavigateAndFind)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *NavigateAndFind )( 
@@ -6288,7 +6292,7 @@ EXTERN_C const IID IID_IShellUIHelper6;
             /* [annotation][in] */ 
             _In_  VARIANT *pvarIn,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarOut);
+            _Out_  VARIANT *pvarOut);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, AddSearchProvider)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddSearchProvider )( 
@@ -6318,19 +6322,19 @@ EXTERN_C const IID IID_IShellUIHelper6;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SqmEnabled )( 
             __RPC__in IShellUIHelper6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, PhishingEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *PhishingEnabled )( 
             __RPC__in IShellUIHelper6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, BrandImageUri)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *BrandImageUri )( 
             __RPC__in IShellUIHelper6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUri);
+            _Out_  BSTR *pbstrUri);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, SkipTabsWelcome)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SkipTabsWelcome )( 
@@ -6352,19 +6356,19 @@ EXTERN_C const IID IID_IShellUIHelper6;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult);
+            _Out_  DWORD *pdwResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, IsSearchMigrated)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsSearchMigrated )( 
             __RPC__in IShellUIHelper6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfMigrated);
+            _Out_  VARIANT_BOOL *pfMigrated);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, DefaultSearchProvider)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *DefaultSearchProvider )( 
             __RPC__in IShellUIHelper6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, RunOnceRequiredSettingsComplete)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RunOnceRequiredSettingsComplete )( 
@@ -6376,13 +6380,13 @@ EXTERN_C const IID IID_IShellUIHelper6;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RunOnceHasShown )( 
             __RPC__in IShellUIHelper6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfShown);
+            _Out_  VARIANT_BOOL *pfShown);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, SearchGuideUrl)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SearchGuideUrl )( 
             __RPC__in IShellUIHelper6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUrl);
+            _Out_  BSTR *pbstrUrl);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, AddService)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddService )( 
@@ -6398,13 +6402,13 @@ EXTERN_C const IID IID_IShellUIHelper6;
             /* [annotation][in] */ 
             _In_  BSTR Verb,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult);
+            _Out_  DWORD *pdwResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, InPrivateFilteringEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *InPrivateFilteringEnabled )( 
             __RPC__in IShellUIHelper6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, AddToFavoritesBar)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddToFavoritesBar )( 
@@ -6439,7 +6443,7 @@ EXTERN_C const IID IID_IShellUIHelper6;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsSuggestedSitesEnabled )( 
             __RPC__in IShellUIHelper6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, EnableSuggestedSites)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnableSuggestedSites )( 
@@ -6465,7 +6469,7 @@ EXTERN_C const IID IID_IShellUIHelper6;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msIsSiteMode )( 
             __RPC__in IShellUIHelper6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfSiteMode);
+            _Out_  VARIANT_BOOL *pfSiteMode);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msSiteModeShowThumbBar)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msSiteModeShowThumbBar )( 
@@ -6479,7 +6483,7 @@ EXTERN_C const IID IID_IShellUIHelper6;
             /* [annotation][in] */ 
             _In_  BSTR bstrTooltip,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarButtonID);
+            _Out_  VARIANT *pvarButtonID);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msSiteModeUpdateThumbBarButton)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msSiteModeUpdateThumbBarButton )( 
@@ -6541,7 +6545,7 @@ EXTERN_C const IID IID_IShellUIHelper6;
             /* [annotation][in] */ 
             _In_  BSTR bstrTooltip,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarStyleID);
+            _Out_  VARIANT *pvarStyleID);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msSiteModeShowButtonStyle)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msSiteModeShowButtonStyle )( 
@@ -6561,7 +6565,7 @@ EXTERN_C const IID IID_IShellUIHelper6;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fPreserveState,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *puiFirstRun);
+            _Out_  VARIANT *puiFirstRun);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msAddTrackingProtectionList)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msAddTrackingProtectionList )( 
@@ -6575,13 +6579,13 @@ EXTERN_C const IID IID_IShellUIHelper6;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msTrackingProtectionEnabled )( 
             __RPC__in IShellUIHelper6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msActiveXFilteringEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msActiveXFilteringEnabled )( 
             __RPC__in IShellUIHelper6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper5, msProvisionNetworks)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msProvisionNetworks )( 
@@ -6589,7 +6593,7 @@ EXTERN_C const IID IID_IShellUIHelper6;
             /* [annotation][in] */ 
             _In_  BSTR bstrProvisioningXml,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *puiResult);
+            _Out_  VARIANT *puiResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper5, msReportSafeUrl)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msReportSafeUrl )( 
@@ -6651,7 +6655,7 @@ EXTERN_C const IID IID_IShellUIHelper6;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msPinnedSiteState )( 
             __RPC__in IShellUIHelper6 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarSiteState);
+            _Out_  VARIANT *pvarSiteState);
         
         DECLSPEC_XFGVIRT(IShellUIHelper6, msEnableTileNotificationQueueForSquare150x150)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msEnableTileNotificationQueueForSquare150x150 )( 
@@ -7025,7 +7029,7 @@ EXTERN_C const IID IID_IShellUIHelper7;
             /* [annotation][in] */ 
             _In_  BSTR bstrFlagString,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *vfFlag) = 0;
+            _Out_  VARIANT_BOOL *vfFlag) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SetExperimentalValue( 
             /* [annotation][in] */ 
@@ -7037,7 +7041,7 @@ EXTERN_C const IID IID_IShellUIHelper7;
             /* [annotation][in] */ 
             _In_  BSTR bstrValueString,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwValue) = 0;
+            _Out_  DWORD *pdwValue) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE ResetAllExperimentalFlagsAndValues( void) = 0;
         
@@ -7045,7 +7049,7 @@ EXTERN_C const IID IID_IShellUIHelper7;
             /* [annotation][in] */ 
             _In_  BSTR bstrUrl,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *flag) = 0;
+            _Out_  VARIANT_BOOL *flag) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE SetNeedIEAutoLaunchFlag( 
             /* [annotation][in] */ 
@@ -7057,7 +7061,7 @@ EXTERN_C const IID IID_IShellUIHelper7;
             /* [annotation][in] */ 
             _In_  BSTR bstrUrl,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *exists) = 0;
+            _Out_  VARIANT_BOOL *exists) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE LaunchIE( 
             /* [annotation][in] */ 
@@ -7121,7 +7125,7 @@ EXTERN_C const IID IID_IShellUIHelper7;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IShellUIHelper7 * This,
+            __RPC__in IShellUIHelper7 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -7182,7 +7186,7 @@ EXTERN_C const IID IID_IShellUIHelper7;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IShellUIHelper, NavigateAndFind)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *NavigateAndFind )( 
@@ -7229,7 +7233,7 @@ EXTERN_C const IID IID_IShellUIHelper7;
             /* [annotation][in] */ 
             _In_  VARIANT *pvarIn,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarOut);
+            _Out_  VARIANT *pvarOut);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, AddSearchProvider)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddSearchProvider )( 
@@ -7259,19 +7263,19 @@ EXTERN_C const IID IID_IShellUIHelper7;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SqmEnabled )( 
             __RPC__in IShellUIHelper7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, PhishingEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *PhishingEnabled )( 
             __RPC__in IShellUIHelper7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, BrandImageUri)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *BrandImageUri )( 
             __RPC__in IShellUIHelper7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUri);
+            _Out_  BSTR *pbstrUri);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, SkipTabsWelcome)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SkipTabsWelcome )( 
@@ -7293,19 +7297,19 @@ EXTERN_C const IID IID_IShellUIHelper7;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult);
+            _Out_  DWORD *pdwResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, IsSearchMigrated)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsSearchMigrated )( 
             __RPC__in IShellUIHelper7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfMigrated);
+            _Out_  VARIANT_BOOL *pfMigrated);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, DefaultSearchProvider)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *DefaultSearchProvider )( 
             __RPC__in IShellUIHelper7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, RunOnceRequiredSettingsComplete)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RunOnceRequiredSettingsComplete )( 
@@ -7317,13 +7321,13 @@ EXTERN_C const IID IID_IShellUIHelper7;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RunOnceHasShown )( 
             __RPC__in IShellUIHelper7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfShown);
+            _Out_  VARIANT_BOOL *pfShown);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, SearchGuideUrl)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SearchGuideUrl )( 
             __RPC__in IShellUIHelper7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUrl);
+            _Out_  BSTR *pbstrUrl);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, AddService)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddService )( 
@@ -7339,13 +7343,13 @@ EXTERN_C const IID IID_IShellUIHelper7;
             /* [annotation][in] */ 
             _In_  BSTR Verb,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult);
+            _Out_  DWORD *pdwResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, InPrivateFilteringEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *InPrivateFilteringEnabled )( 
             __RPC__in IShellUIHelper7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, AddToFavoritesBar)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddToFavoritesBar )( 
@@ -7380,7 +7384,7 @@ EXTERN_C const IID IID_IShellUIHelper7;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsSuggestedSitesEnabled )( 
             __RPC__in IShellUIHelper7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, EnableSuggestedSites)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnableSuggestedSites )( 
@@ -7406,7 +7410,7 @@ EXTERN_C const IID IID_IShellUIHelper7;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msIsSiteMode )( 
             __RPC__in IShellUIHelper7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfSiteMode);
+            _Out_  VARIANT_BOOL *pfSiteMode);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msSiteModeShowThumbBar)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msSiteModeShowThumbBar )( 
@@ -7420,7 +7424,7 @@ EXTERN_C const IID IID_IShellUIHelper7;
             /* [annotation][in] */ 
             _In_  BSTR bstrTooltip,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarButtonID);
+            _Out_  VARIANT *pvarButtonID);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msSiteModeUpdateThumbBarButton)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msSiteModeUpdateThumbBarButton )( 
@@ -7482,7 +7486,7 @@ EXTERN_C const IID IID_IShellUIHelper7;
             /* [annotation][in] */ 
             _In_  BSTR bstrTooltip,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarStyleID);
+            _Out_  VARIANT *pvarStyleID);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msSiteModeShowButtonStyle)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msSiteModeShowButtonStyle )( 
@@ -7502,7 +7506,7 @@ EXTERN_C const IID IID_IShellUIHelper7;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fPreserveState,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *puiFirstRun);
+            _Out_  VARIANT *puiFirstRun);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msAddTrackingProtectionList)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msAddTrackingProtectionList )( 
@@ -7516,13 +7520,13 @@ EXTERN_C const IID IID_IShellUIHelper7;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msTrackingProtectionEnabled )( 
             __RPC__in IShellUIHelper7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msActiveXFilteringEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msActiveXFilteringEnabled )( 
             __RPC__in IShellUIHelper7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper5, msProvisionNetworks)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msProvisionNetworks )( 
@@ -7530,7 +7534,7 @@ EXTERN_C const IID IID_IShellUIHelper7;
             /* [annotation][in] */ 
             _In_  BSTR bstrProvisioningXml,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *puiResult);
+            _Out_  VARIANT *puiResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper5, msReportSafeUrl)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msReportSafeUrl )( 
@@ -7592,7 +7596,7 @@ EXTERN_C const IID IID_IShellUIHelper7;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msPinnedSiteState )( 
             __RPC__in IShellUIHelper7 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarSiteState);
+            _Out_  VARIANT *pvarSiteState);
         
         DECLSPEC_XFGVIRT(IShellUIHelper6, msEnableTileNotificationQueueForSquare150x150)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msEnableTileNotificationQueueForSquare150x150 )( 
@@ -7660,7 +7664,7 @@ EXTERN_C const IID IID_IShellUIHelper7;
             /* [annotation][in] */ 
             _In_  BSTR bstrFlagString,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *vfFlag);
+            _Out_  VARIANT_BOOL *vfFlag);
         
         DECLSPEC_XFGVIRT(IShellUIHelper7, SetExperimentalValue)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetExperimentalValue )( 
@@ -7676,7 +7680,7 @@ EXTERN_C const IID IID_IShellUIHelper7;
             /* [annotation][in] */ 
             _In_  BSTR bstrValueString,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwValue);
+            _Out_  DWORD *pdwValue);
         
         DECLSPEC_XFGVIRT(IShellUIHelper7, ResetAllExperimentalFlagsAndValues)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *ResetAllExperimentalFlagsAndValues )( 
@@ -7688,7 +7692,7 @@ EXTERN_C const IID IID_IShellUIHelper7;
             /* [annotation][in] */ 
             _In_  BSTR bstrUrl,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *flag);
+            _Out_  VARIANT_BOOL *flag);
         
         DECLSPEC_XFGVIRT(IShellUIHelper7, SetNeedIEAutoLaunchFlag)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetNeedIEAutoLaunchFlag )( 
@@ -7704,7 +7708,7 @@ EXTERN_C const IID IID_IShellUIHelper7;
             /* [annotation][in] */ 
             _In_  BSTR bstrUrl,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *exists);
+            _Out_  VARIANT_BOOL *exists);
         
         DECLSPEC_XFGVIRT(IShellUIHelper7, LaunchIE)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *LaunchIE )( 
@@ -8054,19 +8058,19 @@ EXTERN_C const IID IID_IShellUIHelper8;
     public:
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetCVListData( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrResult) = 0;
+            _Out_  BSTR *pbstrResult) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetCVListLocalData( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrResult) = 0;
+            _Out_  BSTR *pbstrResult) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetEMIEListData( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrResult) = 0;
+            _Out_  BSTR *pbstrResult) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetEMIEListLocalData( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrResult) = 0;
+            _Out_  BSTR *pbstrResult) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE OpenFavoritesPane( void) = 0;
         
@@ -8132,7 +8136,7 @@ EXTERN_C const IID IID_IShellUIHelper8;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IShellUIHelper8 * This,
+            __RPC__in IShellUIHelper8 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -8193,7 +8197,7 @@ EXTERN_C const IID IID_IShellUIHelper8;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IShellUIHelper, NavigateAndFind)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *NavigateAndFind )( 
@@ -8240,7 +8244,7 @@ EXTERN_C const IID IID_IShellUIHelper8;
             /* [annotation][in] */ 
             _In_  VARIANT *pvarIn,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarOut);
+            _Out_  VARIANT *pvarOut);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, AddSearchProvider)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddSearchProvider )( 
@@ -8270,19 +8274,19 @@ EXTERN_C const IID IID_IShellUIHelper8;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SqmEnabled )( 
             __RPC__in IShellUIHelper8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, PhishingEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *PhishingEnabled )( 
             __RPC__in IShellUIHelper8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, BrandImageUri)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *BrandImageUri )( 
             __RPC__in IShellUIHelper8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUri);
+            _Out_  BSTR *pbstrUri);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, SkipTabsWelcome)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SkipTabsWelcome )( 
@@ -8304,19 +8308,19 @@ EXTERN_C const IID IID_IShellUIHelper8;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult);
+            _Out_  DWORD *pdwResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, IsSearchMigrated)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsSearchMigrated )( 
             __RPC__in IShellUIHelper8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfMigrated);
+            _Out_  VARIANT_BOOL *pfMigrated);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, DefaultSearchProvider)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *DefaultSearchProvider )( 
             __RPC__in IShellUIHelper8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, RunOnceRequiredSettingsComplete)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RunOnceRequiredSettingsComplete )( 
@@ -8328,13 +8332,13 @@ EXTERN_C const IID IID_IShellUIHelper8;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RunOnceHasShown )( 
             __RPC__in IShellUIHelper8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfShown);
+            _Out_  VARIANT_BOOL *pfShown);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, SearchGuideUrl)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SearchGuideUrl )( 
             __RPC__in IShellUIHelper8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUrl);
+            _Out_  BSTR *pbstrUrl);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, AddService)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddService )( 
@@ -8350,13 +8354,13 @@ EXTERN_C const IID IID_IShellUIHelper8;
             /* [annotation][in] */ 
             _In_  BSTR Verb,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult);
+            _Out_  DWORD *pdwResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, InPrivateFilteringEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *InPrivateFilteringEnabled )( 
             __RPC__in IShellUIHelper8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, AddToFavoritesBar)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddToFavoritesBar )( 
@@ -8391,7 +8395,7 @@ EXTERN_C const IID IID_IShellUIHelper8;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsSuggestedSitesEnabled )( 
             __RPC__in IShellUIHelper8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, EnableSuggestedSites)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnableSuggestedSites )( 
@@ -8417,7 +8421,7 @@ EXTERN_C const IID IID_IShellUIHelper8;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msIsSiteMode )( 
             __RPC__in IShellUIHelper8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfSiteMode);
+            _Out_  VARIANT_BOOL *pfSiteMode);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msSiteModeShowThumbBar)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msSiteModeShowThumbBar )( 
@@ -8431,7 +8435,7 @@ EXTERN_C const IID IID_IShellUIHelper8;
             /* [annotation][in] */ 
             _In_  BSTR bstrTooltip,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarButtonID);
+            _Out_  VARIANT *pvarButtonID);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msSiteModeUpdateThumbBarButton)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msSiteModeUpdateThumbBarButton )( 
@@ -8493,7 +8497,7 @@ EXTERN_C const IID IID_IShellUIHelper8;
             /* [annotation][in] */ 
             _In_  BSTR bstrTooltip,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarStyleID);
+            _Out_  VARIANT *pvarStyleID);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msSiteModeShowButtonStyle)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msSiteModeShowButtonStyle )( 
@@ -8513,7 +8517,7 @@ EXTERN_C const IID IID_IShellUIHelper8;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fPreserveState,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *puiFirstRun);
+            _Out_  VARIANT *puiFirstRun);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msAddTrackingProtectionList)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msAddTrackingProtectionList )( 
@@ -8527,13 +8531,13 @@ EXTERN_C const IID IID_IShellUIHelper8;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msTrackingProtectionEnabled )( 
             __RPC__in IShellUIHelper8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msActiveXFilteringEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msActiveXFilteringEnabled )( 
             __RPC__in IShellUIHelper8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper5, msProvisionNetworks)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msProvisionNetworks )( 
@@ -8541,7 +8545,7 @@ EXTERN_C const IID IID_IShellUIHelper8;
             /* [annotation][in] */ 
             _In_  BSTR bstrProvisioningXml,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *puiResult);
+            _Out_  VARIANT *puiResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper5, msReportSafeUrl)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msReportSafeUrl )( 
@@ -8603,7 +8607,7 @@ EXTERN_C const IID IID_IShellUIHelper8;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msPinnedSiteState )( 
             __RPC__in IShellUIHelper8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarSiteState);
+            _Out_  VARIANT *pvarSiteState);
         
         DECLSPEC_XFGVIRT(IShellUIHelper6, msEnableTileNotificationQueueForSquare150x150)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msEnableTileNotificationQueueForSquare150x150 )( 
@@ -8671,7 +8675,7 @@ EXTERN_C const IID IID_IShellUIHelper8;
             /* [annotation][in] */ 
             _In_  BSTR bstrFlagString,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *vfFlag);
+            _Out_  VARIANT_BOOL *vfFlag);
         
         DECLSPEC_XFGVIRT(IShellUIHelper7, SetExperimentalValue)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetExperimentalValue )( 
@@ -8687,7 +8691,7 @@ EXTERN_C const IID IID_IShellUIHelper8;
             /* [annotation][in] */ 
             _In_  BSTR bstrValueString,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwValue);
+            _Out_  DWORD *pdwValue);
         
         DECLSPEC_XFGVIRT(IShellUIHelper7, ResetAllExperimentalFlagsAndValues)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *ResetAllExperimentalFlagsAndValues )( 
@@ -8699,7 +8703,7 @@ EXTERN_C const IID IID_IShellUIHelper8;
             /* [annotation][in] */ 
             _In_  BSTR bstrUrl,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *flag);
+            _Out_  VARIANT_BOOL *flag);
         
         DECLSPEC_XFGVIRT(IShellUIHelper7, SetNeedIEAutoLaunchFlag)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetNeedIEAutoLaunchFlag )( 
@@ -8715,7 +8719,7 @@ EXTERN_C const IID IID_IShellUIHelper8;
             /* [annotation][in] */ 
             _In_  BSTR bstrUrl,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *exists);
+            _Out_  VARIANT_BOOL *exists);
         
         DECLSPEC_XFGVIRT(IShellUIHelper7, LaunchIE)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *LaunchIE )( 
@@ -8729,25 +8733,25 @@ EXTERN_C const IID IID_IShellUIHelper8;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetCVListData )( 
             __RPC__in IShellUIHelper8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrResult);
+            _Out_  BSTR *pbstrResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper8, GetCVListLocalData)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetCVListLocalData )( 
             __RPC__in IShellUIHelper8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrResult);
+            _Out_  BSTR *pbstrResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper8, GetEMIEListData)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetEMIEListData )( 
             __RPC__in IShellUIHelper8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrResult);
+            _Out_  BSTR *pbstrResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper8, GetEMIEListLocalData)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetEMIEListLocalData )( 
             __RPC__in IShellUIHelper8 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrResult);
+            _Out_  BSTR *pbstrResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper8, OpenFavoritesPane)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *OpenFavoritesPane )( 
@@ -9125,7 +9129,7 @@ EXTERN_C const IID IID_IShellUIHelper9;
     public:
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE GetOSSku( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult) = 0;
+            _Out_  DWORD *pdwResult) = 0;
         
     };
     
@@ -9183,7 +9187,7 @@ EXTERN_C const IID IID_IShellUIHelper9;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IShellUIHelper9 * This,
+            __RPC__in IShellUIHelper9 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -9244,7 +9248,7 @@ EXTERN_C const IID IID_IShellUIHelper9;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IShellUIHelper, NavigateAndFind)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *NavigateAndFind )( 
@@ -9291,7 +9295,7 @@ EXTERN_C const IID IID_IShellUIHelper9;
             /* [annotation][in] */ 
             _In_  VARIANT *pvarIn,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarOut);
+            _Out_  VARIANT *pvarOut);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, AddSearchProvider)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddSearchProvider )( 
@@ -9321,19 +9325,19 @@ EXTERN_C const IID IID_IShellUIHelper9;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SqmEnabled )( 
             __RPC__in IShellUIHelper9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, PhishingEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *PhishingEnabled )( 
             __RPC__in IShellUIHelper9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, BrandImageUri)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *BrandImageUri )( 
             __RPC__in IShellUIHelper9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUri);
+            _Out_  BSTR *pbstrUri);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, SkipTabsWelcome)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SkipTabsWelcome )( 
@@ -9355,19 +9359,19 @@ EXTERN_C const IID IID_IShellUIHelper9;
             /* [annotation][in] */ 
             _In_  BSTR URL,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult);
+            _Out_  DWORD *pdwResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, IsSearchMigrated)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsSearchMigrated )( 
             __RPC__in IShellUIHelper9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfMigrated);
+            _Out_  VARIANT_BOOL *pfMigrated);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, DefaultSearchProvider)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *DefaultSearchProvider )( 
             __RPC__in IShellUIHelper9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, RunOnceRequiredSettingsComplete)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RunOnceRequiredSettingsComplete )( 
@@ -9379,13 +9383,13 @@ EXTERN_C const IID IID_IShellUIHelper9;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *RunOnceHasShown )( 
             __RPC__in IShellUIHelper9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfShown);
+            _Out_  VARIANT_BOOL *pfShown);
         
         DECLSPEC_XFGVIRT(IShellUIHelper2, SearchGuideUrl)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SearchGuideUrl )( 
             __RPC__in IShellUIHelper9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrUrl);
+            _Out_  BSTR *pbstrUrl);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, AddService)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddService )( 
@@ -9401,13 +9405,13 @@ EXTERN_C const IID IID_IShellUIHelper9;
             /* [annotation][in] */ 
             _In_  BSTR Verb,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult);
+            _Out_  DWORD *pdwResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, InPrivateFilteringEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *InPrivateFilteringEnabled )( 
             __RPC__in IShellUIHelper9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, AddToFavoritesBar)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *AddToFavoritesBar )( 
@@ -9442,7 +9446,7 @@ EXTERN_C const IID IID_IShellUIHelper9;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *IsSuggestedSitesEnabled )( 
             __RPC__in IShellUIHelper9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper3, EnableSuggestedSites)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *EnableSuggestedSites )( 
@@ -9468,7 +9472,7 @@ EXTERN_C const IID IID_IShellUIHelper9;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msIsSiteMode )( 
             __RPC__in IShellUIHelper9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfSiteMode);
+            _Out_  VARIANT_BOOL *pfSiteMode);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msSiteModeShowThumbBar)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msSiteModeShowThumbBar )( 
@@ -9482,7 +9486,7 @@ EXTERN_C const IID IID_IShellUIHelper9;
             /* [annotation][in] */ 
             _In_  BSTR bstrTooltip,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarButtonID);
+            _Out_  VARIANT *pvarButtonID);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msSiteModeUpdateThumbBarButton)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msSiteModeUpdateThumbBarButton )( 
@@ -9544,7 +9548,7 @@ EXTERN_C const IID IID_IShellUIHelper9;
             /* [annotation][in] */ 
             _In_  BSTR bstrTooltip,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarStyleID);
+            _Out_  VARIANT *pvarStyleID);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msSiteModeShowButtonStyle)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msSiteModeShowButtonStyle )( 
@@ -9564,7 +9568,7 @@ EXTERN_C const IID IID_IShellUIHelper9;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL fPreserveState,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *puiFirstRun);
+            _Out_  VARIANT *puiFirstRun);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msAddTrackingProtectionList)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msAddTrackingProtectionList )( 
@@ -9578,13 +9582,13 @@ EXTERN_C const IID IID_IShellUIHelper9;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msTrackingProtectionEnabled )( 
             __RPC__in IShellUIHelper9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper4, msActiveXFilteringEnabled)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msActiveXFilteringEnabled )( 
             __RPC__in IShellUIHelper9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pfEnabled);
+            _Out_  VARIANT_BOOL *pfEnabled);
         
         DECLSPEC_XFGVIRT(IShellUIHelper5, msProvisionNetworks)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msProvisionNetworks )( 
@@ -9592,7 +9596,7 @@ EXTERN_C const IID IID_IShellUIHelper9;
             /* [annotation][in] */ 
             _In_  BSTR bstrProvisioningXml,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *puiResult);
+            _Out_  VARIANT *puiResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper5, msReportSafeUrl)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msReportSafeUrl )( 
@@ -9654,7 +9658,7 @@ EXTERN_C const IID IID_IShellUIHelper9;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msPinnedSiteState )( 
             __RPC__in IShellUIHelper9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarSiteState);
+            _Out_  VARIANT *pvarSiteState);
         
         DECLSPEC_XFGVIRT(IShellUIHelper6, msEnableTileNotificationQueueForSquare150x150)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *msEnableTileNotificationQueueForSquare150x150 )( 
@@ -9722,7 +9726,7 @@ EXTERN_C const IID IID_IShellUIHelper9;
             /* [annotation][in] */ 
             _In_  BSTR bstrFlagString,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *vfFlag);
+            _Out_  VARIANT_BOOL *vfFlag);
         
         DECLSPEC_XFGVIRT(IShellUIHelper7, SetExperimentalValue)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetExperimentalValue )( 
@@ -9738,7 +9742,7 @@ EXTERN_C const IID IID_IShellUIHelper9;
             /* [annotation][in] */ 
             _In_  BSTR bstrValueString,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwValue);
+            _Out_  DWORD *pdwValue);
         
         DECLSPEC_XFGVIRT(IShellUIHelper7, ResetAllExperimentalFlagsAndValues)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *ResetAllExperimentalFlagsAndValues )( 
@@ -9750,7 +9754,7 @@ EXTERN_C const IID IID_IShellUIHelper9;
             /* [annotation][in] */ 
             _In_  BSTR bstrUrl,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *flag);
+            _Out_  VARIANT_BOOL *flag);
         
         DECLSPEC_XFGVIRT(IShellUIHelper7, SetNeedIEAutoLaunchFlag)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *SetNeedIEAutoLaunchFlag )( 
@@ -9766,7 +9770,7 @@ EXTERN_C const IID IID_IShellUIHelper9;
             /* [annotation][in] */ 
             _In_  BSTR bstrUrl,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *exists);
+            _Out_  VARIANT_BOOL *exists);
         
         DECLSPEC_XFGVIRT(IShellUIHelper7, LaunchIE)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *LaunchIE )( 
@@ -9780,25 +9784,25 @@ EXTERN_C const IID IID_IShellUIHelper9;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetCVListData )( 
             __RPC__in IShellUIHelper9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrResult);
+            _Out_  BSTR *pbstrResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper8, GetCVListLocalData)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetCVListLocalData )( 
             __RPC__in IShellUIHelper9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrResult);
+            _Out_  BSTR *pbstrResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper8, GetEMIEListData)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetEMIEListData )( 
             __RPC__in IShellUIHelper9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrResult);
+            _Out_  BSTR *pbstrResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper8, GetEMIEListLocalData)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetEMIEListLocalData )( 
             __RPC__in IShellUIHelper9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrResult);
+            _Out_  BSTR *pbstrResult);
         
         DECLSPEC_XFGVIRT(IShellUIHelper8, OpenFavoritesPane)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *OpenFavoritesPane )( 
@@ -9818,7 +9822,7 @@ EXTERN_C const IID IID_IShellUIHelper9;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *GetOSSku )( 
             __RPC__in IShellUIHelper9 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwResult);
+            _Out_  DWORD *pdwResult);
         
         END_INTERFACE
     } IShellUIHelper9Vtbl;
@@ -10246,7 +10250,7 @@ EXTERN_C const IID DIID_DShellNameSpaceEvents;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            DShellNameSpaceEvents * This,
+            __RPC__in DShellNameSpaceEvents * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -10345,15 +10349,15 @@ EXTERN_C const IID IID_IShellFavoritesNameSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SubscriptionsEnabled( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool) = 0;
+            _Out_  VARIANT_BOOL *pBool) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateSubscriptionForSelection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool) = 0;
+            _Out_  VARIANT_BOOL *pBool) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE DeleteSubscriptionForSelection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool) = 0;
+            _Out_  VARIANT_BOOL *pBool) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetRoot( 
             /* [annotation][in] */ 
@@ -10415,7 +10419,7 @@ EXTERN_C const IID IID_IShellFavoritesNameSpace;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IShellFavoritesNameSpace * This,
+            __RPC__in IShellFavoritesNameSpace * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -10475,19 +10479,19 @@ EXTERN_C const IID IID_IShellFavoritesNameSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SubscriptionsEnabled )( 
             __RPC__in IShellFavoritesNameSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IShellFavoritesNameSpace, CreateSubscriptionForSelection)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateSubscriptionForSelection )( 
             __RPC__in IShellFavoritesNameSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IShellFavoritesNameSpace, DeleteSubscriptionForSelection)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DeleteSubscriptionForSelection )( 
             __RPC__in IShellFavoritesNameSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IShellFavoritesNameSpace, SetRoot)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetRoot )( 
@@ -10598,7 +10602,7 @@ EXTERN_C const IID IID_IShellNameSpace;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_EnumOptions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pgrfEnumFlags) = 0;
+            _Out_  LONG *pgrfEnumFlags) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_EnumOptions( 
             /* [annotation][in] */ 
@@ -10606,7 +10610,7 @@ EXTERN_C const IID IID_IShellNameSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SelectedItem( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **pItem) = 0;
+            _Out_  IDispatch **pItem) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_SelectedItem( 
             /* [annotation][in] */ 
@@ -10614,7 +10618,7 @@ EXTERN_C const IID IID_IShellNameSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Root( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvar) = 0;
+            _Out_  VARIANT *pvar) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Root( 
             /* [annotation][in] */ 
@@ -10622,7 +10626,7 @@ EXTERN_C const IID IID_IShellNameSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Depth( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *piDepth) = 0;
+            _Out_  int *piDepth) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Depth( 
             /* [annotation][in] */ 
@@ -10630,7 +10634,7 @@ EXTERN_C const IID IID_IShellNameSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Mode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT *puMode) = 0;
+            _Out_  UINT *puMode) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Mode( 
             /* [annotation][in] */ 
@@ -10638,7 +10642,7 @@ EXTERN_C const IID IID_IShellNameSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Flags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwFlags) = 0;
+            _Out_  DWORD *pdwFlags) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Flags( 
             /* [annotation][in] */ 
@@ -10650,11 +10654,11 @@ EXTERN_C const IID IID_IShellNameSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TVFlags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *dwFlags) = 0;
+            _Out_  DWORD *dwFlags) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Columns( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrColumns) = 0;
+            _Out_  BSTR *bstrColumns) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Columns( 
             /* [annotation][in] */ 
@@ -10662,7 +10666,7 @@ EXTERN_C const IID IID_IShellNameSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CountViewTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *piTypes) = 0;
+            _Out_  int *piTypes) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SetViewType( 
             /* [annotation][in] */ 
@@ -10670,7 +10674,7 @@ EXTERN_C const IID IID_IShellNameSpace;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE SelectedItems( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppid) = 0;
+            _Out_  IDispatch **ppid) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Expand( 
             /* [annotation][in] */ 
@@ -10735,7 +10739,7 @@ EXTERN_C const IID IID_IShellNameSpace;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IShellNameSpace * This,
+            __RPC__in IShellNameSpace * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -10795,19 +10799,19 @@ EXTERN_C const IID IID_IShellNameSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SubscriptionsEnabled )( 
             __RPC__in IShellNameSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IShellFavoritesNameSpace, CreateSubscriptionForSelection)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateSubscriptionForSelection )( 
             __RPC__in IShellNameSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IShellFavoritesNameSpace, DeleteSubscriptionForSelection)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *DeleteSubscriptionForSelection )( 
             __RPC__in IShellNameSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pBool);
+            _Out_  VARIANT_BOOL *pBool);
         
         DECLSPEC_XFGVIRT(IShellFavoritesNameSpace, SetRoot)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetRoot )( 
@@ -10819,7 +10823,7 @@ EXTERN_C const IID IID_IShellNameSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnumOptions )( 
             __RPC__in IShellNameSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pgrfEnumFlags);
+            _Out_  LONG *pgrfEnumFlags);
         
         DECLSPEC_XFGVIRT(IShellNameSpace, put_EnumOptions)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_EnumOptions )( 
@@ -10831,7 +10835,7 @@ EXTERN_C const IID IID_IShellNameSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SelectedItem )( 
             __RPC__in IShellNameSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **pItem);
+            _Out_  IDispatch **pItem);
         
         DECLSPEC_XFGVIRT(IShellNameSpace, put_SelectedItem)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SelectedItem )( 
@@ -10843,7 +10847,7 @@ EXTERN_C const IID IID_IShellNameSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Root )( 
             __RPC__in IShellNameSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvar);
+            _Out_  VARIANT *pvar);
         
         DECLSPEC_XFGVIRT(IShellNameSpace, put_Root)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Root )( 
@@ -10855,7 +10859,7 @@ EXTERN_C const IID IID_IShellNameSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Depth )( 
             __RPC__in IShellNameSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *piDepth);
+            _Out_  int *piDepth);
         
         DECLSPEC_XFGVIRT(IShellNameSpace, put_Depth)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Depth )( 
@@ -10867,7 +10871,7 @@ EXTERN_C const IID IID_IShellNameSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Mode )( 
             __RPC__in IShellNameSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  UINT *puMode);
+            _Out_  UINT *puMode);
         
         DECLSPEC_XFGVIRT(IShellNameSpace, put_Mode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Mode )( 
@@ -10879,7 +10883,7 @@ EXTERN_C const IID IID_IShellNameSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Flags )( 
             __RPC__in IShellNameSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwFlags);
+            _Out_  DWORD *pdwFlags);
         
         DECLSPEC_XFGVIRT(IShellNameSpace, put_Flags)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Flags )( 
@@ -10897,13 +10901,13 @@ EXTERN_C const IID IID_IShellNameSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TVFlags )( 
             __RPC__in IShellNameSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *dwFlags);
+            _Out_  DWORD *dwFlags);
         
         DECLSPEC_XFGVIRT(IShellNameSpace, get_Columns)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Columns )( 
             __RPC__in IShellNameSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *bstrColumns);
+            _Out_  BSTR *bstrColumns);
         
         DECLSPEC_XFGVIRT(IShellNameSpace, put_Columns)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Columns )( 
@@ -10915,7 +10919,7 @@ EXTERN_C const IID IID_IShellNameSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CountViewTypes )( 
             __RPC__in IShellNameSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  int *piTypes);
+            _Out_  int *piTypes);
         
         DECLSPEC_XFGVIRT(IShellNameSpace, SetViewType)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SetViewType )( 
@@ -10927,7 +10931,7 @@ EXTERN_C const IID IID_IShellNameSpace;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *SelectedItems )( 
             __RPC__in IShellNameSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IDispatch **ppid);
+            _Out_  IDispatch **ppid);
         
         DECLSPEC_XFGVIRT(IShellNameSpace, Expand)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Expand )( 
@@ -11119,46 +11123,46 @@ EXTERN_C const IID IID_IScriptErrorList;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE canAdvanceError( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfCanAdvance) = 0;
+            _Out_  BOOL *pfCanAdvance) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE canRetreatError( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfCanRetreat) = 0;
+            _Out_  BOOL *pfCanRetreat) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE getErrorLine( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plLine) = 0;
+            _Out_  LONG *plLine) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE getErrorChar( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plChar) = 0;
+            _Out_  LONG *plChar) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE getErrorCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plCode) = 0;
+            _Out_  LONG *plCode) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE getErrorMsg( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pstr) = 0;
+            _Out_  BSTR *pstr) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE getErrorUrl( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pstr) = 0;
+            _Out_  BSTR *pstr) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE getAlwaysShowLockState( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfAlwaysShowLocked) = 0;
+            _Out_  BOOL *pfAlwaysShowLocked) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE getDetailsPaneOpen( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfDetailsPaneOpen) = 0;
+            _Out_  BOOL *pfDetailsPaneOpen) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE setDetailsPaneOpen( 
             BOOL fDetailsPaneOpen) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE getPerErrorDisplay( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfPerErrorDisplay) = 0;
+            _Out_  BOOL *pfPerErrorDisplay) = 0;
         
         virtual /* [id] */ HRESULT STDMETHODCALLTYPE setPerErrorDisplay( 
             BOOL fPerErrorDisplay) = 0;
@@ -11219,7 +11223,7 @@ EXTERN_C const IID IID_IScriptErrorList;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IScriptErrorList * This,
+            __RPC__in IScriptErrorList * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -11249,55 +11253,55 @@ EXTERN_C const IID IID_IScriptErrorList;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *canAdvanceError )( 
             __RPC__in IScriptErrorList * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfCanAdvance);
+            _Out_  BOOL *pfCanAdvance);
         
         DECLSPEC_XFGVIRT(IScriptErrorList, canRetreatError)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *canRetreatError )( 
             __RPC__in IScriptErrorList * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfCanRetreat);
+            _Out_  BOOL *pfCanRetreat);
         
         DECLSPEC_XFGVIRT(IScriptErrorList, getErrorLine)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *getErrorLine )( 
             __RPC__in IScriptErrorList * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plLine);
+            _Out_  LONG *plLine);
         
         DECLSPEC_XFGVIRT(IScriptErrorList, getErrorChar)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *getErrorChar )( 
             __RPC__in IScriptErrorList * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plChar);
+            _Out_  LONG *plChar);
         
         DECLSPEC_XFGVIRT(IScriptErrorList, getErrorCode)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *getErrorCode )( 
             __RPC__in IScriptErrorList * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *plCode);
+            _Out_  LONG *plCode);
         
         DECLSPEC_XFGVIRT(IScriptErrorList, getErrorMsg)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *getErrorMsg )( 
             __RPC__in IScriptErrorList * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pstr);
+            _Out_  BSTR *pstr);
         
         DECLSPEC_XFGVIRT(IScriptErrorList, getErrorUrl)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *getErrorUrl )( 
             __RPC__in IScriptErrorList * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pstr);
+            _Out_  BSTR *pstr);
         
         DECLSPEC_XFGVIRT(IScriptErrorList, getAlwaysShowLockState)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *getAlwaysShowLockState )( 
             __RPC__in IScriptErrorList * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfAlwaysShowLocked);
+            _Out_  BOOL *pfAlwaysShowLocked);
         
         DECLSPEC_XFGVIRT(IScriptErrorList, getDetailsPaneOpen)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *getDetailsPaneOpen )( 
             __RPC__in IScriptErrorList * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfDetailsPaneOpen);
+            _Out_  BOOL *pfDetailsPaneOpen);
         
         DECLSPEC_XFGVIRT(IScriptErrorList, setDetailsPaneOpen)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *setDetailsPaneOpen )( 
@@ -11308,7 +11312,7 @@ EXTERN_C const IID IID_IScriptErrorList;
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *getPerErrorDisplay )( 
             __RPC__in IScriptErrorList * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfPerErrorDisplay);
+            _Out_  BOOL *pfPerErrorDisplay);
         
         DECLSPEC_XFGVIRT(IScriptErrorList, setPerErrorDisplay)
         /* [id] */ HRESULT ( STDMETHODCALLTYPE *setPerErrorDisplay )( 
@@ -11416,6 +11420,10 @@ CScriptErrorList;
 /* interface __MIDL_itf_exdisp_0000_0001 */
 /* [local] */ 
 
+_Win32_AnnotateParameter_(IShellWindows::FindWindowSW, swClass, _Win32_AssociatedEnum_(ShellWindowTypeConstants));
+_Win32_AnnotateParameter_(IShellWindows::Register, swClass, _Win32_AssociatedEnum_(ShellWindowTypeConstants));
+_Win32_AnnotateParameter_(IShellWindows::RegisterPending, swClass, _Win32_AssociatedEnum_(ShellWindowTypeConstants));
+_Win32_AnnotateParameter_(IShellWindows::FindWindowSW, swfwOptions, _Win32_AssociatedEnum_(ShellWindowFindWindowOptions));
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
 

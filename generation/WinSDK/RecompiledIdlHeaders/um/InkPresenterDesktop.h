@@ -101,6 +101,13 @@ extern "C"{
 /* interface __MIDL_itf_inkpresenterdesktop_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_10240_ IInkCommitRequestHandler;
+struct _Win32_SupportedOS_10240_ IInkDesktopHost;
+struct _Win32_SupportedOS_10240_ IInkHostWorkItem;
+struct _Win32_SupportedOS_10240_ IInkPresenterDesktop;
+#endif
 #pragma once
 #include <winapifamily.h>
 #pragma region Desktop Family
@@ -213,7 +220,7 @@ EXTERN_C const IID IID_IInkPresenterDesktop;
             /* [annotation][in] */ 
             _In_  IUnknown *rootVisual,
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *device) = 0;
+            _In_opt_  IUnknown *device) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetCommitRequestHandler( 
             /* [annotation][in] */ 
@@ -264,7 +271,7 @@ EXTERN_C const IID IID_IInkPresenterDesktop;
             /* [annotation][in] */ 
             _In_  IUnknown *rootVisual,
             /* [annotation][unique][in] */ 
-            _In_  IUnknown *device);
+            _In_opt_  IUnknown *device);
         
         DECLSPEC_XFGVIRT(IInkPresenterDesktop, SetCommitRequestHandler)
         HRESULT ( STDMETHODCALLTYPE *SetCommitRequestHandler )( 

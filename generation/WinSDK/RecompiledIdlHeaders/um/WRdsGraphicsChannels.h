@@ -80,6 +80,12 @@ extern "C"{
 /* interface __MIDL_itf_wrdsgraphicschannels_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IWRdsGraphicsChannel;
+struct _Win32_SupportedOS_Windows8_ IWRdsGraphicsChannelEvents;
+struct _Win32_SupportedOS_Windows8_ IWRdsGraphicsChannelManager;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -426,7 +432,7 @@ EXTERN_C const IID IID_IWRdsGraphicsChannelManager;
             /* [annotation][in] */ 
             _In_  WRdsGraphicsChannelType channelType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWRdsGraphicsChannel **ppVirtualChannel) = 0;
+            _Out_  IWRdsGraphicsChannel **ppVirtualChannel) = 0;
         
     };
     
@@ -461,7 +467,7 @@ EXTERN_C const IID IID_IWRdsGraphicsChannelManager;
             /* [annotation][in] */ 
             _In_  WRdsGraphicsChannelType channelType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IWRdsGraphicsChannel **ppVirtualChannel);
+            _Out_  IWRdsGraphicsChannel **ppVirtualChannel);
         
         END_INTERFACE
     } IWRdsGraphicsChannelManagerVtbl;

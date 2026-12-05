@@ -1061,6 +1061,66 @@ extern "C"{
 /* interface __MIDL_itf_tuner_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IComponent;
+struct _Win32_SupportedOS_WindowsVista_ IAnalogAudioComponentType;
+struct _Win32_SupportedOS_WindowsVista_ IAnalogLocator;
+struct _Win32_SupportedOS_WindowsXP_ IAnalogRadioTuningSpace;
+struct _Win32_SupportedOS_WindowsXP_ IAnalogTVTuningSpace;
+struct _Win32_SupportedOS_WindowsXP_ IATSCChannelTuneRequest;
+struct _Win32_SupportedOS_WindowsXP_ IATSCComponentType;
+struct _Win32_SupportedOS_WindowsXP_ IATSCLocator;
+struct _Win32_SupportedOS_WindowsVista_ IATSCLocator2;
+struct _Win32_SupportedOS_WindowsXP_ IATSCTuningSpace;
+struct _Win32_SupportedOS_WindowsXP_ IAuxInTuningSpace;
+struct _Win32_SupportedOS_Windows7_ IBDACreateTuneRequestEx;
+struct _Win32_SupportedOS_Windows7_ IChannelIDTuneRequest;
+struct _Win32_SupportedOS_WindowsXP_ IChannelTuneRequest;
+struct _Win32_SupportedOS_WindowsXP_ IComponents;
+struct _Win32_SupportedOS_WindowsXP_ IComponentType;
+struct _Win32_SupportedOS_WindowsXP_ IComponentTypes;
+struct _Win32_SupportedOS_WindowsVista_ IDigitalCableLocator;
+struct _Win32_SupportedOS_WindowsVista_ IDigitalCableTuneRequest;
+struct _Win32_SupportedOS_WindowsVista_ IDigitalCableTuningSpace;
+struct _Win32_SupportedOS_WindowsVista_ IDigitalLocator;
+struct _Win32_SupportedOS_WindowsXP_ IDVBCLocator;
+struct _Win32_SupportedOS_WindowsXP_ IDVBSLocator;
+struct _Win32_SupportedOS_Windows7_ IDVBSLocator2;
+struct _Win32_SupportedOS_WindowsXP_ IDVBSTuningSpace;
+struct _Win32_SupportedOS_WindowsXP_ IDVBTLocator;
+struct _Win32_SupportedOS_Windows7_ IDVBTLocator2;
+struct _Win32_SupportedOS_WindowsXP_ IDVBTuneRequest;
+struct _Win32_SupportedOS_WindowsXP_ IDVBTuningSpace;
+struct _Win32_SupportedOS_WindowsXP_ IDVBTuningSpace2;
+struct _Win32_SupportedOS_WindowsXP_ IEnumComponents;
+struct _Win32_SupportedOS_WindowsXP_ IEnumComponentTypes;
+struct _Win32_SupportedOS_WindowsXP_ IEnumTuningSpaces;
+struct _Win32_SupportedOS_Windows7_ IESCloseMmiEvent;
+struct _Win32_SupportedOS_Windows7_ IESEventService;
+struct _Win32_SupportedOS_Windows7_ IESEventServiceConfiguration;
+struct _Win32_SupportedOS_Windows7_ IESFileExpiryDateEvent;
+struct _Win32_SupportedOS_Windows7_ IESIsdbCasResponseEvent;
+struct _Win32_SupportedOS_Windows7_ IESLicenseRenewalResultEvent;
+struct _Win32_SupportedOS_Windows7_ IESOpenMmiEvent;
+struct _Win32_SupportedOS_Windows7_ IESRequestTunerEvent;
+struct _Win32_SupportedOS_Windows7_ IESValueUpdatedEvent;
+struct _Win32_SupportedOS_WindowsXP_ ILanguageComponentType;
+struct _Win32_SupportedOS_WindowsXP_ ILocator;
+struct _Win32_SupportedOS_WindowsXP_ IMPEG2Component;
+struct _Win32_SupportedOS_WindowsXP_ IMPEG2ComponentType;
+struct _Win32_SupportedOS_WindowsXP_ IMPEG2TuneRequest;
+struct _Win32_SupportedOS_WindowsXP_ IMPEG2TuneRequestFactory;
+struct _Win32_SupportedOS_WindowsXP_ IMPEG2TuneRequestSupport;
+struct _Win32_SupportedOS_Windows7_ IPersistTuneXml;
+struct _Win32_SupportedOS_Windows7_ IPersistTuneXmlUtility;
+struct _Win32_SupportedOS_Windows7_ IPersistTuneXmlUtility2;
+struct _Win32_SupportedOS_Windows7_ ITunerCapEx;
+struct _Win32_SupportedOS_WindowsXP_ ITuneRequest;
+struct _Win32_SupportedOS_WindowsXP_ ITuningSpace;
+struct _Win32_SupportedOS_WindowsXP_ ITuningSpaceContainer;
+struct _Win32_SupportedOS_WindowsXP_ ITuningSpaces;
+#endif
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -1237,21 +1297,21 @@ EXTERN_C const IID IID_ITuningSpaces;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Count) = 0;
+            _Out_  long *Count) = 0;
         
         virtual /* [restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **NewEnum) = 0;
+            _Out_  IEnumVARIANT **NewEnum) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **TuningSpace) = 0;
+            _Out_  ITuningSpace **TuningSpace) = 0;
         
         virtual /* [helpstring][restricted][hidden][propget] */ HRESULT STDMETHODCALLTYPE get_EnumTuningSpaces( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTuningSpaces **NewEnum) = 0;
+            _Out_  IEnumTuningSpaces **NewEnum) = 0;
         
     };
     
@@ -1309,7 +1369,7 @@ EXTERN_C const IID IID_ITuningSpaces;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ITuningSpaces * This,
+            __RPC__in ITuningSpaces * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1331,13 +1391,13 @@ EXTERN_C const IID IID_ITuningSpaces;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ITuningSpaces * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Count);
+            _Out_  long *Count);
         
         DECLSPEC_XFGVIRT(ITuningSpaces, get__NewEnum)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ITuningSpaces * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **NewEnum);
+            _Out_  IEnumVARIANT **NewEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpaces, get_Item)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -1345,13 +1405,13 @@ EXTERN_C const IID IID_ITuningSpaces;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **TuningSpace);
+            _Out_  ITuningSpace **TuningSpace);
         
         DECLSPEC_XFGVIRT(ITuningSpaces, get_EnumTuningSpaces)
         /* [helpstring][restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnumTuningSpaces )( 
             __RPC__in ITuningSpaces * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTuningSpaces **NewEnum);
+            _Out_  IEnumTuningSpaces **NewEnum);
         
         END_INTERFACE
     } ITuningSpacesVtbl;
@@ -1429,17 +1489,17 @@ EXTERN_C const IID IID_ITuningSpaceContainer;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Count) = 0;
+            _Out_  long *Count) = 0;
         
         virtual /* [restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **NewEnum) = 0;
+            _Out_  IEnumVARIANT **NewEnum) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **TuningSpace) = 0;
+            _Out_  ITuningSpace **TuningSpace) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Item( 
             /* [annotation][in] */ 
@@ -1451,35 +1511,35 @@ EXTERN_C const IID IID_ITuningSpaceContainer;
             /* [annotation][in] */ 
             _In_  BSTR SpaceCLSID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpaces **NewColl) = 0;
+            _Out_  ITuningSpaces **NewColl) = 0;
         
         virtual /* [helpstring][restricted][hidden] */ HRESULT STDMETHODCALLTYPE _TuningSpacesForCLSID( 
             /* [annotation][in] */ 
             _In_  REFCLSID SpaceCLSID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpaces **NewColl) = 0;
+            _Out_  ITuningSpaces **NewColl) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE TuningSpacesForName( 
             /* [annotation][in] */ 
             _In_  BSTR Name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpaces **NewColl) = 0;
+            _Out_  ITuningSpaces **NewColl) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE FindID( 
             /* [annotation][in] */ 
             _In_  ITuningSpace *TuningSpace,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ID) = 0;
+            _Out_  long *ID) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
             _In_  ITuningSpace *TuningSpace,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *NewIndex) = 0;
+            _Out_  VARIANT *NewIndex) = 0;
         
         virtual /* [helpstring][restricted][hidden][propget] */ HRESULT STDMETHODCALLTYPE get_EnumTuningSpaces( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTuningSpaces **ppEnum) = 0;
+            _Out_  IEnumTuningSpaces **ppEnum) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Remove( 
             /* [annotation][in] */ 
@@ -1487,7 +1547,7 @@ EXTERN_C const IID IID_ITuningSpaceContainer;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_MaxCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxCount) = 0;
+            _Out_  long *MaxCount) = 0;
         
         virtual /* [helpstring][restricted][hidden][propput] */ HRESULT STDMETHODCALLTYPE put_MaxCount( 
             /* [annotation][in] */ 
@@ -1549,7 +1609,7 @@ EXTERN_C const IID IID_ITuningSpaceContainer;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ITuningSpaceContainer * This,
+            __RPC__in ITuningSpaceContainer * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1571,13 +1631,13 @@ EXTERN_C const IID IID_ITuningSpaceContainer;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ITuningSpaceContainer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Count);
+            _Out_  long *Count);
         
         DECLSPEC_XFGVIRT(ITuningSpaceContainer, get__NewEnum)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ITuningSpaceContainer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **NewEnum);
+            _Out_  IEnumVARIANT **NewEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpaceContainer, get_Item)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -1585,7 +1645,7 @@ EXTERN_C const IID IID_ITuningSpaceContainer;
             /* [annotation][in] */ 
             _In_  VARIANT varIndex,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **TuningSpace);
+            _Out_  ITuningSpace **TuningSpace);
         
         DECLSPEC_XFGVIRT(ITuningSpaceContainer, put_Item)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Item )( 
@@ -1601,7 +1661,7 @@ EXTERN_C const IID IID_ITuningSpaceContainer;
             /* [annotation][in] */ 
             _In_  BSTR SpaceCLSID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpaces **NewColl);
+            _Out_  ITuningSpaces **NewColl);
         
         DECLSPEC_XFGVIRT(ITuningSpaceContainer, _TuningSpacesForCLSID)
         /* [helpstring][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *_TuningSpacesForCLSID )( 
@@ -1609,7 +1669,7 @@ EXTERN_C const IID IID_ITuningSpaceContainer;
             /* [annotation][in] */ 
             _In_  REFCLSID SpaceCLSID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpaces **NewColl);
+            _Out_  ITuningSpaces **NewColl);
         
         DECLSPEC_XFGVIRT(ITuningSpaceContainer, TuningSpacesForName)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *TuningSpacesForName )( 
@@ -1617,7 +1677,7 @@ EXTERN_C const IID IID_ITuningSpaceContainer;
             /* [annotation][in] */ 
             _In_  BSTR Name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpaces **NewColl);
+            _Out_  ITuningSpaces **NewColl);
         
         DECLSPEC_XFGVIRT(ITuningSpaceContainer, FindID)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *FindID )( 
@@ -1625,7 +1685,7 @@ EXTERN_C const IID IID_ITuningSpaceContainer;
             /* [annotation][in] */ 
             _In_  ITuningSpace *TuningSpace,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ID);
+            _Out_  long *ID);
         
         DECLSPEC_XFGVIRT(ITuningSpaceContainer, Add)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -1633,13 +1693,13 @@ EXTERN_C const IID IID_ITuningSpaceContainer;
             /* [annotation][in] */ 
             _In_  ITuningSpace *TuningSpace,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *NewIndex);
+            _Out_  VARIANT *NewIndex);
         
         DECLSPEC_XFGVIRT(ITuningSpaceContainer, get_EnumTuningSpaces)
         /* [helpstring][restricted][hidden][propget] */ HRESULT ( STDMETHODCALLTYPE *get_EnumTuningSpaces )( 
             __RPC__in ITuningSpaceContainer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTuningSpaces **ppEnum);
+            _Out_  IEnumTuningSpaces **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpaceContainer, Remove)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Remove )( 
@@ -1651,7 +1711,7 @@ EXTERN_C const IID IID_ITuningSpaceContainer;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaxCount )( 
             __RPC__in ITuningSpaceContainer * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxCount);
+            _Out_  long *MaxCount);
         
         DECLSPEC_XFGVIRT(ITuningSpaceContainer, put_MaxCount)
         /* [helpstring][restricted][hidden][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MaxCount )( 
@@ -1762,7 +1822,7 @@ EXTERN_C const IID IID_ITuningSpace;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UniqueName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name) = 0;
+            _Out_  BSTR *Name) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_UniqueName( 
             /* [annotation][in] */ 
@@ -1770,7 +1830,7 @@ EXTERN_C const IID IID_ITuningSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_FriendlyName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name) = 0;
+            _Out_  BSTR *Name) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_FriendlyName( 
             /* [annotation][in] */ 
@@ -1778,11 +1838,11 @@ EXTERN_C const IID IID_ITuningSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CLSID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *SpaceCLSID) = 0;
+            _Out_  BSTR *SpaceCLSID) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NetworkType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *NetworkTypeGuid) = 0;
+            _Out_  BSTR *NetworkTypeGuid) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_NetworkType( 
             /* [annotation][in] */ 
@@ -1790,7 +1850,7 @@ EXTERN_C const IID IID_ITuningSpace;
         
         virtual /* [restricted][hidden][helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__NetworkType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *NetworkTypeGuid) = 0;
+            _Out_  GUID *NetworkTypeGuid) = 0;
         
         virtual /* [restricted][hidden][helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put__NetworkType( 
             /* [annotation][in] */ 
@@ -1798,19 +1858,19 @@ EXTERN_C const IID IID_ITuningSpace;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateTuneRequest( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest) = 0;
+            _Out_  ITuneRequest **TuneRequest) = 0;
         
         virtual /* [restricted][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumCategoryGUIDs( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumGUID **ppEnum) = 0;
+            _Out_  IEnumGUID **ppEnum) = 0;
         
         virtual /* [restricted][hidden][id] */ HRESULT STDMETHODCALLTYPE EnumDeviceMonikers( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumMoniker **ppEnum) = 0;
+            _Out_  IEnumMoniker **ppEnum) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_DefaultPreferredComponentTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentTypes **ComponentTypes) = 0;
+            _Out_  IComponentTypes **ComponentTypes) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_DefaultPreferredComponentTypes( 
             /* [annotation][in] */ 
@@ -1818,14 +1878,14 @@ EXTERN_C const IID IID_ITuningSpace;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_FrequencyMapping( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pMapping) = 0;
+            _Out_  BSTR *pMapping) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_FrequencyMapping( 
             __RPC__in BSTR Mapping) = 0;
         
         virtual /* [id][propget] */ HRESULT STDMETHODCALLTYPE get_DefaultLocator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **LocatorVal) = 0;
+            _Out_  ILocator **LocatorVal) = 0;
         
         virtual /* [id][propput] */ HRESULT STDMETHODCALLTYPE put_DefaultLocator( 
             /* [annotation][in] */ 
@@ -1833,7 +1893,7 @@ EXTERN_C const IID IID_ITuningSpace;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **NewTS) = 0;
+            _Out_  ITuningSpace **NewTS) = 0;
         
     };
     
@@ -1891,7 +1951,7 @@ EXTERN_C const IID IID_ITuningSpace;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ITuningSpace * This,
+            __RPC__in ITuningSpace * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1913,7 +1973,7 @@ EXTERN_C const IID IID_ITuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UniqueName )( 
             __RPC__in ITuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_UniqueName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_UniqueName )( 
@@ -1925,7 +1985,7 @@ EXTERN_C const IID IID_ITuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FriendlyName )( 
             __RPC__in ITuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FriendlyName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FriendlyName )( 
@@ -1937,13 +1997,13 @@ EXTERN_C const IID IID_ITuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CLSID )( 
             __RPC__in ITuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *SpaceCLSID);
+            _Out_  BSTR *SpaceCLSID);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_NetworkType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkType )( 
             __RPC__in ITuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *NetworkTypeGuid);
+            _Out_  BSTR *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_NetworkType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NetworkType )( 
@@ -1955,7 +2015,7 @@ EXTERN_C const IID IID_ITuningSpace;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NetworkType )( 
             __RPC__in ITuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *NetworkTypeGuid);
+            _Out_  GUID *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put__NetworkType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__NetworkType )( 
@@ -1967,25 +2027,25 @@ EXTERN_C const IID IID_ITuningSpace;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTuneRequest )( 
             __RPC__in ITuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumCategoryGUIDs)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumCategoryGUIDs )( 
             __RPC__in ITuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumGUID **ppEnum);
+            _Out_  IEnumGUID **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumDeviceMonikers)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumDeviceMonikers )( 
             __RPC__in ITuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumMoniker **ppEnum);
+            _Out_  IEnumMoniker **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_DefaultPreferredComponentTypes)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultPreferredComponentTypes )( 
             __RPC__in ITuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentTypes **ComponentTypes);
+            _Out_  IComponentTypes **ComponentTypes);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultPreferredComponentTypes)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultPreferredComponentTypes )( 
@@ -1997,7 +2057,7 @@ EXTERN_C const IID IID_ITuningSpace;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FrequencyMapping )( 
             __RPC__in ITuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pMapping);
+            _Out_  BSTR *pMapping);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FrequencyMapping)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FrequencyMapping )( 
@@ -2008,7 +2068,7 @@ EXTERN_C const IID IID_ITuningSpace;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultLocator )( 
             __RPC__in ITuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **LocatorVal);
+            _Out_  ILocator **LocatorVal);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultLocator)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultLocator )( 
@@ -2020,7 +2080,7 @@ EXTERN_C const IID IID_ITuningSpace;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in ITuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **NewTS);
+            _Out_  ITuningSpace **NewTS);
         
         END_INTERFACE
     } ITuningSpaceVtbl;
@@ -2273,7 +2333,7 @@ EXTERN_C const IID IID_IDVBTuningSpace;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SystemType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DVBSystemType *SysType) = 0;
+            _Out_  DVBSystemType *SysType) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_SystemType( 
             /* [annotation][in] */ 
@@ -2335,7 +2395,7 @@ EXTERN_C const IID IID_IDVBTuningSpace;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDVBTuningSpace * This,
+            __RPC__in IDVBTuningSpace * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2357,7 +2417,7 @@ EXTERN_C const IID IID_IDVBTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UniqueName )( 
             __RPC__in IDVBTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_UniqueName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_UniqueName )( 
@@ -2369,7 +2429,7 @@ EXTERN_C const IID IID_IDVBTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FriendlyName )( 
             __RPC__in IDVBTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FriendlyName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FriendlyName )( 
@@ -2381,13 +2441,13 @@ EXTERN_C const IID IID_IDVBTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CLSID )( 
             __RPC__in IDVBTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *SpaceCLSID);
+            _Out_  BSTR *SpaceCLSID);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_NetworkType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkType )( 
             __RPC__in IDVBTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *NetworkTypeGuid);
+            _Out_  BSTR *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_NetworkType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NetworkType )( 
@@ -2399,7 +2459,7 @@ EXTERN_C const IID IID_IDVBTuningSpace;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NetworkType )( 
             __RPC__in IDVBTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *NetworkTypeGuid);
+            _Out_  GUID *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put__NetworkType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__NetworkType )( 
@@ -2411,25 +2471,25 @@ EXTERN_C const IID IID_IDVBTuningSpace;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTuneRequest )( 
             __RPC__in IDVBTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumCategoryGUIDs)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumCategoryGUIDs )( 
             __RPC__in IDVBTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumGUID **ppEnum);
+            _Out_  IEnumGUID **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumDeviceMonikers)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumDeviceMonikers )( 
             __RPC__in IDVBTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumMoniker **ppEnum);
+            _Out_  IEnumMoniker **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_DefaultPreferredComponentTypes)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultPreferredComponentTypes )( 
             __RPC__in IDVBTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentTypes **ComponentTypes);
+            _Out_  IComponentTypes **ComponentTypes);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultPreferredComponentTypes)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultPreferredComponentTypes )( 
@@ -2441,7 +2501,7 @@ EXTERN_C const IID IID_IDVBTuningSpace;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FrequencyMapping )( 
             __RPC__in IDVBTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pMapping);
+            _Out_  BSTR *pMapping);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FrequencyMapping)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FrequencyMapping )( 
@@ -2452,7 +2512,7 @@ EXTERN_C const IID IID_IDVBTuningSpace;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultLocator )( 
             __RPC__in IDVBTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **LocatorVal);
+            _Out_  ILocator **LocatorVal);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultLocator)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultLocator )( 
@@ -2464,13 +2524,13 @@ EXTERN_C const IID IID_IDVBTuningSpace;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IDVBTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **NewTS);
+            _Out_  ITuningSpace **NewTS);
         
         DECLSPEC_XFGVIRT(IDVBTuningSpace, get_SystemType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SystemType )( 
             __RPC__in IDVBTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DVBSystemType *SysType);
+            _Out_  DVBSystemType *SysType);
         
         DECLSPEC_XFGVIRT(IDVBTuningSpace, put_SystemType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SystemType )( 
@@ -2606,7 +2666,7 @@ EXTERN_C const IID IID_IDVBTuningSpace2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_NetworkID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *NetworkID) = 0;
+            _Out_  long *NetworkID) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_NetworkID( 
             /* [annotation][in] */ 
@@ -2668,7 +2728,7 @@ EXTERN_C const IID IID_IDVBTuningSpace2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDVBTuningSpace2 * This,
+            __RPC__in IDVBTuningSpace2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2690,7 +2750,7 @@ EXTERN_C const IID IID_IDVBTuningSpace2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UniqueName )( 
             __RPC__in IDVBTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_UniqueName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_UniqueName )( 
@@ -2702,7 +2762,7 @@ EXTERN_C const IID IID_IDVBTuningSpace2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FriendlyName )( 
             __RPC__in IDVBTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FriendlyName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FriendlyName )( 
@@ -2714,13 +2774,13 @@ EXTERN_C const IID IID_IDVBTuningSpace2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CLSID )( 
             __RPC__in IDVBTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *SpaceCLSID);
+            _Out_  BSTR *SpaceCLSID);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_NetworkType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkType )( 
             __RPC__in IDVBTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *NetworkTypeGuid);
+            _Out_  BSTR *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_NetworkType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NetworkType )( 
@@ -2732,7 +2792,7 @@ EXTERN_C const IID IID_IDVBTuningSpace2;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NetworkType )( 
             __RPC__in IDVBTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *NetworkTypeGuid);
+            _Out_  GUID *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put__NetworkType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__NetworkType )( 
@@ -2744,25 +2804,25 @@ EXTERN_C const IID IID_IDVBTuningSpace2;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTuneRequest )( 
             __RPC__in IDVBTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumCategoryGUIDs)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumCategoryGUIDs )( 
             __RPC__in IDVBTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumGUID **ppEnum);
+            _Out_  IEnumGUID **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumDeviceMonikers)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumDeviceMonikers )( 
             __RPC__in IDVBTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumMoniker **ppEnum);
+            _Out_  IEnumMoniker **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_DefaultPreferredComponentTypes)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultPreferredComponentTypes )( 
             __RPC__in IDVBTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentTypes **ComponentTypes);
+            _Out_  IComponentTypes **ComponentTypes);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultPreferredComponentTypes)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultPreferredComponentTypes )( 
@@ -2774,7 +2834,7 @@ EXTERN_C const IID IID_IDVBTuningSpace2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FrequencyMapping )( 
             __RPC__in IDVBTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pMapping);
+            _Out_  BSTR *pMapping);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FrequencyMapping)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FrequencyMapping )( 
@@ -2785,7 +2845,7 @@ EXTERN_C const IID IID_IDVBTuningSpace2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultLocator )( 
             __RPC__in IDVBTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **LocatorVal);
+            _Out_  ILocator **LocatorVal);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultLocator)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultLocator )( 
@@ -2797,13 +2857,13 @@ EXTERN_C const IID IID_IDVBTuningSpace2;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IDVBTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **NewTS);
+            _Out_  ITuningSpace **NewTS);
         
         DECLSPEC_XFGVIRT(IDVBTuningSpace, get_SystemType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SystemType )( 
             __RPC__in IDVBTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DVBSystemType *SysType);
+            _Out_  DVBSystemType *SysType);
         
         DECLSPEC_XFGVIRT(IDVBTuningSpace, put_SystemType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SystemType )( 
@@ -2815,7 +2875,7 @@ EXTERN_C const IID IID_IDVBTuningSpace2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkID )( 
             __RPC__in IDVBTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *NetworkID);
+            _Out_  long *NetworkID);
         
         DECLSPEC_XFGVIRT(IDVBTuningSpace2, put_NetworkID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NetworkID )( 
@@ -2958,7 +3018,7 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LowOscillator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *LowOscillator) = 0;
+            _Out_  long *LowOscillator) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_LowOscillator( 
             /* [annotation][in] */ 
@@ -2966,7 +3026,7 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_HighOscillator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *HighOscillator) = 0;
+            _Out_  long *HighOscillator) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_HighOscillator( 
             /* [annotation][in] */ 
@@ -2974,7 +3034,7 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LNBSwitch( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *LNBSwitch) = 0;
+            _Out_  long *LNBSwitch) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_LNBSwitch( 
             /* [annotation][in] */ 
@@ -2982,7 +3042,7 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InputRange( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *InputRange) = 0;
+            _Out_  BSTR *InputRange) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_InputRange( 
             /* [annotation][in] */ 
@@ -2990,7 +3050,7 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SpectralInversion( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SpectralInversion *SpectralInversionVal) = 0;
+            _Out_  SpectralInversion *SpectralInversionVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_SpectralInversion( 
             /* [annotation][in] */ 
@@ -3052,7 +3112,7 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDVBSTuningSpace * This,
+            __RPC__in IDVBSTuningSpace * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3074,7 +3134,7 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UniqueName )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_UniqueName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_UniqueName )( 
@@ -3086,7 +3146,7 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FriendlyName )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FriendlyName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FriendlyName )( 
@@ -3098,13 +3158,13 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CLSID )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *SpaceCLSID);
+            _Out_  BSTR *SpaceCLSID);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_NetworkType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkType )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *NetworkTypeGuid);
+            _Out_  BSTR *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_NetworkType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NetworkType )( 
@@ -3116,7 +3176,7 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NetworkType )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *NetworkTypeGuid);
+            _Out_  GUID *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put__NetworkType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__NetworkType )( 
@@ -3128,25 +3188,25 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTuneRequest )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumCategoryGUIDs)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumCategoryGUIDs )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumGUID **ppEnum);
+            _Out_  IEnumGUID **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumDeviceMonikers)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumDeviceMonikers )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumMoniker **ppEnum);
+            _Out_  IEnumMoniker **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_DefaultPreferredComponentTypes)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultPreferredComponentTypes )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentTypes **ComponentTypes);
+            _Out_  IComponentTypes **ComponentTypes);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultPreferredComponentTypes)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultPreferredComponentTypes )( 
@@ -3158,7 +3218,7 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FrequencyMapping )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pMapping);
+            _Out_  BSTR *pMapping);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FrequencyMapping)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FrequencyMapping )( 
@@ -3169,7 +3229,7 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultLocator )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **LocatorVal);
+            _Out_  ILocator **LocatorVal);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultLocator)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultLocator )( 
@@ -3181,13 +3241,13 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **NewTS);
+            _Out_  ITuningSpace **NewTS);
         
         DECLSPEC_XFGVIRT(IDVBTuningSpace, get_SystemType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SystemType )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DVBSystemType *SysType);
+            _Out_  DVBSystemType *SysType);
         
         DECLSPEC_XFGVIRT(IDVBTuningSpace, put_SystemType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SystemType )( 
@@ -3199,7 +3259,7 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkID )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *NetworkID);
+            _Out_  long *NetworkID);
         
         DECLSPEC_XFGVIRT(IDVBTuningSpace2, put_NetworkID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NetworkID )( 
@@ -3211,7 +3271,7 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LowOscillator )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *LowOscillator);
+            _Out_  long *LowOscillator);
         
         DECLSPEC_XFGVIRT(IDVBSTuningSpace, put_LowOscillator)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LowOscillator )( 
@@ -3223,7 +3283,7 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_HighOscillator )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *HighOscillator);
+            _Out_  long *HighOscillator);
         
         DECLSPEC_XFGVIRT(IDVBSTuningSpace, put_HighOscillator)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_HighOscillator )( 
@@ -3235,7 +3295,7 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LNBSwitch )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *LNBSwitch);
+            _Out_  long *LNBSwitch);
         
         DECLSPEC_XFGVIRT(IDVBSTuningSpace, put_LNBSwitch)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LNBSwitch )( 
@@ -3247,7 +3307,7 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InputRange )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *InputRange);
+            _Out_  BSTR *InputRange);
         
         DECLSPEC_XFGVIRT(IDVBSTuningSpace, put_InputRange)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InputRange )( 
@@ -3259,7 +3319,7 @@ EXTERN_C const IID IID_IDVBSTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SpectralInversion )( 
             __RPC__in IDVBSTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SpectralInversion *SpectralInversionVal);
+            _Out_  SpectralInversion *SpectralInversionVal);
         
         DECLSPEC_XFGVIRT(IDVBSTuningSpace, put_SpectralInversion)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SpectralInversion )( 
@@ -3487,7 +3547,7 @@ EXTERN_C const IID IID_IAuxInTuningSpace;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IAuxInTuningSpace * This,
+            __RPC__in IAuxInTuningSpace * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3509,7 +3569,7 @@ EXTERN_C const IID IID_IAuxInTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UniqueName )( 
             __RPC__in IAuxInTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_UniqueName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_UniqueName )( 
@@ -3521,7 +3581,7 @@ EXTERN_C const IID IID_IAuxInTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FriendlyName )( 
             __RPC__in IAuxInTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FriendlyName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FriendlyName )( 
@@ -3533,13 +3593,13 @@ EXTERN_C const IID IID_IAuxInTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CLSID )( 
             __RPC__in IAuxInTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *SpaceCLSID);
+            _Out_  BSTR *SpaceCLSID);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_NetworkType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkType )( 
             __RPC__in IAuxInTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *NetworkTypeGuid);
+            _Out_  BSTR *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_NetworkType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NetworkType )( 
@@ -3551,7 +3611,7 @@ EXTERN_C const IID IID_IAuxInTuningSpace;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NetworkType )( 
             __RPC__in IAuxInTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *NetworkTypeGuid);
+            _Out_  GUID *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put__NetworkType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__NetworkType )( 
@@ -3563,25 +3623,25 @@ EXTERN_C const IID IID_IAuxInTuningSpace;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTuneRequest )( 
             __RPC__in IAuxInTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumCategoryGUIDs)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumCategoryGUIDs )( 
             __RPC__in IAuxInTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumGUID **ppEnum);
+            _Out_  IEnumGUID **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumDeviceMonikers)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumDeviceMonikers )( 
             __RPC__in IAuxInTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumMoniker **ppEnum);
+            _Out_  IEnumMoniker **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_DefaultPreferredComponentTypes)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultPreferredComponentTypes )( 
             __RPC__in IAuxInTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentTypes **ComponentTypes);
+            _Out_  IComponentTypes **ComponentTypes);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultPreferredComponentTypes)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultPreferredComponentTypes )( 
@@ -3593,7 +3653,7 @@ EXTERN_C const IID IID_IAuxInTuningSpace;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FrequencyMapping )( 
             __RPC__in IAuxInTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pMapping);
+            _Out_  BSTR *pMapping);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FrequencyMapping)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FrequencyMapping )( 
@@ -3604,7 +3664,7 @@ EXTERN_C const IID IID_IAuxInTuningSpace;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultLocator )( 
             __RPC__in IAuxInTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **LocatorVal);
+            _Out_  ILocator **LocatorVal);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultLocator)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultLocator )( 
@@ -3616,7 +3676,7 @@ EXTERN_C const IID IID_IAuxInTuningSpace;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IAuxInTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **NewTS);
+            _Out_  ITuningSpace **NewTS);
         
         END_INTERFACE
     } IAuxInTuningSpaceVtbl;
@@ -3740,7 +3800,7 @@ EXTERN_C const IID IID_IAuxInTuningSpace2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CountryCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *CountryCodeVal) = 0;
+            _Out_  long *CountryCodeVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_CountryCode( 
             /* [annotation][in] */ 
@@ -3802,7 +3862,7 @@ EXTERN_C const IID IID_IAuxInTuningSpace2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IAuxInTuningSpace2 * This,
+            __RPC__in IAuxInTuningSpace2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3824,7 +3884,7 @@ EXTERN_C const IID IID_IAuxInTuningSpace2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UniqueName )( 
             __RPC__in IAuxInTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_UniqueName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_UniqueName )( 
@@ -3836,7 +3896,7 @@ EXTERN_C const IID IID_IAuxInTuningSpace2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FriendlyName )( 
             __RPC__in IAuxInTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FriendlyName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FriendlyName )( 
@@ -3848,13 +3908,13 @@ EXTERN_C const IID IID_IAuxInTuningSpace2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CLSID )( 
             __RPC__in IAuxInTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *SpaceCLSID);
+            _Out_  BSTR *SpaceCLSID);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_NetworkType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkType )( 
             __RPC__in IAuxInTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *NetworkTypeGuid);
+            _Out_  BSTR *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_NetworkType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NetworkType )( 
@@ -3866,7 +3926,7 @@ EXTERN_C const IID IID_IAuxInTuningSpace2;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NetworkType )( 
             __RPC__in IAuxInTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *NetworkTypeGuid);
+            _Out_  GUID *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put__NetworkType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__NetworkType )( 
@@ -3878,25 +3938,25 @@ EXTERN_C const IID IID_IAuxInTuningSpace2;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTuneRequest )( 
             __RPC__in IAuxInTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumCategoryGUIDs)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumCategoryGUIDs )( 
             __RPC__in IAuxInTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumGUID **ppEnum);
+            _Out_  IEnumGUID **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumDeviceMonikers)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumDeviceMonikers )( 
             __RPC__in IAuxInTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumMoniker **ppEnum);
+            _Out_  IEnumMoniker **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_DefaultPreferredComponentTypes)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultPreferredComponentTypes )( 
             __RPC__in IAuxInTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentTypes **ComponentTypes);
+            _Out_  IComponentTypes **ComponentTypes);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultPreferredComponentTypes)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultPreferredComponentTypes )( 
@@ -3908,7 +3968,7 @@ EXTERN_C const IID IID_IAuxInTuningSpace2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FrequencyMapping )( 
             __RPC__in IAuxInTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pMapping);
+            _Out_  BSTR *pMapping);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FrequencyMapping)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FrequencyMapping )( 
@@ -3919,7 +3979,7 @@ EXTERN_C const IID IID_IAuxInTuningSpace2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultLocator )( 
             __RPC__in IAuxInTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **LocatorVal);
+            _Out_  ILocator **LocatorVal);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultLocator)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultLocator )( 
@@ -3931,13 +3991,13 @@ EXTERN_C const IID IID_IAuxInTuningSpace2;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IAuxInTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **NewTS);
+            _Out_  ITuningSpace **NewTS);
         
         DECLSPEC_XFGVIRT(IAuxInTuningSpace2, get_CountryCode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CountryCode )( 
             __RPC__in IAuxInTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *CountryCodeVal);
+            _Out_  long *CountryCodeVal);
         
         DECLSPEC_XFGVIRT(IAuxInTuningSpace2, put_CountryCode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CountryCode )( 
@@ -4074,7 +4134,7 @@ EXTERN_C const IID IID_IAnalogTVTuningSpace;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MinChannel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinChannelVal) = 0;
+            _Out_  long *MinChannelVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MinChannel( 
             /* [annotation][in] */ 
@@ -4082,7 +4142,7 @@ EXTERN_C const IID IID_IAnalogTVTuningSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MaxChannel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxChannelVal) = 0;
+            _Out_  long *MaxChannelVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MaxChannel( 
             /* [annotation][in] */ 
@@ -4090,7 +4150,7 @@ EXTERN_C const IID IID_IAnalogTVTuningSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InputType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  TunerInputType *InputTypeVal) = 0;
+            _Out_  TunerInputType *InputTypeVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_InputType( 
             /* [annotation][in] */ 
@@ -4098,7 +4158,7 @@ EXTERN_C const IID IID_IAnalogTVTuningSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CountryCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *CountryCodeVal) = 0;
+            _Out_  long *CountryCodeVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_CountryCode( 
             /* [annotation][in] */ 
@@ -4160,7 +4220,7 @@ EXTERN_C const IID IID_IAnalogTVTuningSpace;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IAnalogTVTuningSpace * This,
+            __RPC__in IAnalogTVTuningSpace * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -4182,7 +4242,7 @@ EXTERN_C const IID IID_IAnalogTVTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UniqueName )( 
             __RPC__in IAnalogTVTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_UniqueName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_UniqueName )( 
@@ -4194,7 +4254,7 @@ EXTERN_C const IID IID_IAnalogTVTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FriendlyName )( 
             __RPC__in IAnalogTVTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FriendlyName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FriendlyName )( 
@@ -4206,13 +4266,13 @@ EXTERN_C const IID IID_IAnalogTVTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CLSID )( 
             __RPC__in IAnalogTVTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *SpaceCLSID);
+            _Out_  BSTR *SpaceCLSID);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_NetworkType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkType )( 
             __RPC__in IAnalogTVTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *NetworkTypeGuid);
+            _Out_  BSTR *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_NetworkType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NetworkType )( 
@@ -4224,7 +4284,7 @@ EXTERN_C const IID IID_IAnalogTVTuningSpace;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NetworkType )( 
             __RPC__in IAnalogTVTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *NetworkTypeGuid);
+            _Out_  GUID *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put__NetworkType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__NetworkType )( 
@@ -4236,25 +4296,25 @@ EXTERN_C const IID IID_IAnalogTVTuningSpace;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTuneRequest )( 
             __RPC__in IAnalogTVTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumCategoryGUIDs)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumCategoryGUIDs )( 
             __RPC__in IAnalogTVTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumGUID **ppEnum);
+            _Out_  IEnumGUID **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumDeviceMonikers)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumDeviceMonikers )( 
             __RPC__in IAnalogTVTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumMoniker **ppEnum);
+            _Out_  IEnumMoniker **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_DefaultPreferredComponentTypes)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultPreferredComponentTypes )( 
             __RPC__in IAnalogTVTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentTypes **ComponentTypes);
+            _Out_  IComponentTypes **ComponentTypes);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultPreferredComponentTypes)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultPreferredComponentTypes )( 
@@ -4266,7 +4326,7 @@ EXTERN_C const IID IID_IAnalogTVTuningSpace;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FrequencyMapping )( 
             __RPC__in IAnalogTVTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pMapping);
+            _Out_  BSTR *pMapping);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FrequencyMapping)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FrequencyMapping )( 
@@ -4277,7 +4337,7 @@ EXTERN_C const IID IID_IAnalogTVTuningSpace;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultLocator )( 
             __RPC__in IAnalogTVTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **LocatorVal);
+            _Out_  ILocator **LocatorVal);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultLocator)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultLocator )( 
@@ -4289,13 +4349,13 @@ EXTERN_C const IID IID_IAnalogTVTuningSpace;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IAnalogTVTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **NewTS);
+            _Out_  ITuningSpace **NewTS);
         
         DECLSPEC_XFGVIRT(IAnalogTVTuningSpace, get_MinChannel)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinChannel )( 
             __RPC__in IAnalogTVTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinChannelVal);
+            _Out_  long *MinChannelVal);
         
         DECLSPEC_XFGVIRT(IAnalogTVTuningSpace, put_MinChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MinChannel )( 
@@ -4307,7 +4367,7 @@ EXTERN_C const IID IID_IAnalogTVTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaxChannel )( 
             __RPC__in IAnalogTVTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxChannelVal);
+            _Out_  long *MaxChannelVal);
         
         DECLSPEC_XFGVIRT(IAnalogTVTuningSpace, put_MaxChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MaxChannel )( 
@@ -4319,7 +4379,7 @@ EXTERN_C const IID IID_IAnalogTVTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InputType )( 
             __RPC__in IAnalogTVTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TunerInputType *InputTypeVal);
+            _Out_  TunerInputType *InputTypeVal);
         
         DECLSPEC_XFGVIRT(IAnalogTVTuningSpace, put_InputType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InputType )( 
@@ -4331,7 +4391,7 @@ EXTERN_C const IID IID_IAnalogTVTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CountryCode )( 
             __RPC__in IAnalogTVTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *CountryCodeVal);
+            _Out_  long *CountryCodeVal);
         
         DECLSPEC_XFGVIRT(IAnalogTVTuningSpace, put_CountryCode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CountryCode )( 
@@ -4485,7 +4545,7 @@ EXTERN_C const IID IID_IATSCTuningSpace;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MinMinorChannel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinMinorChannelVal) = 0;
+            _Out_  long *MinMinorChannelVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MinMinorChannel( 
             /* [annotation][in] */ 
@@ -4493,7 +4553,7 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MaxMinorChannel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxMinorChannelVal) = 0;
+            _Out_  long *MaxMinorChannelVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MaxMinorChannel( 
             /* [annotation][in] */ 
@@ -4501,7 +4561,7 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MinPhysicalChannel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinPhysicalChannelVal) = 0;
+            _Out_  long *MinPhysicalChannelVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MinPhysicalChannel( 
             /* [annotation][in] */ 
@@ -4509,7 +4569,7 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MaxPhysicalChannel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxPhysicalChannelVal) = 0;
+            _Out_  long *MaxPhysicalChannelVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MaxPhysicalChannel( 
             /* [annotation][in] */ 
@@ -4571,7 +4631,7 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IATSCTuningSpace * This,
+            __RPC__in IATSCTuningSpace * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -4593,7 +4653,7 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UniqueName )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_UniqueName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_UniqueName )( 
@@ -4605,7 +4665,7 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FriendlyName )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FriendlyName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FriendlyName )( 
@@ -4617,13 +4677,13 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CLSID )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *SpaceCLSID);
+            _Out_  BSTR *SpaceCLSID);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_NetworkType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkType )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *NetworkTypeGuid);
+            _Out_  BSTR *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_NetworkType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NetworkType )( 
@@ -4635,7 +4695,7 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NetworkType )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *NetworkTypeGuid);
+            _Out_  GUID *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put__NetworkType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__NetworkType )( 
@@ -4647,25 +4707,25 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTuneRequest )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumCategoryGUIDs)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumCategoryGUIDs )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumGUID **ppEnum);
+            _Out_  IEnumGUID **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumDeviceMonikers)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumDeviceMonikers )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumMoniker **ppEnum);
+            _Out_  IEnumMoniker **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_DefaultPreferredComponentTypes)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultPreferredComponentTypes )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentTypes **ComponentTypes);
+            _Out_  IComponentTypes **ComponentTypes);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultPreferredComponentTypes)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultPreferredComponentTypes )( 
@@ -4677,7 +4737,7 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FrequencyMapping )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pMapping);
+            _Out_  BSTR *pMapping);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FrequencyMapping)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FrequencyMapping )( 
@@ -4688,7 +4748,7 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultLocator )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **LocatorVal);
+            _Out_  ILocator **LocatorVal);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultLocator)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultLocator )( 
@@ -4700,13 +4760,13 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **NewTS);
+            _Out_  ITuningSpace **NewTS);
         
         DECLSPEC_XFGVIRT(IAnalogTVTuningSpace, get_MinChannel)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinChannel )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinChannelVal);
+            _Out_  long *MinChannelVal);
         
         DECLSPEC_XFGVIRT(IAnalogTVTuningSpace, put_MinChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MinChannel )( 
@@ -4718,7 +4778,7 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaxChannel )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxChannelVal);
+            _Out_  long *MaxChannelVal);
         
         DECLSPEC_XFGVIRT(IAnalogTVTuningSpace, put_MaxChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MaxChannel )( 
@@ -4730,7 +4790,7 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InputType )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TunerInputType *InputTypeVal);
+            _Out_  TunerInputType *InputTypeVal);
         
         DECLSPEC_XFGVIRT(IAnalogTVTuningSpace, put_InputType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InputType )( 
@@ -4742,7 +4802,7 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CountryCode )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *CountryCodeVal);
+            _Out_  long *CountryCodeVal);
         
         DECLSPEC_XFGVIRT(IAnalogTVTuningSpace, put_CountryCode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CountryCode )( 
@@ -4754,7 +4814,7 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinMinorChannel )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinMinorChannelVal);
+            _Out_  long *MinMinorChannelVal);
         
         DECLSPEC_XFGVIRT(IATSCTuningSpace, put_MinMinorChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MinMinorChannel )( 
@@ -4766,7 +4826,7 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaxMinorChannel )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxMinorChannelVal);
+            _Out_  long *MaxMinorChannelVal);
         
         DECLSPEC_XFGVIRT(IATSCTuningSpace, put_MaxMinorChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MaxMinorChannel )( 
@@ -4778,7 +4838,7 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinPhysicalChannel )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinPhysicalChannelVal);
+            _Out_  long *MinPhysicalChannelVal);
         
         DECLSPEC_XFGVIRT(IATSCTuningSpace, put_MinPhysicalChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MinPhysicalChannel )( 
@@ -4790,7 +4850,7 @@ EXTERN_C const IID IID_IATSCTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaxPhysicalChannel )( 
             __RPC__in IATSCTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxPhysicalChannelVal);
+            _Out_  long *MaxPhysicalChannelVal);
         
         DECLSPEC_XFGVIRT(IATSCTuningSpace, put_MaxPhysicalChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MaxPhysicalChannel )( 
@@ -4969,7 +5029,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MinMajorChannel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinMajorChannelVal) = 0;
+            _Out_  long *MinMajorChannelVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MinMajorChannel( 
             /* [annotation][in] */ 
@@ -4977,7 +5037,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MaxMajorChannel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxMajorChannelVal) = 0;
+            _Out_  long *MaxMajorChannelVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MaxMajorChannel( 
             /* [annotation][in] */ 
@@ -4985,7 +5045,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MinSourceID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinSourceIDVal) = 0;
+            _Out_  long *MinSourceIDVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MinSourceID( 
             /* [annotation][in] */ 
@@ -4993,7 +5053,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MaxSourceID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxSourceIDVal) = 0;
+            _Out_  long *MaxSourceIDVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MaxSourceID( 
             /* [annotation][in] */ 
@@ -5055,7 +5115,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDigitalCableTuningSpace * This,
+            __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5077,7 +5137,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UniqueName )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_UniqueName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_UniqueName )( 
@@ -5089,7 +5149,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FriendlyName )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FriendlyName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FriendlyName )( 
@@ -5101,13 +5161,13 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CLSID )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *SpaceCLSID);
+            _Out_  BSTR *SpaceCLSID);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_NetworkType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkType )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *NetworkTypeGuid);
+            _Out_  BSTR *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_NetworkType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NetworkType )( 
@@ -5119,7 +5179,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NetworkType )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *NetworkTypeGuid);
+            _Out_  GUID *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put__NetworkType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__NetworkType )( 
@@ -5131,25 +5191,25 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTuneRequest )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumCategoryGUIDs)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumCategoryGUIDs )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumGUID **ppEnum);
+            _Out_  IEnumGUID **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumDeviceMonikers)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumDeviceMonikers )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumMoniker **ppEnum);
+            _Out_  IEnumMoniker **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_DefaultPreferredComponentTypes)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultPreferredComponentTypes )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentTypes **ComponentTypes);
+            _Out_  IComponentTypes **ComponentTypes);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultPreferredComponentTypes)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultPreferredComponentTypes )( 
@@ -5161,7 +5221,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FrequencyMapping )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pMapping);
+            _Out_  BSTR *pMapping);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FrequencyMapping)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FrequencyMapping )( 
@@ -5172,7 +5232,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultLocator )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **LocatorVal);
+            _Out_  ILocator **LocatorVal);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultLocator)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultLocator )( 
@@ -5184,13 +5244,13 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **NewTS);
+            _Out_  ITuningSpace **NewTS);
         
         DECLSPEC_XFGVIRT(IAnalogTVTuningSpace, get_MinChannel)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinChannel )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinChannelVal);
+            _Out_  long *MinChannelVal);
         
         DECLSPEC_XFGVIRT(IAnalogTVTuningSpace, put_MinChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MinChannel )( 
@@ -5202,7 +5262,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaxChannel )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxChannelVal);
+            _Out_  long *MaxChannelVal);
         
         DECLSPEC_XFGVIRT(IAnalogTVTuningSpace, put_MaxChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MaxChannel )( 
@@ -5214,7 +5274,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InputType )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TunerInputType *InputTypeVal);
+            _Out_  TunerInputType *InputTypeVal);
         
         DECLSPEC_XFGVIRT(IAnalogTVTuningSpace, put_InputType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InputType )( 
@@ -5226,7 +5286,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CountryCode )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *CountryCodeVal);
+            _Out_  long *CountryCodeVal);
         
         DECLSPEC_XFGVIRT(IAnalogTVTuningSpace, put_CountryCode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CountryCode )( 
@@ -5238,7 +5298,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinMinorChannel )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinMinorChannelVal);
+            _Out_  long *MinMinorChannelVal);
         
         DECLSPEC_XFGVIRT(IATSCTuningSpace, put_MinMinorChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MinMinorChannel )( 
@@ -5250,7 +5310,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaxMinorChannel )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxMinorChannelVal);
+            _Out_  long *MaxMinorChannelVal);
         
         DECLSPEC_XFGVIRT(IATSCTuningSpace, put_MaxMinorChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MaxMinorChannel )( 
@@ -5262,7 +5322,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinPhysicalChannel )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinPhysicalChannelVal);
+            _Out_  long *MinPhysicalChannelVal);
         
         DECLSPEC_XFGVIRT(IATSCTuningSpace, put_MinPhysicalChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MinPhysicalChannel )( 
@@ -5274,7 +5334,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaxPhysicalChannel )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxPhysicalChannelVal);
+            _Out_  long *MaxPhysicalChannelVal);
         
         DECLSPEC_XFGVIRT(IATSCTuningSpace, put_MaxPhysicalChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MaxPhysicalChannel )( 
@@ -5286,7 +5346,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinMajorChannel )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinMajorChannelVal);
+            _Out_  long *MinMajorChannelVal);
         
         DECLSPEC_XFGVIRT(IDigitalCableTuningSpace, put_MinMajorChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MinMajorChannel )( 
@@ -5298,7 +5358,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaxMajorChannel )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxMajorChannelVal);
+            _Out_  long *MaxMajorChannelVal);
         
         DECLSPEC_XFGVIRT(IDigitalCableTuningSpace, put_MaxMajorChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MaxMajorChannel )( 
@@ -5310,7 +5370,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinSourceID )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinSourceIDVal);
+            _Out_  long *MinSourceIDVal);
         
         DECLSPEC_XFGVIRT(IDigitalCableTuningSpace, put_MinSourceID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MinSourceID )( 
@@ -5322,7 +5382,7 @@ EXTERN_C const IID IID_IDigitalCableTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaxSourceID )( 
             __RPC__in IDigitalCableTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxSourceIDVal);
+            _Out_  long *MaxSourceIDVal);
         
         DECLSPEC_XFGVIRT(IDigitalCableTuningSpace, put_MaxSourceID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MaxSourceID )( 
@@ -5526,7 +5586,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MinFrequency( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinFrequencyVal) = 0;
+            _Out_  long *MinFrequencyVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MinFrequency( 
             /* [annotation][in] */ 
@@ -5534,7 +5594,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MaxFrequency( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxFrequencyVal) = 0;
+            _Out_  long *MaxFrequencyVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MaxFrequency( 
             /* [annotation][in] */ 
@@ -5542,7 +5602,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Step( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *StepVal) = 0;
+            _Out_  long *StepVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Step( 
             /* [annotation][in] */ 
@@ -5604,7 +5664,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IAnalogRadioTuningSpace * This,
+            __RPC__in IAnalogRadioTuningSpace * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5626,7 +5686,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UniqueName )( 
             __RPC__in IAnalogRadioTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_UniqueName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_UniqueName )( 
@@ -5638,7 +5698,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FriendlyName )( 
             __RPC__in IAnalogRadioTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FriendlyName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FriendlyName )( 
@@ -5650,13 +5710,13 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CLSID )( 
             __RPC__in IAnalogRadioTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *SpaceCLSID);
+            _Out_  BSTR *SpaceCLSID);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_NetworkType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkType )( 
             __RPC__in IAnalogRadioTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *NetworkTypeGuid);
+            _Out_  BSTR *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_NetworkType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NetworkType )( 
@@ -5668,7 +5728,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NetworkType )( 
             __RPC__in IAnalogRadioTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *NetworkTypeGuid);
+            _Out_  GUID *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put__NetworkType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__NetworkType )( 
@@ -5680,25 +5740,25 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTuneRequest )( 
             __RPC__in IAnalogRadioTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumCategoryGUIDs)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumCategoryGUIDs )( 
             __RPC__in IAnalogRadioTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumGUID **ppEnum);
+            _Out_  IEnumGUID **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumDeviceMonikers)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumDeviceMonikers )( 
             __RPC__in IAnalogRadioTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumMoniker **ppEnum);
+            _Out_  IEnumMoniker **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_DefaultPreferredComponentTypes)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultPreferredComponentTypes )( 
             __RPC__in IAnalogRadioTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentTypes **ComponentTypes);
+            _Out_  IComponentTypes **ComponentTypes);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultPreferredComponentTypes)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultPreferredComponentTypes )( 
@@ -5710,7 +5770,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FrequencyMapping )( 
             __RPC__in IAnalogRadioTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pMapping);
+            _Out_  BSTR *pMapping);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FrequencyMapping)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FrequencyMapping )( 
@@ -5721,7 +5781,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultLocator )( 
             __RPC__in IAnalogRadioTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **LocatorVal);
+            _Out_  ILocator **LocatorVal);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultLocator)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultLocator )( 
@@ -5733,13 +5793,13 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IAnalogRadioTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **NewTS);
+            _Out_  ITuningSpace **NewTS);
         
         DECLSPEC_XFGVIRT(IAnalogRadioTuningSpace, get_MinFrequency)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinFrequency )( 
             __RPC__in IAnalogRadioTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinFrequencyVal);
+            _Out_  long *MinFrequencyVal);
         
         DECLSPEC_XFGVIRT(IAnalogRadioTuningSpace, put_MinFrequency)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MinFrequency )( 
@@ -5751,7 +5811,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaxFrequency )( 
             __RPC__in IAnalogRadioTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxFrequencyVal);
+            _Out_  long *MaxFrequencyVal);
         
         DECLSPEC_XFGVIRT(IAnalogRadioTuningSpace, put_MaxFrequency)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MaxFrequency )( 
@@ -5763,7 +5823,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Step )( 
             __RPC__in IAnalogRadioTuningSpace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *StepVal);
+            _Out_  long *StepVal);
         
         DECLSPEC_XFGVIRT(IAnalogRadioTuningSpace, put_Step)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Step )( 
@@ -5911,7 +5971,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CountryCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *CountryCodeVal) = 0;
+            _Out_  long *CountryCodeVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_CountryCode( 
             /* [annotation][in] */ 
@@ -5973,7 +6033,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IAnalogRadioTuningSpace2 * This,
+            __RPC__in IAnalogRadioTuningSpace2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5995,7 +6055,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UniqueName )( 
             __RPC__in IAnalogRadioTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_UniqueName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_UniqueName )( 
@@ -6007,7 +6067,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FriendlyName )( 
             __RPC__in IAnalogRadioTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FriendlyName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FriendlyName )( 
@@ -6019,13 +6079,13 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CLSID )( 
             __RPC__in IAnalogRadioTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *SpaceCLSID);
+            _Out_  BSTR *SpaceCLSID);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_NetworkType)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_NetworkType )( 
             __RPC__in IAnalogRadioTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *NetworkTypeGuid);
+            _Out_  BSTR *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_NetworkType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_NetworkType )( 
@@ -6037,7 +6097,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace2;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NetworkType )( 
             __RPC__in IAnalogRadioTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *NetworkTypeGuid);
+            _Out_  GUID *NetworkTypeGuid);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put__NetworkType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__NetworkType )( 
@@ -6049,25 +6109,25 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace2;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTuneRequest )( 
             __RPC__in IAnalogRadioTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumCategoryGUIDs)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumCategoryGUIDs )( 
             __RPC__in IAnalogRadioTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumGUID **ppEnum);
+            _Out_  IEnumGUID **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, EnumDeviceMonikers)
         /* [restricted][hidden][id] */ HRESULT ( STDMETHODCALLTYPE *EnumDeviceMonikers )( 
             __RPC__in IAnalogRadioTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumMoniker **ppEnum);
+            _Out_  IEnumMoniker **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuningSpace, get_DefaultPreferredComponentTypes)
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultPreferredComponentTypes )( 
             __RPC__in IAnalogRadioTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentTypes **ComponentTypes);
+            _Out_  IComponentTypes **ComponentTypes);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultPreferredComponentTypes)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultPreferredComponentTypes )( 
@@ -6079,7 +6139,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_FrequencyMapping )( 
             __RPC__in IAnalogRadioTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pMapping);
+            _Out_  BSTR *pMapping);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_FrequencyMapping)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_FrequencyMapping )( 
@@ -6090,7 +6150,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace2;
         /* [id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DefaultLocator )( 
             __RPC__in IAnalogRadioTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **LocatorVal);
+            _Out_  ILocator **LocatorVal);
         
         DECLSPEC_XFGVIRT(ITuningSpace, put_DefaultLocator)
         /* [id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DefaultLocator )( 
@@ -6102,13 +6162,13 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace2;
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IAnalogRadioTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **NewTS);
+            _Out_  ITuningSpace **NewTS);
         
         DECLSPEC_XFGVIRT(IAnalogRadioTuningSpace, get_MinFrequency)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinFrequency )( 
             __RPC__in IAnalogRadioTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinFrequencyVal);
+            _Out_  long *MinFrequencyVal);
         
         DECLSPEC_XFGVIRT(IAnalogRadioTuningSpace, put_MinFrequency)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MinFrequency )( 
@@ -6120,7 +6180,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MaxFrequency )( 
             __RPC__in IAnalogRadioTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MaxFrequencyVal);
+            _Out_  long *MaxFrequencyVal);
         
         DECLSPEC_XFGVIRT(IAnalogRadioTuningSpace, put_MaxFrequency)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MaxFrequency )( 
@@ -6132,7 +6192,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Step )( 
             __RPC__in IAnalogRadioTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *StepVal);
+            _Out_  long *StepVal);
         
         DECLSPEC_XFGVIRT(IAnalogRadioTuningSpace, put_Step)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Step )( 
@@ -6144,7 +6204,7 @@ EXTERN_C const IID IID_IAnalogRadioTuningSpace2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CountryCode )( 
             __RPC__in IAnalogRadioTuningSpace2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *CountryCodeVal);
+            _Out_  long *CountryCodeVal);
         
         DECLSPEC_XFGVIRT(IAnalogRadioTuningSpace2, put_CountryCode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CountryCode )( 
@@ -6299,19 +6359,19 @@ EXTERN_C const IID IID_ITuneRequest;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TuningSpace( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **TuningSpace) = 0;
+            _Out_  ITuningSpace **TuningSpace) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Components( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponents **Components) = 0;
+            _Out_  IComponents **Components) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **NewTuneRequest) = 0;
+            _Out_  ITuneRequest **NewTuneRequest) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Locator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **Locator) = 0;
+            _Out_  ILocator **Locator) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Locator( 
             /* [annotation][in] */ 
@@ -6373,7 +6433,7 @@ EXTERN_C const IID IID_ITuneRequest;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ITuneRequest * This,
+            __RPC__in ITuneRequest * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -6395,25 +6455,25 @@ EXTERN_C const IID IID_ITuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TuningSpace )( 
             __RPC__in ITuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **TuningSpace);
+            _Out_  ITuningSpace **TuningSpace);
         
         DECLSPEC_XFGVIRT(ITuneRequest, get_Components)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Components )( 
             __RPC__in ITuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponents **Components);
+            _Out_  IComponents **Components);
         
         DECLSPEC_XFGVIRT(ITuneRequest, Clone)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in ITuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **NewTuneRequest);
+            _Out_  ITuneRequest **NewTuneRequest);
         
         DECLSPEC_XFGVIRT(ITuneRequest, get_Locator)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Locator )( 
             __RPC__in ITuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **Locator);
+            _Out_  ILocator **Locator);
         
         DECLSPEC_XFGVIRT(ITuneRequest, put_Locator)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Locator )( 
@@ -6500,7 +6560,7 @@ EXTERN_C const IID IID_IChannelIDTuneRequest;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ChannelID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ChannelID) = 0;
+            _Out_  BSTR *ChannelID) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ChannelID( 
             /* [annotation][in] */ 
@@ -6562,7 +6622,7 @@ EXTERN_C const IID IID_IChannelIDTuneRequest;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IChannelIDTuneRequest * This,
+            __RPC__in IChannelIDTuneRequest * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -6584,25 +6644,25 @@ EXTERN_C const IID IID_IChannelIDTuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TuningSpace )( 
             __RPC__in IChannelIDTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **TuningSpace);
+            _Out_  ITuningSpace **TuningSpace);
         
         DECLSPEC_XFGVIRT(ITuneRequest, get_Components)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Components )( 
             __RPC__in IChannelIDTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponents **Components);
+            _Out_  IComponents **Components);
         
         DECLSPEC_XFGVIRT(ITuneRequest, Clone)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IChannelIDTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **NewTuneRequest);
+            _Out_  ITuneRequest **NewTuneRequest);
         
         DECLSPEC_XFGVIRT(ITuneRequest, get_Locator)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Locator )( 
             __RPC__in IChannelIDTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **Locator);
+            _Out_  ILocator **Locator);
         
         DECLSPEC_XFGVIRT(ITuneRequest, put_Locator)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Locator )( 
@@ -6614,7 +6674,7 @@ EXTERN_C const IID IID_IChannelIDTuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ChannelID )( 
             __RPC__in IChannelIDTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ChannelID);
+            _Out_  BSTR *ChannelID);
         
         DECLSPEC_XFGVIRT(IChannelIDTuneRequest, put_ChannelID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ChannelID )( 
@@ -6708,7 +6768,7 @@ EXTERN_C const IID IID_IChannelTuneRequest;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Channel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Channel) = 0;
+            _Out_  long *Channel) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Channel( 
             /* [annotation][in] */ 
@@ -6770,7 +6830,7 @@ EXTERN_C const IID IID_IChannelTuneRequest;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IChannelTuneRequest * This,
+            __RPC__in IChannelTuneRequest * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -6792,25 +6852,25 @@ EXTERN_C const IID IID_IChannelTuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TuningSpace )( 
             __RPC__in IChannelTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **TuningSpace);
+            _Out_  ITuningSpace **TuningSpace);
         
         DECLSPEC_XFGVIRT(ITuneRequest, get_Components)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Components )( 
             __RPC__in IChannelTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponents **Components);
+            _Out_  IComponents **Components);
         
         DECLSPEC_XFGVIRT(ITuneRequest, Clone)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IChannelTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **NewTuneRequest);
+            _Out_  ITuneRequest **NewTuneRequest);
         
         DECLSPEC_XFGVIRT(ITuneRequest, get_Locator)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Locator )( 
             __RPC__in IChannelTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **Locator);
+            _Out_  ILocator **Locator);
         
         DECLSPEC_XFGVIRT(ITuneRequest, put_Locator)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Locator )( 
@@ -6822,7 +6882,7 @@ EXTERN_C const IID IID_IChannelTuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Channel )( 
             __RPC__in IChannelTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Channel);
+            _Out_  long *Channel);
         
         DECLSPEC_XFGVIRT(IChannelTuneRequest, put_Channel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Channel )( 
@@ -6916,7 +6976,7 @@ EXTERN_C const IID IID_IATSCChannelTuneRequest;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MinorChannel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinorChannel) = 0;
+            _Out_  long *MinorChannel) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MinorChannel( 
             /* [annotation][in] */ 
@@ -6978,7 +7038,7 @@ EXTERN_C const IID IID_IATSCChannelTuneRequest;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IATSCChannelTuneRequest * This,
+            __RPC__in IATSCChannelTuneRequest * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -7000,25 +7060,25 @@ EXTERN_C const IID IID_IATSCChannelTuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TuningSpace )( 
             __RPC__in IATSCChannelTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **TuningSpace);
+            _Out_  ITuningSpace **TuningSpace);
         
         DECLSPEC_XFGVIRT(ITuneRequest, get_Components)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Components )( 
             __RPC__in IATSCChannelTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponents **Components);
+            _Out_  IComponents **Components);
         
         DECLSPEC_XFGVIRT(ITuneRequest, Clone)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IATSCChannelTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **NewTuneRequest);
+            _Out_  ITuneRequest **NewTuneRequest);
         
         DECLSPEC_XFGVIRT(ITuneRequest, get_Locator)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Locator )( 
             __RPC__in IATSCChannelTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **Locator);
+            _Out_  ILocator **Locator);
         
         DECLSPEC_XFGVIRT(ITuneRequest, put_Locator)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Locator )( 
@@ -7030,7 +7090,7 @@ EXTERN_C const IID IID_IATSCChannelTuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Channel )( 
             __RPC__in IATSCChannelTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Channel);
+            _Out_  long *Channel);
         
         DECLSPEC_XFGVIRT(IChannelTuneRequest, put_Channel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Channel )( 
@@ -7042,7 +7102,7 @@ EXTERN_C const IID IID_IATSCChannelTuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinorChannel )( 
             __RPC__in IATSCChannelTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinorChannel);
+            _Out_  long *MinorChannel);
         
         DECLSPEC_XFGVIRT(IATSCChannelTuneRequest, put_MinorChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MinorChannel )( 
@@ -7143,7 +7203,7 @@ EXTERN_C const IID IID_IDigitalCableTuneRequest;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MajorChannel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pMajorChannel) = 0;
+            _Out_  long *pMajorChannel) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MajorChannel( 
             /* [annotation][in] */ 
@@ -7151,7 +7211,7 @@ EXTERN_C const IID IID_IDigitalCableTuneRequest;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SourceID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pSourceID) = 0;
+            _Out_  long *pSourceID) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_SourceID( 
             /* [annotation][in] */ 
@@ -7213,7 +7273,7 @@ EXTERN_C const IID IID_IDigitalCableTuneRequest;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDigitalCableTuneRequest * This,
+            __RPC__in IDigitalCableTuneRequest * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -7235,25 +7295,25 @@ EXTERN_C const IID IID_IDigitalCableTuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TuningSpace )( 
             __RPC__in IDigitalCableTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **TuningSpace);
+            _Out_  ITuningSpace **TuningSpace);
         
         DECLSPEC_XFGVIRT(ITuneRequest, get_Components)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Components )( 
             __RPC__in IDigitalCableTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponents **Components);
+            _Out_  IComponents **Components);
         
         DECLSPEC_XFGVIRT(ITuneRequest, Clone)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IDigitalCableTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **NewTuneRequest);
+            _Out_  ITuneRequest **NewTuneRequest);
         
         DECLSPEC_XFGVIRT(ITuneRequest, get_Locator)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Locator )( 
             __RPC__in IDigitalCableTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **Locator);
+            _Out_  ILocator **Locator);
         
         DECLSPEC_XFGVIRT(ITuneRequest, put_Locator)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Locator )( 
@@ -7265,7 +7325,7 @@ EXTERN_C const IID IID_IDigitalCableTuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Channel )( 
             __RPC__in IDigitalCableTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Channel);
+            _Out_  long *Channel);
         
         DECLSPEC_XFGVIRT(IChannelTuneRequest, put_Channel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Channel )( 
@@ -7277,7 +7337,7 @@ EXTERN_C const IID IID_IDigitalCableTuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MinorChannel )( 
             __RPC__in IDigitalCableTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *MinorChannel);
+            _Out_  long *MinorChannel);
         
         DECLSPEC_XFGVIRT(IATSCChannelTuneRequest, put_MinorChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MinorChannel )( 
@@ -7289,7 +7349,7 @@ EXTERN_C const IID IID_IDigitalCableTuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MajorChannel )( 
             __RPC__in IDigitalCableTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pMajorChannel);
+            _Out_  long *pMajorChannel);
         
         DECLSPEC_XFGVIRT(IDigitalCableTuneRequest, put_MajorChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MajorChannel )( 
@@ -7301,7 +7361,7 @@ EXTERN_C const IID IID_IDigitalCableTuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SourceID )( 
             __RPC__in IDigitalCableTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pSourceID);
+            _Out_  long *pSourceID);
         
         DECLSPEC_XFGVIRT(IDigitalCableTuneRequest, put_SourceID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SourceID )( 
@@ -7415,7 +7475,7 @@ EXTERN_C const IID IID_IDVBTuneRequest;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ONID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ONID) = 0;
+            _Out_  long *ONID) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ONID( 
             /* [annotation][in] */ 
@@ -7423,7 +7483,7 @@ EXTERN_C const IID IID_IDVBTuneRequest;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TSID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *TSID) = 0;
+            _Out_  long *TSID) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_TSID( 
             /* [annotation][in] */ 
@@ -7431,7 +7491,7 @@ EXTERN_C const IID IID_IDVBTuneRequest;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *SID) = 0;
+            _Out_  long *SID) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_SID( 
             /* [annotation][in] */ 
@@ -7493,7 +7553,7 @@ EXTERN_C const IID IID_IDVBTuneRequest;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDVBTuneRequest * This,
+            __RPC__in IDVBTuneRequest * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -7515,25 +7575,25 @@ EXTERN_C const IID IID_IDVBTuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TuningSpace )( 
             __RPC__in IDVBTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **TuningSpace);
+            _Out_  ITuningSpace **TuningSpace);
         
         DECLSPEC_XFGVIRT(ITuneRequest, get_Components)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Components )( 
             __RPC__in IDVBTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponents **Components);
+            _Out_  IComponents **Components);
         
         DECLSPEC_XFGVIRT(ITuneRequest, Clone)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IDVBTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **NewTuneRequest);
+            _Out_  ITuneRequest **NewTuneRequest);
         
         DECLSPEC_XFGVIRT(ITuneRequest, get_Locator)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Locator )( 
             __RPC__in IDVBTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **Locator);
+            _Out_  ILocator **Locator);
         
         DECLSPEC_XFGVIRT(ITuneRequest, put_Locator)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Locator )( 
@@ -7545,7 +7605,7 @@ EXTERN_C const IID IID_IDVBTuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ONID )( 
             __RPC__in IDVBTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ONID);
+            _Out_  long *ONID);
         
         DECLSPEC_XFGVIRT(IDVBTuneRequest, put_ONID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ONID )( 
@@ -7557,7 +7617,7 @@ EXTERN_C const IID IID_IDVBTuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TSID )( 
             __RPC__in IDVBTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *TSID);
+            _Out_  long *TSID);
         
         DECLSPEC_XFGVIRT(IDVBTuneRequest, put_TSID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TSID )( 
@@ -7569,7 +7629,7 @@ EXTERN_C const IID IID_IDVBTuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SID )( 
             __RPC__in IDVBTuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *SID);
+            _Out_  long *SID);
         
         DECLSPEC_XFGVIRT(IDVBTuneRequest, put_SID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SID )( 
@@ -7675,7 +7735,7 @@ EXTERN_C const IID IID_IMPEG2TuneRequest;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TSID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *TSID) = 0;
+            _Out_  long *TSID) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_TSID( 
             /* [annotation][in] */ 
@@ -7683,7 +7743,7 @@ EXTERN_C const IID IID_IMPEG2TuneRequest;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ProgNo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ProgNo) = 0;
+            _Out_  long *ProgNo) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ProgNo( 
             /* [annotation][in] */ 
@@ -7745,7 +7805,7 @@ EXTERN_C const IID IID_IMPEG2TuneRequest;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IMPEG2TuneRequest * This,
+            __RPC__in IMPEG2TuneRequest * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -7767,25 +7827,25 @@ EXTERN_C const IID IID_IMPEG2TuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TuningSpace )( 
             __RPC__in IMPEG2TuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **TuningSpace);
+            _Out_  ITuningSpace **TuningSpace);
         
         DECLSPEC_XFGVIRT(ITuneRequest, get_Components)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Components )( 
             __RPC__in IMPEG2TuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponents **Components);
+            _Out_  IComponents **Components);
         
         DECLSPEC_XFGVIRT(ITuneRequest, Clone)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IMPEG2TuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **NewTuneRequest);
+            _Out_  ITuneRequest **NewTuneRequest);
         
         DECLSPEC_XFGVIRT(ITuneRequest, get_Locator)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Locator )( 
             __RPC__in IMPEG2TuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **Locator);
+            _Out_  ILocator **Locator);
         
         DECLSPEC_XFGVIRT(ITuneRequest, put_Locator)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Locator )( 
@@ -7797,7 +7857,7 @@ EXTERN_C const IID IID_IMPEG2TuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TSID )( 
             __RPC__in IMPEG2TuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *TSID);
+            _Out_  long *TSID);
         
         DECLSPEC_XFGVIRT(IMPEG2TuneRequest, put_TSID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TSID )( 
@@ -7809,7 +7869,7 @@ EXTERN_C const IID IID_IMPEG2TuneRequest;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProgNo )( 
             __RPC__in IMPEG2TuneRequest * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ProgNo);
+            _Out_  long *ProgNo);
         
         DECLSPEC_XFGVIRT(IMPEG2TuneRequest, put_ProgNo)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ProgNo )( 
@@ -7911,7 +7971,7 @@ EXTERN_C const IID IID_IMPEG2TuneRequestFactory;
             /* [annotation][in] */ 
             _In_  ITuningSpace *TuningSpace,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMPEG2TuneRequest **TuneRequest) = 0;
+            _Out_  IMPEG2TuneRequest **TuneRequest) = 0;
         
     };
     
@@ -7969,7 +8029,7 @@ EXTERN_C const IID IID_IMPEG2TuneRequestFactory;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IMPEG2TuneRequestFactory * This,
+            __RPC__in IMPEG2TuneRequestFactory * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -7993,7 +8053,7 @@ EXTERN_C const IID IID_IMPEG2TuneRequestFactory;
             /* [annotation][in] */ 
             _In_  ITuningSpace *TuningSpace,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMPEG2TuneRequest **TuneRequest);
+            _Out_  IMPEG2TuneRequest **TuneRequest);
         
         END_INTERFACE
     } IMPEG2TuneRequestFactoryVtbl;
@@ -8265,7 +8325,7 @@ EXTERN_C const IID IID_ITunerCapEx;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Has608_708Caption( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbHasCaption) = 0;
+            _Out_  VARIANT_BOOL *pbHasCaption) = 0;
         
     };
     
@@ -8296,7 +8356,7 @@ EXTERN_C const IID IID_ITunerCapEx;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Has608_708Caption )( 
             __RPC__in ITunerCapEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbHasCaption);
+            _Out_  VARIANT_BOOL *pbHasCaption);
         
         END_INTERFACE
     } ITunerCapExVtbl;
@@ -8352,7 +8412,7 @@ EXTERN_C const IID IID_ITuner;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_TuningSpace( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **TuningSpace) = 0;
+            _Out_  ITuningSpace **TuningSpace) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_TuningSpace( 
             /* [annotation][in] */ 
@@ -8360,11 +8420,11 @@ EXTERN_C const IID IID_ITuner;
         
         virtual /* [helpstring][restricted][hidden] */ HRESULT STDMETHODCALLTYPE EnumTuningSpaces( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTuningSpaces **ppEnum) = 0;
+            _Out_  IEnumTuningSpaces **ppEnum) = 0;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_TuneRequest( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest) = 0;
+            _Out_  ITuneRequest **TuneRequest) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_TuneRequest( 
             /* [annotation][in] */ 
@@ -8376,7 +8436,7 @@ EXTERN_C const IID IID_ITuner;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_PreferredComponentTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentTypes **ComponentTypes) = 0;
+            _Out_  IComponentTypes **ComponentTypes) = 0;
         
         virtual /* [helpstring][propput] */ HRESULT STDMETHODCALLTYPE put_PreferredComponentTypes( 
             /* [annotation][in] */ 
@@ -8384,7 +8444,7 @@ EXTERN_C const IID IID_ITuner;
         
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_SignalStrength( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Strength) = 0;
+            _Out_  long *Strength) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE TriggerSignalEvents( 
             /* [annotation][in] */ 
@@ -8419,7 +8479,7 @@ EXTERN_C const IID IID_ITuner;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TuningSpace )( 
             __RPC__in ITuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **TuningSpace);
+            _Out_  ITuningSpace **TuningSpace);
         
         DECLSPEC_XFGVIRT(ITuner, put_TuningSpace)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TuningSpace )( 
@@ -8431,13 +8491,13 @@ EXTERN_C const IID IID_ITuner;
         /* [helpstring][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *EnumTuningSpaces )( 
             __RPC__in ITuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTuningSpaces **ppEnum);
+            _Out_  IEnumTuningSpaces **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuner, get_TuneRequest)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TuneRequest )( 
             __RPC__in ITuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuner, put_TuneRequest)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TuneRequest )( 
@@ -8455,7 +8515,7 @@ EXTERN_C const IID IID_ITuner;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PreferredComponentTypes )( 
             __RPC__in ITuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentTypes **ComponentTypes);
+            _Out_  IComponentTypes **ComponentTypes);
         
         DECLSPEC_XFGVIRT(ITuner, put_PreferredComponentTypes)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PreferredComponentTypes )( 
@@ -8467,7 +8527,7 @@ EXTERN_C const IID IID_ITuner;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SignalStrength )( 
             __RPC__in ITuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Strength);
+            _Out_  long *Strength);
         
         DECLSPEC_XFGVIRT(ITuner, TriggerSignalEvents)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *TriggerSignalEvents )( 
@@ -8597,7 +8657,7 @@ EXTERN_C const IID IID_IScanningTuner;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TuningSpace )( 
             __RPC__in IScanningTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **TuningSpace);
+            _Out_  ITuningSpace **TuningSpace);
         
         DECLSPEC_XFGVIRT(ITuner, put_TuningSpace)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TuningSpace )( 
@@ -8609,13 +8669,13 @@ EXTERN_C const IID IID_IScanningTuner;
         /* [helpstring][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *EnumTuningSpaces )( 
             __RPC__in IScanningTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTuningSpaces **ppEnum);
+            _Out_  IEnumTuningSpaces **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuner, get_TuneRequest)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TuneRequest )( 
             __RPC__in IScanningTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuner, put_TuneRequest)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TuneRequest )( 
@@ -8633,7 +8693,7 @@ EXTERN_C const IID IID_IScanningTuner;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PreferredComponentTypes )( 
             __RPC__in IScanningTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentTypes **ComponentTypes);
+            _Out_  IComponentTypes **ComponentTypes);
         
         DECLSPEC_XFGVIRT(ITuner, put_PreferredComponentTypes)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PreferredComponentTypes )( 
@@ -8645,7 +8705,7 @@ EXTERN_C const IID IID_IScanningTuner;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SignalStrength )( 
             __RPC__in IScanningTuner * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Strength);
+            _Out_  long *Strength);
         
         DECLSPEC_XFGVIRT(ITuner, TriggerSignalEvents)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *TriggerSignalEvents )( 
@@ -8787,7 +8847,7 @@ EXTERN_C const IID IID_IScanningTunerEx;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE TerminateCurrentScan( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pcurrentFreq) = 0;
+            _Out_  long *pcurrentFreq) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE ResumeCurrentScan( 
             /* [annotation][in] */ 
@@ -8854,7 +8914,7 @@ EXTERN_C const IID IID_IScanningTunerEx;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TuningSpace )( 
             __RPC__in IScanningTunerEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuningSpace **TuningSpace);
+            _Out_  ITuningSpace **TuningSpace);
         
         DECLSPEC_XFGVIRT(ITuner, put_TuningSpace)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TuningSpace )( 
@@ -8866,13 +8926,13 @@ EXTERN_C const IID IID_IScanningTunerEx;
         /* [helpstring][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *EnumTuningSpaces )( 
             __RPC__in IScanningTunerEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumTuningSpaces **ppEnum);
+            _Out_  IEnumTuningSpaces **ppEnum);
         
         DECLSPEC_XFGVIRT(ITuner, get_TuneRequest)
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TuneRequest )( 
             __RPC__in IScanningTunerEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         DECLSPEC_XFGVIRT(ITuner, put_TuneRequest)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TuneRequest )( 
@@ -8890,7 +8950,7 @@ EXTERN_C const IID IID_IScanningTunerEx;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PreferredComponentTypes )( 
             __RPC__in IScanningTunerEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentTypes **ComponentTypes);
+            _Out_  IComponentTypes **ComponentTypes);
         
         DECLSPEC_XFGVIRT(ITuner, put_PreferredComponentTypes)
         /* [helpstring][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PreferredComponentTypes )( 
@@ -8902,7 +8962,7 @@ EXTERN_C const IID IID_IScanningTunerEx;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SignalStrength )( 
             __RPC__in IScanningTunerEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Strength);
+            _Out_  long *Strength);
         
         DECLSPEC_XFGVIRT(ITuner, TriggerSignalEvents)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *TriggerSignalEvents )( 
@@ -8955,7 +9015,7 @@ EXTERN_C const IID IID_IScanningTunerEx;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *TerminateCurrentScan )( 
             __RPC__in IScanningTunerEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *pcurrentFreq);
+            _Out_  long *pcurrentFreq);
         
         DECLSPEC_XFGVIRT(IScanningTunerEx, ResumeCurrentScan)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *ResumeCurrentScan )( 
@@ -9125,7 +9185,7 @@ EXTERN_C const IID IID_IComponentType;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Category( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ComponentCategory *Category) = 0;
+            _Out_  ComponentCategory *Category) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Category( 
             /* [annotation][in] */ 
@@ -9133,7 +9193,7 @@ EXTERN_C const IID IID_IComponentType;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MediaMajorType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *MediaMajorType) = 0;
+            _Out_  BSTR *MediaMajorType) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MediaMajorType( 
             /* [annotation][in] */ 
@@ -9141,7 +9201,7 @@ EXTERN_C const IID IID_IComponentType;
         
         virtual /* [restricted][hidden][helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__MediaMajorType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *MediaMajorTypeGuid) = 0;
+            _Out_  GUID *MediaMajorTypeGuid) = 0;
         
         virtual /* [restricted][hidden][helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put__MediaMajorType( 
             /* [annotation][in] */ 
@@ -9149,7 +9209,7 @@ EXTERN_C const IID IID_IComponentType;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MediaSubType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *MediaSubType) = 0;
+            _Out_  BSTR *MediaSubType) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MediaSubType( 
             /* [annotation][in] */ 
@@ -9157,7 +9217,7 @@ EXTERN_C const IID IID_IComponentType;
         
         virtual /* [restricted][hidden][helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__MediaSubType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *MediaSubTypeGuid) = 0;
+            _Out_  GUID *MediaSubTypeGuid) = 0;
         
         virtual /* [restricted][hidden][helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put__MediaSubType( 
             /* [annotation][in] */ 
@@ -9165,7 +9225,7 @@ EXTERN_C const IID IID_IComponentType;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MediaFormatType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *MediaFormatType) = 0;
+            _Out_  BSTR *MediaFormatType) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_MediaFormatType( 
             /* [annotation][in] */ 
@@ -9173,7 +9233,7 @@ EXTERN_C const IID IID_IComponentType;
         
         virtual /* [restricted][hidden][helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__MediaFormatType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *MediaFormatTypeGuid) = 0;
+            _Out_  GUID *MediaFormatTypeGuid) = 0;
         
         virtual /* [restricted][hidden][helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put__MediaFormatType( 
             /* [annotation][in] */ 
@@ -9181,7 +9241,7 @@ EXTERN_C const IID IID_IComponentType;
         
         virtual /* [helpstring][restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get_MediaType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  AM_MEDIA_TYPE *MediaType) = 0;
+            _Out_  AM_MEDIA_TYPE *MediaType) = 0;
         
         virtual /* [helpstring][restricted][hidden][id][propput] */ HRESULT STDMETHODCALLTYPE put_MediaType( 
             /* [annotation][in] */ 
@@ -9189,7 +9249,7 @@ EXTERN_C const IID IID_IComponentType;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentType **NewCT) = 0;
+            _Out_  IComponentType **NewCT) = 0;
         
     };
     
@@ -9247,7 +9307,7 @@ EXTERN_C const IID IID_IComponentType;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IComponentType * This,
+            __RPC__in IComponentType * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -9269,7 +9329,7 @@ EXTERN_C const IID IID_IComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ComponentCategory *Category);
+            _Out_  ComponentCategory *Category);
         
         DECLSPEC_XFGVIRT(IComponentType, put_Category)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Category )( 
@@ -9281,7 +9341,7 @@ EXTERN_C const IID IID_IComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaMajorType )( 
             __RPC__in IComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *MediaMajorType);
+            _Out_  BSTR *MediaMajorType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaMajorType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaMajorType )( 
@@ -9293,7 +9353,7 @@ EXTERN_C const IID IID_IComponentType;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MediaMajorType )( 
             __RPC__in IComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *MediaMajorTypeGuid);
+            _Out_  GUID *MediaMajorTypeGuid);
         
         DECLSPEC_XFGVIRT(IComponentType, put__MediaMajorType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__MediaMajorType )( 
@@ -9305,7 +9365,7 @@ EXTERN_C const IID IID_IComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaSubType )( 
             __RPC__in IComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *MediaSubType);
+            _Out_  BSTR *MediaSubType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaSubType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaSubType )( 
@@ -9317,7 +9377,7 @@ EXTERN_C const IID IID_IComponentType;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MediaSubType )( 
             __RPC__in IComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *MediaSubTypeGuid);
+            _Out_  GUID *MediaSubTypeGuid);
         
         DECLSPEC_XFGVIRT(IComponentType, put__MediaSubType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__MediaSubType )( 
@@ -9329,7 +9389,7 @@ EXTERN_C const IID IID_IComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaFormatType )( 
             __RPC__in IComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *MediaFormatType);
+            _Out_  BSTR *MediaFormatType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaFormatType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaFormatType )( 
@@ -9341,7 +9401,7 @@ EXTERN_C const IID IID_IComponentType;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MediaFormatType )( 
             __RPC__in IComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *MediaFormatTypeGuid);
+            _Out_  GUID *MediaFormatTypeGuid);
         
         DECLSPEC_XFGVIRT(IComponentType, put__MediaFormatType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__MediaFormatType )( 
@@ -9353,7 +9413,7 @@ EXTERN_C const IID IID_IComponentType;
         /* [helpstring][restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaType )( 
             __RPC__in IComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AM_MEDIA_TYPE *MediaType);
+            _Out_  AM_MEDIA_TYPE *MediaType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaType)
         /* [helpstring][restricted][hidden][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaType )( 
@@ -9365,7 +9425,7 @@ EXTERN_C const IID IID_IComponentType;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentType **NewCT);
+            _Out_  IComponentType **NewCT);
         
         END_INTERFACE
     } IComponentTypeVtbl;
@@ -9482,7 +9542,7 @@ EXTERN_C const IID IID_ILanguageComponentType;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LangID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *LangID) = 0;
+            _Out_  long *LangID) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_LangID( 
             /* [annotation][in] */ 
@@ -9544,7 +9604,7 @@ EXTERN_C const IID IID_ILanguageComponentType;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ILanguageComponentType * This,
+            __RPC__in ILanguageComponentType * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -9566,7 +9626,7 @@ EXTERN_C const IID IID_ILanguageComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in ILanguageComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ComponentCategory *Category);
+            _Out_  ComponentCategory *Category);
         
         DECLSPEC_XFGVIRT(IComponentType, put_Category)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Category )( 
@@ -9578,7 +9638,7 @@ EXTERN_C const IID IID_ILanguageComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaMajorType )( 
             __RPC__in ILanguageComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *MediaMajorType);
+            _Out_  BSTR *MediaMajorType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaMajorType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaMajorType )( 
@@ -9590,7 +9650,7 @@ EXTERN_C const IID IID_ILanguageComponentType;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MediaMajorType )( 
             __RPC__in ILanguageComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *MediaMajorTypeGuid);
+            _Out_  GUID *MediaMajorTypeGuid);
         
         DECLSPEC_XFGVIRT(IComponentType, put__MediaMajorType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__MediaMajorType )( 
@@ -9602,7 +9662,7 @@ EXTERN_C const IID IID_ILanguageComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaSubType )( 
             __RPC__in ILanguageComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *MediaSubType);
+            _Out_  BSTR *MediaSubType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaSubType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaSubType )( 
@@ -9614,7 +9674,7 @@ EXTERN_C const IID IID_ILanguageComponentType;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MediaSubType )( 
             __RPC__in ILanguageComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *MediaSubTypeGuid);
+            _Out_  GUID *MediaSubTypeGuid);
         
         DECLSPEC_XFGVIRT(IComponentType, put__MediaSubType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__MediaSubType )( 
@@ -9626,7 +9686,7 @@ EXTERN_C const IID IID_ILanguageComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaFormatType )( 
             __RPC__in ILanguageComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *MediaFormatType);
+            _Out_  BSTR *MediaFormatType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaFormatType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaFormatType )( 
@@ -9638,7 +9698,7 @@ EXTERN_C const IID IID_ILanguageComponentType;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MediaFormatType )( 
             __RPC__in ILanguageComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *MediaFormatTypeGuid);
+            _Out_  GUID *MediaFormatTypeGuid);
         
         DECLSPEC_XFGVIRT(IComponentType, put__MediaFormatType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__MediaFormatType )( 
@@ -9650,7 +9710,7 @@ EXTERN_C const IID IID_ILanguageComponentType;
         /* [helpstring][restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaType )( 
             __RPC__in ILanguageComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AM_MEDIA_TYPE *MediaType);
+            _Out_  AM_MEDIA_TYPE *MediaType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaType)
         /* [helpstring][restricted][hidden][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaType )( 
@@ -9662,13 +9722,13 @@ EXTERN_C const IID IID_ILanguageComponentType;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in ILanguageComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentType **NewCT);
+            _Out_  IComponentType **NewCT);
         
         DECLSPEC_XFGVIRT(ILanguageComponentType, get_LangID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LangID )( 
             __RPC__in ILanguageComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *LangID);
+            _Out_  long *LangID);
         
         DECLSPEC_XFGVIRT(ILanguageComponentType, put_LangID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LangID )( 
@@ -9798,7 +9858,7 @@ EXTERN_C const IID IID_IMPEG2ComponentType;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_StreamType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  MPEG2StreamType *MP2StreamType) = 0;
+            _Out_  MPEG2StreamType *MP2StreamType) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_StreamType( 
             /* [annotation][in] */ 
@@ -9860,7 +9920,7 @@ EXTERN_C const IID IID_IMPEG2ComponentType;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IMPEG2ComponentType * This,
+            __RPC__in IMPEG2ComponentType * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -9882,7 +9942,7 @@ EXTERN_C const IID IID_IMPEG2ComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IMPEG2ComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ComponentCategory *Category);
+            _Out_  ComponentCategory *Category);
         
         DECLSPEC_XFGVIRT(IComponentType, put_Category)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Category )( 
@@ -9894,7 +9954,7 @@ EXTERN_C const IID IID_IMPEG2ComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaMajorType )( 
             __RPC__in IMPEG2ComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *MediaMajorType);
+            _Out_  BSTR *MediaMajorType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaMajorType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaMajorType )( 
@@ -9906,7 +9966,7 @@ EXTERN_C const IID IID_IMPEG2ComponentType;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MediaMajorType )( 
             __RPC__in IMPEG2ComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *MediaMajorTypeGuid);
+            _Out_  GUID *MediaMajorTypeGuid);
         
         DECLSPEC_XFGVIRT(IComponentType, put__MediaMajorType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__MediaMajorType )( 
@@ -9918,7 +9978,7 @@ EXTERN_C const IID IID_IMPEG2ComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaSubType )( 
             __RPC__in IMPEG2ComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *MediaSubType);
+            _Out_  BSTR *MediaSubType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaSubType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaSubType )( 
@@ -9930,7 +9990,7 @@ EXTERN_C const IID IID_IMPEG2ComponentType;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MediaSubType )( 
             __RPC__in IMPEG2ComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *MediaSubTypeGuid);
+            _Out_  GUID *MediaSubTypeGuid);
         
         DECLSPEC_XFGVIRT(IComponentType, put__MediaSubType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__MediaSubType )( 
@@ -9942,7 +10002,7 @@ EXTERN_C const IID IID_IMPEG2ComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaFormatType )( 
             __RPC__in IMPEG2ComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *MediaFormatType);
+            _Out_  BSTR *MediaFormatType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaFormatType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaFormatType )( 
@@ -9954,7 +10014,7 @@ EXTERN_C const IID IID_IMPEG2ComponentType;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MediaFormatType )( 
             __RPC__in IMPEG2ComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *MediaFormatTypeGuid);
+            _Out_  GUID *MediaFormatTypeGuid);
         
         DECLSPEC_XFGVIRT(IComponentType, put__MediaFormatType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__MediaFormatType )( 
@@ -9966,7 +10026,7 @@ EXTERN_C const IID IID_IMPEG2ComponentType;
         /* [helpstring][restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaType )( 
             __RPC__in IMPEG2ComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AM_MEDIA_TYPE *MediaType);
+            _Out_  AM_MEDIA_TYPE *MediaType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaType)
         /* [helpstring][restricted][hidden][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaType )( 
@@ -9978,13 +10038,13 @@ EXTERN_C const IID IID_IMPEG2ComponentType;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IMPEG2ComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentType **NewCT);
+            _Out_  IComponentType **NewCT);
         
         DECLSPEC_XFGVIRT(ILanguageComponentType, get_LangID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LangID )( 
             __RPC__in IMPEG2ComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *LangID);
+            _Out_  long *LangID);
         
         DECLSPEC_XFGVIRT(ILanguageComponentType, put_LangID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LangID )( 
@@ -9996,7 +10056,7 @@ EXTERN_C const IID IID_IMPEG2ComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StreamType )( 
             __RPC__in IMPEG2ComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  MPEG2StreamType *MP2StreamType);
+            _Out_  MPEG2StreamType *MP2StreamType);
         
         DECLSPEC_XFGVIRT(IMPEG2ComponentType, put_StreamType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_StreamType )( 
@@ -10133,7 +10193,7 @@ EXTERN_C const IID IID_IATSCComponentType;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Flags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Flags) = 0;
+            _Out_  long *Flags) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Flags( 
             /* [annotation][in] */ 
@@ -10195,7 +10255,7 @@ EXTERN_C const IID IID_IATSCComponentType;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IATSCComponentType * This,
+            __RPC__in IATSCComponentType * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -10217,7 +10277,7 @@ EXTERN_C const IID IID_IATSCComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IATSCComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ComponentCategory *Category);
+            _Out_  ComponentCategory *Category);
         
         DECLSPEC_XFGVIRT(IComponentType, put_Category)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Category )( 
@@ -10229,7 +10289,7 @@ EXTERN_C const IID IID_IATSCComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaMajorType )( 
             __RPC__in IATSCComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *MediaMajorType);
+            _Out_  BSTR *MediaMajorType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaMajorType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaMajorType )( 
@@ -10241,7 +10301,7 @@ EXTERN_C const IID IID_IATSCComponentType;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MediaMajorType )( 
             __RPC__in IATSCComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *MediaMajorTypeGuid);
+            _Out_  GUID *MediaMajorTypeGuid);
         
         DECLSPEC_XFGVIRT(IComponentType, put__MediaMajorType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__MediaMajorType )( 
@@ -10253,7 +10313,7 @@ EXTERN_C const IID IID_IATSCComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaSubType )( 
             __RPC__in IATSCComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *MediaSubType);
+            _Out_  BSTR *MediaSubType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaSubType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaSubType )( 
@@ -10265,7 +10325,7 @@ EXTERN_C const IID IID_IATSCComponentType;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MediaSubType )( 
             __RPC__in IATSCComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *MediaSubTypeGuid);
+            _Out_  GUID *MediaSubTypeGuid);
         
         DECLSPEC_XFGVIRT(IComponentType, put__MediaSubType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__MediaSubType )( 
@@ -10277,7 +10337,7 @@ EXTERN_C const IID IID_IATSCComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaFormatType )( 
             __RPC__in IATSCComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *MediaFormatType);
+            _Out_  BSTR *MediaFormatType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaFormatType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaFormatType )( 
@@ -10289,7 +10349,7 @@ EXTERN_C const IID IID_IATSCComponentType;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MediaFormatType )( 
             __RPC__in IATSCComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *MediaFormatTypeGuid);
+            _Out_  GUID *MediaFormatTypeGuid);
         
         DECLSPEC_XFGVIRT(IComponentType, put__MediaFormatType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__MediaFormatType )( 
@@ -10301,7 +10361,7 @@ EXTERN_C const IID IID_IATSCComponentType;
         /* [helpstring][restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaType )( 
             __RPC__in IATSCComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AM_MEDIA_TYPE *MediaType);
+            _Out_  AM_MEDIA_TYPE *MediaType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaType)
         /* [helpstring][restricted][hidden][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaType )( 
@@ -10313,13 +10373,13 @@ EXTERN_C const IID IID_IATSCComponentType;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IATSCComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentType **NewCT);
+            _Out_  IComponentType **NewCT);
         
         DECLSPEC_XFGVIRT(ILanguageComponentType, get_LangID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LangID )( 
             __RPC__in IATSCComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *LangID);
+            _Out_  long *LangID);
         
         DECLSPEC_XFGVIRT(ILanguageComponentType, put_LangID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LangID )( 
@@ -10331,7 +10391,7 @@ EXTERN_C const IID IID_IATSCComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_StreamType )( 
             __RPC__in IATSCComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  MPEG2StreamType *MP2StreamType);
+            _Out_  MPEG2StreamType *MP2StreamType);
         
         DECLSPEC_XFGVIRT(IMPEG2ComponentType, put_StreamType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_StreamType )( 
@@ -10343,7 +10403,7 @@ EXTERN_C const IID IID_IATSCComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Flags )( 
             __RPC__in IATSCComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Flags);
+            _Out_  long *Flags);
         
         DECLSPEC_XFGVIRT(IATSCComponentType, put_Flags)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Flags )( 
@@ -10617,21 +10677,21 @@ EXTERN_C const IID IID_IComponentTypes;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Count) = 0;
+            _Out_  long *Count) = 0;
         
         virtual /* [restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppNewEnum) = 0;
+            _Out_  IEnumVARIANT **ppNewEnum) = 0;
         
         virtual /* [helpstring][restricted][hidden] */ HRESULT STDMETHODCALLTYPE EnumComponentTypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumComponentTypes **ppNewEnum) = 0;
+            _Out_  IEnumComponentTypes **ppNewEnum) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentType **ComponentType) = 0;
+            _Out_  IComponentType **ComponentType) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Item( 
             /* [annotation][in] */ 
@@ -10643,7 +10703,7 @@ EXTERN_C const IID IID_IComponentTypes;
             /* [annotation][in] */ 
             _In_  IComponentType *ComponentType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *NewIndex) = 0;
+            _Out_  VARIANT *NewIndex) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Remove( 
             /* [annotation][in] */ 
@@ -10651,7 +10711,7 @@ EXTERN_C const IID IID_IComponentTypes;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentTypes **NewList) = 0;
+            _Out_  IComponentTypes **NewList) = 0;
         
     };
     
@@ -10709,7 +10769,7 @@ EXTERN_C const IID IID_IComponentTypes;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IComponentTypes * This,
+            __RPC__in IComponentTypes * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -10731,19 +10791,19 @@ EXTERN_C const IID IID_IComponentTypes;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IComponentTypes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Count);
+            _Out_  long *Count);
         
         DECLSPEC_XFGVIRT(IComponentTypes, get__NewEnum)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IComponentTypes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppNewEnum);
+            _Out_  IEnumVARIANT **ppNewEnum);
         
         DECLSPEC_XFGVIRT(IComponentTypes, EnumComponentTypes)
         /* [helpstring][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *EnumComponentTypes )( 
             __RPC__in IComponentTypes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumComponentTypes **ppNewEnum);
+            _Out_  IEnumComponentTypes **ppNewEnum);
         
         DECLSPEC_XFGVIRT(IComponentTypes, get_Item)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -10751,7 +10811,7 @@ EXTERN_C const IID IID_IComponentTypes;
             /* [annotation][in] */ 
             _In_  VARIANT Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentType **ComponentType);
+            _Out_  IComponentType **ComponentType);
         
         DECLSPEC_XFGVIRT(IComponentTypes, put_Item)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Item )( 
@@ -10767,7 +10827,7 @@ EXTERN_C const IID IID_IComponentTypes;
             /* [annotation][in] */ 
             _In_  IComponentType *ComponentType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *NewIndex);
+            _Out_  VARIANT *NewIndex);
         
         DECLSPEC_XFGVIRT(IComponentTypes, Remove)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Remove )( 
@@ -10779,7 +10839,7 @@ EXTERN_C const IID IID_IComponentTypes;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IComponentTypes * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentTypes **NewList);
+            _Out_  IComponentTypes **NewList);
         
         END_INTERFACE
     } IComponentTypesVtbl;
@@ -10869,7 +10929,7 @@ EXTERN_C const IID IID_IComponent;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Type( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentType **CT) = 0;
+            _Out_  IComponentType **CT) = 0;
         
         virtual /* [helpstring][id][propput][restricted][hidden] */ HRESULT STDMETHODCALLTYPE put_Type( 
             /* [annotation][in] */ 
@@ -10877,7 +10937,7 @@ EXTERN_C const IID IID_IComponent;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DescLangID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *LangID) = 0;
+            _Out_  long *LangID) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_DescLangID( 
             /* [annotation][in] */ 
@@ -10885,7 +10945,7 @@ EXTERN_C const IID IID_IComponent;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Status( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ComponentStatus *Status) = 0;
+            _Out_  ComponentStatus *Status) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Status( 
             /* [annotation][in] */ 
@@ -10893,7 +10953,7 @@ EXTERN_C const IID IID_IComponent;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Description( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Description) = 0;
+            _Out_  BSTR *Description) = 0;
         
         virtual /* [helpstring][id][propput][restricted][hidden] */ HRESULT STDMETHODCALLTYPE put_Description( 
             /* [annotation][in] */ 
@@ -10901,7 +10961,7 @@ EXTERN_C const IID IID_IComponent;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponent **NewComponent) = 0;
+            _Out_  IComponent **NewComponent) = 0;
         
     };
     
@@ -10959,7 +11019,7 @@ EXTERN_C const IID IID_IComponent;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IComponent * This,
+            __RPC__in IComponent * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -10981,7 +11041,7 @@ EXTERN_C const IID IID_IComponent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IComponent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentType **CT);
+            _Out_  IComponentType **CT);
         
         DECLSPEC_XFGVIRT(IComponent, put_Type)
         /* [helpstring][id][propput][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *put_Type )( 
@@ -10993,7 +11053,7 @@ EXTERN_C const IID IID_IComponent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DescLangID )( 
             __RPC__in IComponent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *LangID);
+            _Out_  long *LangID);
         
         DECLSPEC_XFGVIRT(IComponent, put_DescLangID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DescLangID )( 
@@ -11005,7 +11065,7 @@ EXTERN_C const IID IID_IComponent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IComponent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ComponentStatus *Status);
+            _Out_  ComponentStatus *Status);
         
         DECLSPEC_XFGVIRT(IComponent, put_Status)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Status )( 
@@ -11017,7 +11077,7 @@ EXTERN_C const IID IID_IComponent;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IComponent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Description);
+            _Out_  BSTR *Description);
         
         DECLSPEC_XFGVIRT(IComponent, put_Description)
         /* [helpstring][id][propput][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -11029,7 +11089,7 @@ EXTERN_C const IID IID_IComponent;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IComponent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponent **NewComponent);
+            _Out_  IComponent **NewComponent);
         
         END_INTERFACE
     } IComponentVtbl;
@@ -11122,7 +11182,7 @@ EXTERN_C const IID IID_IAnalogAudioComponentType;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_AnalogAudioMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  TVAudioMode *Mode) = 0;
+            _Out_  TVAudioMode *Mode) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_AnalogAudioMode( 
             /* [annotation][in] */ 
@@ -11184,7 +11244,7 @@ EXTERN_C const IID IID_IAnalogAudioComponentType;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IAnalogAudioComponentType * This,
+            __RPC__in IAnalogAudioComponentType * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -11206,7 +11266,7 @@ EXTERN_C const IID IID_IAnalogAudioComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Category )( 
             __RPC__in IAnalogAudioComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ComponentCategory *Category);
+            _Out_  ComponentCategory *Category);
         
         DECLSPEC_XFGVIRT(IComponentType, put_Category)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Category )( 
@@ -11218,7 +11278,7 @@ EXTERN_C const IID IID_IAnalogAudioComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaMajorType )( 
             __RPC__in IAnalogAudioComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *MediaMajorType);
+            _Out_  BSTR *MediaMajorType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaMajorType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaMajorType )( 
@@ -11230,7 +11290,7 @@ EXTERN_C const IID IID_IAnalogAudioComponentType;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MediaMajorType )( 
             __RPC__in IAnalogAudioComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *MediaMajorTypeGuid);
+            _Out_  GUID *MediaMajorTypeGuid);
         
         DECLSPEC_XFGVIRT(IComponentType, put__MediaMajorType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__MediaMajorType )( 
@@ -11242,7 +11302,7 @@ EXTERN_C const IID IID_IAnalogAudioComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaSubType )( 
             __RPC__in IAnalogAudioComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *MediaSubType);
+            _Out_  BSTR *MediaSubType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaSubType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaSubType )( 
@@ -11254,7 +11314,7 @@ EXTERN_C const IID IID_IAnalogAudioComponentType;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MediaSubType )( 
             __RPC__in IAnalogAudioComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *MediaSubTypeGuid);
+            _Out_  GUID *MediaSubTypeGuid);
         
         DECLSPEC_XFGVIRT(IComponentType, put__MediaSubType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__MediaSubType )( 
@@ -11266,7 +11326,7 @@ EXTERN_C const IID IID_IAnalogAudioComponentType;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaFormatType )( 
             __RPC__in IAnalogAudioComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *MediaFormatType);
+            _Out_  BSTR *MediaFormatType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaFormatType)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaFormatType )( 
@@ -11278,7 +11338,7 @@ EXTERN_C const IID IID_IAnalogAudioComponentType;
         /* [restricted][hidden][helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__MediaFormatType )( 
             __RPC__in IAnalogAudioComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *MediaFormatTypeGuid);
+            _Out_  GUID *MediaFormatTypeGuid);
         
         DECLSPEC_XFGVIRT(IComponentType, put__MediaFormatType)
         /* [restricted][hidden][helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put__MediaFormatType )( 
@@ -11290,7 +11350,7 @@ EXTERN_C const IID IID_IAnalogAudioComponentType;
         /* [helpstring][restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MediaType )( 
             __RPC__in IAnalogAudioComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AM_MEDIA_TYPE *MediaType);
+            _Out_  AM_MEDIA_TYPE *MediaType);
         
         DECLSPEC_XFGVIRT(IComponentType, put_MediaType)
         /* [helpstring][restricted][hidden][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_MediaType )( 
@@ -11302,13 +11362,13 @@ EXTERN_C const IID IID_IAnalogAudioComponentType;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IAnalogAudioComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentType **NewCT);
+            _Out_  IComponentType **NewCT);
         
         DECLSPEC_XFGVIRT(IAnalogAudioComponentType, get_AnalogAudioMode)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_AnalogAudioMode )( 
             __RPC__in IAnalogAudioComponentType * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TVAudioMode *Mode);
+            _Out_  TVAudioMode *Mode);
         
         DECLSPEC_XFGVIRT(IAnalogAudioComponentType, put_AnalogAudioMode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_AnalogAudioMode )( 
@@ -11438,7 +11498,7 @@ EXTERN_C const IID IID_IMPEG2Component;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *PID) = 0;
+            _Out_  long *PID) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PID( 
             /* [annotation][in] */ 
@@ -11446,7 +11506,7 @@ EXTERN_C const IID IID_IMPEG2Component;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PCRPID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *PCRPID) = 0;
+            _Out_  long *PCRPID) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PCRPID( 
             /* [annotation][in] */ 
@@ -11454,7 +11514,7 @@ EXTERN_C const IID IID_IMPEG2Component;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ProgramNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ProgramNumber) = 0;
+            _Out_  long *ProgramNumber) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ProgramNumber( 
             /* [annotation][in] */ 
@@ -11516,7 +11576,7 @@ EXTERN_C const IID IID_IMPEG2Component;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IMPEG2Component * This,
+            __RPC__in IMPEG2Component * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -11538,7 +11598,7 @@ EXTERN_C const IID IID_IMPEG2Component;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Type )( 
             __RPC__in IMPEG2Component * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponentType **CT);
+            _Out_  IComponentType **CT);
         
         DECLSPEC_XFGVIRT(IComponent, put_Type)
         /* [helpstring][id][propput][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *put_Type )( 
@@ -11550,7 +11610,7 @@ EXTERN_C const IID IID_IMPEG2Component;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DescLangID )( 
             __RPC__in IMPEG2Component * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *LangID);
+            _Out_  long *LangID);
         
         DECLSPEC_XFGVIRT(IComponent, put_DescLangID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DescLangID )( 
@@ -11562,7 +11622,7 @@ EXTERN_C const IID IID_IMPEG2Component;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Status )( 
             __RPC__in IMPEG2Component * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ComponentStatus *Status);
+            _Out_  ComponentStatus *Status);
         
         DECLSPEC_XFGVIRT(IComponent, put_Status)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Status )( 
@@ -11574,7 +11634,7 @@ EXTERN_C const IID IID_IMPEG2Component;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IMPEG2Component * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Description);
+            _Out_  BSTR *Description);
         
         DECLSPEC_XFGVIRT(IComponent, put_Description)
         /* [helpstring][id][propput][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -11586,13 +11646,13 @@ EXTERN_C const IID IID_IMPEG2Component;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IMPEG2Component * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponent **NewComponent);
+            _Out_  IComponent **NewComponent);
         
         DECLSPEC_XFGVIRT(IMPEG2Component, get_PID)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PID )( 
             __RPC__in IMPEG2Component * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *PID);
+            _Out_  long *PID);
         
         DECLSPEC_XFGVIRT(IMPEG2Component, put_PID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PID )( 
@@ -11604,7 +11664,7 @@ EXTERN_C const IID IID_IMPEG2Component;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PCRPID )( 
             __RPC__in IMPEG2Component * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *PCRPID);
+            _Out_  long *PCRPID);
         
         DECLSPEC_XFGVIRT(IMPEG2Component, put_PCRPID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PCRPID )( 
@@ -11616,7 +11676,7 @@ EXTERN_C const IID IID_IMPEG2Component;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProgramNumber )( 
             __RPC__in IMPEG2Component * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ProgramNumber);
+            _Out_  long *ProgramNumber);
         
         DECLSPEC_XFGVIRT(IMPEG2Component, put_ProgramNumber)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ProgramNumber )( 
@@ -11864,27 +11924,27 @@ EXTERN_C const IID IID_IComponents;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Count) = 0;
+            _Out_  long *Count) = 0;
         
         virtual /* [restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppNewEnum) = 0;
+            _Out_  IEnumVARIANT **ppNewEnum) = 0;
         
         virtual /* [helpstring][restricted][hidden] */ HRESULT STDMETHODCALLTYPE EnumComponents( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumComponents **ppNewEnum) = 0;
+            _Out_  IEnumComponents **ppNewEnum) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponent **ppComponent) = 0;
+            _Out_  IComponent **ppComponent) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
             _In_  IComponent *Component,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *NewIndex) = 0;
+            _Out_  VARIANT *NewIndex) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Remove( 
             /* [annotation][in] */ 
@@ -11892,7 +11952,7 @@ EXTERN_C const IID IID_IComponents;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponents **NewList) = 0;
+            _Out_  IComponents **NewList) = 0;
         
         virtual /* [helpstring][propput][id] */ HRESULT STDMETHODCALLTYPE put_Item( 
             /* [annotation][in] */ 
@@ -11956,7 +12016,7 @@ EXTERN_C const IID IID_IComponents;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IComponents * This,
+            __RPC__in IComponents * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -11978,19 +12038,19 @@ EXTERN_C const IID IID_IComponents;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IComponents * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Count);
+            _Out_  long *Count);
         
         DECLSPEC_XFGVIRT(IComponents, get__NewEnum)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IComponents * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppNewEnum);
+            _Out_  IEnumVARIANT **ppNewEnum);
         
         DECLSPEC_XFGVIRT(IComponents, EnumComponents)
         /* [helpstring][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *EnumComponents )( 
             __RPC__in IComponents * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumComponents **ppNewEnum);
+            _Out_  IEnumComponents **ppNewEnum);
         
         DECLSPEC_XFGVIRT(IComponents, get_Item)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -11998,7 +12058,7 @@ EXTERN_C const IID IID_IComponents;
             /* [annotation][in] */ 
             _In_  VARIANT Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponent **ppComponent);
+            _Out_  IComponent **ppComponent);
         
         DECLSPEC_XFGVIRT(IComponents, Add)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -12006,7 +12066,7 @@ EXTERN_C const IID IID_IComponents;
             /* [annotation][in] */ 
             _In_  IComponent *Component,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *NewIndex);
+            _Out_  VARIANT *NewIndex);
         
         DECLSPEC_XFGVIRT(IComponents, Remove)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Remove )( 
@@ -12018,7 +12078,7 @@ EXTERN_C const IID IID_IComponents;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IComponents * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponents **NewList);
+            _Out_  IComponents **NewList);
         
         DECLSPEC_XFGVIRT(IComponents, put_Item)
         /* [helpstring][propput][id] */ HRESULT ( STDMETHODCALLTYPE *put_Item )( 
@@ -12116,27 +12176,27 @@ EXTERN_C const IID IID_IComponentsOld;
     public:
         virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Count) = 0;
+            _Out_  long *Count) = 0;
         
         virtual /* [restricted][hidden][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppNewEnum) = 0;
+            _Out_  IEnumVARIANT **ppNewEnum) = 0;
         
         virtual /* [helpstring][restricted][hidden] */ HRESULT STDMETHODCALLTYPE EnumComponents( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumComponents **ppNewEnum) = 0;
+            _Out_  IEnumComponents **ppNewEnum) = 0;
         
         virtual /* [helpstring][propget][id] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  VARIANT Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponent **ppComponent) = 0;
+            _Out_  IComponent **ppComponent) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
             _In_  IComponent *Component,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *NewIndex) = 0;
+            _Out_  VARIANT *NewIndex) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Remove( 
             /* [annotation][in] */ 
@@ -12144,7 +12204,7 @@ EXTERN_C const IID IID_IComponentsOld;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponents **NewList) = 0;
+            _Out_  IComponents **NewList) = 0;
         
     };
     
@@ -12202,7 +12262,7 @@ EXTERN_C const IID IID_IComponentsOld;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IComponentsOld * This,
+            __RPC__in IComponentsOld * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -12224,19 +12284,19 @@ EXTERN_C const IID IID_IComponentsOld;
         /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in IComponentsOld * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Count);
+            _Out_  long *Count);
         
         DECLSPEC_XFGVIRT(IComponentsOld, get__NewEnum)
         /* [restricted][hidden][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in IComponentsOld * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumVARIANT **ppNewEnum);
+            _Out_  IEnumVARIANT **ppNewEnum);
         
         DECLSPEC_XFGVIRT(IComponentsOld, EnumComponents)
         /* [helpstring][restricted][hidden] */ HRESULT ( STDMETHODCALLTYPE *EnumComponents )( 
             __RPC__in IComponentsOld * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IEnumComponents **ppNewEnum);
+            _Out_  IEnumComponents **ppNewEnum);
         
         DECLSPEC_XFGVIRT(IComponentsOld, get_Item)
         /* [helpstring][propget][id] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -12244,7 +12304,7 @@ EXTERN_C const IID IID_IComponentsOld;
             /* [annotation][in] */ 
             _In_  VARIANT Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponent **ppComponent);
+            _Out_  IComponent **ppComponent);
         
         DECLSPEC_XFGVIRT(IComponentsOld, Add)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -12252,7 +12312,7 @@ EXTERN_C const IID IID_IComponentsOld;
             /* [annotation][in] */ 
             _In_  IComponent *Component,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *NewIndex);
+            _Out_  VARIANT *NewIndex);
         
         DECLSPEC_XFGVIRT(IComponentsOld, Remove)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Remove )( 
@@ -12264,7 +12324,7 @@ EXTERN_C const IID IID_IComponentsOld;
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IComponentsOld * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IComponents **NewList);
+            _Out_  IComponents **NewList);
         
         END_INTERFACE
     } IComponentsOldVtbl;
@@ -12351,7 +12411,7 @@ EXTERN_C const IID IID_ILocator;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CarrierFrequency( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Frequency) = 0;
+            _Out_  long *Frequency) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_CarrierFrequency( 
             /* [annotation][in] */ 
@@ -12359,7 +12419,7 @@ EXTERN_C const IID IID_ILocator;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InnerFEC( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC) = 0;
+            _Out_  FECMethod *FEC) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_InnerFEC( 
             /* [annotation][in] */ 
@@ -12367,7 +12427,7 @@ EXTERN_C const IID IID_ILocator;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_InnerFECRate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC) = 0;
+            _Out_  BinaryConvolutionCodeRate *FEC) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_InnerFECRate( 
             /* [annotation][in] */ 
@@ -12375,7 +12435,7 @@ EXTERN_C const IID IID_ILocator;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_OuterFEC( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC) = 0;
+            _Out_  FECMethod *FEC) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_OuterFEC( 
             /* [annotation][in] */ 
@@ -12383,7 +12443,7 @@ EXTERN_C const IID IID_ILocator;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_OuterFECRate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC) = 0;
+            _Out_  BinaryConvolutionCodeRate *FEC) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_OuterFECRate( 
             /* [annotation][in] */ 
@@ -12391,7 +12451,7 @@ EXTERN_C const IID IID_ILocator;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Modulation( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ModulationType *Modulation) = 0;
+            _Out_  ModulationType *Modulation) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Modulation( 
             /* [annotation][in] */ 
@@ -12399,7 +12459,7 @@ EXTERN_C const IID IID_ILocator;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SymbolRate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Rate) = 0;
+            _Out_  long *Rate) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_SymbolRate( 
             /* [annotation][in] */ 
@@ -12407,7 +12467,7 @@ EXTERN_C const IID IID_ILocator;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **NewLocator) = 0;
+            _Out_  ILocator **NewLocator) = 0;
         
     };
     
@@ -12465,7 +12525,7 @@ EXTERN_C const IID IID_ILocator;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ILocator * This,
+            __RPC__in ILocator * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -12487,7 +12547,7 @@ EXTERN_C const IID IID_ILocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CarrierFrequency )( 
             __RPC__in ILocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Frequency);
+            _Out_  long *Frequency);
         
         DECLSPEC_XFGVIRT(ILocator, put_CarrierFrequency)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CarrierFrequency )( 
@@ -12499,7 +12559,7 @@ EXTERN_C const IID IID_ILocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFEC )( 
             __RPC__in ILocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFEC )( 
@@ -12511,7 +12571,7 @@ EXTERN_C const IID IID_ILocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFECRate )( 
             __RPC__in ILocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFECRate )( 
@@ -12523,7 +12583,7 @@ EXTERN_C const IID IID_ILocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFEC )( 
             __RPC__in ILocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFEC )( 
@@ -12535,7 +12595,7 @@ EXTERN_C const IID IID_ILocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFECRate )( 
             __RPC__in ILocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFECRate )( 
@@ -12547,7 +12607,7 @@ EXTERN_C const IID IID_ILocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Modulation )( 
             __RPC__in ILocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ModulationType *Modulation);
+            _Out_  ModulationType *Modulation);
         
         DECLSPEC_XFGVIRT(ILocator, put_Modulation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Modulation )( 
@@ -12559,7 +12619,7 @@ EXTERN_C const IID IID_ILocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SymbolRate )( 
             __RPC__in ILocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Rate);
+            _Out_  long *Rate);
         
         DECLSPEC_XFGVIRT(ILocator, put_SymbolRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SymbolRate )( 
@@ -12571,7 +12631,7 @@ EXTERN_C const IID IID_ILocator;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in ILocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **NewLocator);
+            _Out_  ILocator **NewLocator);
         
         END_INTERFACE
     } ILocatorVtbl;
@@ -12682,7 +12742,7 @@ EXTERN_C const IID IID_IAnalogLocator;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_VideoStandard( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  AnalogVideoStandard *AVS) = 0;
+            _Out_  AnalogVideoStandard *AVS) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_VideoStandard( 
             /* [annotation][in] */ 
@@ -12744,7 +12804,7 @@ EXTERN_C const IID IID_IAnalogLocator;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IAnalogLocator * This,
+            __RPC__in IAnalogLocator * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -12766,7 +12826,7 @@ EXTERN_C const IID IID_IAnalogLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CarrierFrequency )( 
             __RPC__in IAnalogLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Frequency);
+            _Out_  long *Frequency);
         
         DECLSPEC_XFGVIRT(ILocator, put_CarrierFrequency)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CarrierFrequency )( 
@@ -12778,7 +12838,7 @@ EXTERN_C const IID IID_IAnalogLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFEC )( 
             __RPC__in IAnalogLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFEC )( 
@@ -12790,7 +12850,7 @@ EXTERN_C const IID IID_IAnalogLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFECRate )( 
             __RPC__in IAnalogLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFECRate )( 
@@ -12802,7 +12862,7 @@ EXTERN_C const IID IID_IAnalogLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFEC )( 
             __RPC__in IAnalogLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFEC )( 
@@ -12814,7 +12874,7 @@ EXTERN_C const IID IID_IAnalogLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFECRate )( 
             __RPC__in IAnalogLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFECRate )( 
@@ -12826,7 +12886,7 @@ EXTERN_C const IID IID_IAnalogLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Modulation )( 
             __RPC__in IAnalogLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ModulationType *Modulation);
+            _Out_  ModulationType *Modulation);
         
         DECLSPEC_XFGVIRT(ILocator, put_Modulation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Modulation )( 
@@ -12838,7 +12898,7 @@ EXTERN_C const IID IID_IAnalogLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SymbolRate )( 
             __RPC__in IAnalogLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Rate);
+            _Out_  long *Rate);
         
         DECLSPEC_XFGVIRT(ILocator, put_SymbolRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SymbolRate )( 
@@ -12850,13 +12910,13 @@ EXTERN_C const IID IID_IAnalogLocator;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IAnalogLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **NewLocator);
+            _Out_  ILocator **NewLocator);
         
         DECLSPEC_XFGVIRT(IAnalogLocator, get_VideoStandard)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_VideoStandard )( 
             __RPC__in IAnalogLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  AnalogVideoStandard *AVS);
+            _Out_  AnalogVideoStandard *AVS);
         
         DECLSPEC_XFGVIRT(IAnalogLocator, put_VideoStandard)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_VideoStandard )( 
@@ -13034,7 +13094,7 @@ EXTERN_C const IID IID_IDigitalLocator;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDigitalLocator * This,
+            __RPC__in IDigitalLocator * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -13056,7 +13116,7 @@ EXTERN_C const IID IID_IDigitalLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CarrierFrequency )( 
             __RPC__in IDigitalLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Frequency);
+            _Out_  long *Frequency);
         
         DECLSPEC_XFGVIRT(ILocator, put_CarrierFrequency)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CarrierFrequency )( 
@@ -13068,7 +13128,7 @@ EXTERN_C const IID IID_IDigitalLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFEC )( 
             __RPC__in IDigitalLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFEC )( 
@@ -13080,7 +13140,7 @@ EXTERN_C const IID IID_IDigitalLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFECRate )( 
             __RPC__in IDigitalLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFECRate )( 
@@ -13092,7 +13152,7 @@ EXTERN_C const IID IID_IDigitalLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFEC )( 
             __RPC__in IDigitalLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFEC )( 
@@ -13104,7 +13164,7 @@ EXTERN_C const IID IID_IDigitalLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFECRate )( 
             __RPC__in IDigitalLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFECRate )( 
@@ -13116,7 +13176,7 @@ EXTERN_C const IID IID_IDigitalLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Modulation )( 
             __RPC__in IDigitalLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ModulationType *Modulation);
+            _Out_  ModulationType *Modulation);
         
         DECLSPEC_XFGVIRT(ILocator, put_Modulation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Modulation )( 
@@ -13128,7 +13188,7 @@ EXTERN_C const IID IID_IDigitalLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SymbolRate )( 
             __RPC__in IDigitalLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Rate);
+            _Out_  long *Rate);
         
         DECLSPEC_XFGVIRT(ILocator, put_SymbolRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SymbolRate )( 
@@ -13140,7 +13200,7 @@ EXTERN_C const IID IID_IDigitalLocator;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IDigitalLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **NewLocator);
+            _Out_  ILocator **NewLocator);
         
         END_INTERFACE
     } IDigitalLocatorVtbl;
@@ -13252,7 +13312,7 @@ EXTERN_C const IID IID_IATSCLocator;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PhysicalChannel( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *PhysicalChannel) = 0;
+            _Out_  long *PhysicalChannel) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PhysicalChannel( 
             /* [annotation][in] */ 
@@ -13260,7 +13320,7 @@ EXTERN_C const IID IID_IATSCLocator;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_TSID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *TSID) = 0;
+            _Out_  long *TSID) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_TSID( 
             /* [annotation][in] */ 
@@ -13322,7 +13382,7 @@ EXTERN_C const IID IID_IATSCLocator;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IATSCLocator * This,
+            __RPC__in IATSCLocator * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -13344,7 +13404,7 @@ EXTERN_C const IID IID_IATSCLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CarrierFrequency )( 
             __RPC__in IATSCLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Frequency);
+            _Out_  long *Frequency);
         
         DECLSPEC_XFGVIRT(ILocator, put_CarrierFrequency)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CarrierFrequency )( 
@@ -13356,7 +13416,7 @@ EXTERN_C const IID IID_IATSCLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFEC )( 
             __RPC__in IATSCLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFEC )( 
@@ -13368,7 +13428,7 @@ EXTERN_C const IID IID_IATSCLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFECRate )( 
             __RPC__in IATSCLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFECRate )( 
@@ -13380,7 +13440,7 @@ EXTERN_C const IID IID_IATSCLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFEC )( 
             __RPC__in IATSCLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFEC )( 
@@ -13392,7 +13452,7 @@ EXTERN_C const IID IID_IATSCLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFECRate )( 
             __RPC__in IATSCLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFECRate )( 
@@ -13404,7 +13464,7 @@ EXTERN_C const IID IID_IATSCLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Modulation )( 
             __RPC__in IATSCLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ModulationType *Modulation);
+            _Out_  ModulationType *Modulation);
         
         DECLSPEC_XFGVIRT(ILocator, put_Modulation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Modulation )( 
@@ -13416,7 +13476,7 @@ EXTERN_C const IID IID_IATSCLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SymbolRate )( 
             __RPC__in IATSCLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Rate);
+            _Out_  long *Rate);
         
         DECLSPEC_XFGVIRT(ILocator, put_SymbolRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SymbolRate )( 
@@ -13428,13 +13488,13 @@ EXTERN_C const IID IID_IATSCLocator;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IATSCLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **NewLocator);
+            _Out_  ILocator **NewLocator);
         
         DECLSPEC_XFGVIRT(IATSCLocator, get_PhysicalChannel)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PhysicalChannel )( 
             __RPC__in IATSCLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *PhysicalChannel);
+            _Out_  long *PhysicalChannel);
         
         DECLSPEC_XFGVIRT(IATSCLocator, put_PhysicalChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PhysicalChannel )( 
@@ -13446,7 +13506,7 @@ EXTERN_C const IID IID_IATSCLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TSID )( 
             __RPC__in IATSCLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *TSID);
+            _Out_  long *TSID);
         
         DECLSPEC_XFGVIRT(IATSCLocator, put_TSID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TSID )( 
@@ -13577,7 +13637,7 @@ EXTERN_C const IID IID_IATSCLocator2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ProgramNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ProgramNumber) = 0;
+            _Out_  long *ProgramNumber) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ProgramNumber( 
             /* [annotation][in] */ 
@@ -13639,7 +13699,7 @@ EXTERN_C const IID IID_IATSCLocator2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IATSCLocator2 * This,
+            __RPC__in IATSCLocator2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -13661,7 +13721,7 @@ EXTERN_C const IID IID_IATSCLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CarrierFrequency )( 
             __RPC__in IATSCLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Frequency);
+            _Out_  long *Frequency);
         
         DECLSPEC_XFGVIRT(ILocator, put_CarrierFrequency)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CarrierFrequency )( 
@@ -13673,7 +13733,7 @@ EXTERN_C const IID IID_IATSCLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFEC )( 
             __RPC__in IATSCLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFEC )( 
@@ -13685,7 +13745,7 @@ EXTERN_C const IID IID_IATSCLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFECRate )( 
             __RPC__in IATSCLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFECRate )( 
@@ -13697,7 +13757,7 @@ EXTERN_C const IID IID_IATSCLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFEC )( 
             __RPC__in IATSCLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFEC )( 
@@ -13709,7 +13769,7 @@ EXTERN_C const IID IID_IATSCLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFECRate )( 
             __RPC__in IATSCLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFECRate )( 
@@ -13721,7 +13781,7 @@ EXTERN_C const IID IID_IATSCLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Modulation )( 
             __RPC__in IATSCLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ModulationType *Modulation);
+            _Out_  ModulationType *Modulation);
         
         DECLSPEC_XFGVIRT(ILocator, put_Modulation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Modulation )( 
@@ -13733,7 +13793,7 @@ EXTERN_C const IID IID_IATSCLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SymbolRate )( 
             __RPC__in IATSCLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Rate);
+            _Out_  long *Rate);
         
         DECLSPEC_XFGVIRT(ILocator, put_SymbolRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SymbolRate )( 
@@ -13745,13 +13805,13 @@ EXTERN_C const IID IID_IATSCLocator2;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IATSCLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **NewLocator);
+            _Out_  ILocator **NewLocator);
         
         DECLSPEC_XFGVIRT(IATSCLocator, get_PhysicalChannel)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PhysicalChannel )( 
             __RPC__in IATSCLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *PhysicalChannel);
+            _Out_  long *PhysicalChannel);
         
         DECLSPEC_XFGVIRT(IATSCLocator, put_PhysicalChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PhysicalChannel )( 
@@ -13763,7 +13823,7 @@ EXTERN_C const IID IID_IATSCLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TSID )( 
             __RPC__in IATSCLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *TSID);
+            _Out_  long *TSID);
         
         DECLSPEC_XFGVIRT(IATSCLocator, put_TSID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TSID )( 
@@ -13775,7 +13835,7 @@ EXTERN_C const IID IID_IATSCLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProgramNumber )( 
             __RPC__in IATSCLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ProgramNumber);
+            _Out_  long *ProgramNumber);
         
         DECLSPEC_XFGVIRT(IATSCLocator2, put_ProgramNumber)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ProgramNumber )( 
@@ -13967,7 +14027,7 @@ EXTERN_C const IID IID_IDigitalCableLocator;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDigitalCableLocator * This,
+            __RPC__in IDigitalCableLocator * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -13989,7 +14049,7 @@ EXTERN_C const IID IID_IDigitalCableLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CarrierFrequency )( 
             __RPC__in IDigitalCableLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Frequency);
+            _Out_  long *Frequency);
         
         DECLSPEC_XFGVIRT(ILocator, put_CarrierFrequency)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CarrierFrequency )( 
@@ -14001,7 +14061,7 @@ EXTERN_C const IID IID_IDigitalCableLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFEC )( 
             __RPC__in IDigitalCableLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFEC )( 
@@ -14013,7 +14073,7 @@ EXTERN_C const IID IID_IDigitalCableLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFECRate )( 
             __RPC__in IDigitalCableLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFECRate )( 
@@ -14025,7 +14085,7 @@ EXTERN_C const IID IID_IDigitalCableLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFEC )( 
             __RPC__in IDigitalCableLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFEC )( 
@@ -14037,7 +14097,7 @@ EXTERN_C const IID IID_IDigitalCableLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFECRate )( 
             __RPC__in IDigitalCableLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFECRate )( 
@@ -14049,7 +14109,7 @@ EXTERN_C const IID IID_IDigitalCableLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Modulation )( 
             __RPC__in IDigitalCableLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ModulationType *Modulation);
+            _Out_  ModulationType *Modulation);
         
         DECLSPEC_XFGVIRT(ILocator, put_Modulation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Modulation )( 
@@ -14061,7 +14121,7 @@ EXTERN_C const IID IID_IDigitalCableLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SymbolRate )( 
             __RPC__in IDigitalCableLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Rate);
+            _Out_  long *Rate);
         
         DECLSPEC_XFGVIRT(ILocator, put_SymbolRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SymbolRate )( 
@@ -14073,13 +14133,13 @@ EXTERN_C const IID IID_IDigitalCableLocator;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IDigitalCableLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **NewLocator);
+            _Out_  ILocator **NewLocator);
         
         DECLSPEC_XFGVIRT(IATSCLocator, get_PhysicalChannel)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PhysicalChannel )( 
             __RPC__in IDigitalCableLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *PhysicalChannel);
+            _Out_  long *PhysicalChannel);
         
         DECLSPEC_XFGVIRT(IATSCLocator, put_PhysicalChannel)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PhysicalChannel )( 
@@ -14091,7 +14151,7 @@ EXTERN_C const IID IID_IDigitalCableLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_TSID )( 
             __RPC__in IDigitalCableLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *TSID);
+            _Out_  long *TSID);
         
         DECLSPEC_XFGVIRT(IATSCLocator, put_TSID)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_TSID )( 
@@ -14103,7 +14163,7 @@ EXTERN_C const IID IID_IDigitalCableLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProgramNumber )( 
             __RPC__in IDigitalCableLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *ProgramNumber);
+            _Out_  long *ProgramNumber);
         
         DECLSPEC_XFGVIRT(IATSCLocator2, put_ProgramNumber)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ProgramNumber )( 
@@ -14242,7 +14302,7 @@ EXTERN_C const IID IID_IDVBTLocator;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Bandwidth( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *BandWidthVal) = 0;
+            _Out_  long *BandWidthVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Bandwidth( 
             /* [annotation][in] */ 
@@ -14250,7 +14310,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LPInnerFEC( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC) = 0;
+            _Out_  FECMethod *FEC) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_LPInnerFEC( 
             /* [annotation][in] */ 
@@ -14258,7 +14318,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LPInnerFECRate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC) = 0;
+            _Out_  BinaryConvolutionCodeRate *FEC) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_LPInnerFECRate( 
             /* [annotation][in] */ 
@@ -14266,7 +14326,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_HAlpha( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HierarchyAlpha *Alpha) = 0;
+            _Out_  HierarchyAlpha *Alpha) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_HAlpha( 
             /* [annotation][in] */ 
@@ -14274,7 +14334,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Guard( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GuardInterval *GI) = 0;
+            _Out_  GuardInterval *GI) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Guard( 
             /* [annotation][in] */ 
@@ -14282,7 +14342,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Mode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  TransmissionMode *mode) = 0;
+            _Out_  TransmissionMode *mode) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Mode( 
             /* [annotation][in] */ 
@@ -14290,7 +14350,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_OtherFrequencyInUse( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *OtherFrequencyInUseVal) = 0;
+            _Out_  VARIANT_BOOL *OtherFrequencyInUseVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_OtherFrequencyInUse( 
             /* [annotation][in] */ 
@@ -14352,7 +14412,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDVBTLocator * This,
+            __RPC__in IDVBTLocator * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -14374,7 +14434,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CarrierFrequency )( 
             __RPC__in IDVBTLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Frequency);
+            _Out_  long *Frequency);
         
         DECLSPEC_XFGVIRT(ILocator, put_CarrierFrequency)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CarrierFrequency )( 
@@ -14386,7 +14446,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFEC )( 
             __RPC__in IDVBTLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFEC )( 
@@ -14398,7 +14458,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFECRate )( 
             __RPC__in IDVBTLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFECRate )( 
@@ -14410,7 +14470,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFEC )( 
             __RPC__in IDVBTLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFEC )( 
@@ -14422,7 +14482,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFECRate )( 
             __RPC__in IDVBTLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFECRate )( 
@@ -14434,7 +14494,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Modulation )( 
             __RPC__in IDVBTLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ModulationType *Modulation);
+            _Out_  ModulationType *Modulation);
         
         DECLSPEC_XFGVIRT(ILocator, put_Modulation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Modulation )( 
@@ -14446,7 +14506,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SymbolRate )( 
             __RPC__in IDVBTLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Rate);
+            _Out_  long *Rate);
         
         DECLSPEC_XFGVIRT(ILocator, put_SymbolRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SymbolRate )( 
@@ -14458,13 +14518,13 @@ EXTERN_C const IID IID_IDVBTLocator;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IDVBTLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **NewLocator);
+            _Out_  ILocator **NewLocator);
         
         DECLSPEC_XFGVIRT(IDVBTLocator, get_Bandwidth)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Bandwidth )( 
             __RPC__in IDVBTLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *BandWidthVal);
+            _Out_  long *BandWidthVal);
         
         DECLSPEC_XFGVIRT(IDVBTLocator, put_Bandwidth)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Bandwidth )( 
@@ -14476,7 +14536,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LPInnerFEC )( 
             __RPC__in IDVBTLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(IDVBTLocator, put_LPInnerFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LPInnerFEC )( 
@@ -14488,7 +14548,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LPInnerFECRate )( 
             __RPC__in IDVBTLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(IDVBTLocator, put_LPInnerFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LPInnerFECRate )( 
@@ -14500,7 +14560,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_HAlpha )( 
             __RPC__in IDVBTLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HierarchyAlpha *Alpha);
+            _Out_  HierarchyAlpha *Alpha);
         
         DECLSPEC_XFGVIRT(IDVBTLocator, put_HAlpha)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_HAlpha )( 
@@ -14512,7 +14572,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Guard )( 
             __RPC__in IDVBTLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GuardInterval *GI);
+            _Out_  GuardInterval *GI);
         
         DECLSPEC_XFGVIRT(IDVBTLocator, put_Guard)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Guard )( 
@@ -14524,7 +14584,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Mode )( 
             __RPC__in IDVBTLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TransmissionMode *mode);
+            _Out_  TransmissionMode *mode);
         
         DECLSPEC_XFGVIRT(IDVBTLocator, put_Mode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Mode )( 
@@ -14536,7 +14596,7 @@ EXTERN_C const IID IID_IDVBTLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OtherFrequencyInUse )( 
             __RPC__in IDVBTLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *OtherFrequencyInUseVal);
+            _Out_  VARIANT_BOOL *OtherFrequencyInUseVal);
         
         DECLSPEC_XFGVIRT(IDVBTLocator, put_OtherFrequencyInUse)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OtherFrequencyInUse )( 
@@ -14697,7 +14757,7 @@ EXTERN_C const IID IID_IDVBTLocator2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_PhysicalLayerPipeId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *PhysicalLayerPipeIdVal) = 0;
+            _Out_  long *PhysicalLayerPipeIdVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_PhysicalLayerPipeId( 
             /* [annotation][in] */ 
@@ -14759,7 +14819,7 @@ EXTERN_C const IID IID_IDVBTLocator2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDVBTLocator2 * This,
+            __RPC__in IDVBTLocator2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -14781,7 +14841,7 @@ EXTERN_C const IID IID_IDVBTLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CarrierFrequency )( 
             __RPC__in IDVBTLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Frequency);
+            _Out_  long *Frequency);
         
         DECLSPEC_XFGVIRT(ILocator, put_CarrierFrequency)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CarrierFrequency )( 
@@ -14793,7 +14853,7 @@ EXTERN_C const IID IID_IDVBTLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFEC )( 
             __RPC__in IDVBTLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFEC )( 
@@ -14805,7 +14865,7 @@ EXTERN_C const IID IID_IDVBTLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFECRate )( 
             __RPC__in IDVBTLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFECRate )( 
@@ -14817,7 +14877,7 @@ EXTERN_C const IID IID_IDVBTLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFEC )( 
             __RPC__in IDVBTLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFEC )( 
@@ -14829,7 +14889,7 @@ EXTERN_C const IID IID_IDVBTLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFECRate )( 
             __RPC__in IDVBTLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFECRate )( 
@@ -14841,7 +14901,7 @@ EXTERN_C const IID IID_IDVBTLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Modulation )( 
             __RPC__in IDVBTLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ModulationType *Modulation);
+            _Out_  ModulationType *Modulation);
         
         DECLSPEC_XFGVIRT(ILocator, put_Modulation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Modulation )( 
@@ -14853,7 +14913,7 @@ EXTERN_C const IID IID_IDVBTLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SymbolRate )( 
             __RPC__in IDVBTLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Rate);
+            _Out_  long *Rate);
         
         DECLSPEC_XFGVIRT(ILocator, put_SymbolRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SymbolRate )( 
@@ -14865,13 +14925,13 @@ EXTERN_C const IID IID_IDVBTLocator2;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IDVBTLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **NewLocator);
+            _Out_  ILocator **NewLocator);
         
         DECLSPEC_XFGVIRT(IDVBTLocator, get_Bandwidth)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Bandwidth )( 
             __RPC__in IDVBTLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *BandWidthVal);
+            _Out_  long *BandWidthVal);
         
         DECLSPEC_XFGVIRT(IDVBTLocator, put_Bandwidth)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Bandwidth )( 
@@ -14883,7 +14943,7 @@ EXTERN_C const IID IID_IDVBTLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LPInnerFEC )( 
             __RPC__in IDVBTLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(IDVBTLocator, put_LPInnerFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LPInnerFEC )( 
@@ -14895,7 +14955,7 @@ EXTERN_C const IID IID_IDVBTLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LPInnerFECRate )( 
             __RPC__in IDVBTLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(IDVBTLocator, put_LPInnerFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LPInnerFECRate )( 
@@ -14907,7 +14967,7 @@ EXTERN_C const IID IID_IDVBTLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_HAlpha )( 
             __RPC__in IDVBTLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HierarchyAlpha *Alpha);
+            _Out_  HierarchyAlpha *Alpha);
         
         DECLSPEC_XFGVIRT(IDVBTLocator, put_HAlpha)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_HAlpha )( 
@@ -14919,7 +14979,7 @@ EXTERN_C const IID IID_IDVBTLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Guard )( 
             __RPC__in IDVBTLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GuardInterval *GI);
+            _Out_  GuardInterval *GI);
         
         DECLSPEC_XFGVIRT(IDVBTLocator, put_Guard)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Guard )( 
@@ -14931,7 +14991,7 @@ EXTERN_C const IID IID_IDVBTLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Mode )( 
             __RPC__in IDVBTLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  TransmissionMode *mode);
+            _Out_  TransmissionMode *mode);
         
         DECLSPEC_XFGVIRT(IDVBTLocator, put_Mode)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Mode )( 
@@ -14943,7 +15003,7 @@ EXTERN_C const IID IID_IDVBTLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OtherFrequencyInUse )( 
             __RPC__in IDVBTLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *OtherFrequencyInUseVal);
+            _Out_  VARIANT_BOOL *OtherFrequencyInUseVal);
         
         DECLSPEC_XFGVIRT(IDVBTLocator, put_OtherFrequencyInUse)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OtherFrequencyInUse )( 
@@ -14955,7 +15015,7 @@ EXTERN_C const IID IID_IDVBTLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_PhysicalLayerPipeId )( 
             __RPC__in IDVBTLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *PhysicalLayerPipeIdVal);
+            _Out_  long *PhysicalLayerPipeIdVal);
         
         DECLSPEC_XFGVIRT(IDVBTLocator2, put_PhysicalLayerPipeId)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_PhysicalLayerPipeId )( 
@@ -15123,7 +15183,7 @@ EXTERN_C const IID IID_IDVBSLocator;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SignalPolarisation( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  Polarisation *PolarisationVal) = 0;
+            _Out_  Polarisation *PolarisationVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_SignalPolarisation( 
             /* [annotation][in] */ 
@@ -15131,7 +15191,7 @@ EXTERN_C const IID IID_IDVBSLocator;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_WestPosition( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *WestLongitude) = 0;
+            _Out_  VARIANT_BOOL *WestLongitude) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_WestPosition( 
             /* [annotation][in] */ 
@@ -15139,7 +15199,7 @@ EXTERN_C const IID IID_IDVBSLocator;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_OrbitalPosition( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *longitude) = 0;
+            _Out_  long *longitude) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_OrbitalPosition( 
             /* [annotation][in] */ 
@@ -15147,7 +15207,7 @@ EXTERN_C const IID IID_IDVBSLocator;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Azimuth( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Azimuth) = 0;
+            _Out_  long *Azimuth) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Azimuth( 
             /* [annotation][in] */ 
@@ -15155,7 +15215,7 @@ EXTERN_C const IID IID_IDVBSLocator;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Elevation( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Elevation) = 0;
+            _Out_  long *Elevation) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Elevation( 
             /* [annotation][in] */ 
@@ -15217,7 +15277,7 @@ EXTERN_C const IID IID_IDVBSLocator;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDVBSLocator * This,
+            __RPC__in IDVBSLocator * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -15239,7 +15299,7 @@ EXTERN_C const IID IID_IDVBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CarrierFrequency )( 
             __RPC__in IDVBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Frequency);
+            _Out_  long *Frequency);
         
         DECLSPEC_XFGVIRT(ILocator, put_CarrierFrequency)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CarrierFrequency )( 
@@ -15251,7 +15311,7 @@ EXTERN_C const IID IID_IDVBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFEC )( 
             __RPC__in IDVBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFEC )( 
@@ -15263,7 +15323,7 @@ EXTERN_C const IID IID_IDVBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFECRate )( 
             __RPC__in IDVBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFECRate )( 
@@ -15275,7 +15335,7 @@ EXTERN_C const IID IID_IDVBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFEC )( 
             __RPC__in IDVBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFEC )( 
@@ -15287,7 +15347,7 @@ EXTERN_C const IID IID_IDVBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFECRate )( 
             __RPC__in IDVBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFECRate )( 
@@ -15299,7 +15359,7 @@ EXTERN_C const IID IID_IDVBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Modulation )( 
             __RPC__in IDVBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ModulationType *Modulation);
+            _Out_  ModulationType *Modulation);
         
         DECLSPEC_XFGVIRT(ILocator, put_Modulation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Modulation )( 
@@ -15311,7 +15371,7 @@ EXTERN_C const IID IID_IDVBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SymbolRate )( 
             __RPC__in IDVBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Rate);
+            _Out_  long *Rate);
         
         DECLSPEC_XFGVIRT(ILocator, put_SymbolRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SymbolRate )( 
@@ -15323,13 +15383,13 @@ EXTERN_C const IID IID_IDVBSLocator;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IDVBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **NewLocator);
+            _Out_  ILocator **NewLocator);
         
         DECLSPEC_XFGVIRT(IDVBSLocator, get_SignalPolarisation)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SignalPolarisation )( 
             __RPC__in IDVBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  Polarisation *PolarisationVal);
+            _Out_  Polarisation *PolarisationVal);
         
         DECLSPEC_XFGVIRT(IDVBSLocator, put_SignalPolarisation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SignalPolarisation )( 
@@ -15341,7 +15401,7 @@ EXTERN_C const IID IID_IDVBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WestPosition )( 
             __RPC__in IDVBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *WestLongitude);
+            _Out_  VARIANT_BOOL *WestLongitude);
         
         DECLSPEC_XFGVIRT(IDVBSLocator, put_WestPosition)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_WestPosition )( 
@@ -15353,7 +15413,7 @@ EXTERN_C const IID IID_IDVBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OrbitalPosition )( 
             __RPC__in IDVBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *longitude);
+            _Out_  long *longitude);
         
         DECLSPEC_XFGVIRT(IDVBSLocator, put_OrbitalPosition)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OrbitalPosition )( 
@@ -15365,7 +15425,7 @@ EXTERN_C const IID IID_IDVBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Azimuth )( 
             __RPC__in IDVBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Azimuth);
+            _Out_  long *Azimuth);
         
         DECLSPEC_XFGVIRT(IDVBSLocator, put_Azimuth)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Azimuth )( 
@@ -15377,7 +15437,7 @@ EXTERN_C const IID IID_IDVBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Elevation )( 
             __RPC__in IDVBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Elevation);
+            _Out_  long *Elevation);
         
         DECLSPEC_XFGVIRT(IDVBSLocator, put_Elevation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Elevation )( 
@@ -15526,7 +15586,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_DiseqLNBSource( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LNB_Source *DiseqLNBSourceVal) = 0;
+            _Out_  LNB_Source *DiseqLNBSourceVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_DiseqLNBSource( 
             /* [annotation][in] */ 
@@ -15534,7 +15594,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LocalOscillatorOverrideLow( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *LocalOscillatorOverrideLowVal) = 0;
+            _Out_  long *LocalOscillatorOverrideLowVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_LocalOscillatorOverrideLow( 
             /* [annotation][in] */ 
@@ -15542,7 +15602,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LocalOscillatorOverrideHigh( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *LocalOscillatorOverrideHighVal) = 0;
+            _Out_  long *LocalOscillatorOverrideHighVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_LocalOscillatorOverrideHigh( 
             /* [annotation][in] */ 
@@ -15550,7 +15610,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LocalLNBSwitchOverride( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *LocalLNBSwitchOverrideVal) = 0;
+            _Out_  long *LocalLNBSwitchOverrideVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_LocalLNBSwitchOverride( 
             /* [annotation][in] */ 
@@ -15558,7 +15618,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_LocalSpectralInversionOverride( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SpectralInversion *LocalSpectralInversionOverrideVal) = 0;
+            _Out_  SpectralInversion *LocalSpectralInversionOverrideVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_LocalSpectralInversionOverride( 
             /* [annotation][in] */ 
@@ -15566,7 +15626,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SignalRollOff( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  RollOff *RollOffVal) = 0;
+            _Out_  RollOff *RollOffVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_SignalRollOff( 
             /* [annotation][in] */ 
@@ -15574,7 +15634,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SignalPilot( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  Pilot *PilotVal) = 0;
+            _Out_  Pilot *PilotVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_SignalPilot( 
             /* [annotation][in] */ 
@@ -15636,7 +15696,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDVBSLocator2 * This,
+            __RPC__in IDVBSLocator2 * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -15658,7 +15718,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CarrierFrequency )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Frequency);
+            _Out_  long *Frequency);
         
         DECLSPEC_XFGVIRT(ILocator, put_CarrierFrequency)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CarrierFrequency )( 
@@ -15670,7 +15730,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFEC )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFEC )( 
@@ -15682,7 +15742,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFECRate )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFECRate )( 
@@ -15694,7 +15754,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFEC )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFEC )( 
@@ -15706,7 +15766,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFECRate )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFECRate )( 
@@ -15718,7 +15778,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Modulation )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ModulationType *Modulation);
+            _Out_  ModulationType *Modulation);
         
         DECLSPEC_XFGVIRT(ILocator, put_Modulation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Modulation )( 
@@ -15730,7 +15790,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SymbolRate )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Rate);
+            _Out_  long *Rate);
         
         DECLSPEC_XFGVIRT(ILocator, put_SymbolRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SymbolRate )( 
@@ -15742,13 +15802,13 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **NewLocator);
+            _Out_  ILocator **NewLocator);
         
         DECLSPEC_XFGVIRT(IDVBSLocator, get_SignalPolarisation)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SignalPolarisation )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  Polarisation *PolarisationVal);
+            _Out_  Polarisation *PolarisationVal);
         
         DECLSPEC_XFGVIRT(IDVBSLocator, put_SignalPolarisation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SignalPolarisation )( 
@@ -15760,7 +15820,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WestPosition )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *WestLongitude);
+            _Out_  VARIANT_BOOL *WestLongitude);
         
         DECLSPEC_XFGVIRT(IDVBSLocator, put_WestPosition)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_WestPosition )( 
@@ -15772,7 +15832,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OrbitalPosition )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *longitude);
+            _Out_  long *longitude);
         
         DECLSPEC_XFGVIRT(IDVBSLocator, put_OrbitalPosition)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OrbitalPosition )( 
@@ -15784,7 +15844,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Azimuth )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Azimuth);
+            _Out_  long *Azimuth);
         
         DECLSPEC_XFGVIRT(IDVBSLocator, put_Azimuth)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Azimuth )( 
@@ -15796,7 +15856,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Elevation )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Elevation);
+            _Out_  long *Elevation);
         
         DECLSPEC_XFGVIRT(IDVBSLocator, put_Elevation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Elevation )( 
@@ -15808,7 +15868,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_DiseqLNBSource )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LNB_Source *DiseqLNBSourceVal);
+            _Out_  LNB_Source *DiseqLNBSourceVal);
         
         DECLSPEC_XFGVIRT(IDVBSLocator2, put_DiseqLNBSource)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_DiseqLNBSource )( 
@@ -15820,7 +15880,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LocalOscillatorOverrideLow )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *LocalOscillatorOverrideLowVal);
+            _Out_  long *LocalOscillatorOverrideLowVal);
         
         DECLSPEC_XFGVIRT(IDVBSLocator2, put_LocalOscillatorOverrideLow)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LocalOscillatorOverrideLow )( 
@@ -15832,7 +15892,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LocalOscillatorOverrideHigh )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *LocalOscillatorOverrideHighVal);
+            _Out_  long *LocalOscillatorOverrideHighVal);
         
         DECLSPEC_XFGVIRT(IDVBSLocator2, put_LocalOscillatorOverrideHigh)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LocalOscillatorOverrideHigh )( 
@@ -15844,7 +15904,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LocalLNBSwitchOverride )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *LocalLNBSwitchOverrideVal);
+            _Out_  long *LocalLNBSwitchOverrideVal);
         
         DECLSPEC_XFGVIRT(IDVBSLocator2, put_LocalLNBSwitchOverride)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LocalLNBSwitchOverride )( 
@@ -15856,7 +15916,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_LocalSpectralInversionOverride )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SpectralInversion *LocalSpectralInversionOverrideVal);
+            _Out_  SpectralInversion *LocalSpectralInversionOverrideVal);
         
         DECLSPEC_XFGVIRT(IDVBSLocator2, put_LocalSpectralInversionOverride)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_LocalSpectralInversionOverride )( 
@@ -15868,7 +15928,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SignalRollOff )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  RollOff *RollOffVal);
+            _Out_  RollOff *RollOffVal);
         
         DECLSPEC_XFGVIRT(IDVBSLocator2, put_SignalRollOff)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SignalRollOff )( 
@@ -15880,7 +15940,7 @@ EXTERN_C const IID IID_IDVBSLocator2;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SignalPilot )( 
             __RPC__in IDVBSLocator2 * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  Pilot *PilotVal);
+            _Out_  Pilot *PilotVal);
         
         DECLSPEC_XFGVIRT(IDVBSLocator2, put_SignalPilot)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SignalPilot )( 
@@ -16126,7 +16186,7 @@ EXTERN_C const IID IID_IDVBCLocator;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDVBCLocator * This,
+            __RPC__in IDVBCLocator * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -16148,7 +16208,7 @@ EXTERN_C const IID IID_IDVBCLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CarrierFrequency )( 
             __RPC__in IDVBCLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Frequency);
+            _Out_  long *Frequency);
         
         DECLSPEC_XFGVIRT(ILocator, put_CarrierFrequency)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CarrierFrequency )( 
@@ -16160,7 +16220,7 @@ EXTERN_C const IID IID_IDVBCLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFEC )( 
             __RPC__in IDVBCLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFEC )( 
@@ -16172,7 +16232,7 @@ EXTERN_C const IID IID_IDVBCLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFECRate )( 
             __RPC__in IDVBCLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFECRate )( 
@@ -16184,7 +16244,7 @@ EXTERN_C const IID IID_IDVBCLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFEC )( 
             __RPC__in IDVBCLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFEC )( 
@@ -16196,7 +16256,7 @@ EXTERN_C const IID IID_IDVBCLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFECRate )( 
             __RPC__in IDVBCLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFECRate )( 
@@ -16208,7 +16268,7 @@ EXTERN_C const IID IID_IDVBCLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Modulation )( 
             __RPC__in IDVBCLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ModulationType *Modulation);
+            _Out_  ModulationType *Modulation);
         
         DECLSPEC_XFGVIRT(ILocator, put_Modulation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Modulation )( 
@@ -16220,7 +16280,7 @@ EXTERN_C const IID IID_IDVBCLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SymbolRate )( 
             __RPC__in IDVBCLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Rate);
+            _Out_  long *Rate);
         
         DECLSPEC_XFGVIRT(ILocator, put_SymbolRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SymbolRate )( 
@@ -16232,7 +16292,7 @@ EXTERN_C const IID IID_IDVBCLocator;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IDVBCLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **NewLocator);
+            _Out_  ILocator **NewLocator);
         
         END_INTERFACE
     } IDVBCLocatorVtbl;
@@ -16399,7 +16459,7 @@ EXTERN_C const IID IID_IISDBSLocator;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IISDBSLocator * This,
+            __RPC__in IISDBSLocator * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -16421,7 +16481,7 @@ EXTERN_C const IID IID_IISDBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CarrierFrequency )( 
             __RPC__in IISDBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Frequency);
+            _Out_  long *Frequency);
         
         DECLSPEC_XFGVIRT(ILocator, put_CarrierFrequency)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_CarrierFrequency )( 
@@ -16433,7 +16493,7 @@ EXTERN_C const IID IID_IISDBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFEC )( 
             __RPC__in IISDBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFEC )( 
@@ -16445,7 +16505,7 @@ EXTERN_C const IID IID_IISDBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_InnerFECRate )( 
             __RPC__in IISDBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_InnerFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_InnerFECRate )( 
@@ -16457,7 +16517,7 @@ EXTERN_C const IID IID_IISDBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFEC )( 
             __RPC__in IISDBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FECMethod *FEC);
+            _Out_  FECMethod *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFEC)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFEC )( 
@@ -16469,7 +16529,7 @@ EXTERN_C const IID IID_IISDBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OuterFECRate )( 
             __RPC__in IISDBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BinaryConvolutionCodeRate *FEC);
+            _Out_  BinaryConvolutionCodeRate *FEC);
         
         DECLSPEC_XFGVIRT(ILocator, put_OuterFECRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OuterFECRate )( 
@@ -16481,7 +16541,7 @@ EXTERN_C const IID IID_IISDBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Modulation )( 
             __RPC__in IISDBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ModulationType *Modulation);
+            _Out_  ModulationType *Modulation);
         
         DECLSPEC_XFGVIRT(ILocator, put_Modulation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Modulation )( 
@@ -16493,7 +16553,7 @@ EXTERN_C const IID IID_IISDBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SymbolRate )( 
             __RPC__in IISDBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Rate);
+            _Out_  long *Rate);
         
         DECLSPEC_XFGVIRT(ILocator, put_SymbolRate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SymbolRate )( 
@@ -16505,13 +16565,13 @@ EXTERN_C const IID IID_IISDBSLocator;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IISDBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ILocator **NewLocator);
+            _Out_  ILocator **NewLocator);
         
         DECLSPEC_XFGVIRT(IDVBSLocator, get_SignalPolarisation)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SignalPolarisation )( 
             __RPC__in IISDBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  Polarisation *PolarisationVal);
+            _Out_  Polarisation *PolarisationVal);
         
         DECLSPEC_XFGVIRT(IDVBSLocator, put_SignalPolarisation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_SignalPolarisation )( 
@@ -16523,7 +16583,7 @@ EXTERN_C const IID IID_IISDBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_WestPosition )( 
             __RPC__in IISDBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *WestLongitude);
+            _Out_  VARIANT_BOOL *WestLongitude);
         
         DECLSPEC_XFGVIRT(IDVBSLocator, put_WestPosition)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_WestPosition )( 
@@ -16535,7 +16595,7 @@ EXTERN_C const IID IID_IISDBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OrbitalPosition )( 
             __RPC__in IISDBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *longitude);
+            _Out_  long *longitude);
         
         DECLSPEC_XFGVIRT(IDVBSLocator, put_OrbitalPosition)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OrbitalPosition )( 
@@ -16547,7 +16607,7 @@ EXTERN_C const IID IID_IISDBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Azimuth )( 
             __RPC__in IISDBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Azimuth);
+            _Out_  long *Azimuth);
         
         DECLSPEC_XFGVIRT(IDVBSLocator, put_Azimuth)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Azimuth )( 
@@ -16559,7 +16619,7 @@ EXTERN_C const IID IID_IISDBSLocator;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Elevation )( 
             __RPC__in IISDBSLocator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Elevation);
+            _Out_  long *Elevation);
         
         DECLSPEC_XFGVIRT(IDVBSLocator, put_Elevation)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Elevation )( 
@@ -16711,21 +16771,21 @@ EXTERN_C const IID IID_IESOpenMmiEvent;
             /* [annotation][out] */ 
             _Out_  DWORD *pDialogRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pDialogNumber) = 0;
+            _Out_  DWORD *pDialogNumber) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDialogType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *guidDialogType) = 0;
+            _Out_  GUID *guidDialogType) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDialogData( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData) = 0;
+            _Out_  SAFEARRAY * *pbData) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDialogStringData( 
             /* [annotation][out] */ 
             _Out_  BSTR *pbstrBaseUrl,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData) = 0;
+            _Out_  BSTR *pbstrData) = 0;
         
     };
     
@@ -16756,13 +16816,13 @@ EXTERN_C const IID IID_IESOpenMmiEvent;
         HRESULT ( STDMETHODCALLTYPE *GetEventId )( 
             __RPC__in IESOpenMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwEventId);
+            _Out_  DWORD *pdwEventId);
         
         DECLSPEC_XFGVIRT(IESEvent, GetEventType)
         HRESULT ( STDMETHODCALLTYPE *GetEventType )( 
             __RPC__in IESOpenMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pguidEventType);
+            _Out_  GUID *pguidEventType);
         
         DECLSPEC_XFGVIRT(IESEvent, SetCompletionStatus)
         HRESULT ( STDMETHODCALLTYPE *SetCompletionStatus )( 
@@ -16774,13 +16834,13 @@ EXTERN_C const IID IID_IESOpenMmiEvent;
         HRESULT ( STDMETHODCALLTYPE *GetData )( 
             __RPC__in IESOpenMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData);
+            _Out_  SAFEARRAY * *pbData);
         
         DECLSPEC_XFGVIRT(IESEvent, GetStringData)
         HRESULT ( STDMETHODCALLTYPE *GetStringData )( 
             __RPC__in IESOpenMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IESOpenMmiEvent, GetDialogNumber)
         HRESULT ( STDMETHODCALLTYPE *GetDialogNumber )( 
@@ -16788,19 +16848,19 @@ EXTERN_C const IID IID_IESOpenMmiEvent;
             /* [annotation][out] */ 
             _Out_  DWORD *pDialogRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pDialogNumber);
+            _Out_  DWORD *pDialogNumber);
         
         DECLSPEC_XFGVIRT(IESOpenMmiEvent, GetDialogType)
         HRESULT ( STDMETHODCALLTYPE *GetDialogType )( 
             __RPC__in IESOpenMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *guidDialogType);
+            _Out_  GUID *guidDialogType);
         
         DECLSPEC_XFGVIRT(IESOpenMmiEvent, GetDialogData)
         HRESULT ( STDMETHODCALLTYPE *GetDialogData )( 
             __RPC__in IESOpenMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData);
+            _Out_  SAFEARRAY * *pbData);
         
         DECLSPEC_XFGVIRT(IESOpenMmiEvent, GetDialogStringData)
         HRESULT ( STDMETHODCALLTYPE *GetDialogStringData )( 
@@ -16808,7 +16868,7 @@ EXTERN_C const IID IID_IESOpenMmiEvent;
             /* [annotation][out] */ 
             _Out_  BSTR *pbstrBaseUrl,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         END_INTERFACE
     } IESOpenMmiEventVtbl;
@@ -16889,7 +16949,7 @@ EXTERN_C const IID IID_IESCloseMmiEvent;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetDialogNumber( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pDialogNumber) = 0;
+            _Out_  DWORD *pDialogNumber) = 0;
         
     };
     
@@ -16920,13 +16980,13 @@ EXTERN_C const IID IID_IESCloseMmiEvent;
         HRESULT ( STDMETHODCALLTYPE *GetEventId )( 
             __RPC__in IESCloseMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwEventId);
+            _Out_  DWORD *pdwEventId);
         
         DECLSPEC_XFGVIRT(IESEvent, GetEventType)
         HRESULT ( STDMETHODCALLTYPE *GetEventType )( 
             __RPC__in IESCloseMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pguidEventType);
+            _Out_  GUID *pguidEventType);
         
         DECLSPEC_XFGVIRT(IESEvent, SetCompletionStatus)
         HRESULT ( STDMETHODCALLTYPE *SetCompletionStatus )( 
@@ -16938,19 +16998,19 @@ EXTERN_C const IID IID_IESCloseMmiEvent;
         HRESULT ( STDMETHODCALLTYPE *GetData )( 
             __RPC__in IESCloseMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData);
+            _Out_  SAFEARRAY * *pbData);
         
         DECLSPEC_XFGVIRT(IESEvent, GetStringData)
         HRESULT ( STDMETHODCALLTYPE *GetStringData )( 
             __RPC__in IESCloseMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IESCloseMmiEvent, GetDialogNumber)
         HRESULT ( STDMETHODCALLTYPE *GetDialogNumber )( 
             __RPC__in IESCloseMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pDialogNumber);
+            _Out_  DWORD *pDialogNumber);
         
         END_INTERFACE
     } IESCloseMmiEventVtbl;
@@ -17022,7 +17082,7 @@ EXTERN_C const IID IID_IESValueUpdatedEvent;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetValueNames( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbstrNames) = 0;
+            _Out_  SAFEARRAY * *pbstrNames) = 0;
         
     };
     
@@ -17053,13 +17113,13 @@ EXTERN_C const IID IID_IESValueUpdatedEvent;
         HRESULT ( STDMETHODCALLTYPE *GetEventId )( 
             __RPC__in IESValueUpdatedEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwEventId);
+            _Out_  DWORD *pdwEventId);
         
         DECLSPEC_XFGVIRT(IESEvent, GetEventType)
         HRESULT ( STDMETHODCALLTYPE *GetEventType )( 
             __RPC__in IESValueUpdatedEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pguidEventType);
+            _Out_  GUID *pguidEventType);
         
         DECLSPEC_XFGVIRT(IESEvent, SetCompletionStatus)
         HRESULT ( STDMETHODCALLTYPE *SetCompletionStatus )( 
@@ -17071,19 +17131,19 @@ EXTERN_C const IID IID_IESValueUpdatedEvent;
         HRESULT ( STDMETHODCALLTYPE *GetData )( 
             __RPC__in IESValueUpdatedEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData);
+            _Out_  SAFEARRAY * *pbData);
         
         DECLSPEC_XFGVIRT(IESEvent, GetStringData)
         HRESULT ( STDMETHODCALLTYPE *GetStringData )( 
             __RPC__in IESValueUpdatedEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IESValueUpdatedEvent, GetValueNames)
         HRESULT ( STDMETHODCALLTYPE *GetValueNames )( 
             __RPC__in IESValueUpdatedEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbstrNames);
+            _Out_  SAFEARRAY * *pbstrNames);
         
         END_INTERFACE
     } IESValueUpdatedEventVtbl;
@@ -17155,19 +17215,19 @@ EXTERN_C const IID IID_IESRequestTunerEvent;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetPriority( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BYTE *pbyPriority) = 0;
+            _Out_  BYTE *pbyPriority) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetReason( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BYTE *pbyReason) = 0;
+            _Out_  BYTE *pbyReason) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetConsequences( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BYTE *pbyConsequences) = 0;
+            _Out_  BYTE *pbyConsequences) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetEstimatedTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwEstimatedTime) = 0;
+            _Out_  DWORD *pdwEstimatedTime) = 0;
         
     };
     
@@ -17198,13 +17258,13 @@ EXTERN_C const IID IID_IESRequestTunerEvent;
         HRESULT ( STDMETHODCALLTYPE *GetEventId )( 
             __RPC__in IESRequestTunerEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwEventId);
+            _Out_  DWORD *pdwEventId);
         
         DECLSPEC_XFGVIRT(IESEvent, GetEventType)
         HRESULT ( STDMETHODCALLTYPE *GetEventType )( 
             __RPC__in IESRequestTunerEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pguidEventType);
+            _Out_  GUID *pguidEventType);
         
         DECLSPEC_XFGVIRT(IESEvent, SetCompletionStatus)
         HRESULT ( STDMETHODCALLTYPE *SetCompletionStatus )( 
@@ -17216,37 +17276,37 @@ EXTERN_C const IID IID_IESRequestTunerEvent;
         HRESULT ( STDMETHODCALLTYPE *GetData )( 
             __RPC__in IESRequestTunerEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData);
+            _Out_  SAFEARRAY * *pbData);
         
         DECLSPEC_XFGVIRT(IESEvent, GetStringData)
         HRESULT ( STDMETHODCALLTYPE *GetStringData )( 
             __RPC__in IESRequestTunerEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IESRequestTunerEvent, GetPriority)
         HRESULT ( STDMETHODCALLTYPE *GetPriority )( 
             __RPC__in IESRequestTunerEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BYTE *pbyPriority);
+            _Out_  BYTE *pbyPriority);
         
         DECLSPEC_XFGVIRT(IESRequestTunerEvent, GetReason)
         HRESULT ( STDMETHODCALLTYPE *GetReason )( 
             __RPC__in IESRequestTunerEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BYTE *pbyReason);
+            _Out_  BYTE *pbyReason);
         
         DECLSPEC_XFGVIRT(IESRequestTunerEvent, GetConsequences)
         HRESULT ( STDMETHODCALLTYPE *GetConsequences )( 
             __RPC__in IESRequestTunerEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BYTE *pbyConsequences);
+            _Out_  BYTE *pbyConsequences);
         
         DECLSPEC_XFGVIRT(IESRequestTunerEvent, GetEstimatedTime)
         HRESULT ( STDMETHODCALLTYPE *GetEstimatedTime )( 
             __RPC__in IESRequestTunerEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwEstimatedTime);
+            _Out_  DWORD *pdwEstimatedTime);
         
         END_INTERFACE
     } IESRequestTunerEventVtbl;
@@ -17327,19 +17387,19 @@ EXTERN_C const IID IID_IESIsdbCasResponseEvent;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetRequestId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pRequestId) = 0;
+            _Out_  DWORD *pRequestId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetStatus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pStatus) = 0;
+            _Out_  DWORD *pStatus) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDataLength( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pRequestLength) = 0;
+            _Out_  DWORD *pRequestLength) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetResponseData( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData) = 0;
+            _Out_  SAFEARRAY * *pbData) = 0;
         
     };
     
@@ -17370,13 +17430,13 @@ EXTERN_C const IID IID_IESIsdbCasResponseEvent;
         HRESULT ( STDMETHODCALLTYPE *GetEventId )( 
             __RPC__in IESIsdbCasResponseEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwEventId);
+            _Out_  DWORD *pdwEventId);
         
         DECLSPEC_XFGVIRT(IESEvent, GetEventType)
         HRESULT ( STDMETHODCALLTYPE *GetEventType )( 
             __RPC__in IESIsdbCasResponseEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pguidEventType);
+            _Out_  GUID *pguidEventType);
         
         DECLSPEC_XFGVIRT(IESEvent, SetCompletionStatus)
         HRESULT ( STDMETHODCALLTYPE *SetCompletionStatus )( 
@@ -17388,37 +17448,37 @@ EXTERN_C const IID IID_IESIsdbCasResponseEvent;
         HRESULT ( STDMETHODCALLTYPE *GetData )( 
             __RPC__in IESIsdbCasResponseEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData);
+            _Out_  SAFEARRAY * *pbData);
         
         DECLSPEC_XFGVIRT(IESEvent, GetStringData)
         HRESULT ( STDMETHODCALLTYPE *GetStringData )( 
             __RPC__in IESIsdbCasResponseEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IESIsdbCasResponseEvent, GetRequestId)
         HRESULT ( STDMETHODCALLTYPE *GetRequestId )( 
             __RPC__in IESIsdbCasResponseEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pRequestId);
+            _Out_  DWORD *pRequestId);
         
         DECLSPEC_XFGVIRT(IESIsdbCasResponseEvent, GetStatus)
         HRESULT ( STDMETHODCALLTYPE *GetStatus )( 
             __RPC__in IESIsdbCasResponseEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pStatus);
+            _Out_  DWORD *pStatus);
         
         DECLSPEC_XFGVIRT(IESIsdbCasResponseEvent, GetDataLength)
         HRESULT ( STDMETHODCALLTYPE *GetDataLength )( 
             __RPC__in IESIsdbCasResponseEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pRequestLength);
+            _Out_  DWORD *pRequestLength);
         
         DECLSPEC_XFGVIRT(IESIsdbCasResponseEvent, GetResponseData)
         HRESULT ( STDMETHODCALLTYPE *GetResponseData )( 
             __RPC__in IESIsdbCasResponseEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData);
+            _Out_  SAFEARRAY * *pbData);
         
         END_INTERFACE
     } IESIsdbCasResponseEventVtbl;
@@ -17499,7 +17559,7 @@ EXTERN_C const IID IID_IGpnvsCommonBase;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetValueUpdateName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName) = 0;
+            _Out_  BSTR *pbstrName) = 0;
         
     };
     
@@ -17530,7 +17590,7 @@ EXTERN_C const IID IID_IGpnvsCommonBase;
         HRESULT ( STDMETHODCALLTYPE *GetValueUpdateName )( 
             __RPC__in IGpnvsCommonBase * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrName);
+            _Out_  BSTR *pbstrName);
         
         END_INTERFACE
     } IGpnvsCommonBaseVtbl;
@@ -17600,7 +17660,7 @@ EXTERN_C const IID IID_IESEventFactory;
             /* [annotation][in] */ 
             _In_  IUnknown *pInitContext,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IESEvent **ppESEvent) = 0;
+            _Out_  IESEvent **ppESEvent) = 0;
         
     };
     
@@ -17645,7 +17705,7 @@ EXTERN_C const IID IID_IESEventFactory;
             /* [annotation][in] */ 
             _In_  IUnknown *pInitContext,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IESEvent **ppESEvent);
+            _Out_  IESEvent **ppESEvent);
         
         END_INTERFACE
     } IESEventFactoryVtbl;
@@ -17701,47 +17761,47 @@ EXTERN_C const IID IID_IESLicenseRenewalResultEvent;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetCallersId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwCallersId) = 0;
+            _Out_  DWORD *pdwCallersId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFileName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrFilename) = 0;
+            _Out_  BSTR *pbstrFilename) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE IsRenewalSuccessful( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfRenewalSuccessful) = 0;
+            _Out_  BOOL *pfRenewalSuccessful) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE IsCheckEntitlementCallRequired( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfCheckEntTokenCallNeeded) = 0;
+            _Out_  BOOL *pfCheckEntTokenCallNeeded) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDescrambledStatus( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pDescrambledStatus) = 0;
+            _Out_  DWORD *pDescrambledStatus) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetRenewalResultCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwRenewalResultCode) = 0;
+            _Out_  DWORD *pdwRenewalResultCode) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCASFailureCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwCASFailureCode) = 0;
+            _Out_  DWORD *pdwCASFailureCode) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetRenewalHResult( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *phr) = 0;
+            _Out_  HRESULT *phr) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetEntitlementTokenLength( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwLength) = 0;
+            _Out_  DWORD *pdwLength) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetEntitlementToken( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData) = 0;
+            _Out_  SAFEARRAY * *pbData) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetExpiryDate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD64 *pqwExpiryDate) = 0;
+            _Out_  DWORD64 *pqwExpiryDate) = 0;
         
     };
     
@@ -17772,13 +17832,13 @@ EXTERN_C const IID IID_IESLicenseRenewalResultEvent;
         HRESULT ( STDMETHODCALLTYPE *GetEventId )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwEventId);
+            _Out_  DWORD *pdwEventId);
         
         DECLSPEC_XFGVIRT(IESEvent, GetEventType)
         HRESULT ( STDMETHODCALLTYPE *GetEventType )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pguidEventType);
+            _Out_  GUID *pguidEventType);
         
         DECLSPEC_XFGVIRT(IESEvent, SetCompletionStatus)
         HRESULT ( STDMETHODCALLTYPE *SetCompletionStatus )( 
@@ -17790,79 +17850,79 @@ EXTERN_C const IID IID_IESLicenseRenewalResultEvent;
         HRESULT ( STDMETHODCALLTYPE *GetData )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData);
+            _Out_  SAFEARRAY * *pbData);
         
         DECLSPEC_XFGVIRT(IESEvent, GetStringData)
         HRESULT ( STDMETHODCALLTYPE *GetStringData )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IESLicenseRenewalResultEvent, GetCallersId)
         HRESULT ( STDMETHODCALLTYPE *GetCallersId )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwCallersId);
+            _Out_  DWORD *pdwCallersId);
         
         DECLSPEC_XFGVIRT(IESLicenseRenewalResultEvent, GetFileName)
         HRESULT ( STDMETHODCALLTYPE *GetFileName )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrFilename);
+            _Out_  BSTR *pbstrFilename);
         
         DECLSPEC_XFGVIRT(IESLicenseRenewalResultEvent, IsRenewalSuccessful)
         HRESULT ( STDMETHODCALLTYPE *IsRenewalSuccessful )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfRenewalSuccessful);
+            _Out_  BOOL *pfRenewalSuccessful);
         
         DECLSPEC_XFGVIRT(IESLicenseRenewalResultEvent, IsCheckEntitlementCallRequired)
         HRESULT ( STDMETHODCALLTYPE *IsCheckEntitlementCallRequired )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfCheckEntTokenCallNeeded);
+            _Out_  BOOL *pfCheckEntTokenCallNeeded);
         
         DECLSPEC_XFGVIRT(IESLicenseRenewalResultEvent, GetDescrambledStatus)
         HRESULT ( STDMETHODCALLTYPE *GetDescrambledStatus )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pDescrambledStatus);
+            _Out_  DWORD *pDescrambledStatus);
         
         DECLSPEC_XFGVIRT(IESLicenseRenewalResultEvent, GetRenewalResultCode)
         HRESULT ( STDMETHODCALLTYPE *GetRenewalResultCode )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwRenewalResultCode);
+            _Out_  DWORD *pdwRenewalResultCode);
         
         DECLSPEC_XFGVIRT(IESLicenseRenewalResultEvent, GetCASFailureCode)
         HRESULT ( STDMETHODCALLTYPE *GetCASFailureCode )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwCASFailureCode);
+            _Out_  DWORD *pdwCASFailureCode);
         
         DECLSPEC_XFGVIRT(IESLicenseRenewalResultEvent, GetRenewalHResult)
         HRESULT ( STDMETHODCALLTYPE *GetRenewalHResult )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *phr);
+            _Out_  HRESULT *phr);
         
         DECLSPEC_XFGVIRT(IESLicenseRenewalResultEvent, GetEntitlementTokenLength)
         HRESULT ( STDMETHODCALLTYPE *GetEntitlementTokenLength )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwLength);
+            _Out_  DWORD *pdwLength);
         
         DECLSPEC_XFGVIRT(IESLicenseRenewalResultEvent, GetEntitlementToken)
         HRESULT ( STDMETHODCALLTYPE *GetEntitlementToken )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData);
+            _Out_  SAFEARRAY * *pbData);
         
         DECLSPEC_XFGVIRT(IESLicenseRenewalResultEvent, GetExpiryDate)
         HRESULT ( STDMETHODCALLTYPE *GetExpiryDate )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD64 *pqwExpiryDate);
+            _Out_  DWORD64 *pqwExpiryDate);
         
         END_INTERFACE
     } IESLicenseRenewalResultEventVtbl;
@@ -17964,27 +18024,27 @@ EXTERN_C const IID IID_IESFileExpiryDateEvent;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetTunerId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pguidTunerId) = 0;
+            _Out_  GUID *pguidTunerId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetExpiryDate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD64 *pqwExpiryDate) = 0;
+            _Out_  DWORD64 *pqwExpiryDate) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetFinalExpiryDate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD64 *pqwExpiryDate) = 0;
+            _Out_  DWORD64 *pqwExpiryDate) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetMaxRenewalCount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *dwMaxRenewalCount) = 0;
+            _Out_  DWORD *dwMaxRenewalCount) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE IsEntitlementTokenPresent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfEntTokenPresent) = 0;
+            _Out_  BOOL *pfEntTokenPresent) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE DoesExpireAfterFirstUse( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfExpireAfterFirstUse) = 0;
+            _Out_  BOOL *pfExpireAfterFirstUse) = 0;
         
     };
     
@@ -18015,13 +18075,13 @@ EXTERN_C const IID IID_IESFileExpiryDateEvent;
         HRESULT ( STDMETHODCALLTYPE *GetEventId )( 
             __RPC__in IESFileExpiryDateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwEventId);
+            _Out_  DWORD *pdwEventId);
         
         DECLSPEC_XFGVIRT(IESEvent, GetEventType)
         HRESULT ( STDMETHODCALLTYPE *GetEventType )( 
             __RPC__in IESFileExpiryDateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pguidEventType);
+            _Out_  GUID *pguidEventType);
         
         DECLSPEC_XFGVIRT(IESEvent, SetCompletionStatus)
         HRESULT ( STDMETHODCALLTYPE *SetCompletionStatus )( 
@@ -18033,49 +18093,49 @@ EXTERN_C const IID IID_IESFileExpiryDateEvent;
         HRESULT ( STDMETHODCALLTYPE *GetData )( 
             __RPC__in IESFileExpiryDateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData);
+            _Out_  SAFEARRAY * *pbData);
         
         DECLSPEC_XFGVIRT(IESEvent, GetStringData)
         HRESULT ( STDMETHODCALLTYPE *GetStringData )( 
             __RPC__in IESFileExpiryDateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IESFileExpiryDateEvent, GetTunerId)
         HRESULT ( STDMETHODCALLTYPE *GetTunerId )( 
             __RPC__in IESFileExpiryDateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pguidTunerId);
+            _Out_  GUID *pguidTunerId);
         
         DECLSPEC_XFGVIRT(IESFileExpiryDateEvent, GetExpiryDate)
         HRESULT ( STDMETHODCALLTYPE *GetExpiryDate )( 
             __RPC__in IESFileExpiryDateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD64 *pqwExpiryDate);
+            _Out_  DWORD64 *pqwExpiryDate);
         
         DECLSPEC_XFGVIRT(IESFileExpiryDateEvent, GetFinalExpiryDate)
         HRESULT ( STDMETHODCALLTYPE *GetFinalExpiryDate )( 
             __RPC__in IESFileExpiryDateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD64 *pqwExpiryDate);
+            _Out_  DWORD64 *pqwExpiryDate);
         
         DECLSPEC_XFGVIRT(IESFileExpiryDateEvent, GetMaxRenewalCount)
         HRESULT ( STDMETHODCALLTYPE *GetMaxRenewalCount )( 
             __RPC__in IESFileExpiryDateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *dwMaxRenewalCount);
+            _Out_  DWORD *dwMaxRenewalCount);
         
         DECLSPEC_XFGVIRT(IESFileExpiryDateEvent, IsEntitlementTokenPresent)
         HRESULT ( STDMETHODCALLTYPE *IsEntitlementTokenPresent )( 
             __RPC__in IESFileExpiryDateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfEntTokenPresent);
+            _Out_  BOOL *pfEntTokenPresent);
         
         DECLSPEC_XFGVIRT(IESFileExpiryDateEvent, DoesExpireAfterFirstUse)
         HRESULT ( STDMETHODCALLTYPE *DoesExpireAfterFirstUse )( 
             __RPC__in IESFileExpiryDateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *pfExpireAfterFirstUse);
+            _Out_  BOOL *pfExpireAfterFirstUse);
         
         END_INTERFACE
     } IESFileExpiryDateEventVtbl;
@@ -18485,7 +18545,7 @@ EXTERN_C const IID IID_IBDAComparable;
             /* [annotation][in] */ 
             _In_  IDispatch *CompareTo,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Result) = 0;
+            _Out_  long *Result) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE CompareEquivalent( 
             /* [annotation][in] */ 
@@ -18493,23 +18553,23 @@ EXTERN_C const IID IID_IBDAComparable;
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Result) = 0;
+            _Out_  long *Result) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE HashExact( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  __int64 *Result) = 0;
+            _Out_  __int64 *Result) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE HashExactIncremental( 
             /* [annotation][in] */ 
             _In_  __int64 PartialResult,
             /* [annotation][retval][out] */ 
-            _Out_retval_  __int64 *Result) = 0;
+            _Out_  __int64 *Result) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE HashEquivalent( 
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  __int64 *Result) = 0;
+            _Out_  __int64 *Result) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE HashEquivalentIncremental( 
             /* [annotation][in] */ 
@@ -18517,7 +18577,7 @@ EXTERN_C const IID IID_IBDAComparable;
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  __int64 *Result) = 0;
+            _Out_  __int64 *Result) = 0;
         
     };
     
@@ -18550,7 +18610,7 @@ EXTERN_C const IID IID_IBDAComparable;
             /* [annotation][in] */ 
             _In_  IDispatch *CompareTo,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Result);
+            _Out_  long *Result);
         
         DECLSPEC_XFGVIRT(IBDAComparable, CompareEquivalent)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CompareEquivalent )( 
@@ -18560,13 +18620,13 @@ EXTERN_C const IID IID_IBDAComparable;
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *Result);
+            _Out_  long *Result);
         
         DECLSPEC_XFGVIRT(IBDAComparable, HashExact)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *HashExact )( 
             __RPC__in IBDAComparable * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  __int64 *Result);
+            _Out_  __int64 *Result);
         
         DECLSPEC_XFGVIRT(IBDAComparable, HashExactIncremental)
         HRESULT ( STDMETHODCALLTYPE *HashExactIncremental )( 
@@ -18574,7 +18634,7 @@ EXTERN_C const IID IID_IBDAComparable;
             /* [annotation][in] */ 
             _In_  __int64 PartialResult,
             /* [annotation][retval][out] */ 
-            _Out_retval_  __int64 *Result);
+            _Out_  __int64 *Result);
         
         DECLSPEC_XFGVIRT(IBDAComparable, HashEquivalent)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *HashEquivalent )( 
@@ -18582,7 +18642,7 @@ EXTERN_C const IID IID_IBDAComparable;
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  __int64 *Result);
+            _Out_  __int64 *Result);
         
         DECLSPEC_XFGVIRT(IBDAComparable, HashEquivalentIncremental)
         HRESULT ( STDMETHODCALLTYPE *HashEquivalentIncremental )( 
@@ -18592,7 +18652,7 @@ EXTERN_C const IID IID_IBDAComparable;
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  __int64 *Result);
+            _Out_  __int64 *Result);
         
         END_INTERFACE
     } IBDAComparableVtbl;
@@ -18784,7 +18844,7 @@ EXTERN_C const IID IID_IPersistTuneXmlUtility;
             /* [annotation][in] */ 
             _In_  VARIANT varValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppObject) = 0;
+            _Out_  IUnknown **ppObject) = 0;
         
     };
     
@@ -18817,7 +18877,7 @@ EXTERN_C const IID IID_IPersistTuneXmlUtility;
             /* [annotation][in] */ 
             _In_  VARIANT varValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppObject);
+            _Out_  IUnknown **ppObject);
         
         END_INTERFACE
     } IPersistTuneXmlUtilityVtbl;
@@ -18875,7 +18935,7 @@ EXTERN_C const IID IID_IPersistTuneXmlUtility2;
             /* [annotation][in] */ 
             _In_  ITuneRequest *piTuneRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pString) = 0;
+            _Out_  BSTR *pString) = 0;
         
     };
     
@@ -18908,7 +18968,7 @@ EXTERN_C const IID IID_IPersistTuneXmlUtility2;
             /* [annotation][in] */ 
             _In_  VARIANT varValue,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppObject);
+            _Out_  IUnknown **ppObject);
         
         DECLSPEC_XFGVIRT(IPersistTuneXmlUtility2, Serialize)
         HRESULT ( STDMETHODCALLTYPE *Serialize )( 
@@ -18916,7 +18976,7 @@ EXTERN_C const IID IID_IPersistTuneXmlUtility2;
             /* [annotation][in] */ 
             _In_  ITuneRequest *piTuneRequest,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pString);
+            _Out_  BSTR *pString);
         
         END_INTERFACE
     } IPersistTuneXmlUtility2Vtbl;
@@ -18978,7 +19038,7 @@ EXTERN_C const IID IID_IBDACreateTuneRequestEx;
             /* [annotation][in] */ 
             _In_  REFCLSID TuneRequestIID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest) = 0;
+            _Out_  ITuneRequest **TuneRequest) = 0;
         
     };
     
@@ -19011,7 +19071,7 @@ EXTERN_C const IID IID_IBDACreateTuneRequestEx;
             /* [annotation][in] */ 
             _In_  REFCLSID TuneRequestIID,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITuneRequest **TuneRequest);
+            _Out_  ITuneRequest **TuneRequest);
         
         END_INTERFACE
     } IBDACreateTuneRequestExVtbl;

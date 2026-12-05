@@ -1,3 +1,12 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_19041_ IMFContentDecryptionModule;")
+cpp_quote("struct _Win32_SupportedOS_19041_ IMFContentDecryptionModuleAccess;")
+cpp_quote("struct _Win32_SupportedOS_19041_ IMFContentDecryptionModuleFactory;")
+cpp_quote("struct _Win32_SupportedOS_19041_ IMFContentDecryptionModuleSession;")
+cpp_quote("struct _Win32_SupportedOS_19041_ IMFContentDecryptionModuleSessionCallbacks;")
+cpp_quote("#endif")
+
 //*@@@+++@@@@******************************************************************
 //
 // Microsoft Windows Media Foundation
@@ -284,6 +293,7 @@ cpp_quote("    0x3e73735c, 0xe6c0, 0x481d, 0x82, 0x60, 0xee, 0x5d, 0xb1, 0x34, 0
 /// <param name="activate">
 ///     Returns pointer to an EncryptedMediaExtensions Store Activate
 /// </param>
+cpp_quote("_Win32_SupportedOS_19041_")
 cpp_quote("STDAPI MFCreateEncryptedMediaExtensionsStoreActivate(")
 cpp_quote("    _In_ IMFPMPHostApp *pmpHost,")
 cpp_quote("    _In_ IStream *objectStream,")

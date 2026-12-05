@@ -1944,6 +1944,201 @@ extern "C"{
 /* interface __MIDL_itf_shobjidl_core_0000_0000 */
 /* [local] */ 
 
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] SYNC_TRANSFER_STATUS;
+enum [[clang::flag_enum]] PLACEHOLDER_STATES;
+enum [[clang::flag_enum]] _EXPCMDSTATE;
+enum [[clang::flag_enum]] _EXPCMDFLAGS;
+enum [[clang::flag_enum]] _FILEOPENDIALOGOPTIONS;
+enum [[clang::flag_enum]] _PROPERTYUI_FLAGS;
+enum [[clang::flag_enum]] _PROPERTYUI_FORMAT_FLAGS;
+enum [[clang::flag_enum]] _PROPERTYUI_NAME_FLAGS;
+#endif
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IInitializeNetworkFolder;
+struct _Win32_SupportedOS_WindowsXP_ IActionProgress;
+struct _Win32_SupportedOS_WindowsXP_ IActionProgressDialog;
+struct _Win32_SupportedOS_Windows8_ IApplicationActivationManager;
+struct _Win32_SupportedOS_WindowsVista_ IApplicationAssociationRegistration;
+struct _Win32_SupportedOS_Windows8_ IApplicationDesignModeSettings;
+struct _Win32_SupportedOS_Windows81_ IApplicationDesignModeSettings2;
+struct _Win32_SupportedOS_Windows7_ IApplicationDestinations;
+struct _Win32_SupportedOS_Windows7_ IApplicationDocumentLists;
+struct _Win32_SupportedOS_Windows8_ IAppVisibility;
+struct _Win32_SupportedOS_Windows8_ IAppVisibilityEvents;
+struct _Win32_SupportedOS_WindowsVista_ IAssocHandler;
+struct _Win32_SupportedOS_WindowsVista_ IAssocHandlerInvoker;
+struct _Win32_SupportedOS_WindowsXP_ IAttachmentExecute;
+struct _Win32_SupportedOS_Windows2000_ IBandSite;
+struct _Win32_SupportedOS_WindowsXP_ IBrowserFrameOptions;
+struct _Win32_SupportedOS_WindowsXP_ ICategorizer;
+struct _Win32_SupportedOS_WindowsXP_ ICategoryProvider;
+struct _Win32_SupportedOS_WindowsVista_ IColumnManager;
+struct _Win32_SupportedOS_WindowsXP_ ICommDlgBrowser;
+struct _Win32_SupportedOS_Windows2000_ ICommDlgBrowser2;
+struct _Win32_SupportedOS_Windows81_ IContactManagerInterop;
+struct _Win32_SupportedOS_WindowsXP_ IContextMenu;
+struct _Win32_SupportedOS_WindowsXP_ IContextMenu2;
+struct _Win32_SupportedOS_Windows2000_ IContextMenu3;
+struct _Win32_SupportedOS_WindowsVista_ IContextMenuCB;
+struct _Win32_SupportedOS_Windows2000_ IContextMenuSite;
+struct _Win32_SupportedOS_WindowsVista_ ICreateProcessInputs;
+struct _Win32_SupportedOS_WindowsVista_ ICreatingProcess;
+struct _Win32_SupportedOS_WindowsVista_ ICurrentItem;
+struct _Win32_SupportedOS_Windows7_ ICustomDestinationList;
+struct _Win32_SupportedOS_Windows8_ IDataObjectProvider;
+struct _Win32_SupportedOS_Windows8_ IDataTransferManagerInterop;
+struct _Win32_SupportedOS_WindowsVista_ IDefaultExtractIconInit;
+struct _Win32_SupportedOS_Windows8_ IDefaultFolderMenuInitialize;
+struct _Win32_SupportedOS_WindowsXP_ IDelegateFolder;
+struct _Win32_SupportedOS_Windows7_ IDelegateItem;
+struct _Win32_SupportedOS_Windows2000_ IDeskBand;
+struct _Win32_SupportedOS_WindowsVista_ IDeskBandInfo;
+struct _Win32_SupportedOS_Windows2000_ IDeskBar;
+struct _Win32_SupportedOS_Windows8_ IDesktopWallpaper;
+struct _Win32_SupportedOS_WindowsVista_ IDestinationStreamFactory;
+struct _Win32_SupportedOS_WindowsVista_ IDisplayItem;
+struct _Win32_SupportedOS_Windows2000_ IDockingWindow;
+struct _Win32_SupportedOS_Windows2000_ IDragSourceHelper;
+struct _Win32_SupportedOS_Windows2000_ IDropTargetHelper;
+struct _Win32_SupportedOS_WindowsVista_ IEnumAssocHandlers;
+struct _Win32_SupportedOS_WindowsVista_ IEnumExplorerCommand;
+struct _Win32_SupportedOS_Windows2000_ IEnumExtraSearch;
+struct _Win32_SupportedOS_WindowsVista_ IEnumFullIDList;
+struct _Win32_SupportedOS_WindowsXP_ IEnumIDList;
+struct _Win32_SupportedOS_WindowsVista_ IEnumObjects;
+struct _Win32_SupportedOS_WindowsVista_ IEnumResources;
+struct _Win32_SupportedOS_WindowsVista_ IEnumShellItems;
+struct _Win32_SupportedOS_Windows7_ IExecuteCommand;
+struct _Win32_SupportedOS_Windows8_ IExecuteCommandApplicationHostEnvironment;
+struct _Win32_SupportedOS_Windows8_ IExecuteCommandHost;
+struct _Win32_SupportedOS_WindowsVista_ IExplorerBrowser;
+struct _Win32_SupportedOS_WindowsVista_ IExplorerBrowserEvents;
+struct _Win32_SupportedOS_WindowsVista_ IExplorerCommand;
+struct _Win32_SupportedOS_WindowsVista_ IExplorerCommandProvider;
+struct _Win32_SupportedOS_Windows7_ IExplorerCommandState;
+struct _Win32_SupportedOS_WindowsVista_ IExplorerPaneVisibility;
+struct _Win32_SupportedOS_Windows2000_ IExtractImage;
+struct _Win32_SupportedOS_Windows2000_ IExtractImage2;
+struct _Win32_SupportedOS_WindowsVista_ IFileDialog;
+struct _Win32_SupportedOS_WindowsVista_ IFileDialogCustomize;
+struct _Win32_SupportedOS_WindowsVista_ IFileDialogEvents;
+struct _Win32_SupportedOS_WindowsVista_ IFileIsInUse;
+struct _Win32_SupportedOS_WindowsVista_ IFileOpenDialog;
+struct _Win32_SupportedOS_WindowsVista_ IFileOperation;
+struct _Win32_SupportedOS_WindowsVista_ IFileOperationProgressSink;
+struct _Win32_SupportedOS_WindowsVista_ IFileSaveDialog;
+struct _Win32_SupportedOS_Windows81_ IFileSyncMergeHandler;
+struct _Win32_SupportedOS_Windows2000_ IFileSystemBindData;
+struct _Win32_SupportedOS_WindowsVista_ IFileSystemBindData2;
+struct _Win32_SupportedOS_WindowsXP_ IFolderFilter;
+struct _Win32_SupportedOS_WindowsXP_ IFolderFilterSite;
+struct _Win32_SupportedOS_WindowsXP_ IFolderView;
+struct _Win32_SupportedOS_WindowsVista_ IFolderView2;
+struct _Win32_SupportedOS_WindowsVista_ IFolderViewSettings;
+struct _Win32_SupportedOS_Windows8_ IFrameworkInputPane;
+struct _Win32_SupportedOS_Windows8_ IFrameworkInputPaneHandler;
+struct _Win32_SupportedOS_Windows8_ IHandlerActivationHost;
+struct _Win32_SupportedOS_Windows8_ IHandlerInfo;
+struct _Win32_SupportedOS_Windows7_ IHomeGroup;
+struct _Win32_SupportedOS_WindowsVista_ IIdentityName;
+struct _Win32_SupportedOS_Windows7_ IInitializeCommand;
+struct _Win32_SupportedOS_Windows7_ IInitializeWithBindCtx;
+struct _Win32_SupportedOS_WindowsVista_ IInitializeWithItem;
+struct _Win32_SupportedOS_Windows7_ IInitializeWithPropertyStore;
+struct _Win32_SupportedOS_Windows8_ IInitializeWithWindow;
+struct _Win32_SupportedOS_Windows2000_ IInputObject;
+struct _Win32_SupportedOS_WindowsVista_ IInputObject2;
+struct _Win32_SupportedOS_Windows2000_ IInputObjectSite;
+struct _Win32_SupportedOS_WindowsVista_ IIOCancelInformation;
+struct _Win32_SupportedOS_WindowsXP_ IItemNameLimits;
+struct _Win32_SupportedOS_WindowsVista_ IKnownFolder;
+struct _Win32_SupportedOS_WindowsVista_ IKnownFolderManager;
+struct _Win32_SupportedOS_Windows81_ ILaunchSourceAppUserModelId;
+struct _Win32_SupportedOS_Windows81_ ILaunchSourceViewSizePreference;
+struct _Win32_SupportedOS_Windows81_ ILaunchTargetMonitor;
+struct _Win32_SupportedOS_Windows81_ ILaunchTargetViewSizePreference;
+struct _Win32_SupportedOS_WindowsXP_ IMenuBand;
+struct _Win32_SupportedOS_WindowsXP_ IMenuPopup;
+struct _Win32_SupportedOS_WindowsXP_ IModalWindow;
+struct _Win32_SupportedOS_WindowsVista_ INameSpaceTreeControl;
+struct _Win32_SupportedOS_Windows7_ INameSpaceTreeControlFolderCapabilities;
+struct _Win32_SupportedOS_WindowsXP_ INamespaceWalk;
+struct _Win32_SupportedOS_WindowsXP_ INamespaceWalkCB;
+struct _Win32_SupportedOS_WindowsVista_ INamespaceWalkCB2;
+struct _Win32_SupportedOS_Windows7_ INewMenuClient;
+struct _Win32_SupportedOS_WindowsXP_ INewWindowManager;
+struct _Win32_SupportedOS_WindowsVista_ IObjectProvider;
+struct _Win32_SupportedOS_Windows7_ IObjectWithAppUserModelID;
+struct _Win32_SupportedOS_WindowsVista_ IObjectWithBackReferences;
+struct _Win32_SupportedOS_Windows7_ IObjectWithCancelEvent;
+struct _Win32_SupportedOS_Windows7_ IObjectWithFolderEnumMode;
+struct _Win32_SupportedOS_Windows7_ IObjectWithProgID;
+struct _Win32_SupportedOS_Windows7_ IObjectWithSelection;
+struct _Win32_SupportedOS_WindowsVista_ IOpenControlPanel;
+struct _Win32_SupportedOS_Windows7_ IOpenSearchSource;
+struct _Win32_SupportedOS_WindowsVista_ IOperationsProgressDialog;
+struct _Win32_SupportedOS_Windows8_ IPackageDebugSettings;
+struct _Win32_SupportedOS_Windows8_ IPackageExecutionStateChangeNotification;
+struct _Win32_SupportedOS_WindowsVista_ IParentAndItem;
+struct _Win32_SupportedOS_Windows7_ IParseAndCreateItem;
+struct _Win32_SupportedOS_WindowsXP_ IPersistFolder;
+struct _Win32_SupportedOS_Windows2000_ IPersistFolder2;
+struct _Win32_SupportedOS_Windows2000_ IPersistFolder3;
+struct _Win32_SupportedOS_WindowsXP_ IPersistIDList;
+struct _Win32_SupportedOS_WindowsVista_ IPreviewHandler;
+struct _Win32_SupportedOS_WindowsVista_ IPreviewHandlerFrame;
+struct _Win32_SupportedOS_WindowsVista_ IPreviewHandlerVisuals;
+struct _Win32_SupportedOS_Windows7_ IPreviewItem;
+struct _Win32_SupportedOS_WindowsXP_ IProfferService;
+struct _Win32_SupportedOS_Windows2000_ IPropertyUI;
+struct _Win32_SupportedOS_WindowsXP_ IQueryContinue;
+struct _Win32_SupportedOS_Windows2000_ IRegTreeItem;
+struct _Win32_SupportedOS_WindowsVista_ IRelatedItem;
+struct _Win32_SupportedOS_Windows2000_ IRemoteComputer;
+struct _Win32_SupportedOS_Windows2000_ IResolveShellLink;
+struct _Win32_SupportedOS_Windows2000_ IRunnableTask;
+struct _Win32_SupportedOS_WindowsVista_ ISearchFolderItemFactory;
+struct _Win32_SupportedOS_WindowsVista_ ISharingConfigurationManager;
+struct _Win32_SupportedOS_WindowsXP_ IShellBrowser;
+struct _Win32_SupportedOS_WindowsXP_ IShellExtInit;
+struct _Win32_SupportedOS_WindowsXP_ IShellFolder;
+struct _Win32_SupportedOS_Windows2000_ IShellFolder2;
+struct _Win32_SupportedOS_WindowsXP_ IShellIcon;
+struct _Win32_SupportedOS_Windows2000_ IShellIconOverlayIdentifier;
+struct _Win32_SupportedOS_WindowsXP_ IShellItem;
+struct _Win32_SupportedOS_WindowsVista_ IShellItem2;
+struct _Win32_SupportedOS_WindowsVista_ IShellItemArray;
+struct _Win32_SupportedOS_WindowsVista_ IShellItemFilter;
+struct _Win32_SupportedOS_WindowsVista_ IShellItemImageFactory;
+struct _Win32_SupportedOS_WindowsVista_ IShellItemResources;
+struct _Win32_SupportedOS_Windows7_ IShellLibrary;
+struct _Win32_SupportedOS_WindowsXP_ IShellLinkA;
+struct _Win32_SupportedOS_Windows2000_ IShellLinkDataList;
+struct _Win32_SupportedOS_WindowsXP_ IShellLinkW;
+struct _Win32_SupportedOS_WindowsXP_ IShellMenu;
+struct _Win32_SupportedOS_Windows2000_ IShellMenuCallback;
+struct _Win32_SupportedOS_WindowsXP_ IShellPropSheetExt;
+struct _Win32_SupportedOS_WindowsXP_ IShellTaskScheduler;
+struct _Win32_SupportedOS_WindowsXP_ IShellView;
+struct _Win32_SupportedOS_Windows2000_ IShellView2;
+struct _Win32_SupportedOS_Windows81_ ISuspensionDependencyManager;
+struct _Win32_SupportedOS_Windows2000_ ITaskbarList;
+struct _Win32_SupportedOS_WindowsXP_ ITaskbarList2;
+struct _Win32_SupportedOS_Windows7_ ITaskbarList3;
+struct _Win32_SupportedOS_Windows7_ ITaskbarList4;
+struct _Win32_SupportedOS_WindowsVista_ IThumbnailHandlerFactory;
+struct _Win32_SupportedOS_WindowsVista_ ITransferAdviseSink;
+struct _Win32_SupportedOS_WindowsVista_ ITransferDestination;
+struct _Win32_SupportedOS_WindowsVista_ ITransferMediumItem;
+struct _Win32_SupportedOS_WindowsVista_ ITransferSource;
+struct _Win32_SupportedOS_Windows7_ IUpdateIDList;
+struct _Win32_SupportedOS_WindowsXP_ IUserNotification;
+struct _Win32_SupportedOS_Windows7_ IViewStateIdentityItem;
+struct _Win32_SupportedOS_10240_ IVirtualDesktopManager;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -2363,6 +2558,7 @@ EXTERN_C const IID IID_IContextMenu;
 /* interface __MIDL_itf_shobjidl_core_0000_0001 */
 /* [local] */ 
 
+_WIN32META_ANNOTATE_METHOD_(IContextMenu::QueryContextMenu, _Win32_PreserveResult_);
 typedef IContextMenu *LPCONTEXTMENU;
 
 
@@ -3894,6 +4090,10 @@ void __RPC_STUB IEnumIDList_RemoteNext_Stub(
 /* interface __MIDL_itf_shobjidl_core_0000_0012 */
 /* [local] */ 
 
+_WIN32META_ANNOTATE_METHOD_(IEnumIDList::Next, _Win32_PreserveResult_);
+_WIN32META_ANNOTATE_METHOD_(IEnumIDList::Skip, _Win32_PreserveResult_);
+_WIN32META_ANNOTATE_METHOD_(IEnumIDList::Reset, _Win32_PreserveResult_);
+_WIN32META_ANNOTATE_METHOD_(IEnumIDList::Clone, _Win32_PreserveResult_);
 typedef IEnumIDList *LPENUMIDLIST;
 
 
@@ -4051,6 +4251,7 @@ void __RPC_STUB IEnumFullIDList_RemoteNext_Stub(
 /* interface __MIDL_itf_shobjidl_core_0000_0013 */
 /* [local] */ 
 
+_WIN32META_ANNOTATE_METHOD_(IEnumFullIDList::Next, _Win32_PreserveResult_);
 /* [v1_enum] */ 
 enum _SHGDNF
     {
@@ -4914,6 +5115,8 @@ void __RPC_STUB IShellFolder_RemoteSetNameOf_Stub(
 /* interface __MIDL_itf_shobjidl_core_0000_0017 */
 /* [local] */ 
 
+_WIN32META_ANNOTATE_METHOD_(IShellFolder::EnumObjects, _Win32_PreserveResult_);
+_WIN32META_ANNOTATE_METHOD_(IShellFolder::CompareIDs, _Win32_PreserveResult_);
 typedef IShellFolder *LPSHELLFOLDER;
 
 typedef struct EXTRASEARCH
@@ -5825,6 +6028,16 @@ EXTERN_C const IID IID_IShellView;
 #endif 	/* __IShellView_INTERFACE_DEFINED__ */
 
 
+/* interface __MIDL_itf_shobjidl_core_0000_0020 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IShellView::TranslateAccelerator, _Win32_PreserveResult_);
+_WIN32META_ANNOTATE_PARAMETER_(IShellView::GetItemObject, uItem, _Win32_AssociatedEnum_(_SVGIO));
+
+
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_core_0000_0020_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_core_0000_0020_v0_0_s_ifspec;
+
 #ifndef __IShellView2_INTERFACE_DEFINED__
 #define __IShellView2_INTERFACE_DEFINED__
 
@@ -6418,6 +6631,8 @@ EXTERN_C const IID IID_IFolderView;
 /* [local] */ 
 
 #define SID_SFolderView IID_IFolderView    // folder view, usually IFolderView
+_WIN32META_ANNOTATE_PARAMETER_(IFolderView::ItemCount, uFlags, _Win32_AssociatedEnum_(_SVGIO));
+_WIN32META_ANNOTATE_PARAMETER_(IFolderView::Items, uFlags, _Win32_AssociatedEnum_(_SVGIO));
 #if (NTDDI_VERSION >= NTDDI_VISTA) || (_WIN32_IE >= _WIN32_IE_IE70)
 #ifndef NO_SHOBJIDL_SORTDIRECTION
 /* [v1_enum] */ 
@@ -9600,23 +9815,34 @@ EXTERN_C const IID IID_IShellItem;
 /* interface __MIDL_itf_shobjidl_core_0000_0040 */
 /* [local] */ 
 
+_Win32_SupportedOS_Windows2000_
 SHSTDAPI_(PIDLIST_ABSOLUTE) SHSimpleIDListFromPath(_In_ PCWSTR pszPath);
 #if (_WIN32_IE >= _WIN32_IE_IE70)
 // CLSID_ShellItem create and init helper APIs. produce IShellItem derived interfaces from these different expressions of an item
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHCreateItemFromIDList(_In_ PCIDLIST_ABSOLUTE pidl, _In_ REFIID riid, _COM_Outptr_ void **ppv);
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHCreateItemFromParsingName(_In_ PCWSTR pszPath, _In_opt_ IBindCtx *pbc, _In_ REFIID riid, _COM_Outptr_ void **ppv);
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHCreateItemWithParent(_In_opt_ PCIDLIST_ABSOLUTE pidlParent, _In_opt_ IShellFolder *psfParent, _In_ PCUITEMID_CHILD pidl, _In_ REFIID riid, _COM_Outptr_ void **ppvItem);
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHCreateItemFromRelativeName(_In_ IShellItem *psiParent, _In_ PCWSTR pszName, _In_opt_ IBindCtx* pbc, _In_ REFIID riid, _COM_Outptr_ void **ppv);
 #endif  // (_WIN32_IE >= _WIN32_IE_IE70)
 #if (NTDDI_VERSION >= NTDDI_VISTA)
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHCreateItemInKnownFolder(_In_ REFKNOWNFOLDERID kfid, DWORD dwKFFlags, _In_opt_ PCWSTR pszItem, _In_ REFIID riid, _COM_Outptr_ void **ppv);
 // get the IDList expression from an object, works with objects that support IPersistIDlist or IPersistIDlist like CLSID_ShellItem and most shell folders
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHGetIDListFromObject(_In_ IUnknown *punk, _Outptr_ PIDLIST_ABSOLUTE *ppidl);
 // similar to SHGetIDListFromObject but returns an IShellItem-based object (preferred for performance if the IDList is already bound to a folder)
+_Win32_SupportedOS_Windows7_
 SHSTDAPI SHGetItemFromObject(_In_ IUnknown *punk, _In_ REFIID riid, _COM_Outptr_ void **ppv);
 // these APIs return object that support IPropertyStore or related interfaces
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHGetPropertyStoreFromIDList(_In_ PCIDLIST_ABSOLUTE pidl, _In_ GETPROPERTYSTOREFLAGS flags, _In_ REFIID riid, _COM_Outptr_ void **ppv);
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHGetPropertyStoreFromParsingName(_In_ PCWSTR pszPath, _In_opt_ IBindCtx *pbc, _In_ GETPROPERTYSTOREFLAGS flags, _In_ REFIID riid, _COM_Outptr_ void **ppv);
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHGetNameFromIDList(_In_ PCIDLIST_ABSOLUTE pidl, _In_ SIGDN sigdnName, _Outptr_ PWSTR *ppszName);
 #endif // (NTDDI_VERSION >= NTDDI_VISTA)
 #if (NTDDI_VERSION >= NTDDI_WIN7)
@@ -9631,6 +9857,7 @@ enum DATAOBJ_GET_ITEM_FLAGS
     } 	DATAOBJ_GET_ITEM_FLAGS;
 
 DEFINE_ENUM_FLAG_OPERATORS(DATAOBJ_GET_ITEM_FLAGS)
+_Win32_SupportedOS_Windows7_
 STDAPI SHGetItemFromDataObject(_In_ IDataObject *pdtobj, _In_ DATAOBJ_GET_ITEM_FLAGS dwFlags, _In_ REFIID riid, _COM_Outptr_ void **ppv);
 #endif // (NTDDI_VERSION >= NTDDI_WIN7)
 #define STR_GPS_HANDLERPROPERTIESONLY      L"GPS_HANDLERPROPERTIESONLY"
@@ -12090,9 +12317,13 @@ EXTERN_C const IID IID_IShellItemArray;
 /* [local] */ 
 
 #if (_WIN32_IE >= _WIN32_IE_IE70)
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHCreateShellItemArray(_In_opt_ PCIDLIST_ABSOLUTE pidlParent, _In_opt_ IShellFolder *psf, _In_ UINT cidl, _In_reads_opt_(cidl) PCUITEMID_CHILD_ARRAY ppidl, _Outptr_ IShellItemArray **ppsiItemArray);
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHCreateShellItemArrayFromDataObject(_In_ IDataObject *pdo, _In_ REFIID riid, _COM_Outptr_ void **ppv);
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHCreateShellItemArrayFromIDLists(_In_ UINT cidl, _In_reads_(cidl) PCIDLIST_ABSOLUTE_ARRAY rgpidl, _Outptr_ IShellItemArray **ppsiItemArray);
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHCreateShellItemArrayFromShellItem(_In_ IShellItem *psi, _In_ REFIID riid, _COM_Outptr_ void **ppv);
 #endif  // (_WIN32_IE >= _WIN32_IE_IE70)
 
@@ -13750,6 +13981,16 @@ EXTERN_C const IID IID_IShellLinkA;
 #endif 	/* __IShellLinkA_INTERFACE_DEFINED__ */
 
 
+/* interface __MIDL_itf_shobjidl_core_0000_0059 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IShellLinkA::GetPath, _Win32_PreserveResult_);
+_WIN32META_ANNOTATE_METHOD_(IShellLinkA::GetIDList, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_core_0000_0059_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_core_0000_0059_v0_0_s_ifspec;
+
 #ifndef __IShellLinkW_INTERFACE_DEFINED__
 #define __IShellLinkW_INTERFACE_DEFINED__
 
@@ -14097,6 +14338,16 @@ EXTERN_C const IID IID_IShellLinkW;
 
 #endif 	/* __IShellLinkW_INTERFACE_DEFINED__ */
 
+
+/* interface __MIDL_itf_shobjidl_core_0000_0060 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IShellLinkW::GetPath, _Win32_PreserveResult_);
+_WIN32META_ANNOTATE_METHOD_(IShellLinkW::GetIDList, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_core_0000_0060_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_core_0000_0060_v0_0_s_ifspec;
 
 #ifndef __IShellLinkDataList_INTERFACE_DEFINED__
 #define __IShellLinkDataList_INTERFACE_DEFINED__
@@ -23312,6 +23563,7 @@ EXTERN_C const IID IID_IApplicationAssociationRegistration;
 /* interface __MIDL_itf_shobjidl_core_0000_0108 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHCreateAssociationRegistration(_In_ REFIID riid, _COM_Outptr_ void **ppv);
 #endif  // NTDDI_VISTA
 #include <pshpack1.h>
@@ -28375,6 +28627,7 @@ EXTERN_C const IID IID_IDefaultExtractIconInit;
 /* interface __MIDL_itf_shobjidl_core_0000_0141 */
 /* [local] */ 
 
+_Win32_SupportedOS_WindowsVista_
 STDAPI SHCreateDefaultExtractIcon(_In_ REFIID riid, _COM_Outptr_ void **ppv);
 
 
@@ -28612,6 +28865,16 @@ EXTERN_C const IID IID_IExplorerCommand;
 
 #endif 	/* __IExplorerCommand_INTERFACE_DEFINED__ */
 
+
+/* interface __MIDL_itf_shobjidl_core_0000_0142 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_PARAMETER_(IExplorerCommand::GetState, pCmdState, _Win32_AssociatedEnum_(_EXPCMDSTATE));
+_WIN32META_ANNOTATE_PARAMETER_(IExplorerCommand::GetFlags, pFlags, _Win32_AssociatedEnum_(_EXPCMDFLAGS));
+
+
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_core_0000_0142_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_core_0000_0142_v0_0_s_ifspec;
 
 #ifndef __IExplorerCommandState_INTERFACE_DEFINED__
 #define __IExplorerCommandState_INTERFACE_DEFINED__
@@ -28945,6 +29208,15 @@ void __RPC_STUB IEnumExplorerCommand_RemoteNext_Stub(
 
 #endif 	/* __IEnumExplorerCommand_INTERFACE_DEFINED__ */
 
+
+/* interface __MIDL_itf_shobjidl_core_0000_0145 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IEnumExplorerCommand::Next, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_core_0000_0145_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_core_0000_0145_v0_0_s_ifspec;
 
 #ifndef __IExplorerCommandProvider_INTERFACE_DEFINED__
 #define __IExplorerCommandProvider_INTERFACE_DEFINED__
@@ -30291,7 +30563,9 @@ EXTERN_C const IID IID_IUpdateIDList;
 /* interface __MIDL_itf_shobjidl_core_0000_0156 */
 /* [local] */ 
 
+_Win32_SupportedOS_Windows7_
 SHSTDAPI SetCurrentProcessExplicitAppUserModelID(_In_ PCWSTR AppID);
+_Win32_SupportedOS_Windows7_
 SHSTDAPI GetCurrentProcessExplicitAppUserModelID(_Outptr_ PWSTR *AppID);
 #endif // NTDDI_WIN7
 #if (NTDDI_VERSION >= NTDDI_WIN8)
@@ -32213,7 +32487,9 @@ ApplicationDesignModeSettings;
 /* [local] */ 
 
 #if (NTDDI_VERSION >= NTDDI_VISTA)
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHGetTemporaryPropertyForItem(_In_ IShellItem *psi, _In_ REFPROPERTYKEY propkey, _Out_ PROPVARIANT *ppropvar);
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHSetTemporaryPropertyForItem(_In_ IShellItem *psi, _In_ REFPROPERTYKEY propkey, _In_ REFPROPVARIANT propvar);
 #endif  // NTDDI_VISTA
 #if (NTDDI_VERSION >= NTDDI_WIN7)
@@ -32226,7 +32502,9 @@ enum LIBRARYMANAGEDIALOGOPTIONS
     } 	LIBRARYMANAGEDIALOGOPTIONS;
 
 DEFINE_ENUM_FLAG_OPERATORS(LIBRARYMANAGEDIALOGOPTIONS)
+_Win32_SupportedOS_Windows7_
 STDAPI SHShowManageLibraryUI(_In_ IShellItem *psiLibrary, _In_ HWND hwndOwner, _In_opt_ LPCWSTR pszTitle, _In_opt_ LPCWSTR pszInstruction, _In_ LIBRARYMANAGEDIALOGOPTIONS lmdOptions);
+_Win32_SupportedOS_Windows7_
 STDAPI SHResolveLibrary(_In_ IShellItem *psiLibrary);
 #if defined(__cplusplus) && !defined(CINTERFACE)
 
@@ -32638,6 +32916,15 @@ EXTERN_C const IID IID_IAssocHandler;
 #endif 	/* __IAssocHandler_INTERFACE_DEFINED__ */
 
 
+/* interface __MIDL_itf_shobjidl_core_0000_0167 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IAssocHandler::IsRecommended, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_core_0000_0167_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_shobjidl_core_0000_0167_v0_0_s_ifspec;
+
 #ifndef __IEnumAssocHandlers_INTERFACE_DEFINED__
 #define __IEnumAssocHandlers_INTERFACE_DEFINED__
 
@@ -32744,9 +33031,11 @@ enum ASSOC_FILTER
     } 	ASSOC_FILTER;
 
 DEFINE_ENUM_FLAG_OPERATORS(ASSOC_FILTER)
+_Win32_SupportedOS_WindowsVista_
 SHSTDAPI SHAssocEnumHandlers(_In_ PCWSTR pszExtra, _In_ ASSOC_FILTER afFilter, _Outptr_ IEnumAssocHandlers **ppEnumHandler);
 #endif  // NTDDI_VISTA
 #if (NTDDI_VERSION >= NTDDI_WIN7)
+_Win32_SupportedOS_Windows7_
 SHSTDAPI SHAssocEnumHandlersForProtocolByApplication(_In_ PCWSTR protocol, _In_ REFIID riid, _COM_Outptr_ void **enumHandlers);
 #endif  // NTDDI_WIN7
 #if (NTDDI_VERSION >= NTDDI_WIN8)

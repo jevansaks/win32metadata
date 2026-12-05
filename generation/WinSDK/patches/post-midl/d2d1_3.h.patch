@@ -1,0 +1,27 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/d2d1_3.h b/generation/WinSDK/RecompiledIdlHeaders/um/d2d1_3.h
+index bab69516..055e9d25 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/d2d1_3.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/d2d1_3.h
+@@ -1,3 +1,13 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows81_ ID2D1CommandSink2;
++struct _Win32_SupportedOS_10240_ ID2D1DeviceContext2;
++struct _Win32_SupportedOS_10240_ ID2D1GdiMetafile1;
++struct _Win32_SupportedOS_10240_ ID2D1GdiMetafileSink1;
++struct _Win32_SupportedOS_Windows81_ ID2D1GradientMesh;
++struct _Win32_SupportedOS_10240_ ID2D1ImageSource;
++#endif
++
+ //---------------------------------------------------------------------------
+ // Copyright (c) Microsoft Corporation.  All rights reserved.
+ //
+@@ -1932,6 +1942,7 @@ extern "C"
+ #endif
+ 
+ #if NTDDI_VERSION >= NTDDI_WINTHRESHOLD
++    _Win32_SupportedOS_10240_
+     void WINAPI 
+     D2D1GetGradientMeshInteriorPointsFromCoonsPatch(
+         _In_ CONST D2D1_POINT_2F *pPoint0,

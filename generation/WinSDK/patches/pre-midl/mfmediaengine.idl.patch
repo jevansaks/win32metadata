@@ -1,9 +1,52 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mfmediaengine.idl b/generation/WinSDK/RecompiledIdlHeaders/um/mfmediaengine.idl
-index 3ce6e48d..5588fc5d 100644
+index 3ce6e48d..cb995ad3 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/mfmediaengine.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/mfmediaengine.idl
-@@ -2875,7 +2875,7 @@ interface IMFMediaEngineClassFactory4 : IUnknown
+@@ -1,3 +1,42 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFBufferListNotify;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFCdmSuspendNotify;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFMediaEngine;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFMediaEngineClassFactory;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFMediaEngineClassFactory2;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFMediaEngineClassFactoryEx;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFMediaEngineEME;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFMediaEngineEx;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFMediaEngineExtension;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFMediaEngineNeedKeyNotify;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFMediaEngineNotify;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFMediaEngineOPMInfo;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFMediaEngineProtectedContent;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFMediaEngineSrcElements;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFMediaEngineSrcElementsEx;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFMediaEngineSupportsSourceTransfer;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFMediaError;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFMediaKeys;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFMediaKeySession;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFMediaKeySessionNotify;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFMediaSourceExtension;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFMediaSourceExtensionNotify;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFMediaTimeRange;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFSourceBuffer;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFSourceBufferList;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFSourceBufferNotify;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IMFTimedText;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IMFTimedTextBinary;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IMFTimedTextCue;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IMFTimedTextFormattedText;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IMFTimedTextNotify;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IMFTimedTextRegion;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IMFTimedTextStyle;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IMFTimedTextTrack;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IMFTimedTextTrackList;")
++cpp_quote("#endif")
++
+ cpp_quote("#include <winapifamily.h>")
+ 
+ //*@@@+++@@@@******************************************************************
+@@ -2875,7 +2914,7 @@ interface IMFMediaEngineClassFactory4 : IUnknown
      HRESULT CreateContentDecryptionModuleFactory(
          [in, annotation("_In_")] LPCWSTR keySystem,
          [in, annotation("_In_")] REFIID riid,

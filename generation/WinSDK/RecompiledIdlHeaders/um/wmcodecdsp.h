@@ -1,3 +1,24 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IToc;
+struct _Win32_SupportedOS_WindowsVista_ ITocCollection;
+struct _Win32_SupportedOS_WindowsVista_ ITocEntry;
+struct _Win32_SupportedOS_WindowsVista_ ITocEntryList;
+struct _Win32_SupportedOS_WindowsVista_ ITocParser;
+struct _Win32_SupportedOS_WindowsXP_ IWMCodecLeakyBucket;
+struct _Win32_SupportedOS_WindowsXP_ IWMCodecOutputTimestamp;
+struct _Win32_SupportedOS_WindowsXP_ IWMCodecPrivateData;
+struct _Win32_SupportedOS_WindowsXP_ IWMCodecProps;
+struct _Win32_SupportedOS_WindowsXP_ IWMCodecStrings;
+struct _Win32_SupportedOS_WindowsXP_ IWMColorConvProps;
+struct _Win32_SupportedOS_WindowsXP_ IWMResamplerProps;
+struct _Win32_SupportedOS_WindowsXP_ IWMResizerProps;
+struct _Win32_SupportedOS_WindowsXP_ IWMSampleExtensionSupport;
+struct _Win32_SupportedOS_WindowsXP_ IWMVideoDecoderHurryup;
+struct _Win32_SupportedOS_WindowsXP_ IWMVideoDecoderReconBuffer;
+struct _Win32_SupportedOS_WindowsXP_ IWMVideoForceKeyFrame;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

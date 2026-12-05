@@ -2,8 +2,6 @@
 exclude-empty-records
 --additional
 -DWIN32METADATA
---with-librarypath
-VerifierEnumerateResource=verifier.dll
 --with-type
 AutoSvcs_Error_Constants=uint
 MF_CAPTURE_ENGINE_SOURCE=uint
@@ -25,7 +23,6 @@ CF_SYNC_PROVIDER_STATUS=uint
 CF_INSYNC_POLICY=uint
 CF_PLACEHOLDER_STATE=uint
 DWM_SHOWCONTACT=uint
-OBJECT_ATTRIB_FLAG=uint
 SpeechTokenContext=uint
 CLSCTX=uint
 ADS_AUTHENTICATION_ENUM=uint
@@ -266,7 +263,7 @@ __AnonymousBase_ObjIdl_L8475_C36=Base
 __AnonymousBase_WinUser_L1173_C46=Base
 __AnonymousBase_WinUser_L13554_C43=Base
 __AnonymousBase_WinUser_L13558_C43=Base
-__AnonymousEnum_d2d1_L89_C1=D2D1_INTERPOLATION_MODE_DEFINITION
+__AnonymousEnum_d2d1_L123_C1=D2D1_INTERPOLATION_MODE_DEFINITION
 __MIDL_IAdviseSink_0002=_u_e__Struct
 __MIDL_IAdviseSink_0003=_u_e__Struct
 __MIDL_IOleAutomationTypes_0001=_u_e__Struct

@@ -59,6 +59,7 @@ EXTERN_C BOOL WINAPI DoMsCtfMonitor(DWORD dwFlags, HANDLE hEventForServiceStop);
 // InitLocalMsCtfMonitor
 //
 ////////////////////////////////////////////////////////////////////////////
+_Win32_SupportedOS_WindowsVista_
 EXTERN_C HRESULT WINAPI InitLocalMsCtfMonitor(DWORD dwFlags);
 
 ////////////////////////////////////////////////////////////////////////////
@@ -66,6 +67,7 @@ EXTERN_C HRESULT WINAPI InitLocalMsCtfMonitor(DWORD dwFlags);
 // UninitLocalMsCtfMonitor
 //
 ////////////////////////////////////////////////////////////////////////////
+_Win32_SupportedOS_WindowsVista_
 EXTERN_C HRESULT WINAPI UninitLocalMsCtfMonitor();
 
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
