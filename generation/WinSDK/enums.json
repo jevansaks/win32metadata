@@ -1605,21 +1605,7 @@
     ]
   },
   {
-    "name": "PERF_DETAIL",
-    "members": [
-      {
-        "name": "PERF_DETAIL_NOVICE"
-      },
-      {
-        "name": "PERF_DETAIL_ADVANCED"
-      },
-      {
-        "name": "PERF_DETAIL_EXPERT"
-      },
-      {
-        "name": "PERF_DETAIL_WIZARD"
-      }
-    ],
+    "addUsesTo": "PERF_DETAIL",
     "uses": [
       {
         "method": "PdhEnumObjectItemsW",

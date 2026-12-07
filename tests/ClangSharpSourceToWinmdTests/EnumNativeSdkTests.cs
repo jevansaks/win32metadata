@@ -2236,7 +2236,7 @@ typedef LPCWSTR PCWSTR;
                 string expectedPath = Path.Combine(fixture.DirectoryPath, "rpc-expected-api.txt");
                 File.WriteAllText(expectedPath, expectedDeclarations);
                 Save(expectedPath, "rpc-expected-plus-seven-" + target);
-                SaveRpcConstantProof(fixture, "rpc-legacy-" + target, result.Output);
+                SaveConstantProof(fixture, "rpc-legacy-" + target, result.Output);
             }
             using var native = new LastErrorHeaderTests.Fixture();
             var scrape = native.Scrape(RpcSecurityLevelSource(associateUses: false), target, sal: true);
@@ -2248,7 +2248,7 @@ typedef LPCWSTR PCWSTR;
                 var remaps = native.ScrapeConstants(sidecar.ToJsonString());
                 Assert.AreEqual(selected.Sum(item => item["uses"]!.AsArray().Count), remaps.Count);
                 byte[] output = File.ReadAllBytes(native.Emit(remaps));
-                SaveRpcConstantProof(native, "rpc-native-" + target + "-" + mask, scrape.Output);
+                SaveConstantProof(native, "rpc-native-" + target + "-" + mask, scrape.Output);
                 using var pe = new PEReader(new MemoryStream(output));
                 var reader = pe.GetMetadataReader();
                 var apiFields = NativeTypedefHeaderTests.Type(reader, "Apis").GetFields().Select(reader.GetFieldDefinition)
@@ -2341,7 +2341,191 @@ typedef void* PSECURITY_DESCRIPTOR;
                 string.Join("\n", constants.Select(match => match.Value)) + "\n" + groups + "\n" + record + "\n" + declaration;
         }
 
-        private void SaveRpcConstantProof(LastErrorHeaderTests.Fixture fixture, string name, string scrapeOutput)
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void PerfDetail_HeaderProducerPreservesDefinitionsUsesAndConstantClosure(string target)
+        {
+            var extension = JsonNode.Parse(File.ReadAllText(Path.Combine(LastErrorHeaderTests.RepositoryRoot(),
+                "generation", "WinSDK", "enums.json")))!["items"]!.AsArray().OfType<JsonObject>()
+                .Single(item => (string?)item["addUsesTo"] == "PERF_DETAIL");
+            CollectionAssert.AreEquivalent(new[] { "addUsesTo", "uses" }, extension.Select(pair => pair.Key).ToArray());
+            Assert.AreEqual(12, extension["uses"]!.AsArray().Count);
+            string[] members = { "PERF_DETAIL_NOVICE", "PERF_DETAIL_ADVANCED", "PERF_DETAIL_EXPERT", "PERF_DETAIL_WIZARD" };
+            var legacy = new JsonObject
+            {
+                ["items"] = new JsonArray(new JsonObject
+                {
+                    ["name"] = "PERF_DETAIL",
+                    ["members"] = new JsonArray(members.Select(name => (JsonNode)new JsonObject { ["name"] = name }).ToArray()),
+                    ["uses"] = extension["uses"]!.DeepClone(),
+                }),
+            };
+            byte[] baseline;
+            using (var fixture = new LastErrorHeaderTests.Fixture())
+            {
+                var result = fixture.Scrape(PerfDetailSource(includeGroup: false), target, sal: true);
+                Assert.AreEqual(0, result.ExitCode, result.Output);
+                baseline = File.ReadAllBytes(fixture.Emit(fixture.ScrapeConstants(legacy.ToJsonString())));
+                SaveConstantProof(fixture, "perf-legacy-" + target, result.Output);
+            }
+            using var native = new LastErrorHeaderTests.Fixture();
+            var scrape = native.Scrape(PerfDetailSource(), target, sal: true);
+            Assert.AreEqual(0, scrape.ExitCode, scrape.Output);
+            foreach (bool retainUses in new[] { false, true })
+            {
+                var sidecar = new JsonObject
+                {
+                    ["items"] = retainUses ? new JsonArray(extension.DeepClone()) : new JsonArray(),
+                };
+                var remaps = native.ScrapeConstants(sidecar.ToJsonString());
+                Assert.AreEqual(retainUses ? 12 : 0, remaps.Count);
+                string path = native.Emit(remaps);
+                SaveConstantProof(native, "perf-native-" + target + "-" + retainUses, scrape.Output);
+                using var pe = new PEReader(File.OpenRead(path));
+                var reader = pe.GetMetadataReader();
+                var type = NativeTypedefHeaderTests.Type(reader, "PERF_DETAIL");
+                Assert.AreEqual("Test", reader.GetString(type.Namespace));
+                Assert.AreEqual(0, type.GetCustomAttributes().Count, "UInt32, nonflags and unscoped.");
+                var fields = type.GetFields().Select(reader.GetFieldDefinition).ToArray();
+                EnumAssociationHeaderTests.AssertSignature(reader,
+                    fields.Single(field => reader.GetString(field.Name) == "value__").Signature, 0, SignatureTypeCode.UInt32);
+                var values = fields.Where(field => reader.GetString(field.Name) != "value__").ToArray();
+                CollectionAssert.AreEqual(members, values.Select(field => reader.GetString(field.Name)).ToArray());
+                for (int i = 0; i < values.Length; i++)
+                {
+                    var value = reader.GetConstant(values[i].GetDefaultValue());
+                    Assert.AreEqual(ConstantTypeCode.UInt32, value.TypeCode);
+                    Assert.AreEqual((uint)(i + 1) * 100, reader.GetBlobReader(value.Value).ReadUInt32());
+                }
+                var constants = NativeTypedefHeaderTests.Type(reader, "Apis").GetFields().Select(reader.GetFieldDefinition)
+                    .ToDictionary(field => reader.GetString(field.Name));
+                var expected = new Dictionary<string, uint>
+                {
+                    ["OrdinaryValue"] = 17, ["OrdinaryAlias"] = 17,
+                };
+                CollectionAssert.AreEquivalent(expected.Keys.ToArray(), constants.Keys.ToArray(),
+                    "Ordinary aliases survive; enum backings do not leak. Genuine COSTLY/STANDARD casts remain un-emitted as in legacy output.");
+                foreach (var constant in expected)
+                {
+                    var field = constants[constant.Key];
+                    Assert.AreEqual(FieldAttributes.Public | FieldAttributes.Static | FieldAttributes.Literal | FieldAttributes.HasDefault,
+                        field.Attributes);
+                    EnumAssociationHeaderTests.AssertSignature(reader, field.Signature, 0, SignatureTypeCode.UInt32);
+                    var value = reader.GetConstant(field.GetDefaultValue());
+                    Assert.AreEqual(ConstantTypeCode.UInt32, value.TypeCode);
+                    Assert.AreEqual(constant.Value, reader.GetBlobReader(value.Value).ReadUInt32());
+                }
+                string declarations = EnumHeaderTests.Decompile(path);
+                Assert.AreEqual(8, Regex.Matches(declarations,
+                    @"\bPdhEnum\w+\([^;]*\b" + (retainUses ? "PERF_DETAIL" : "uint") + @" dwDetailLevel\b").Count);
+                Assert.AreEqual(4, Regex.Matches(declarations,
+                    @"\bpublic " + (retainUses ? "PERF_DETAIL" : "uint") + @" dwDefaultDetailLevel;").Count);
+                if (retainUses)
+                    CollectionAssert.AreEqual(baseline, File.ReadAllBytes(path),
+                        "Complete native metadata, including all ordinary constants, must equal legacy output.");
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void PerfDetail_AssociatedEnumPreservesIntegerStorageNotDirectEnumUses(string target)
+        {
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(PerfDetailSource(associateUses: true), target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            fixture.ScrapeConstants("{\"items\":[]}");
+            string path = fixture.Emit();
+            SaveConstantProof(fixture, "perf-associated-" + target, result.Output);
+            using var pe = new PEReader(File.OpenRead(path));
+            var reader = pe.GetMetadataReader();
+            foreach (string suffix in new[] { "A", "W", "HA", "HW" })
+            {
+                var type = NativeTypedefHeaderTests.Type(reader, "PDH_BROWSE_DLG_CONFIG_" + suffix);
+                var field = type.GetFields().Select(reader.GetFieldDefinition)
+                    .Single(field => reader.GetString(field.Name) == "dwDefaultDetailLevel");
+                EnumAssociationHeaderTests.AssertSignature(reader, field.Signature, 0, SignatureTypeCode.UInt32);
+                CollectionAssert.AreEqual(new[] { "PERF_DETAIL" },
+                    EnumAssociationHeaderTests.StringAttributes(reader, field.GetCustomAttributes(), "AssociatedEnumAttribute"));
+                foreach (string prefix in new[] { "PdhEnumObjects", "PdhEnumObjectItems" })
+                {
+                    var method = reader.MethodDefinitions.Select(reader.GetMethodDefinition)
+                        .Single(method => reader.GetString(method.Name) == prefix + suffix);
+                    var parameter = method.GetParameters().Select(reader.GetParameter)
+                        .Single(parameter => reader.GetString(parameter.Name) == "dwDetailLevel");
+                    Assert.AreEqual(ParameterAttributes.In, parameter.Attributes);
+                    CollectionAssert.AreEqual(new[] { "PERF_DETAIL" },
+                        EnumAssociationHeaderTests.StringAttributes(reader, parameter.GetCustomAttributes(), "AssociatedEnumAttribute"));
+                }
+            }
+            Assert.AreEqual(8, Regex.Matches(EnumHeaderTests.Decompile(path), @"\bPdhEnum\w+\([^;]*\buint dwDetailLevel\b").Count);
+            foreach (string selector in new[] { "PdhEnumObjectsW::dwDetailLevel", "PDH_BROWSE_DLG_CONFIG_W::dwDefaultDetailLevel" })
+            {
+                var conflict = Assert.ThrowsException<AggregateException>(() =>
+                    fixture.Emit(new Dictionary<string, string> { [selector] = "PERF_DETAIL" }));
+                StringAssert.Contains(conflict.Message, "conflicts with native AssociatedEnum storage");
+                TestContext.WriteLine(selector + ": " + conflict.Message);
+            }
+        }
+
+        private static string PerfDetailSource(bool includeGroup = true, bool associateUses = false)
+        {
+            string root = Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK", "RecompiledIdlHeaders", "um");
+            string pdh = File.ReadAllText(Path.Combine(root, "Pdh.h"));
+            string perf = File.ReadAllText(Path.Combine(root, "winperf.h"));
+            var macros = Regex.Matches(perf + "\n" + pdh, @"(?m)^#define[ \t]+([A-Za-z_]\w*)[ \t]+([^\r\n]+)");
+            var names = new HashSet<string>(new[] { "PERF_DETAIL_NOVICE", "PERF_DETAIL_ADVANCED", "PERF_DETAIL_EXPERT",
+                "PERF_DETAIL_WIZARD", "PERF_DETAIL_COSTLY", "PERF_DETAIL_STANDARD" });
+            while (true)
+            {
+                int count = names.Count;
+                foreach (Match macro in macros)
+                    if (Regex.Matches(macro.Groups[2].Value, @"[A-Za-z_]\w*").Any(token => names.Contains(token.Value)))
+                        names.Add(macro.Groups[1].Value);
+                if (names.Count == count) break;
+            }
+            var constants = macros.Where(macro => names.Contains(macro.Groups[1].Value)).ToArray();
+            Assert.AreEqual(6, constants.Length, "Audit every genuine dependent alias, not only the selected enum prefix.");
+            string declarations = "";
+            foreach (string suffix in new[] { "A", "W", "HA", "HW" })
+            {
+                string record = Slice(pdh, @"typedef struct _BrowseDlgConfig_" + suffix + @"\s*\{[^}]+\} PDH_BROWSE_DLG_CONFIG_" + suffix + @",[^;]+;");
+                if (associateUses)
+                    record = Regex.Replace(record, @"\bDWORD(\s+dwDefaultDetailLevel;)",
+                        "_Win32_AssociatedEnum_(PERF_DETAIL) DWORD$1");
+                declarations += record + "\n";
+                foreach (string prefix in new[] { "PdhEnumObjects", "PdhEnumObjectItems" })
+                {
+                    string method = Slice(pdh, @"PDH_FUNCTION\s+" + prefix + suffix + @"\([^;]+;");
+                    if (associateUses)
+                        method = Regex.Replace(method, @"\bDWORD(\s+dwDetailLevel\b)",
+                            "_Win32_AssociatedEnum_(PERF_DETAIL) DWORD$1");
+                    declarations += method + "\n";
+                }
+            }
+            return @"
+#define PDH_FUNCTION PDH_STATUS __stdcall
+typedef long PDH_STATUS;
+typedef int BOOL;
+typedef unsigned long DWORD, *LPDWORD;
+typedef __UINTPTR_TYPE__ DWORD_PTR;
+typedef void *HWND, *HANDLE;
+typedef HANDLE PDH_HLOG;
+typedef unsigned short *LPWSTR, *PZZWSTR;
+typedef const unsigned short *LPCWSTR;
+typedef char *LPSTR, *PZZSTR;
+typedef const char *LPCSTR;
+typedef PDH_STATUS (__stdcall * CounterPathCallBack)(DWORD_PTR);
+#define OrdinaryValue 17
+#define OrdinaryAlias (OrdinaryValue)
+" + string.Join("\n", constants.Select(macro => macro.Value)) + "\n" +
+                (includeGroup ? Slice(pdh, @"(?m)^_Win32_Enum_\(PERF_DETAIL,[^\r\n]+") : "") + "\n" + declarations;
+        }
+
+        private void SaveConstantProof(LastErrorHeaderTests.Fixture fixture, string name, string scrapeOutput)
         {
             string diagnostics = Path.Combine(fixture.DirectoryPath, "rpc-diagnostics.txt");
             File.WriteAllText(diagnostics, scrapeOutput + "\nConstantsScraper:\n" +
