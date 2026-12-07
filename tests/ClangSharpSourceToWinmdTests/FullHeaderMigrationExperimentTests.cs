@@ -12,6 +12,8 @@ namespace ClangSharpSourceToWinmdTests
     [TestClass]
     public class FullHeaderMigrationExperimentTests
     {
+        public TestContext TestContext { get; set; } = null!;
+
         // Historical one-layer byte audits must not bind to the evolving migration corpus.
         internal static byte[] ReadRecoveryBytes(string path) => PropertyComOutputHeaderTests.ReadOriginalBytes(
             path, "a9a5406f7a52b144094d2d6c9972907bdaa2540d");
@@ -241,6 +243,94 @@ namespace ClangSharpSourceToWinmdTests
             var reader = pe.GetMetadataReader();
             CollectionAssert.AreEqual(new[] { "GetLastError" }, NativeTypedefHeaderTests.Type(reader, "Apis").GetMethods()
                 .Select(reader.GetMethodDefinition).Select(method => reader.GetString(method.Name)).ToArray());
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void DeprecatedLoaderFlags_StandardCarrierPreservesLegacyMetadata(string target)
+        {
+            string Declarations(string header) =>
+                "typedef unsigned char BYTE; typedef unsigned short WORD; typedef unsigned long DWORD;\n" +
+                "typedef unsigned __int64 ULONGLONG;\n#define IMAGE_NUMBEROF_DIRECTORY_ENTRIES 16\n" +
+                Slice(header, @"typedef struct _IMAGE_DATA_DIRECTORY\s*\{[^}]+\}[^;]+;") + "\n" +
+                Slice(header, @"typedef struct _IMAGE_OPTIONAL_HEADER\s*\{[^}]+\}[^;]+;") + "\n" +
+                Slice(header, @"typedef struct _IMAGE_OPTIONAL_HEADER64\s*\{[^}]+\}[^;]+;");
+            string source = Declarations(Sdk("um", "winnt.h"));
+            string native = Declarations(File.ReadAllText(Path.Combine(LastErrorHeaderTests.RepositoryRoot(),
+                "generation", "WinSDK", "RecompiledIdlHeaders", "um", "winnt.h")));
+            const string annotation = "#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)\n" +
+                "    [[deprecated]]\n#endif\n";
+            Assert.AreEqual(2, native.Replace("\r\n", "\n").Split(annotation).Length - 1);
+            Assert.AreEqual(source.Replace("\r\n", "\n"), native.Replace("\r\n", "\n").Replace(annotation, ""));
+            var remaps = new Dictionary<string, string>
+            {
+                ["IMAGE_OPTIONAL_HEADER32::LoaderFlags"] = "[Obsolete]",
+                ["IMAGE_OPTIONAL_HEADER64::LoaderFlags"] = "[Obsolete]",
+            };
+            using var fixture = new LastErrorHeaderTests.Fixture();
+            var result = fixture.Scrape(source, target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            File.WriteAllText(Path.Combine(Path.GetDirectoryName(fixture.GeneratedSource)!, "System.manual.cs"),
+                "global using System;");
+            byte[] baseline = File.ReadAllBytes(fixture.Emit(remaps));
+            Save("legacy.winmd", baseline);
+            byte[] unannotated = File.ReadAllBytes(fixture.Emit());
+            result = fixture.Scrape(native, target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            string output = fixture.Emit();
+            CollectionAssert.AreEqual(baseline, File.ReadAllBytes(output));
+            Save("native.winmd", File.ReadAllBytes(output));
+            Save("native.cs", File.ReadAllBytes(fixture.GeneratedSource));
+            Save("input.h", File.ReadAllBytes(Path.Combine(fixture.DirectoryPath, "input.h")));
+            Save("api.txt", System.Text.Encoding.UTF8.GetBytes(EnumHeaderTests.Decompile(output)));
+            Save("diagnostics.txt", System.Text.Encoding.UTF8.GetBytes(result.Output + "\n" + fixture.EmissionDiagnostics));
+            using (var pe = new PEReader(File.OpenRead(output)))
+            {
+                var reader = pe.GetMetadataReader();
+                foreach (string name in new[] { "IMAGE_OPTIONAL_HEADER32", "IMAGE_OPTIONAL_HEADER64" })
+                {
+                    var fields = NativeTypedefHeaderTests.Type(reader, name).GetFields()
+                        .Select(reader.GetFieldDefinition).ToArray();
+                    CollectionAssert.AreEqual(new[] { "LoaderFlags", "NumberOfRvaAndSizes", "DataDirectory" },
+                        fields.TakeLast(3).Select(field => reader.GetString(field.Name)).ToArray());
+                    foreach (var field in fields)
+                    {
+                        var obsolete = field.GetCustomAttributes().Select(reader.GetCustomAttribute)
+                            .Where(attribute => ParameterHeaderTests.AttributeName(reader, attribute) == "ObsoleteAttribute").ToArray();
+                        bool selected = reader.GetString(field.Name) == "LoaderFlags";
+                        Assert.AreEqual(selected ? 1 : 0, obsolete.Length);
+                        if (!selected) continue;
+                        EnumAssociationHeaderTests.AssertSignature(reader, field.Signature, 0, SignatureTypeCode.UInt32);
+                        CollectionAssert.AreEqual(new byte[] { 1, 0, 0, 0 }, reader.GetBlobBytes(obsolete[0].Value));
+                        var constructor = reader.GetMemberReference((MemberReferenceHandle)obsolete[0].Constructor);
+                        var attributeType = reader.GetTypeReference((TypeReferenceHandle)constructor.Parent);
+                        Assert.AreEqual("System", reader.GetString(attributeType.Namespace));
+                        CollectionAssert.AreEqual(new byte[] { 0x20, 0, 1 }, reader.GetBlobBytes(constructor.Signature));
+                    }
+                }
+                Assert.AreEqual(2, reader.CustomAttributes.Select(reader.GetCustomAttribute)
+                    .Count(attribute => ParameterHeaderTests.AttributeName(reader, attribute) == "ObsoleteAttribute"));
+            }
+            CollectionAssert.AreEqual(baseline, File.ReadAllBytes(fixture.Emit(remaps)));
+            foreach (string language in new[] { "c", "c++" })
+            {
+                result = fixture.Scrape(native, target, sal: true, metadata: false, language: language);
+                Assert.AreEqual(0, result.ExitCode, result.Output);
+                CollectionAssert.AreEqual(unannotated, File.ReadAllBytes(fixture.Emit()));
+                Save(language.Replace("+", "p") + "-ordinary.winmd", File.ReadAllBytes(Path.Combine(fixture.DirectoryPath, "Test.winmd")));
+            }
+            result = fixture.Scrape(native, target, sal: true, language: "c");
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            CollectionAssert.AreEqual(unannotated, File.ReadAllBytes(fixture.Emit()));
+
+            void Save(string name, byte[] bytes)
+            {
+                string path = Path.Combine(TestContext.TestResultsDirectory!, target + "-loaderflags-" + name);
+                File.WriteAllBytes(path, bytes);
+                TestContext.AddResultFile(path);
+            }
         }
 
         private static string ExperimentInput() =>

@@ -20493,6 +20493,9 @@ typedef struct _IMAGE_OPTIONAL_HEADER {
     DWORD   SizeOfStackCommit;
     DWORD   SizeOfHeapReserve;
     DWORD   SizeOfHeapCommit;
+#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
+    [[deprecated]]
+#endif
     DWORD   LoaderFlags;
     DWORD   NumberOfRvaAndSizes;
     IMAGE_DATA_DIRECTORY DataDirectory[IMAGE_NUMBEROF_DIRECTORY_ENTRIES];
@@ -20542,6 +20545,9 @@ typedef struct _IMAGE_OPTIONAL_HEADER64 {
     ULONGLONG   SizeOfStackCommit;
     ULONGLONG   SizeOfHeapReserve;
     ULONGLONG   SizeOfHeapCommit;
+#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
+    [[deprecated]]
+#endif
     DWORD       LoaderFlags;
     DWORD       NumberOfRvaAndSizes;
     IMAGE_DATA_DIRECTORY DataDirectory[IMAGE_NUMBEROF_DIRECTORY_ENTRIES];
