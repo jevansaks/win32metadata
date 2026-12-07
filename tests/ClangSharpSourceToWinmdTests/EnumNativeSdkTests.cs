@@ -7,6 +7,9 @@ using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace ClangSharpSourceToWinmdTests
@@ -2193,6 +2196,8 @@ typedef LPCWSTR PCWSTR;
                     "Retained extension must not supply storage, namespace, flags, members or auto-population.");
             Assert.AreEqual(4, extensions[0]["uses"]!.AsArray().Count);
             Assert.AreEqual(13, extensions[1]["uses"]!.AsArray().Count);
+            var aliases = new[] { "DEFAULT", "NONE", "CONNECT", "CALL", "PKT", "PKT_INTEGRITY", "PKT_PRIVACY" }
+                .Select((suffix, index) => (Name: "RPC_C_PROTECT_LEVEL_" + suffix, Value: index)).ToArray();
             var legacy = new JsonObject
             {
                 ["items"] = new JsonArray(extensions.Select(extension =>
@@ -2206,12 +2211,32 @@ typedef LPCWSTR PCWSTR;
                     };
                 }).ToArray()),
             };
-            byte[] baseline;
+            string expectedDeclarations;
             using (var fixture = new LastErrorHeaderTests.Fixture())
             {
                 var result = fixture.Scrape(RpcSecurityLevelSource(associateUses: false, includeGroups: false), target, sal: true);
                 Assert.AreEqual(0, result.ExitCode, result.Output);
-                baseline = File.ReadAllBytes(fixture.Emit(fixture.ScrapeConstants(legacy.ToJsonString())));
+                string path = fixture.Emit(fixture.ScrapeConstants(legacy.ToJsonString()));
+                using var pe = new PEReader(File.OpenRead(path));
+                var reader = pe.GetMetadataReader();
+                CollectionAssert.AreEquivalent(new[] { "OrdinaryValue", "OrdinaryAlias" },
+                    NativeTypedefHeaderTests.Type(reader, "Apis").GetFields().Select(reader.GetFieldDefinition)
+                        .Select(field => reader.GetString(field.Name)).ToArray(),
+                    "Legacy JSON consumption omits the seven genuine SDK aliases.");
+                var declarations = CSharpSyntaxTree.ParseText(EnumHeaderTests.Decompile(path)).GetRoot();
+                var apis = declarations.DescendantNodes().OfType<ClassDeclarationSyntax>()
+                    .Single(type => type.Identifier.ValueText == "Apis");
+                Assert.AreEqual(2, apis.Members.TakeWhile(member => member is FieldDeclarationSyntax).Count());
+                var expectedApis = apis.WithMembers(apis.Members.InsertRange(2, aliases.Select(alias =>
+                    SyntaxFactory.ParseMemberDeclaration($"public const int {alias.Name} = {alias.Value};")!)));
+                expectedDeclarations = string.Join("\n", declarations.ReplaceNode(apis, expectedApis)
+                    .DescendantNodes().OfType<BaseTypeDeclarationSyntax>()
+                    .OrderBy(type => type.Identifier.ValueText, StringComparer.Ordinal)
+                    .Select(type => type.NormalizeWhitespace().ToFullString()));
+                string expectedPath = Path.Combine(fixture.DirectoryPath, "rpc-expected-api.txt");
+                File.WriteAllText(expectedPath, expectedDeclarations);
+                Save(expectedPath, "rpc-expected-plus-seven-" + target);
+                SaveRpcConstantProof(fixture, "rpc-legacy-" + target, result.Output);
             }
             using var native = new LastErrorHeaderTests.Fixture();
             var scrape = native.Scrape(RpcSecurityLevelSource(associateUses: false), target, sal: true);
@@ -2223,8 +2248,34 @@ typedef LPCWSTR PCWSTR;
                 var remaps = native.ScrapeConstants(sidecar.ToJsonString());
                 Assert.AreEqual(selected.Sum(item => item["uses"]!.AsArray().Count), remaps.Count);
                 byte[] output = File.ReadAllBytes(native.Emit(remaps));
+                SaveRpcConstantProof(native, "rpc-native-" + target + "-" + mask, scrape.Output);
                 using var pe = new PEReader(new MemoryStream(output));
                 var reader = pe.GetMetadataReader();
+                var apiFields = NativeTypedefHeaderTests.Type(reader, "Apis").GetFields().Select(reader.GetFieldDefinition)
+                    .ToDictionary(field => reader.GetString(field.Name));
+                CollectionAssert.AreEquivalent(new[] { "OrdinaryValue", "OrdinaryAlias" }.Concat(aliases.Select(alias => alias.Name)).ToArray(),
+                    apiFields.Keys.ToArray(), "Only ordinary constants and the seven genuine aliases may be public; no enum backing fields.");
+                foreach (string name in new[] { "OrdinaryValue", "OrdinaryAlias" })
+                {
+                    var field = apiFields[name];
+                    Assert.AreEqual(FieldAttributes.Public | FieldAttributes.Static | FieldAttributes.Literal | FieldAttributes.HasDefault,
+                        field.Attributes);
+                    EnumAssociationHeaderTests.AssertSignature(reader, field.Signature, 0, SignatureTypeCode.UInt32);
+                    var value = reader.GetConstant(field.GetDefaultValue());
+                    Assert.AreEqual(ConstantTypeCode.UInt32, value.TypeCode);
+                    Assert.AreEqual(17u, reader.GetBlobReader(value.Value).ReadUInt32());
+                }
+                foreach (var alias in aliases)
+                {
+                    var field = apiFields[alias.Name];
+                    Assert.AreEqual(FieldAttributes.Public | FieldAttributes.Static | FieldAttributes.Literal | FieldAttributes.HasDefault,
+                        field.Attributes, alias.Name);
+                    EnumAssociationHeaderTests.AssertSignature(reader, field.Signature, 0, SignatureTypeCode.Int32);
+                    Assert.AreEqual(0, field.GetCustomAttributes().Count, alias.Name);
+                    var value = reader.GetConstant(field.GetDefaultValue());
+                    Assert.AreEqual(ConstantTypeCode.Int32, value.TypeCode, alias.Name);
+                    Assert.AreEqual(alias.Value, reader.GetBlobReader(value.Value).ReadInt32(), alias.Name);
+                }
                 foreach (var expected in new[] {
                     (Name: names[0], Members: new[] { "DEFAULT", "NONE", "CONNECT", "CALL", "PKT", "PKT_INTEGRITY", "PKT_PRIVACY" }),
                     (Name: names[1], Members: new[] { "DEFAULT", "ANONYMOUS", "IDENTIFY", "IMPERSONATE", "DELEGATE" }) })
@@ -2247,7 +2298,8 @@ typedef LPCWSTR PCWSTR;
                     }
                 }
                 if (mask == 3)
-                    CollectionAssert.AreEqual(baseline, output, "Native definitions plus retained typed uses must preserve complete scoped metadata.");
+                    Assert.AreEqual(expectedDeclarations, EnumHeaderTests.Decompile(Path.Combine(native.DirectoryPath, "Test.winmd")),
+                        "Complete native declarations must equal legacy declarations plus exactly seven genuine SDK aliases.");
             }
         }
 
@@ -2257,8 +2309,8 @@ typedef LPCWSTR PCWSTR;
             string rpc = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "shared", "rpcdce.h"));
             string com = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "combaseapi.h"));
             string objidl = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "ObjIdlbase.h"));
-            var constants = Regex.Matches(rpc, @"(?m)^#define RPC_C_(?:AUTHN|IMP)_LEVEL_[A-Z_]+\s+[^\r\n]+");
-            Assert.AreEqual(12, constants.Count);
+            var constants = Regex.Matches(rpc, @"(?m)^#define RPC_C_(?:AUTHN|IMP|PROTECT)_LEVEL_[A-Z_]+\s+[^\r\n]+");
+            Assert.AreEqual(19, constants.Count);
             string groups = includeGroups ? string.Join("\n", new[] { "RPC_C_AUTHN_LEVEL", "RPC_C_IMP_LEVEL" }
                 .Select(name => Slice(com, @"(?m)^_Win32_Enum_\(" + name + @",[^\r\n]+"))) : "";
             string declaration = Slice(com, @"WINOLEAPI\s+CoInitializeSecurity\([^;]+;");
@@ -2282,9 +2334,28 @@ typedef long LONG;
 typedef long HRESULT;
 typedef unsigned short OLECHAR;
 typedef void* PSECURITY_DESCRIPTOR;
+#define OrdinaryValue 17
+#define OrdinaryAlias (OrdinaryValue)
 " + Slice(objidl, @"typedef\s+struct tagSOLE_AUTHENTICATION_SERVICE\s*\{[^}]+\}\s+SOLE_AUTHENTICATION_SERVICE;") + "\n" +
                 Slice(objidl, @"typedef\s+enum tagEOLE_AUTHENTICATION_CAPABILITIES\s*\{[^}]+\}\s+EOLE_AUTHENTICATION_CAPABILITIES;") + "\n" +
                 string.Join("\n", constants.Select(match => match.Value)) + "\n" + groups + "\n" + record + "\n" + declaration;
+        }
+
+        private void SaveRpcConstantProof(LastErrorHeaderTests.Fixture fixture, string name, string scrapeOutput)
+        {
+            string diagnostics = Path.Combine(fixture.DirectoryPath, "rpc-diagnostics.txt");
+            File.WriteAllText(diagnostics, scrapeOutput + "\nConstantsScraper:\n" +
+                string.Join(Environment.NewLine, fixture.ConstantOutput) + "\nEmission:\n" + fixture.EmissionDiagnostics);
+            Save(diagnostics, name + "-diagnostics");
+            Save(Path.Combine(fixture.DirectoryPath, "input.h"), name + "-input");
+            Save(Path.Combine(fixture.DirectoryPath, "enums.json"), name + "-enums");
+            Save(Path.Combine(fixture.DirectoryPath, "settings.rsp"), name + "-settings");
+            Save(Path.Combine(fixture.DirectoryPath, "Test.winmd"), name + "-output");
+            string declarations = Path.Combine(fixture.DirectoryPath, "rpc-api.txt");
+            File.WriteAllText(declarations, EnumHeaderTests.Decompile(Path.Combine(fixture.DirectoryPath, "Test.winmd")));
+            Save(declarations, name + "-complete-api");
+            foreach (string source in Directory.GetFiles(Path.GetDirectoryName(fixture.GeneratedSource)!, "*.cs"))
+                Save(source, name + "-" + Path.GetFileNameWithoutExtension(source));
         }
 
         [DataTestMethod]

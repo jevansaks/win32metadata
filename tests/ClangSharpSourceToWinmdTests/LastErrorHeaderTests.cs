@@ -351,6 +351,8 @@ namespace ClangSharpSourceToWinmdTests
             public string GeneratedSource => Path.Combine(this.directory, "generated", "Test.cs");
             public string DirectoryPath => this.directory;
             public string DiscoveredRemaps => File.ReadAllText(Path.Combine(this.directory, "remaps.rsp"));
+            public IEnumerable<string> ConstantOutput { get; private set; } = Array.Empty<string>();
+            public string EmissionDiagnostics { get; private set; } = "";
 
             public Fixture()
             {
@@ -442,12 +444,15 @@ generate-cpp-attributes
                     memberRemaps ?? new Dictionary<string, string>(), enumAdditions ?? new Dictionary<string, Dictionary<string, string>>(),
                     Array.Empty<string>(), new Dictionary<string, string>(), requiredNamespaces ?? new Dictionary<string, string>(),
                     reducePointerLevels, Array.Empty<string>(), new Dictionary<string, string>(), new Dictionary<string, string>());
-                var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
+                var diagnostics = compilation.GetDiagnostics();
+                this.EmissionDiagnostics = string.Join(Environment.NewLine, diagnostics.Select(d => d.ToString()));
+                var errors = diagnostics.Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
                 Assert.AreEqual(0, errors.Length, string.Join(Environment.NewLine, errors.Select(d => d.ToString())));
                 string output = Path.Combine(this.directory, "Test.winmd");
                 var generator = ClangSharpSourceWinmdGenerator.GenerateWindmdForCompilation(compilation,
                     new Dictionary<string, string>(), reducePointerLevels, new HashSet<string>(),
                     new Version(1, 0, 0, 0), output);
+                this.EmissionDiagnostics += Environment.NewLine + string.Join(Environment.NewLine, generator.GetDiagnostics());
                 Assert.IsTrue(generator.WroteWinmd, string.Join(Environment.NewLine, generator.GetDiagnostics()));
                 return output;
             }
@@ -457,11 +462,11 @@ generate-cpp-attributes
                 string path = Path.Combine(this.directory, "enums.json");
                 if (enums != null) File.WriteAllText(path, enums);
                 var remaps = new Dictionary<string, string>();
-                MetadataUtils.ConstantsScraper.ScrapeConstants(enums == null ? Array.Empty<string>() : new[] { path },
+                this.ConstantOutput = MetadataUtils.ConstantsScraper.ScrapeConstants(enums == null ? Array.Empty<string>() : new[] { path },
                     "Test", Path.GetDirectoryName(this.GeneratedSource)!, "using System;", new HashSet<string>(),
                     new Dictionary<string, string> { [Path.Combine(this.directory, "input.h")] = "Test" },
                     new Dictionary<string, string>(), remaps, new Dictionary<string, string>(),
-                    new Dictionary<string, string>());
+                    new Dictionary<string, string>()).Output.ToArray();
                 return remaps;
             }
 
