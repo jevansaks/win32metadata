@@ -580,7 +580,7 @@ PdhEnumObjectsW(
     _In_opt_ LPCWSTR szMachineName,
     _Out_writes_opt_(* pcchBufferSize) PZZWSTR mszObjectList,
     _Inout_  LPDWORD pcchBufferSize,
-    _In_     DWORD   dwDetailLevel,
+    _In_     _Win32_AssociatedEnum_(PERF_DETAIL) DWORD   dwDetailLevel,
     _In_     BOOL    bRefresh
 );
 _Win32_SupportedOS_WindowsXP_
@@ -591,7 +591,7 @@ PdhEnumObjectsA(
     _In_opt_ LPCSTR  szMachineName,
     _Out_writes_opt_(* pcchBufferSize) PZZSTR mszObjectList,
     _Inout_  LPDWORD pcchBufferSize,
-    _In_     DWORD   dwDetailLevel,
+    _In_     _Win32_AssociatedEnum_(PERF_DETAIL) DWORD   dwDetailLevel,
     _In_     BOOL    bRefresh
 );
 _Win32_SupportedOS_WindowsXP_
@@ -605,7 +605,7 @@ PdhEnumObjectItemsW(
     _Inout_  LPDWORD pcchCounterListLength,
     _Out_writes_opt_(* pcchInstanceListLength) PZZWSTR mszInstanceList,
     _Inout_  LPDWORD pcchInstanceListLength,
-    _In_     DWORD   dwDetailLevel,
+    _In_     _Win32_AssociatedEnum_(PERF_DETAIL) DWORD   dwDetailLevel,
     _In_     DWORD   dwFlags
 );
 _Win32_SupportedOS_WindowsXP_
@@ -619,7 +619,7 @@ PdhEnumObjectItemsA(
     _Inout_  LPDWORD pcchCounterListLength,
     _Out_writes_opt_(* pcchInstanceListLength) PZZSTR mszInstanceList,
     _Inout_  LPDWORD pcchInstanceListLength,
-    _In_     DWORD   dwDetailLevel,
+    _In_     _Win32_AssociatedEnum_(PERF_DETAIL) DWORD   dwDetailLevel,
     _In_     DWORD   dwFlags
 );
 _Win32_SupportedOS_WindowsXP_
@@ -1251,7 +1251,7 @@ PdhEnumObjectsHW(
     _In_opt_ LPCWSTR  szMachineName,
     _Out_writes_opt_(* pcchBufferSize) PZZWSTR   mszObjectList,
     _Inout_  LPDWORD  pcchBufferSize,
-    _In_     DWORD    dwDetailLevel,
+    _In_     _Win32_AssociatedEnum_(PERF_DETAIL) DWORD    dwDetailLevel,
     _In_     BOOL     bRefresh
 ) ;
 _Win32_SupportedOS_WindowsXP_
@@ -1262,7 +1262,7 @@ PdhEnumObjectsHA(
     _In_opt_ LPCSTR   szMachineName,
     _Out_writes_opt_(* pcchBufferSize) PZZSTR    mszObjectList,
     _Inout_  LPDWORD  pcchBufferSize,
-    _In_     DWORD    dwDetailLevel,
+    _In_     _Win32_AssociatedEnum_(PERF_DETAIL) DWORD    dwDetailLevel,
     _In_     BOOL     bRefresh
 );
 _Win32_SupportedOS_WindowsXP_
@@ -1276,7 +1276,7 @@ PdhEnumObjectItemsHW(
     _Inout_  LPDWORD  pcchCounterListLength,
     _Out_writes_opt_(* pcchInstanceListLength) PZZWSTR   mszInstanceList,
     _Inout_  LPDWORD  pcchInstanceListLength,
-    _In_     DWORD    dwDetailLevel,
+    _In_     _Win32_AssociatedEnum_(PERF_DETAIL) DWORD    dwDetailLevel,
     _In_     DWORD    dwFlags
 );
 _Win32_SupportedOS_WindowsXP_
@@ -1290,7 +1290,7 @@ PdhEnumObjectItemsHA(
     _Inout_  LPDWORD  pcchCounterListLength,
     _Out_writes_opt_(* pcchInstanceListLength) PZZSTR    mszInstanceList,
     _Inout_  LPDWORD  pcchInstanceListLength,
-    _In_     DWORD    dwDetailLevel,
+    _In_     _Win32_AssociatedEnum_(PERF_DETAIL) DWORD    dwDetailLevel,
     _In_     DWORD    dwFlags
 );
 _Win32_SupportedOS_WindowsXP_

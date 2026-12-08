@@ -1608,38 +1608,6 @@
     "addUsesTo": "PERF_DETAIL",
     "uses": [
       {
-        "method": "PdhEnumObjectItemsW",
-        "parameter": "dwDetailLevel"
-      },
-      {
-        "method": "PdhEnumObjectsHW",
-        "parameter": "dwDetailLevel"
-      },
-      {
-        "method": "PdhEnumObjectsW",
-        "parameter": "dwDetailLevel"
-      },
-      {
-        "method": "PdhEnumObjectItemsA",
-        "parameter": "dwDetailLevel"
-      },
-      {
-        "method": "PdhEnumObjectItemsHA",
-        "parameter": "dwDetailLevel"
-      },
-      {
-        "method": "PdhEnumObjectsHA",
-        "parameter": "dwDetailLevel"
-      },
-      {
-        "method": "PdhEnumObjectsA",
-        "parameter": "dwDetailLevel"
-      },
-      {
-        "method": "PdhEnumObjectItemsHW",
-        "parameter": "dwDetailLevel"
-      },
-      {
         "struct": "PDH_BROWSE_DLG_CONFIG_A",
         "field": "dwDefaultDetailLevel"
       },
