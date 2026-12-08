@@ -2923,6 +2923,109 @@ struct Packed { unsigned char tag; unsigned long word; unsigned short small; };
 struct Ordinary { unsigned char tag; unsigned long word; };
 ";
 
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void RegistryNotify_HeaderProducerPreservesDefinitionsUseAndGenuineAliasClosure(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string header = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "winreg.h"));
+            string winnt = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "winnt.h"));
+            var groups = Regex.Matches(header, @"_Win32_FlagsEnum_\(REG_NOTIFY_FILTER, unsigned long, ([^;]+)\);");
+            Assert.AreEqual(1, groups.Count);
+            string[] names = groups[0].Groups[1].Value.Split(',').Select(name => name.Trim()).ToArray();
+            Assert.AreEqual(5, names.Length);
+            var items = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "enums.json")))!["items"]!.AsArray();
+            var extension = items.Single(item => item?["addUsesTo"]?.GetValue<string>() == "REG_NOTIFY_FILTER")!;
+            var uses = extension["uses"]!.AsArray();
+            Assert.AreEqual(1, uses.Count);
+            Assert.AreEqual("RegNotifyChangeKeyValue", uses[0]!["method"]!.GetValue<string>());
+            Assert.AreEqual("dwNotifyFilter", uses[0]!["parameter"]!.GetValue<string>());
+            string constants = Slice(winnt, @"(?ms)^#define REG_NOTIFY_CHANGE_NAME.*?(?=^// end_wdm)");
+            string declaration = Slice(header, @"_Win32_SupportedOS_Windows2000_\s+WINADVAPI\s+LSTATUS\s+APIENTRY\s+RegNotifyChangeKeyValue\([^;]+;");
+            string source = @"
+typedef unsigned long DWORD;
+typedef int BOOL;
+typedef long LSTATUS;
+typedef void* HKEY;
+typedef void* HANDLE;
+#define WINADVAPI
+#define APIENTRY __stdcall
+" + constants + "\n" + declaration;
+            string row = File.ReadAllLines(Path.Combine(root, "generation", "WinSDK", "emitter.settings.rsp"))
+                .Single(line => line.StartsWith("REG_NOTIFY_FILTER::REG_NOTIFY_THREAD_AGNOSTIC=", StringComparison.Ordinal));
+            const string platform = "[SupportedOSPlatform(\"windows8.0\")]";
+            Assert.AreEqual("REG_NOTIFY_FILTER::REG_NOTIFY_THREAD_AGNOSTIC=" + platform, row);
+            var legacy = new JsonObject
+            {
+                ["items"] = new JsonArray(new JsonObject
+                {
+                    ["name"] = "REG_NOTIFY_FILTER",
+                    ["flags"] = true,
+                    ["members"] = new JsonArray(names.Select(name => (JsonNode)new JsonObject { ["name"] = name }).ToArray()),
+                    ["uses"] = uses.DeepClone(),
+                }),
+            };
+            byte[] baseline;
+            using (var fixture = new LastErrorHeaderTests.Fixture())
+            {
+                var scrape = fixture.Scrape(source, target, sal: true);
+                Assert.AreEqual(0, scrape.ExitCode, scrape.Output);
+                var remaps = fixture.ScrapeConstants(legacy.ToJsonString());
+                remaps.Add("REG_NOTIFY_FILTER::REG_NOTIFY_THREAD_AGNOSTIC", platform);
+                baseline = File.ReadAllBytes(fixture.Emit(remaps));
+                SaveConstantProof(fixture, "reg-notify-legacy-" + target, scrape.Output);
+            }
+            using var native = new LastErrorHeaderTests.Fixture();
+            var result = native.Scrape(source + "\n" + groups[0].Value, target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            foreach (bool retainUse in new[] { false, true })
+            {
+                var sidecar = new JsonObject { ["items"] = retainUse ? new JsonArray(extension.DeepClone()) : new JsonArray() };
+                var remaps = native.ScrapeConstants(sidecar.ToJsonString());
+                Assert.AreEqual(retainUse ? 1 : 0, remaps.Count);
+                remaps.Add("REG_NOTIFY_FILTER::REG_NOTIFY_THREAD_AGNOSTIC", platform);
+                string path = native.Emit(remaps);
+                SaveConstantProof(native, "reg-notify-native-" + target + "-" + retainUse, result.Output);
+                using var pe = new PEReader(File.OpenRead(path));
+                var reader = pe.GetMetadataReader();
+                var type = NativeTypedefHeaderTests.Type(reader, "REG_NOTIFY_FILTER");
+                Assert.AreEqual("Test", reader.GetString(type.Namespace));
+                CollectionAssert.AreEqual(new[] { "FlagsAttribute" }, type.GetCustomAttributes()
+                    .Select(reader.GetCustomAttribute).Select(attribute => ParameterHeaderTests.AttributeName(reader, attribute)).ToArray());
+                var fields = type.GetFields().Select(reader.GetFieldDefinition).ToArray();
+                EnumAssociationHeaderTests.AssertSignature(reader,
+                    fields.Single(field => reader.GetString(field.Name) == "value__").Signature, 0, SignatureTypeCode.UInt32);
+                var values = fields.Where(field => reader.GetString(field.Name) != "value__").ToArray();
+                CollectionAssert.AreEqual(names, values.Select(field => reader.GetString(field.Name)).ToArray());
+                uint[] expected = { 1, 2, 4, 8, 0x10000000 };
+                for (int i = 0; i < values.Length; i++)
+                {
+                    var value = reader.GetConstant(values[i].GetDefaultValue());
+                    Assert.AreEqual(ConstantTypeCode.UInt32, value.TypeCode);
+                    Assert.AreEqual(expected[i], reader.GetBlobReader(value.Value).ReadUInt32());
+                }
+                CollectionAssert.AreEqual(new[] { "windows8.0" },
+                    EnumAssociationHeaderTests.StringAttributes(reader, values[4].GetCustomAttributes(), "SupportedOSPlatformAttribute"));
+                var apis = NativeTypedefHeaderTests.Type(reader, "Apis");
+                var ordinary = apis.GetFields().Select(reader.GetFieldDefinition).ToArray();
+                Assert.AreEqual(0, ordinary.Length,
+                    "The genuine multiline REG_LEGAL_CHANGE_FILTER composite remains un-emitted, as in the actual production baseline.");
+                var method = apis.GetMethods().Select(reader.GetMethodDefinition)
+                    .Single(method => reader.GetString(method.Name) == "RegNotifyChangeKeyValue");
+                var parameter = method.GetParameters().Select(reader.GetParameter)
+                    .Single(parameter => reader.GetString(parameter.Name) == "dwNotifyFilter");
+                Assert.AreEqual(ParameterAttributes.In, parameter.Attributes);
+                Assert.AreEqual(0, parameter.GetCustomAttributes().Count);
+                Assert.IsTrue(Regex.IsMatch(EnumHeaderTests.Decompile(path),
+                    @"RegNotifyChangeKeyValue\([^;]*\b" + (retainUse ? "REG_NOTIFY_FILTER" : "uint") + @" dwNotifyFilter\b"));
+                if (retainUse)
+                    CollectionAssert.AreEqual(baseline, File.ReadAllBytes(path),
+                        "A producer transfer must preserve the nominal direct use, all five flags, genuine composite alias and complete metadata.");
+            }
+        }
+
         private static string Sdk(string area, string name) =>
             Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0", area, name);
 

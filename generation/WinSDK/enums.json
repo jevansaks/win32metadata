@@ -4462,25 +4462,7 @@
     ]
   },
   {
-    "name": "REG_NOTIFY_FILTER",
-    "flags": true,
-    "members": [
-      {
-        "name": "REG_NOTIFY_CHANGE_NAME"
-      },
-      {
-        "name": "REG_NOTIFY_CHANGE_ATTRIBUTES"
-      },
-      {
-        "name": "REG_NOTIFY_CHANGE_LAST_SET"
-      },
-      {
-        "name": "REG_NOTIFY_CHANGE_SECURITY"
-      },
-      {
-        "name": "REG_NOTIFY_THREAD_AGNOSTIC"
-      }
-    ],
+    "addUsesTo": "REG_NOTIFY_FILTER",
     "uses": [
       {
         "method": "RegNotifyChangeKeyValue",
