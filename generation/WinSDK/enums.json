@@ -6981,19 +6981,7 @@
     ]
   },
   {
-    "name": "IKEEXT_KERBEROS_AUTHENTICATION_FLAGS",
-    "flags": true,
-    "members": [
-      {
-        "name": "IKEEXT_KERB_AUTH_DISABLE_INITIATOR_TOKEN_GENERATION"
-      },
-      {
-        "name": "IKEEXT_KERB_AUTH_DONT_ACCEPT_EXPLICIT_CREDENTIALS"
-      },
-      {
-        "name": "IKEEXT_KERB_AUTH_FORCE_PROXY_ON_INITIATOR_"
-      }
-    ],
+    "addUsesTo": "IKEEXT_KERBEROS_AUTHENTICATION_FLAGS",
     "uses": [
       {
         "struct": "IKEEXT_KERBEROS_AUTHENTICATION1",
@@ -7174,13 +7162,7 @@
     ]
   },
   {
-    "name": "IKEEXT_RESERVED_AUTHENTICATION_FLAGS",
-    "flags": true,
-    "members": [
-      {
-        "name": "IKEEXT_RESERVED_AUTH_DISABLE_INITIATOR_TOKEN_GENERATION"
-      }
-    ],
+    "addUsesTo": "IKEEXT_RESERVED_AUTHENTICATION_FLAGS",
     "uses": [
       {
         "struct": "IKEEXT_RESERVED_AUTHENTICATION0",

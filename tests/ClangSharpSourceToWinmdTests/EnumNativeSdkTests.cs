@@ -3158,6 +3158,139 @@ typedef void* HANDLE;
             }
         }
 
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void IkeTokenAuthenticationFlags_HeaderProducersPreserveNominalFieldsAndOrdinaryProxyFlag(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string header = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "shared", "iketypes.h"));
+            string[] names = { "IKEEXT_KERBEROS_AUTHENTICATION_FLAGS", "IKEEXT_RESERVED_AUTHENTICATION_FLAGS" };
+            string[][] records = {
+                new[] { "IKEEXT_KERBEROS_AUTHENTICATION1", "IKEEXT_KERBEROS_AUTHENTICATION0" },
+                new[] { "IKEEXT_RESERVED_AUTHENTICATION0" },
+            };
+            string[][] members = {
+                new[] { "IKEEXT_KERB_AUTH_DISABLE_INITIATOR_TOKEN_GENERATION", "IKEEXT_KERB_AUTH_DONT_ACCEPT_EXPLICIT_CREDENTIALS" },
+                new[] { "IKEEXT_RESERVED_AUTH_DISABLE_INITIATOR_TOKEN_GENERATION" },
+            };
+            const string stale = "IKEEXT_KERB_AUTH_FORCE_PROXY_ON_INITIATOR_";
+            string[] ordinaryNames = { "IKEEXT_KERB_AUTH_FORCE_PROXY_ON_INITIATOR", "IKEEXT_NTLM_V2_AUTH_DONT_ACCEPT_EXPLICIT_CREDENTIALS" };
+            string[] carriers = names.Select((name, i) => Slice(header, @"(?m)^_Win32_FlagsEnum_\(" +
+                name + @", unsigned long, " + string.Join(", ", members[i]) + @"\);")).ToArray();
+            var items = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "enums.json")))!["items"]!.AsArray();
+            var extensions = names.Select((name, i) =>
+            {
+                var extension = items.OfType<JsonObject>().Single(item => (string?)item["addUsesTo"] == name);
+                CollectionAssert.AreEquivalent(new[] { "addUsesTo", "uses" }, extension.Select(pair => pair.Key).ToArray());
+                CollectionAssert.AreEqual(records[i], extension["uses"]!.AsArray().Select(use =>
+                {
+                    var value = use!.AsObject();
+                    CollectionAssert.AreEquivalent(new[] { "struct", "field" }, value.Select(pair => pair.Key).ToArray());
+                    Assert.AreEqual("flags", (string?)value["field"]);
+                    return (string)value["struct"]!;
+                }).ToArray());
+                return extension;
+            }).ToArray();
+            var macros = Regex.Matches(header, @"(?m)^#define[ \t]+([A-Za-z_]\w*)[ \t]+([^\r\n]+)");
+            Assert.IsFalse(macros.Any(macro => macro.Groups[1].Value == stale));
+            var closure = new HashSet<string>(members.SelectMany(group => group));
+            while (true)
+            {
+                int count = closure.Count;
+                foreach (Match macro in macros)
+                    if (Regex.Matches(macro.Groups[2].Value, @"[A-Za-z_]\w*").Any(token => closure.Contains(token.Value)))
+                        closure.Add(macro.Groups[1].Value);
+                if (closure.Count == count) break;
+            }
+            CollectionAssert.AreEquivalent(members.SelectMany(group => group).ToArray(), closure.ToArray());
+            string constants = string.Join("\n", macros.Where(macro => closure.Contains(macro.Groups[1].Value) ||
+                ordinaryNames.Contains(macro.Groups[1].Value)).Select(macro => macro.Value));
+            string declarations = string.Join("\n", records.SelectMany(group => group).Select(record => Slice(header,
+                @"typedef struct " + record + @"__\s*\{[^}]+\}\s+" + record + @";")));
+            string source = "typedef unsigned long UINT32;\n" + constants + "\n" + declarations;
+            var legacyItems = names.Select((name, i) =>
+            {
+                var descriptors = members[i].Select(member => (JsonNode)new JsonObject { ["name"] = member }).ToList();
+                // The old third descriptor is stale; the genuine Windows8 proxy flag remains ordinary.
+                if (i == 0) descriptors.Add(new JsonObject { ["name"] = stale });
+                return (JsonNode)new JsonObject {
+                    ["name"] = name, ["flags"] = true, ["members"] = new JsonArray(descriptors.ToArray()),
+                    ["uses"] = extensions[i]["uses"]!.DeepClone(),
+                };
+            }).ToArray();
+            var tables = Enum.GetValues<System.Reflection.Metadata.Ecma335.TableIndex>();
+            string baselineApi;
+            int[] baselineTableRows;
+            using (var fixture = new LastErrorHeaderTests.Fixture())
+            {
+                var scrape = fixture.Scrape(source, target, sal: true);
+                Assert.AreEqual(0, scrape.ExitCode, scrape.Output);
+                var remaps = fixture.ScrapeConstants(new JsonObject { ["items"] = new JsonArray(legacyItems) }.ToJsonString());
+                Assert.AreEqual(3, remaps.Count);
+                string path = fixture.Emit(remaps);
+                baselineApi = EnumHeaderTests.Decompile(path);
+                using var pe = new PEReader(File.OpenRead(path));
+                baselineTableRows = tables.Select(table =>
+                    System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.GetTableRowCount(pe.GetMetadataReader(), table)).ToArray();
+                SaveConstantProof(fixture, "ike-token-legacy-" + target, scrape.Output);
+            }
+            using var native = new LastErrorHeaderTests.Fixture();
+            var result = native.Scrape(source + "\n" + string.Join("\n", carriers), target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            foreach (bool retainUses in new[] { false, true })
+            {
+                var remaps = native.ScrapeConstants(new JsonObject { ["items"] = retainUses
+                    ? new JsonArray(extensions.Select(extension => (JsonNode)extension.DeepClone()).ToArray()) : new JsonArray() }.ToJsonString());
+                Assert.AreEqual(retainUses ? 3 : 0, remaps.Count);
+                string path = native.Emit(remaps);
+                SaveConstantProof(native, "ike-token-native-" + target + "-" + retainUses, result.Output);
+                using var pe = new PEReader(File.OpenRead(path));
+                var reader = pe.GetMetadataReader();
+                for (int i = 0; i < names.Length; i++)
+                {
+                    var type = NativeTypedefHeaderTests.Type(reader, names[i]);
+                    Assert.AreEqual("Test", reader.GetString(type.Namespace));
+                    CollectionAssert.AreEqual(new[] { "FlagsAttribute" }, type.GetCustomAttributes()
+                        .Select(reader.GetCustomAttribute).Select(attribute => ParameterHeaderTests.AttributeName(reader, attribute)).ToArray());
+                    var fields = type.GetFields().Select(reader.GetFieldDefinition).ToArray();
+                    EnumAssociationHeaderTests.AssertSignature(reader,
+                        fields.Single(field => reader.GetString(field.Name) == "value__").Signature, 0, SignatureTypeCode.UInt32);
+                    var values = fields.Where(field => reader.GetString(field.Name) != "value__").ToArray();
+                    CollectionAssert.AreEqual(members[i], values.Select(field => reader.GetString(field.Name)).ToArray());
+                    for (int j = 0; j < values.Length; j++)
+                    {
+                        var value = reader.GetConstant(values[j].GetDefaultValue());
+                        Assert.AreEqual(ConstantTypeCode.UInt32, value.TypeCode);
+                        Assert.AreEqual(1u << j, reader.GetBlobReader(value.Value).ReadUInt32());
+                    }
+                    foreach (string recordName in records[i])
+                    {
+                        var record = NativeTypedefHeaderTests.Type(reader, recordName);
+                        var flags = record.GetFields().Select(reader.GetFieldDefinition).Single(field => reader.GetString(field.Name) == "flags");
+                        Assert.AreEqual(0, flags.GetCustomAttributes().Count);
+                        if (!retainUses) EnumAssociationHeaderTests.AssertSignature(reader, flags.Signature, 0, SignatureTypeCode.UInt32);
+                    }
+                }
+                var ordinary = NativeTypedefHeaderTests.Type(reader, "Apis").GetFields().Select(reader.GetFieldDefinition).ToArray();
+                CollectionAssert.AreEquivalent(ordinaryNames, ordinary.Select(field => reader.GetString(field.Name)).ToArray());
+                foreach (var field in ordinary)
+                {
+                    var value = reader.GetConstant(field.GetDefaultValue());
+                    Assert.AreEqual(ConstantTypeCode.UInt32, value.TypeCode);
+                    Assert.AreEqual(reader.GetString(field.Name) == ordinaryNames[0] ? 4u : 1u,
+                        reader.GetBlobReader(value.Value).ReadUInt32());
+                }
+                if (retainUses)
+                {
+                    Assert.AreEqual(baselineApi, EnumHeaderTests.Decompile(path), "Both producers, all three nominal fields and the ordinary proxy flag preserve the entire unmasked API.");
+                    CollectionAssert.AreEqual(baselineTableRows, tables.Select(table =>
+                        System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.GetTableRowCount(reader, table)).ToArray());
+                }
+            }
+        }
+
         private static string Sdk(string area, string name) =>
             Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0", area, name);
 

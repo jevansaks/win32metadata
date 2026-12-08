@@ -467,6 +467,7 @@ typedef struct IKEEXT_IPV6_CGA_AUTHENTICATION0_
 cpp_quote("#define IKEEXT_KERB_AUTH_DISABLE_INITIATOR_TOKEN_GENERATION (0x00000001)")
 // Refuse connections if the peer is using explicit credentials
 cpp_quote("#define IKEEXT_KERB_AUTH_DONT_ACCEPT_EXPLICIT_CREDENTIALS (0x00000002)")
+cpp_quote("_Win32_FlagsEnum_(IKEEXT_KERBEROS_AUTHENTICATION_FLAGS, unsigned long, IKEEXT_KERB_AUTH_DISABLE_INITIATOR_TOKEN_GENERATION, IKEEXT_KERB_AUTH_DONT_ACCEPT_EXPLICIT_CREDENTIALS);")
 
 // Stores information needed for kerberos authentication
 typedef struct IKEEXT_KERBEROS_AUTHENTICATION0__
@@ -490,6 +491,7 @@ cpp_quote("#endif // (NTDDI_VERSION >= NTDDI_WIN8)")
 
 // Disable initiator generation of peer token from the peer's name string
 cpp_quote("#define IKEEXT_RESERVED_AUTH_DISABLE_INITIATOR_TOKEN_GENERATION (0x00000001)")
+cpp_quote("_Win32_FlagsEnum_(IKEEXT_RESERVED_AUTHENTICATION_FLAGS, unsigned long, IKEEXT_RESERVED_AUTH_DISABLE_INITIATOR_TOKEN_GENERATION);")
 
 // Stores information needed for RESERVED authentication
 typedef struct IKEEXT_RESERVED_AUTHENTICATION0__
