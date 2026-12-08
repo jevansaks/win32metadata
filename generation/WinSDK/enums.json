@@ -6538,16 +6538,7 @@
     ]
   },
   {
-    "name": "IKEEXT_PRESHARED_KEY_AUTHENTICATION_FLAGS",
-    "flags": true,
-    "members": [
-      {
-        "name": "IKEEXT_PSK_FLAG_LOCAL_AUTH_ONLY"
-      },
-      {
-        "name": "IKEEXT_PSK_FLAG_REMOTE_AUTH_ONLY"
-      }
-    ],
+    "addUsesTo": "IKEEXT_PRESHARED_KEY_AUTHENTICATION_FLAGS",
     "uses": [
       {
         "struct": "IKEEXT_PRESHARED_KEY_AUTHENTICATION1",
@@ -7421,16 +7412,7 @@
     ]
   },
   {
-    "name": "IKEEXT_EAP_AUTHENTICATION_FLAGS",
-    "flags": true,
-    "members": [
-      {
-        "name": "IKEEXT_EAP_FLAG_LOCAL_AUTH_ONLY"
-      },
-      {
-        "name": "IKEEXT_EAP_FLAG_REMOTE_AUTH_ONLY"
-      }
-    ],
+    "addUsesTo": "IKEEXT_EAP_AUTHENTICATION_FLAGS",
     "uses": [
       {
         "struct": "IKEEXT_EAP_AUTHENTICATION0",

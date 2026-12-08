@@ -3026,6 +3026,138 @@ typedef void* HANDLE;
             }
         }
 
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void IkeAuthenticationFlags_HeaderProducersPreserveNominalFieldsAndConstantClosure(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string shared = Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "shared");
+            string header = File.ReadAllText(Path.Combine(shared, "iketypes.h"));
+            string fwp = File.ReadAllText(Path.Combine(shared, "fwptypes.h"));
+            string[] names = { "IKEEXT_PRESHARED_KEY_AUTHENTICATION_FLAGS", "IKEEXT_EAP_AUTHENTICATION_FLAGS" };
+            string[] records = { "IKEEXT_PRESHARED_KEY_AUTHENTICATION1", "IKEEXT_EAP_AUTHENTICATION0" };
+            string[][] members = {
+                new[] { "IKEEXT_PSK_FLAG_LOCAL_AUTH_ONLY", "IKEEXT_PSK_FLAG_REMOTE_AUTH_ONLY" },
+                new[] { "IKEEXT_EAP_FLAG_LOCAL_AUTH_ONLY", "IKEEXT_EAP_FLAG_REMOTE_AUTH_ONLY" },
+            };
+            string[] carriers = names.Select((name, i) => Slice(header, @"(?m)^_Win32_FlagsEnum_\(" +
+                name + @", unsigned long, " + string.Join(", ", members[i]) + @"\);")).ToArray();
+            var items = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "enums.json")))!["items"]!.AsArray();
+            var extensions = names.Select((name, i) =>
+            {
+                var extension = items.OfType<JsonObject>().Single(item => (string?)item["addUsesTo"] == name);
+                CollectionAssert.AreEquivalent(new[] { "addUsesTo", "uses" }, extension.Select(pair => pair.Key).ToArray());
+                var use = extension["uses"]!.AsArray().Single()!.AsObject();
+                CollectionAssert.AreEquivalent(new[] { "struct", "field" }, use.Select(pair => pair.Key).ToArray());
+                Assert.AreEqual(records[i], (string?)use["struct"]);
+                Assert.AreEqual("flags", (string?)use["field"]);
+                return extension;
+            }).ToArray();
+            var macros = Regex.Matches(header, @"(?m)^#define[ \t]+([A-Za-z_]\w*)[ \t]+([^\r\n]+)");
+            var closure = new HashSet<string>(members.SelectMany(group => group));
+            while (true)
+            {
+                int count = closure.Count;
+                foreach (Match macro in macros)
+                    if (Regex.Matches(macro.Groups[2].Value, @"[A-Za-z_]\w*").Any(token => closure.Contains(token.Value)))
+                        closure.Add(macro.Groups[1].Value);
+                if (closure.Count == count) break;
+            }
+            CollectionAssert.AreEquivalent(members.SelectMany(group => group).ToArray(), closure.ToArray(),
+                "Any genuine dependent alias belongs to this producer's constant closure.");
+            string constants = string.Join("\n", macros.Where(macro => closure.Contains(macro.Groups[1].Value))
+                .Select(macro => macro.Value));
+            const string ordinaryName = "IKEEXT_CERT_FLAG_ENABLE_ACCOUNT_MAPPING";
+            constants += "\n" + Slice(header, @"(?m)^#define " + ordinaryName + @"[^\r\n]+");
+            string declarations = Slice(fwp, @"typedef struct FWP_BYTE_BLOB_\s*\{[^}]+\}\s+FWP_BYTE_BLOB;");
+            declarations += "\n" + string.Join("\n", records.Select(record => Slice(header,
+                @"typedef struct " + record + @"__\s*\{[^}]+\}\s+" + record + @";")));
+            string source = "typedef unsigned long UINT32;\ntypedef unsigned char UINT8;\n" + constants + "\n" + declarations;
+            var legacyItems = names.Select((name, i) => (JsonNode)new JsonObject
+            {
+                ["name"] = name,
+                ["flags"] = true,
+                ["members"] = new JsonArray(members[i].Select(member => (JsonNode)new JsonObject { ["name"] = member }).ToArray()),
+                ["uses"] = extensions[i]["uses"]!.DeepClone(),
+            }).ToArray();
+            string baselineApi;
+            var tables = Enum.GetValues<System.Reflection.Metadata.Ecma335.TableIndex>();
+            int[] baselineTableRows;
+            using (var fixture = new LastErrorHeaderTests.Fixture())
+            {
+                var scrape = fixture.Scrape(source, target, sal: true);
+                Assert.AreEqual(0, scrape.ExitCode, scrape.Output);
+                var remaps = fixture.ScrapeConstants(new JsonObject { ["items"] = new JsonArray(legacyItems) }.ToJsonString());
+                Assert.AreEqual(2, remaps.Count);
+                string path = fixture.Emit(remaps);
+                baselineApi = EnumHeaderTests.Decompile(path);
+                using var pe = new PEReader(File.OpenRead(path));
+                var reader = pe.GetMetadataReader();
+                baselineTableRows = tables.Select(table =>
+                    System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.GetTableRowCount(reader, table)).ToArray();
+                SaveConstantProof(fixture, "ike-auth-legacy-" + target, scrape.Output);
+            }
+            using var native = new LastErrorHeaderTests.Fixture();
+            var result = native.Scrape(source + "\n" + string.Join("\n", carriers), target, sal: true);
+            Assert.AreEqual(0, result.ExitCode, result.Output);
+            foreach (bool retainUses in new[] { false, true })
+            {
+                var sidecar = new JsonObject { ["items"] = retainUses
+                    ? new JsonArray(extensions.Select(extension => (JsonNode)extension.DeepClone()).ToArray()) : new JsonArray() };
+                var remaps = native.ScrapeConstants(sidecar.ToJsonString());
+                Assert.AreEqual(retainUses ? 2 : 0, remaps.Count);
+                string path = native.Emit(remaps);
+                SaveConstantProof(native, "ike-auth-native-" + target + "-" + retainUses, result.Output);
+                using var pe = new PEReader(File.OpenRead(path));
+                var reader = pe.GetMetadataReader();
+                string api = EnumHeaderTests.Decompile(path);
+                for (int i = 0; i < names.Length; i++)
+                {
+                    var type = NativeTypedefHeaderTests.Type(reader, names[i]);
+                    Assert.AreEqual("Test", reader.GetString(type.Namespace));
+                    CollectionAssert.AreEqual(new[] { "FlagsAttribute" }, type.GetCustomAttributes()
+                        .Select(reader.GetCustomAttribute).Select(attribute => ParameterHeaderTests.AttributeName(reader, attribute)).ToArray());
+                    var fields = type.GetFields().Select(reader.GetFieldDefinition).ToArray();
+                    EnumAssociationHeaderTests.AssertSignature(reader,
+                        fields.Single(field => reader.GetString(field.Name) == "value__").Signature, 0, SignatureTypeCode.UInt32);
+                    var values = fields.Where(field => reader.GetString(field.Name) != "value__").ToArray();
+                    CollectionAssert.AreEqual(members[i], values.Select(field => reader.GetString(field.Name)).ToArray());
+                    for (int j = 0; j < values.Length; j++)
+                    {
+                        var value = reader.GetConstant(values[j].GetDefaultValue());
+                        Assert.AreEqual(ConstantTypeCode.UInt32, value.TypeCode);
+                        Assert.AreEqual(1u << j, reader.GetBlobReader(value.Value).ReadUInt32());
+                    }
+                    var record = NativeTypedefHeaderTests.Type(reader, records[i]);
+                    var flags = record.GetFields().Select(reader.GetFieldDefinition)
+                        .Single(field => reader.GetString(field.Name) == "flags");
+                    Assert.AreEqual(0, flags.GetCustomAttributes().Count);
+                    if (!retainUses)
+                    {
+                        EnumAssociationHeaderTests.AssertSignature(reader, flags.Signature, 0, SignatureTypeCode.UInt32);
+                    }
+                    StringAssert.Contains(api, (retainUses ? names[i] : "uint") + " flags;");
+                }
+                var ordinary = NativeTypedefHeaderTests.Type(reader, "Apis").GetFields()
+                    .Select(reader.GetFieldDefinition).ToArray();
+                CollectionAssert.AreEqual(new[] { ordinaryName }, ordinary.Select(field => reader.GetString(field.Name)).ToArray(),
+                    "Only the genuine unrelated constant control remains; no selected backing or dependent alias leaks.");
+                var ordinaryValue = reader.GetConstant(ordinary[0].GetDefaultValue());
+                Assert.AreEqual(ConstantTypeCode.UInt32, ordinaryValue.TypeCode);
+                Assert.AreEqual(1u, reader.GetBlobReader(ordinaryValue.Value).ReadUInt32());
+                if (retainUses)
+                {
+                    Assert.AreEqual(baselineApi, api,
+                        "Both producers, four genuine members and two nominal fields preserve the complete unmasked API.");
+                    CollectionAssert.AreEqual(baselineTableRows, tables.Select(table =>
+                        System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.GetTableRowCount(reader, table)).ToArray(),
+                        "Producer relocation must not add or remove any metadata table rows; physical enum order may change.");
+                }
+            }
+        }
+
         private static string Sdk(string area, string name) =>
             Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0", area, name);
 

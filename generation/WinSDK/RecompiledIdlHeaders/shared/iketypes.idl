@@ -81,6 +81,7 @@ cpp_quote("#if (NTDDI_VERSION >= NTDDI_WIN7)")
 cpp_quote("#define IKEEXT_PSK_FLAG_LOCAL_AUTH_ONLY  (0x00000001)")
 // Use PSK for authenticating remote entity to local entity only
 cpp_quote("#define IKEEXT_PSK_FLAG_REMOTE_AUTH_ONLY  (0x00000002)")
+cpp_quote("_Win32_FlagsEnum_(IKEEXT_PRESHARED_KEY_AUTHENTICATION_FLAGS, unsigned long, IKEEXT_PSK_FLAG_LOCAL_AUTH_ONLY, IKEEXT_PSK_FLAG_REMOTE_AUTH_ONLY);")
 
 
 typedef struct IKEEXT_PRESHARED_KEY_AUTHENTICATION1__
@@ -512,6 +513,7 @@ cpp_quote("#if (NTDDI_VERSION >= NTDDI_WIN7)")
 cpp_quote("#define IKEEXT_EAP_FLAG_LOCAL_AUTH_ONLY  (0x00000001)")
 // Use EAP for authenticating remote entity to local entity only
 cpp_quote("#define IKEEXT_EAP_FLAG_REMOTE_AUTH_ONLY  (0x00000002)")
+cpp_quote("_Win32_FlagsEnum_(IKEEXT_EAP_AUTHENTICATION_FLAGS, unsigned long, IKEEXT_EAP_FLAG_LOCAL_AUTH_ONLY, IKEEXT_EAP_FLAG_REMOTE_AUTH_ONLY);")
 
 // Stores information needed for EAP authentication
 typedef struct IKEEXT_EAP_AUTHENTICATION0__
