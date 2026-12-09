@@ -3381,6 +3381,175 @@ typedef void* HANDLE;
                 ordinary.Select(field => reader.GetString(field.Name)).ToArray());
         }
 
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void FwpActionType_NativeAliasProducerPreservesComposedValuesAndOrdinaryFlags(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string header = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "shared", "fwptypes.h"));
+            string carrier = Slice(header, @"(?m)^_Win32_Enum_\(FWP_ACTION_TYPE, UINT32, [^\r\n]+\);");
+            string[] members = Regex.Match(carrier, @"UINT32, (.+)\);").Groups[1].Value.Split(", ");
+            Assert.AreEqual(8, members.Length);
+            var macros = Regex.Matches(header, @"(?m)^#define[ \t]+(FWP_ACTION_\w+)[ \t]+([^\r\n]+)");
+            Assert.AreEqual(11, macros.Count);
+            string source = "typedef unsigned int UINT32;\n" + Slice(header, @"typedef UINT32 FWP_ACTION_TYPE;") +
+                "\n" + string.Join("\n", macros.Select(macro => macro.Value));
+            var group = new JsonObject {
+                ["name"] = "FWP_ACTION_TYPE", ["namespace"] = "Test", ["type"] = "uint",
+                ["members"] = new JsonArray(members.Select(member => (JsonNode)new JsonObject {
+                    ["name"] = member, ["value"] = macros.Single(macro => macro.Groups[1].Value == member).Groups[2].Value,
+                }).ToArray()),
+            };
+            string baselineApi;
+            using (var baseline = new LastErrorHeaderTests.Fixture())
+            {
+                var result = baseline.Scrape(source, target, sal: true);
+                Assert.AreEqual(0, result.ExitCode, result.Output);
+                string path = baseline.Emit(baseline.ScrapeConstants(new JsonObject { ["items"] = new JsonArray(group) }.ToJsonString()));
+                baselineApi = EnumHeaderTests.Decompile(path);
+                SaveConstantProof(baseline, "fwp-action-legacy-" + target, result.Output);
+            }
+            using var native = new LastErrorHeaderTests.Fixture();
+            var scrape = native.Scrape(source + "\n" + carrier, target, sal: true);
+            Assert.AreEqual(0, scrape.ExitCode, scrape.Output);
+            string image = native.Emit(native.ScrapeConstants("{\"items\":[]}"));
+            SaveConstantProof(native, "fwp-action-native-" + target, scrape.Output);
+            Assert.AreEqual(baselineApi, EnumHeaderTests.Decompile(image),
+                "The native UINT32 alias and all eight genuine compositions preserve the complete API without absorbing three ordinary flags.");
+            using var pe = new PEReader(File.OpenRead(image));
+            var reader = pe.GetMetadataReader();
+            var type = NativeTypedefHeaderTests.Type(reader, "FWP_ACTION_TYPE");
+            Assert.AreEqual(0, type.GetCustomAttributes().Count);
+            var fields = type.GetFields().Select(reader.GetFieldDefinition).ToArray();
+            EnumAssociationHeaderTests.AssertSignature(reader,
+                fields.Single(field => reader.GetString(field.Name) == "value__").Signature, 0, SignatureTypeCode.UInt32);
+            CollectionAssert.AreEqual(members, fields.Where(field => reader.GetString(field.Name) != "value__")
+                .Select(field => reader.GetString(field.Name)).ToArray());
+            CollectionAssert.AreEquivalent(macros.Select(macro => macro.Groups[1].Value).Except(members).ToArray(),
+                NativeTypedefHeaderTests.Type(reader, "Apis").GetFields().Select(reader.GetFieldDefinition)
+                    .Select(field => reader.GetString(field.Name)).ToArray());
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void UiaIdProducers_RealNativeConstLongValuesPreserveAllElevenLegacyEnums(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string header = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "UIAutomationClient.h"));
+            var carriers = Regex.Matches(header, @"(?m)^_Win32_Enum_\((UIA_\w+), long, ([^\r\n]+)\);");
+            Assert.AreEqual(11, carriers.Count);
+            var members = carriers.Select(carrier => carrier.Groups[2].Value.Split(", ")).ToArray();
+            Assert.AreEqual(391, members.Sum(group => group.Length));
+            var declarations = members.SelectMany(group => group).Select(member =>
+                Slice(header, @"(?m)^const long " + member + @"[ \t]*=[ \t]*\d+;")).ToArray();
+            string ordinary = Slice(File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "UIAutomationCoreApi.h")),
+                @"(?m)^#define UiaAppendRuntimeId[ \t]+3\r?$");
+            string source = ordinary + "\n" + string.Join("\n", declarations);
+            var groups = carriers.Select((carrier, i) => (JsonNode)new JsonObject {
+                ["name"] = carrier.Groups[1].Value, ["namespace"] = "Test", ["type"] = "int",
+                ["members"] = new JsonArray(members[i].Select(member => (JsonNode)new JsonObject {
+                    ["name"] = member,
+                    ["value"] = Regex.Match(Slice(header, @"(?m)^const long " + member + @"[ \t]*=[ \t]*\d+;"),
+                        @"=[ \t]*(\d+);").Groups[1].Value,
+                }).ToArray()),
+            }).ToArray();
+            string baselineApi;
+            using (var baseline = new LastErrorHeaderTests.Fixture())
+            {
+                var result = baseline.Scrape(source, target, sal: true);
+                Assert.AreEqual(0, result.ExitCode, result.Output);
+                string path = baseline.Emit(baseline.ScrapeConstants(new JsonObject { ["items"] = new JsonArray(groups) }.ToJsonString()));
+                baselineApi = EnumHeaderTests.Decompile(path);
+                SaveConstantProof(baseline, "uia-id-legacy-" + target, result.Output);
+            }
+            using var native = new LastErrorHeaderTests.Fixture();
+            var scrape = native.Scrape(source + "\n" + string.Join("\n", carriers.Select(carrier => carrier.Value)), target, sal: true);
+            Assert.AreEqual(0, scrape.ExitCode, scrape.Output);
+            string image = native.Emit(native.ScrapeConstants("{\"items\":[]}"));
+            SaveConstantProof(native, "uia-id-native-" + target, scrape.Output);
+            Assert.AreEqual(baselineApi, EnumHeaderTests.Decompile(image), "Every genuine const-long producer preserves the entire legacy API.");
+            using var pe = new PEReader(File.OpenRead(image));
+            var reader = pe.GetMetadataReader();
+            for (int i = 0; i < carriers.Count; i++)
+            {
+                var type = NativeTypedefHeaderTests.Type(reader, carriers[i].Groups[1].Value);
+                Assert.AreEqual(0, type.GetCustomAttributes().Count);
+                var fields = type.GetFields().Select(reader.GetFieldDefinition).ToArray();
+                EnumAssociationHeaderTests.AssertSignature(reader,
+                    fields.Single(field => reader.GetString(field.Name) == "value__").Signature, 0, SignatureTypeCode.Int32);
+                CollectionAssert.AreEqual(members[i], fields.Where(field => reader.GetString(field.Name) != "value__")
+                    .Select(field => reader.GetString(field.Name)).ToArray());
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void WinUserProducers_RealNativeMacrosPreserveAll51MembersAndFlags(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string header = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "WinUser.h"));
+            string[] names = { "SHOW_WINDOW_CMD", "MENU_ITEM_FLAGS", "MENU_ITEM_STATE" };
+            string[] carriers = names.Select(name =>
+                Slice(header, @"(?m)^_Win32_(?:Flags)?Enum_\(" + name + @", (?:int|unsigned long), [^\r\n]+\);")).ToArray();
+            var members = carriers.Select(carrier => Regex.Match(carrier, @", (?:int|unsigned long), (.+)\);")
+                .Groups[1].Value.Split(", ")).ToArray();
+            CollectionAssert.AreEqual(new[] { 15, 28, 8 }, members.Select(group => group.Length).ToArray());
+            var selected = members.SelectMany(group => group).Append("SW_PARENTCLOSING").ToHashSet(StringComparer.Ordinal);
+            var definitions = Regex.Matches(header, @"(?m)^#define[ \t]+((?:SW|MF|MFS)_\w+)[ \t]+([^\r\n]+)")
+                .Where(macro => selected.Contains(macro.Groups[1].Value))
+                .GroupBy(macro => macro.Groups[1].Value).ToArray();
+            Assert.AreEqual(52, definitions.Length);
+            string source = string.Join("\n", definitions.Select(group => group.First().Value));
+            var legacy = names.Select((name, i) => (JsonNode)new JsonObject {
+                ["name"] = name, ["namespace"] = "Test", ["flags"] = i != 0, ["type"] = i == 0 ? "int" : "uint",
+                ["members"] = new JsonArray(members[i].Select(member => (JsonNode)new JsonObject {
+                    ["name"] = member,
+                    ["value"] = i == 2 && Regex.IsMatch(definitions.Single(group => group.Key == member).First().Groups[2].Value.Trim(), @"^MF_\w+$")
+                        ? "MENU_ITEM_FLAGS." + definitions.Single(group => group.Key == member).First().Groups[2].Value.Trim()
+                        : null,
+                }).ToArray()),
+            }).ToArray();
+            string baselineApi;
+            using (var baseline = new LastErrorHeaderTests.Fixture())
+            {
+                var result = baseline.Scrape(source, target, sal: true);
+                Assert.AreEqual(0, result.ExitCode, result.Output);
+                string path = baseline.Emit(baseline.ScrapeConstants(new JsonObject { ["items"] = new JsonArray(legacy) }.ToJsonString()));
+                baselineApi = EnumHeaderTests.Decompile(path);
+                SaveConstantProof(baseline, "winuser-legacy-" + target, result.Output);
+            }
+            using var native = new LastErrorHeaderTests.Fixture();
+            var scrape = native.Scrape(source + "\n" + string.Join("\n", carriers), target, sal: true);
+            Assert.AreEqual(0, scrape.ExitCode, scrape.Output);
+            string image = native.Emit(native.ScrapeConstants("{\"items\":[]}"));
+            SaveConstantProof(native, "winuser-native-" + target, scrape.Output);
+            Assert.AreEqual(baselineApi, EnumHeaderTests.Decompile(image),
+                "Every genuine WinUser member, including all28 MF auto-populated names, preserves the entire legacy API.");
+            using var pe = new PEReader(File.OpenRead(image));
+            var reader = pe.GetMetadataReader();
+            for (int i = 0; i < names.Length; i++)
+            {
+                var type = NativeTypedefHeaderTests.Type(reader, names[i]);
+                CollectionAssert.AreEqual(i == 0 ? Array.Empty<string>() : new[] { "FlagsAttribute" },
+                    type.GetCustomAttributes().Select(reader.GetCustomAttribute)
+                        .Select(attribute => ParameterHeaderTests.AttributeName(reader, attribute)).ToArray());
+                var fields = type.GetFields().Select(reader.GetFieldDefinition).ToArray();
+                EnumAssociationHeaderTests.AssertSignature(reader,
+                    fields.Single(field => reader.GetString(field.Name) == "value__").Signature, 0,
+                    i == 0 ? SignatureTypeCode.Int32 : SignatureTypeCode.UInt32);
+                CollectionAssert.AreEqual(members[i], fields.Where(field => reader.GetString(field.Name) != "value__")
+                    .Select(field => reader.GetString(field.Name)).ToArray());
+            }
+            CollectionAssert.AreEqual(new[] { "SW_PARENTCLOSING" }, NativeTypedefHeaderTests.Type(reader, "Apis")
+                .GetFields().Select(reader.GetFieldDefinition).Select(field => reader.GetString(field.Name)).ToArray());
+        }
+
         private static string Sdk(string area, string name) =>
             Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0", area, name);
 

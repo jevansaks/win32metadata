@@ -810,6 +810,24 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
         }
 
         [DataTestMethod]
+        [DataRow("shared", "fwptypes")]
+        [DataRow("um", "UIAutomationClient")]
+        public void ActionAndUiaEnumProducers_RealSdkPatchesReplayEachAuthoritativeIdl(string area, string owner)
+        {
+            string project = Path.Combine(Root(), "generation", "WinSDK", "Windows.Win32.proj");
+            string selection = @"patches\pre-midl\" + owner + ".idl.patch";
+            Assert.AreEqual(1, System.Xml.Linq.XDocument.Load(project).Descendants("SdkHeaderPatch")
+                .Count(item => (string?)item.Attribute("Include") == selection));
+            string include = Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0");
+            using var fixture = new Fixture();
+            string patched = fixture.Header(owner + ".idl", File.ReadAllBytes(Path.Combine(include, area, owner + ".idl")), area);
+            fixture.Apply("pre-midl", "pre-midl/" + owner + ".idl.patch", true,
+                patchRoot: Path.Combine(Root(), "generation", "WinSDK", "patches"), midlInputRoot: include);
+            CollectionAssert.AreEqual(File.ReadAllBytes(Path.Combine(Root(), "generation", "WinSDK",
+                "RecompiledIdlHeaders", area, owner + ".idl")), File.ReadAllBytes(patched));
+        }
+
+        [DataTestMethod]
         [DataRow("\n", false, false)]
         [DataRow("\r\n", false, false)]
         [DataRow("\r\n", true, false)]
@@ -2801,6 +2819,21 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
 
         private static string Script(string name) => System.IO.Path.Combine(Root(), "scripts", name);
         private static string Quote(string value) => "'" + value.Replace("'", "''") + "'";
+
+        [TestMethod]
+        public void WinUserEnumProducers_RealSdkPostMidlPatchReplaysEntireOwner()
+        {
+            using var fixture = new Fixture();
+            string root = Root();
+            string include = Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0");
+            string original = Path.Combine(include, "um", "WinUser.h");
+            fixture.Header("WinUser.h", File.ReadAllBytes(original));
+            fixture.Apply("post-midl", "post-midl/WinUser.h.patch", true,
+                patchRoot: Path.Combine(root, "generation", "WinSDK", "patches"), midlInputRoot: include);
+            CollectionAssert.AreEqual(File.ReadAllBytes(Path.Combine(root, "generation", "WinSDK",
+                "RecompiledIdlHeaders", "um", "WinUser.h")),
+                File.ReadAllBytes(Path.Combine(fixture.Headers, "um", "WinUser.h")));
+        }
 
         private sealed class Fixture : IDisposable
         {

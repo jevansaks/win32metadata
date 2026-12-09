@@ -10,9 +10,9 @@ historical repros and raw diagnostics are retained in [README.md](README.md)
 and [RECOVERY.md](RECOVERY.md); the current counts are at the top of
 RECOVERY.md. A rejected trial is not migrated coverage.
 
-## Current qualified 9709 and pending WFP source continuation
+## Current qualified 76db and supported source continuation
 
-The current inventory is the explicitly qualified-9709/pending-source table
+The current inventory is the actual-qualified-76db/private-proposal table
 at the [top of RECOVERY.md](RECOVERY.md#current-overall-checkpoint-and-eight-producer-wfp-continuation).
 Earlier numerical snapshots below remain historical, not current residuals.
 The complete OLD4390-to-NEW9709 comparison retains all 4,324 ordered records
@@ -29,8 +29,21 @@ contract, not producer migration. Six misspelled/nonexistent descriptors are
 ineffective cleanup, not six native members. Their correctly spelled native
 counterparts and newer flags are not silently absorbed into the groups.
 `FWPM_SUBSCRIPTION_FLAGS` deliberately stays non-Flags.
-Publication and ordinary full-image qualification remain pending; actual
-control is 9709 and new cohort credit is zero. No new reader gap was observed.
+Actual qualification is complete at 76db under checkpoint `10DCEA1F` and sole
+automatic attempt-1 run `48229887949`. All ten jobs/eight original reports pass
+with 2,756 distinct executions and every prior multiplicity retained. Credit
+is exactly eight producers/57 genuine members, separately six ineffective
+descriptors; all 19 nominal uses and the entire member-remap ledger remain.
+The complete API/OLD-comparison/899,133 metadata rows are unchanged. Actual
+referenced Blob -18/alignment 1 to 3/metadata-end -16 is independently derived,
+not the bounded -12 observation or binary identity. No new reader gap was
+observed in those eight producers.
+
+The next separate clean private proposal has twelve producers/399 genuine
+members: the UInt32 action alias and eleven Int32 UIA const-long ID groups.
+Their complete bounded source/MIDL/native-object/API/raw checks pass without
+fallbacks. All 57 UIA nominal uses remain sidecars, and all prior member-remap
+facts remain exact. Source authoring is still not exhausted.
 
 Existing WinInet global alias closure, namespace/external identities, PERF
 nominal fields, U2 initialized extents/field-relative counts, HRESULT/VARCMP
@@ -43,6 +56,72 @@ the earlier namespace/ref-field/HRESULT/storage evidence is not dismissed
 as already fixed upstream. Audio/Netcfg unchanged-MIDL baseline drift and
 native-direction corrections remain separate. None prevents unrelated
 supported source authoring, and none classifies all remaining records.
+
+### Supported WinUser producers and retained fixture/custody boundaries
+
+An additive private successor above the twelve-producer proposal moves
+SHOW_WINDOW_CMD, MENU_ITEM_FLAGS and MENU_ITEM_STATE: 51 genuine members,
+37 explicit descriptors and one MF auto-population rule. All 26 nominal
+uses remain sidecars. Complete selected-SDK replay, three-architecture
+production source/API/raw checks and 36 native C/C++ objects pass. The four
+final focused cases pass with all 75 actual registered files retained.
+The three first-pass failures were missing existing MFS-to-MENU_ITEM_FLAGS
+qualifications in a private legacy fixture, not a production reader gap.
+No actual qualification, use/member-remap credit, API omission mask,
+JSON-corpus fallback, namespace/consumer policy or reader change is claimed.
+
+The frozen twelve-producer history remains 18 MSTest executions/nine
+failures/194 registered references. The missing ARM64 artifacts are a
+custody boundary, not evidence that Save never registers files or that temp
+cleanup caused the loss. One separate DIRECT invocation of the unchanged
+compiled ARM64 fixture now passes and captures all 25 actual registrations
+synchronously; both complete API byte sequences match. Its original files,
+copies and full call/terminal logs are retained independently; sixth-pair raw
+review now passes under D447692B. It neither rewrites a TRX nor increases194.
+The logger/lifecycle cause remains unproven. Native body repair is complete
+under C8CBD3CD, restoring every approved 65,523 body byte (5C087EDB) with
+an empty unmasked diff and returned guard dd0d6f7fbda5. Original D6CD/774e,
+all transcription faults and the first offline audit refusal remain retained
+history. The fifteen-producer source and ordinary full-image qualification
+remain unapproved; neither repair nor readback authorizes another write,
+fixture invocation, CI admission or observer execution.
+
+Versioned QUEUE_STATUS_FLAGS values, PEEK dependencies, GR_GLOBAL native
+pseudo-handles, absent MWMO_NONE, guarded/misspelled GCL/GWL names and the
+IDASYNC owner boundary remain distinct source questions. Their status does
+not invalidate the three supported WinUser groups or exhaust source work.
+
+### ADDRESS_FAMILY native-alias discovery boundary
+
+A distinct source-backed USHORT producer trial is deliberately outside the
+clean twelve. Original and candidate complete WinSock WinMDs both emit after
+the exact existing manual `IOC_INOUT` declaration is supplied symmetrically
+to the bounded source closure. The initial incomplete baseline closure is
+retained, not called a migration or native-reader failure.
+
+The entire unmasked API differs only by three newly discovered ordinary
+fields: `int PF_UNSPEC = 0`, `int PF_INET = 2`, and `int PF_INET6 = 23`.
+Removing exactly those three complete declarations reproduces every
+original API byte. Actual-qualified 9709 and 76db contain none of those fields.
+`ADDRESS_FAMILY` itself remains ushort with exactly `AF_INET`, `AF_INET6`
+and `AF_UNSPEC`; this is neither PF width drift nor new enum membership.
+Selected-SDK direct patch replay and all 36 native ABI objects pass.
+
+`ConstantsScraper` seeds `writtenConstants` from generated C# before loading
+legacy enum JSON. A plain macro alias is emitted only when its referenced
+constant has a known seeded type. Header-authored AF backing constants now
+supply native int seeds where legacy enum membership did not. The real PF
+macros consequently become newly visible. Canonical published-tree source
+and the complete APIs independently confirm this discovery difference.
+
+A separate, explicitly inventoried `--exclude` trial for exactly
+`PF_UNSPEC`, `PF_INET`, and `PF_INET6` makes both complete APIs equal to the
+original. It preserves their old omission; it does not demonstrate migrated
+alias coverage, and it is not included in the clean source proposal.
+Choosing new native alias exposure versus a retained omission policy is a
+deferred net API/compatibility choice, not an authorized reader fix or a
+reason to stop unrelated producers. No API known-difference mask or JSON
+corpus restoration was used.
 
 ## Current source-owner batches: classify the residue before proposing readers
 

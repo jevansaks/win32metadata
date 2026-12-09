@@ -3,26 +3,26 @@
 ## Current overall checkpoint and eight-producer WFP continuation
 
 The actual-qualified source control is
-`97091e4664beeaaa4511ca8f5e8f1ac34c919525` (ordinary run `48025429860`).
+`76db709fb5dc6e6d03a5f7e920b1d797f7f6d0f1` (ordinary run `48229887949`).
 The source-inventory starting point is `60188deb6ed2c22b14a5df028897b3a941a5d2aa`;
 the independently retained OLD WinMD comparison is
 `4390a35a04c7712b58321ad40f8285801a831ee3`. These are distinct baselines,
 even where their source counts coincide. Older sections below describe their
 own checkpoints; they do not supersede this current inventory.
 
-| Non-header input | Original source inputs | Actual-qualified 9709 | Proposed working source |
-| --- | ---: | ---: | ---: |
-| LastError rows | 3,362 | 6 | 6 |
-| Availability rows | 17,070 | 519 | 519 |
-| Manual-library rows | 385 | 175 | 175 |
-| Emitter member remaps | 2,295 | 1,219 | 1,219 |
-| Enum JSON records | 1,070 | 269 | 269 |
-| Named enum producers / use extensions | 1,000 / 70 | 252 / 17 | 244 / 25 |
-| Explicit enum descriptors / use records | 5,133 / 2,324 | 1,859 / 713 | 1,796 / 713 |
-| Enum auto-population rules | 309 | 68 | 68 |
-| autoTypes records | 444 | 436 | 436 |
-| Callback alias pairs | 27 | 4 | 4 |
-| Namespace assignments | 2,462 | 2,259 | 2,259 |
+| Non-header input | Original source inputs | Previous actual 9709 | Current actual-qualified 76db | Next private twelve | Next private fifteen |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| LastError rows | 3,362 | 6 | 6 | 6 | 6 |
+| Availability rows | 17,070 | 519 | 519 | 519 | 519 |
+| Manual-library rows | 385 | 175 | 175 | 175 | 175 |
+| Emitter member remaps | 2,295 | 1,219 | 1,219 | 1,219 | 1,219 |
+| Enum JSON records | 1,070 | 269 | 269 | 267 | 267 |
+| Named enum producers / use extensions | 1,000 / 70 | 252 / 17 | 244 / 25 | 232 / 35 | 229 / 38 |
+| Explicit enum descriptors / use records | 5,133 / 2,324 | 1,859 / 713 | 1,796 / 713 | 1,397 / 713 | 1,360 / 713 |
+| Enum auto-population rules | 309 | 68 | 68 | 68 | 67 |
+| autoTypes records | 444 | 436 | 436 | 436 | 436 |
+| Callback alias pairs | 27 | 4 | 4 | 4 | 4 |
+| Namespace assignments | 2,462 | 2,259 | 2,259 | 2,259 | 2,259 |
 
 These are net input counts, not uniformly new migrated facts: native
 redundancies and ineffective-input retirement remain separately credited.
@@ -43,7 +43,7 @@ patch `3492A56E...`, and all 899,133 actual metadata rows remain accounted.
 Whole-project comparison receipt SHA256:
 `F13DE1729D15AD914C88420E2AC25FACFC374871BC64D62FD002D81D6D18DDF6`.
 
-The next coherent local cohort moves **eight producers /57 genuine members**
+The now-qualified eight-producer cohort moved **eight producers /57 genuine members**
 through authoritative `iketypes.idl`, `ipsectypes.idl` and `fwpmtypes.idl`
 and their real generated headers: `IKEEXT_CERT_FLAGS`, `IKEEXT_CERT_AUTH`,
 `IKEEXT_POLICY_FLAG`, `IPSEC_SA_BUNDLE_FLAGS`, `IPSEC_POLICY_FLAG`,
@@ -78,11 +78,151 @@ mistakes and the refused old zero-encoding-delta assumption are retained,
 not classified as reader gaps. The unchanged derived-Blob verifier passes
 self/reverse and five semantic/PE mutation-refusal controls.
 
-**Publication and ordinary actual qualification of this eight-producer
-cohort remain pending; actual control and new cohort credit stay at 9709
-and zero.** No production reader/helper, namespace policy, CI policy or
+**The eight-producer source is actual-qualified at
+`76db709fb5dc6e6d03a5f7e920b1d797f7f6d0f1` under checkpoint `10DCEA1F`;
+its sole automatic ordinary run is `48229887949`, attempt 1.** All ten jobs
+and eight original reports pass, preserving every prior identity and
+multiplicity across 2,756 distinct executions. The original observer records
+native exit 0 directly. Credit is exactly eight producers/57 genuine members;
+six ineffective descriptors are separate, all 19 nominal uses remain, and
+the entire member-remap ledger is unchanged.
+
+The full API remains `F30682C9`, the hosted patch remains `3492A56E`, every
+553,715 ordered OLD-comparison byte and all 899,133 decoded metadata rows
+remain exact. Actual full-image accounting independently derives referenced
+Blob -18, legal alignment 1 to 3, and metadata-end -16: not the bounded -12
+observation. Image size stays 24,205,824 bytes, but 8,066,307 positional bytes
+differ; no binary identity is claimed.
+
+No production reader/helper, namespace policy, CI policy or
 performance policy changes are included. Native/consumer/semantic holds in
 [PROBLEMS.md](PROBLEMS.md) remain explicit; supported authoring is not exhausted.
+
+### Next clean twelve-producer proposal, not actual qualification
+
+The separate private continuation moves `FWP_ACTION_TYPE` and eleven UI
+Automation ID producers through authoritative `fwptypes.idl` and
+`UIAutomationClient.idl` and their real generated headers. All **399 genuine
+members** are source-backed: eight composed action macros retain UInt32 and
+three ordinary action-flag macros; 391 UIA `const long` objects retain Win32
+LLP64 Int32 storage. No new namespace, width, signedness or Flags policy is
+introduced.
+
+The UIA groups are `UIA_PATTERN_ID`, `UIA_EVENT_ID`, `UIA_PROPERTY_ID`,
+`UIA_TEXTATTRIBUTE_ID`, `UIA_CONTROLTYPE_ID`, `UIA_ANNOTATIONTYPE`,
+`UIA_STYLE_ID`, `UIA_LANDMARKTYPE_ID`, `UIA_HEADINGLEVEL_ID`,
+`UIA_CHANGE_ID` and `UIA_METADATA_ID`. All **57 existing nominal UIA uses**
+remain exact use-only sidecars. No member-remap or use migration is credited.
+The no-use action and `UIA_CHANGE_ID` records disappear; ten UIA records
+become use-only extensions. All 713 prior use records and the entire
+member-remap ledger remain unchanged. No JSON corpus or RSP fallback is
+restored for this clean cohort.
+
+Separate complete WFP and WinAuto three-architecture scrapes/constants and
+unmasked bounded emitted APIs pass. The unchanged derived-Blob/PE verifier
+accounts all 6,224 action and 9,747 UIA metadata rows, with self/reverse and
+five mutation-refusal controls. Bounded action encoding has zero referenced
+Blob/metadata-end delta; UIA referenced encoding shrinks 135 bytes and
+trailing alignment changes 1 to 0, giving metadata-end delta -136. These
+are bounded observations, not predictions of actual full-image encoding
+or binary identity.
+
+Both real SDK patch owners replay, and full production-switch MIDL output
+matches each original and candidate header byte. UIA carriers stay outside
+the completed IDL library; existing native declarations and availability
+annotations are conserved. Each producer-family trial passes 36 native
+C/C++ COFF objects across 12 architecture/language/version groups. UIA also
+checks all 391 actual C11 constant symbols in each of 18 objects (7,038
+values), since genuine C `const long` objects are not C11 integer constant
+expressions. Retained fixture/path/casing preparation refusals are not
+reclassified as reader defects. Focused source-backed producer and SDK
+replay regressions accompany this proposal. All eight final identities pass.
+The original 17-execution history retains six missing-private-runtime and
+three incorrect-private-baseline failures, not production reader defects.
+The later distinct ordinary ARM64 pass makes 18 MSTest executions/nine
+failures/194 actual registered references; neither passing ARM64 execution
+registered files. Those original reports retain five of the six passing
+producer image pairs, plus the failed-run references, not six complete pairs.
+One separate DIRECT execution of the unchanged compiled ARM64 UIA fixture
+passed and synchronously captured all 25 actual registrations and copies.
+Independent D447692B review closes the sixth raw/API pair alongside both
+complete production pairs. DIRECT custody neither repairs a TRX nor adds
+25 to 194. The logger/lifecycle cause remains unproven. These receipts stay
+separate from future ordinary full-image qualification.
+
+### Additive three-producer WinUser successor, preparation only
+
+The next private successor adds `SHOW_WINDOW_CMD`, `MENU_ITEM_FLAGS` and
+`MENU_ITEM_STATE` above the frozen twelve-producer proposal. It moves 51
+genuine native members: 37 explicit descriptors and the 14 additional MF
+members previously discovered by one auto-population rule. All 26 nominal
+uses remain byte-preserved sidecars, and all 713 prior uses and the entire
+member-remap ledger remain unchanged. The combined private census is 267
+enum records, 229 named producers, 38 use extensions, 1,360 explicit
+descriptors and 67 auto-population rules. Actual qualification remains 76db;
+neither this successor nor the twelve-producer source receives actual credit.
+
+The real selected SDK's directly consumed WinUser header is authoritative;
+its complete post-MIDL patch replay matches every candidate header byte.
+Existing NOSHOWWINDOW, NOMENUS and WINVER guards remain. SHOW retains Int32;
+both menu groups retain UInt32 and Flags. Complete MenuRc production
+scrapes/constants/emission on x86/x64/ARM64 preserve the entire unmasked
+bounded API and all 14,101 decoded metadata rows. Independently derived
+referenced-Blob/alignment/metadata-end deltas are zero, but 9,321 positional
+image bytes differ: this is not binary identity or full-image qualification.
+All 36 selected-owner native C/C++ objects across twelve groups match
+outside COFF timestamps. Complete generated-source accounting admits only
+the three producers, 51 native backing constants and eight line-derived
+locators per architecture; copied owner paths have an exact raw inverse.
+Legacy `.enums` informational diagnostic filenames intentionally differ.
+
+Four final focused cases pass and retain all 75 registered files, including
+25 from each architecture, plus the complete real SDK replay. The first
+three private baseline failures remain preserved: their reconstruction
+omitted six existing MENU_ITEM_FLAGS-qualified MFS aliases. Correcting only
+those genuine legacy qualifications resolves the fixture; no production
+reader change, API mask, JSON corpus restoration or RSP fallback was used.
+The first SDK pass is retained separately, giving eight local executions
+with three failures across the complete WinUser history.
+
+The twelve-producer custody history is separately preserved: 18 MSTest
+executions, nine failures and 194 actual registered references. Its two
+passing ARM64 executions registered no files. One separately released DIRECT
+invocation of the unchanged compiled ARM64 fixture passed and synchronously
+retained all 25 actual registrations and copies. This does not repair either
+original TRX, invent an original execution identity or turn 194 into 219.
+All six passing fixture pairs now pass independent review under D447692B,
+alongside both complete production pairs. Full-image qualification of the
+private fifteen/450 source and its publication remain separately held.
+
+Native PR-body repair is complete under C8CBD3CD: every approved 65,523
+byte of body 5C087EDB is restored, with an empty unmasked approved-to-actual
+diff. The sole native result returned guard dd0d6f7fbda5. Original D6CD/774e,
+the four historical transcription edits and the first offline audit refusal
+remain evidence, not current body state. No additional write is authorized;
+a future preflight must freshly read the entire live PR and concurrency guard.
+
+The combined offline identity contract preserves all 2,756 actual baseline
+executions and their exact multiplicities. Three SDK cases belong only to
+report 0; nine producer cases belong to each of reports 1 and 4. The resulting
+prospective counts are 181/1191/17/63/1191/17/63/54 = 2,777, not actual new
+executions. Utility display multiplicity three remains exact, and
+NoSuggestedRemappings remains exactly once in report 7. The twelve-only
+2,770 builder was frozen before execution. No observer has been derived or
+started for this combined preparation, and no CI admission is released.
+
+Supported authoring is not exhausted. Versioned queue flags, dependent PEEK
+flags, native pseudo-handles, missing MWMO_NONE, guarded window/class indices
+and MESSAGEBOX_RESULT owner closure remain distinct bounded-source questions.
+ADDRESS_FAMILY alias exposure and consumer/native semantic holds remain
+unresolved choices, not authorization for new reader or policy behavior.
+
+`ADDRESS_FAMILY` is explicitly **not included**. Its native USHORT producer,
+three genuine AF members, SDK replay and native objects pass, but complete
+unmasked metadata exposes three previously omitted PF aliases. The
+[retained boundary](PROBLEMS.md#address-family-native-alias-discovery-boundary)
+and a separate three-name omission experiment do not authorize a new API
+or exclusion policy. This does not block the twelve clean producers.
 
 ## Five honest native SAL transfers after qualified 343f
 
