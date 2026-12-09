@@ -5871,52 +5871,7 @@
     ]
   },
   {
-    "name": "IPSEC_SA_BUNDLE_FLAGS",
-    "flags": true,
-    "members": [
-      {
-        "name": "IPSEC_SA_BUNDLE_FLAG_ND_SECURE"
-      },
-      {
-        "name": "IPSEC_SA_BUNDLE_FLAG_ND_BOUNDARY"
-      },
-      {
-        "name": "IPSEC_SA_BUNDLE_FLAG_ND_PEER_NAT_BOUNDARY"
-      },
-      {
-        "name": "IPSEC_SA_BUNDLE_FLAG_GUARANTEE_ENCRYPTION"
-      },
-      {
-        "name": "_IPSEC_SA_BUNDLE_FLAG_NLB"
-      },
-      {
-        "name": "_IPSEC_SA_BUNDLE_FLAG_NO_MACHINE_LUID_VERIFY"
-      },
-      {
-        "name": "_IPSEC_SA_BUNDLE_FLAG_NO_IMPERSONATION_LUID_VERIFY"
-      },
-      {
-        "name": "_IPSEC_SA_BUNDLE_FLAG_NO_EXPLICIT_CRED_MATCH"
-      },
-      {
-        "name": "IPSEC_SA_BUNDLE_FLAG_ALLOW_NULL_TARGET_NAME_MATCH"
-      },
-      {
-        "name": "IPSEC_SA_BUNDLE_FLAG_CLEAR_DF_ON_TUNNEL"
-      },
-      {
-        "name": "IPSEC_SA_BUNDLE_FLAG_ASSUME_UDP_CONTEXT_OUTBOUND"
-      },
-      {
-        "name": "IPSEC_SA_BUNDLE_FLAG_ND_PEER_BOUNDARY"
-      },
-      {
-        "name": "IPSEC_SA_BUNDLE_FLAG_SUPPRESS_DUPLICATE_DELETION"
-      },
-      {
-        "name": "IPSEC_SA_BUNDLE_FLAG_PEER_SUPPORTS_GUARANTEE_ENCRYPTION"
-      }
-    ],
+    "addUsesTo": "IPSEC_SA_BUNDLE_FLAGS",
     "uses": [
       {
         "struct": "IPSEC_SA_BUNDLE1",
@@ -5974,52 +5929,7 @@
     ]
   },
   {
-    "name": "IPSEC_POLICY_FLAG",
-    "flags": true,
-    "members": [
-      {
-        "name": "IPSEC_POLICY_FLAG_ND_SECURE"
-      },
-      {
-        "name": "IPSEC_POLICY_FLAG_ND_BOUNDARY"
-      },
-      {
-        "name": "IPSEC_POLICY_FLAG_NAT_ENCAP_ALLOW_PEER_BEHIND_NAT"
-      },
-      {
-        "name": "IPSEC_POLICY_FLAG_NAT_ENCAP_ALLOW_GENERAL_NAT_TRAVERSAL"
-      },
-      {
-        "name": "IPSEC_POLICY_FLAG_DONT_NEGOTIATE_SECOND_LIFETIME"
-      },
-      {
-        "name": "IPSEC_POLICY_FLAG_DONT_NEGOTIATE_BYTE_LIFETIME"
-      },
-      {
-        "name": "IPSEC_POLICY_FLAG_CLEAR_DF_ON_TUNNEL"
-      },
-      {
-        "name": "IPSEC_POLICY_FLAG_ENABLE_V6_IN_V4_TUNNELING"
-      },
-      {
-        "name": "IPSEC_POLICY_FLAG_ENABLE_SERVER_ADDR_ASSIGNMENT"
-      },
-      {
-        "name": "IPSEC_POLICY_FLAG_TUNNEL_ALLOW_OUTBOUND_CLEAR_CONNECTION"
-      },
-      {
-        "name": "IPSEC_POLICY_FLAG_TUNNEL_BYPASS_ALREADY_SECURE_CONNECTION"
-      },
-      {
-        "name": "IPSEC_POLICY_FLAG_TUNNEL_BYPASS_ICMPV6"
-      },
-      {
-        "name": "IPSEC_POLICY_FLAG_KEY_MANAGER_ALLOW_DICTATE_KEY"
-      },
-      {
-        "name": "IPSEC_POLICY_FLAG_KEY_MANAGER_ALLOW_NOTIFY_KEY_"
-      }
-    ],
+    "addUsesTo": "IPSEC_POLICY_FLAG",
     "uses": [
       {
         "struct": "IPSEC_TRANSPORT_POLICY1",
@@ -6232,28 +6142,7 @@
     ]
   },
   {
-    "name": "IKEEXT_CERT_AUTH",
-    "flags": true,
-    "members": [
-      {
-        "name": "IKEEXT_CERT_AUTH_FLAG_SSL_ONE_WAY"
-      },
-      {
-        "name": "IKEEXT_CERT_AUTH_FLAG_DISABLE_CRL_CHECK__"
-      },
-      {
-        "name": "IKEEXT_CERT_AUTH_ENABLE_CRL_CHECK_STRONG"
-      },
-      {
-        "name": "IKEEXT_CERT_AUTH_DISABLE_SSL_CERT_VALIDATION"
-      },
-      {
-        "name": "IKEEXT_CERT_AUTH_ALLOW_HTTP_CERT_LOOKUP"
-      },
-      {
-        "name": "IKEEXT_CERT_AUTH_URL_CONTAINS_BUNDLE"
-      }
-    ],
+    "addUsesTo": "IKEEXT_CERT_AUTH",
     "uses": [
       {
         "struct": "IKEEXT_CERTIFICATE_AUTHENTICATION2",
@@ -6739,22 +6628,7 @@
     ]
   },
   {
-    "name": "IKEEXT_POLICY_FLAG",
-    "flags": true,
-    "members": [
-      {
-        "name": "IKEEXT_POLICY_FLAG_DISABLE_DIAGNOSTICS"
-      },
-      {
-        "name": "IKEEXT_POLICY_FLAG_NO_MACHINE_LUID_VERIFY"
-      },
-      {
-        "name": "IKEEXT_POLICY_FLAG_NO_IMPERSONATION_LUID_VERIFY"
-      },
-      {
-        "name": "IKEEXT_POLICY_FLAG_ENABLE_OPTIONAL_DH"
-      }
-    ],
+    "addUsesTo": "IKEEXT_POLICY_FLAG",
     "uses": [
       {
         "struct": "IKEEXT_POLICY2",
@@ -6825,15 +6699,7 @@
     ]
   },
   {
-    "name": "FWPM_SUBSCRIPTION_FLAGS",
-    "members": [
-      {
-        "name": "FWPM_SUBSCRIPTION_FLAG_NOTIFY_ON_ADD"
-      },
-      {
-        "name": "FWPM_SUBSCRIPTION_FLAG_NOTIFY_ON_DELETE"
-      }
-    ],
+    "addUsesTo": "FWPM_SUBSCRIPTION_FLAGS",
     "uses": [
       {
         "struct": "FWPM_PROVIDER_CONTEXT_SUBSCRIPTION0",
@@ -6867,37 +6733,7 @@
     ]
   },
   {
-    "name": "IKEEXT_CERT_FLAGS",
-    "flags": true,
-    "members": [
-      {
-        "name": "IKEEXT_CERT_FLAG_ENABLE_ACCOUNT_MAPPING"
-      },
-      {
-        "name": "IKEEXT_CERT_FLAG_DISABLE_REQUEST_PAYLOAD"
-      },
-      {
-        "name": "IKEEXT_CERT_FLAG_USE_NAP_CERTIFICATE"
-      },
-      {
-        "name": "IKEEXT_CERT_FLAG_INTERMEDIATE_CA"
-      },
-      {
-        "name": "IKEEXT_CERT_FLAG_IGNORE_INIT_CERT_MAP_FAILURE"
-      },
-      {
-        "name": "IKEEXT_CERT_FLAG_PREFER_NAP_CERTIFICATE_OUTBOUND"
-      },
-      {
-        "name": "IKEEXT_CERT_FLAG_SELECT_NAP_CERTIFICATE"
-      },
-      {
-        "name": "IKEEXT_CERT_FLAG_VERIFY_NAP_CERTIFICATE"
-      },
-      {
-        "name": "IKEEXT_CERT_FLAG_FOLLOW_RENEWAL_CERTIFICATE"
-      }
-    ],
+    "addUsesTo": "IKEEXT_CERT_FLAGS",
     "uses": [
       {
         "struct": "IKEEXT_CERT_ROOT_CONFIG0",
@@ -6906,28 +6742,7 @@
     ]
   },
   {
-    "name": "IPSEC_DOSP_FLAGS",
-    "flags": true,
-    "members": [
-      {
-        "name": "IPSEC_DOSP_FLAG_ENABLE_IKEV1"
-      },
-      {
-        "name": "IPSEC_DOSP_FLAG_ENABLE_IKEV2"
-      },
-      {
-        "name": "IPSEC_DOSP_FLAG_DISABLE_AUTHIP"
-      },
-      {
-        "name": "IPSEC_DOSP_FLAG_DISABLE_DEFAULT_BLOCK"
-      },
-      {
-        "name": "IPSEC_DOSP_FLAG_FILTER_BLOCK"
-      },
-      {
-        "name": "IPSEC_DOSP_FLAG_FILTER_EXEMPT"
-      }
-    ],
+    "addUsesTo": "IPSEC_DOSP_FLAGS",
     "uses": [
       {
         "struct": "IPSEC_DOSP_OPTIONS0",
@@ -7403,34 +7218,7 @@
     ]
   },
   {
-    "name": "FWPM_FILTER_FLAGS",
-    "flags": true,
-    "members": [
-      {
-        "name": "FWPM_FILTER_FLAG_NONE"
-      },
-      {
-        "name": "FWPM_FILTER_FLAG_PERSISTENT"
-      },
-      {
-        "name": "FWPM_FILTER_FLAG_BOOTTIME"
-      },
-      {
-        "name": "FWPM_FILTER_FLAG_HAS_PROVIDER_CONTEXT"
-      },
-      {
-        "name": "FWPM_FILTER_FLAG_CLEAR_ACTION_RIGHT"
-      },
-      {
-        "name": "FWPM_FILTER_FLAG_PERMIT_IF_CALLOUT_UNREGISTERED"
-      },
-      {
-        "name": "FWPM_FILTER_FLAG_DISABLED"
-      },
-      {
-        "name": "FWPM_FILTER_FLAG_INDEXED"
-      }
-    ],
+    "addUsesTo": "FWPM_FILTER_FLAGS",
     "uses": [
       {
         "struct": "FWPM_FILTER0",

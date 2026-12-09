@@ -3291,6 +3291,96 @@ typedef void* HANDLE;
             }
         }
 
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void WfpPolicyFlags_HeaderProducersPreserveLegacyMembersAndUnselectedConstants(string target)
+        {
+            string root = LastErrorHeaderTests.RepositoryRoot();
+            string[] owners = { "iketypes", "ipsectypes", "fwpmtypes" };
+            string[] headers = owners.Select(owner => File.ReadAllText(Path.Combine(root,
+                "generation", "WinSDK", "RecompiledIdlHeaders", "shared", owner + ".h"))).ToArray();
+            string[] names = { "IKEEXT_CERT_FLAGS", "IKEEXT_CERT_AUTH", "IKEEXT_POLICY_FLAG",
+                "IPSEC_SA_BUNDLE_FLAGS", "IPSEC_POLICY_FLAG", "IPSEC_DOSP_FLAGS",
+                "FWPM_SUBSCRIPTION_FLAGS", "FWPM_FILTER_FLAGS" };
+            string[][] members = {
+                "IKEEXT_CERT_FLAG_ENABLE_ACCOUNT_MAPPING IKEEXT_CERT_FLAG_DISABLE_REQUEST_PAYLOAD IKEEXT_CERT_FLAG_USE_NAP_CERTIFICATE IKEEXT_CERT_FLAG_INTERMEDIATE_CA IKEEXT_CERT_FLAG_IGNORE_INIT_CERT_MAP_FAILURE IKEEXT_CERT_FLAG_PREFER_NAP_CERTIFICATE_OUTBOUND IKEEXT_CERT_FLAG_SELECT_NAP_CERTIFICATE IKEEXT_CERT_FLAG_VERIFY_NAP_CERTIFICATE IKEEXT_CERT_FLAG_FOLLOW_RENEWAL_CERTIFICATE".Split(' '),
+                "IKEEXT_CERT_AUTH_FLAG_SSL_ONE_WAY IKEEXT_CERT_AUTH_ENABLE_CRL_CHECK_STRONG IKEEXT_CERT_AUTH_DISABLE_SSL_CERT_VALIDATION IKEEXT_CERT_AUTH_ALLOW_HTTP_CERT_LOOKUP IKEEXT_CERT_AUTH_URL_CONTAINS_BUNDLE".Split(' '),
+                "IKEEXT_POLICY_FLAG_DISABLE_DIAGNOSTICS IKEEXT_POLICY_FLAG_NO_MACHINE_LUID_VERIFY IKEEXT_POLICY_FLAG_NO_IMPERSONATION_LUID_VERIFY IKEEXT_POLICY_FLAG_ENABLE_OPTIONAL_DH".Split(' '),
+                "IPSEC_SA_BUNDLE_FLAG_ND_SECURE IPSEC_SA_BUNDLE_FLAG_ND_BOUNDARY IPSEC_SA_BUNDLE_FLAG_ND_PEER_NAT_BOUNDARY IPSEC_SA_BUNDLE_FLAG_GUARANTEE_ENCRYPTION IPSEC_SA_BUNDLE_FLAG_ALLOW_NULL_TARGET_NAME_MATCH IPSEC_SA_BUNDLE_FLAG_CLEAR_DF_ON_TUNNEL IPSEC_SA_BUNDLE_FLAG_ASSUME_UDP_CONTEXT_OUTBOUND IPSEC_SA_BUNDLE_FLAG_ND_PEER_BOUNDARY IPSEC_SA_BUNDLE_FLAG_SUPPRESS_DUPLICATE_DELETION IPSEC_SA_BUNDLE_FLAG_PEER_SUPPORTS_GUARANTEE_ENCRYPTION".Split(' '),
+                "IPSEC_POLICY_FLAG_ND_SECURE IPSEC_POLICY_FLAG_ND_BOUNDARY IPSEC_POLICY_FLAG_NAT_ENCAP_ALLOW_PEER_BEHIND_NAT IPSEC_POLICY_FLAG_NAT_ENCAP_ALLOW_GENERAL_NAT_TRAVERSAL IPSEC_POLICY_FLAG_DONT_NEGOTIATE_SECOND_LIFETIME IPSEC_POLICY_FLAG_DONT_NEGOTIATE_BYTE_LIFETIME IPSEC_POLICY_FLAG_CLEAR_DF_ON_TUNNEL IPSEC_POLICY_FLAG_ENABLE_V6_IN_V4_TUNNELING IPSEC_POLICY_FLAG_ENABLE_SERVER_ADDR_ASSIGNMENT IPSEC_POLICY_FLAG_TUNNEL_ALLOW_OUTBOUND_CLEAR_CONNECTION IPSEC_POLICY_FLAG_TUNNEL_BYPASS_ALREADY_SECURE_CONNECTION IPSEC_POLICY_FLAG_TUNNEL_BYPASS_ICMPV6 IPSEC_POLICY_FLAG_KEY_MANAGER_ALLOW_DICTATE_KEY".Split(' '),
+                "IPSEC_DOSP_FLAG_ENABLE_IKEV1 IPSEC_DOSP_FLAG_ENABLE_IKEV2 IPSEC_DOSP_FLAG_DISABLE_AUTHIP IPSEC_DOSP_FLAG_DISABLE_DEFAULT_BLOCK IPSEC_DOSP_FLAG_FILTER_BLOCK IPSEC_DOSP_FLAG_FILTER_EXEMPT".Split(' '),
+                "FWPM_SUBSCRIPTION_FLAG_NOTIFY_ON_ADD FWPM_SUBSCRIPTION_FLAG_NOTIFY_ON_DELETE".Split(' '),
+                "FWPM_FILTER_FLAG_NONE FWPM_FILTER_FLAG_PERSISTENT FWPM_FILTER_FLAG_BOOTTIME FWPM_FILTER_FLAG_HAS_PROVIDER_CONTEXT FWPM_FILTER_FLAG_CLEAR_ACTION_RIGHT FWPM_FILTER_FLAG_PERMIT_IF_CALLOUT_UNREGISTERED FWPM_FILTER_FLAG_DISABLED FWPM_FILTER_FLAG_INDEXED".Split(' '),
+            };
+            string[][] ineffective = {
+                Array.Empty<string>(), new[] { "IKEEXT_CERT_AUTH_FLAG_DISABLE_CRL_CHECK__" }, Array.Empty<string>(),
+                new[] { "_IPSEC_SA_BUNDLE_FLAG_NLB", "_IPSEC_SA_BUNDLE_FLAG_NO_MACHINE_LUID_VERIFY",
+                    "_IPSEC_SA_BUNDLE_FLAG_NO_IMPERSONATION_LUID_VERIFY", "_IPSEC_SA_BUNDLE_FLAG_NO_EXPLICIT_CRED_MATCH" },
+                new[] { "IPSEC_POLICY_FLAG_KEY_MANAGER_ALLOW_NOTIFY_KEY_" },
+                Array.Empty<string>(), Array.Empty<string>(), Array.Empty<string>(),
+            };
+            string allHeaders = string.Join("\n", headers);
+            string[] carriers = names.Select((name, i) => Slice(allHeaders, @"(?m)^_Win32_" +
+                (i == 6 ? "Enum_" : "FlagsEnum_") + @"\(" + name + @", unsigned long, " +
+                string.Join(", ", members[i]) + @"\);")).ToArray();
+            var macros = Regex.Matches(allHeaders,
+                @"(?m)^#define[ \t]+((?:IKEEXT_CERT_|IKEEXT_POLICY_FLAG_|IPSEC_SA_BUNDLE_FLAG_|IPSEC_POLICY_FLAG_|IPSEC_DOSP_FLAG_|FWPM_SUBSCRIPTION_FLAG_|FWPM_FILTER_FLAG_)\w+)[ \t]+([^\r\n]+)");
+            var macroNames = macros.Select(macro => macro.Groups[1].Value).ToArray();
+            Assert.AreEqual(macroNames.Length, macroNames.Distinct().Count());
+            Assert.IsFalse(ineffective.SelectMany(group => group).Intersect(macroNames).Any());
+            string source = string.Join("\n", macros.Select(macro => macro.Value));
+            var legacy = names.Select((name, i) => (JsonNode)new JsonObject {
+                ["name"] = name, ["namespace"] = "Test", ["flags"] = i != 6,
+                ["members"] = new JsonArray(members[i].Concat(ineffective[i])
+                    .Select(member => (JsonNode)new JsonObject { ["name"] = member }).ToArray()),
+            }).ToArray();
+            string baselineApi;
+            int[] baselineRows;
+            var tables = Enum.GetValues<System.Reflection.Metadata.Ecma335.TableIndex>();
+            using (var baseline = new LastErrorHeaderTests.Fixture())
+            {
+                var result = baseline.Scrape(source, target, sal: true);
+                Assert.AreEqual(0, result.ExitCode, result.Output);
+                var remaps = baseline.ScrapeConstants(new JsonObject { ["items"] = new JsonArray(legacy) }.ToJsonString());
+                Assert.AreEqual(0, remaps.Count);
+                string path = baseline.Emit(remaps);
+                baselineApi = EnumHeaderTests.Decompile(path);
+                using var pe = new PEReader(File.OpenRead(path));
+                baselineRows = tables.Select(table =>
+                    System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.GetTableRowCount(pe.GetMetadataReader(), table)).ToArray();
+                SaveConstantProof(baseline, "wfp-policy-legacy-" + target, result.Output);
+            }
+            using var native = new LastErrorHeaderTests.Fixture();
+            var scrape = native.Scrape(source + "\n" + string.Join("\n", carriers), target, sal: true);
+            Assert.AreEqual(0, scrape.ExitCode, scrape.Output);
+            var nativeRemaps = native.ScrapeConstants("{\"items\":[]}");
+            string image = native.Emit(nativeRemaps);
+            SaveConstantProof(native, "wfp-policy-native-" + target, scrape.Output);
+            Assert.AreEqual(baselineApi, EnumHeaderTests.Decompile(image),
+                "All eight producers and every unselected native macro retain the complete unmasked API.");
+            using var nativePe = new PEReader(File.OpenRead(image));
+            var reader = nativePe.GetMetadataReader();
+            CollectionAssert.AreEqual(baselineRows, tables.Select(table =>
+                System.Reflection.Metadata.Ecma335.MetadataReaderExtensions.GetTableRowCount(reader, table)).ToArray());
+            for (int i = 0; i < names.Length; i++)
+            {
+                var type = NativeTypedefHeaderTests.Type(reader, names[i]);
+                CollectionAssert.AreEqual(i == 6 ? Array.Empty<string>() : new[] { "FlagsAttribute" },
+                    type.GetCustomAttributes().Select(reader.GetCustomAttribute)
+                        .Select(attribute => ParameterHeaderTests.AttributeName(reader, attribute)).ToArray());
+                var fields = type.GetFields().Select(reader.GetFieldDefinition).ToArray();
+                EnumAssociationHeaderTests.AssertSignature(reader,
+                    fields.Single(field => reader.GetString(field.Name) == "value__").Signature, 0, SignatureTypeCode.UInt32);
+                CollectionAssert.AreEqual(members[i], fields.Where(field => reader.GetString(field.Name) != "value__")
+                    .Select(field => reader.GetString(field.Name)).ToArray());
+            }
+            var ordinary = NativeTypedefHeaderTests.Type(reader, "Apis").GetFields().Select(reader.GetFieldDefinition).ToArray();
+            CollectionAssert.AreEquivalent(macroNames.Except(members.SelectMany(group => group)).ToArray(),
+                ordinary.Select(field => reader.GetString(field.Name)).ToArray());
+        }
+
         private static string Sdk(string area, string name) =>
             Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0", area, name);
 

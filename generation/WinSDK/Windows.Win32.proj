@@ -65,8 +65,10 @@
     <SdkHeaderPatch Include="patches\pre-midl\bits3_0.idl.patch"/>
     <SdkHeaderPatch Include="patches\pre-midl\ComCat.Idl.patch"/>
     <SdkHeaderPatch Include="patches\pre-midl\EventSys.Idl.patch"/>
+    <SdkHeaderPatch Include="patches\pre-midl\fwpmtypes.idl.patch"/>
     <SdkHeaderPatch Include="patches\pre-midl\icodecapi.idl.patch"/>
     <SdkHeaderPatch Include="patches\pre-midl\iketypes.idl.patch"/>
+    <SdkHeaderPatch Include="patches\pre-midl\ipsectypes.idl.patch"/>
     <SdkHeaderPatch Include="patches\pre-midl\mileffects.idl.patch"/>
     <SdkHeaderPatch Include="patches\pre-midl\MSTask.idl.patch"/>
     <SdkHeaderPatch Include="patches\pre-midl\oaidl.Idl.patch"/>

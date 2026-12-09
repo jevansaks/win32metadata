@@ -790,6 +790,26 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
         }
 
         [DataTestMethod]
+        [DataRow("iketypes")]
+        [DataRow("ipsectypes")]
+        [DataRow("fwpmtypes")]
+        public void WfpEnumProducers_RealSdkPatchesReplayEachAuthoritativeIdl(string owner)
+        {
+            string project = Path.Combine(Root(), "generation", "WinSDK", "Windows.Win32.proj");
+            string selection = @"patches\pre-midl\" + owner + ".idl.patch";
+            Assert.AreEqual(1, System.Xml.Linq.XDocument.Load(project).Descendants("SdkHeaderPatch")
+                .Count(item => (string?)item.Attribute("Include") == selection));
+            string include = Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0");
+            using var fixture = new Fixture();
+            string patched = fixture.Header(owner + ".idl",
+                File.ReadAllBytes(Path.Combine(include, "shared", owner + ".idl")), "shared");
+            fixture.Apply("pre-midl", "pre-midl/" + owner + ".idl.patch", true,
+                patchRoot: Path.Combine(Root(), "generation", "WinSDK", "patches"), midlInputRoot: include);
+            CollectionAssert.AreEqual(File.ReadAllBytes(Path.Combine(Root(), "generation", "WinSDK",
+                "RecompiledIdlHeaders", "shared", owner + ".idl")), File.ReadAllBytes(patched));
+        }
+
+        [DataTestMethod]
         [DataRow("\n", false, false)]
         [DataRow("\r\n", false, false)]
         [DataRow("\r\n", true, false)]

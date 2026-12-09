@@ -10,6 +10,40 @@ historical repros and raw diagnostics are retained in [README.md](README.md)
 and [RECOVERY.md](RECOVERY.md); the current counts are at the top of
 RECOVERY.md. A rejected trial is not migrated coverage.
 
+## Current qualified 9709 and pending WFP source continuation
+
+The current inventory is the explicitly qualified-9709/pending-source table
+at the [top of RECOVERY.md](RECOVERY.md#current-overall-checkpoint-and-eight-producer-wfp-continuation).
+Earlier numerical snapshots below remain historical, not current residuals.
+The complete OLD4390-to-NEW9709 comparison retains all 4,324 ordered records
+in 17 descriptive categories, with zero mechanically unclassified records.
+This is not blanket compatibility approval: 14 enum-storage changes preserve
+width but differ in signedness; consumer and native-contract consequences
+remain distinct from ABI width/pointer-depth checks.
+
+Eight WFP producers with 57 genuine members now pass local source/MIDL,
+native-object, complete-partition API and raw-metadata checks using existing
+tooling. Their 19 nominal field uses deliberately remain sidecars: replacing
+enum-typed fields with UInt32 plus AssociatedEnum is a different output
+contract, not producer migration. Six misspelled/nonexistent descriptors are
+ineffective cleanup, not six native members. Their correctly spelled native
+counterparts and newer flags are not silently absorbed into the groups.
+`FWPM_SUBSCRIPTION_FLAGS` deliberately stays non-Flags.
+Publication and ordinary full-image qualification remain pending; actual
+control is 9709 and new cohort credit is zero. No new reader gap was observed.
+
+Existing WinInet global alias closure, namespace/external identities, PERF
+nominal fields, U2 initialized extents/field-relative counts, HRESULT/VARCMP
+signed-storage semantics, contextual handle lifetime and nine CLR
+compatibility facts remain explicit holds. The December 8 CsWin32 source
+freshness check at `7f9321aaa9ccb031f2cc8442eb18088458cc1bc4` finds the four
+relevant consumer files byte-identical to the executed pinned controls.
+That is source freshness, not a new consumer execution or policy approval;
+the earlier namespace/ref-field/HRESULT/storage evidence is not dismissed
+as already fixed upstream. Audio/Netcfg unchanged-MIDL baseline drift and
+native-direction corrections remain separate. None prevents unrelated
+supported source authoring, and none classifies all remaining records.
+
 ## Current source-owner batches: classify the residue before proposing readers
 
 The current [cross-category inventory](RECOVERY.md#current-cross-category-inventory)

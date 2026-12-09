@@ -1,5 +1,89 @@
 # Working-first recovery and sidecar reduction
 
+## Current overall checkpoint and eight-producer WFP continuation
+
+The actual-qualified source control is
+`97091e4664beeaaa4511ca8f5e8f1ac34c919525` (ordinary run `48025429860`).
+The source-inventory starting point is `60188deb6ed2c22b14a5df028897b3a941a5d2aa`;
+the independently retained OLD WinMD comparison is
+`4390a35a04c7712b58321ad40f8285801a831ee3`. These are distinct baselines,
+even where their source counts coincide. Older sections below describe their
+own checkpoints; they do not supersede this current inventory.
+
+| Non-header input | Original source inputs | Actual-qualified 9709 | Proposed working source |
+| --- | ---: | ---: | ---: |
+| LastError rows | 3,362 | 6 | 6 |
+| Availability rows | 17,070 | 519 | 519 |
+| Manual-library rows | 385 | 175 | 175 |
+| Emitter member remaps | 2,295 | 1,219 | 1,219 |
+| Enum JSON records | 1,070 | 269 | 269 |
+| Named enum producers / use extensions | 1,000 / 70 | 252 / 17 | 244 / 25 |
+| Explicit enum descriptors / use records | 5,133 / 2,324 | 1,859 / 713 | 1,796 / 713 |
+| Enum auto-population rules | 309 | 68 | 68 |
+| autoTypes records | 444 | 436 | 436 |
+| Callback alias pairs | 27 | 4 | 4 |
+| Namespace assignments | 2,462 | 2,259 | 2,259 |
+
+These are net input counts, not uniformly new migrated facts: native
+redundancies and ineffective-input retirement remain separately credited.
+The actual member-remap ledger stays **1,531 native transfers /80 native
+redundancies /four manual redundancies /1,538 ineffective retirements**,
+with **1,219 remaps /1,243 total emitter rows /22 ComOutPtr occurrences**.
+The proposed enum-producer transfer does not alter that ledger.
+
+The complete unmasked actual OLD-to-9709 ledger retains **4,324 ordered
+records /4,284 unique strings**, classified into 17 categories with zero
+mechanically unclassified records. Classification is not compatibility
+approval. Of 1,607 enum-to-native-storage records, 1,593 retain width and
+signedness and 14 retain width with different signedness; no width or pointer
+depth changes were found. The 33 LastError additions are separately verified
+without changing module, entrypoint, calling convention or other import
+options. The actual complete API remains SHA256 `F30682C9...`, the hosted
+patch `3492A56E...`, and all 899,133 actual metadata rows remain accounted.
+Whole-project comparison receipt SHA256:
+`F13DE1729D15AD914C88420E2AC25FACFC374871BC64D62FD002D81D6D18DDF6`.
+
+The next coherent local cohort moves **eight producers /57 genuine members**
+through authoritative `iketypes.idl`, `ipsectypes.idl` and `fwpmtypes.idl`
+and their real generated headers: `IKEEXT_CERT_FLAGS`, `IKEEXT_CERT_AUTH`,
+`IKEEXT_POLICY_FLAG`, `IPSEC_SA_BUNDLE_FLAGS`, `IPSEC_POLICY_FLAG`,
+`IPSEC_DOSP_FLAGS`, `FWPM_SUBSCRIPTION_FLAGS` and `FWPM_FILTER_FLAGS`.
+Subscription remains non-Flags, filter NONE remains zero, and every producer
+uses the native unsigned-long storage. All **19 nominal field uses remain
+sidecars**; there is no use, whole-record or member-remap retirement credit.
+Six nonexistent legacy descriptors are separately ineffective; correctly
+spelled native constants and newer unselected flags remain ordinary constants.
+
+Complete selected-SDK patch replay and production-switch MIDL generation
+match all three retained baselines and additive-only candidates. Complete WFP
+ingestion explicitly admits the two new pre-MIDL patch assets alongside the
+existing IKE patch; three owning-patch regression cases verify that recipe
+and reproduce every authored IDL byte from the selected SDK. Complete WFP
+scrapes/constants on x86/x64/ARM64 preserve all ordinary constants, all prior
+native producers and all 19 use remaps. The only main-source differences are
+27 line-derived anonymous locators per architecture (81 total); owner-path
+relocations are 241 per target. Full bounded emitted APIs are equal without
+masks, and all 6,209 bounded metadata rows are verified. Physical encoding is
+not identical: referenced Blob encoding shrinks 14 bytes and alignment grows
+two, giving metadata-end delta -12 with complete outer-PE accounting. This
+does not predict the eventual actual full image. MSVC C/C++ modern/downlevel
+checks preserve all non-timestamp bytes in 36 objects across 12 groups.
+
+The three new architecture-specific producer regressions and the three prior
+Kerberos regressions pass. The new cases cover all 98 real macro-family
+constants, seven Flags producers and the non-Flags subscription producer;
+the complete production proof, not fabricated fixture structs, covers the
+19 nominal uses. Initial private replay-envelope/fixture-context/retention
+mistakes and the refused old zero-encoding-delta assumption are retained,
+not classified as reader gaps. The unchanged derived-Blob verifier passes
+self/reverse and five semantic/PE mutation-refusal controls.
+
+**Publication and ordinary actual qualification of this eight-producer
+cohort remain pending; actual control and new cohort credit stay at 9709
+and zero.** No production reader/helper, namespace policy, CI policy or
+performance policy changes are included. Native/consumer/semantic holds in
+[PROBLEMS.md](PROBLEMS.md) remain explicit; supported authoring is not exhausted.
+
 ## Five honest native SAL transfers after qualified 343f
 
 The next scoped subset retires five complete member-remap rows using existing
@@ -1327,15 +1411,17 @@ transfers and 16 already-native enum-scope redundancies below.
 
 ## Current cross-category inventory
 
-Counts are actual input records/occurrences, not unique APIs; properties can
-overlap. None of these raw totals is a count of demonstrated reader gaps.
+The qualified-9709 counts below supersede the earlier mixed checkpoint
+inventory; the pending WFP source delta is distinguished explicitly.
+Counts are input records/occurrences, not unique APIs; properties can overlap.
+None of these raw totals is a count of demonstrated reader gaps.
 
 | Input | Current retained inventory | Classification and concrete boundary |
 | --- | --- | --- |
 | `autoTypes.json` | 436 records; 424 `NativeTypedef` properties (409 true, 15 false), 12 absent; 147 `CloseApi`, 223 invalid-value lists, 10 `AlsoUsableFor` properties | Mixed explicit nominal-projection/namespace choices and contextual lifetime semantics. Native storage/alias discovery already exists in `NativeTypedefs`; copying type-wide cleanup to borrowed and owned producers would be wrong. HMODULE from LoadLibrary and GetModuleHandle cannot share an inferred ownership claim. AlsoUsableFor requires compiler-resolved canonical-compatible aliases; matching width alone does not qualify every strict handle conversion. |
-| `enums.json` | 269 records: 259 definition/member producers, one native `EApiCategories` Flags-only record, nine existing-enum use extensions; 1,876 explicit member records, 721 use records, 70 auto-population rules | Ordinary owner authoring remains with existing enum/association vocabulary, alongside specific closure/projection holds. The extensions comprise five records backed by four still-manual enum producers and four Cloud Files record-wrapper projections; these are not 269 unsupported annotations. HDC_MAP_MODE moved after source review proved its three newly exposed public aliases correct; the raw parity-failure repro remains. FONT_CLIP_PRECISION is separately mixed: its native members/uses moved, but its non-SDK compatibility alias remains an emitter addition. Native member provenance, owner/include closure and native storage must be checked per group; explicit legacy aliases must not be invented as SDK constants. |
+| `enums.json` | Qualified 9709: 269 records, 252 named producers, 17 use extensions, 1,859 explicit descriptors, 713 use records, 68 auto-population rules. Pending WFP: 244 named producers, 25 extensions, 1,796 descriptors; all other totals unchanged. | Ordinary native-owner authoring remains alongside precise closure/projection holds; these are not 269 unsupported annotations. Eight genuine producers now have locally qualified authoritative IDL/header carriers while retaining all 19 nominal-use sidecars. FONT_CLIP_PRECISION's non-SDK alias remains an emitter addition. Native member provenance, owner/include closure and storage require per-group proof; legacy aliases are not invented as SDK constants. |
 | `functionPointerFixups.json` | Four alias pairs; two request pointer-level reduction | Current task generates four remaps/exclusions plus the two reductions. PTHREAD_START_ROUTINE/LPTHREAD_START_ROUTINE and the other exact pairs require whole alias/partition/public-name proof before retirement; generic callback SAL recovery alone is not that proof. No new callback annotation is needed. |
-| `emitter.settings.rsp` | 1,267 rows: 11 type imports, 13 enum additions, no flag requests, 1,243 member remaps | Mixed native/SAL/enum authoring and projection/compatibility decisions, including the exact non-SDK CLIP_DFA_OVERRIDE alias. Includes 121 AssociatedEnum, 24 ComOutPtr and 30 NativeArrayInfo occurrences; deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The other 13 scope requests are not all native enum-class facts. |
+| `emitter.settings.rsp` | 1,243 rows: 11 type imports, 13 enum additions, no flag requests, 1,219 member remaps; 22 ComOutPtr occurrences | Mixed native/SAL/enum authoring and projection/compatibility decisions, including the non-SDK CLIP_DFA_OVERRIDE alias. Deferred field-relative counts and nine CLR exception selectors remain separate. No ContainsInteriorPointers rows remain here. The 13 enum additions are not all native enum-class facts. |
 | `scraper.settings.rsp` | 542 remaps, 51 type overrides, 114 exclusions, nine auto-remap exclusions, plus two configuration options | Mixed native relationships and explicit compatibility policy. Native tag discovery is per translation unit; a partial-partition match is insufficient to delete global cross-partition routing. ABI namespace flattening, DWORD_PTR/UIntPtr projection and explicit exclusions are different from a missing native typedef. Its last explicit module override moved to the real avrfsdk owner above. |
 | `ConstantsScraper.settings.rsp` | 614 rows: 15 attributes, 445 type overrides, 154 exclusions | Native constant-value/width authoring remains alongside deliberate constant-surface exclusions. HRESULT/NTSTATUS native type hints and address-family ushort overrides are concrete examples, not evidence that every row requires new syntax. |
 | Namespace and external type identity | 2,259 namespace assignments; the 11 emitter type imports above | Projector/assembly ownership, including external WinRT contract identities. Do not invent C++ namespaces or native declarations to encode them. |
