@@ -333,19 +333,31 @@ class Program
                     }
                 string constantsOutput = Path.ChangeExtension(outputFile, ".headerConstants.cs");
                 if (File.Exists(constantsOutput)) File.Delete(constantsOutput);
+                string originsOutput = Path.ChangeExtension(outputFile, ".headerConstantOrigins.json");
+                if (File.Exists(originsOutput)) File.Delete(originsOutput);
                 var constantNames = emittedEnumNames.SelectMany(name => annotations.EnumGroups[name].members)
                     .Select(member => member.name)
                     .Distinct(StringComparer.Ordinal).OrderBy(name => name, StringComparer.Ordinal).ToArray();
                 if (constantNames.Length != 0)
                 {
                     using var stream = File.Create(constantsOutput);
-                    using var writer = new MetadataUtils.ConstantWriter(stream, ns, companionHeader, new Dictionary<string, string>());
+                    using var writer = new MetadataUtils.ConstantWriter(stream, ns,
+                        MetadataUtils.ScraperUtils.HeaderConstantOriginMarker + Environment.NewLine + companionHeader,
+                        new Dictionary<string, string>());
                     foreach (string name in constantNames)
                     {
                         var constant = annotations.EnumConstants[name];
                         writer.AddValue(constant.Type, name, constant.Value);
                     }
                 }
+                if (constantNames.Length != 0)
+                    MetadataUtils.ScraperUtils.WriteHeaderConstantOrigins(constantsOutput, enumOutput,
+                        constantNames.Where(annotations.EnumConstantOrigins.ContainsKey).Select(name =>
+                        {
+                            var origin = annotations.EnumConstantOrigins[name];
+                            origin.Namespace = ns;
+                            return origin;
+                        }));
 
                 string globalsOutput = Path.ChangeExtension(outputFile, ".headerGlobals.cs");
                 if (File.Exists(globalsOutput)) File.Delete(globalsOutput);

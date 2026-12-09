@@ -4,6 +4,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
+using Newtonsoft.Json;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -12,6 +14,83 @@ namespace MetadataUtils
 {
     public static class ScraperUtils
     {
+        public const string HeaderConstantOriginMarker = "// Win32Metadata.HeaderConstantOrigins=v1";
+
+        public sealed class HeaderConstantOrigin
+        {
+            public string Name { get; set; }
+            public string Namespace { get; set; }
+            public string Header { get; set; }
+            public string HeaderHash { get; set; }
+            public string Type { get; set; }
+            public string Value { get; set; }
+        }
+
+        private sealed class HeaderConstantOriginFile
+        {
+            public int Version { get; set; }
+            public string BindingHash { get; set; }
+            public string EnumHash { get; set; }
+            public HeaderConstantOrigin[] Origins { get; set; }
+        }
+
+        private static string OriginHash(string path) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
+
+        public static void WriteHeaderConstantOrigins(string bindings, string enums, IEnumerable<HeaderConstantOrigin> origins)
+        {
+            File.WriteAllText(bindings.Replace(".headerConstants.cs", ".headerConstantOrigins.json", StringComparison.Ordinal),
+                JsonConvert.SerializeObject(new HeaderConstantOriginFile
+                {
+                    Version = 1, BindingHash = OriginHash(bindings), EnumHash = OriginHash(enums),
+                    Origins = origins.Select(origin => new HeaderConstantOrigin
+                    {
+                        Name = origin.Name, Namespace = origin.Namespace, Type = origin.Type, Value = origin.Value,
+                        Header = Path.GetRelativePath(Path.GetDirectoryName(bindings), origin.Header),
+                        HeaderHash = origin.HeaderHash,
+                    }).ToArray(),
+                }, Formatting.Indented));
+        }
+
+        internal static HeaderConstantOrigin[] GetHeaderConstantOrigins(string directory)
+        {
+            var result = new List<HeaderConstantOrigin>();
+            var headerHashes = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string origins in Directory.GetFiles(directory, "*.headerConstantOrigins.json", SearchOption.AllDirectories))
+                if (!File.Exists(origins.Replace(".headerConstantOrigins.json", ".headerConstants.cs", StringComparison.Ordinal)))
+                    throw new InvalidOperationException($"Orphan native constant origins '{origins}'; regenerate the header companions.");
+            foreach (string bindings in Directory.GetFiles(directory, "*.headerConstants.cs", SearchOption.AllDirectories))
+            {
+                string origins = bindings.Replace(".headerConstants.cs", ".headerConstantOrigins.json", StringComparison.Ordinal);
+                bool marked = File.ReadAllText(bindings).Contains(HeaderConstantOriginMarker, StringComparison.Ordinal);
+                if (!marked && !File.Exists(origins)) continue;
+                string enums = bindings.Replace(".headerConstants.cs", ".headerEnums.cs", StringComparison.Ordinal);
+                if (!marked || !File.Exists(origins) || !File.Exists(enums))
+                    throw new InvalidOperationException($"Missing or stale native constant origins for '{bindings}'; regenerate the header companions.");
+                var facts = JsonConvert.DeserializeObject<HeaderConstantOriginFile>(File.ReadAllText(origins));
+                if (facts == null || facts.Version != 1 || facts.Origins == null ||
+                    facts.BindingHash != OriginHash(bindings) || facts.EnumHash != OriginHash(enums))
+                    throw new InvalidOperationException($"Stale native constant origins for '{bindings}'; regenerate the header companions.");
+                var tree = CSharpSyntaxTree.ParseText(File.ReadAllText(bindings), path: bindings);
+                var fields = ApiConstants(tree).ToDictionary(ConstantIdentity, StringComparer.Ordinal);
+                foreach (var fact in facts.Origins)
+                {
+                    if (fact == null || string.IsNullOrEmpty(fact.Header) ||
+                        string.IsNullOrEmpty(fact.Name) || string.IsNullOrEmpty(fact.Namespace) ||
+                        !fields.TryGetValue(fact.Namespace + "." + fact.Name, out var field) ||
+                        field.Declaration.Type.ToString() != fact.Type ||
+                        field.Declaration.Variables.Single().Initializer?.Value.ToString() != fact.Value)
+                        throw new InvalidOperationException($"Unproven native constant origin in '{origins}'.");
+                    fact.Header = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(bindings), fact.Header));
+                    if (!headerHashes.TryGetValue(fact.Header, out string hash))
+                        headerHashes.Add(fact.Header, hash = OriginHash(fact.Header));
+                    if (hash != fact.HeaderHash)
+                        throw new InvalidOperationException($"Stale native defining header '{fact.Header}'; regenerate the header companions.");
+                    result.Add(fact);
+                }
+            }
+            return result.ToArray();
+        }
+
         [Flags]
         public enum NameOptions
         {

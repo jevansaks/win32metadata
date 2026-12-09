@@ -22,6 +22,8 @@ namespace Win32MetadataScraper
         private readonly HashSet<string> nativeEnums = new(StringComparer.Ordinal);
         public Dictionary<string, EnumObject> EnumGroups { get; } = new(StringComparer.Ordinal);
         public Dictionary<string, (string Type, string Value)> EnumConstants { get; } = new(StringComparer.Ordinal);
+        public Dictionary<string, ScraperUtils.HeaderConstantOrigin> EnumConstantOrigins { get; } = new(StringComparer.Ordinal);
+        private readonly HashSet<string> unprovenConstantOrigins = new(StringComparer.Ordinal);
         public Dictionary<string, List<string>> AssociatedConstants { get; } = new(StringComparer.Ordinal);
         private readonly List<(Decl Declaration, Attr Attribute, string Name)> constantAssociations = new();
         private readonly Dictionary<string, (string Version, Cursor Source)> supportedFunctions = new(StringComparer.Ordinal);
@@ -459,6 +461,21 @@ namespace Win32MetadataScraper
             if (this.EnumConstants.TryGetValue(name, out var existing) && existing != constant)
                 throw Error(attribute, $"Conflicting native values for enum constituent '{name}'.");
             this.EnumConstants[name] = constant;
+            var origin = this.declarationPrefixes.GetConstantOrigin(name, argument);
+            if (origin == null)
+            {
+                this.unprovenConstantOrigins.Add(name);
+                this.EnumConstantOrigins.Remove(name);
+            }
+            else if (!this.unprovenConstantOrigins.Contains(name))
+            {
+                if (this.EnumConstantOrigins.TryGetValue(name, out var previous) &&
+                    (previous.Header != origin.Header || previous.HeaderHash != origin.HeaderHash))
+                    throw Error(attribute, $"Ambiguous native defining header for enum constituent '{name}'.");
+                origin.Type = type;
+                origin.Value = constant.Value;
+                this.EnumConstantOrigins[name] = origin;
+            }
             return bits;
         }
 

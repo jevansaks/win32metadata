@@ -585,6 +585,13 @@ Rules:
   names can appear in multiple projected groups without native name collisions.
   Only this generated backing source bypasses early enum-member constant removal;
   legacy and manual sources retain their existing binding and suppression behavior.
+- Generated private `.headerConstantOrigins.json` facts can retain compiler-proven
+  physical defining-header ownership independently of a constituent's public enum
+  namespace. These are tooling carriers, not header vocabulary or public metadata.
+  Cross-partition aliases require an unambiguous exact defining header and matching
+  header/backing/enum content identities; stale or missing versioned companions
+  refuse instead of supplying inferred provenance. No basename/global fallback
+  or public enum namespace change is implied.
 - Use `enum class` only when the SDK declaration is already scoped or a new native API
   intentionally defines scoped semantics; do not use it merely to wrap constants.
 - Metadata-only constants use guarded annotated `constexpr`/`const` declarations while

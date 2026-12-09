@@ -65,6 +65,21 @@ namespace. Such aliases use that owner's native backing type, not the projected
 enum storage or an unrelated namespace's same-spelled compiler fact. This
 ownership is checked before the emitter's existing namespace movement.
 
+Generated `.headerConstantOrigins.json` companions independently retain Clang
+physical spelling origins for directly defined macro constituents. Exact defining
+directives, full companion-relative header paths and content hashes authenticate native ownership;
+the public enum namespace is not the native header owner. The constants scraper
+may bind an otherwise ineligible cross-partition alias only to one proven native
+owner in that traversed physical header, retaining the native type and public
+alias namespace. Ambiguous owners refuse. These private JSON facts never enter
+the public C# or metadata compilation.
+The versioned backing marker requires matching origin, backing and enum hashes;
+missing or stale companions refuse and must be regenerated. Unmarked legacy
+companions retain only the prior conservative same-namespace eligibility, never
+the cross-partition extension. The producer deletes obsolete origin companions
+when rewriting outputs. Unproven expression origins do not enable cross-owner
+aliases; no global or basename-only lookup supplies missing provenance.
+
 The base settings passed into ConstantsScraper are defined within [baseSettings.ConstantsScraper.rsp](../sources/GeneratorSdk/tools/assets/scraper/baseSettings.ConstantsScraper.rsp).
 
 Project-specific settings are included within [ConstantsScraper.settings.rsp](../generation/WinSDK/ConstantsScraper.settings.rsp).

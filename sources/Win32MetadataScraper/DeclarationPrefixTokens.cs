@@ -1,6 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.IO;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
 using ClangSharp;
 using ClangSharp.Interop;
 
@@ -22,10 +26,39 @@ namespace Win32MetadataScraper
             public string Text { get; }
         }
         private readonly Dictionary<CXFile, Token[]> files = new();
+        private readonly Dictionary<CXFile, (byte[] Bytes, string Hash)> constantSources = new();
         private TranslationUnit translationUnit;
 
         public DeclarationPrefixTokens(TranslationUnit translationUnit) =>
             this.translationUnit = translationUnit ?? throw new ArgumentNullException(nameof(translationUnit));
+
+        public MetadataUtils.ScraperUtils.HeaderConstantOrigin GetConstantOrigin(string name, Cursor expression)
+        {
+            expression.Location.GetSpellingLocation(out var file, out _, out _, out uint offset);
+            string path = file.Name.ToString();
+            if (string.IsNullOrEmpty(path) || !Path.IsPathFullyQualified(path))
+                return null;
+            if (!this.constantSources.TryGetValue(file, out var source))
+            {
+                var contents = this.translationUnit.Handle.GetFileContents(file, out _);
+                if (contents.IsEmpty) return null;
+                var bytes = contents.ToArray();
+                source = (bytes, Convert.ToHexString(SHA256.HashData(bytes)));
+                this.constantSources.Add(file, source);
+            }
+            int end = checked((int)offset);
+            if (end > source.Bytes.Length) return null;
+            int start = end;
+            while (start > 0 && source.Bytes[start - 1] != '\n') start--;
+            // Only the compiler's exact defining directive proves macro ownership.
+            string prefix = Encoding.UTF8.GetString(source.Bytes, start, end - start);
+            if (!Regex.IsMatch(prefix, @"\A\s*#\s*define\s+" + Regex.Escape(name) + @"(?:\s|$)"))
+                return null;
+            return new MetadataUtils.ScraperUtils.HeaderConstantOrigin
+            {
+                Name = name, Header = Path.GetFullPath(path), HeaderHash = source.Hash,
+            };
+        }
 
         public uint GetDeclarationStart(Decl declaration, Attr annotation, bool allowMidlVirtual = false)
         {
@@ -81,6 +114,7 @@ namespace Win32MetadataScraper
         public void Dispose()
         {
             this.files.Clear();
+            this.constantSources.Clear();
             this.translationUnit = null;
         }
 

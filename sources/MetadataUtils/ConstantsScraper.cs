@@ -95,6 +95,7 @@ namespace MetadataUtils
             private HashSet<string> deferredHeaderGlobals = new(StringComparer.Ordinal);
             private HashSet<string> compilerOnlyConstants = new(StringComparer.Ordinal);
             private Dictionary<string, string> compilerConstantTypes = new(StringComparer.Ordinal);
+            private ScraperUtils.HeaderConstantOrigin[] headerConstantOrigins = Array.Empty<ScraperUtils.HeaderConstantOrigin>();
 
             private List<EnumObject> enumObjectsFromJsons = new();
             private HashSet<string> headerEnumMemberNames = new(StringComparer.Ordinal);
@@ -158,6 +159,7 @@ namespace MetadataUtils
 
                 this.writtenConstants = ScraperUtils.GetConstants(scraperOutputDir, out this.deferredHeaderGlobals,
                     out this.compilerOnlyConstants, out this.compilerConstantTypes);
+                this.headerConstantOrigins = ScraperUtils.GetHeaderConstantOrigins(scraperOutputDir);
 
                 this.CleanExistingFiles();
 
@@ -962,6 +964,22 @@ namespace MetadataUtils
                                     string identity = currentNamespace + "." + otherName;
                                     if (this.headerEnumMemberIdentities.Contains(identity))
                                         this.compilerConstantTypes.TryGetValue(identity, out otherType);
+                                    if (otherType == null)
+                                    {
+                                        var origins = this.headerConstantOrigins.Where(origin => origin.Name == otherName &&
+                                            string.Equals(origin.Header, Path.GetFullPath(header), StringComparison.OrdinalIgnoreCase) &&
+                                            this.headerEnumMemberIdentities.Contains(origin.Namespace + "." + otherName) &&
+                                            this.compilerConstantTypes.TryGetValue(origin.Namespace + "." + otherName, out string type) &&
+                                            type == origin.Type).ToArray();
+                                        var owners = origins.Select(origin => (origin.Namespace, origin.Type, origin.Value)).Distinct().ToArray();
+                                        if (owners.Length > 1)
+                                            throw new InvalidOperationException($"Ambiguous native binding ownership for '{otherName}' in '{header}'.");
+                                        if (owners.Length == 1)
+                                        {
+                                            otherType = owners[0].Type;
+                                            otherName = "global::" + owners[0].Namespace + ".Apis." + otherName;
+                                        }
+                                    }
                                 }
                                 else
                                 {

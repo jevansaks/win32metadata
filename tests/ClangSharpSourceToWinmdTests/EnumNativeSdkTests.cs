@@ -2303,6 +2303,188 @@ typedef LPCWSTR PCWSTR;
             }
         }
 
+        [DataTestMethod]
+        [DataRow("i686-pc-windows-msvc")]
+        [DataRow("x86_64-pc-windows-msvc")]
+        [DataRow("aarch64-pc-windows-msvc")]
+        public void RpcSecurityLevels_SeparatePartitionsPreserveNativeOrigins(string target)
+        {
+            using var fixture = new RpcOriginFixture(target);
+            byte[]? first = null;
+            var companions = Directory.GetFiles(fixture.Generated, "*.header*")
+                .ToDictionary(path => path, File.ReadAllBytes);
+            foreach (bool reverse in new[] { false, true })
+            {
+                fixture.Scrape(reverse: reverse);
+                string path = fixture.Fixture.Emit();
+                byte[] bytes = File.ReadAllBytes(path);
+                using (var pe = new PEReader(new MemoryStream(bytes)))
+                {
+                    var reader = pe.GetMetadataReader();
+                    var api = reader.TypeDefinitions.Select(reader.GetTypeDefinition).Single(type =>
+                        reader.GetString(type.Name) == "Apis" && reader.GetString(type.Namespace) == "Windows.Win32.System.Rpc");
+                    var fields = api.GetFields().Select(reader.GetFieldDefinition).ToArray();
+                    var suffixes = new[] { "DEFAULT", "NONE", "CONNECT", "CALL", "PKT", "PKT_INTEGRITY", "PKT_PRIVACY" };
+                    CollectionAssert.AreEqual(new[] { "OrdinaryValue" }
+                        .Concat(suffixes.Select(suffix => "RPC_C_PROTECT_LEVEL_" + suffix)).Append("OrdinaryAlias").ToArray(),
+                        fields.Select(field => reader.GetString(field.Name)).ToArray(), "Complete ordinary order, without backing exports.");
+                    for (int i = 0; i < fields.Length; i++)
+                    {
+                        var field = fields[i];
+                        bool alias = i > 0 && i < 8;
+                        Assert.AreEqual(FieldAttributes.Public | FieldAttributes.Static | FieldAttributes.Literal | FieldAttributes.HasDefault,
+                            field.Attributes);
+                        EnumAssociationHeaderTests.AssertSignature(reader, field.Signature, 0,
+                            alias ? SignatureTypeCode.Int32 : SignatureTypeCode.UInt32);
+                        Assert.AreEqual(0, field.GetCustomAttributes().Count);
+                        var value = reader.GetConstant(field.GetDefaultValue());
+                        Assert.AreEqual(alias ? ConstantTypeCode.Int32 : ConstantTypeCode.UInt32, value.TypeCode);
+                        Assert.AreEqual(alias ? i - 1 : 17, reader.GetBlobReader(value.Value).ReadInt32());
+                    }
+                    foreach (var expected in new[] { (Name: "RPC_C_AUTHN_LEVEL", Count: 7), (Name: "RPC_C_IMP_LEVEL", Count: 5) })
+                    {
+                        var type = NativeTypedefHeaderTests.Type(reader, expected.Name);
+                        Assert.AreEqual("Windows.Win32.System.Com", reader.GetString(type.Namespace));
+                        Assert.AreEqual(0, type.GetCustomAttributes().Count);
+                        var members = type.GetFields().Select(reader.GetFieldDefinition).ToArray();
+                        Assert.AreEqual(expected.Count + 1, members.Length);
+                        EnumAssociationHeaderTests.AssertSignature(reader, members.Single(member =>
+                            reader.GetString(member.Name) == "value__").Signature, 0, SignatureTypeCode.UInt32);
+                        int index = 0;
+                        foreach (var member in members.Where(member => reader.GetString(member.Name) != "value__"))
+                        {
+                            Assert.AreEqual(0, member.GetCustomAttributes().Count);
+                            var value = reader.GetConstant(member.GetDefaultValue());
+                            Assert.AreEqual(ConstantTypeCode.UInt32, value.TypeCode);
+                            Assert.AreEqual((uint)index++, reader.GetBlobReader(value.Value).ReadUInt32());
+                        }
+                    }
+                    Assert.IsFalse(reader.TypeDefinitions.Select(reader.GetTypeDefinition)
+                        .Any(type => reader.GetString(type.Name).Contains("Origin", StringComparison.Ordinal)));
+                }
+                if (first == null) first = bytes;
+                else CollectionAssert.AreEqual(first, bytes, "Repeated/reordered consumption changes no metadata byte.");
+                foreach (var companion in companions)
+                    CollectionAssert.AreEqual(companion.Value, File.ReadAllBytes(companion.Key));
+                Save(path, "rpc-two-real-partitions-" + target + "-" + reverse);
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow("missing")]
+        [DataRow("header")]
+        [DataRow("backing")]
+        [DataRow("orphan")]
+        public void RpcSecurityLevels_StaleGeneratedOriginsRefuse(string mutation)
+        {
+            using var fixture = new RpcOriginFixture("x86_64-pc-windows-msvc");
+            string origins = Path.Combine(fixture.Generated, "Com.headerConstantOrigins.json");
+            Assert.IsTrue(File.Exists(origins), "The actual producer must generate the private carrier.");
+            switch (mutation)
+            {
+                case "missing": File.Delete(origins); break;
+                case "header": File.AppendAllText(fixture.RpcHeader, "\n// changed after native parsing\n"); break;
+                case "backing": File.AppendAllText(Path.Combine(fixture.Generated, "Com.headerConstants.cs"), "\n// stale\n"); break;
+                case "orphan": File.Delete(Path.Combine(fixture.Generated, "Com.headerConstants.cs")); break;
+            }
+            Assert.ThrowsException<InvalidOperationException>(() => fixture.Scrape());
+        }
+
+        [TestMethod]
+        public void RpcSecurityLevels_SameBasenameDoesNotProveNativeOwnership()
+        {
+            using var fixture = new RpcOriginFixture("x86_64-pc-windows-msvc");
+            string otherDirectory = Path.Combine(fixture.Fixture.DirectoryPath, "unrelated");
+            Directory.CreateDirectory(otherDirectory);
+            string impostor = Path.Combine(otherDirectory, Path.GetFileName(fixture.RpcHeader));
+            File.Copy(fixture.RpcHeader, impostor);
+            fixture.Scrape(rpcHeader: impostor);
+            using var pe = new PEReader(File.OpenRead(fixture.Fixture.Emit()));
+            var reader = pe.GetMetadataReader();
+            var api = reader.TypeDefinitions.Select(reader.GetTypeDefinition).Single(type =>
+                reader.GetString(type.Name) == "Apis" && reader.GetString(type.Namespace) == "Windows.Win32.System.Rpc");
+            CollectionAssert.AreEqual(new[] { "OrdinaryValue", "OrdinaryAlias" },
+                api.GetFields().Select(reader.GetFieldDefinition).Select(field => reader.GetString(field.Name)).ToArray());
+        }
+
+        [TestMethod]
+        public void RpcSecurityLevels_AmbiguousGeneratedBindingOwnersRefuse()
+        {
+            using var fixture = new RpcOriginFixture("x86_64-pc-windows-msvc");
+            fixture.Produce("Other", "Windows.Win32.System.Other", fixture.ComHeader);
+            var refusal = Assert.ThrowsException<InvalidOperationException>(() => fixture.Scrape());
+            StringAssert.Contains(refusal.Message, "Ambiguous native binding ownership");
+        }
+
+        [TestMethod]
+        public void RpcSecurityLevels_RegenerationRemovesObsoleteOrigins()
+        {
+            using var fixture = new RpcOriginFixture("x86_64-pc-windows-msvc");
+            string origins = Path.Combine(fixture.Generated, "Com.headerConstantOrigins.json");
+            Assert.IsTrue(File.Exists(origins));
+            File.WriteAllText(fixture.ComHeader, "#include \"rpcdce.h\"\n");
+            fixture.Produce("Com", "Windows.Win32.System.Com", fixture.ComHeader);
+            Assert.IsFalse(File.Exists(origins));
+            Assert.IsFalse(File.Exists(Path.Combine(fixture.Generated, "Com.headerConstants.cs")));
+        }
+
+        private sealed class RpcOriginFixture : IDisposable
+        {
+            public LastErrorHeaderTests.Fixture Fixture { get; } = new();
+            public string Generated => Path.GetDirectoryName(this.Fixture.GeneratedSource)!;
+            public string RpcHeader { get; }
+            public string ComHeader { get; }
+            private readonly string target;
+
+            public RpcOriginFixture(string target)
+            {
+                this.target = target;
+                string root = Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK", "RecompiledIdlHeaders");
+                string rpc = File.ReadAllText(Path.Combine(root, "shared", "rpcdce.h"));
+                string com = File.ReadAllText(Path.Combine(root, "um", "combaseapi.h"));
+                var constants = Regex.Matches(rpc, @"(?m)^#define RPC_C_(?:AUTHN|IMP|PROTECT)_LEVEL_[A-Z_]+\s+[^\r\n]+");
+                Assert.AreEqual(19, constants.Count);
+                this.RpcHeader = Path.Combine(this.Fixture.DirectoryPath, "rpcdce.h");
+                this.ComHeader = Path.Combine(this.Fixture.DirectoryPath, "combaseapi.h");
+                File.WriteAllText(this.RpcHeader, "#pragma once\n#define OrdinaryValue 17UL\n" +
+                    string.Join("\n", constants.Cast<Match>().Select(match => match.Value)) + "\n#define OrdinaryAlias OrdinaryValue\n");
+                File.WriteAllText(this.ComHeader, "#include \"rpcdce.h\"\ntypedef unsigned long DWORD;\n" +
+                    string.Join("\n", new[] { "RPC_C_AUTHN_LEVEL", "RPC_C_IMP_LEVEL" }
+                        .Select(name => Slice(com, @"(?m)^_Win32_Enum_\(" + name + @",[^\r\n]+"))) + "\n");
+                this.Produce("Rpc", "Windows.Win32.System.Rpc", this.RpcHeader);
+                this.Produce("Com", "Windows.Win32.System.Com", this.ComHeader);
+            }
+
+            public void Produce(string partition, string ns, string header)
+            {
+                string source = Path.Combine(this.Fixture.DirectoryPath, partition + ".cpp");
+                File.WriteAllText(source, "#include \"win32metadata_annotations.h\"\n#include \"" + Path.GetFileName(header) + "\"\n");
+                string rsp = Path.Combine(this.Fixture.DirectoryPath, partition + ".rsp");
+                File.WriteAllText(rsp, "--file\n" + source + "\n--output\n" + Path.Combine(this.Generated, partition + ".cs") +
+                    "\n--namespace\n" + ns + "\n--language\nc++\n--std\nc++17\n--methodClassName\nApis\n--include-directory\n" +
+                    this.Fixture.DirectoryPath + "\n--traverse\n" + header +
+                    "\n--config\ncompatible-codegen\ngenerate-cpp-attributes\n--additional\n-DWIN32METADATA\n-target\n" + this.target);
+                string scraper = Path.Combine(AppContext.BaseDirectory,
+                    System.Runtime.InteropServices.RuntimeInformation.RuntimeIdentifier, "Win32MetadataScraper.dll");
+                var result = LastErrorHeaderTests.Run("dotnet", scraper,
+                    Path.Combine(this.Fixture.DirectoryPath, partition + ".remaps.rsp"), "@" + rsp);
+                Assert.AreEqual(0, result.ExitCode, result.Output);
+            }
+
+            public void Scrape(bool reverse = false, string? rpcHeader = null)
+            {
+                var headers = new[] { (Header: rpcHeader ?? this.RpcHeader, Namespace: "Windows.Win32.System.Rpc"),
+                    (Header: this.ComHeader, Namespace: "Windows.Win32.System.Com") };
+                MetadataUtils.ConstantsScraper.ScrapeConstants(Array.Empty<string>(), "Windows.Win32.System.Rpc",
+                    this.Generated, "using System;", new HashSet<string>(),
+                    (reverse ? headers.Reverse() : headers).ToDictionary(header => header.Header, header => header.Namespace),
+                    new Dictionary<string, string>(), new Dictionary<string, string>(), new Dictionary<string, string>(),
+                    new Dictionary<string, string>());
+            }
+
+            public void Dispose() => this.Fixture.Dispose();
+        }
+
         private static string RpcSecurityLevelSource(bool associateUses, bool includeGroups = true)
         {
             string root = LastErrorHeaderTests.RepositoryRoot();
