@@ -94,9 +94,11 @@ namespace MetadataUtils
             private Dictionary<string, string> writtenConstants;
             private HashSet<string> deferredHeaderGlobals = new(StringComparer.Ordinal);
             private HashSet<string> compilerOnlyConstants = new(StringComparer.Ordinal);
+            private Dictionary<string, string> compilerConstantTypes = new(StringComparer.Ordinal);
 
             private List<EnumObject> enumObjectsFromJsons = new();
             private HashSet<string> headerEnumMemberNames = new(StringComparer.Ordinal);
+            private HashSet<string> headerEnumMemberIdentities = new(StringComparer.Ordinal);
             private Dictionary<string, string> withTypes;
             private Dictionary<string, string> withAttributes;
 
@@ -151,9 +153,11 @@ namespace MetadataUtils
 
                 this.regexConstHelper = new RegexConstHelper(regexConstMakers, this);
 
+                ScraperUtils.InitializeHeaderGlobalBindings(scraperOutputDir);
                 this.scannedNamesToNamespaces = ScraperUtils.GetNameToNamespaceMap(scraperOutputDir);
 
-                this.writtenConstants = ScraperUtils.GetConstants(scraperOutputDir, out this.deferredHeaderGlobals, out this.compilerOnlyConstants);
+                this.writtenConstants = ScraperUtils.GetConstants(scraperOutputDir, out this.deferredHeaderGlobals,
+                    out this.compilerOnlyConstants, out this.compilerConstantTypes);
 
                 this.CleanExistingFiles();
 
@@ -164,6 +168,7 @@ namespace MetadataUtils
                 this.WriteEnumsAndRemaps(remaps);
 
                 this.Dispose();
+                ScraperUtils.ProjectHeaderGlobalBindings(scraperOutputDir);
                 ScraperUtils.PreserveOrdinaryConstantOwnership(scraperOutputDir);
 
                 return new ScraperResults(this.output);
@@ -503,9 +508,12 @@ namespace MetadataUtils
             {
                 // Load the enums scraped from the docs
                 this.enumObjectsFromJsons = this.LoadEnumsFromJsonFiles(enumJsonFiles);
-                this.headerEnumMemberNames = Directory.GetFiles(this.scraperOutputDir, "*.headerEnums.cs", SearchOption.AllDirectories)
-                    .SelectMany(EnumObject.LoadFromFile).SelectMany(group => group.members)
+                var headerEnums = Directory.GetFiles(this.scraperOutputDir, "*.headerEnums.cs", SearchOption.AllDirectories)
+                    .SelectMany(EnumObject.LoadFromFile).ToArray();
+                this.headerEnumMemberNames = headerEnums.SelectMany(group => group.members)
                     .Select(member => member.name).ToHashSet(StringComparer.Ordinal);
+                this.headerEnumMemberIdentities = headerEnums.SelectMany(group =>
+                    group.members.Select(member => group.@namespace + "." + member.name)).ToHashSet(StringComparer.Ordinal);
 
                 // Load a map from member names to enum obj
                 this.LoadMemberNameToEnumObjMap(this.enumObjectsFromJsons);
@@ -948,8 +956,18 @@ namespace MetadataUtils
                                 matchedToOtherName = true;
 
                                 // Compiler-only enum members are binding facts, not public constant targets.
-                                if (!this.compilerOnlyConstants.Contains(otherName) &&
-                                    this.writtenConstants.TryGetValue(otherName, out var otherType))
+                                string otherType = null;
+                                if (this.compilerOnlyConstants.Contains(otherName))
+                                {
+                                    string identity = currentNamespace + "." + otherName;
+                                    if (this.headerEnumMemberIdentities.Contains(identity))
+                                        this.compilerConstantTypes.TryGetValue(identity, out otherType);
+                                }
+                                else
+                                {
+                                    this.writtenConstants.TryGetValue(otherName, out otherType);
+                                }
+                                if (otherType != null)
                                 {
                                     // Skip guids for now
                                     if (otherType != "Guid")

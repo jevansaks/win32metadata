@@ -2767,23 +2767,55 @@ typedef const unsigned short* PCWSTR;
             Assert.AreEqual(0, result.ExitCode, result.Output);
             fixture.ScrapeConstants();
             string path = fixture.Emit();
+            string bindingsPath = Path.ChangeExtension(fixture.GeneratedSource, ".headerBindings.cs");
+            string nativeSource = File.ReadAllText(bindingsPath);
+            var nativeCompilation = CSharpCompilation.Create("NativeAssociatedConstantFacts",
+                new[] { CSharpSyntaxTree.ParseText(nativeSource) },
+                new[] { MetadataReference.CreateFromFile(typeof(object).Assembly.Location) },
+                new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+            Assert.AreEqual(0, nativeCompilation.GetDiagnostics().Count(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error));
+            foreach (var expected in new[] {
+                (Name: "MAXLONGLONG", Type: SpecialType.System_Int64, Value: (object)long.MaxValue),
+                (Name: "SIGNED_LOW", Type: SpecialType.System_Int16, Value: (object)(short)-32767),
+                (Name: "WIDE_HIGH", Type: SpecialType.System_UInt64, Value: (object)0x8000000000000000UL) })
+            {
+                var native = (IFieldSymbol)nativeCompilation.GetTypeByMetadataName("Test.Apis")!.GetMembers(expected.Name).Single();
+                Assert.IsTrue(native.HasConstantValue);
+                Assert.AreEqual(expected.Type, native.Type.SpecialType);
+                Assert.AreEqual(expected.Value, native.ConstantValue);
+            }
             using var pe = new PEReader(File.OpenRead(path));
             var reader = pe.GetMetadataReader();
-            foreach (var expected in new[] { (Name: "MAXLONGLONG", Type: ConstantTypeCode.Int64, Value: long.MaxValue),
-                (Name: "SIGNED_LOW", Type: ConstantTypeCode.Int16, Value: (long)-32767) })
+            // Native binding and the existing public projection are separate contracts.
+            foreach (var expected in new[] { (Name: "MAXLONGLONG", Type: ConstantTypeCode.UInt64, Value: (object)(ulong)long.MaxValue),
+                (Name: "SIGNED_LOW", Type: ConstantTypeCode.Int16, Value: (object)(short)-32767) })
             {
                 var field = reader.FieldDefinitions.Select(reader.GetFieldDefinition)
                     .Single(field => reader.GetString(field.Name) == expected.Name);
                 var constant = reader.GetConstant(field.GetDefaultValue());
                 Assert.AreEqual(expected.Type, constant.TypeCode);
                 var value = reader.GetBlobReader(constant.Value);
-                Assert.AreEqual(expected.Value, expected.Type == ConstantTypeCode.Int64 ? value.ReadInt64() : value.ReadInt16());
+                Assert.AreEqual(expected.Value, expected.Type == ConstantTypeCode.UInt64 ? (object)value.ReadUInt64() : value.ReadInt16());
             }
             var wide = reader.FieldDefinitions.Select(reader.GetFieldDefinition)
                 .Single(field => reader.GetString(field.Name) == "WIDE_HIGH");
             var wideConstant = reader.GetConstant(wide.GetDefaultValue());
             Assert.AreEqual(ConstantTypeCode.UInt64, wideConstant.TypeCode);
             Assert.AreEqual(0x8000000000000000UL, reader.GetBlobReader(wideConstant.Value).ReadUInt64());
+            CollectionAssert.AreEqual(new[] { "MAXLONGLONG", "SIGNED_LOW", "WIDE_HIGH" },
+                EnumAssociationHeaderTests.StringAttributes(reader,
+                    NativeTypedefHeaderTests.Type(reader, "WidthProbe").GetCustomAttributes(), "AssociatedConstantAttribute"));
+            string[] ordinaryOrder = CSharpSyntaxTree.ParseText(File.ReadAllText(
+                Path.Combine(Path.GetDirectoryName(fixture.GeneratedSource)!, "Test.constants.cs"))).GetRoot()
+                .DescendantNodes().OfType<FieldDeclarationSyntax>()
+                .SelectMany(field => field.Declaration.Variables).Select(variable => variable.Identifier.ValueText).ToArray();
+            CollectionAssert.AreEqual(new[] { "SERVICE_NO_CHANGE", "SERVICE_SYSTEM_START", "SERVICE_AUTO_START",
+                "SERVICE_DEMAND_START", "SERVICE_DISABLED", "SERVICE_ERROR_IGNORE", "SERVICE_ERROR_NORMAL",
+                "SERVICE_ERROR_SEVERE", "SERVICE_ERROR_CRITICAL", "MAXLONGLONG" }, ordinaryOrder);
+            CollectionAssert.AreEqual(ordinaryOrder, reader.TypeDefinitions.Select(reader.GetTypeDefinition)
+                .Single(type => reader.GetString(type.Name) == "Apis").GetFields()
+                .Select(reader.GetFieldDefinition).Select(field => reader.GetString(field.Name))
+                .Where(ordinaryOrder.Contains).ToArray());
             var packed = NativeTypedefHeaderTests.Type(reader, "Packed");
             Assert.AreEqual(TypeAttributes.SequentialLayout, packed.Attributes & TypeAttributes.LayoutMask);
             Assert.AreEqual(1, packed.GetLayout().PackingSize);

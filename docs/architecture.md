@@ -44,11 +44,26 @@ directory. Ordinary declaration positions remain unchanged. Unmatched fallbacks
 remain in their original companion; conflicts or unprovable overlaps fail rather
 than losing a fact.
 
+The header producer retains native associated-constant type/value facts in
+`.headerBindings.cs`, a separate binding input excluded from the public C#
+compilation. The constants scraper regenerates `.headerGlobals.cs` from those
+reusable facts. Unmatched fallbacks retain their native types and annotations.
+Where ordinary scraping supplies a public declaration, the derived fallback
+uses that public type with a checked conversion of the original native value;
+the same strict public/public type, value and annotation guard still applies.
+Identifier aliases depending on these facts use the final public type, including
+forward chains, without changing ordinary literal inference or declaration order.
+
 Compiler-only `.headerConstants.cs` facts remain available for binding and
 deduplication but cannot alone enable public constant aliases. A genuine public
 declaration, including a reusable `.headerGlobals.cs` fallback with the same
 name, still supplies alias eligibility and its public type rather than a
 compiler backing's type.
+For a public header enum constituent, aliases remain eligible when both the
+public enum member and its compiler backing belong to the traversed header's
+namespace. Such aliases use that owner's native backing type, not the projected
+enum storage or an unrelated namespace's same-spelled compiler fact. This
+ownership is checked before the emitter's existing namespace movement.
 
 The base settings passed into ConstantsScraper are defined within [baseSettings.ConstantsScraper.rsp](../sources/GeneratorSdk/tools/assets/scraper/baseSettings.ConstantsScraper.rsp).
 

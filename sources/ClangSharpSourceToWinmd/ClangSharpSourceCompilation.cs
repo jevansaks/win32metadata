@@ -387,7 +387,7 @@ namespace ClangSharpSourceToWinmd
 
         private static bool IsValidCsSourceFile(string fileName, string arch)
         {
-            if (fileName.EndsWith(".modified.cs"))
+            if (fileName.EndsWith(".modified.cs") || fileName.EndsWith(".headerBindings.cs", StringComparison.Ordinal))
             {
                 return false;
             }

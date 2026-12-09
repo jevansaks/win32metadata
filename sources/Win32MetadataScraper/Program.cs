@@ -349,6 +349,8 @@ class Program
 
                 string globalsOutput = Path.ChangeExtension(outputFile, ".headerGlobals.cs");
                 if (File.Exists(globalsOutput)) File.Delete(globalsOutput);
+                string bindingsOutput = Path.ChangeExtension(outputFile, ".headerBindings.cs");
+                if (File.Exists(bindingsOutput)) File.Delete(bindingsOutput);
                 var globalNames = emittedEnumNames.Concat(emittedNativeEnums)
                     .Where(annotations.AssociatedConstants.ContainsKey)
                     .SelectMany(name => annotations.AssociatedConstants[name])
@@ -356,7 +358,7 @@ class Program
                     .Distinct(StringComparer.Ordinal).OrderBy(name => name, StringComparer.Ordinal).ToArray();
                 if (globalNames.Length != 0)
                 {
-                    using var stream = File.Create(globalsOutput);
+                    using var stream = File.Create(bindingsOutput);
                     using var writer = new MetadataUtils.ConstantWriter(stream, ns, companionHeader, new Dictionary<string, string>());
                     foreach (string name in globalNames)
                     {
@@ -364,6 +366,7 @@ class Program
                         writer.AddValue(constant.Type, name, constant.Value);
                     }
                 }
+                if (File.Exists(bindingsOutput)) File.Copy(bindingsOutput, globalsOutput);
 
                 // Write diagnostics
                 foreach (var diag in generator.Diagnostics)

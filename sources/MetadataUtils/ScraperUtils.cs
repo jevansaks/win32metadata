@@ -87,14 +87,15 @@ namespace MetadataUtils
 
         public static Dictionary<string, string> GetConstants(string scraperOutputDir)
         {
-            return GetConstants(scraperOutputDir, out _, out _);
+            return GetConstants(scraperOutputDir, out _, out _, out _);
         }
 
         internal static Dictionary<string, string> GetConstants(string scraperOutputDir, out HashSet<string> deferredHeaderGlobals,
-            out HashSet<string> compilerOnlyConstants)
+            out HashSet<string> compilerOnlyConstants, out Dictionary<string, string> compilerConstantTypes)
         {
             Dictionary<string, string> namesAndTypes = new();
             Dictionary<string, string> publicConstantTypes = new(StringComparer.Ordinal);
+            Dictionary<string, string> compilerBackingTypes = new(StringComparer.Ordinal);
             HashSet<string> headerGlobals = new(StringComparer.Ordinal);
             HashSet<string> ordinaryConstants = new(StringComparer.Ordinal);
             HashSet<string> compilerConstants = new(StringComparer.Ordinal);
@@ -115,6 +116,12 @@ namespace MetadataUtils
 
                 lock (namesAndTypes)
                 {
+                    if (sourceFile.EndsWith(".headerConstants.cs", StringComparison.Ordinal))
+                    {
+                        foreach (var field in ApiConstants(tree))
+                            compilerBackingTypes[ConstantIdentity(field)] = field.Declaration.Type.ToString();
+                    }
+
                     foreach (var item in currentNamesAndTypes)
                     {
                         namesAndTypes[item.Key] = item.Value;
@@ -138,7 +145,77 @@ namespace MetadataUtils
                 namesAndTypes[item.Key] = item.Value;
             deferredHeaderGlobals = headerGlobals;
             compilerOnlyConstants = compilerConstants;
+            compilerConstantTypes = compilerBackingTypes;
             return namesAndTypes;
+        }
+
+        internal static void InitializeHeaderGlobalBindings(string directory)
+        {
+            foreach (string file in Directory.GetFiles(directory, "*.headerBindings.cs", SearchOption.AllDirectories))
+                File.Copy(file, file.Replace(".headerBindings.cs", ".headerGlobals.cs", StringComparison.Ordinal), true);
+        }
+
+        internal static void ProjectHeaderGlobalBindings(string directory)
+        {
+            var bindings = Directory.GetFiles(directory, "*.headerBindings.cs", SearchOption.AllDirectories)
+                .Select(file => CSharpSyntaxTree.ParseText(File.ReadAllText(file), path: file)).ToArray();
+            if (bindings.Length == 0)
+                return;
+            var nativeFields = bindings.SelectMany(ApiConstants).ToDictionary(ConstantIdentity, StringComparer.Ordinal);
+            var ordinaryTrees = Directory.GetFiles(directory, "*.constants.cs", SearchOption.AllDirectories)
+                .Select(file => CSharpSyntaxTree.ParseText(File.ReadAllText(file), path: file)).ToArray();
+            var ordinaryFields = ordinaryTrees.SelectMany(ApiConstants).ToDictionary(ConstantIdentity, StringComparer.Ordinal);
+
+            TypeSyntax AliasType(FieldDeclarationSyntax field, HashSet<string> visiting)
+            {
+                if (field.Declaration.Variables.Single().Initializer?.Value is not IdentifierNameSyntax alias)
+                    return null;
+                string identity = ConstantIdentity(field);
+                if (!visiting.Add(identity))
+                    throw new InvalidOperationException($"Cyclic associated constant alias '{identity}'.");
+                string target = identity.Substring(0, identity.LastIndexOf('.') + 1) + alias.Identifier.ValueText;
+                if (nativeFields.TryGetValue(target, out var native))
+                    return ordinaryFields.TryGetValue(target, out var ordinary) ?
+                        AliasType(ordinary, visiting) ?? ordinary.Declaration.Type : native.Declaration.Type;
+                return ordinaryFields.TryGetValue(target, out var next) ? AliasType(next, visiting) : null;
+            }
+
+            // Resolve forward aliases from final public types without moving declarations.
+            foreach (var tree in ordinaryTrees)
+            {
+                var fields = ApiConstants(tree).ToArray();
+                var replacements = fields.Select(field => (Field: field, Type: AliasType(field, new(StringComparer.Ordinal))))
+                    .Where(item => item.Type != null).ToDictionary(item => item.Field, item => item.Type);
+                if (replacements.Count != 0)
+                {
+                    var root = tree.GetRoot().ReplaceNodes(replacements.Keys, (original, rewritten) =>
+                        rewritten.WithDeclaration(rewritten.Declaration.WithType(
+                            replacements[original].WithoutTrivia().WithTriviaFrom(rewritten.Declaration.Type))));
+                    File.WriteAllText(tree.FilePath, root.ToFullString());
+                }
+            }
+
+            foreach (var tree in bindings)
+            {
+                var overlaps = ApiConstants(tree).Where(field => ordinaryFields.ContainsKey(ConstantIdentity(field))).ToArray();
+                var root = tree.GetRoot().ReplaceNodes(overlaps, (original, rewritten) =>
+                {
+                    var ordinary = ordinaryFields[ConstantIdentity(original)];
+                    var type = AliasType(ordinary, new(StringComparer.Ordinal)) ?? ordinary.Declaration.Type;
+                    var variable = rewritten.Declaration.Variables.Single();
+                    var nativeValue = variable.Initializer.Value;
+                    // The checked conversion preserves the native value or makes the public guard refuse.
+                    var projectedValue = SyntaxFactory.CheckedExpression(SyntaxKind.CheckedExpression,
+                        SyntaxFactory.CastExpression(type.WithoutTrivia(),
+                            SyntaxFactory.ParenthesizedExpression(nativeValue.WithoutTrivia())));
+                    return rewritten.WithDeclaration(rewritten.Declaration
+                        .WithType(type.WithoutTrivia().WithTriviaFrom(rewritten.Declaration.Type))
+                        .WithVariables(SyntaxFactory.SingletonSeparatedList(variable.WithInitializer(
+                            variable.Initializer.WithValue(projectedValue.WithTriviaFrom(nativeValue))))));
+                });
+                File.WriteAllText(tree.FilePath.Replace(".headerBindings.cs", ".headerGlobals.cs", StringComparison.Ordinal),
+                    root.ToFullString());
+            }
         }
 
         internal static void PreserveOrdinaryConstantOwnership(string scraperOutputDir)
@@ -242,7 +319,8 @@ namespace MetadataUtils
 
         private static bool IsValidCsSourceFile(string fileName)
         {
-            if (fileName.EndsWith(".modified.cs") || fileName.EndsWith(".enums.cs") || fileName.EndsWith(".constants.cs"))
+            if (fileName.EndsWith(".modified.cs") || fileName.EndsWith(".enums.cs") || fileName.EndsWith(".constants.cs") ||
+                fileName.EndsWith(".headerBindings.cs", StringComparison.Ordinal))
             {
                 return false;
             }
