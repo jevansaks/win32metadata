@@ -409,6 +409,7 @@ jobs:
             }
           }
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        id: comparison-checkout
         if: needs.changes.outputs.build_needed == 'true'
         with:
           fetch-depth: 0
@@ -583,7 +584,7 @@ jobs:
 
       - name: Upload winmd and API dump
         uses: ./.github/actions/upload-artifact-with-retry
-        if: always() && needs.changes.outputs.build_needed == 'true'
+        if: always() && needs.changes.outputs.build_needed == 'true' && steps.comparison-checkout.outcome == 'success'
         with:
           name: winmd
           path: |
