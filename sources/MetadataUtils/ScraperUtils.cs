@@ -87,7 +87,17 @@ namespace MetadataUtils
 
         public static Dictionary<string, string> GetConstants(string scraperOutputDir)
         {
+            return GetConstants(scraperOutputDir, out _, out _);
+        }
+
+        internal static Dictionary<string, string> GetConstants(string scraperOutputDir, out HashSet<string> deferredHeaderGlobals,
+            out HashSet<string> compilerOnlyConstants)
+        {
             Dictionary<string, string> namesAndTypes = new();
+            Dictionary<string, string> publicConstantTypes = new(StringComparer.Ordinal);
+            HashSet<string> headerGlobals = new(StringComparer.Ordinal);
+            HashSet<string> ordinaryConstants = new(StringComparer.Ordinal);
+            HashSet<string> compilerConstants = new(StringComparer.Ordinal);
 
             System.Threading.Tasks.ParallelOptions opt = new System.Threading.Tasks.ParallelOptions() { MaxDegreeOfParallelism = Environment.ProcessorCount * 2 };
 
@@ -108,11 +118,126 @@ namespace MetadataUtils
                     foreach (var item in currentNamesAndTypes)
                     {
                         namesAndTypes[item.Key] = item.Value;
+                        if (sourceFile.EndsWith(".headerConstants.cs", StringComparison.Ordinal))
+                            compilerConstants.Add(item.Key);
+                        else
+                        {
+                            publicConstantTypes[item.Key] = item.Value;
+                            if (sourceFile.EndsWith(".headerGlobals.cs", StringComparison.Ordinal))
+                                headerGlobals.Add(item.Key);
+                            else
+                                ordinaryConstants.Add(item.Key);
+                        }
                     }
                 }
             });
 
+            headerGlobals.ExceptWith(ordinaryConstants);
+            compilerConstants.ExceptWith(publicConstantTypes.Keys);
+            foreach (var item in publicConstantTypes)
+                namesAndTypes[item.Key] = item.Value;
+            deferredHeaderGlobals = headerGlobals;
+            compilerOnlyConstants = compilerConstants;
             return namesAndTypes;
+        }
+
+        internal static void PreserveOrdinaryConstantOwnership(string scraperOutputDir)
+        {
+            PreserveOrdinaryConstantOwnership(scraperOutputDir, compilationCopies: false);
+        }
+
+        public static void PreserveOrdinaryConstantCompilationOwnership(string compilationDirectory)
+        {
+            PreserveOrdinaryConstantOwnership(compilationDirectory, compilationCopies: true);
+        }
+
+        private static void PreserveOrdinaryConstantOwnership(string directory, bool compilationCopies)
+        {
+            string suffix = compilationCopies ? ".modified.cs" : ".cs";
+            var search = compilationCopies ? SearchOption.TopDirectoryOnly : SearchOption.AllDirectories;
+            var headerFiles = Directory.GetFiles(directory, "*.headerGlobals" + suffix, search);
+            if (headerFiles.Length == 0)
+                return;
+
+            var ordinaryTrees = Directory.GetFiles(directory, "*.constants" + suffix, search)
+                .Select(file => CSharpSyntaxTree.ParseText(File.ReadAllText(file), path: file)).ToArray();
+            var ordinaryFields = ordinaryTrees.SelectMany(ApiConstants)
+                .ToDictionary(ConstantIdentity, StringComparer.Ordinal);
+            var plans = headerFiles.Select(file =>
+            {
+                var tree = CSharpSyntaxTree.ParseText(File.ReadAllText(file), path: file);
+                var matched = ApiConstants(tree).Where(field => ordinaryFields.ContainsKey(ConstantIdentity(field))).ToArray();
+                var remaining = tree.GetRoot().RemoveNodes(matched, SyntaxRemoveOptions.KeepExteriorTrivia);
+                return (Original: tree, Remaining: tree.WithRootAndOptions(remaining, tree.Options), Matched: matched);
+            }).ToArray();
+            if (!plans.Any(plan => plan.Matched.Length != 0))
+                return;
+
+            var references = new[] { MetadataReference.CreateFromFile(typeof(object).Assembly.Location) };
+            var options = new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, allowUnsafe: true);
+            var ordinaryCompilation = CSharpCompilation.Create("OrdinaryConstantOwnership",
+                ordinaryTrees.Concat(plans.Select(plan => plan.Remaining)), references, options);
+            var headerCompilation = CSharpCompilation.Create("HeaderConstantFallbacks",
+                plans.Select(plan => plan.Original), references, options);
+            foreach (var plan in plans)
+            {
+                foreach (var fallback in plan.Matched)
+                {
+                    string identity = ConstantIdentity(fallback);
+                    var ordinary = ordinaryFields[identity];
+                    var ordinarySymbol = ordinaryCompilation.GetSemanticModel(ordinary.SyntaxTree)
+                        .GetDeclaredSymbol(ordinary.Declaration.Variables.Single()) as IFieldSymbol;
+                    var fallbackSymbol = headerCompilation.GetSemanticModel(fallback.SyntaxTree)
+                        .GetDeclaredSymbol(fallback.Declaration.Variables.Single()) as IFieldSymbol;
+                    bool annotationsPreserved = ordinarySymbol != null && fallbackSymbol != null &&
+                        fallbackSymbol.GetAttributes().All(attribute =>
+                            attribute.AttributeClass != null && attribute.AttributeClass.TypeKind != TypeKind.Error &&
+                            attribute.AttributeConstructor != null &&
+                            attribute.ConstructorArguments.All(VerifiedAttributeArgument) &&
+                            attribute.NamedArguments.All(argument => VerifiedAttributeArgument(argument.Value)) &&
+                            ordinarySymbol.GetAttributes().Any(existing =>
+                                SymbolEqualityComparer.Default.Equals(attribute.AttributeClass, existing.AttributeClass) &&
+                                SymbolEqualityComparer.Default.Equals(attribute.AttributeConstructor, existing.AttributeConstructor) &&
+                                attribute.ConstructorArguments.SequenceEqual(existing.ConstructorArguments) &&
+                                attribute.NamedArguments.SequenceEqual(existing.NamedArguments)));
+                    if (ordinarySymbol == null || fallbackSymbol == null ||
+                        !ordinarySymbol.HasConstantValue || !fallbackSymbol.HasConstantValue ||
+                        ordinarySymbol.Type.SpecialType == SpecialType.None ||
+                        ordinarySymbol.Type.SpecialType != fallbackSymbol.Type.SpecialType ||
+                        !Equals(ordinarySymbol.ConstantValue, fallbackSymbol.ConstantValue) || !annotationsPreserved)
+                    {
+                        throw new InvalidOperationException($"Header global {identity} conflicts with ordinary constant type, value or annotations, or cannot be verified.");
+                    }
+                }
+            }
+
+            // Generated fallbacks remain reusable inputs; consume only private compilation copies.
+            if (compilationCopies)
+            {
+                foreach (var plan in plans.Where(plan => plan.Matched.Length != 0))
+                    File.WriteAllText(plan.Original.FilePath, plan.Remaining.GetRoot().ToFullString());
+            }
+        }
+
+        private static IEnumerable<FieldDeclarationSyntax> ApiConstants(SyntaxTree tree)
+        {
+            return tree.GetRoot().DescendantNodes().OfType<FieldDeclarationSyntax>()
+                .Where(field => field.Parent is ClassDeclarationSyntax owner && owner.Identifier.ValueText == "Apis" &&
+                    field.Modifiers.Any(SyntaxKind.ConstKeyword));
+        }
+
+        private static bool VerifiedAttributeArgument(TypedConstant value)
+        {
+            return value.Kind != TypedConstantKind.Error &&
+                (value.Type == null || value.Type.TypeKind != TypeKind.Error) &&
+                (value.Kind != TypedConstantKind.Type || value.Value is ITypeSymbol type && type.TypeKind != TypeKind.Error) &&
+                (value.Kind != TypedConstantKind.Array || value.IsNull || value.Values.All(VerifiedAttributeArgument));
+        }
+
+        private static string ConstantIdentity(FieldDeclarationSyntax field)
+        {
+            return string.Join(".", field.Ancestors().OfType<BaseNamespaceDeclarationSyntax>().Reverse()
+                .Select(owner => owner.Name.ToString()).Append(field.Declaration.Variables.Single().Identifier.ValueText));
         }
 
         private static bool IsValidCsSourceFile(string fileName)

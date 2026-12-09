@@ -1,7 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.IO.Abstractions.TestingHelpers;
+using System.Linq;
 using System.Reflection;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using Moq;
 using Xunit;
 
@@ -9,6 +13,210 @@ namespace MetadataUtils.Tests
 {
     public class ConstantsScraperTests
     {
+        [Fact]
+        public void CompilerOnlyConstants_DoNotEnableOrdinaryAliases()
+        {
+            WithHeaderGlobals(string.Empty, "#define COMPILER_ALIAS COMPILER_ONLY\n" +
+                "#define CHAINED_ALIAS COMPILER_ALIAS\n#define STALE_ALIAS STALE_TARGET\n#define UNRELATED_CONTROL 5\n",
+                new(), (directory, run) =>
+                {
+                    string backing = "namespace Other.Owner { public static partial class Apis { public const int COMPILER_ONLY = 7; } }\n";
+                    string backingPath = Path.Combine(directory, "Other.headerConstants.cs");
+                    File.WriteAllText(backingPath, backing);
+                    string output = Path.Combine(directory, "Test.Namespace.Win32.constants.cs");
+                    File.WriteAllText(output, "namespace Test.Namespace.Win32 { public static partial class Apis { public const uint STALE_TARGET = 8; } }\n");
+                    run();
+                    string first = File.ReadAllText(output);
+                    Assert.DoesNotContain("COMPILER_ALIAS", first);
+                    Assert.DoesNotContain("CHAINED_ALIAS", first);
+                    Assert.DoesNotContain("STALE_ALIAS", first);
+                    Assert.Equal(new[] { "UNRELATED_CONTROL:System_UInt32:5" }, IncrementalConstantApi(first));
+                    run();
+                    Assert.Equal(first, File.ReadAllText(output));
+                    Assert.Equal(backing, File.ReadAllText(backingPath));
+                });
+        }
+
+        [Theory]
+        [InlineData(".cs")]
+        [InlineData(".headerGlobals.cs")]
+        public void PublicConstants_SharedCompilerNameStillEnablesTypedForwardAlias(string suffix)
+        {
+            WithHeaderGlobals(string.Empty, "#define FORWARD_ALIAS PUBLIC_TARGET\n", new(), (directory, run) =>
+            {
+                string publicSource = "namespace Test.Namespace.Win32 { public static partial class Apis { public const uint PUBLIC_TARGET = 0xffffffff; } }\n";
+                string publicPath = Path.Combine(directory, "Public" + suffix);
+                File.WriteAllText(publicPath, publicSource);
+                string backing = "namespace Other.Owner { public static partial class Apis { public const int PUBLIC_TARGET = 7; } }\n";
+                string backingPath = Path.Combine(directory, "Other.headerConstants.cs");
+                File.WriteAllText(backingPath, backing);
+                run();
+                string output = Path.Combine(directory, "Test.Namespace.Win32.constants.cs");
+                string first = File.ReadAllText(output);
+                Assert.Contains("public const uint FORWARD_ALIAS = PUBLIC_TARGET;", first);
+                Assert.Equal(new[]
+                {
+                    "FORWARD_ALIAS:System_UInt32:4294967295",
+                    "PUBLIC_TARGET:System_UInt32:4294967295",
+                }, IncrementalConstantApi(first, publicSource));
+                run();
+                Assert.Equal(first, File.ReadAllText(output));
+                Assert.Equal(publicSource, File.ReadAllText(publicPath));
+                Assert.Equal(backing, File.ReadAllText(backingPath));
+            });
+        }
+
+        [Fact]
+        public void OrdinaryConstants_StillEnableFollowingAliases()
+        {
+            WithHeaderGlobals(string.Empty, "#define PUBLIC_TARGET 0xffffffff\n#define PUBLIC_ALIAS PUBLIC_TARGET\n",
+                new(), (directory, run) =>
+                {
+                    run();
+                    string output = File.ReadAllText(Path.Combine(directory, "Test.Namespace.Win32.constants.cs"));
+                    Assert.Equal(new[]
+                    {
+                        "PUBLIC_TARGET:System_UInt32:4294967295",
+                        "PUBLIC_ALIAS:System_UInt32:4294967295",
+                    }, IncrementalConstantApi(output));
+                });
+        }
+
+        [Fact]
+        public void HeaderAssociatedGlobals_ForwardAliasSurvivesRepeatedConstantsScrape()
+        {
+            const string globals = "namespace Test.Namespace.Win32 { public static partial class Apis { " +
+                "public const uint SHARED_CONTROL = 0xffffffff; } }\n";
+            WithHeaderGlobals(globals, "#define FORWARD_ALIAS SHARED_CONTROL\n#define SHARED_CONTROL 0xffffffff\n",
+                new(), (directory, run) =>
+                {
+                    run();
+                    string first = File.ReadAllText(Path.Combine(directory, "Test.Namespace.Win32.constants.cs"));
+                    File.WriteAllText(Path.Combine(directory, "first-ordinary-output.raw"), first);
+                    File.Copy(Path.Combine(directory, "Test.headerGlobals.cs"), Path.Combine(directory, "first-fallback.raw"));
+                    string[] firstApi = IncrementalConstantApi(first);
+                    File.WriteAllLines(Path.Combine(directory, "first-bound-api.raw"), firstApi);
+                    run();
+                    string second = File.ReadAllText(Path.Combine(directory, "Test.Namespace.Win32.constants.cs"));
+                    File.WriteAllText(Path.Combine(directory, "second-ordinary-output.raw"), second);
+                    File.Copy(Path.Combine(directory, "Test.headerGlobals.cs"), Path.Combine(directory, "second-fallback.raw"));
+                    string[] secondApi = IncrementalConstantApi(second);
+                    File.WriteAllLines(Path.Combine(directory, "second-bound-api.raw"), secondApi);
+                    Assert.Equal(new[]
+                    {
+                        "FORWARD_ALIAS:System_UInt32:4294967295",
+                        "SHARED_CONTROL:System_UInt32:4294967295",
+                    }, firstApi);
+                    Assert.Equal(firstApi, secondApi);
+                    Assert.Equal(first, second);
+                });
+        }
+
+        private static string[] IncrementalConstantApi(string source, params string[] companions)
+        {
+            var compilation = CSharpCompilation.Create("IncrementalConstantApi",
+                new[] { source }.Concat(companions).Select(text => CSharpSyntaxTree.ParseText(text)),
+                new[] { MetadataReference.CreateFromFile(typeof(object).Assembly.Location) },
+                new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+            Assert.Empty(compilation.GetDiagnostics().Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error));
+            return compilation.GetTypeByMetadataName("Test.Namespace.Win32.Apis").GetMembers().OfType<IFieldSymbol>()
+                .Select(field => field.Name + ":" + field.Type.SpecialType + ":" +
+                    Convert.ToString(field.ConstantValue, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+        }
+
+        [Fact]
+        public void HeaderAssociatedGlobals_KeepOrdinaryDeclarationOrderAndUnmatchedFallback()
+        {
+            const string shared = "public const uint SHARED_CONTROL = 4294967295;";
+            string globals = "// Retain the complete configured preamble.\nusing System;\nnamespace Test.Namespace.Win32\n{\n" +
+                "    public static partial class Apis\n    {\n        " + shared +
+                "\n        public const uint HEADER_ONLY = 42;\n    }\n}\n";
+            WithHeaderGlobals(globals, "#define BEFORE_CONTROL 11\n#define SHARED_CONTROL 0xffffffff\n" +
+                "#define AFTER_CONTROL 12\n#define ALIAS_CONTROL HEADER_ONLY\n", new(), (directory, run) =>
+            {
+                run();
+                string ordinary = File.ReadAllText(Path.Combine(directory, "Test.Namespace.Win32.constants.cs"));
+                Assert.Contains(shared.Replace("4294967295", "0xffffffff"), ordinary);
+                Assert.True(ordinary.IndexOf("BEFORE_CONTROL", StringComparison.Ordinal) <
+                    ordinary.IndexOf("SHARED_CONTROL", StringComparison.Ordinal));
+                Assert.True(ordinary.IndexOf("SHARED_CONTROL", StringComparison.Ordinal) <
+                    ordinary.IndexOf("AFTER_CONTROL", StringComparison.Ordinal));
+                Assert.Contains("public const uint ALIAS_CONTROL = HEADER_ONLY;", ordinary);
+                Assert.Equal(globals,
+                    File.ReadAllText(Path.Combine(directory, "Test.headerGlobals.cs")));
+            });
+        }
+
+        [Theory]
+        [InlineData("uint", "8", "")]
+        [InlineData("int", "7", "")]
+        [InlineData("uint", "7", "[Obsolete(\"header annotation\")]")]
+        public void HeaderAssociatedGlobals_ConflictingFallbackIsNotSilentlyDiscarded(string type, string value, string annotation)
+        {
+            string globals = "using System;\nnamespace Test.Namespace.Win32 { public static partial class Apis { " +
+                annotation + "public const " + type + " SHARED_CONTROL = " + value + "; } }\n";
+            WithHeaderGlobals(globals, "#define SHARED_CONTROL 7\n", new(), (directory, run) =>
+            {
+                var error = Assert.Throws<InvalidOperationException>(run);
+                Assert.Contains("conflicts with ordinary constant", error.Message);
+                Assert.Equal(globals, File.ReadAllText(Path.Combine(directory, "Test.headerGlobals.cs")));
+            });
+        }
+
+        [Fact]
+        public void HeaderAssociatedGlobals_EquivalentAnnotationRemainsOnOrdinaryOwner()
+        {
+            const string globals = "using System;\nnamespace Test.Namespace.Win32 { public static partial class Apis { " +
+                "[Obsolete(\"matching annotation\")]public const uint SHARED_CONTROL = 7; } }\n";
+            WithHeaderGlobals(globals, "#define BEFORE_CONTROL 1\n#define SHARED_CONTROL 7\n",
+                new() { ["SHARED_CONTROL"] = "Obsolete(\"matching annotation\")" }, (directory, run) =>
+            {
+                run();
+                string ordinary = File.ReadAllText(Path.Combine(directory, "Test.Namespace.Win32.constants.cs"));
+                Assert.Contains("[Obsolete(\"matching annotation\")]", ordinary);
+                Assert.Contains("public const uint SHARED_CONTROL = 7;", ordinary);
+                Assert.Equal(globals, File.ReadAllText(Path.Combine(directory, "Test.headerGlobals.cs")));
+            });
+        }
+
+        [Fact]
+        public void HeaderAssociatedGlobals_AnnotationAliasesCannotDiscardDifferentBoundAttribute()
+        {
+            const string globals = "using Mark = System.CLSCompliantAttribute;\nnamespace Test.Namespace.Win32 { " +
+                "public static partial class Apis { [Mark(true)]public const uint SHARED_CONTROL = 7; } }\n";
+            WithHeaderGlobals(globals, "#define SHARED_CONTROL 7\n", new() { ["SHARED_CONTROL"] = "Mark(true)" },
+                (directory, run) =>
+                {
+                    Assert.Throws<InvalidOperationException>(run);
+                    Assert.Equal(globals, File.ReadAllText(Path.Combine(directory, "Test.headerGlobals.cs")));
+                }, "using Mark = System.Runtime.InteropServices.ComVisibleAttribute;");
+        }
+
+        [Fact]
+        public void HeaderAssociatedGlobals_AnnotationMustBeBoundBeforeConsumingFallback()
+        {
+            const string globals = "namespace Test.Namespace.Win32 { public static partial class Apis { " +
+                "[Unresolved]public const uint SHARED_CONTROL = 7; } }\n";
+            WithHeaderGlobals(globals, "#define SHARED_CONTROL 7\n", new() { ["SHARED_CONTROL"] = "Unresolved" },
+                (directory, run) =>
+                {
+                    Assert.Throws<InvalidOperationException>(run);
+                    Assert.Equal(globals, File.ReadAllText(Path.Combine(directory, "Test.headerGlobals.cs")));
+                });
+        }
+
+        private static void WithHeaderGlobals(string globals, string header, Dictionary<string, string> attributes,
+            Action<string, Action> assertion, string constantsHeaderText = "using System;")
+        {
+            string directory = Path.Combine(AppContext.BaseDirectory, "constant-ownership-cases", Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(directory);
+            File.WriteAllText(Path.Combine(directory, "Test.headerGlobals.cs"), globals);
+            string input = Path.Combine(directory, "input.h");
+            File.WriteAllText(input, header);
+            assertion(directory, () => ConstantsScraper.ScrapeConstants(Array.Empty<string>(), "Test.Namespace.Win32", directory,
+                constantsHeaderText, new(), new() { [input] = "Test.Namespace.Win32" }, new(), new(), new(), attributes));
+        }
+
         [Theory]
 
         // No multicharacter literals = no change

@@ -92,6 +92,8 @@ namespace MetadataUtils
             private WildcardDictionary requiredNamespaces;
             private Dictionary<string, string> scannedNamesToNamespaces;
             private Dictionary<string, string> writtenConstants;
+            private HashSet<string> deferredHeaderGlobals = new(StringComparer.Ordinal);
+            private HashSet<string> compilerOnlyConstants = new(StringComparer.Ordinal);
 
             private List<EnumObject> enumObjectsFromJsons = new();
             private HashSet<string> headerEnumMemberNames = new(StringComparer.Ordinal);
@@ -151,7 +153,7 @@ namespace MetadataUtils
 
                 this.scannedNamesToNamespaces = ScraperUtils.GetNameToNamespaceMap(scraperOutputDir);
 
-                this.writtenConstants = ScraperUtils.GetConstants(scraperOutputDir);
+                this.writtenConstants = ScraperUtils.GetConstants(scraperOutputDir, out this.deferredHeaderGlobals, out this.compilerOnlyConstants);
 
                 this.CleanExistingFiles();
 
@@ -160,6 +162,9 @@ namespace MetadataUtils
                 this.ScrapeConstantsFromTraversedFiles(traversedHeaderToNamespaceMap);
 
                 this.WriteEnumsAndRemaps(remaps);
+
+                this.Dispose();
+                ScraperUtils.PreserveOrdinaryConstantOwnership(scraperOutputDir);
 
                 return new ScraperResults(this.output);
             }
@@ -335,7 +340,7 @@ namespace MetadataUtils
 
             private void AddCtlCodeConstant(string originalNamespace, string name, string deviceType, string function, string method, string access)
             {
-                if (this.writtenConstants.ContainsKey(name))
+                if (this.ConstantAlreadyWritten(name))
                 {
                     return;
                 }
@@ -353,7 +358,7 @@ namespace MetadataUtils
 
             private void AddConstantValue(string originalNamespace, string type, string name, string valueText, string context = "")
             {
-                if (this.writtenConstants.ContainsKey(name))
+                if (this.ConstantAlreadyWritten(name))
                 {
                     return;
                 }
@@ -364,11 +369,22 @@ namespace MetadataUtils
                 this.writtenConstants.Add(name, type);
             }
 
+            private bool ConstantAlreadyWritten(string name)
+            {
+                // Header globals seed alias types, but remain fallbacks until an ordinary declaration is emitted.
+                if (this.deferredHeaderGlobals.Remove(name))
+                {
+                    this.writtenConstants.Remove(name);
+                }
+
+                return this.writtenConstants.ContainsKey(name);
+            }
+
             private void AddConstantGuid(string defineGuidKeyword, string originalNamespace, string line)
             {
                 int firstComma = line.IndexOf(',');
                 string name = line.Substring(0, firstComma).Trim();
-                if (this.writtenConstants.ContainsKey(name))
+                if (this.ConstantAlreadyWritten(name))
                 {
                     return;
                 }
@@ -417,7 +433,7 @@ namespace MetadataUtils
 
             private void AddConstantInteger(string originalNamespace, string nativeTypeName, string name, string valueText)
             {
-                if (this.writtenConstants.ContainsKey(name))
+                if (this.ConstantAlreadyWritten(name))
                 {
                     return;
                 }
@@ -432,7 +448,7 @@ namespace MetadataUtils
 
             private void AddConstantShort(string originalNamespace, string nativeTypeName, string name, string valueText)
             {
-                if (this.writtenConstants.ContainsKey(name))
+                if (this.ConstantAlreadyWritten(name))
                 {
                     return;
                 }
@@ -931,9 +947,9 @@ namespace MetadataUtils
 
                                 matchedToOtherName = true;
 
-                                // Only use a constant as the value if we have seen the constant before
-                                // and we know its type
-                                if (this.writtenConstants.TryGetValue(otherName, out var otherType))
+                                // Compiler-only enum members are binding facts, not public constant targets.
+                                if (!this.compilerOnlyConstants.Contains(otherName) &&
+                                    this.writtenConstants.TryGetValue(otherName, out var otherType))
                                 {
                                     // Skip guids for now
                                     if (otherType != "Guid")
