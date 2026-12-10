@@ -1,0 +1,16 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/vdsvd.idl b/generation/WinSDK/RecompiledIdlHeaders/um/vdsvd.idl
+index df3aedea..c8f051d4 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/vdsvd.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/vdsvd.idl
+@@ -1,3 +1,10 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IVdsOpenVDisk;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IVdsVDisk;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IVdsVdProvider;")
++cpp_quote("#endif")
++
+ //+---------------------------------------------------------------------------
+ //
+ //    Microsoft Windows

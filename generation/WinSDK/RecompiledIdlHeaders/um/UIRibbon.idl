@@ -1,3 +1,19 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIApplication;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IUICollection;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IUICollectionChangedEvent;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IUICommandHandler;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIContextualUI;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IUIEventingManager;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IUIEventLogger;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIFramework;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIImage;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIImageFromBitmap;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IUIRibbon;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IUISimplePropertySet;")
+cpp_quote("#endif")
+
 //****************************************************************************
 //
 //  Copyright (c) Microsoft Corporation. All rights reserved.
@@ -274,7 +290,7 @@ interface IUIFramework : IUnknown
     UI_CHECKRETURN HRESULT LoadUI([in] HINSTANCE instance, [in] LPCWSTR resourceName);
 
     // Retrieves a pointer to a view object
-    UI_CHECKRETURN HRESULT GetView(UINT32 viewId, REFIID riid, [out, iid_is(riid), annotation("_Outptr_")] void** ppv);
+    UI_CHECKRETURN HRESULT GetView(UINT32 viewId, REFIID riid, [out, iid_is(riid), annotation("_Outptr_"), annotation("_COM_Outptr_")] void** ppv);
 
     // Retrieves the current value of a property
     UI_CHECKRETURN HRESULT GetUICommandProperty(UINT32 commandId, [in] REFPROPERTYKEY key, [out] PROPVARIANT* value);

@@ -1,3 +1,22 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IConditionFactory;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IConditionFactory2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IConditionGenerator;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IEntity;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IInterval;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMetaData;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INamedEntity;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INamedEntityCollector;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IQueryParser;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IQueryParserManager;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IQuerySolution;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IRelationship;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ISchemaLocalizerSupport;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ISchemaProvider;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ITokenCollection;")
+cpp_quote("#endif")
+
 cpp_quote("#include <winapifamily.h>")
 
 #pragma region Desktop Family

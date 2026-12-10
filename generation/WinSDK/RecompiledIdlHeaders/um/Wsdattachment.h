@@ -79,12 +79,19 @@ extern "C"{
 /* interface __MIDL_itf_wsdattachment_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IWSDAttachment;
+struct _Win32_SupportedOS_WindowsVista_ IWSDInboundAttachment;
+struct _Win32_SupportedOS_WindowsVista_ IWSDOutboundAttachment;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
 
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDCreateOutboundAttachment(
     _Outptr_ IWSDOutboundAttachment** ppAttachment);
@@ -205,7 +212,7 @@ EXTERN_C const IID IID_IWSDOutboundAttachment;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDOutboundAttachment * This,
+            __RPC__in IWSDOutboundAttachment * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -213,15 +220,15 @@ EXTERN_C const IID IID_IWSDOutboundAttachment;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDOutboundAttachment * This);
+            __RPC__in IWSDOutboundAttachment * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDOutboundAttachment * This);
+            __RPC__in IWSDOutboundAttachment * This);
         
         DECLSPEC_XFGVIRT(IWSDOutboundAttachment, Write)
         HRESULT ( STDMETHODCALLTYPE *Write )( 
-            IWSDOutboundAttachment * This,
+            __RPC__in IWSDOutboundAttachment * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(dwBytesToWrite)  const BYTE *pBuffer,
             /* [annotation][in] */ 
@@ -231,11 +238,11 @@ EXTERN_C const IID IID_IWSDOutboundAttachment;
         
         DECLSPEC_XFGVIRT(IWSDOutboundAttachment, Close)
         HRESULT ( STDMETHODCALLTYPE *Close )( 
-            IWSDOutboundAttachment * This);
+            __RPC__in IWSDOutboundAttachment * This);
         
         DECLSPEC_XFGVIRT(IWSDOutboundAttachment, Abort)
         HRESULT ( STDMETHODCALLTYPE *Abort )( 
-            IWSDOutboundAttachment * This);
+            __RPC__in IWSDOutboundAttachment * This);
         
         END_INTERFACE
     } IWSDOutboundAttachmentVtbl;
@@ -317,7 +324,7 @@ EXTERN_C const IID IID_IWSDInboundAttachment;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDInboundAttachment * This,
+            __RPC__in IWSDInboundAttachment * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -325,15 +332,15 @@ EXTERN_C const IID IID_IWSDInboundAttachment;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDInboundAttachment * This);
+            __RPC__in IWSDInboundAttachment * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDInboundAttachment * This);
+            __RPC__in IWSDInboundAttachment * This);
         
         DECLSPEC_XFGVIRT(IWSDInboundAttachment, Read)
         HRESULT ( STDMETHODCALLTYPE *Read )( 
-            IWSDInboundAttachment * This,
+            __RPC__in IWSDInboundAttachment * This,
             /* [annotation][length_is][size_is][out] */ 
             _Out_writes_to_(dwBytesToRead, *pdwNumberOfBytesRead)  BYTE *pBuffer,
             /* [annotation][in] */ 
@@ -343,7 +350,7 @@ EXTERN_C const IID IID_IWSDInboundAttachment;
         
         DECLSPEC_XFGVIRT(IWSDInboundAttachment, Close)
         HRESULT ( STDMETHODCALLTYPE *Close )( 
-            IWSDInboundAttachment * This);
+            __RPC__in IWSDInboundAttachment * This);
         
         END_INTERFACE
     } IWSDInboundAttachmentVtbl;

@@ -1,0 +1,49 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Wsddisco.idl b/generation/WinSDK/RecompiledIdlHeaders/um/Wsddisco.idl
+index d96e5031..bbe7b037 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/Wsddisco.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/Wsddisco.idl
+@@ -1,3 +1,13 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDiscoveredService;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDiscoveryProvider;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDiscoveryProviderNotify;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDiscoveryPublisher;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDiscoveryPublisherNotify;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDScopeMatchingRule;")
++cpp_quote("#endif")
++
+ //+-------------------------------------------------------------------------
+ //
+ //  Microsoft Windows
+@@ -35,12 +45,14 @@ interface IWSDiscoveryPublisher;
+ interface IWSDiscoveryPublisherNotify;
+ interface IWSDScopeMatchingRule;
+ 
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote("HRESULT WINAPI")
+ cpp_quote("WSDCreateDiscoveryProvider(")
+ cpp_quote("    IWSDXMLContext* pContext,")
+ cpp_quote("    _Outptr_ IWSDiscoveryProvider** ppProvider);")
+ 
+ cpp_quote("#if (WINVER >= _WIN32_WINNT_WIN7)")
++cpp_quote("_Win32_SupportedOS_Windows7_")
+ cpp_quote("HRESULT WINAPI")
+ cpp_quote("WSDCreateDiscoveryProvider2(")
+ cpp_quote("    IWSDXMLContext* pContext,")
+@@ -168,12 +180,14 @@ interface IWSDiscoveredService : IUnknown
+         [out, annotation("_Out_")] ULONGLONG* pullInstanceId);
+ }
+ 
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote("HRESULT WINAPI")
+ cpp_quote("WSDCreateDiscoveryPublisher(")
+ cpp_quote("    IWSDXMLContext* pContext,")
+ cpp_quote("    _Outptr_ IWSDiscoveryPublisher** ppPublisher);")
+ 
+ cpp_quote("#if (WINVER >= _WIN32_WINNT_WIN7)")
++cpp_quote("_Win32_SupportedOS_Windows7_")
+ cpp_quote("HRESULT WINAPI")
+ cpp_quote("WSDCreateDiscoveryPublisher2(")
+ cpp_quote("    IWSDXMLContext* pContext,")

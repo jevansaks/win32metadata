@@ -1,9 +1,30 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/evr.idl b/generation/WinSDK/RecompiledIdlHeaders/um/evr.idl
-index 4e1f46a2..8768ec10 100644
+index 4e1f46a2..138f46c1 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/evr.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/evr.idl
-@@ -1679,7 +1679,7 @@ cpp_quote( "EVRPUBLIC(MFCreateVideoPresenter)(" )
+@@ -1,3 +1,20 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEVRFilterConfig;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IEVRFilterConfigEx;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEVRTrustedVideoPlugin;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFDesiredSample;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFTopologyServiceLookup;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFTopologyServiceLookupClient;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFVideoDeviceID;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFVideoDisplayControl;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFVideoMixerControl;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMFVideoMixerControl2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFVideoPositionMapper;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFVideoPresenter;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFVideoRenderer;")
++cpp_quote("#endif")
++
+ ///////////////////////////////////////////////////////////////////////////////
+ //
+ // Public Interfaces for the Enhanced Video Renderer.
+@@ -1679,7 +1696,7 @@ cpp_quote( "EVRPUBLIC(MFCreateVideoPresenter)(" )
  cpp_quote( "    _In_opt_ IUnknown * pOwner," )
  cpp_quote( "    REFIID riidDevice," )
  cpp_quote( "    REFIID riid," )
@@ -12,7 +33,7 @@ index 4e1f46a2..8768ec10 100644
  cpp_quote( "    );" )
  
  //////////////////////////////////////////////////////////////////////////////
-@@ -1689,7 +1689,7 @@ cpp_quote( "EVRPUBLIC(MFCreateVideoMixer)(" )
+@@ -1689,7 +1706,7 @@ cpp_quote( "EVRPUBLIC(MFCreateVideoMixer)(" )
  cpp_quote( "    _In_opt_ IUnknown * pOwner," )
  cpp_quote( "    REFIID riidDevice," )
  cpp_quote( "    REFIID riid," )
@@ -21,7 +42,7 @@ index 4e1f46a2..8768ec10 100644
  cpp_quote( "    );" )
  
  //////////////////////////////////////////////////////////////////////////////
-@@ -1699,9 +1699,9 @@ cpp_quote( "EVRPUBLIC(MFCreateVideoMixerAndPresenter)(" )
+@@ -1699,9 +1716,9 @@ cpp_quote( "EVRPUBLIC(MFCreateVideoMixerAndPresenter)(" )
  cpp_quote( "    _In_opt_ IUnknown * pMixerOwner,")
  cpp_quote( "    _In_opt_ IUnknown * pPresenterOwner,")
  cpp_quote( "    REFIID riidMixer,")
@@ -33,7 +54,7 @@ index 4e1f46a2..8768ec10 100644
  cpp_quote( "    );" )
  
  //////////////////////////////////////////////////////////////////////////////
-@@ -1709,7 +1709,7 @@ cpp_quote( "    );" )
+@@ -1709,7 +1726,7 @@ cpp_quote( "    );" )
  
  cpp_quote( "EVRPUBLIC(MFCreateVideoRenderer)(" )
  cpp_quote( "    REFIID riidRenderer,")
@@ -42,7 +63,7 @@ index 4e1f46a2..8768ec10 100644
  cpp_quote( "    );" )
  
  //////////////////////////////////////////////////////////////////////////////
-@@ -1725,7 +1725,7 @@ cpp_quote( "    );" )
+@@ -1725,7 +1742,7 @@ cpp_quote( "    );" )
  
  cpp_quote( "EVRPUBLIC(MFCreateVideoSampleAllocator)(" )
  cpp_quote( "    _In_ REFIID riid," )

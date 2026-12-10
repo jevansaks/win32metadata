@@ -1,8 +1,81 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl.idl b/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl.idl
+index f6e9a8f5..5d24fec7 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl.idl
-@@ -1087,14 +1087,14 @@ interface INameSpaceTreeControlEvents : IUnknown
+@@ -1,3 +1,59 @@
++cpp_quote("#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)")
++cpp_quote("enum [[clang::flag_enum]] SYNC_ENGINE_STATE_FLAGS;")
++cpp_quote("#endif")
++
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAccessibleObject;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IApplicationAssociationRegistrationUI;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAutoCompleteDropDown;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IBandHost;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ICDBurn;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ICDBurnExt;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ICommDlgBrowser3;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IComputerInfoChangeNotify;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDeskBand2;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IDesktopGadget;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDragSourceHelper2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDynamicHWHandler;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumerableView;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumReadyCallback;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IFileDialog2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFileDialogControlEvents;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IFolderBandPriv;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IFolderViewHost;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IFolderViewOptions;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IHWEventHandler;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IHWEventHandler2;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IImageRecompress;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IInsertItem;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ INameSpaceTreeAccessible;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ INameSpaceTreeControl2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ INameSpaceTreeControlCustomDraw;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ INameSpaceTreeControlDropHandler;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ INameSpaceTreeControlEvents;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IPreviousVersionsInfo;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IPublishingWizard;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IQueryCancelAutoPlay;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IQueryCodePage;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IResultsFolder;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ISearchBoxInfo;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IShellRunDll;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IShellView3;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IStartMenuPinnedList;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IStreamAsync;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IStreamUnbufferedInfo;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ITrayDeskBand;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUserAccountChangeCallback;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IUserNotification2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IUserNotificationCallback;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IUseToBrowseItem;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVisualProperties;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWebWizardExtension;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWizardExtension;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWizardSite;")
++cpp_quote("#endif")
++
+ //
+ //  Microsoft Windows
+ //  Copyright (c) Microsoft Corporation. All rights reserved.
+@@ -300,8 +356,11 @@ interface IStreamUnbufferedInfo : IUnknown
+ 
+ cpp_quote("#if (_WIN32_IE >= _WIN32_IE_IE70)")
+ cpp_quote("SHSTDAPI SHRemovePersonalPropertyValues(_In_ IShellItemArray *psia);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote("SHSTDAPI SHAddDefaultPropertiesByExt(_In_ PCWSTR pszExt, _In_ IPropertyStore *pPropStore);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote("SHSTDAPI SHCreateDefaultPropertiesOp(_In_ IShellItem *psi, _Outptr_ IFileOperation **ppFileOp);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote("SHSTDAPI SHSetDefaultProperties(_In_opt_ HWND hwnd, _In_ IShellItem *psi, DWORD dwFileOpFlags, _In_opt_ IFileOperationProgressSink *pfops);")
+ cpp_quote("#endif  // (_WIN32_IE >= _WIN32_IE_IE70)")
+ 
+@@ -1087,14 +1146,14 @@ interface INameSpaceTreeControlEvents : IUnknown
      HRESULT OnBeforeContextMenu(
          [in, unique, annotation("_In_opt_")] IShellItem *psi,
          [in, annotation("_In_")] REFIID riid,

@@ -1,3 +1,17 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IDynamicRenderer;
+struct _Win32_SupportedOS_WindowsXP_ IGestureRecognizer;
+struct _Win32_SupportedOS_WindowsXP_ IRealTimeStylus;
+struct _Win32_SupportedOS_WindowsVista_ IRealTimeStylus2;
+struct _Win32_SupportedOS_Windows7_ IRealTimeStylus3;
+struct _Win32_SupportedOS_WindowsXP_ IRealTimeStylusSynchronization;
+struct _Win32_SupportedOS_WindowsXP_ IStrokeBuilder;
+struct _Win32_SupportedOS_WindowsXP_ IStylusAsyncPlugin;
+struct _Win32_SupportedOS_WindowsXP_ IStylusPlugin;
+struct _Win32_SupportedOS_WindowsXP_ IStylusSyncPlugin;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

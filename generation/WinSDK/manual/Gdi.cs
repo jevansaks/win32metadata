@@ -5,51 +5,7 @@ using Windows.Win32.Foundation.Metadata;
 
 namespace Windows.Win32.Graphics.Gdi
 {
-    public enum R2_MODE
-    {
-        R2_BLACK = 1,
-        R2_NOTMERGEPEN = 2,
-        R2_MASKNOTPEN = 3,
-        R2_NOTCOPYPEN = 4,
-        R2_MASKPENNOT = 5,
-        R2_NOT = 6,
-        R2_XORPEN = 7,
-        R2_NOTMASKPEN = 8,
-        R2_MASKPEN = 9,
-        R2_NOTXORPEN = 10,
-        R2_NOP = 11,
-        R2_MERGENOTPEN = 12,
-        R2_COPYPEN = 13,
-        R2_MERGEPENNOT = 14,
-        R2_MERGEPEN = 15,
-        R2_WHITE = 16,
-        R2_LAST = 16
-    }
 
-    public enum RGN_COMBINE_MODE
-    {
-        RGN_AND = 1,
-        RGN_OR = 2,
-        RGN_XOR = 3,
-        RGN_DIFF = 4,
-        RGN_COPY = 5,
-        RGN_MIN = RGN_AND,
-        RGN_MAX = RGN_COPY
-    }
-
-    [Flags]
-    public enum ETO_OPTIONS : uint
-    {
-        ETO_OPAQUE = 0x0002,
-        ETO_CLIPPED = 0x0004,
-        ETO_GLYPH_INDEX = 0x0010,
-        ETO_RTLREADING = 0x0080,
-        ETO_NUMERICSLOCAL = 0x0400,
-        ETO_NUMERICSLATIN = 0x0800,
-        ETO_IGNORELANGUAGE = 0x1000,
-        ETO_PDY = 0x2000,
-        ETO_REVERSE_INDEX_MAP = 0x10000,
-    }
 
     public enum OBJ_TYPE
     {
@@ -69,11 +25,6 @@ namespace Windows.Win32.Graphics.Gdi
         OBJ_COLORSPACE = 14
     }
 
-    public enum DIB_USAGE : uint
-    {
-        DIB_RGB_COLORS = 0,
-        DIB_PAL_COLORS = 1
-    }
     
     [NativeTypeName("struct tagMONITORINFOEXA : tagMONITORINFO")]
     [NativeInheritance("tagMONITORINFO")]

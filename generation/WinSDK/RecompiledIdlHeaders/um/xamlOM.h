@@ -110,6 +110,15 @@ extern "C"{
 /* interface __MIDL_itf_xamlom_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_14393_ IBitmapData;
+struct _Win32_SupportedOS_14393_ IVisualTreeService2;
+struct _Win32_SupportedOS_15063_ IVisualTreeService3;
+struct _Win32_SupportedOS_10240_ IVisualTreeServiceCallback;
+struct _Win32_SupportedOS_14393_ IVisualTreeServiceCallback2;
+struct _Win32_SupportedOS_10240_ IXamlDiagnostics;
+#endif
 #pragma region Application Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 #pragma warning(push)
@@ -501,7 +510,7 @@ EXTERN_C const IID IID_IVisualTreeService;
             /* [annotation][in] */ 
             _In_  BSTR value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  InstanceHandle *pInstanceHandle) = 0;
+            _Out_  InstanceHandle *pInstanceHandle) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPropertyValuesChain( 
             /* [annotation][in] */ 
@@ -616,7 +625,7 @@ EXTERN_C const IID IID_IVisualTreeService;
             /* [annotation][in] */ 
             _In_  BSTR value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  InstanceHandle *pInstanceHandle);
+            _Out_  InstanceHandle *pInstanceHandle);
         
         DECLSPEC_XFGVIRT(IVisualTreeService, GetPropertyValuesChain)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyValuesChain )( 
@@ -781,27 +790,27 @@ EXTERN_C const IID IID_IXamlDiagnostics;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetDispatcher( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInspectable **ppDispatcher) = 0;
+            _Out_  IInspectable **ppDispatcher) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetUiLayer( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInspectable **ppLayer) = 0;
+            _Out_  IInspectable **ppLayer) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetApplication( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInspectable **ppApplication) = 0;
+            _Out_  IInspectable **ppApplication) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetIInspectableFromHandle( 
             /* [annotation][in] */ 
             _In_  InstanceHandle instanceHandle,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInspectable **ppInstance) = 0;
+            _Out_  IInspectable **ppInstance) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHandleFromIInspectable( 
             /* [annotation][in] */ 
             _In_  IInspectable *pInstance,
             /* [annotation][retval][out] */ 
-            _Out_retval_  InstanceHandle *pHandle) = 0;
+            _Out_  InstanceHandle *pHandle) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE HitTest( 
             /* [annotation][in] */ 
@@ -815,11 +824,11 @@ EXTERN_C const IID IID_IXamlDiagnostics;
             /* [annotation][in] */ 
             _In_  IInspectable *pInstance,
             /* [annotation][retval][out] */ 
-            _Out_retval_  InstanceHandle *pInstanceHandle) = 0;
+            _Out_  InstanceHandle *pInstanceHandle) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetInitializationData( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pInitializationData) = 0;
+            _Out_  BSTR *pInitializationData) = 0;
         
     };
     
@@ -850,19 +859,19 @@ EXTERN_C const IID IID_IXamlDiagnostics;
         HRESULT ( STDMETHODCALLTYPE *GetDispatcher )( 
             __RPC__in IXamlDiagnostics * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInspectable **ppDispatcher);
+            _Out_  IInspectable **ppDispatcher);
         
         DECLSPEC_XFGVIRT(IXamlDiagnostics, GetUiLayer)
         HRESULT ( STDMETHODCALLTYPE *GetUiLayer )( 
             __RPC__in IXamlDiagnostics * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInspectable **ppLayer);
+            _Out_  IInspectable **ppLayer);
         
         DECLSPEC_XFGVIRT(IXamlDiagnostics, GetApplication)
         HRESULT ( STDMETHODCALLTYPE *GetApplication )( 
             __RPC__in IXamlDiagnostics * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInspectable **ppApplication);
+            _Out_  IInspectable **ppApplication);
         
         DECLSPEC_XFGVIRT(IXamlDiagnostics, GetIInspectableFromHandle)
         HRESULT ( STDMETHODCALLTYPE *GetIInspectableFromHandle )( 
@@ -870,7 +879,7 @@ EXTERN_C const IID IID_IXamlDiagnostics;
             /* [annotation][in] */ 
             _In_  InstanceHandle instanceHandle,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IInspectable **ppInstance);
+            _Out_  IInspectable **ppInstance);
         
         DECLSPEC_XFGVIRT(IXamlDiagnostics, GetHandleFromIInspectable)
         HRESULT ( STDMETHODCALLTYPE *GetHandleFromIInspectable )( 
@@ -878,7 +887,7 @@ EXTERN_C const IID IID_IXamlDiagnostics;
             /* [annotation][in] */ 
             _In_  IInspectable *pInstance,
             /* [annotation][retval][out] */ 
-            _Out_retval_  InstanceHandle *pHandle);
+            _Out_  InstanceHandle *pHandle);
         
         DECLSPEC_XFGVIRT(IXamlDiagnostics, HitTest)
         HRESULT ( STDMETHODCALLTYPE *HitTest )( 
@@ -896,13 +905,13 @@ EXTERN_C const IID IID_IXamlDiagnostics;
             /* [annotation][in] */ 
             _In_  IInspectable *pInstance,
             /* [annotation][retval][out] */ 
-            _Out_retval_  InstanceHandle *pInstanceHandle);
+            _Out_  InstanceHandle *pInstanceHandle);
         
         DECLSPEC_XFGVIRT(IXamlDiagnostics, GetInitializationData)
         HRESULT ( STDMETHODCALLTYPE *GetInitializationData )( 
             __RPC__in IXamlDiagnostics * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pInitializationData);
+            _Out_  BSTR *pInitializationData);
         
         END_INTERFACE
     } IXamlDiagnosticsVtbl;
@@ -1204,7 +1213,7 @@ EXTERN_C const IID IID_IVisualTreeService2;
             /* [annotation][in] */ 
             _In_  BSTR value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  InstanceHandle *pInstanceHandle);
+            _Out_  InstanceHandle *pInstanceHandle);
         
         DECLSPEC_XFGVIRT(IVisualTreeService, GetPropertyValuesChain)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyValuesChain )( 
@@ -1511,7 +1520,7 @@ EXTERN_C const IID IID_IVisualTreeService3;
             /* [annotation][in] */ 
             _In_  BSTR value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  InstanceHandle *pInstanceHandle);
+            _Out_  InstanceHandle *pInstanceHandle);
         
         DECLSPEC_XFGVIRT(IVisualTreeService, GetPropertyValuesChain)
         HRESULT ( STDMETHODCALLTYPE *GetPropertyValuesChain )( 

@@ -1,0 +1,15 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ObjSel.h b/generation/WinSDK/RecompiledIdlHeaders/um/ObjSel.h
+index 24ecb93e..1fa55583 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/ObjSel.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/ObjSel.h
+@@ -1,3 +1,9 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Server2008_ IDsObjectPickerCredentials;
++struct _Win32_SupportedOS_WindowsVista_ IDsObjectPicker;
++#endif
++
+ //+--------------------------------------------------------------------------
+ //
+ //  Microsoft Windows

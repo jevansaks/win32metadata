@@ -1,3 +1,14 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDirect3DDeviceManager9;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDirectXVideoAccelerationService;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDirectXVideoDecoder;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDirectXVideoDecoderService;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDirectXVideoMemoryConfiguration;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDirectXVideoProcessor;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDirectXVideoProcessorService;")
+cpp_quote("#endif")
+
 ///////////////////////////////////////////////////////////////////////////////
 //
 // Public Interfaces for DXVA2
@@ -989,11 +1000,13 @@ interface IDirectXVideoMemoryConfiguration : IUnknown
 //////////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////////
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("STDAPI DXVA2CreateDirect3DDeviceManager9(")
 cpp_quote("    _Out_ UINT* pResetToken,")
 cpp_quote("    _Outptr_ IDirect3DDeviceManager9** ppDeviceManager")
 cpp_quote("    );")
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("STDAPI DXVA2CreateVideoService(")
 cpp_quote("    _In_ IDirect3DDevice9* pDD,")
 cpp_quote("    _In_ REFIID riid,")

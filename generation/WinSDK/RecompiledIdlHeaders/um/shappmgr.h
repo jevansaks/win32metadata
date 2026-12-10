@@ -95,6 +95,14 @@ extern "C"{
 /* interface __MIDL_itf_shappmgr_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IAppPublisher;
+struct _Win32_SupportedOS_WindowsXP_ IEnumPublishedApps;
+struct _Win32_SupportedOS_WindowsXP_ IPublishedApp;
+struct _Win32_SupportedOS_WindowsVista_ IPublishedApp2;
+struct _Win32_SupportedOS_WindowsXP_ IShellApp;
+#endif
 #ifndef _SHAPPMGR_H_
 #define _SHAPPMGR_H_
 #include <winapifamily.h>
@@ -353,7 +361,7 @@ EXTERN_C const IID IID_IPublishedApp;
     public:
         virtual HRESULT STDMETHODCALLTYPE Install( 
             /* [annotation][unique][in] */ 
-            _In_  LPSYSTEMTIME pstInstall) = 0;
+            _In_opt_  LPSYSTEMTIME pstInstall) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPublishedAppInfo( 
             /* [annotation][out][in] */ 
@@ -418,7 +426,7 @@ EXTERN_C const IID IID_IPublishedApp;
         HRESULT ( STDMETHODCALLTYPE *Install )( 
             __RPC__in IPublishedApp * This,
             /* [annotation][unique][in] */ 
-            _In_  LPSYSTEMTIME pstInstall);
+            _In_opt_  LPSYSTEMTIME pstInstall);
         
         DECLSPEC_XFGVIRT(IPublishedApp, GetPublishedAppInfo)
         HRESULT ( STDMETHODCALLTYPE *GetPublishedAppInfo )( 
@@ -506,9 +514,9 @@ EXTERN_C const IID IID_IPublishedApp2;
     public:
         virtual HRESULT STDMETHODCALLTYPE Install2( 
             /* [annotation][unique][in] */ 
-            _In_  LPSYSTEMTIME pstInstall,
+            _In_opt_  LPSYSTEMTIME pstInstall,
             /* [annotation][unique][in] */ 
-            _In_  HWND hwndParent) = 0;
+            _In_opt_  HWND hwndParent) = 0;
         
     };
     
@@ -567,7 +575,7 @@ EXTERN_C const IID IID_IPublishedApp2;
         HRESULT ( STDMETHODCALLTYPE *Install )( 
             __RPC__in IPublishedApp2 * This,
             /* [annotation][unique][in] */ 
-            _In_  LPSYSTEMTIME pstInstall);
+            _In_opt_  LPSYSTEMTIME pstInstall);
         
         DECLSPEC_XFGVIRT(IPublishedApp, GetPublishedAppInfo)
         HRESULT ( STDMETHODCALLTYPE *GetPublishedAppInfo )( 
@@ -583,9 +591,9 @@ EXTERN_C const IID IID_IPublishedApp2;
         HRESULT ( STDMETHODCALLTYPE *Install2 )( 
             __RPC__in IPublishedApp2 * This,
             /* [annotation][unique][in] */ 
-            _In_  LPSYSTEMTIME pstInstall,
+            _In_opt_  LPSYSTEMTIME pstInstall,
             /* [annotation][unique][in] */ 
-            _In_  HWND hwndParent);
+            _In_opt_  HWND hwndParent);
         
         END_INTERFACE
     } IPublishedApp2Vtbl;
@@ -775,7 +783,7 @@ EXTERN_C const IID IID_IAppPublisher;
         
         virtual HRESULT STDMETHODCALLTYPE EnumApps( 
             /* [annotation][unique][in] */ 
-            _In_  GUID *pAppCategoryId,
+            _In_opt_  GUID *pAppCategoryId,
             /* [annotation][out] */ 
             _Out_  IEnumPublishedApps **ppepa) = 0;
         
@@ -826,7 +834,7 @@ EXTERN_C const IID IID_IAppPublisher;
         HRESULT ( STDMETHODCALLTYPE *EnumApps )( 
             __RPC__in IAppPublisher * This,
             /* [annotation][unique][in] */ 
-            _In_  GUID *pAppCategoryId,
+            _In_opt_  GUID *pAppCategoryId,
             /* [annotation][out] */ 
             _Out_  IEnumPublishedApps **ppepa);
         

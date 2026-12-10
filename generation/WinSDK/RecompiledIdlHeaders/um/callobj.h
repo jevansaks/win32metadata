@@ -107,6 +107,15 @@ extern "C"{
 /* interface __MIDL_itf_callobj_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ ICallFrame;
+struct _Win32_SupportedOS_Windows2000_ ICallFrameEvents;
+struct _Win32_SupportedOS_Windows2000_ ICallFrameWalker;
+struct _Win32_SupportedOS_Windows2000_ ICallIndirect;
+struct _Win32_SupportedOS_Windows2000_ ICallInterceptor;
+struct _Win32_SupportedOS_Windows2000_ ICallUnmarshal;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -350,7 +359,7 @@ EXTERN_C const IID IID_ICallFrame;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ICallFrame * This,
+            __RPC__in ICallFrame * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -358,21 +367,21 @@ EXTERN_C const IID IID_ICallFrame;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ICallFrame * This);
+            __RPC__in ICallFrame * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ICallFrame * This);
+            __RPC__in ICallFrame * This);
         
         DECLSPEC_XFGVIRT(ICallFrame, GetInfo)
         HRESULT ( STDMETHODCALLTYPE *GetInfo )( 
-            ICallFrame * This,
+            __RPC__in ICallFrame * This,
             /* [annotation][out] */ 
             _Out_  CALLFRAMEINFO *pInfo);
         
         DECLSPEC_XFGVIRT(ICallFrame, GetIIDAndMethod)
         HRESULT ( STDMETHODCALLTYPE *GetIIDAndMethod )( 
-            ICallFrame * This,
+            __RPC__in ICallFrame * This,
             /* [annotation][out] */ 
             _Out_  IID *pIID,
             /* [annotation][out] */ 
@@ -380,7 +389,7 @@ EXTERN_C const IID IID_ICallFrame;
         
         DECLSPEC_XFGVIRT(ICallFrame, GetNames)
         HRESULT ( STDMETHODCALLTYPE *GetNames )( 
-            ICallFrame * This,
+            __RPC__in ICallFrame * This,
             /* [annotation][out] */ 
             _Outptr_result_maybenull_  LPWSTR *pwszInterface,
             /* [annotation][out] */ 
@@ -388,27 +397,27 @@ EXTERN_C const IID IID_ICallFrame;
         
         DECLSPEC_XFGVIRT(ICallFrame, GetStackLocation)
         PVOID ( STDMETHODCALLTYPE *GetStackLocation )( 
-            ICallFrame * This);
+            __RPC__in ICallFrame * This);
         
         DECLSPEC_XFGVIRT(ICallFrame, SetStackLocation)
         void ( STDMETHODCALLTYPE *SetStackLocation )( 
-            ICallFrame * This,
+            __RPC__in ICallFrame * This,
             /* [annotation][in] */ 
             _In_  PVOID pvStack);
         
         DECLSPEC_XFGVIRT(ICallFrame, SetReturnValue)
         void ( STDMETHODCALLTYPE *SetReturnValue )( 
-            ICallFrame * This,
+            __RPC__in ICallFrame * This,
             /* [annotation][in] */ 
             _In_  HRESULT hr);
         
         DECLSPEC_XFGVIRT(ICallFrame, GetReturnValue)
         HRESULT ( STDMETHODCALLTYPE *GetReturnValue )( 
-            ICallFrame * This);
+            __RPC__in ICallFrame * This);
         
         DECLSPEC_XFGVIRT(ICallFrame, GetParamInfo)
         HRESULT ( STDMETHODCALLTYPE *GetParamInfo )( 
-            ICallFrame * This,
+            __RPC__in ICallFrame * This,
             /* [annotation][in] */ 
             _In_  ULONG iparam,
             /* [annotation][out] */ 
@@ -416,7 +425,7 @@ EXTERN_C const IID IID_ICallFrame;
         
         DECLSPEC_XFGVIRT(ICallFrame, SetParam)
         HRESULT ( STDMETHODCALLTYPE *SetParam )( 
-            ICallFrame * This,
+            __RPC__in ICallFrame * This,
             /* [annotation][in] */ 
             _In_  ULONG iparam,
             /* [annotation][in] */ 
@@ -424,7 +433,7 @@ EXTERN_C const IID IID_ICallFrame;
         
         DECLSPEC_XFGVIRT(ICallFrame, GetParam)
         HRESULT ( STDMETHODCALLTYPE *GetParam )( 
-            ICallFrame * This,
+            __RPC__in ICallFrame * This,
             /* [annotation][in] */ 
             _In_  ULONG iparam,
             /* [annotation][out] */ 
@@ -432,7 +441,7 @@ EXTERN_C const IID IID_ICallFrame;
         
         DECLSPEC_XFGVIRT(ICallFrame, Copy)
         HRESULT ( STDMETHODCALLTYPE *Copy )( 
-            ICallFrame * This,
+            __RPC__in ICallFrame * This,
             /* [annotation][in] */ 
             _In_  CALLFRAME_COPY copyControl,
             /* [annotation][in] */ 
@@ -442,7 +451,7 @@ EXTERN_C const IID IID_ICallFrame;
         
         DECLSPEC_XFGVIRT(ICallFrame, Free)
         HRESULT ( STDMETHODCALLTYPE *Free )( 
-            ICallFrame * This,
+            __RPC__in ICallFrame * This,
             /* [annotation][in] */ 
             _In_  ICallFrame *pframeArgsDest,
             /* [annotation][in] */ 
@@ -458,7 +467,7 @@ EXTERN_C const IID IID_ICallFrame;
         
         DECLSPEC_XFGVIRT(ICallFrame, FreeParam)
         HRESULT ( STDMETHODCALLTYPE *FreeParam )( 
-            ICallFrame * This,
+            __RPC__in ICallFrame * This,
             /* [annotation][in] */ 
             _In_  ULONG iparam,
             /* [annotation][in] */ 
@@ -470,7 +479,7 @@ EXTERN_C const IID IID_ICallFrame;
         
         DECLSPEC_XFGVIRT(ICallFrame, WalkFrame)
         HRESULT ( STDMETHODCALLTYPE *WalkFrame )( 
-            ICallFrame * This,
+            __RPC__in ICallFrame * This,
             /* [annotation][in] */ 
             _In_  DWORD walkWhat,
             /* [annotation][in] */ 
@@ -478,7 +487,7 @@ EXTERN_C const IID IID_ICallFrame;
         
         DECLSPEC_XFGVIRT(ICallFrame, GetMarshalSizeMax)
         HRESULT ( STDMETHODCALLTYPE *GetMarshalSizeMax )( 
-            ICallFrame * This,
+            __RPC__in ICallFrame * This,
             /* [annotation][in] */ 
             _In_  CALLFRAME_MARSHALCONTEXT *pmshlContext,
             /* [annotation][in] */ 
@@ -488,7 +497,7 @@ EXTERN_C const IID IID_ICallFrame;
         
         DECLSPEC_XFGVIRT(ICallFrame, Marshal)
         HRESULT ( STDMETHODCALLTYPE *Marshal )( 
-            ICallFrame * This,
+            __RPC__in ICallFrame * This,
             /* [annotation][in] */ 
             _In_  CALLFRAME_MARSHALCONTEXT *pmshlContext,
             /* [annotation][in] */ 
@@ -506,7 +515,7 @@ EXTERN_C const IID IID_ICallFrame;
         
         DECLSPEC_XFGVIRT(ICallFrame, Unmarshal)
         HRESULT ( STDMETHODCALLTYPE *Unmarshal )( 
-            ICallFrame * This,
+            __RPC__in ICallFrame * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cbBuffer)  PVOID pBuffer,
             /* [annotation][in] */ 
@@ -520,7 +529,7 @@ EXTERN_C const IID IID_ICallFrame;
         
         DECLSPEC_XFGVIRT(ICallFrame, ReleaseMarshalData)
         HRESULT ( STDMETHODCALLTYPE *ReleaseMarshalData )( 
-            ICallFrame * This,
+            __RPC__in ICallFrame * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cbBuffer)  PVOID pBuffer,
             /* [annotation][in] */ 
@@ -534,7 +543,7 @@ EXTERN_C const IID IID_ICallFrame;
         
         DECLSPEC_XFGVIRT(ICallFrame, Invoke)
         HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ICallFrame * This,
+            __RPC__in ICallFrame * This,
             /* [annotation][in] */ 
             _In_  void *pvReceiver,
             ...);
@@ -690,7 +699,7 @@ EXTERN_C const IID IID_ICallIndirect;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ICallIndirect * This,
+            __RPC__in ICallIndirect * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -698,15 +707,15 @@ EXTERN_C const IID IID_ICallIndirect;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ICallIndirect * This);
+            __RPC__in ICallIndirect * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ICallIndirect * This);
+            __RPC__in ICallIndirect * This);
         
         DECLSPEC_XFGVIRT(ICallIndirect, CallIndirect)
         HRESULT ( STDMETHODCALLTYPE *CallIndirect )( 
-            ICallIndirect * This,
+            __RPC__in ICallIndirect * This,
             /* [annotation][out] */ 
             _Out_  HRESULT *phrReturn,
             /* [annotation][in] */ 
@@ -718,7 +727,7 @@ EXTERN_C const IID IID_ICallIndirect;
         
         DECLSPEC_XFGVIRT(ICallIndirect, GetMethodInfo)
         HRESULT ( STDMETHODCALLTYPE *GetMethodInfo )( 
-            ICallIndirect * This,
+            __RPC__in ICallIndirect * This,
             /* [annotation][in] */ 
             _In_  ULONG iMethod,
             /* [annotation][out] */ 
@@ -728,7 +737,7 @@ EXTERN_C const IID IID_ICallIndirect;
         
         DECLSPEC_XFGVIRT(ICallIndirect, GetStackSize)
         HRESULT ( STDMETHODCALLTYPE *GetStackSize )( 
-            ICallIndirect * This,
+            __RPC__in ICallIndirect * This,
             /* [annotation][in] */ 
             _In_  ULONG iMethod,
             /* [annotation][out] */ 
@@ -736,7 +745,7 @@ EXTERN_C const IID IID_ICallIndirect;
         
         DECLSPEC_XFGVIRT(ICallIndirect, GetIID)
         HRESULT ( STDMETHODCALLTYPE *GetIID )( 
-            ICallIndirect * This,
+            __RPC__in ICallIndirect * This,
             /* [annotation][out] */ 
             _Out_opt_  IID *piid,
             /* [annotation][out] */ 
@@ -826,7 +835,7 @@ EXTERN_C const IID IID_ICallInterceptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ICallInterceptor * This,
+            __RPC__in ICallInterceptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -834,15 +843,15 @@ EXTERN_C const IID IID_ICallInterceptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ICallInterceptor * This);
+            __RPC__in ICallInterceptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ICallInterceptor * This);
+            __RPC__in ICallInterceptor * This);
         
         DECLSPEC_XFGVIRT(ICallIndirect, CallIndirect)
         HRESULT ( STDMETHODCALLTYPE *CallIndirect )( 
-            ICallInterceptor * This,
+            __RPC__in ICallInterceptor * This,
             /* [annotation][out] */ 
             _Out_  HRESULT *phrReturn,
             /* [annotation][in] */ 
@@ -854,7 +863,7 @@ EXTERN_C const IID IID_ICallInterceptor;
         
         DECLSPEC_XFGVIRT(ICallIndirect, GetMethodInfo)
         HRESULT ( STDMETHODCALLTYPE *GetMethodInfo )( 
-            ICallInterceptor * This,
+            __RPC__in ICallInterceptor * This,
             /* [annotation][in] */ 
             _In_  ULONG iMethod,
             /* [annotation][out] */ 
@@ -864,7 +873,7 @@ EXTERN_C const IID IID_ICallInterceptor;
         
         DECLSPEC_XFGVIRT(ICallIndirect, GetStackSize)
         HRESULT ( STDMETHODCALLTYPE *GetStackSize )( 
-            ICallInterceptor * This,
+            __RPC__in ICallInterceptor * This,
             /* [annotation][in] */ 
             _In_  ULONG iMethod,
             /* [annotation][out] */ 
@@ -872,7 +881,7 @@ EXTERN_C const IID IID_ICallInterceptor;
         
         DECLSPEC_XFGVIRT(ICallIndirect, GetIID)
         HRESULT ( STDMETHODCALLTYPE *GetIID )( 
-            ICallInterceptor * This,
+            __RPC__in ICallInterceptor * This,
             /* [annotation][out] */ 
             _Out_opt_  IID *piid,
             /* [annotation][out] */ 
@@ -884,13 +893,13 @@ EXTERN_C const IID IID_ICallInterceptor;
         
         DECLSPEC_XFGVIRT(ICallInterceptor, RegisterSink)
         HRESULT ( STDMETHODCALLTYPE *RegisterSink )( 
-            ICallInterceptor * This,
+            __RPC__in ICallInterceptor * This,
             /* [annotation][in] */ 
             _In_  ICallFrameEvents *psink);
         
         DECLSPEC_XFGVIRT(ICallInterceptor, GetRegisteredSink)
         HRESULT ( STDMETHODCALLTYPE *GetRegisteredSink )( 
-            ICallInterceptor * This,
+            __RPC__in ICallInterceptor * This,
             /* [annotation][out] */ 
             _Out_  ICallFrameEvents **ppsink);
         
@@ -977,7 +986,7 @@ EXTERN_C const IID IID_ICallFrameEvents;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ICallFrameEvents * This,
+            __RPC__in ICallFrameEvents * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -985,15 +994,15 @@ EXTERN_C const IID IID_ICallFrameEvents;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ICallFrameEvents * This);
+            __RPC__in ICallFrameEvents * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ICallFrameEvents * This);
+            __RPC__in ICallFrameEvents * This);
         
         DECLSPEC_XFGVIRT(ICallFrameEvents, OnCall)
         HRESULT ( STDMETHODCALLTYPE *OnCall )( 
-            ICallFrameEvents * This,
+            __RPC__in ICallFrameEvents * This,
             /* [annotation][in] */ 
             _In_  ICallFrame *pFrame);
         
@@ -1092,7 +1101,7 @@ EXTERN_C const IID IID_ICallUnmarshal;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ICallUnmarshal * This,
+            __RPC__in ICallUnmarshal * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1100,15 +1109,15 @@ EXTERN_C const IID IID_ICallUnmarshal;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ICallUnmarshal * This);
+            __RPC__in ICallUnmarshal * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ICallUnmarshal * This);
+            __RPC__in ICallUnmarshal * This);
         
         DECLSPEC_XFGVIRT(ICallUnmarshal, Unmarshal)
         HRESULT ( STDMETHODCALLTYPE *Unmarshal )( 
-            ICallUnmarshal * This,
+            __RPC__in ICallUnmarshal * This,
             /* [annotation][in] */ 
             _In_  ULONG iMethod,
             /* [annotation][size_is][in] */ 
@@ -1128,7 +1137,7 @@ EXTERN_C const IID IID_ICallUnmarshal;
         
         DECLSPEC_XFGVIRT(ICallUnmarshal, ReleaseMarshalData)
         HRESULT ( STDMETHODCALLTYPE *ReleaseMarshalData )( 
-            ICallUnmarshal * This,
+            __RPC__in ICallUnmarshal * This,
             /* [annotation][in] */ 
             _In_  ULONG iMethod,
             /* [annotation][size_is][in] */ 
@@ -1218,7 +1227,7 @@ EXTERN_C const IID IID_ICallFrameWalker;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ICallFrameWalker * This,
+            __RPC__in ICallFrameWalker * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1226,15 +1235,15 @@ EXTERN_C const IID IID_ICallFrameWalker;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ICallFrameWalker * This);
+            __RPC__in ICallFrameWalker * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ICallFrameWalker * This);
+            __RPC__in ICallFrameWalker * This);
         
         DECLSPEC_XFGVIRT(ICallFrameWalker, OnWalkInterface)
         HRESULT ( STDMETHODCALLTYPE *OnWalkInterface )( 
-            ICallFrameWalker * This,
+            __RPC__in ICallFrameWalker * This,
             /* [annotation][in] */ 
             _In_  REFIID iid,
             /* [annotation][in] */ 
@@ -1315,7 +1324,7 @@ EXTERN_C const IID IID_IInterfaceRelated;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IInterfaceRelated * This,
+            __RPC__in IInterfaceRelated * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1323,21 +1332,21 @@ EXTERN_C const IID IID_IInterfaceRelated;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IInterfaceRelated * This);
+            __RPC__in IInterfaceRelated * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IInterfaceRelated * This);
+            __RPC__in IInterfaceRelated * This);
         
         DECLSPEC_XFGVIRT(IInterfaceRelated, SetIID)
         HRESULT ( STDMETHODCALLTYPE *SetIID )( 
-            IInterfaceRelated * This,
+            __RPC__in IInterfaceRelated * This,
             /* [annotation][in] */ 
             _In_  REFIID iid);
         
         DECLSPEC_XFGVIRT(IInterfaceRelated, GetIID)
         HRESULT ( STDMETHODCALLTYPE *GetIID )( 
-            IInterfaceRelated * This,
+            __RPC__in IInterfaceRelated * This,
             /* [annotation][out] */ 
             _Out_  IID *piid);
         
@@ -1397,6 +1406,8 @@ extern RPC_IF_HANDLE __MIDL_itf_callobj_0000_0007_v0_0_s_ifspec;
 /* interface ICallFrameAPIs */
 /* [local][uuid] */ 
 
+/* [annotation] */ 
+_Win32_SupportedOS_Windows2000_
 HRESULT __stdcall CoGetInterceptor( 
     /* [annotation][in] */ 
     _In_  REFIID iidIntercepted,

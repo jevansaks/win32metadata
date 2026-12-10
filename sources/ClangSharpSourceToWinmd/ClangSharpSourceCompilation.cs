@@ -180,6 +180,11 @@ namespace ClangSharpSourceToWinmd
                 modifiedFiles.Add(modifiedFile);
             }
 
+            foreach (string directory in modifiedFiles.Select(Path.GetDirectoryName).Distinct())
+            {
+                ScraperUtils.PreserveOrdinaryConstantCompilationOwnership(directory);
+            }
+
             System.Diagnostics.Stopwatch watch = System.Diagnostics.Stopwatch.StartNew();
 
             Console.WriteLine($"  Moving names to correct namespaces...");
@@ -382,7 +387,7 @@ namespace ClangSharpSourceToWinmd
 
         private static bool IsValidCsSourceFile(string fileName, string arch)
         {
-            if (fileName.EndsWith(".modified.cs"))
+            if (fileName.EndsWith(".modified.cs") || fileName.EndsWith(".headerBindings.cs", StringComparison.Ordinal))
             {
                 return false;
             }

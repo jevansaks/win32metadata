@@ -1,0 +1,29 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ntlsa.h b/generation/WinSDK/RecompiledIdlHeaders/um/ntlsa.h
+index 54b66e99..436363c6 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/ntlsa.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/ntlsa.h
+@@ -3366,6 +3366,7 @@ LsaSetCAPs(
+     _In_ ULONG Flags
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ NTSTATUS
+ NTAPI
+ LsaGetAppliedCAPIDs(
+@@ -3374,6 +3375,7 @@ LsaGetAppliedCAPIDs(
+     _Out_ PULONG CAPIDCount
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ NTSTATUS
+ NTAPI
+ LsaQueryCAPs(
+@@ -3875,6 +3877,7 @@ LsaOpenTrustedDomainByName(
+     );
+ 
+ 
++_Win32_SupportedOS_WindowsXP_
+ NTSTATUS
+ NTAPI
+ LsaQueryTrustedDomainInfo(

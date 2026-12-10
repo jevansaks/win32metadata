@@ -1,0 +1,16 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/shimgdata.h b/generation/WinSDK/RecompiledIdlHeaders/um/shimgdata.h
+index 31053c5b..4b14b423 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/shimgdata.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/shimgdata.h
+@@ -1,3 +1,10 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_WindowsXP_ IShellImageData;
++struct _Win32_SupportedOS_WindowsXP_ IShellImageDataAbort;
++struct _Win32_SupportedOS_WindowsXP_ IShellImageDataFactory;
++#endif
++
+ 
+ 
+ /* this ALWAYS GENERATED file contains the definitions for the interfaces */

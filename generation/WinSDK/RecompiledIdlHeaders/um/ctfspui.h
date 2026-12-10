@@ -67,6 +67,10 @@ extern "C"{
 /* interface __MIDL_itf_ctfspui_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ ITfSpeechUIServer;
+#endif
 //=--------------------------------------------------------------------------=
 // ctfspui.h
 

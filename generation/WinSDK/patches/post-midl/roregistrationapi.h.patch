@@ -1,0 +1,13 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/winrt/roregistrationapi.h b/generation/WinSDK/RecompiledIdlHeaders/winrt/roregistrationapi.h
+index 2869e78a..ac400411 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/winrt/roregistrationapi.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/winrt/roregistrationapi.h
+@@ -61,6 +61,7 @@ RoGetActivatableClassRegistration(
+     _COM_Outptr_ PActivatableClassRegistration* activatableClassRegistration
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ ROAPI
+ _On_failure_(_At_(*activatableClassIds, _Post_ _Null_))
+ _Check_return_

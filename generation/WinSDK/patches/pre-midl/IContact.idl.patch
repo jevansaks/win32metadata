@@ -1,0 +1,18 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/IContact.idl b/generation/WinSDK/RecompiledIdlHeaders/um/IContact.idl
+index f71dd28f..708075b2 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/IContact.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/IContact.idl
+@@ -1,3 +1,12 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IContact;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IContactCollection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IContactManager;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IContactProperties;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IContactPropertyCollection;")
++cpp_quote("#endif")
++
+ /**************************************************************************\
+     Copyright Microsoft Corporation. All Rights Reserved.
+ 

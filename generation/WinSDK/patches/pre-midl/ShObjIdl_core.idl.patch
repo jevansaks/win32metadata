@@ -1,8 +1,270 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl_core.idl b/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl_core.idl
+index 3c159c27..7ed43355 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl_core.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl_core.idl
-@@ -2743,22 +2743,22 @@ cpp_quote("SHSTDAPI_(PIDLIST_ABSOLUTE) SHSimpleIDListFromPath(_In_ PCWSTR pszPat
+@@ -1,3 +1,201 @@
++cpp_quote("#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)")
++cpp_quote("enum [[clang::flag_enum]] SYNC_TRANSFER_STATUS;")
++cpp_quote("enum [[clang::flag_enum]] PLACEHOLDER_STATES;")
++cpp_quote("enum [[clang::flag_enum]] _EXPCMDSTATE;")
++cpp_quote("enum [[clang::flag_enum]] _EXPCMDFLAGS;")
++cpp_quote("enum [[clang::flag_enum]] _FILEOPENDIALOGOPTIONS;")
++cpp_quote("enum [[clang::flag_enum]] _PROPERTYUI_FLAGS;")
++cpp_quote("enum [[clang::flag_enum]] _PROPERTYUI_FORMAT_FLAGS;")
++cpp_quote("enum [[clang::flag_enum]] _PROPERTYUI_NAME_FLAGS;")
++cpp_quote("#endif")
++
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IInitializeNetworkFolder;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IActionProgress;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IActionProgressDialog;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IApplicationActivationManager;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IApplicationAssociationRegistration;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IApplicationDesignModeSettings;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IApplicationDesignModeSettings2;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IApplicationDestinations;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IApplicationDocumentLists;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IAppVisibility;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IAppVisibilityEvents;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAssocHandler;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAssocHandlerInvoker;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAttachmentExecute;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IBandSite;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IBrowserFrameOptions;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ICategorizer;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ICategoryProvider;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IColumnManager;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ICommDlgBrowser;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICommDlgBrowser2;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IContactManagerInterop;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IContextMenu;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IContextMenu2;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IContextMenu3;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IContextMenuCB;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IContextMenuSite;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ICreateProcessInputs;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ICreatingProcess;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ICurrentItem;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ICustomDestinationList;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IDataObjectProvider;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IDataTransferManagerInterop;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDefaultExtractIconInit;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IDefaultFolderMenuInitialize;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IDelegateFolder;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IDelegateItem;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IDeskBand;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDeskBandInfo;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IDeskBar;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IDesktopWallpaper;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDestinationStreamFactory;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDisplayItem;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IDockingWindow;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IDragSourceHelper;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IDropTargetHelper;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumAssocHandlers;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumExplorerCommand;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumExtraSearch;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumFullIDList;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IEnumIDList;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumObjects;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumResources;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumShellItems;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IExecuteCommand;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IExecuteCommandApplicationHostEnvironment;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IExecuteCommandHost;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IExplorerBrowser;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IExplorerBrowserEvents;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IExplorerCommand;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IExplorerCommandProvider;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IExplorerCommandState;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IExplorerPaneVisibility;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IExtractImage;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IExtractImage2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFileDialog;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFileDialogCustomize;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFileDialogEvents;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFileIsInUse;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFileOpenDialog;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFileOperation;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFileOperationProgressSink;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFileSaveDialog;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IFileSyncMergeHandler;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IFileSystemBindData;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFileSystemBindData2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IFolderFilter;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IFolderFilterSite;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IFolderView;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFolderView2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFolderViewSettings;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IFrameworkInputPane;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IFrameworkInputPaneHandler;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IHandlerActivationHost;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IHandlerInfo;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IHomeGroup;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IIdentityName;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IInitializeCommand;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IInitializeWithBindCtx;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IInitializeWithItem;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IInitializeWithPropertyStore;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IInitializeWithWindow;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IInputObject;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IInputObject2;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IInputObjectSite;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IIOCancelInformation;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IItemNameLimits;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IKnownFolder;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IKnownFolderManager;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ ILaunchSourceAppUserModelId;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ ILaunchSourceViewSizePreference;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ ILaunchTargetMonitor;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ ILaunchTargetViewSizePreference;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMenuBand;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMenuPopup;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IModalWindow;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ INameSpaceTreeControl;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ INameSpaceTreeControlFolderCapabilities;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INamespaceWalk;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INamespaceWalkCB;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ INamespaceWalkCB2;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ INewMenuClient;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ INewWindowManager;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IObjectProvider;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IObjectWithAppUserModelID;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IObjectWithBackReferences;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IObjectWithCancelEvent;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IObjectWithFolderEnumMode;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IObjectWithProgID;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IObjectWithSelection;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IOpenControlPanel;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IOpenSearchSource;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IOperationsProgressDialog;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IPackageDebugSettings;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IPackageExecutionStateChangeNotification;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IParentAndItem;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IParseAndCreateItem;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IPersistFolder;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPersistFolder2;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPersistFolder3;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IPersistIDList;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IPreviewHandler;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IPreviewHandlerFrame;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IPreviewHandlerVisuals;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IPreviewItem;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IProfferService;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPropertyUI;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IQueryContinue;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IRegTreeItem;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IRelatedItem;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IRemoteComputer;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IResolveShellLink;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IRunnableTask;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISearchFolderItemFactory;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISharingConfigurationManager;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IShellBrowser;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IShellExtInit;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IShellFolder;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IShellFolder2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IShellIcon;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IShellIconOverlayIdentifier;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IShellItem;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IShellItem2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IShellItemArray;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IShellItemFilter;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IShellItemImageFactory;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IShellItemResources;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IShellLibrary;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IShellLinkA;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IShellLinkDataList;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IShellLinkW;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IShellMenu;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IShellMenuCallback;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IShellPropSheetExt;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IShellTaskScheduler;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IShellView;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IShellView2;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ ISuspensionDependencyManager;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITaskbarList;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ITaskbarList2;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ITaskbarList3;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ITaskbarList4;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IThumbnailHandlerFactory;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ITransferAdviseSink;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ITransferDestination;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ITransferMediumItem;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ITransferSource;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUpdateIDList;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUserNotification;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IViewStateIdentityItem;")
++cpp_quote("struct _Win32_SupportedOS_10240_ IVirtualDesktopManager;")
++cpp_quote("#endif")
++
++cpp_quote("#include <win32metadata_annotations.h>")
++#include <win32metadata_annotations.h>
+ //
+ //  Microsoft Windows
+ //  Copyright (c) Microsoft Corporation. All rights reserved.
+@@ -340,6 +538,7 @@ interface IContextMenu : IUnknown
+         [in] UINT cchMax);
+ #endif
+ }
++_Win32_AnnotateMethod_(IContextMenu::QueryContextMenu, _Win32_PreserveResult_)
+ 
+ typedef IContextMenu *LPCONTEXTMENU;
+ 
+@@ -705,6 +904,10 @@ interface IEnumIDList : IUnknown
+ 
+     HRESULT Clone([out] IEnumIDList **ppenum);
+ }
++_Win32_AnnotateMethod_(IEnumIDList::Next, _Win32_PreserveResult_)
++_Win32_AnnotateMethod_(IEnumIDList::Skip, _Win32_PreserveResult_)
++_Win32_AnnotateMethod_(IEnumIDList::Reset, _Win32_PreserveResult_)
++_Win32_AnnotateMethod_(IEnumIDList::Clone, _Win32_PreserveResult_)
+ 
+ typedef IEnumIDList *LPENUMIDLIST;
+ 
+@@ -733,6 +936,7 @@ interface IEnumFullIDList : IUnknown
+ 
+     HRESULT Clone([out] IEnumFullIDList **ppenum);
+ }
++_Win32_AnnotateMethod_(IEnumFullIDList::Next, _Win32_PreserveResult_)
+ 
+ // IShellFolder::GetDisplayNameOf/SetNameOf uFlags
+ [v1_enum] enum _SHGDNF
+@@ -1279,6 +1483,8 @@ midl_pragma warning (default: 2495)
+         [in] SHGDNF uFlags,
+         [out] PITEMID_CHILD *ppidlOut);
+ }
++_Win32_AnnotateMethod_(IShellFolder::EnumObjects, _Win32_PreserveResult_)
++_Win32_AnnotateMethod_(IShellFolder::CompareIDs, _Win32_PreserveResult_)
+ typedef IShellFolder * LPSHELLFOLDER;
+ 
+ 
+@@ -1646,6 +1852,8 @@ interface IShellView : IOleWindow
+ 
+ typedef IShellView *LPSHELLVIEW;
+ }
++_Win32_AnnotateMethod_(IShellView::TranslateAccelerator, _Win32_PreserveResult_)
++_Win32_AnnotateParameter_(IShellView::GetItemObject, uItem, _Win32_AssociatedEnum_(_SVGIO))
+ 
+ [
+     uuid(88E39E80-3578-11CF-AE69-08002B2E1262),
+@@ -1759,6 +1967,8 @@ interface IFolderView : IUnknown
+         [in] DWORD /* SVSIF */ dwFlags);
+ }
+ cpp_quote("#define SID_SFolderView IID_IFolderView    // folder view, usually IFolderView")
++_Win32_AnnotateParameter_(IFolderView::ItemCount, uFlags, _Win32_AssociatedEnum_(_SVGIO))
++_Win32_AnnotateParameter_(IFolderView::Items, uFlags, _Win32_AssociatedEnum_(_SVGIO))
+ 
+ cpp_quote("#if (NTDDI_VERSION >= NTDDI_VISTA) || (_WIN32_IE >= _WIN32_IE_IE70)")
+ 
+@@ -2739,26 +2949,37 @@ midl_pragma warning( default: 2495 ) // annotation() only allowed on local metho
+ }
+ //cpp_quote("#endif  // NTDDI_WINXP")
+ 
++cpp_quote("_Win32_SupportedOS_Windows2000_")
+ cpp_quote("SHSTDAPI_(PIDLIST_ABSOLUTE) SHSimpleIDListFromPath(_In_ PCWSTR pszPath);")
  
  cpp_quote("#if (_WIN32_IE >= _WIN32_IE_IE70)")
  cpp_quote("// CLSID_ShellItem create and init helper APIs. produce IShellItem derived interfaces from these different expressions of an item")
@@ -10,39 +272,50 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl_core.idl b/gener
 -cpp_quote("SHSTDAPI SHCreateItemFromParsingName(_In_ PCWSTR pszPath, _In_opt_ IBindCtx *pbc, _In_ REFIID riid, _Outptr_ void **ppv);")
 -cpp_quote("SHSTDAPI SHCreateItemWithParent(_In_opt_ PCIDLIST_ABSOLUTE pidlParent, _In_opt_ IShellFolder *psfParent, _In_ PCUITEMID_CHILD pidl, _In_ REFIID riid, _Outptr_ void **ppvItem);")
 -cpp_quote("SHSTDAPI SHCreateItemFromRelativeName(_In_ IShellItem *psiParent, _In_ PCWSTR pszName, _In_opt_ IBindCtx* pbc, _In_ REFIID riid, _Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHCreateItemFromIDList(_In_ PCIDLIST_ABSOLUTE pidl, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHCreateItemFromParsingName(_In_ PCWSTR pszPath, _In_opt_ IBindCtx *pbc, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHCreateItemWithParent(_In_opt_ PCIDLIST_ABSOLUTE pidlParent, _In_opt_ IShellFolder *psfParent, _In_ PCUITEMID_CHILD pidl, _In_ REFIID riid, _COM_Outptr_ void **ppvItem);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHCreateItemFromRelativeName(_In_ IShellItem *psiParent, _In_ PCWSTR pszName, _In_opt_ IBindCtx* pbc, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
  cpp_quote("#endif  // (_WIN32_IE >= _WIN32_IE_IE70)")
  
  cpp_quote("#if (NTDDI_VERSION >= NTDDI_VISTA)")
 -cpp_quote("SHSTDAPI SHCreateItemInKnownFolder(_In_ REFKNOWNFOLDERID kfid, DWORD dwKFFlags, _In_opt_ PCWSTR pszItem, _In_ REFIID riid, _Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHCreateItemInKnownFolder(_In_ REFKNOWNFOLDERID kfid, DWORD dwKFFlags, _In_opt_ PCWSTR pszItem, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
  cpp_quote("// get the IDList expression from an object, works with objects that support IPersistIDlist or IPersistIDlist like CLSID_ShellItem and most shell folders")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
  cpp_quote("SHSTDAPI SHGetIDListFromObject(_In_ IUnknown *punk, _Outptr_ PIDLIST_ABSOLUTE *ppidl);")
  cpp_quote("// similar to SHGetIDListFromObject but returns an IShellItem-based object (preferred for performance if the IDList is already bound to a folder)")
 -cpp_quote("SHSTDAPI SHGetItemFromObject(_In_ IUnknown *punk, _In_ REFIID riid, _Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_Windows7_")
 +cpp_quote("SHSTDAPI SHGetItemFromObject(_In_ IUnknown *punk, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
  
  cpp_quote("// these APIs return object that support IPropertyStore or related interfaces")
 -cpp_quote("SHSTDAPI SHGetPropertyStoreFromIDList(_In_ PCIDLIST_ABSOLUTE pidl, _In_ GETPROPERTYSTOREFLAGS flags, _In_ REFIID riid, _Outptr_ void **ppv);")
 -cpp_quote("SHSTDAPI SHGetPropertyStoreFromParsingName(_In_ PCWSTR pszPath, _In_opt_ IBindCtx *pbc, _In_ GETPROPERTYSTOREFLAGS flags, _In_ REFIID riid, _Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHGetPropertyStoreFromIDList(_In_ PCIDLIST_ABSOLUTE pidl, _In_ GETPROPERTYSTOREFLAGS flags, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHGetPropertyStoreFromParsingName(_In_ PCWSTR pszPath, _In_opt_ IBindCtx *pbc, _In_ GETPROPERTYSTOREFLAGS flags, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
  cpp_quote("SHSTDAPI SHGetNameFromIDList(_In_ PCIDLIST_ABSOLUTE pidl, _In_ SIGDN sigdnName, _Outptr_ PWSTR *ppszName);")
  
  cpp_quote("#endif // (NTDDI_VERSION >= NTDDI_VISTA)")
-@@ -2774,7 +2774,7 @@ typedef [v1_enum] enum DATAOBJ_GET_ITEM_FLAGS
+@@ -2774,7 +2995,8 @@ typedef [v1_enum] enum DATAOBJ_GET_ITEM_FLAGS
  } DATAOBJ_GET_ITEM_FLAGS;
  cpp_quote("DEFINE_ENUM_FLAG_OPERATORS(DATAOBJ_GET_ITEM_FLAGS)")
  // returns IShellItem and other interfaces that CLSID_ShellItem implements
 -cpp_quote("STDAPI SHGetItemFromDataObject(_In_ IDataObject *pdtobj, _In_ DATAOBJ_GET_ITEM_FLAGS dwFlags, _In_ REFIID riid, _Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_Windows7_")
 +cpp_quote("STDAPI SHGetItemFromDataObject(_In_ IDataObject *pdtobj, _In_ DATAOBJ_GET_ITEM_FLAGS dwFlags, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
  cpp_quote("#endif // (NTDDI_VERSION >= NTDDI_WIN7)")
  
  // New for Vista, but used by downlevel code
-@@ -3174,7 +3174,7 @@ interface ITransferSource : IUnknown
+@@ -3174,7 +3396,7 @@ interface ITransferSource : IUnknown
          [in, annotation("_In_")] IShellItem *psi,
          [in, annotation("_In_")] TRANSFER_SOURCE_FLAGS flags,
          [in, annotation("_In_")] REFIID riid,
@@ -51,7 +324,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl_core.idl b/gener
  
      // Move the item within the volume/namespace, returning the shell item
      // in its new location.
-@@ -3387,10 +3387,10 @@ interface ITransferDestination : IUnknown
+@@ -3387,10 +3609,10 @@ interface ITransferDestination : IUnknown
          [in, annotation("_In_")] TRANSFER_SOURCE_FLAGS flags,
          // ppvItem should be an IShellItem or derived interface
          [in, annotation("_In_")] REFIID riidItem,
@@ -64,28 +337,52 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl_core.idl b/gener
  }
  
  cpp_quote("#if (_WIN32_IE >= _WIN32_IE_IE70)")
-@@ -3528,9 +3528,9 @@ interface IShellItemArray : IUnknown
+@@ -3527,10 +3749,14 @@ interface IShellItemArray : IUnknown
+ //cpp_quote("#endif  // NTDDI_VISTA")
  
  cpp_quote("#if (_WIN32_IE >= _WIN32_IE_IE70)")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
  cpp_quote("SHSTDAPI SHCreateShellItemArray(_In_opt_ PCIDLIST_ABSOLUTE pidlParent, _In_opt_ IShellFolder *psf, _In_ UINT cidl, _In_reads_opt_(cidl) PCUITEMID_CHILD_ARRAY ppidl, _Outptr_ IShellItemArray **ppsiItemArray);")
 -cpp_quote("SHSTDAPI SHCreateShellItemArrayFromDataObject(_In_ IDataObject *pdo, _In_ REFIID riid, _Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHCreateShellItemArrayFromDataObject(_In_ IDataObject *pdo, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
  cpp_quote("SHSTDAPI SHCreateShellItemArrayFromIDLists(_In_ UINT cidl, _In_reads_(cidl) PCIDLIST_ABSOLUTE_ARRAY rgpidl, _Outptr_ IShellItemArray **ppsiItemArray);")
 -cpp_quote("SHSTDAPI SHCreateShellItemArrayFromShellItem(_In_ IShellItem *psi, _In_ REFIID riid, _Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHCreateShellItemArrayFromShellItem(_In_ IShellItem *psi, _In_ REFIID riid, _COM_Outptr_ void **ppv);")
  cpp_quote("#endif  // (_WIN32_IE >= _WIN32_IE_IE70)")
  
  [
-@@ -6212,7 +6212,7 @@ interface IApplicationAssociationRegistration : IUnknown
+@@ -3997,6 +4223,8 @@ interface IShellLinkA : IUnknown
+     HRESULT SetPath(
+         [in, string] LPCSTR pszFile);
+ }
++_Win32_AnnotateMethod_(IShellLinkA::GetPath, _Win32_PreserveResult_)
++_Win32_AnnotateMethod_(IShellLinkA::GetIDList, _Win32_PreserveResult_)
+ 
+ [
+     uuid(000214F9-0000-0000-C000-000000000046),
+@@ -4070,6 +4298,8 @@ interface IShellLinkW : IUnknown
+     HRESULT SetPath(
+         [in, string] LPCWSTR pszFile);
+ }
++_Win32_AnnotateMethod_(IShellLinkW::GetPath, _Win32_PreserveResult_)
++_Win32_AnnotateMethod_(IShellLinkW::GetIDList, _Win32_PreserveResult_)
+ [
+     uuid(45e2b4ae-b1c3-11d0-b92f-00a0c90312e1),
+     object,
+@@ -6212,7 +6442,8 @@ interface IApplicationAssociationRegistration : IUnknown
  }
  
  // SHCreateAssociationRegistration can be used to create an IApplicationAssociationRegistration
 -cpp_quote("SHSTDAPI SHCreateAssociationRegistration(_In_ REFIID riid, _Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("SHSTDAPI SHCreateAssociationRegistration(_In_ REFIID riid, _COM_Outptr_ void **ppv);")
  
  cpp_quote("#endif  // NTDDI_VISTA")
  
-@@ -6696,7 +6696,7 @@ interface IShellMenu : IUnknown
+@@ -6696,7 +6927,7 @@ interface IShellMenu : IUnknown
          [out, annotation("_Out_")] DWORD* pdwFlags,
          [out, annotation("_Outptr_")] PIDLIST_ABSOLUTE* ppidl,
          [in] REFIID riid,
@@ -94,20 +391,85 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ShObjIdl_core.idl b/gener
  
      HRESULT SetMenu(
          [in, unique, annotation("_In_opt_")] HMENU hmenu,
-@@ -7528,7 +7528,7 @@ interface IDefaultExtractIconInit : IUnknown
+@@ -7528,7 +7759,8 @@ interface IDefaultExtractIconInit : IUnknown
  }
  
  // "Default" IExtractIcon implementation useful for implementation of ::GetUIObjectOf(IID_IExtractIcon)
 -cpp_quote("STDAPI SHCreateDefaultExtractIcon(_In_ REFIID riid, _Outptr_ void **ppv);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
 +cpp_quote("STDAPI SHCreateDefaultExtractIcon(_In_ REFIID riid, _COM_Outptr_ void **ppv);")
  
  interface IEnumExplorerCommand;
  
-@@ -8615,7 +8615,7 @@ cpp_quote("SHSTDAPI SHAssocEnumHandlers(_In_ PCWSTR pszExtra, _In_ ASSOC_FILTER
+@@ -7587,6 +7819,8 @@ interface IExplorerCommand : IUnknown
+     // If GetFlags() returned ECF_HASSUBCOMMANDS this will be used to discover the sub commands.
+     HRESULT EnumSubCommands([out] IEnumExplorerCommand **ppEnum);
+ }
++_Win32_AnnotateParameter_(IExplorerCommand::GetState, pCmdState, _Win32_AssociatedEnum_(_EXPCMDSTATE))
++_Win32_AnnotateParameter_(IExplorerCommand::GetFlags, pFlags, _Win32_AssociatedEnum_(_EXPCMDFLAGS))
+ 
+ [
+     uuid(bddacb60-7657-47ae-8445-d23e1acf82ae),
+@@ -7648,6 +7882,7 @@ interface IEnumExplorerCommand : IUnknown
+ 
+     HRESULT Clone([out] IEnumExplorerCommand **ppenum);
+ }
++_Win32_AnnotateMethod_(IEnumExplorerCommand::Next, _Win32_PreserveResult_)
+ 
+ [
+     uuid(64961751-0835-43c0-8ffe-d57686530e64),
+@@ -7867,10 +8102,12 @@ interface IUpdateIDList : IUnknown
+ }
+ 
+ // Sets the User Model AppID for the current process, enabling Windows to retrieve this ID
++cpp_quote("_Win32_SupportedOS_Windows7_")
+ cpp_quote("SHSTDAPI SetCurrentProcessExplicitAppUserModelID(_In_ PCWSTR AppID);")
+ 
+ // Retrieves the User Model AppID that has been explicitly set for the current process via
+ // SetCurrentProcessExplicitAppUserModelID
++cpp_quote("_Win32_SupportedOS_Windows7_")
+ cpp_quote("SHSTDAPI GetCurrentProcessExplicitAppUserModelID(_Outptr_ PWSTR *AppID);")
+ 
+ cpp_quote("#endif // NTDDI_WIN7")
+@@ -8387,7 +8624,9 @@ library ShellCoreObjects
+ };
+ 
+ cpp_quote("#if (NTDDI_VERSION >= NTDDI_VISTA)")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote("SHSTDAPI SHGetTemporaryPropertyForItem(_In_ IShellItem *psi, _In_ REFPROPERTYKEY propkey, _Out_ PROPVARIANT *ppropvar);")
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote("SHSTDAPI SHSetTemporaryPropertyForItem(_In_ IShellItem *psi, _In_ REFPROPERTYKEY propkey, _In_ REFPROPVARIANT propvar);")
+ cpp_quote("#endif  // NTDDI_VISTA")
+ 
+@@ -8403,7 +8642,9 @@ typedef [v1_enum] enum LIBRARYMANAGEDIALOGOPTIONS
+ 
+ cpp_quote("DEFINE_ENUM_FLAG_OPERATORS(LIBRARYMANAGEDIALOGOPTIONS)")
+ 
++cpp_quote("_Win32_SupportedOS_Windows7_")
+ cpp_quote("STDAPI SHShowManageLibraryUI(_In_ IShellItem *psiLibrary, _In_ HWND hwndOwner, _In_opt_ LPCWSTR pszTitle, _In_opt_ LPCWSTR pszInstruction, _In_ LIBRARYMANAGEDIALOGOPTIONS lmdOptions);")
++cpp_quote("_Win32_SupportedOS_Windows7_")
+ cpp_quote("STDAPI SHResolveLibrary(_In_ IShellItem *psiLibrary);")
+ cpp_quote("#if defined(__cplusplus) && !defined(CINTERFACE)")
+ cpp_quote("")
+@@ -8588,6 +8829,7 @@ interface IAssocHandler : IUnknown
+         [in, annotation("_In_")] IDataObject *pdo,
+         [out, annotation("_Outptr_")] IAssocHandlerInvoker **ppInvoker);
+ }
++_Win32_AnnotateMethod_(IAssocHandler::IsRecommended, _Win32_PreserveResult_)
+ 
+ // Enumerate handlers
+ [
+@@ -8611,11 +8853,13 @@ typedef enum ASSOC_FILTER
+ } ASSOC_FILTER;
+ cpp_quote("DEFINE_ENUM_FLAG_OPERATORS(ASSOC_FILTER)")
+ 
++cpp_quote("_Win32_SupportedOS_WindowsVista_")
+ cpp_quote("SHSTDAPI SHAssocEnumHandlers(_In_ PCWSTR pszExtra, _In_ ASSOC_FILTER afFilter, _Outptr_ IEnumAssocHandlers **ppEnumHandler);")
  cpp_quote("#endif  // NTDDI_VISTA")
  
  cpp_quote("#if (NTDDI_VERSION >= NTDDI_WIN7)")
 -cpp_quote("SHSTDAPI SHAssocEnumHandlersForProtocolByApplication(_In_ PCWSTR protocol, _In_ REFIID riid, _Outptr_ void **enumHandlers);")
++cpp_quote("_Win32_SupportedOS_Windows7_")
 +cpp_quote("SHSTDAPI SHAssocEnumHandlersForProtocolByApplication(_In_ PCWSTR protocol, _In_ REFIID riid, _COM_Outptr_ void **enumHandlers);")
  cpp_quote("#endif  // NTDDI_WIN7")
  

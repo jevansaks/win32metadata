@@ -1,0 +1,53 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/taskschd.h b/generation/WinSDK/RecompiledIdlHeaders/um/taskschd.h
+index d90b9fd6..5f57c1ad 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/taskschd.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/taskschd.h
+@@ -1,3 +1,47 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_WindowsVista_ IAction;
++struct _Win32_SupportedOS_WindowsVista_ IActionCollection;
++struct _Win32_SupportedOS_WindowsVista_ IBootTrigger;
++struct _Win32_SupportedOS_WindowsVista_ IComHandlerAction;
++struct _Win32_SupportedOS_WindowsVista_ IDailyTrigger;
++struct _Win32_SupportedOS_WindowsVista_ IEmailAction;
++struct _Win32_SupportedOS_WindowsVista_ IEventTrigger;
++struct _Win32_SupportedOS_WindowsVista_ IExecAction;
++struct _Win32_SupportedOS_WindowsVista_ IIdleSettings;
++struct _Win32_SupportedOS_WindowsVista_ IIdleTrigger;
++struct _Win32_SupportedOS_WindowsVista_ ILogonTrigger;
++struct _Win32_SupportedOS_WindowsVista_ IMonthlyDOWTrigger;
++struct _Win32_SupportedOS_WindowsVista_ IMonthlyTrigger;
++struct _Win32_SupportedOS_WindowsVista_ INetworkSettings;
++struct _Win32_SupportedOS_WindowsVista_ IPrincipal;
++struct _Win32_SupportedOS_Windows7_ IPrincipal2;
++struct _Win32_SupportedOS_WindowsVista_ IRegisteredTask;
++struct _Win32_SupportedOS_WindowsVista_ IRegisteredTaskCollection;
++struct _Win32_SupportedOS_WindowsVista_ IRegistrationInfo;
++struct _Win32_SupportedOS_WindowsVista_ IRegistrationTrigger;
++struct _Win32_SupportedOS_WindowsVista_ IRepetitionPattern;
++struct _Win32_SupportedOS_WindowsVista_ IRunningTask;
++struct _Win32_SupportedOS_WindowsVista_ IRunningTaskCollection;
++struct _Win32_SupportedOS_WindowsVista_ ISessionStateChangeTrigger;
++struct _Win32_SupportedOS_WindowsVista_ IShowMessageAction;
++struct _Win32_SupportedOS_WindowsVista_ ITaskDefinition;
++struct _Win32_SupportedOS_WindowsVista_ ITaskFolder;
++struct _Win32_SupportedOS_WindowsVista_ ITaskFolderCollection;
++struct _Win32_SupportedOS_WindowsVista_ ITaskHandler;
++struct _Win32_SupportedOS_WindowsVista_ ITaskHandlerStatus;
++struct _Win32_SupportedOS_WindowsVista_ ITaskNamedValueCollection;
++struct _Win32_SupportedOS_WindowsVista_ ITaskNamedValuePair;
++struct _Win32_SupportedOS_WindowsVista_ ITaskService;
++struct _Win32_SupportedOS_WindowsVista_ ITaskSettings;
++struct _Win32_SupportedOS_Windows7_ ITaskSettings2;
++struct _Win32_SupportedOS_WindowsVista_ ITaskVariables;
++struct _Win32_SupportedOS_WindowsVista_ ITimeTrigger;
++struct _Win32_SupportedOS_WindowsVista_ ITrigger;
++struct _Win32_SupportedOS_WindowsVista_ ITriggerCollection;
++struct _Win32_SupportedOS_WindowsVista_ IWeeklyTrigger;
++#endif
++
+ 
+ 
+ /* this ALWAYS GENERATED file contains the definitions for the interfaces */

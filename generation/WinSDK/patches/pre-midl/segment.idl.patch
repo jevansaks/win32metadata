@@ -1,0 +1,44 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/segment.idl b/generation/WinSDK/RecompiledIdlHeaders/um/segment.idl
+index a2dfef60..9244cc01 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/segment.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/segment.idl
+@@ -1,3 +1,38 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidAnalogTuner;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidAudioRenderer;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidAudioRendererDevices;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMSVidAudioRendererEvent2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidClosedCaptioning;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidClosedCaptioning2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidDataServices;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidDevice;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidEncoder;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMSVidEVR;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidFeature;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidFeatures;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidFilePlayback;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidGraphSegmentContainer;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidInputDevice;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidInputDevices;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidOutputDevice;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidOutputDevices;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidPlayback;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidRect;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidStreamBufferRecordingControl;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidStreamBufferSink;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMSVidStreamBufferSinkEvent4;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidStreamBufferSource;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMSVidStreamBufferV2SourceEvent;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidTuner;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidVideoInputDevice;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidVideoRenderer;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidVideoRenderer2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMSVidVideoRendererDevices;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IMSVidWebDVD2;")
++cpp_quote("#endif")
++
+ // Segment.idl : IDL source for devices segments for msvid.dll
+ //
+ 

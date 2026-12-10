@@ -65,6 +65,10 @@ extern "C"{
 /* interface __MIDL_itf_spatialinteractionmanagerinterop_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_15063_ ISpatialInteractionManagerInterop;
+#endif
 #include <winapifamily.h>
 #if (NTDDI_VERSION >= NTDDI_WIN10_RS2)
 #pragma region Desktop Family
@@ -95,7 +99,7 @@ EXTERN_C const IID IID_ISpatialInteractionManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **spatialInteractionManager) = 0;
+            _COM_Outptr_  void **spatialInteractionManager) = 0;
         
     };
     
@@ -146,7 +150,7 @@ EXTERN_C const IID IID_ISpatialInteractionManagerInterop;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][retval][out] */ 
-            _COM_Outptr_retval_  void **spatialInteractionManager);
+            _COM_Outptr_  void **spatialInteractionManager);
         
         END_INTERFACE
     } ISpatialInteractionManagerInteropVtbl;

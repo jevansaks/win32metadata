@@ -1,0 +1,19 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/vsmgmt.idl b/generation/WinSDK/RecompiledIdlHeaders/um/vsmgmt.idl
+index 60f40a0d..f1d9ad73 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/vsmgmt.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/vsmgmt.idl
+@@ -1,3 +1,13 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVssDifferentialSoftwareSnapshotMgmt;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVssDifferentialSoftwareSnapshotMgmt2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVssDifferentialSoftwareSnapshotMgmt3;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVssEnumMgmtObject;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVssSnapshotMgmt;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVssSnapshotMgmt2;")
++cpp_quote("#endif")
++
+ ///////////////////////////////////////////////////////////////////////////////
+ //
+ //  vsmgmt.idl - Interfaces for Snapshots management exposed by VSS and/or providers

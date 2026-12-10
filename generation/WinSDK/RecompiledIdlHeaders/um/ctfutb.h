@@ -164,6 +164,24 @@ extern "C"{
 /* interface __MIDL_itf_ctfutb_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IEnumTfLangBarItems;
+struct _Win32_SupportedOS_Windows2000_ ITfLangBarEventSink;
+struct _Win32_SupportedOS_Windows2000_ ITfLangBarItem;
+struct _Win32_SupportedOS_Windows2000_ ITfLangBarItemBalloon;
+struct _Win32_SupportedOS_Windows2000_ ITfLangBarItemBitmap;
+struct _Win32_SupportedOS_Windows2000_ ITfLangBarItemBitmapButton;
+struct _Win32_SupportedOS_Windows2000_ ITfLangBarItemButton;
+struct _Win32_SupportedOS_Windows2000_ ITfLangBarItemMgr;
+struct _Win32_SupportedOS_Windows2000_ ITfLangBarItemSink;
+struct _Win32_SupportedOS_Windows2000_ ITfLangBarMgr;
+struct _Win32_SupportedOS_Windows2000_ ITfMenu;
+struct _Win32_SupportedOS_Windows2000_ ITfSystemDeviceTypeLangBarItem;
+struct _Win32_SupportedOS_Windows2000_ ITfSystemLangBarItem;
+struct _Win32_SupportedOS_Windows2000_ ITfSystemLangBarItemSink;
+struct _Win32_SupportedOS_Windows2000_ ITfSystemLangBarItemText;
+#endif
 #include <winapifamily.h>
 //=--------------------------------------------------------------------------=
 // ctfutb.h
@@ -779,7 +797,7 @@ EXTERN_C const IID IID_IEnumTfLangBarItems;
             /* [annotation][size_is][out] */ 
             _Out_writes_(ulCount)  ITfLangBarItem **ppItem,
             /* [annotation][unique][out][in] */ 
-            _Inout_  ULONG *pcFetched) = 0;
+            _Inout_opt_  ULONG *pcFetched) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Reset( void) = 0;
         
@@ -826,7 +844,7 @@ EXTERN_C const IID IID_IEnumTfLangBarItems;
             /* [annotation][size_is][out] */ 
             _Out_writes_(ulCount)  ITfLangBarItem **ppItem,
             /* [annotation][unique][out][in] */ 
-            _Inout_  ULONG *pcFetched);
+            _Inout_opt_  ULONG *pcFetched);
         
         DECLSPEC_XFGVIRT(IEnumTfLangBarItems, Reset)
         HRESULT ( STDMETHODCALLTYPE *Reset )( 
@@ -986,7 +1004,7 @@ EXTERN_C const IID IID_ITfLangBarItemMgr;
             /* [annotation][length_is][size_is][out] */ 
             _Out_writes_to_(ulCount,*pcFetched)  DWORD *pdwStatus,
             /* [annotation][unique][out][in] */ 
-            _Inout_  ULONG *pcFetched) = 0;
+            _Inout_opt_  ULONG *pcFetched) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE AdviseItemsSink( 
             /* [annotation][in] */ 
@@ -1109,7 +1127,7 @@ EXTERN_C const IID IID_ITfLangBarItemMgr;
             /* [annotation][length_is][size_is][out] */ 
             _Out_writes_to_(ulCount,*pcFetched)  DWORD *pdwStatus,
             /* [annotation][unique][out][in] */ 
-            _Inout_  ULONG *pcFetched);
+            _Inout_opt_  ULONG *pcFetched);
         
         DECLSPEC_XFGVIRT(ITfLangBarItemMgr, AdviseItemsSink)
         HRESULT ( STDMETHODCALLTYPE *AdviseItemsSink )( 
@@ -2596,11 +2614,11 @@ EXTERN_C const IID IID_ITfMenu;
             /* [annotation][in] */ 
             _In_  HBITMAP hbmpMask,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cch)  const WCHAR *pch,
+            _In_reads_opt_(cch)  const WCHAR *pch,
             /* [annotation][in] */ 
             _In_  ULONG cch,
             /* [annotation][unique][out][in] */ 
-            _Inout_  ITfMenu **ppMenu) = 0;
+            _Inout_opt_  ITfMenu **ppMenu) = 0;
         
     };
     
@@ -2639,11 +2657,11 @@ EXTERN_C const IID IID_ITfMenu;
             /* [annotation][in] */ 
             _In_  HBITMAP hbmpMask,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cch)  const WCHAR *pch,
+            _In_reads_opt_(cch)  const WCHAR *pch,
             /* [annotation][in] */ 
             _In_  ULONG cch,
             /* [annotation][unique][out][in] */ 
-            _Inout_  ITfMenu **ppMenu);
+            _Inout_opt_  ITfMenu **ppMenu);
         
         END_INTERFACE
     } ITfMenuVtbl;

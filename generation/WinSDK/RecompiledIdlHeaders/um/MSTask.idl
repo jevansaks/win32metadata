@@ -1,3 +1,15 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumWorkItems;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IProvideTaskPage;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IScheduledWorkItem;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITask;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITaskScheduler;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITaskTrigger;")
+cpp_quote("#endif")
+
+cpp_quote("#include <win32metadata_annotations.h>")
+#include <win32metadata_annotations.h>
 //+----------------------------------------------------------------------------
 //
 //  Task Scheduler
@@ -387,6 +399,8 @@ interface IEnumWorkItems : IUnknown
     HRESULT Clone(
                 [out] IEnumWorkItems ** ppEnumWorkItems);
 }
+_Win32_AnnotateMethod_(IEnumWorkItems::Next, _Win32_PreserveResult_)
+_Win32_AnnotateMethod_(IEnumWorkItems::Skip, _Win32_PreserveResult_)
 
 //+----------------------------------------------------------------------------
 //

@@ -127,6 +127,17 @@ extern "C"{
 /* interface __MIDL_itf_wcmconfig_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IItemEnumerator;
+struct _Win32_SupportedOS_WindowsVista_ ISettingsContext;
+struct _Win32_SupportedOS_WindowsVista_ ISettingsEngine;
+struct _Win32_SupportedOS_WindowsVista_ ISettingsIdentity;
+struct _Win32_SupportedOS_WindowsVista_ ISettingsItem;
+struct _Win32_SupportedOS_WindowsVista_ ISettingsNamespace;
+struct _Win32_SupportedOS_WindowsVista_ ISettingsResult;
+struct _Win32_SupportedOS_WindowsVista_ ITargetInfo;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -225,11 +236,11 @@ EXTERN_C const IID IID_IItemEnumerator;
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE Current( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *Item) = 0;
+            _Out_  VARIANT *Item) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *ItemValid) = 0;
+            _Out_  BOOL *ItemValid) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE Reset( void) = 0;
         
@@ -244,7 +255,7 @@ EXTERN_C const IID IID_IItemEnumerator;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IItemEnumerator * This,
+            __RPC__in IItemEnumerator * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -252,27 +263,27 @@ EXTERN_C const IID IID_IItemEnumerator;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IItemEnumerator * This);
+            __RPC__in IItemEnumerator * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IItemEnumerator * This);
+            __RPC__in IItemEnumerator * This);
         
         DECLSPEC_XFGVIRT(IItemEnumerator, Current)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Current )( 
-            IItemEnumerator * This,
+            __RPC__in IItemEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *Item);
+            _Out_  VARIANT *Item);
         
         DECLSPEC_XFGVIRT(IItemEnumerator, MoveNext)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
-            IItemEnumerator * This,
+            __RPC__in IItemEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *ItemValid);
+            _Out_  BOOL *ItemValid);
         
         DECLSPEC_XFGVIRT(IItemEnumerator, Reset)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Reset )( 
-            IItemEnumerator * This);
+            __RPC__in IItemEnumerator * This);
         
         END_INTERFACE
     } IItemEnumeratorVtbl;
@@ -355,7 +366,7 @@ EXTERN_C const IID IID_ISettingsIdentity;
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Value) = 0;
+            _Out_  BSTR *Value) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetAttribute( 
             /* [annotation][in] */ 
@@ -367,7 +378,7 @@ EXTERN_C const IID IID_ISettingsIdentity;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetFlags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *Flags) = 0;
+            _Out_  DWORD *Flags) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetFlags( 
             /* [annotation][in] */ 
@@ -384,7 +395,7 @@ EXTERN_C const IID IID_ISettingsIdentity;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISettingsIdentity * This,
+            __RPC__in ISettingsIdentity * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -392,25 +403,25 @@ EXTERN_C const IID IID_ISettingsIdentity;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISettingsIdentity * This);
+            __RPC__in ISettingsIdentity * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISettingsIdentity * This);
+            __RPC__in ISettingsIdentity * This);
         
         DECLSPEC_XFGVIRT(ISettingsIdentity, GetAttribute)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetAttribute )( 
-            ISettingsIdentity * This,
+            __RPC__in ISettingsIdentity * This,
             /* [annotation][in] */ 
             _In_  void *Reserved,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Value);
+            _Out_  BSTR *Value);
         
         DECLSPEC_XFGVIRT(ISettingsIdentity, SetAttribute)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetAttribute )( 
-            ISettingsIdentity * This,
+            __RPC__in ISettingsIdentity * This,
             /* [annotation][in] */ 
             _In_  void *Reserved,
             /* [annotation][string][in] */ 
@@ -420,13 +431,13 @@ EXTERN_C const IID IID_ISettingsIdentity;
         
         DECLSPEC_XFGVIRT(ISettingsIdentity, GetFlags)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetFlags )( 
-            ISettingsIdentity * This,
+            __RPC__in ISettingsIdentity * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *Flags);
+            _Out_  DWORD *Flags);
         
         DECLSPEC_XFGVIRT(ISettingsIdentity, SetFlags)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetFlags )( 
-            ISettingsIdentity * This,
+            __RPC__in ISettingsIdentity * This,
             /* [annotation][in] */ 
             _In_  DWORD Flags);
         
@@ -493,7 +504,7 @@ EXTERN_C const IID IID_ITargetInfo;
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetTargetMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  WcmTargetMode *TargetMode) = 0;
+            _Out_  WcmTargetMode *TargetMode) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetTargetMode( 
             /* [annotation][in] */ 
@@ -501,7 +512,7 @@ EXTERN_C const IID IID_ITargetInfo;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetTemporaryStoreLocation( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *TemporaryStoreLocation) = 0;
+            _Out_  BSTR *TemporaryStoreLocation) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetTemporaryStoreLocation( 
             /* [annotation][string][in] */ 
@@ -509,7 +520,7 @@ EXTERN_C const IID IID_ITargetInfo;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetTargetID( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *TargetID) = 0;
+            _Out_  BSTR *TargetID) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetTargetID( 
             /* [annotation][in] */ 
@@ -517,7 +528,7 @@ EXTERN_C const IID IID_ITargetInfo;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetTargetProcessorArchitecture( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ProcessorArchitecture) = 0;
+            _Out_  BSTR *ProcessorArchitecture) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetTargetProcessorArchitecture( 
             /* [annotation][string][in] */ 
@@ -529,7 +540,7 @@ EXTERN_C const IID IID_ITargetInfo;
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Property,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Value) = 0;
+            _Out_  BSTR *Value) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetProperty( 
             /* [annotation][in] */ 
@@ -541,7 +552,7 @@ EXTERN_C const IID IID_ITargetInfo;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IItemEnumerator **Enumerator) = 0;
+            _Out_  IItemEnumerator **Enumerator) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE ExpandTarget( 
             /* [annotation][in] */ 
@@ -549,7 +560,7 @@ EXTERN_C const IID IID_ITargetInfo;
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Location,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ExpandedLocation) = 0;
+            _Out_  BSTR *ExpandedLocation) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE ExpandTargetPath( 
             /* [annotation][in] */ 
@@ -557,7 +568,7 @@ EXTERN_C const IID IID_ITargetInfo;
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Location,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ExpandedLocation) = 0;
+            _Out_  BSTR *ExpandedLocation) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetModulePath( 
             /* [annotation][string][in] */ 
@@ -569,7 +580,7 @@ EXTERN_C const IID IID_ITargetInfo;
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Module,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HMODULE *ModuleHandle) = 0;
+            _Out_  HMODULE *ModuleHandle) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetWow64Context( 
             /* [annotation][string][in] */ 
@@ -583,7 +594,7 @@ EXTERN_C const IID IID_ITargetInfo;
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *TranslatedValue) = 0;
+            _Out_  BSTR *TranslatedValue) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetSchemaHiveLocation( 
             /* [annotation][in] */ 
@@ -591,7 +602,7 @@ EXTERN_C const IID IID_ITargetInfo;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetSchemaHiveLocation( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pHiveLocation) = 0;
+            _Out_  BSTR *pHiveLocation) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetSchemaHiveMountName( 
             /* [annotation][in] */ 
@@ -599,7 +610,7 @@ EXTERN_C const IID IID_ITargetInfo;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetSchemaHiveMountName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pMountName) = 0;
+            _Out_  BSTR *pMountName) = 0;
         
     };
     
@@ -612,7 +623,7 @@ EXTERN_C const IID IID_ITargetInfo;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -620,73 +631,73 @@ EXTERN_C const IID IID_ITargetInfo;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ITargetInfo * This);
+            __RPC__in ITargetInfo * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ITargetInfo * This);
+            __RPC__in ITargetInfo * This);
         
         DECLSPEC_XFGVIRT(ITargetInfo, GetTargetMode)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetTargetMode )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WcmTargetMode *TargetMode);
+            _Out_  WcmTargetMode *TargetMode);
         
         DECLSPEC_XFGVIRT(ITargetInfo, SetTargetMode)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetTargetMode )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][in] */ 
             _In_  WcmTargetMode TargetMode);
         
         DECLSPEC_XFGVIRT(ITargetInfo, GetTemporaryStoreLocation)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetTemporaryStoreLocation )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *TemporaryStoreLocation);
+            _Out_  BSTR *TemporaryStoreLocation);
         
         DECLSPEC_XFGVIRT(ITargetInfo, SetTemporaryStoreLocation)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetTemporaryStoreLocation )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *TemporaryStoreLocation);
         
         DECLSPEC_XFGVIRT(ITargetInfo, GetTargetID)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetTargetID )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *TargetID);
+            _Out_  BSTR *TargetID);
         
         DECLSPEC_XFGVIRT(ITargetInfo, SetTargetID)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetTargetID )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][in] */ 
             _In_  GUID TargetID);
         
         DECLSPEC_XFGVIRT(ITargetInfo, GetTargetProcessorArchitecture)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetTargetProcessorArchitecture )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ProcessorArchitecture);
+            _Out_  BSTR *ProcessorArchitecture);
         
         DECLSPEC_XFGVIRT(ITargetInfo, SetTargetProcessorArchitecture)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetTargetProcessorArchitecture )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *ProcessorArchitecture);
         
         DECLSPEC_XFGVIRT(ITargetInfo, GetProperty)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetProperty )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][in] */ 
             _In_  BOOL Offline,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Property,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Value);
+            _Out_  BSTR *Value);
         
         DECLSPEC_XFGVIRT(ITargetInfo, SetProperty)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetProperty )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][in] */ 
             _In_  BOOL Offline,
             /* [annotation][string][in] */ 
@@ -696,33 +707,33 @@ EXTERN_C const IID IID_ITargetInfo;
         
         DECLSPEC_XFGVIRT(ITargetInfo, GetEnumerator)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetEnumerator )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IItemEnumerator **Enumerator);
+            _Out_  IItemEnumerator **Enumerator);
         
         DECLSPEC_XFGVIRT(ITargetInfo, ExpandTarget)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *ExpandTarget )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][in] */ 
             _In_  BOOL Offline,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Location,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ExpandedLocation);
+            _Out_  BSTR *ExpandedLocation);
         
         DECLSPEC_XFGVIRT(ITargetInfo, ExpandTargetPath)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *ExpandTargetPath )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][in] */ 
             _In_  BOOL Offline,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Location,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *ExpandedLocation);
+            _Out_  BSTR *ExpandedLocation);
         
         DECLSPEC_XFGVIRT(ITargetInfo, SetModulePath)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetModulePath )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Module,
             /* [annotation][string][in] */ 
@@ -730,15 +741,15 @@ EXTERN_C const IID IID_ITargetInfo;
         
         DECLSPEC_XFGVIRT(ITargetInfo, LoadModule)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *LoadModule )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Module,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HMODULE *ModuleHandle);
+            _Out_  HMODULE *ModuleHandle);
         
         DECLSPEC_XFGVIRT(ITargetInfo, SetWow64Context)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetWow64Context )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *InstallerModule,
             /* [annotation][in] */ 
@@ -746,37 +757,37 @@ EXTERN_C const IID IID_ITargetInfo;
         
         DECLSPEC_XFGVIRT(ITargetInfo, TranslateWow64)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *TranslateWow64 )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *ClientArchitecture,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Value,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *TranslatedValue);
+            _Out_  BSTR *TranslatedValue);
         
         DECLSPEC_XFGVIRT(ITargetInfo, SetSchemaHiveLocation)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetSchemaHiveLocation )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwzHiveDir);
         
         DECLSPEC_XFGVIRT(ITargetInfo, GetSchemaHiveLocation)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetSchemaHiveLocation )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pHiveLocation);
+            _Out_  BSTR *pHiveLocation);
         
         DECLSPEC_XFGVIRT(ITargetInfo, SetSchemaHiveMountName)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetSchemaHiveMountName )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pwzMountName);
         
         DECLSPEC_XFGVIRT(ITargetInfo, GetSchemaHiveMountName)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetSchemaHiveMountName )( 
-            ITargetInfo * This,
+            __RPC__in ITargetInfo * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pMountName);
+            _Out_  BSTR *pMountName);
         
         END_INTERFACE
     } ITargetInfoVtbl;
@@ -905,7 +916,7 @@ EXTERN_C const IID IID_ISettingsEngine;
             /* [annotation][in] */ 
             _In_  void *Reserved,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IItemEnumerator **Namespaces) = 0;
+            _Out_  IItemEnumerator **Namespaces) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetNamespace( 
             /* [annotation][in] */ 
@@ -915,17 +926,17 @@ EXTERN_C const IID IID_ISettingsEngine;
             /* [annotation][in] */ 
             _In_  void *Reserved,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsNamespace **NamespaceItem) = 0;
+            _Out_  ISettingsNamespace **NamespaceItem) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetErrorDescription( 
             /* [annotation][in] */ 
             _In_  LONG HResult,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Message) = 0;
+            _Out_  BSTR *Message) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE CreateSettingsIdentity( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsIdentity **SettingsID) = 0;
+            _Out_  ISettingsIdentity **SettingsID) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetStoreStatus( 
             /* [annotation][in] */ 
@@ -949,7 +960,7 @@ EXTERN_C const IID IID_ISettingsEngine;
             /* [annotation][in] */ 
             _In_  BOOL PushSettings,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *Results) = 0;
+            _Out_  VARIANT *Results) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE UnregisterNamespace( 
             /* [annotation][in] */ 
@@ -959,11 +970,11 @@ EXTERN_C const IID IID_ISettingsEngine;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE CreateTargetInfo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITargetInfo **Target) = 0;
+            _Out_  ITargetInfo **Target) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetTargetInfo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITargetInfo **Target) = 0;
+            _Out_  ITargetInfo **Target) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetTargetInfo( 
             /* [annotation][in] */ 
@@ -975,7 +986,7 @@ EXTERN_C const IID IID_ISettingsEngine;
             /* [annotation][in] */ 
             _In_  void *Reserved,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsContext **SettingsContext) = 0;
+            _Out_  ISettingsContext **SettingsContext) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetSettingsContext( 
             /* [annotation][in] */ 
@@ -987,11 +998,11 @@ EXTERN_C const IID IID_ISettingsEngine;
             /* [annotation][size_is][size_is][out] */ 
             _Outptr_result_buffer_(*pcIdentities)  LPWSTR **pppwzIdentities,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SIZE_T *pcIdentities) = 0;
+            _Out_  SIZE_T *pcIdentities) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetSettingsContext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsContext **SettingsContext) = 0;
+            _Out_  ISettingsContext **SettingsContext) = 0;
         
     };
     
@@ -1004,7 +1015,7 @@ EXTERN_C const IID IID_ISettingsEngine;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISettingsEngine * This,
+            __RPC__in ISettingsEngine * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1012,25 +1023,25 @@ EXTERN_C const IID IID_ISettingsEngine;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISettingsEngine * This);
+            __RPC__in ISettingsEngine * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISettingsEngine * This);
+            __RPC__in ISettingsEngine * This);
         
         DECLSPEC_XFGVIRT(ISettingsEngine, GetNamespaces)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetNamespaces )( 
-            ISettingsEngine * This,
+            __RPC__in ISettingsEngine * This,
             /* [annotation][in] */ 
             _In_  WcmNamespaceEnumerationFlags Flags,
             /* [annotation][in] */ 
             _In_  void *Reserved,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IItemEnumerator **Namespaces);
+            _Out_  IItemEnumerator **Namespaces);
         
         DECLSPEC_XFGVIRT(ISettingsEngine, GetNamespace)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetNamespace )( 
-            ISettingsEngine * This,
+            __RPC__in ISettingsEngine * This,
             /* [annotation][in] */ 
             _In_  ISettingsIdentity *SettingsID,
             /* [annotation][in] */ 
@@ -1038,25 +1049,25 @@ EXTERN_C const IID IID_ISettingsEngine;
             /* [annotation][in] */ 
             _In_  void *Reserved,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsNamespace **NamespaceItem);
+            _Out_  ISettingsNamespace **NamespaceItem);
         
         DECLSPEC_XFGVIRT(ISettingsEngine, GetErrorDescription)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetErrorDescription )( 
-            ISettingsEngine * This,
+            __RPC__in ISettingsEngine * This,
             /* [annotation][in] */ 
             _In_  LONG HResult,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Message);
+            _Out_  BSTR *Message);
         
         DECLSPEC_XFGVIRT(ISettingsEngine, CreateSettingsIdentity)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateSettingsIdentity )( 
-            ISettingsEngine * This,
+            __RPC__in ISettingsEngine * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsIdentity **SettingsID);
+            _Out_  ISettingsIdentity **SettingsID);
         
         DECLSPEC_XFGVIRT(ISettingsEngine, GetStoreStatus)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetStoreStatus )( 
-            ISettingsEngine * This,
+            __RPC__in ISettingsEngine * This,
             /* [annotation][in] */ 
             _In_  void *Reserved,
             /* [annotation][out] */ 
@@ -1064,19 +1075,19 @@ EXTERN_C const IID IID_ISettingsEngine;
         
         DECLSPEC_XFGVIRT(ISettingsEngine, LoadStore)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *LoadStore )( 
-            ISettingsEngine * This,
+            __RPC__in ISettingsEngine * This,
             /* [annotation][in] */ 
             _In_  DWORD Flags);
         
         DECLSPEC_XFGVIRT(ISettingsEngine, UnloadStore)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *UnloadStore )( 
-            ISettingsEngine * This,
+            __RPC__in ISettingsEngine * This,
             /* [annotation][in] */ 
             _In_  void *Reserved);
         
         DECLSPEC_XFGVIRT(ISettingsEngine, RegisterNamespace)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *RegisterNamespace )( 
-            ISettingsEngine * This,
+            __RPC__in ISettingsEngine * This,
             /* [annotation][in] */ 
             _In_  ISettingsIdentity *SettingsID,
             /* [annotation][in] */ 
@@ -1084,11 +1095,11 @@ EXTERN_C const IID IID_ISettingsEngine;
             /* [annotation][in] */ 
             _In_  BOOL PushSettings,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *Results);
+            _Out_  VARIANT *Results);
         
         DECLSPEC_XFGVIRT(ISettingsEngine, UnregisterNamespace)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *UnregisterNamespace )( 
-            ISettingsEngine * This,
+            __RPC__in ISettingsEngine * This,
             /* [annotation][in] */ 
             _In_  ISettingsIdentity *SettingsID,
             /* [annotation][in] */ 
@@ -1096,53 +1107,53 @@ EXTERN_C const IID IID_ISettingsEngine;
         
         DECLSPEC_XFGVIRT(ISettingsEngine, CreateTargetInfo)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateTargetInfo )( 
-            ISettingsEngine * This,
+            __RPC__in ISettingsEngine * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITargetInfo **Target);
+            _Out_  ITargetInfo **Target);
         
         DECLSPEC_XFGVIRT(ISettingsEngine, GetTargetInfo)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetTargetInfo )( 
-            ISettingsEngine * This,
+            __RPC__in ISettingsEngine * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ITargetInfo **Target);
+            _Out_  ITargetInfo **Target);
         
         DECLSPEC_XFGVIRT(ISettingsEngine, SetTargetInfo)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetTargetInfo )( 
-            ISettingsEngine * This,
+            __RPC__in ISettingsEngine * This,
             /* [annotation][in] */ 
             _In_  ITargetInfo *Target);
         
         DECLSPEC_XFGVIRT(ISettingsEngine, CreateSettingsContext)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateSettingsContext )( 
-            ISettingsEngine * This,
+            __RPC__in ISettingsEngine * This,
             /* [annotation][in] */ 
             _In_  DWORD Flags,
             /* [annotation][in] */ 
             _In_  void *Reserved,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsContext **SettingsContext);
+            _Out_  ISettingsContext **SettingsContext);
         
         DECLSPEC_XFGVIRT(ISettingsEngine, SetSettingsContext)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetSettingsContext )( 
-            ISettingsEngine * This,
+            __RPC__in ISettingsEngine * This,
             /* [annotation][in] */ 
             _In_  ISettingsContext *SettingsContext);
         
         DECLSPEC_XFGVIRT(ISettingsEngine, ApplySettingsContext)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *ApplySettingsContext )( 
-            ISettingsEngine * This,
+            __RPC__in ISettingsEngine * This,
             /* [annotation][in] */ 
             _In_  ISettingsContext *SettingsContext,
             /* [annotation][size_is][size_is][out] */ 
             _Outptr_result_buffer_(*pcIdentities)  LPWSTR **pppwzIdentities,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SIZE_T *pcIdentities);
+            _Out_  SIZE_T *pcIdentities);
         
         DECLSPEC_XFGVIRT(ISettingsEngine, GetSettingsContext)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetSettingsContext )( 
-            ISettingsEngine * This,
+            __RPC__in ISettingsEngine * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsContext **SettingsContext);
+            _Out_  ISettingsContext **SettingsContext);
         
         END_INTERFACE
     } ISettingsEngineVtbl;
@@ -1243,11 +1254,11 @@ EXTERN_C const IID IID_ISettingsItem;
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name) = 0;
+            _Out_  BSTR *Name) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *Value) = 0;
+            _Out_  VARIANT *Value) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetValue( 
             /* [annotation][in] */ 
@@ -1255,17 +1266,17 @@ EXTERN_C const IID IID_ISettingsItem;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetSettingType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  WcmSettingType *Type) = 0;
+            _Out_  WcmSettingType *Type) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetDataType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  WcmDataType *Type) = 0;
+            _Out_  WcmDataType *Type) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetValueRaw( 
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*DataSize)  BYTE **Data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *DataSize) = 0;
+            _Out_  ULONG *DataSize) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetValueRaw( 
             /* [annotation][in] */ 
@@ -1277,29 +1288,29 @@ EXTERN_C const IID IID_ISettingsItem;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE HasChild( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *ItemHasChild) = 0;
+            _Out_  BOOL *ItemHasChild) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE Children( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IItemEnumerator **Children) = 0;
+            _Out_  IItemEnumerator **Children) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetChild( 
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsItem **Child) = 0;
+            _Out_  ISettingsItem **Child) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetSettingByPath( 
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsItem **Setting) = 0;
+            _Out_  ISettingsItem **Setting) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE CreateSettingByPath( 
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsItem **Setting) = 0;
+            _Out_  ISettingsItem **Setting) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE RemoveSettingByPath( 
             /* [annotation][string][in] */ 
@@ -1309,13 +1320,13 @@ EXTERN_C const IID IID_ISettingsItem;
             /* [annotation][out] */ 
             _Out_  BSTR *KeyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WcmDataType *DataType) = 0;
+            _Out_  WcmDataType *DataType) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE CreateListElement( 
             /* [annotation][in] */ 
             _In_  const VARIANT *KeyData,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsItem **Child) = 0;
+            _Out_  ISettingsItem **Child) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE RemoveListElement( 
             /* [annotation][string][in] */ 
@@ -1323,31 +1334,31 @@ EXTERN_C const IID IID_ISettingsItem;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE Attributes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IItemEnumerator **Attributes) = 0;
+            _Out_  IItemEnumerator **Attributes) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetAttribute( 
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *Value) = 0;
+            _Out_  VARIANT *Value) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetPath( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Path) = 0;
+            _Out_  BSTR *Path) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetRestrictionFacets( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  WcmRestrictionFacets *RestrictionFacets) = 0;
+            _Out_  WcmRestrictionFacets *RestrictionFacets) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetRestriction( 
             /* [annotation][in] */ 
             _In_  WcmRestrictionFacets RestrictionFacet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *FacetData) = 0;
+            _Out_  VARIANT *FacetData) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetKeyValue( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *Value) = 0;
+            _Out_  VARIANT *Value) = 0;
         
     };
     
@@ -1360,7 +1371,7 @@ EXTERN_C const IID IID_ISettingsItem;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1368,53 +1379,53 @@ EXTERN_C const IID IID_ISettingsItem;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISettingsItem * This);
+            __RPC__in ISettingsItem * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISettingsItem * This);
+            __RPC__in ISettingsItem * This);
         
         DECLSPEC_XFGVIRT(ISettingsItem, GetName)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetName )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Name);
+            _Out_  BSTR *Name);
         
         DECLSPEC_XFGVIRT(ISettingsItem, GetValue)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetValue )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *Value);
+            _Out_  VARIANT *Value);
         
         DECLSPEC_XFGVIRT(ISettingsItem, SetValue)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetValue )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][in] */ 
             _In_  const VARIANT *Value);
         
         DECLSPEC_XFGVIRT(ISettingsItem, GetSettingType)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetSettingType )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WcmSettingType *Type);
+            _Out_  WcmSettingType *Type);
         
         DECLSPEC_XFGVIRT(ISettingsItem, GetDataType)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetDataType )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WcmDataType *Type);
+            _Out_  WcmDataType *Type);
         
         DECLSPEC_XFGVIRT(ISettingsItem, GetValueRaw)
         HRESULT ( STDMETHODCALLTYPE *GetValueRaw )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*DataSize)  BYTE **Data,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ULONG *DataSize);
+            _Out_  ULONG *DataSize);
         
         DECLSPEC_XFGVIRT(ISettingsItem, SetValueRaw)
         HRESULT ( STDMETHODCALLTYPE *SetValueRaw )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][in] */ 
             _In_  LONG DataType,
             /* [annotation][size_is][in] */ 
@@ -1424,107 +1435,107 @@ EXTERN_C const IID IID_ISettingsItem;
         
         DECLSPEC_XFGVIRT(ISettingsItem, HasChild)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *HasChild )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *ItemHasChild);
+            _Out_  BOOL *ItemHasChild);
         
         DECLSPEC_XFGVIRT(ISettingsItem, Children)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Children )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IItemEnumerator **Children);
+            _Out_  IItemEnumerator **Children);
         
         DECLSPEC_XFGVIRT(ISettingsItem, GetChild)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetChild )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsItem **Child);
+            _Out_  ISettingsItem **Child);
         
         DECLSPEC_XFGVIRT(ISettingsItem, GetSettingByPath)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetSettingByPath )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsItem **Setting);
+            _Out_  ISettingsItem **Setting);
         
         DECLSPEC_XFGVIRT(ISettingsItem, CreateSettingByPath)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateSettingByPath )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsItem **Setting);
+            _Out_  ISettingsItem **Setting);
         
         DECLSPEC_XFGVIRT(ISettingsItem, RemoveSettingByPath)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *RemoveSettingByPath )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Path);
         
         DECLSPEC_XFGVIRT(ISettingsItem, GetListKeyInformation)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetListKeyInformation )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][out] */ 
             _Out_  BSTR *KeyName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WcmDataType *DataType);
+            _Out_  WcmDataType *DataType);
         
         DECLSPEC_XFGVIRT(ISettingsItem, CreateListElement)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateListElement )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][in] */ 
             _In_  const VARIANT *KeyData,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsItem **Child);
+            _Out_  ISettingsItem **Child);
         
         DECLSPEC_XFGVIRT(ISettingsItem, RemoveListElement)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *RemoveListElement )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR ElementName);
         
         DECLSPEC_XFGVIRT(ISettingsItem, Attributes)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Attributes )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IItemEnumerator **Attributes);
+            _Out_  IItemEnumerator **Attributes);
         
         DECLSPEC_XFGVIRT(ISettingsItem, GetAttribute)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetAttribute )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *Value);
+            _Out_  VARIANT *Value);
         
         DECLSPEC_XFGVIRT(ISettingsItem, GetPath)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetPath )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *Path);
+            _Out_  BSTR *Path);
         
         DECLSPEC_XFGVIRT(ISettingsItem, GetRestrictionFacets)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetRestrictionFacets )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  WcmRestrictionFacets *RestrictionFacets);
+            _Out_  WcmRestrictionFacets *RestrictionFacets);
         
         DECLSPEC_XFGVIRT(ISettingsItem, GetRestriction)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetRestriction )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][in] */ 
             _In_  WcmRestrictionFacets RestrictionFacet,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *FacetData);
+            _Out_  VARIANT *FacetData);
         
         DECLSPEC_XFGVIRT(ISettingsItem, GetKeyValue)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetKeyValue )( 
-            ISettingsItem * This,
+            __RPC__in ISettingsItem * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *Value);
+            _Out_  VARIANT *Value);
         
         END_INTERFACE
     } ISettingsItemVtbl;
@@ -1643,29 +1654,29 @@ EXTERN_C const IID IID_ISettingsNamespace;
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetIdentity( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsIdentity **SettingsID) = 0;
+            _Out_  ISettingsIdentity **SettingsID) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE Settings( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IItemEnumerator **Settings) = 0;
+            _Out_  IItemEnumerator **Settings) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE Save( 
             /* [annotation][in] */ 
             _In_  BOOL PushSettings,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsResult **Result) = 0;
+            _Out_  ISettingsResult **Result) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetSettingByPath( 
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsItem **Setting) = 0;
+            _Out_  ISettingsItem **Setting) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE CreateSettingByPath( 
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsItem **Setting) = 0;
+            _Out_  ISettingsItem **Setting) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE RemoveSettingByPath( 
             /* [annotation][string][in] */ 
@@ -1675,7 +1686,7 @@ EXTERN_C const IID IID_ISettingsNamespace;
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *Value) = 0;
+            _Out_  VARIANT *Value) = 0;
         
     };
     
@@ -1688,7 +1699,7 @@ EXTERN_C const IID IID_ISettingsNamespace;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISettingsNamespace * This,
+            __RPC__in ISettingsNamespace * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1696,61 +1707,61 @@ EXTERN_C const IID IID_ISettingsNamespace;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISettingsNamespace * This);
+            __RPC__in ISettingsNamespace * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISettingsNamespace * This);
+            __RPC__in ISettingsNamespace * This);
         
         DECLSPEC_XFGVIRT(ISettingsNamespace, GetIdentity)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetIdentity )( 
-            ISettingsNamespace * This,
+            __RPC__in ISettingsNamespace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsIdentity **SettingsID);
+            _Out_  ISettingsIdentity **SettingsID);
         
         DECLSPEC_XFGVIRT(ISettingsNamespace, Settings)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Settings )( 
-            ISettingsNamespace * This,
+            __RPC__in ISettingsNamespace * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IItemEnumerator **Settings);
+            _Out_  IItemEnumerator **Settings);
         
         DECLSPEC_XFGVIRT(ISettingsNamespace, Save)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Save )( 
-            ISettingsNamespace * This,
+            __RPC__in ISettingsNamespace * This,
             /* [annotation][in] */ 
             _In_  BOOL PushSettings,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsResult **Result);
+            _Out_  ISettingsResult **Result);
         
         DECLSPEC_XFGVIRT(ISettingsNamespace, GetSettingByPath)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetSettingByPath )( 
-            ISettingsNamespace * This,
+            __RPC__in ISettingsNamespace * This,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsItem **Setting);
+            _Out_  ISettingsItem **Setting);
         
         DECLSPEC_XFGVIRT(ISettingsNamespace, CreateSettingByPath)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *CreateSettingByPath )( 
-            ISettingsNamespace * This,
+            __RPC__in ISettingsNamespace * This,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ISettingsItem **Setting);
+            _Out_  ISettingsItem **Setting);
         
         DECLSPEC_XFGVIRT(ISettingsNamespace, RemoveSettingByPath)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *RemoveSettingByPath )( 
-            ISettingsNamespace * This,
+            __RPC__in ISettingsNamespace * This,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Path);
         
         DECLSPEC_XFGVIRT(ISettingsNamespace, GetAttribute)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetAttribute )( 
-            ISettingsNamespace * This,
+            __RPC__in ISettingsNamespace * This,
             /* [annotation][string][in] */ 
             _In_  const WCHAR *Name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *Value);
+            _Out_  VARIANT *Value);
         
         END_INTERFACE
     } ISettingsNamespaceVtbl;
@@ -1824,27 +1835,27 @@ EXTERN_C const IID IID_ISettingsResult;
     public:
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetDescription( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description) = 0;
+            _Out_  BSTR *description) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetErrorCode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *hrOut) = 0;
+            _Out_  HRESULT *hrOut) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetContextDescription( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description) = 0;
+            _Out_  BSTR *description) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetLine( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *dwLine) = 0;
+            _Out_  DWORD *dwLine) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetColumn( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *dwColumn) = 0;
+            _Out_  DWORD *dwColumn) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetSource( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *file) = 0;
+            _Out_  BSTR *file) = 0;
         
     };
     
@@ -1857,7 +1868,7 @@ EXTERN_C const IID IID_ISettingsResult;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISettingsResult * This,
+            __RPC__in ISettingsResult * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1865,47 +1876,47 @@ EXTERN_C const IID IID_ISettingsResult;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISettingsResult * This);
+            __RPC__in ISettingsResult * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISettingsResult * This);
+            __RPC__in ISettingsResult * This);
         
         DECLSPEC_XFGVIRT(ISettingsResult, GetDescription)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetDescription )( 
-            ISettingsResult * This,
+            __RPC__in ISettingsResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(ISettingsResult, GetErrorCode)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetErrorCode )( 
-            ISettingsResult * This,
+            __RPC__in ISettingsResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  HRESULT *hrOut);
+            _Out_  HRESULT *hrOut);
         
         DECLSPEC_XFGVIRT(ISettingsResult, GetContextDescription)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetContextDescription )( 
-            ISettingsResult * This,
+            __RPC__in ISettingsResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(ISettingsResult, GetLine)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetLine )( 
-            ISettingsResult * This,
+            __RPC__in ISettingsResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *dwLine);
+            _Out_  DWORD *dwLine);
         
         DECLSPEC_XFGVIRT(ISettingsResult, GetColumn)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetColumn )( 
-            ISettingsResult * This,
+            __RPC__in ISettingsResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *dwColumn);
+            _Out_  DWORD *dwColumn);
         
         DECLSPEC_XFGVIRT(ISettingsResult, GetSource)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetSource )( 
-            ISettingsResult * This,
+            __RPC__in ISettingsResult * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *file);
+            _Out_  BSTR *file);
         
         END_INTERFACE
     } ISettingsResultVtbl;
@@ -1997,7 +2008,7 @@ EXTERN_C const IID IID_ISettingsContext;
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*pcResultCount)  ISettingsResult ***pppResults,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SIZE_T *pcResultCount) = 0;
+            _Out_  SIZE_T *pcResultCount) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE SetUserData( 
             /* [annotation][in] */ 
@@ -2005,11 +2016,11 @@ EXTERN_C const IID IID_ISettingsContext;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetUserData( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  void **pUserData) = 0;
+            _Out_  void **pUserData) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetNamespaces( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IItemEnumerator **ppNamespaceIds) = 0;
+            _Out_  IItemEnumerator **ppNamespaceIds) = 0;
         
         virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetStoredSettings( 
             /* [annotation][in] */ 
@@ -2038,7 +2049,7 @@ EXTERN_C const IID IID_ISettingsContext;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ISettingsContext * This,
+            __RPC__in ISettingsContext * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2046,15 +2057,15 @@ EXTERN_C const IID IID_ISettingsContext;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ISettingsContext * This);
+            __RPC__in ISettingsContext * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ISettingsContext * This);
+            __RPC__in ISettingsContext * This);
         
         DECLSPEC_XFGVIRT(ISettingsContext, Serialize)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Serialize )( 
-            ISettingsContext * This,
+            __RPC__in ISettingsContext * This,
             /* [annotation][in] */ 
             _In_  IStream *pStream,
             /* [annotation][in] */ 
@@ -2062,7 +2073,7 @@ EXTERN_C const IID IID_ISettingsContext;
         
         DECLSPEC_XFGVIRT(ISettingsContext, Deserialize)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *Deserialize )( 
-            ISettingsContext * This,
+            __RPC__in ISettingsContext * This,
             /* [annotation][in] */ 
             _In_  IStream *pStream,
             /* [annotation][in] */ 
@@ -2070,29 +2081,29 @@ EXTERN_C const IID IID_ISettingsContext;
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*pcResultCount)  ISettingsResult ***pppResults,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SIZE_T *pcResultCount);
+            _Out_  SIZE_T *pcResultCount);
         
         DECLSPEC_XFGVIRT(ISettingsContext, SetUserData)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *SetUserData )( 
-            ISettingsContext * This,
+            __RPC__in ISettingsContext * This,
             /* [annotation][in] */ 
             _In_  void *pUserData);
         
         DECLSPEC_XFGVIRT(ISettingsContext, GetUserData)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetUserData )( 
-            ISettingsContext * This,
+            __RPC__in ISettingsContext * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  void **pUserData);
+            _Out_  void **pUserData);
         
         DECLSPEC_XFGVIRT(ISettingsContext, GetNamespaces)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetNamespaces )( 
-            ISettingsContext * This,
+            __RPC__in ISettingsContext * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IItemEnumerator **ppNamespaceIds);
+            _Out_  IItemEnumerator **ppNamespaceIds);
         
         DECLSPEC_XFGVIRT(ISettingsContext, GetStoredSettings)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *GetStoredSettings )( 
-            ISettingsContext * This,
+            __RPC__in ISettingsContext * This,
             /* [annotation][in] */ 
             _In_  ISettingsIdentity *pIdentity,
             /* [annotation][out] */ 
@@ -2104,7 +2115,7 @@ EXTERN_C const IID IID_ISettingsContext;
         
         DECLSPEC_XFGVIRT(ISettingsContext, RevertSetting)
         /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *RevertSetting )( 
-            ISettingsContext * This,
+            __RPC__in ISettingsContext * This,
             /* [annotation][in] */ 
             _In_  ISettingsIdentity *pIdentity,
             /* [annotation][in] */ 

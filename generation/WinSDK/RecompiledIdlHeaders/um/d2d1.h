@@ -1,3 +1,37 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ ID2D1Bitmap;
+struct _Win32_SupportedOS_Windows7_ ID2D1BitmapBrush;
+struct _Win32_SupportedOS_Windows7_ ID2D1BitmapRenderTarget;
+struct _Win32_SupportedOS_Windows7_ ID2D1Brush;
+struct _Win32_SupportedOS_Windows7_ ID2D1DCRenderTarget;
+struct _Win32_SupportedOS_Windows7_ ID2D1DrawingStateBlock;
+struct _Win32_SupportedOS_Windows7_ ID2D1EllipseGeometry;
+struct _Win32_SupportedOS_Windows7_ ID2D1Factory;
+struct _Win32_SupportedOS_Windows7_ ID2D1GdiInteropRenderTarget;
+struct _Win32_SupportedOS_Windows7_ ID2D1Geometry;
+struct _Win32_SupportedOS_Windows7_ ID2D1GeometryGroup;
+struct _Win32_SupportedOS_Windows7_ ID2D1GeometrySink;
+struct _Win32_SupportedOS_Windows7_ ID2D1GradientStopCollection;
+struct _Win32_SupportedOS_Windows7_ ID2D1HwndRenderTarget;
+struct _Win32_SupportedOS_Windows8_ ID2D1Image;
+struct _Win32_SupportedOS_Windows7_ ID2D1Layer;
+struct _Win32_SupportedOS_Windows7_ ID2D1LinearGradientBrush;
+struct _Win32_SupportedOS_Windows7_ ID2D1Mesh;
+struct _Win32_SupportedOS_Windows7_ ID2D1PathGeometry;
+struct _Win32_SupportedOS_Windows7_ ID2D1RadialGradientBrush;
+struct _Win32_SupportedOS_Windows7_ ID2D1RectangleGeometry;
+struct _Win32_SupportedOS_Windows7_ ID2D1RenderTarget;
+struct _Win32_SupportedOS_Windows7_ ID2D1Resource;
+struct _Win32_SupportedOS_Windows7_ ID2D1RoundedRectangleGeometry;
+struct _Win32_SupportedOS_Windows7_ ID2D1SimplifiedGeometrySink;
+struct _Win32_SupportedOS_Windows7_ ID2D1SolidColorBrush;
+struct _Win32_SupportedOS_Windows7_ ID2D1StrokeStyle;
+struct _Win32_SupportedOS_Windows7_ ID2D1TessellationSink;
+struct _Win32_SupportedOS_Windows7_ ID2D1TransformedGeometry;
+#endif
+
+#include <win32metadata_annotations.h>
 //---------------------------------------------------------------------------
 // Copyright (c) Microsoft Corporation.  All rights reserved.
 //
@@ -2766,6 +2800,7 @@ interface DX_DECLARE_INTERFACE("2cd90694-12e2-11dc-9fed-001143a055f9") ID2D1Rend
     /// Ends drawing on the render target, error results can be retrieved at this time,
     /// or when calling flush.
     /// </summary>
+    _Win32_PreserveResult_
     STDMETHOD(EndDraw)(
         _Out_opt_ D2D1_TAG *tag1 = NULL,
         _Out_opt_ D2D1_TAG *tag2 = NULL 
@@ -3672,14 +3707,16 @@ extern "C"
         );
 
 
-    void WINAPI
+    _Win32_SupportedOS_Windows7_
+void WINAPI
     D2D1MakeRotateMatrix(
         _In_ FLOAT angle,
         _In_ D2D1_POINT_2F center,
         _Out_ D2D1_MATRIX_3X2_F *matrix
         );
 
-    void WINAPI
+    _Win32_SupportedOS_Windows7_
+void WINAPI
     D2D1MakeSkewMatrix(
         _In_ FLOAT angleX,
         _In_ FLOAT angleY,
@@ -3687,12 +3724,14 @@ extern "C"
         _Out_ D2D1_MATRIX_3X2_F *matrix
         );
 
-    BOOL WINAPI
+    _Win32_SupportedOS_Windows7_
+BOOL WINAPI
     D2D1IsMatrixInvertible(
         _In_ CONST D2D1_MATRIX_3X2_F *matrix
         );
 
-    BOOL WINAPI
+    _Win32_SupportedOS_Windows7_
+BOOL WINAPI
     D2D1InvertMatrix(
         _Inout_ D2D1_MATRIX_3X2_F *matrix
         );

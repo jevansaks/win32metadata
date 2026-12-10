@@ -82,6 +82,12 @@ extern "C"{
 /* interface __MIDL_itf_wsdhost_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IWSDDeviceHost;
+struct _Win32_SupportedOS_WindowsVista_ IWSDDeviceHostNotify;
+struct _Win32_SupportedOS_WindowsVista_ IWSDServiceMessaging;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -90,11 +96,13 @@ extern "C"{
 
 
 
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDCreateDeviceHost(
     _In_ LPCWSTR pszLocalId,
     IWSDXMLContext* pContext,
     _Outptr_ IWSDDeviceHost** ppDeviceHost);
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDCreateDeviceHostAdvanced(
     _In_ LPCWSTR pszLocalId,
@@ -103,6 +111,7 @@ WSDCreateDeviceHostAdvanced(
     DWORD dwHostAddressCount,
     _Outptr_ IWSDDeviceHost** ppDeviceHost);
 #if (WINVER >= _WIN32_WINNT_WIN7)
+_Win32_SupportedOS_Windows7_
 HRESULT WINAPI
 WSDCreateDeviceHost2(
     _In_ LPCWSTR pszLocalId,
@@ -220,7 +229,7 @@ EXTERN_C const IID IID_IWSDDeviceHost;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDDeviceHost * This,
+            __RPC__in IWSDDeviceHost * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -228,15 +237,15 @@ EXTERN_C const IID IID_IWSDDeviceHost;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDDeviceHost * This);
+            __RPC__in IWSDDeviceHost * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDDeviceHost * This);
+            __RPC__in IWSDDeviceHost * This);
         
         DECLSPEC_XFGVIRT(IWSDDeviceHost, Init)
         HRESULT ( STDMETHODCALLTYPE *Init )( 
-            IWSDDeviceHost * This,
+            __RPC__in IWSDDeviceHost * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszLocalId,
             /* [annotation][optional][in] */ 
@@ -248,7 +257,7 @@ EXTERN_C const IID IID_IWSDDeviceHost;
         
         DECLSPEC_XFGVIRT(IWSDDeviceHost, Start)
         HRESULT ( STDMETHODCALLTYPE *Start )( 
-            IWSDDeviceHost * This,
+            __RPC__in IWSDDeviceHost * This,
             /* [annotation][in] */ 
             _In_  ULONGLONG ullInstanceId,
             /* [annotation][in] */ 
@@ -258,21 +267,21 @@ EXTERN_C const IID IID_IWSDDeviceHost;
         
         DECLSPEC_XFGVIRT(IWSDDeviceHost, Stop)
         HRESULT ( STDMETHODCALLTYPE *Stop )( 
-            IWSDDeviceHost * This);
+            __RPC__in IWSDDeviceHost * This);
         
         DECLSPEC_XFGVIRT(IWSDDeviceHost, Terminate)
         HRESULT ( STDMETHODCALLTYPE *Terminate )( 
-            IWSDDeviceHost * This);
+            __RPC__in IWSDDeviceHost * This);
         
         DECLSPEC_XFGVIRT(IWSDDeviceHost, RegisterPortType)
         HRESULT ( STDMETHODCALLTYPE *RegisterPortType )( 
-            IWSDDeviceHost * This,
+            __RPC__in IWSDDeviceHost * This,
             /* [annotation][in] */ 
             _In_  const WSD_PORT_TYPE *pPortType);
         
         DECLSPEC_XFGVIRT(IWSDDeviceHost, SetMetadata)
         HRESULT ( STDMETHODCALLTYPE *SetMetadata )( 
-            IWSDDeviceHost * This,
+            __RPC__in IWSDDeviceHost * This,
             /* [annotation][in] */ 
             _In_  const WSD_THIS_MODEL_METADATA *pThisModelMetadata,
             /* [annotation][in] */ 
@@ -284,7 +293,7 @@ EXTERN_C const IID IID_IWSDDeviceHost;
         
         DECLSPEC_XFGVIRT(IWSDDeviceHost, RegisterService)
         HRESULT ( STDMETHODCALLTYPE *RegisterService )( 
-            IWSDDeviceHost * This,
+            __RPC__in IWSDDeviceHost * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszServiceId,
             /* [annotation][in] */ 
@@ -292,13 +301,13 @@ EXTERN_C const IID IID_IWSDDeviceHost;
         
         DECLSPEC_XFGVIRT(IWSDDeviceHost, RetireService)
         HRESULT ( STDMETHODCALLTYPE *RetireService )( 
-            IWSDDeviceHost * This,
+            __RPC__in IWSDDeviceHost * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszServiceId);
         
         DECLSPEC_XFGVIRT(IWSDDeviceHost, AddDynamicService)
         HRESULT ( STDMETHODCALLTYPE *AddDynamicService )( 
-            IWSDDeviceHost * This,
+            __RPC__in IWSDDeviceHost * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszServiceId,
             /* [annotation][optional][in] */ 
@@ -314,13 +323,13 @@ EXTERN_C const IID IID_IWSDDeviceHost;
         
         DECLSPEC_XFGVIRT(IWSDDeviceHost, RemoveDynamicService)
         HRESULT ( STDMETHODCALLTYPE *RemoveDynamicService )( 
-            IWSDDeviceHost * This,
+            __RPC__in IWSDDeviceHost * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszServiceId);
         
         DECLSPEC_XFGVIRT(IWSDDeviceHost, SetServiceDiscoverable)
         HRESULT ( STDMETHODCALLTYPE *SetServiceDiscoverable )( 
-            IWSDDeviceHost * This,
+            __RPC__in IWSDDeviceHost * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszServiceId,
             /* [annotation][in] */ 
@@ -328,7 +337,7 @@ EXTERN_C const IID IID_IWSDDeviceHost;
         
         DECLSPEC_XFGVIRT(IWSDDeviceHost, SignalEvent)
         HRESULT ( STDMETHODCALLTYPE *SignalEvent )( 
-            IWSDDeviceHost * This,
+            __RPC__in IWSDDeviceHost * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszServiceId,
             /* [annotation][in] */ 
@@ -541,7 +550,7 @@ EXTERN_C const IID IID_IWSDServiceMessaging;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDServiceMessaging * This,
+            __RPC__in IWSDServiceMessaging * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -549,15 +558,15 @@ EXTERN_C const IID IID_IWSDServiceMessaging;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDServiceMessaging * This);
+            __RPC__in IWSDServiceMessaging * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDServiceMessaging * This);
+            __RPC__in IWSDServiceMessaging * This);
         
         DECLSPEC_XFGVIRT(IWSDServiceMessaging, SendResponse)
         HRESULT ( STDMETHODCALLTYPE *SendResponse )( 
-            IWSDServiceMessaging * This,
+            __RPC__in IWSDServiceMessaging * This,
             /* [annotation][in] */ 
             _In_opt_  void *pBody,
             /* [annotation][in] */ 
@@ -567,7 +576,7 @@ EXTERN_C const IID IID_IWSDServiceMessaging;
         
         DECLSPEC_XFGVIRT(IWSDServiceMessaging, FaultRequest)
         HRESULT ( STDMETHODCALLTYPE *FaultRequest )( 
-            IWSDServiceMessaging * This,
+            __RPC__in IWSDServiceMessaging * This,
             /* [annotation][in] */ 
             _In_  WSD_SOAP_HEADER *pRequestHeader,
             /* [annotation][in] */ 

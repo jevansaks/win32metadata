@@ -681,6 +681,49 @@ extern "C"{
 /* interface __MIDL_itf_mbnapi_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IMbnConnection;
+struct _Win32_SupportedOS_Windows7_ IMbnConnectionContext;
+struct _Win32_SupportedOS_Windows7_ IMbnConnectionContextEvents;
+struct _Win32_SupportedOS_Windows7_ IMbnConnectionEvents;
+struct _Win32_SupportedOS_Windows7_ IMbnConnectionManager;
+struct _Win32_SupportedOS_Windows7_ IMbnConnectionManagerEvents;
+struct _Win32_SupportedOS_Windows7_ IMbnConnectionProfile;
+struct _Win32_SupportedOS_Windows7_ IMbnConnectionProfileEvents;
+struct _Win32_SupportedOS_Windows7_ IMbnConnectionProfileManager;
+struct _Win32_SupportedOS_Windows7_ IMbnConnectionProfileManagerEvents;
+struct _Win32_SupportedOS_Windows8_ IMbnDeviceService;
+struct _Win32_SupportedOS_Windows8_ IMbnDeviceServicesContext;
+struct _Win32_SupportedOS_Windows8_ IMbnDeviceServicesEvents;
+struct _Win32_SupportedOS_Windows8_ IMbnDeviceServicesManager;
+struct _Win32_SupportedOS_Windows7_ IMbnInterface;
+struct _Win32_SupportedOS_Windows7_ IMbnInterfaceEvents;
+struct _Win32_SupportedOS_Windows7_ IMbnInterfaceManager;
+struct _Win32_SupportedOS_Windows7_ IMbnInterfaceManagerEvents;
+struct _Win32_SupportedOS_Windows8_ IMbnMultiCarrier;
+struct _Win32_SupportedOS_Windows8_ IMbnMultiCarrierEvents;
+struct _Win32_SupportedOS_Windows7_ IMbnPin;
+struct _Win32_SupportedOS_Windows7_ IMbnPinEvents;
+struct _Win32_SupportedOS_Windows7_ IMbnPinManager;
+struct _Win32_SupportedOS_Windows7_ IMbnPinManagerEvents;
+struct _Win32_SupportedOS_Windows7_ IMbnRadio;
+struct _Win32_SupportedOS_Windows7_ IMbnRadioEvents;
+struct _Win32_SupportedOS_Windows7_ IMbnRegistration;
+struct _Win32_SupportedOS_Windows7_ IMbnRegistrationEvents;
+struct _Win32_SupportedOS_Windows7_ IMbnServiceActivation;
+struct _Win32_SupportedOS_Windows7_ IMbnServiceActivationEvents;
+struct _Win32_SupportedOS_Windows7_ IMbnSignal;
+struct _Win32_SupportedOS_Windows7_ IMbnSignalEvents;
+struct _Win32_SupportedOS_Windows7_ IMbnSms;
+struct _Win32_SupportedOS_Windows7_ IMbnSmsConfiguration;
+struct _Win32_SupportedOS_Windows7_ IMbnSmsEvents;
+struct _Win32_SupportedOS_Windows7_ IMbnSmsReadMsgPdu;
+struct _Win32_SupportedOS_Windows7_ IMbnSmsReadMsgTextCdma;
+struct _Win32_SupportedOS_Windows7_ IMbnSubscriberInformation;
+struct _Win32_SupportedOS_Windows7_ IMbnVendorSpecificEvents;
+struct _Win32_SupportedOS_Windows7_ IMbnVendorSpecificOperation;
+#endif
 
 #include <winapifamily.h>
 #pragma region Desktop Family
@@ -797,7 +840,7 @@ EXTERN_C const IID IID_IDummyMBNUCMExt;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IDummyMBNUCMExt * This,
+            __RPC__in IDummyMBNUCMExt * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1666,7 +1709,7 @@ EXTERN_C const IID IID_IMbnInterface;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetSubscriberInformation( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMbnSubscriberInformation **subscriberInformation) = 0;
+            _Out_  IMbnSubscriberInformation **subscriberInformation) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetReadyState( 
             /* [retval][ref][out] */ __RPC__out MBN_READY_STATE *readyState) = 0;
@@ -1690,7 +1733,7 @@ EXTERN_C const IID IID_IMbnInterface;
             /* [annotation][out] */ 
             _Out_  ULONG *age,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *visibleProviders) = 0;
+            _Out_  SAFEARRAY * *visibleProviders) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ScanNetwork( 
             /* [annotation][out] */ 
@@ -1698,7 +1741,7 @@ EXTERN_C const IID IID_IMbnInterface;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetConnection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMbnConnection **mbnConnection) = 0;
+            _Out_  IMbnConnection **mbnConnection) = 0;
         
     };
     
@@ -1739,7 +1782,7 @@ EXTERN_C const IID IID_IMbnInterface;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSubscriberInformation )( 
             __RPC__in IMbnInterface * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMbnSubscriberInformation **subscriberInformation);
+            _Out_  IMbnSubscriberInformation **subscriberInformation);
         
         DECLSPEC_XFGVIRT(IMbnInterface, GetReadyState)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetReadyState )( 
@@ -1775,7 +1818,7 @@ EXTERN_C const IID IID_IMbnInterface;
             /* [annotation][out] */ 
             _Out_  ULONG *age,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *visibleProviders);
+            _Out_  SAFEARRAY * *visibleProviders);
         
         DECLSPEC_XFGVIRT(IMbnInterface, ScanNetwork)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ScanNetwork )( 
@@ -1787,7 +1830,7 @@ EXTERN_C const IID IID_IMbnInterface;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetConnection )( 
             __RPC__in IMbnInterface * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IMbnConnection **mbnConnection);
+            _Out_  IMbnConnection **mbnConnection);
         
         END_INTERFACE
     } IMbnInterfaceVtbl;
@@ -5901,7 +5944,7 @@ EXTERN_C const IID IID_IMbnMultiCarrier;
             /* [annotation][out] */ 
             _Out_  ULONG *age,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *visibleProviders) = 0;
+            _Out_  SAFEARRAY * *visibleProviders) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetSupportedCellularClasses( 
             /* [retval][ref][out] */ __RPC__deref_out_opt SAFEARRAY * *cellularClasses) = 0;
@@ -5957,7 +6000,7 @@ EXTERN_C const IID IID_IMbnMultiCarrier;
             /* [annotation][out] */ 
             _Out_  ULONG *age,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *visibleProviders);
+            _Out_  SAFEARRAY * *visibleProviders);
         
         DECLSPEC_XFGVIRT(IMbnMultiCarrier, GetSupportedCellularClasses)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetSupportedCellularClasses )( 
@@ -6419,7 +6462,7 @@ EXTERN_C const IID IID_IMbnDeviceServicesContext;
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnumerateDeviceServices( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *deviceServices) = 0;
+            _Out_  SAFEARRAY * *deviceServices) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetDeviceService( 
             /* [annotation][in] */ 
@@ -6461,7 +6504,7 @@ EXTERN_C const IID IID_IMbnDeviceServicesContext;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumerateDeviceServices )( 
             __RPC__in IMbnDeviceServicesContext * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *deviceServices);
+            _Out_  SAFEARRAY * *deviceServices);
         
         DECLSPEC_XFGVIRT(IMbnDeviceServicesContext, GetDeviceService)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetDeviceService )( 

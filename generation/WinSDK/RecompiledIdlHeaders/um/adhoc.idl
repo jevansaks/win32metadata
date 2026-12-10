@@ -1,3 +1,17 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDot11AdHocInterface;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDot11AdHocInterfaceNotificationSink;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDot11AdHocManager;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDot11AdHocManagerNotificationSink;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDot11AdHocNetwork;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDot11AdHocNetworkNotificationSink;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDot11AdHocSecuritySettings;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumDot11AdHocInterfaces;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumDot11AdHocNetworks;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumDot11AdHocSecuritySettings;")
+cpp_quote("#endif")
+
 //+---------------------------------------------------------------------------
 //
 //  Microsoft Windows

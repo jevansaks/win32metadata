@@ -1,3 +1,14 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IInitiateWinSATAssessment;
+struct _Win32_SupportedOS_WindowsVista_ IProvideWinSATAssessmentInfo;
+struct _Win32_SupportedOS_WindowsVista_ IProvideWinSATResultsInfo;
+struct _Win32_SupportedOS_WindowsVista_ IProvideWinSATVisuals;
+struct _Win32_SupportedOS_WindowsVista_ IQueryAllWinSATAssessments;
+struct _Win32_SupportedOS_WindowsVista_ IQueryRecentWinSATAssessment;
+struct _Win32_SupportedOS_WindowsVista_ IWinSATInitiateEvents;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

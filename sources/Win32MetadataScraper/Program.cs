@@ -217,13 +217,16 @@ class Program
                         traversalNames.Contains(Path.GetFullPath(fileName.ToString())))
                         emittedEnumNames.Add(group.Name);
                 }
-                if (declaration is TypedefDecl typedef && traversalNames.Count != 0 &&
-                    RemapDiscovery.UnwrapType(typedef.UnderlyingType) is PointerType pointer &&
-                    RemapDiscovery.UnwrapType(pointer.PointeeType) is FunctionProtoType)
+                if (declaration is TypedefDecl typedef && traversalNames.Count != 0)
                 {
-                    typedef.Location.GetPresumedLocation(out var fileName, out _, out _);
-                    if (fileName.ToString().Length == 0 || !traversalNames.Contains(Path.GetFullPath(fileName.ToString())))
-                        callbacksOutsideTraversal.Add(typedef.Name);
+                    var callbackType = RemapDiscovery.UnwrapType(typedef.UnderlyingType);
+                    if (callbackType is FunctionProtoType || callbackType is PointerType pointer &&
+                        RemapDiscovery.UnwrapType(pointer.PointeeType) is FunctionProtoType)
+                    {
+                        typedef.Location.GetPresumedLocation(out var fileName, out _, out _);
+                        if (fileName.ToString().Length == 0 || !traversalNames.Contains(Path.GetFullPath(fileName.ToString())))
+                            callbacksOutsideTraversal.Add(typedef.Name);
+                    }
                 }
             });
             annotations.ResolveCarriers();
@@ -318,9 +321,10 @@ class Program
                 }
 
                 nativeTypedefs.Write(Path.ChangeExtension(outputFile, ".headerTypedefs.cs"), ns, annotations.SupportedTypes);
+                string companionHeader = string.IsNullOrEmpty(headerFile) ? "using System;" : File.ReadAllText(headerFile);
                 string enumOutput = Path.ChangeExtension(outputFile, ".headerEnums.cs");
                 if (File.Exists(enumOutput)) File.Delete(enumOutput);
-                using (var writer = new MetadataUtils.EnumWriter(enumOutput, ns, "using System;", useConstants: false))
+                using (var writer = new MetadataUtils.EnumWriter(enumOutput, ns, companionHeader, useConstants: false))
                     foreach (string name in emittedEnumNames.OrderBy(n => n, StringComparer.Ordinal))
                     {
                         var group = annotations.EnumGroups[name];
@@ -329,22 +333,36 @@ class Program
                     }
                 string constantsOutput = Path.ChangeExtension(outputFile, ".headerConstants.cs");
                 if (File.Exists(constantsOutput)) File.Delete(constantsOutput);
+                string originsOutput = Path.ChangeExtension(outputFile, ".headerConstantOrigins.json");
+                if (File.Exists(originsOutput)) File.Delete(originsOutput);
                 var constantNames = emittedEnumNames.SelectMany(name => annotations.EnumGroups[name].members)
                     .Select(member => member.name)
                     .Distinct(StringComparer.Ordinal).OrderBy(name => name, StringComparer.Ordinal).ToArray();
                 if (constantNames.Length != 0)
                 {
                     using var stream = File.Create(constantsOutput);
-                    using var writer = new MetadataUtils.ConstantWriter(stream, ns, "using System;", new Dictionary<string, string>());
+                    using var writer = new MetadataUtils.ConstantWriter(stream, ns,
+                        MetadataUtils.ScraperUtils.HeaderConstantOriginMarker + Environment.NewLine + companionHeader,
+                        new Dictionary<string, string>());
                     foreach (string name in constantNames)
                     {
                         var constant = annotations.EnumConstants[name];
                         writer.AddValue(constant.Type, name, constant.Value);
                     }
                 }
+                if (constantNames.Length != 0)
+                    MetadataUtils.ScraperUtils.WriteHeaderConstantOrigins(constantsOutput, enumOutput,
+                        constantNames.Where(annotations.EnumConstantOrigins.ContainsKey).Select(name =>
+                        {
+                            var origin = annotations.EnumConstantOrigins[name];
+                            origin.Namespace = ns;
+                            return origin;
+                        }));
 
                 string globalsOutput = Path.ChangeExtension(outputFile, ".headerGlobals.cs");
                 if (File.Exists(globalsOutput)) File.Delete(globalsOutput);
+                string bindingsOutput = Path.ChangeExtension(outputFile, ".headerBindings.cs");
+                if (File.Exists(bindingsOutput)) File.Delete(bindingsOutput);
                 var globalNames = emittedEnumNames.Concat(emittedNativeEnums)
                     .Where(annotations.AssociatedConstants.ContainsKey)
                     .SelectMany(name => annotations.AssociatedConstants[name])
@@ -352,14 +370,15 @@ class Program
                     .Distinct(StringComparer.Ordinal).OrderBy(name => name, StringComparer.Ordinal).ToArray();
                 if (globalNames.Length != 0)
                 {
-                    using var stream = File.Create(globalsOutput);
-                    using var writer = new MetadataUtils.ConstantWriter(stream, ns, "using System;", new Dictionary<string, string>());
+                    using var stream = File.Create(bindingsOutput);
+                    using var writer = new MetadataUtils.ConstantWriter(stream, ns, companionHeader, new Dictionary<string, string>());
                     foreach (string name in globalNames)
                     {
                         var constant = annotations.EnumConstants[name];
                         writer.AddValue(constant.Type, name, constant.Value);
                     }
                 }
+                if (File.Exists(bindingsOutput)) File.Copy(bindingsOutput, globalsOutput);
 
                 // Write diagnostics
                 foreach (var diag in generator.Diagnostics)

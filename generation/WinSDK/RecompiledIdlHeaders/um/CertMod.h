@@ -66,6 +66,10 @@ extern "C"{
 /* interface __MIDL_itf_certmod_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Server2003_ ICertManageModule;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -117,7 +121,7 @@ EXTERN_C const IID IID_ICertManageModule;
             /* [annotation][in] */ 
             _In_  LONG Flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarProperty) = 0;
+            _Out_  VARIANT *pvarProperty) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetProperty( 
             /* [annotation][in] */ 
@@ -195,7 +199,7 @@ EXTERN_C const IID IID_ICertManageModule;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ICertManageModule * This,
+            __RPC__in ICertManageModule * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -225,7 +229,7 @@ EXTERN_C const IID IID_ICertManageModule;
             /* [annotation][in] */ 
             _In_  LONG Flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pvarProperty);
+            _Out_  VARIANT *pvarProperty);
         
         DECLSPEC_XFGVIRT(ICertManageModule, SetProperty)
         HRESULT ( STDMETHODCALLTYPE *SetProperty )( 

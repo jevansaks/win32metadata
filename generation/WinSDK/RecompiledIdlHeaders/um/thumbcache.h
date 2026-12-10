@@ -119,6 +119,14 @@ extern "C"{
 /* interface __MIDL_itf_thumbcache_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ ISharedBitmap;
+struct _Win32_SupportedOS_WindowsVista_ IThumbnailCache;
+struct _Win32_SupportedOS_Windows8_ IThumbnailCachePrimer;
+struct _Win32_SupportedOS_WindowsVista_ IThumbnailProvider;
+struct _Win32_SupportedOS_Windows8_ IThumbnailSettings;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -400,7 +408,7 @@ EXTERN_C const IID IID_IThumbnailCache;
         
         DECLSPEC_XFGVIRT(IThumbnailCache, GetThumbnail)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetThumbnail )( 
-            IThumbnailCache * This,
+            __RPC__in IThumbnailCache * This,
             /* [annotation][in] */ 
             _In_  IShellItem *pShellItem,
             /* [annotation][in] */ 
@@ -416,7 +424,7 @@ EXTERN_C const IID IID_IThumbnailCache;
         
         DECLSPEC_XFGVIRT(IThumbnailCache, GetThumbnailByID)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetThumbnailByID )( 
-            IThumbnailCache * This,
+            __RPC__in IThumbnailCache * This,
             /* [annotation][in] */ 
             _In_  WTS_THUMBNAILID thumbnailID,
             /* [annotation][in] */ 
@@ -835,7 +843,7 @@ unsigned char * __RPC_USER  HBITMAP_UserUnmarshal64(__RPC__in unsigned long *, _
 void                      __RPC_USER  HBITMAP_UserFree64(     __RPC__in unsigned long *, __RPC__in HBITMAP * ); 
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IThumbnailCache_GetThumbnail_Proxy( 
-    IThumbnailCache * This,
+    __RPC__in IThumbnailCache * This,
     /* [annotation][in] */ 
     _In_  IShellItem *pShellItem,
     /* [annotation][in] */ 
@@ -866,7 +874,7 @@ void                      __RPC_USER  HBITMAP_UserFree64(     __RPC__in unsigned
     _Out_  WTS_THUMBNAILID *pThumbnailID);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IThumbnailCache_GetThumbnailByID_Proxy( 
-    IThumbnailCache * This,
+    __RPC__in IThumbnailCache * This,
     /* [annotation][in] */ 
     _In_  WTS_THUMBNAILID thumbnailID,
     /* [annotation][in] */ 

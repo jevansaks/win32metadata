@@ -66,6 +66,10 @@ extern "C"{
 /* interface __MIDL_itf_wsdxml_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IWSDXMLContext;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -210,11 +214,13 @@ enum __MIDL___MIDL_itf_wsdxml_0000_0000_0001
 #define WSDXML_TYPE_ENCODING(typeIndex,layerNumber) ((((DWORD)layerNumber) << 28) | typeIndex)
 #define WSDXML_NAMESPACE_ENCODING(namespaceIndex,layerNumber) ((((WORD)layerNumber) << 12) | namespaceIndex)
 #define WSDXML_NAME_ENCODING(nameIndex,nameSpaceEncoding) ((((DWORD)nameSpaceEncoding) << 16) | nameIndex)
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDXMLGetNameFromBuiltinNamespace(
     _In_ LPCWSTR pszNamespace,
     _In_ LPCWSTR pszName,
     _Outptr_ WSDXML_NAME** ppName);
+_Win32_SupportedOS_WindowsVista_
 HRESULT WINAPI
 WSDXMLCreateContext(
     _Outptr_ IWSDXMLContext** ppContext);
@@ -281,7 +287,7 @@ EXTERN_C const IID IID_IWSDXMLContext;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWSDXMLContext * This,
+            __RPC__in IWSDXMLContext * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -289,15 +295,15 @@ EXTERN_C const IID IID_IWSDXMLContext;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWSDXMLContext * This);
+            __RPC__in IWSDXMLContext * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWSDXMLContext * This);
+            __RPC__in IWSDXMLContext * This);
         
         DECLSPEC_XFGVIRT(IWSDXMLContext, AddNamespace)
         HRESULT ( STDMETHODCALLTYPE *AddNamespace )( 
-            IWSDXMLContext * This,
+            __RPC__in IWSDXMLContext * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszUri,
             /* [annotation][in] */ 
@@ -307,7 +313,7 @@ EXTERN_C const IID IID_IWSDXMLContext;
         
         DECLSPEC_XFGVIRT(IWSDXMLContext, AddNameToNamespace)
         HRESULT ( STDMETHODCALLTYPE *AddNameToNamespace )( 
-            IWSDXMLContext * This,
+            __RPC__in IWSDXMLContext * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszUri,
             /* [annotation][in] */ 
@@ -317,7 +323,7 @@ EXTERN_C const IID IID_IWSDXMLContext;
         
         DECLSPEC_XFGVIRT(IWSDXMLContext, SetNamespaces)
         HRESULT ( STDMETHODCALLTYPE *SetNamespaces )( 
-            IWSDXMLContext * This,
+            __RPC__in IWSDXMLContext * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(wNamespacesCount)  const PCWSDXML_NAMESPACE *pNamespaces,
             /* [annotation][in] */ 
@@ -327,7 +333,7 @@ EXTERN_C const IID IID_IWSDXMLContext;
         
         DECLSPEC_XFGVIRT(IWSDXMLContext, SetTypes)
         HRESULT ( STDMETHODCALLTYPE *SetTypes )( 
-            IWSDXMLContext * This,
+            __RPC__in IWSDXMLContext * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(dwTypesCount)  const PCWSDXML_TYPE *pTypes,
             /* [annotation][in] */ 

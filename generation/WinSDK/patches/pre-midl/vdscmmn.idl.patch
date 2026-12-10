@@ -1,0 +1,18 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/vdscmmn.idl b/generation/WinSDK/RecompiledIdlHeaders/um/vdscmmn.idl
+index b603e8bd..ce503dc2 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/vdscmmn.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/vdscmmn.idl
+@@ -1,3 +1,12 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumVdsObject;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsAdviseSink;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsAsync;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsProvider;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsProviderSupport;")
++cpp_quote("#endif")
++
+ //+---------------------------------------------------------------------------
+ //
+ //    Microsoft Windows

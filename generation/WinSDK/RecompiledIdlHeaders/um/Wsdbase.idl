@@ -1,3 +1,17 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDAddress;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDHttpAddress;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IWSDHttpAuthParameters;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDHttpMessageParameters;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDMessageParameters;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IWSDSignatureProperty;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IWSDSSLClientCertificate;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDTransportAddress;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDUdpAddress;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDUdpMessageParameters;")
+cpp_quote("#endif")
+
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -272,6 +286,7 @@ interface IWSDMessageParameters : IUnknown
 //
 // Helper for creating UDP message parameters
 //
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("HRESULT WINAPI")
 cpp_quote("WSDCreateUdpMessageParameters(")
 cpp_quote("    IWSDUdpMessageParameters** ppTxParams);")
@@ -309,6 +324,7 @@ interface IWSDUdpMessageParameters : IWSDMessageParameters
 //
 // Helper for creating UDP address
 //
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("HRESULT WINAPI")
 cpp_quote("WSDCreateUdpAddress(")
 cpp_quote("    _Outptr_ IWSDUdpAddress** ppAddress);")
@@ -383,6 +399,7 @@ interface IWSDUdpAddress : IWSDTransportAddress
 //
 // Helper for creating http message parameters
 //
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("HRESULT WINAPI")
 cpp_quote("WSDCreateHttpMessageParameters(")
 cpp_quote("    _Outptr_ IWSDHttpMessageParameters** ppTxParams);")
@@ -429,6 +446,7 @@ interface IWSDHttpMessageParameters : IWSDMessageParameters
 //
 // Helper for creating HTTP address objects
 //
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("HRESULT WINAPI")
 cpp_quote("WSDCreateHttpAddress(")
 cpp_quote("    _Outptr_ IWSDHttpAddress** ppAddress);")

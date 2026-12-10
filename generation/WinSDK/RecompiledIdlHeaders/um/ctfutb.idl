@@ -1,3 +1,22 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumTfLangBarItems;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITfLangBarEventSink;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITfLangBarItem;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITfLangBarItemBalloon;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITfLangBarItemBitmap;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITfLangBarItemBitmapButton;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITfLangBarItemButton;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITfLangBarItemMgr;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITfLangBarItemSink;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITfLangBarMgr;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITfMenu;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITfSystemDeviceTypeLangBarItem;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITfSystemLangBarItem;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITfSystemLangBarItemSink;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITfSystemLangBarItemText;")
+cpp_quote("#endif")
+
 cpp_quote("#include <winapifamily.h>")
 
 //+-------------------------------------------------------------------------

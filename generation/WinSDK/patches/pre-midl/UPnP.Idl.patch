@@ -1,0 +1,31 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/UPnP.Idl b/generation/WinSDK/RecompiledIdlHeaders/um/UPnP.Idl
+index 4cc45a68..9f9a9663 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/UPnP.Idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/UPnP.Idl
+@@ -1,3 +1,25 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IUPnPAddressFamilyControl;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IUPnPAsyncResult;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUPnPDescriptionDocument;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUPnPDescriptionDocumentCallback;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUPnPDevice;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUPnPDeviceDocumentAccess;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUPnPDeviceDocumentAccessEx;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUPnPDeviceFinder;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IUPnPDeviceFinderAddCallbackWithInterface;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUPnPDeviceFinderCallback;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUPnPDevices;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IUPnPHttpHeaderControl;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUPnPService;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IUPnPServiceAsync;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUPnPServiceCallback;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IUPnPServiceDocumentAccess;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IUPnPServiceEnumProperty;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUPnPServices;")
++cpp_quote("#endif")
++
+ //+---------------------------------------------------------------------------
+ //
+ //  Microsoft Windows

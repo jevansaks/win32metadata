@@ -1,0 +1,17 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/TSGPolicyEngine.idl b/generation/WinSDK/RecompiledIdlHeaders/um/TSGPolicyEngine.idl
+index f475a614..6bce4d83 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/TSGPolicyEngine.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/TSGPolicyEngine.idl
+@@ -1,3 +1,11 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ITSGAccountingEngine;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ITSGAuthorizeConnectionSink;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ITSGAuthorizeResourceSink;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ITSGPolicyEngine;")
++cpp_quote("#endif")
++
+ cpp_quote("#include <winapifamily.h>")
+ 
+ #pragma region Desktop Family

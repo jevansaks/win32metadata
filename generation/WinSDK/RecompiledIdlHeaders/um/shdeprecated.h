@@ -1,3 +1,13 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IBrowserService2;
+struct _Win32_SupportedOS_WindowsXP_ IBrowserService3;
+struct _Win32_SupportedOS_WindowsVista_ IBrowserService4;
+struct _Win32_SupportedOS_WindowsVista_ IExpDispSupportXP;
+struct _Win32_SupportedOS_WindowsVista_ ITrackShellMenu;
+#endif
+
+#include <win32metadata_annotations.h>
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */
@@ -1051,6 +1061,8 @@ EXTERN_C const IID IID_IBrowserService;
             int swc) = 0;
         
     };
+_Win32_AnnotateParameter_(IBrowserService::RegisterWindow, swc, _Win32_AssociatedEnum_(ShellWindowTypeConstants));
+
     
     
 #else 	/* C style interface */

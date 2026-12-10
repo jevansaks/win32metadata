@@ -79,6 +79,11 @@ extern "C"{
 /* interface __MIDL_itf_radialcontrollerinterop_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_14393_ IRadialControllerConfigurationInterop;
+struct _Win32_SupportedOS_14393_ IRadialControllerInterop;
+#endif
 #include <winapifamily.h>
 #if (NTDDI_VERSION >= NTDDI_WIN10_RS1)
 #pragma region Desktop Family
@@ -122,7 +127,7 @@ EXTERN_C const IID IID_IRadialControllerInterop;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IRadialControllerInterop * This,
+            __RPC__in IRadialControllerInterop * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -130,31 +135,31 @@ EXTERN_C const IID IID_IRadialControllerInterop;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IRadialControllerInterop * This);
+            __RPC__in IRadialControllerInterop * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IRadialControllerInterop * This);
+            __RPC__in IRadialControllerInterop * This);
         
         DECLSPEC_XFGVIRT(IInspectable, GetIids)
         HRESULT ( STDMETHODCALLTYPE *GetIids )( 
-            IRadialControllerInterop * This,
-            /* [out] */ ULONG *iidCount,
-            /* [size_is][size_is][out] */ IID **iids);
+            __RPC__in IRadialControllerInterop * This,
+            /* [out] */ __RPC__out ULONG *iidCount,
+            /* [size_is][size_is][out] */ __RPC__deref_out_ecount_full_opt(*iidCount) IID **iids);
         
         DECLSPEC_XFGVIRT(IInspectable, GetRuntimeClassName)
         HRESULT ( STDMETHODCALLTYPE *GetRuntimeClassName )( 
-            IRadialControllerInterop * This,
-            /* [out] */ HSTRING *className);
+            __RPC__in IRadialControllerInterop * This,
+            /* [out] */ __RPC__deref_out_opt HSTRING *className);
         
         DECLSPEC_XFGVIRT(IInspectable, GetTrustLevel)
         HRESULT ( STDMETHODCALLTYPE *GetTrustLevel )( 
-            IRadialControllerInterop * This,
-            /* [out] */ TrustLevel *trustLevel);
+            __RPC__in IRadialControllerInterop * This,
+            /* [out] */ __RPC__out TrustLevel *trustLevel);
         
         DECLSPEC_XFGVIRT(IRadialControllerInterop, CreateForWindow)
         HRESULT ( STDMETHODCALLTYPE *CreateForWindow )( 
-            IRadialControllerInterop * This,
+            __RPC__in IRadialControllerInterop * This,
             /* [annotation][in] */ 
             _In_  HWND hwnd,
             /* [annotation][in] */ 
@@ -243,7 +248,7 @@ EXTERN_C const IID IID_IRadialControllerConfigurationInterop;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IRadialControllerConfigurationInterop * This,
+            __RPC__in IRadialControllerConfigurationInterop * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -251,31 +256,31 @@ EXTERN_C const IID IID_IRadialControllerConfigurationInterop;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IRadialControllerConfigurationInterop * This);
+            __RPC__in IRadialControllerConfigurationInterop * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IRadialControllerConfigurationInterop * This);
+            __RPC__in IRadialControllerConfigurationInterop * This);
         
         DECLSPEC_XFGVIRT(IInspectable, GetIids)
         HRESULT ( STDMETHODCALLTYPE *GetIids )( 
-            IRadialControllerConfigurationInterop * This,
-            /* [out] */ ULONG *iidCount,
-            /* [size_is][size_is][out] */ IID **iids);
+            __RPC__in IRadialControllerConfigurationInterop * This,
+            /* [out] */ __RPC__out ULONG *iidCount,
+            /* [size_is][size_is][out] */ __RPC__deref_out_ecount_full_opt(*iidCount) IID **iids);
         
         DECLSPEC_XFGVIRT(IInspectable, GetRuntimeClassName)
         HRESULT ( STDMETHODCALLTYPE *GetRuntimeClassName )( 
-            IRadialControllerConfigurationInterop * This,
-            /* [out] */ HSTRING *className);
+            __RPC__in IRadialControllerConfigurationInterop * This,
+            /* [out] */ __RPC__deref_out_opt HSTRING *className);
         
         DECLSPEC_XFGVIRT(IInspectable, GetTrustLevel)
         HRESULT ( STDMETHODCALLTYPE *GetTrustLevel )( 
-            IRadialControllerConfigurationInterop * This,
-            /* [out] */ TrustLevel *trustLevel);
+            __RPC__in IRadialControllerConfigurationInterop * This,
+            /* [out] */ __RPC__out TrustLevel *trustLevel);
         
         DECLSPEC_XFGVIRT(IRadialControllerConfigurationInterop, GetForWindow)
         HRESULT ( STDMETHODCALLTYPE *GetForWindow )( 
-            IRadialControllerConfigurationInterop * This,
+            __RPC__in IRadialControllerConfigurationInterop * This,
             /* [annotation][in] */ 
             _In_  HWND hwnd,
             /* [annotation][in] */ 
@@ -378,7 +383,7 @@ EXTERN_C const IID IID_IRadialControllerIndependentInputSourceInterop;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IRadialControllerIndependentInputSourceInterop * This,
+            __RPC__in IRadialControllerIndependentInputSourceInterop * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -386,31 +391,31 @@ EXTERN_C const IID IID_IRadialControllerIndependentInputSourceInterop;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IRadialControllerIndependentInputSourceInterop * This);
+            __RPC__in IRadialControllerIndependentInputSourceInterop * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IRadialControllerIndependentInputSourceInterop * This);
+            __RPC__in IRadialControllerIndependentInputSourceInterop * This);
         
         DECLSPEC_XFGVIRT(IInspectable, GetIids)
         HRESULT ( STDMETHODCALLTYPE *GetIids )( 
-            IRadialControllerIndependentInputSourceInterop * This,
-            /* [out] */ ULONG *iidCount,
-            /* [size_is][size_is][out] */ IID **iids);
+            __RPC__in IRadialControllerIndependentInputSourceInterop * This,
+            /* [out] */ __RPC__out ULONG *iidCount,
+            /* [size_is][size_is][out] */ __RPC__deref_out_ecount_full_opt(*iidCount) IID **iids);
         
         DECLSPEC_XFGVIRT(IInspectable, GetRuntimeClassName)
         HRESULT ( STDMETHODCALLTYPE *GetRuntimeClassName )( 
-            IRadialControllerIndependentInputSourceInterop * This,
-            /* [out] */ HSTRING *className);
+            __RPC__in IRadialControllerIndependentInputSourceInterop * This,
+            /* [out] */ __RPC__deref_out_opt HSTRING *className);
         
         DECLSPEC_XFGVIRT(IInspectable, GetTrustLevel)
         HRESULT ( STDMETHODCALLTYPE *GetTrustLevel )( 
-            IRadialControllerIndependentInputSourceInterop * This,
-            /* [out] */ TrustLevel *trustLevel);
+            __RPC__in IRadialControllerIndependentInputSourceInterop * This,
+            /* [out] */ __RPC__out TrustLevel *trustLevel);
         
         DECLSPEC_XFGVIRT(IRadialControllerIndependentInputSourceInterop, CreateForWindow)
         HRESULT ( STDMETHODCALLTYPE *CreateForWindow )( 
-            IRadialControllerIndependentInputSourceInterop * This,
+            __RPC__in IRadialControllerIndependentInputSourceInterop * This,
             /* [annotation][in] */ 
             _In_  HWND hwnd,
             /* [annotation][in] */ 

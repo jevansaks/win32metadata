@@ -1,3 +1,12 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAppPublisher;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IEnumPublishedApps;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IPublishedApp;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IPublishedApp2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IShellApp;")
+cpp_quote("#endif")
+
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows

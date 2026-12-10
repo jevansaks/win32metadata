@@ -93,6 +93,14 @@ extern "C"{
 /* interface __MIDL_itf_restrictederrorinfo_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows81_ ILanguageExceptionErrorInfo;
+struct _Win32_SupportedOS_15063_ ILanguageExceptionErrorInfo2;
+struct _Win32_SupportedOS_15063_ ILanguageExceptionStackBackTrace;
+struct _Win32_SupportedOS_15063_ ILanguageExceptionTransform;
+struct _Win32_SupportedOS_Windows8_ IRestrictedErrorInfo;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)

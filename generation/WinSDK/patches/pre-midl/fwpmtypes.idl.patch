@@ -1,0 +1,13 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/fwpmtypes.idl b/generation/WinSDK/RecompiledIdlHeaders/shared/fwpmtypes.idl
+--- a/generation/WinSDK/RecompiledIdlHeaders/shared/fwpmtypes.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/shared/fwpmtypes.idl
+@@ -2132,6 +2132,8 @@
+ cpp_quote("#endif")
+ cpp_quote("#endif")
+ 
++cpp_quote("_Win32_Enum_(FWPM_SUBSCRIPTION_FLAGS, unsigned long, FWPM_SUBSCRIPTION_FLAG_NOTIFY_ON_ADD, FWPM_SUBSCRIPTION_FLAG_NOTIFY_ON_DELETE);")
++cpp_quote("_Win32_FlagsEnum_(FWPM_FILTER_FLAGS, unsigned long, FWPM_FILTER_FLAG_NONE, FWPM_FILTER_FLAG_PERSISTENT, FWPM_FILTER_FLAG_BOOTTIME, FWPM_FILTER_FLAG_HAS_PROVIDER_CONTEXT, FWPM_FILTER_FLAG_CLEAR_ACTION_RIGHT, FWPM_FILTER_FLAG_PERMIT_IF_CALLOUT_UNREGISTERED, FWPM_FILTER_FLAG_DISABLED, FWPM_FILTER_FLAG_INDEXED);")
+ cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_PKG_APPRUNTIME) */")
+ #pragma endregion
+ 

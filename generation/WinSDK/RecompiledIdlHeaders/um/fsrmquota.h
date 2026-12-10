@@ -123,6 +123,18 @@ extern "C"{
 /* interface __MIDL_itf_fsrmquota_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Server2008_ IFsrmAutoApplyQuota;
+struct _Win32_SupportedOS_Server2008_ IFsrmQuota;
+struct _Win32_SupportedOS_Server2008_ IFsrmQuotaBase;
+struct _Win32_SupportedOS_Server2008_ IFsrmQuotaManager;
+struct _Win32_SupportedOS_Server2008_ IFsrmQuotaManagerEx;
+struct _Win32_SupportedOS_Server2008_ IFsrmQuotaObject;
+struct _Win32_SupportedOS_Server2008_ IFsrmQuotaTemplate;
+struct _Win32_SupportedOS_Server2008_ IFsrmQuotaTemplateImported;
+struct _Win32_SupportedOS_Server2008_ IFsrmQuotaTemplateManager;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -186,7 +198,7 @@ EXTERN_C const IID IID_IFsrmQuotaBase;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_QuotaLimit( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *quotaLimit) = 0;
+            _Out_  VARIANT *quotaLimit) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_QuotaLimit( 
             /* [annotation][in] */ 
@@ -194,7 +206,7 @@ EXTERN_C const IID IID_IFsrmQuotaBase;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_QuotaFlags( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *quotaFlags) = 0;
+            _Out_  long *quotaFlags) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_QuotaFlags( 
             /* [annotation][in] */ 
@@ -202,7 +214,7 @@ EXTERN_C const IID IID_IFsrmQuotaBase;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Thresholds( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *thresholds) = 0;
+            _Out_  SAFEARRAY * *thresholds) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE AddThreshold( 
             /* [annotation][in] */ 
@@ -224,13 +236,13 @@ EXTERN_C const IID IID_IFsrmQuotaBase;
             /* [annotation][in] */ 
             _In_  FsrmActionType actionType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmAction **action) = 0;
+            _Out_  IFsrmAction **action) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnumThresholdActions( 
             /* [annotation][in] */ 
             _In_  FSRM_QUOTA_THRESHOLD threshold,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **actions) = 0;
+            _Out_  IFsrmCollection **actions) = 0;
         
     };
     
@@ -288,7 +300,7 @@ EXTERN_C const IID IID_IFsrmQuotaBase;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmQuotaBase * This,
+            __RPC__in IFsrmQuotaBase * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -310,13 +322,13 @@ EXTERN_C const IID IID_IFsrmQuotaBase;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmQuotaBase * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmQuotaBase * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -336,7 +348,7 @@ EXTERN_C const IID IID_IFsrmQuotaBase;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuotaLimit )( 
             __RPC__in IFsrmQuotaBase * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *quotaLimit);
+            _Out_  VARIANT *quotaLimit);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, put_QuotaLimit)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_QuotaLimit )( 
@@ -348,7 +360,7 @@ EXTERN_C const IID IID_IFsrmQuotaBase;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuotaFlags )( 
             __RPC__in IFsrmQuotaBase * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *quotaFlags);
+            _Out_  long *quotaFlags);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, put_QuotaFlags)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_QuotaFlags )( 
@@ -360,7 +372,7 @@ EXTERN_C const IID IID_IFsrmQuotaBase;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Thresholds )( 
             __RPC__in IFsrmQuotaBase * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *thresholds);
+            _Out_  SAFEARRAY * *thresholds);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, AddThreshold)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddThreshold )( 
@@ -390,7 +402,7 @@ EXTERN_C const IID IID_IFsrmQuotaBase;
             /* [annotation][in] */ 
             _In_  FsrmActionType actionType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmAction **action);
+            _Out_  IFsrmAction **action);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, EnumThresholdActions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumThresholdActions )( 
@@ -398,7 +410,7 @@ EXTERN_C const IID IID_IFsrmQuotaBase;
             /* [annotation][in] */ 
             _In_  FSRM_QUOTA_THRESHOLD threshold,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **actions);
+            _Out_  IFsrmCollection **actions);
         
         END_INTERFACE
     } IFsrmQuotaBaseVtbl;
@@ -510,23 +522,23 @@ EXTERN_C const IID IID_IFsrmQuotaObject;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Path( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path) = 0;
+            _Out_  BSTR *path) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UserSid( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *userSid) = 0;
+            _Out_  BSTR *userSid) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_UserAccount( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *userAccount) = 0;
+            _Out_  BSTR *userAccount) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_SourceTemplateName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *quotaTemplateName) = 0;
+            _Out_  BSTR *quotaTemplateName) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MatchesSourceTemplate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *matches) = 0;
+            _Out_  VARIANT_BOOL *matches) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ApplyTemplate( 
             /* [annotation][in] */ 
@@ -588,7 +600,7 @@ EXTERN_C const IID IID_IFsrmQuotaObject;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmQuotaObject * This,
+            __RPC__in IFsrmQuotaObject * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -610,13 +622,13 @@ EXTERN_C const IID IID_IFsrmQuotaObject;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmQuotaObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmQuotaObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -636,7 +648,7 @@ EXTERN_C const IID IID_IFsrmQuotaObject;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuotaLimit )( 
             __RPC__in IFsrmQuotaObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *quotaLimit);
+            _Out_  VARIANT *quotaLimit);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, put_QuotaLimit)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_QuotaLimit )( 
@@ -648,7 +660,7 @@ EXTERN_C const IID IID_IFsrmQuotaObject;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuotaFlags )( 
             __RPC__in IFsrmQuotaObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *quotaFlags);
+            _Out_  long *quotaFlags);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, put_QuotaFlags)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_QuotaFlags )( 
@@ -660,7 +672,7 @@ EXTERN_C const IID IID_IFsrmQuotaObject;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Thresholds )( 
             __RPC__in IFsrmQuotaObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *thresholds);
+            _Out_  SAFEARRAY * *thresholds);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, AddThreshold)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddThreshold )( 
@@ -690,7 +702,7 @@ EXTERN_C const IID IID_IFsrmQuotaObject;
             /* [annotation][in] */ 
             _In_  FsrmActionType actionType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmAction **action);
+            _Out_  IFsrmAction **action);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, EnumThresholdActions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumThresholdActions )( 
@@ -698,37 +710,37 @@ EXTERN_C const IID IID_IFsrmQuotaObject;
             /* [annotation][in] */ 
             _In_  FSRM_QUOTA_THRESHOLD threshold,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **actions);
+            _Out_  IFsrmCollection **actions);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaObject, get_Path)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Path )( 
             __RPC__in IFsrmQuotaObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path);
+            _Out_  BSTR *path);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaObject, get_UserSid)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserSid )( 
             __RPC__in IFsrmQuotaObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *userSid);
+            _Out_  BSTR *userSid);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaObject, get_UserAccount)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserAccount )( 
             __RPC__in IFsrmQuotaObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *userAccount);
+            _Out_  BSTR *userAccount);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaObject, get_SourceTemplateName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SourceTemplateName )( 
             __RPC__in IFsrmQuotaObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *quotaTemplateName);
+            _Out_  BSTR *quotaTemplateName);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaObject, get_MatchesSourceTemplate)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MatchesSourceTemplate )( 
             __RPC__in IFsrmQuotaObject * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *matches);
+            _Out_  VARIANT_BOOL *matches);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaObject, ApplyTemplate)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ApplyTemplate )( 
@@ -865,15 +877,15 @@ EXTERN_C const IID IID_IFsrmQuota;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_QuotaUsed( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *used) = 0;
+            _Out_  VARIANT *used) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_QuotaPeakUsage( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *peakUsage) = 0;
+            _Out_  VARIANT *peakUsage) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_QuotaPeakUsageTime( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *peakUsageDateTime) = 0;
+            _Out_  DATE *peakUsageDateTime) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ResetPeakUsage( void) = 0;
         
@@ -935,7 +947,7 @@ EXTERN_C const IID IID_IFsrmQuota;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmQuota * This,
+            __RPC__in IFsrmQuota * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -957,13 +969,13 @@ EXTERN_C const IID IID_IFsrmQuota;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -983,7 +995,7 @@ EXTERN_C const IID IID_IFsrmQuota;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuotaLimit )( 
             __RPC__in IFsrmQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *quotaLimit);
+            _Out_  VARIANT *quotaLimit);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, put_QuotaLimit)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_QuotaLimit )( 
@@ -995,7 +1007,7 @@ EXTERN_C const IID IID_IFsrmQuota;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuotaFlags )( 
             __RPC__in IFsrmQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *quotaFlags);
+            _Out_  long *quotaFlags);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, put_QuotaFlags)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_QuotaFlags )( 
@@ -1007,7 +1019,7 @@ EXTERN_C const IID IID_IFsrmQuota;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Thresholds )( 
             __RPC__in IFsrmQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *thresholds);
+            _Out_  SAFEARRAY * *thresholds);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, AddThreshold)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddThreshold )( 
@@ -1037,7 +1049,7 @@ EXTERN_C const IID IID_IFsrmQuota;
             /* [annotation][in] */ 
             _In_  FsrmActionType actionType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmAction **action);
+            _Out_  IFsrmAction **action);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, EnumThresholdActions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumThresholdActions )( 
@@ -1045,37 +1057,37 @@ EXTERN_C const IID IID_IFsrmQuota;
             /* [annotation][in] */ 
             _In_  FSRM_QUOTA_THRESHOLD threshold,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **actions);
+            _Out_  IFsrmCollection **actions);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaObject, get_Path)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Path )( 
             __RPC__in IFsrmQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path);
+            _Out_  BSTR *path);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaObject, get_UserSid)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserSid )( 
             __RPC__in IFsrmQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *userSid);
+            _Out_  BSTR *userSid);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaObject, get_UserAccount)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserAccount )( 
             __RPC__in IFsrmQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *userAccount);
+            _Out_  BSTR *userAccount);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaObject, get_SourceTemplateName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SourceTemplateName )( 
             __RPC__in IFsrmQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *quotaTemplateName);
+            _Out_  BSTR *quotaTemplateName);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaObject, get_MatchesSourceTemplate)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MatchesSourceTemplate )( 
             __RPC__in IFsrmQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *matches);
+            _Out_  VARIANT_BOOL *matches);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaObject, ApplyTemplate)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ApplyTemplate )( 
@@ -1087,19 +1099,19 @@ EXTERN_C const IID IID_IFsrmQuota;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuotaUsed )( 
             __RPC__in IFsrmQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *used);
+            _Out_  VARIANT *used);
         
         DECLSPEC_XFGVIRT(IFsrmQuota, get_QuotaPeakUsage)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuotaPeakUsage )( 
             __RPC__in IFsrmQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *peakUsage);
+            _Out_  VARIANT *peakUsage);
         
         DECLSPEC_XFGVIRT(IFsrmQuota, get_QuotaPeakUsageTime)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuotaPeakUsageTime )( 
             __RPC__in IFsrmQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DATE *peakUsageDateTime);
+            _Out_  DATE *peakUsageDateTime);
         
         DECLSPEC_XFGVIRT(IFsrmQuota, ResetPeakUsage)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ResetPeakUsage )( 
@@ -1254,7 +1266,7 @@ EXTERN_C const IID IID_IFsrmAutoApplyQuota;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ExcludeFolders( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *folders) = 0;
+            _Out_  SAFEARRAY * *folders) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ExcludeFolders( 
             /* [annotation][in] */ 
@@ -1266,7 +1278,7 @@ EXTERN_C const IID IID_IFsrmAutoApplyQuota;
             /* [annotation][in] */ 
             _In_  FsrmTemplateApplyOptions applyOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmDerivedObjectsResult **derivedObjectsResult) = 0;
+            _Out_  IFsrmDerivedObjectsResult **derivedObjectsResult) = 0;
         
     };
     
@@ -1324,7 +1336,7 @@ EXTERN_C const IID IID_IFsrmAutoApplyQuota;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmAutoApplyQuota * This,
+            __RPC__in IFsrmAutoApplyQuota * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1346,13 +1358,13 @@ EXTERN_C const IID IID_IFsrmAutoApplyQuota;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmAutoApplyQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmAutoApplyQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -1372,7 +1384,7 @@ EXTERN_C const IID IID_IFsrmAutoApplyQuota;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuotaLimit )( 
             __RPC__in IFsrmAutoApplyQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *quotaLimit);
+            _Out_  VARIANT *quotaLimit);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, put_QuotaLimit)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_QuotaLimit )( 
@@ -1384,7 +1396,7 @@ EXTERN_C const IID IID_IFsrmAutoApplyQuota;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuotaFlags )( 
             __RPC__in IFsrmAutoApplyQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *quotaFlags);
+            _Out_  long *quotaFlags);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, put_QuotaFlags)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_QuotaFlags )( 
@@ -1396,7 +1408,7 @@ EXTERN_C const IID IID_IFsrmAutoApplyQuota;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Thresholds )( 
             __RPC__in IFsrmAutoApplyQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *thresholds);
+            _Out_  SAFEARRAY * *thresholds);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, AddThreshold)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddThreshold )( 
@@ -1426,7 +1438,7 @@ EXTERN_C const IID IID_IFsrmAutoApplyQuota;
             /* [annotation][in] */ 
             _In_  FsrmActionType actionType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmAction **action);
+            _Out_  IFsrmAction **action);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, EnumThresholdActions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumThresholdActions )( 
@@ -1434,37 +1446,37 @@ EXTERN_C const IID IID_IFsrmAutoApplyQuota;
             /* [annotation][in] */ 
             _In_  FSRM_QUOTA_THRESHOLD threshold,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **actions);
+            _Out_  IFsrmCollection **actions);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaObject, get_Path)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Path )( 
             __RPC__in IFsrmAutoApplyQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *path);
+            _Out_  BSTR *path);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaObject, get_UserSid)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserSid )( 
             __RPC__in IFsrmAutoApplyQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *userSid);
+            _Out_  BSTR *userSid);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaObject, get_UserAccount)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_UserAccount )( 
             __RPC__in IFsrmAutoApplyQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *userAccount);
+            _Out_  BSTR *userAccount);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaObject, get_SourceTemplateName)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_SourceTemplateName )( 
             __RPC__in IFsrmAutoApplyQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *quotaTemplateName);
+            _Out_  BSTR *quotaTemplateName);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaObject, get_MatchesSourceTemplate)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MatchesSourceTemplate )( 
             __RPC__in IFsrmAutoApplyQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *matches);
+            _Out_  VARIANT_BOOL *matches);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaObject, ApplyTemplate)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ApplyTemplate )( 
@@ -1476,7 +1488,7 @@ EXTERN_C const IID IID_IFsrmAutoApplyQuota;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ExcludeFolders )( 
             __RPC__in IFsrmAutoApplyQuota * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *folders);
+            _Out_  SAFEARRAY * *folders);
         
         DECLSPEC_XFGVIRT(IFsrmAutoApplyQuota, put_ExcludeFolders)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ExcludeFolders )( 
@@ -1492,7 +1504,7 @@ EXTERN_C const IID IID_IFsrmAutoApplyQuota;
             /* [annotation][in] */ 
             _In_  FsrmTemplateApplyOptions applyOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmDerivedObjectsResult **derivedObjectsResult);
+            _Out_  IFsrmDerivedObjectsResult **derivedObjectsResult);
         
         END_INTERFACE
     } IFsrmAutoApplyQuotaVtbl;
@@ -1633,17 +1645,17 @@ EXTERN_C const IID IID_IFsrmQuotaManager;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ActionVariables( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *variables) = 0;
+            _Out_  SAFEARRAY * *variables) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ActionVariableDescriptions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *descriptions) = 0;
+            _Out_  SAFEARRAY * *descriptions) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateQuota( 
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmQuota **quota) = 0;
+            _Out_  IFsrmQuota **quota) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateAutoApplyQuota( 
             /* [annotation][in] */ 
@@ -1651,25 +1663,25 @@ EXTERN_C const IID IID_IFsrmQuotaManager;
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmAutoApplyQuota **quota) = 0;
+            _Out_  IFsrmAutoApplyQuota **quota) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetQuota( 
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmQuota **quota) = 0;
+            _Out_  IFsrmQuota **quota) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetAutoApplyQuota( 
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmAutoApplyQuota **quota) = 0;
+            _Out_  IFsrmAutoApplyQuota **quota) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetRestrictiveQuota( 
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmQuota **quota) = 0;
+            _Out_  IFsrmQuota **quota) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnumQuotas( 
             /* [annotation][defaultvalue][in] */ 
@@ -1677,7 +1689,7 @@ EXTERN_C const IID IID_IFsrmQuotaManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **quotas) = 0;
+            _Out_  IFsrmCommittableCollection **quotas) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnumAutoApplyQuotas( 
             /* [annotation][defaultvalue][in] */ 
@@ -1685,7 +1697,7 @@ EXTERN_C const IID IID_IFsrmQuotaManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **quotas) = 0;
+            _Out_  IFsrmCommittableCollection **quotas) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnumEffectiveQuotas( 
             /* [annotation][in] */ 
@@ -1693,7 +1705,7 @@ EXTERN_C const IID IID_IFsrmQuotaManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **quotas) = 0;
+            _Out_  IFsrmCommittableCollection **quotas) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE Scan( 
             /* [annotation][in] */ 
@@ -1701,7 +1713,7 @@ EXTERN_C const IID IID_IFsrmQuotaManager;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateQuotaCollection( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **collection) = 0;
+            _Out_  IFsrmCommittableCollection **collection) = 0;
         
     };
     
@@ -1759,7 +1771,7 @@ EXTERN_C const IID IID_IFsrmQuotaManager;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmQuotaManager * This,
+            __RPC__in IFsrmQuotaManager * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1781,13 +1793,13 @@ EXTERN_C const IID IID_IFsrmQuotaManager;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ActionVariables )( 
             __RPC__in IFsrmQuotaManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *variables);
+            _Out_  SAFEARRAY * *variables);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, get_ActionVariableDescriptions)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ActionVariableDescriptions )( 
             __RPC__in IFsrmQuotaManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *descriptions);
+            _Out_  SAFEARRAY * *descriptions);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, CreateQuota)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateQuota )( 
@@ -1795,7 +1807,7 @@ EXTERN_C const IID IID_IFsrmQuotaManager;
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmQuota **quota);
+            _Out_  IFsrmQuota **quota);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, CreateAutoApplyQuota)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateAutoApplyQuota )( 
@@ -1805,7 +1817,7 @@ EXTERN_C const IID IID_IFsrmQuotaManager;
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmAutoApplyQuota **quota);
+            _Out_  IFsrmAutoApplyQuota **quota);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, GetQuota)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetQuota )( 
@@ -1813,7 +1825,7 @@ EXTERN_C const IID IID_IFsrmQuotaManager;
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmQuota **quota);
+            _Out_  IFsrmQuota **quota);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, GetAutoApplyQuota)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetAutoApplyQuota )( 
@@ -1821,7 +1833,7 @@ EXTERN_C const IID IID_IFsrmQuotaManager;
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmAutoApplyQuota **quota);
+            _Out_  IFsrmAutoApplyQuota **quota);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, GetRestrictiveQuota)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetRestrictiveQuota )( 
@@ -1829,7 +1841,7 @@ EXTERN_C const IID IID_IFsrmQuotaManager;
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmQuota **quota);
+            _Out_  IFsrmQuota **quota);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, EnumQuotas)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumQuotas )( 
@@ -1839,7 +1851,7 @@ EXTERN_C const IID IID_IFsrmQuotaManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **quotas);
+            _Out_  IFsrmCommittableCollection **quotas);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, EnumAutoApplyQuotas)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumAutoApplyQuotas )( 
@@ -1849,7 +1861,7 @@ EXTERN_C const IID IID_IFsrmQuotaManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **quotas);
+            _Out_  IFsrmCommittableCollection **quotas);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, EnumEffectiveQuotas)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumEffectiveQuotas )( 
@@ -1859,7 +1871,7 @@ EXTERN_C const IID IID_IFsrmQuotaManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **quotas);
+            _Out_  IFsrmCommittableCollection **quotas);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, Scan)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Scan )( 
@@ -1871,7 +1883,7 @@ EXTERN_C const IID IID_IFsrmQuotaManager;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateQuotaCollection )( 
             __RPC__in IFsrmQuotaManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **collection);
+            _Out_  IFsrmCommittableCollection **collection);
         
         END_INTERFACE
     } IFsrmQuotaManagerVtbl;
@@ -1977,7 +1989,7 @@ EXTERN_C const IID IID_IFsrmQuotaManagerEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *affected) = 0;
+            _Out_  VARIANT_BOOL *affected) = 0;
         
     };
     
@@ -2035,7 +2047,7 @@ EXTERN_C const IID IID_IFsrmQuotaManagerEx;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmQuotaManagerEx * This,
+            __RPC__in IFsrmQuotaManagerEx * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2057,13 +2069,13 @@ EXTERN_C const IID IID_IFsrmQuotaManagerEx;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ActionVariables )( 
             __RPC__in IFsrmQuotaManagerEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *variables);
+            _Out_  SAFEARRAY * *variables);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, get_ActionVariableDescriptions)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ActionVariableDescriptions )( 
             __RPC__in IFsrmQuotaManagerEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *descriptions);
+            _Out_  SAFEARRAY * *descriptions);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, CreateQuota)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateQuota )( 
@@ -2071,7 +2083,7 @@ EXTERN_C const IID IID_IFsrmQuotaManagerEx;
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmQuota **quota);
+            _Out_  IFsrmQuota **quota);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, CreateAutoApplyQuota)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateAutoApplyQuota )( 
@@ -2081,7 +2093,7 @@ EXTERN_C const IID IID_IFsrmQuotaManagerEx;
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmAutoApplyQuota **quota);
+            _Out_  IFsrmAutoApplyQuota **quota);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, GetQuota)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetQuota )( 
@@ -2089,7 +2101,7 @@ EXTERN_C const IID IID_IFsrmQuotaManagerEx;
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmQuota **quota);
+            _Out_  IFsrmQuota **quota);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, GetAutoApplyQuota)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetAutoApplyQuota )( 
@@ -2097,7 +2109,7 @@ EXTERN_C const IID IID_IFsrmQuotaManagerEx;
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmAutoApplyQuota **quota);
+            _Out_  IFsrmAutoApplyQuota **quota);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, GetRestrictiveQuota)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetRestrictiveQuota )( 
@@ -2105,7 +2117,7 @@ EXTERN_C const IID IID_IFsrmQuotaManagerEx;
             /* [annotation][in] */ 
             _In_  BSTR path,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmQuota **quota);
+            _Out_  IFsrmQuota **quota);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, EnumQuotas)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumQuotas )( 
@@ -2115,7 +2127,7 @@ EXTERN_C const IID IID_IFsrmQuotaManagerEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **quotas);
+            _Out_  IFsrmCommittableCollection **quotas);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, EnumAutoApplyQuotas)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumAutoApplyQuotas )( 
@@ -2125,7 +2137,7 @@ EXTERN_C const IID IID_IFsrmQuotaManagerEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **quotas);
+            _Out_  IFsrmCommittableCollection **quotas);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, EnumEffectiveQuotas)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumEffectiveQuotas )( 
@@ -2135,7 +2147,7 @@ EXTERN_C const IID IID_IFsrmQuotaManagerEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **quotas);
+            _Out_  IFsrmCommittableCollection **quotas);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManager, Scan)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *Scan )( 
@@ -2147,7 +2159,7 @@ EXTERN_C const IID IID_IFsrmQuotaManagerEx;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateQuotaCollection )( 
             __RPC__in IFsrmQuotaManagerEx * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **collection);
+            _Out_  IFsrmCommittableCollection **collection);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaManagerEx, IsAffectedByQuota)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *IsAffectedByQuota )( 
@@ -2157,7 +2169,7 @@ EXTERN_C const IID IID_IFsrmQuotaManagerEx;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *affected);
+            _Out_  VARIANT_BOOL *affected);
         
         END_INTERFACE
     } IFsrmQuotaManagerExVtbl;
@@ -2263,7 +2275,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplate;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Name( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name) = 0;
+            _Out_  BSTR *name) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Name( 
             /* [annotation][in] */ 
@@ -2279,7 +2291,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplate;
             /* [annotation][in] */ 
             _In_  FsrmTemplateApplyOptions applyOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmDerivedObjectsResult **derivedObjectsResult) = 0;
+            _Out_  IFsrmDerivedObjectsResult **derivedObjectsResult) = 0;
         
     };
     
@@ -2337,7 +2349,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplate;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmQuotaTemplate * This,
+            __RPC__in IFsrmQuotaTemplate * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2359,13 +2371,13 @@ EXTERN_C const IID IID_IFsrmQuotaTemplate;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmQuotaTemplate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmQuotaTemplate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -2385,7 +2397,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplate;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuotaLimit )( 
             __RPC__in IFsrmQuotaTemplate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *quotaLimit);
+            _Out_  VARIANT *quotaLimit);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, put_QuotaLimit)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_QuotaLimit )( 
@@ -2397,7 +2409,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplate;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuotaFlags )( 
             __RPC__in IFsrmQuotaTemplate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *quotaFlags);
+            _Out_  long *quotaFlags);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, put_QuotaFlags)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_QuotaFlags )( 
@@ -2409,7 +2421,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplate;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Thresholds )( 
             __RPC__in IFsrmQuotaTemplate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *thresholds);
+            _Out_  SAFEARRAY * *thresholds);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, AddThreshold)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddThreshold )( 
@@ -2439,7 +2451,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplate;
             /* [annotation][in] */ 
             _In_  FsrmActionType actionType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmAction **action);
+            _Out_  IFsrmAction **action);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, EnumThresholdActions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumThresholdActions )( 
@@ -2447,13 +2459,13 @@ EXTERN_C const IID IID_IFsrmQuotaTemplate;
             /* [annotation][in] */ 
             _In_  FSRM_QUOTA_THRESHOLD threshold,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **actions);
+            _Out_  IFsrmCollection **actions);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaTemplate, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsrmQuotaTemplate * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaTemplate, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -2475,7 +2487,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplate;
             /* [annotation][in] */ 
             _In_  FsrmTemplateApplyOptions applyOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmDerivedObjectsResult **derivedObjectsResult);
+            _Out_  IFsrmDerivedObjectsResult **derivedObjectsResult);
         
         END_INTERFACE
     } IFsrmQuotaTemplateVtbl;
@@ -2600,7 +2612,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplateImported;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_OverwriteOnCommit( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *overwrite) = 0;
+            _Out_  VARIANT_BOOL *overwrite) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_OverwriteOnCommit( 
             /* [annotation][in] */ 
@@ -2662,7 +2674,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplateImported;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmQuotaTemplateImported * This,
+            __RPC__in IFsrmQuotaTemplateImported * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -2684,13 +2696,13 @@ EXTERN_C const IID IID_IFsrmQuotaTemplateImported;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Id )( 
             __RPC__in IFsrmQuotaTemplateImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  FSRM_OBJECT_ID *id);
+            _Out_  FSRM_OBJECT_ID *id);
         
         DECLSPEC_XFGVIRT(IFsrmObject, get_Description)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Description )( 
             __RPC__in IFsrmQuotaTemplateImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *description);
+            _Out_  BSTR *description);
         
         DECLSPEC_XFGVIRT(IFsrmObject, put_Description)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Description )( 
@@ -2710,7 +2722,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplateImported;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuotaLimit )( 
             __RPC__in IFsrmQuotaTemplateImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *quotaLimit);
+            _Out_  VARIANT *quotaLimit);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, put_QuotaLimit)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_QuotaLimit )( 
@@ -2722,7 +2734,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplateImported;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_QuotaFlags )( 
             __RPC__in IFsrmQuotaTemplateImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  long *quotaFlags);
+            _Out_  long *quotaFlags);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, put_QuotaFlags)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_QuotaFlags )( 
@@ -2734,7 +2746,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplateImported;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Thresholds )( 
             __RPC__in IFsrmQuotaTemplateImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *thresholds);
+            _Out_  SAFEARRAY * *thresholds);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, AddThreshold)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *AddThreshold )( 
@@ -2764,7 +2776,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplateImported;
             /* [annotation][in] */ 
             _In_  FsrmActionType actionType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmAction **action);
+            _Out_  IFsrmAction **action);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaBase, EnumThresholdActions)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumThresholdActions )( 
@@ -2772,13 +2784,13 @@ EXTERN_C const IID IID_IFsrmQuotaTemplateImported;
             /* [annotation][in] */ 
             _In_  FSRM_QUOTA_THRESHOLD threshold,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCollection **actions);
+            _Out_  IFsrmCollection **actions);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaTemplate, get_Name)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Name )( 
             __RPC__in IFsrmQuotaTemplateImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *name);
+            _Out_  BSTR *name);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaTemplate, put_Name)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Name )( 
@@ -2800,13 +2812,13 @@ EXTERN_C const IID IID_IFsrmQuotaTemplateImported;
             /* [annotation][in] */ 
             _In_  FsrmTemplateApplyOptions applyOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmDerivedObjectsResult **derivedObjectsResult);
+            _Out_  IFsrmDerivedObjectsResult **derivedObjectsResult);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaTemplateImported, get_OverwriteOnCommit)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_OverwriteOnCommit )( 
             __RPC__in IFsrmQuotaTemplateImported * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *overwrite);
+            _Out_  VARIANT_BOOL *overwrite);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaTemplateImported, put_OverwriteOnCommit)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_OverwriteOnCommit )( 
@@ -2944,25 +2956,25 @@ EXTERN_C const IID IID_IFsrmQuotaTemplateManager;
     public:
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE CreateTemplate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmQuotaTemplate **quotaTemplate) = 0;
+            _Out_  IFsrmQuotaTemplate **quotaTemplate) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE GetTemplate( 
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmQuotaTemplate **quotaTemplate) = 0;
+            _Out_  IFsrmQuotaTemplate **quotaTemplate) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE EnumTemplates( 
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **quotaTemplates) = 0;
+            _Out_  IFsrmCommittableCollection **quotaTemplates) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ExportTemplates( 
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT *quotaTemplateNamesArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *serializedQuotaTemplates) = 0;
+            _Out_  BSTR *serializedQuotaTemplates) = 0;
         
         virtual /* [helpstring][id] */ HRESULT STDMETHODCALLTYPE ImportTemplates( 
             /* [annotation][in] */ 
@@ -2970,7 +2982,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplateManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT *quotaTemplateNamesArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **quotaTemplates) = 0;
+            _Out_  IFsrmCommittableCollection **quotaTemplates) = 0;
         
     };
     
@@ -3028,7 +3040,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplateManager;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFsrmQuotaTemplateManager * This,
+            __RPC__in IFsrmQuotaTemplateManager * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -3050,7 +3062,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplateManager;
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *CreateTemplate )( 
             __RPC__in IFsrmQuotaTemplateManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmQuotaTemplate **quotaTemplate);
+            _Out_  IFsrmQuotaTemplate **quotaTemplate);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaTemplateManager, GetTemplate)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *GetTemplate )( 
@@ -3058,7 +3070,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplateManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  BSTR name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmQuotaTemplate **quotaTemplate);
+            _Out_  IFsrmQuotaTemplate **quotaTemplate);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaTemplateManager, EnumTemplates)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *EnumTemplates )( 
@@ -3066,7 +3078,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplateManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  FsrmEnumOptions options,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **quotaTemplates);
+            _Out_  IFsrmCommittableCollection **quotaTemplates);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaTemplateManager, ExportTemplates)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ExportTemplates )( 
@@ -3074,7 +3086,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplateManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT *quotaTemplateNamesArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *serializedQuotaTemplates);
+            _Out_  BSTR *serializedQuotaTemplates);
         
         DECLSPEC_XFGVIRT(IFsrmQuotaTemplateManager, ImportTemplates)
         /* [helpstring][id] */ HRESULT ( STDMETHODCALLTYPE *ImportTemplates )( 
@@ -3084,7 +3096,7 @@ EXTERN_C const IID IID_IFsrmQuotaTemplateManager;
             /* [annotation][defaultvalue][in] */ 
             _In_  VARIANT *quotaTemplateNamesArray,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IFsrmCommittableCollection **quotaTemplates);
+            _Out_  IFsrmCommittableCollection **quotaTemplates);
         
         END_INTERFACE
     } IFsrmQuotaTemplateManagerVtbl;

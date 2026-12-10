@@ -80,6 +80,12 @@ extern "C"{
 /* interface __MIDL_itf_wmsecure_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IWMAuthorizer;
+struct _Win32_SupportedOS_Windows2000_ IWMGetSecureChannel;
+struct _Win32_SupportedOS_Windows2000_ IWMSecureChannel;
+#endif
 //=========================================================================
 //
 //  THIS SOFTWARE HAS BEEN LICENSED FROM MICROSOFT CORPORATION PURSUANT 
@@ -146,7 +152,7 @@ EXTERN_C const IID IID_IWMAuthorizer;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWMAuthorizer * This,
+            __RPC__in IWMAuthorizer * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -154,21 +160,21 @@ EXTERN_C const IID IID_IWMAuthorizer;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWMAuthorizer * This);
+            __RPC__in IWMAuthorizer * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWMAuthorizer * This);
+            __RPC__in IWMAuthorizer * This);
         
         DECLSPEC_XFGVIRT(IWMAuthorizer, GetCertCount)
         HRESULT ( STDMETHODCALLTYPE *GetCertCount )( 
-            IWMAuthorizer * This,
+            __RPC__in IWMAuthorizer * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcCerts);
         
         DECLSPEC_XFGVIRT(IWMAuthorizer, GetCert)
         HRESULT ( STDMETHODCALLTYPE *GetCert )( 
-            IWMAuthorizer * This,
+            __RPC__in IWMAuthorizer * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][out] */ 
@@ -176,7 +182,7 @@ EXTERN_C const IID IID_IWMAuthorizer;
         
         DECLSPEC_XFGVIRT(IWMAuthorizer, GetSharedData)
         HRESULT ( STDMETHODCALLTYPE *GetSharedData )( 
-            IWMAuthorizer * This,
+            __RPC__in IWMAuthorizer * This,
             /* [annotation][in] */ 
             _In_  DWORD dwCertIndex,
             /* [annotation][in] */ 
@@ -303,7 +309,7 @@ EXTERN_C const IID IID_IWMSecureChannel;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWMSecureChannel * This,
+            __RPC__in IWMSecureChannel * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -311,21 +317,21 @@ EXTERN_C const IID IID_IWMSecureChannel;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWMSecureChannel * This);
+            __RPC__in IWMSecureChannel * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWMSecureChannel * This);
+            __RPC__in IWMSecureChannel * This);
         
         DECLSPEC_XFGVIRT(IWMAuthorizer, GetCertCount)
         HRESULT ( STDMETHODCALLTYPE *GetCertCount )( 
-            IWMSecureChannel * This,
+            __RPC__in IWMSecureChannel * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcCerts);
         
         DECLSPEC_XFGVIRT(IWMAuthorizer, GetCert)
         HRESULT ( STDMETHODCALLTYPE *GetCert )( 
-            IWMSecureChannel * This,
+            __RPC__in IWMSecureChannel * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][out] */ 
@@ -333,7 +339,7 @@ EXTERN_C const IID IID_IWMSecureChannel;
         
         DECLSPEC_XFGVIRT(IWMAuthorizer, GetSharedData)
         HRESULT ( STDMETHODCALLTYPE *GetSharedData )( 
-            IWMSecureChannel * This,
+            __RPC__in IWMSecureChannel * This,
             /* [annotation][in] */ 
             _In_  DWORD dwCertIndex,
             /* [annotation][in] */ 
@@ -345,13 +351,13 @@ EXTERN_C const IID IID_IWMSecureChannel;
         
         DECLSPEC_XFGVIRT(IWMSecureChannel, WMSC_AddCertificate)
         HRESULT ( STDMETHODCALLTYPE *WMSC_AddCertificate )( 
-            IWMSecureChannel * This,
+            __RPC__in IWMSecureChannel * This,
             /* [annotation][in] */ 
             _In_  IWMAuthorizer *pCert);
         
         DECLSPEC_XFGVIRT(IWMSecureChannel, WMSC_AddSignature)
         HRESULT ( STDMETHODCALLTYPE *WMSC_AddSignature )( 
-            IWMSecureChannel * This,
+            __RPC__in IWMSecureChannel * This,
             /* [annotation][in] */ 
             _In_  BYTE *pbCertSig,
             /* [annotation][in] */ 
@@ -359,23 +365,23 @@ EXTERN_C const IID IID_IWMSecureChannel;
         
         DECLSPEC_XFGVIRT(IWMSecureChannel, WMSC_Connect)
         HRESULT ( STDMETHODCALLTYPE *WMSC_Connect )( 
-            IWMSecureChannel * This,
+            __RPC__in IWMSecureChannel * This,
             /* [annotation][in] */ 
             _In_  IWMSecureChannel *pOtherSide);
         
         DECLSPEC_XFGVIRT(IWMSecureChannel, WMSC_IsConnected)
         HRESULT ( STDMETHODCALLTYPE *WMSC_IsConnected )( 
-            IWMSecureChannel * This,
+            __RPC__in IWMSecureChannel * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfIsConnected);
         
         DECLSPEC_XFGVIRT(IWMSecureChannel, WMSC_Disconnect)
         HRESULT ( STDMETHODCALLTYPE *WMSC_Disconnect )( 
-            IWMSecureChannel * This);
+            __RPC__in IWMSecureChannel * This);
         
         DECLSPEC_XFGVIRT(IWMSecureChannel, WMSC_GetValidCertificate)
         HRESULT ( STDMETHODCALLTYPE *WMSC_GetValidCertificate )( 
-            IWMSecureChannel * This,
+            __RPC__in IWMSecureChannel * This,
             /* [annotation][out] */ 
             _Out_  BYTE **ppbCertificate,
             /* [annotation][out] */ 
@@ -383,7 +389,7 @@ EXTERN_C const IID IID_IWMSecureChannel;
         
         DECLSPEC_XFGVIRT(IWMSecureChannel, WMSC_Encrypt)
         HRESULT ( STDMETHODCALLTYPE *WMSC_Encrypt )( 
-            IWMSecureChannel * This,
+            __RPC__in IWMSecureChannel * This,
             /* [annotation][in] */ 
             _In_  BYTE *pbData,
             /* [annotation][in] */ 
@@ -391,7 +397,7 @@ EXTERN_C const IID IID_IWMSecureChannel;
         
         DECLSPEC_XFGVIRT(IWMSecureChannel, WMSC_Decrypt)
         HRESULT ( STDMETHODCALLTYPE *WMSC_Decrypt )( 
-            IWMSecureChannel * This,
+            __RPC__in IWMSecureChannel * This,
             /* [annotation][in] */ 
             _In_  BYTE *pbData,
             /* [annotation][in] */ 
@@ -399,15 +405,15 @@ EXTERN_C const IID IID_IWMSecureChannel;
         
         DECLSPEC_XFGVIRT(IWMSecureChannel, WMSC_Lock)
         HRESULT ( STDMETHODCALLTYPE *WMSC_Lock )( 
-            IWMSecureChannel * This);
+            __RPC__in IWMSecureChannel * This);
         
         DECLSPEC_XFGVIRT(IWMSecureChannel, WMSC_Unlock)
         HRESULT ( STDMETHODCALLTYPE *WMSC_Unlock )( 
-            IWMSecureChannel * This);
+            __RPC__in IWMSecureChannel * This);
         
         DECLSPEC_XFGVIRT(IWMSecureChannel, WMSC_SetSharedData)
         HRESULT ( STDMETHODCALLTYPE *WMSC_SetSharedData )( 
-            IWMSecureChannel * This,
+            __RPC__in IWMSecureChannel * This,
             /* [annotation][in] */ 
             _In_  DWORD dwCertIndex,
             /* [annotation][in] */ 
@@ -520,7 +526,7 @@ EXTERN_C const IID IID_IWMGetSecureChannel;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWMGetSecureChannel * This,
+            __RPC__in IWMGetSecureChannel * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -528,15 +534,15 @@ EXTERN_C const IID IID_IWMGetSecureChannel;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWMGetSecureChannel * This);
+            __RPC__in IWMGetSecureChannel * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWMGetSecureChannel * This);
+            __RPC__in IWMGetSecureChannel * This);
         
         DECLSPEC_XFGVIRT(IWMGetSecureChannel, GetPeerSecureChannelInterface)
         HRESULT ( STDMETHODCALLTYPE *GetPeerSecureChannelInterface )( 
-            IWMGetSecureChannel * This,
+            __RPC__in IWMGetSecureChannel * This,
             /* [annotation][out] */ 
             _Out_  IWMSecureChannel **ppPeer);
         

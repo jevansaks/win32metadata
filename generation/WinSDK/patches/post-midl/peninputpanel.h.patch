@@ -1,0 +1,17 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/peninputpanel.h b/generation/WinSDK/RecompiledIdlHeaders/um/peninputpanel.h
+index f4e7df88..c033e05f 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/peninputpanel.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/peninputpanel.h
+@@ -1,3 +1,11 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_WindowsXP_ IHandwrittenTextInsertion;
++struct _Win32_SupportedOS_WindowsXP_ ITextInputPanel;
++struct _Win32_SupportedOS_WindowsXP_ ITextInputPanelEventSink;
++struct _Win32_SupportedOS_WindowsXP_ ITextInputPanelRunInfo;
++#endif
++
+ 
+ 
+ /* this ALWAYS GENERATED file contains the definitions for the interfaces */

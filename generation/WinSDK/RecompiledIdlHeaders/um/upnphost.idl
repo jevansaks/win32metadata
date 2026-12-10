@@ -1,3 +1,14 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUPnPDeviceControl;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUPnPDeviceProvider;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUPnPEventSink;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUPnPEventSource;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUPnPRegistrar;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IUPnPRemoteEndpointInfo;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUPnPReregistrar;")
+cpp_quote("#endif")
+
 //+---------------------------------------------------------------------------
 //
 //  Microsoft Windows

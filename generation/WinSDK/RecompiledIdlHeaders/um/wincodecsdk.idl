@@ -1,3 +1,17 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICComponentFactory;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataBlockReader;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataBlockWriter;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataHandlerInfo;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataReader;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataReaderInfo;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataWriter;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICMetadataWriterInfo;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICPersistStream;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWICStreamProvider;")
+cpp_quote("#endif")
+
 //+-----------------------------------------------------------------------
 //
 //  Copyright (c) Microsoft Corporation.  All rights reserved.
@@ -586,6 +600,7 @@ interface IWICComponentFactory : IWICImagingFactory
     APIs
 \*=========================================================================*/
 
+cpp_quote("_Win32_SupportedOS_WindowsXP_")
 cpp_quote("HRESULT WINAPI WICMatchMetadataContent(" )
 cpp_quote("    _In_ REFGUID guidContainerFormat,")
 cpp_quote("    _In_opt_  const GUID *pguidVendor,")
@@ -593,6 +608,7 @@ cpp_quote("    _In_  IStream *pIStream,")
 cpp_quote("    _Out_ GUID *pguidMetadataFormat")
 cpp_quote("    );" )
 
+cpp_quote("_Win32_SupportedOS_WindowsXP_")
 cpp_quote("HRESULT WINAPI WICSerializeMetadataContent(" )
 cpp_quote("    _In_ REFGUID guidContainerFormat,")
 cpp_quote("    _In_ IWICMetadataWriter *pIWriter,")
@@ -600,6 +616,7 @@ cpp_quote("    _In_ DWORD dwPersistOptions,")
 cpp_quote("    _In_ IStream *pIStream")
 cpp_quote("    );" )
 
+cpp_quote("_Win32_SupportedOS_WindowsXP_")
 cpp_quote("HRESULT WINAPI WICGetMetadataContentSize(" )
 cpp_quote("    _In_ REFGUID guidContainerFormat,")
 cpp_quote("    _In_ IWICMetadataWriter *pIWriter,")

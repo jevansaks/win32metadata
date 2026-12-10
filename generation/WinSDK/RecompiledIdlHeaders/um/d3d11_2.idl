@@ -1,3 +1,9 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows81_ ID3D11Device2;")
+cpp_quote("struct _Win32_SupportedOS_Windows81_ ID3D11DeviceContext2;")
+cpp_quote("#endif")
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
 // D3D11.2 IDL

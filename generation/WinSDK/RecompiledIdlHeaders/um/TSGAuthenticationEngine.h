@@ -73,6 +73,11 @@ extern "C"{
 /* interface __MIDL_itf_tsgauthenticationengine_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ ITSGAuthenticateUserSink;
+struct _Win32_SupportedOS_Windows7_ ITSGAuthenticationEngine;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)

@@ -444,6 +444,44 @@ extern "C"{
 /* interface __MIDL_itf_mfmediaengine_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows81_ IMFBufferListNotify;
+struct _Win32_SupportedOS_Windows81_ IMFCdmSuspendNotify;
+struct _Win32_SupportedOS_Windows8_ IMFMediaEngine;
+struct _Win32_SupportedOS_Windows8_ IMFMediaEngineClassFactory;
+struct _Win32_SupportedOS_Windows81_ IMFMediaEngineClassFactory2;
+struct _Win32_SupportedOS_Windows81_ IMFMediaEngineClassFactoryEx;
+struct _Win32_SupportedOS_Windows81_ IMFMediaEngineEME;
+struct _Win32_SupportedOS_Windows8_ IMFMediaEngineEx;
+struct _Win32_SupportedOS_Windows8_ IMFMediaEngineExtension;
+struct _Win32_SupportedOS_Windows81_ IMFMediaEngineNeedKeyNotify;
+struct _Win32_SupportedOS_Windows8_ IMFMediaEngineNotify;
+struct _Win32_SupportedOS_Windows81_ IMFMediaEngineOPMInfo;
+struct _Win32_SupportedOS_Windows8_ IMFMediaEngineProtectedContent;
+struct _Win32_SupportedOS_Windows8_ IMFMediaEngineSrcElements;
+struct _Win32_SupportedOS_Windows81_ IMFMediaEngineSrcElementsEx;
+struct _Win32_SupportedOS_Windows81_ IMFMediaEngineSupportsSourceTransfer;
+struct _Win32_SupportedOS_Windows8_ IMFMediaError;
+struct _Win32_SupportedOS_Windows81_ IMFMediaKeys;
+struct _Win32_SupportedOS_Windows81_ IMFMediaKeySession;
+struct _Win32_SupportedOS_Windows81_ IMFMediaKeySessionNotify;
+struct _Win32_SupportedOS_Windows81_ IMFMediaSourceExtension;
+struct _Win32_SupportedOS_Windows81_ IMFMediaSourceExtensionNotify;
+struct _Win32_SupportedOS_Windows8_ IMFMediaTimeRange;
+struct _Win32_SupportedOS_Windows81_ IMFSourceBuffer;
+struct _Win32_SupportedOS_Windows81_ IMFSourceBufferList;
+struct _Win32_SupportedOS_Windows81_ IMFSourceBufferNotify;
+struct _Win32_SupportedOS_10240_ IMFTimedText;
+struct _Win32_SupportedOS_10240_ IMFTimedTextBinary;
+struct _Win32_SupportedOS_10240_ IMFTimedTextCue;
+struct _Win32_SupportedOS_10240_ IMFTimedTextFormattedText;
+struct _Win32_SupportedOS_10240_ IMFTimedTextNotify;
+struct _Win32_SupportedOS_10240_ IMFTimedTextRegion;
+struct _Win32_SupportedOS_10240_ IMFTimedTextStyle;
+struct _Win32_SupportedOS_10240_ IMFTimedTextTrack;
+struct _Win32_SupportedOS_10240_ IMFTimedTextTrackList;
+#endif
 #include <winapifamily.h>
 #if (WINVER >= _WIN32_WINNT_WIN8) 
 

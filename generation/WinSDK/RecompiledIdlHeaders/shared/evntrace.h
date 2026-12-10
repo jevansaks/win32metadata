@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 
 /*++
@@ -1725,6 +1726,7 @@ extern "C" {
 // Use the routine below to start an event trace session
 //
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ULONG
 WMIAPI
@@ -1740,6 +1742,7 @@ StartTraceW (
 #pragma region Desktop Family or OneCore Family or GameCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ULONG
 WMIAPI
@@ -1759,6 +1762,7 @@ StartTraceA (
 // Use the routine below to stop an event trace session
 //
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ULONG
 WMIAPI
@@ -1774,6 +1778,7 @@ StopTraceW (
 #pragma region Desktop Family or OneCore Family or GameCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ULONG
 WMIAPI
@@ -1793,6 +1798,7 @@ StopTraceA (
 // Use the routine below to query the properties of an event trace session
 //
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ULONG
 WMIAPI
@@ -1808,6 +1814,7 @@ QueryTraceW (
 #pragma region Desktop Family or OneCore Family or GameCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ULONG
 WMIAPI
@@ -1821,6 +1828,7 @@ QueryTraceA (
 // Use the routine below to update certain properties of an event trace session
 //
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ULONG
 WMIAPI
@@ -1830,6 +1838,7 @@ UpdateTraceW (
     _Inout_ PEVENT_TRACE_PROPERTIES Properties
     );
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ULONG
 WMIAPI
@@ -1851,6 +1860,7 @@ UpdateTraceA (
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
 #if (WINVER >= _WIN32_WINNT_WINXP)
+_Win32_SupportedOS_WindowsXP_
 EXTERN_C
 ULONG
 WMIAPI
@@ -1868,6 +1878,7 @@ FlushTraceW (
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
 #if (WINVER >= _WIN32_WINNT_WINXP)
+_Win32_SupportedOS_WindowsXP_
 EXTERN_C
 ULONG
 WMIAPI
@@ -1887,6 +1898,7 @@ FlushTraceA (
 //
 // Generic trace control routine
 //
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ULONG
 WMIAPI
@@ -1894,7 +1906,7 @@ ControlTraceW (
     _In_ CONTROLTRACE_ID TraceId,
     _In_opt_ LPCWSTR InstanceName,
     _Inout_ PEVENT_TRACE_PROPERTIES Properties,
-    _In_ ULONG ControlCode
+    _Win32_AssociatedEnum_(EVENT_TRACE_CONTROL) _In_ ULONG ControlCode
     );
 
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */
@@ -1903,6 +1915,7 @@ ControlTraceW (
 #pragma region Desktop Family or OneCore Family or GameCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ULONG
 WMIAPI
@@ -1910,9 +1923,10 @@ ControlTraceA (
     _In_ CONTROLTRACE_ID TraceId,
     _In_opt_ LPCSTR InstanceName,
     _Inout_ PEVENT_TRACE_PROPERTIES Properties,
-    _In_ ULONG ControlCode
+    _Win32_AssociatedEnum_(EVENT_TRACE_CONTROL) _In_ ULONG ControlCode
     );
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ULONG
 WMIAPI
@@ -1922,6 +1936,7 @@ QueryAllTracesW (
     _Out_ PULONG LoggerCount
     );
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ULONG
 WMIAPI
@@ -1941,6 +1956,7 @@ QueryAllTracesA (
 // Data Provider Enable APIs
 //
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ULONG
 WMIAPI
@@ -1963,6 +1979,7 @@ EnableTrace (
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
 #if (WINVER >= _WIN32_WINNT_VISTA)
+_Win32_SupportedOS_WindowsVista_
 EXTERN_C
 ULONG
 WMIAPI
@@ -2010,6 +2027,7 @@ typedef struct _ENABLE_TRACE_PARAMETERS {
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
 #if (WINVER >= _WIN32_WINNT_WIN7)
+_Win32_SupportedOS_Windows7_
 EXTERN_C
 ULONG
 WMIAPI
@@ -2403,6 +2421,7 @@ typedef enum _TRACE_QUERY_INFO_CLASS {
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
 #if (WINVER >= _WIN32_WINNT_VISTA)
+_Win32_SupportedOS_WindowsVista_
 EXTERN_C
 ULONG
 WMIAPI
@@ -2460,6 +2479,7 @@ typedef struct TRACE_CONTEXT_REGISTER_INFO {
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
 #if (WINVER >= _WIN32_WINNT_WIN7)
+_Win32_SupportedOS_Windows7_
 EXTERN_C
 ULONG
 WMIAPI
@@ -2472,6 +2492,7 @@ TraceSetInformation (
 #endif
 
 #if (WINVER >= _WIN32_WINNT_WIN8)
+_Win32_SupportedOS_Windows8_
 EXTERN_C
 ULONG
 WMIAPI
@@ -2507,6 +2528,7 @@ TraceConfigureLastBranchRecord (
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ULONG
 WMIAPI
@@ -2537,6 +2559,7 @@ typedef ULONG64 TRACEGUID_HANDLE;
 // Use the routine below to generate and record an event trace
 //
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ULONG
 WMIAPI
@@ -2550,6 +2573,7 @@ TraceEvent (
 
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
+_Win32_SupportedOS_Windows2000_
 
 EXTERN_C
 ULONG
@@ -2566,6 +2590,7 @@ TraceEventInstance (
 
 #pragma region Application Family or OneCore Family or GameCore family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
+_Win32_SupportedOS_Windows2000_
 
 //
 // Use the routine below to register a guid for tracing.
@@ -2590,6 +2615,7 @@ RegisterTraceGuidsW (
 
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
+_Win32_SupportedOS_Windows2000_
 
 EXTERN_C
 ULONG
@@ -2606,6 +2632,7 @@ RegisterTraceGuidsA (
     );
 
 #if (WINVER >= _WIN32_WINNT_WINXP)
+_Win32_SupportedOS_WindowsXP_
 EXTERN_C
 ULONG
 WMIAPI
@@ -2621,6 +2648,7 @@ EnumerateTraceGuids (
 
 #pragma region Application Family or OneCore Family or GameCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
+_Win32_SupportedOS_Windows2000_
 
 EXTERN_C
 ULONG
@@ -2628,6 +2656,8 @@ WMIAPI
 UnregisterTraceGuids (
     _In_ TRACEGUID_HANDLE RegistrationHandle
     );
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 
 EXTERN_C
 TRACELOGGER_HANDLE
@@ -2635,6 +2665,8 @@ WMIAPI
 GetTraceLoggerHandle (
     _In_ PVOID Buffer
     );
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 
 EXTERN_C
 UCHAR
@@ -2642,6 +2674,8 @@ WMIAPI
 GetTraceEnableLevel (
     _In_ TRACELOGGER_HANDLE TraceHandle
     );
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 
 EXTERN_C
 ULONG
@@ -2659,6 +2693,8 @@ GetTraceEnableFlags (
 
 #pragma region Application Family or OneCore Family or GameCore family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 
 EXTERN_C
 ETW_APP_DECLSPEC_DEPRECATED
@@ -2668,6 +2704,7 @@ OpenTraceW (
     _Inout_ PEVENT_TRACE_LOGFILEW Logfile
     );
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ETW_APP_DECLSPEC_DEPRECATED
 ULONG
@@ -2679,6 +2716,7 @@ ProcessTrace (
     _In_opt_ LPFILETIME EndTime
     );
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ETW_APP_DECLSPEC_DEPRECATED
 ULONG
@@ -2804,6 +2842,7 @@ typedef struct _ETW_TRACE_PARTITION_INFORMATION_V2 {
 } ETW_TRACE_PARTITION_INFORMATION_V2, *PETW_TRACE_PARTITION_INFORMATION_V2;
 
 #if (NTDDI_VERSION >= NTDDI_WIN10_RS3)
+_Win32_SupportedOS_16299_
 EXTERN_C
 ETW_APP_DECLSPEC_DEPRECATED
 ULONG
@@ -2824,6 +2863,8 @@ QueryTraceProcessingHandle (
 
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
+_Win32_SetLastError_
+_Win32_SupportedOS_Windows2000_
 
 //
 // Data Consumer APIs and structures start here
@@ -2836,6 +2877,7 @@ OpenTraceA (
     _Inout_ PEVENT_TRACE_LOGFILEA Logfile
     );
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ULONG
 WMIAPI
@@ -2844,6 +2886,7 @@ SetTraceCallback (
     _In_ PEVENT_CALLBACK EventCallback
     );
 
+_Win32_SupportedOS_Windows2000_
 EXTERN_C
 ULONG
 WMIAPI
@@ -2861,12 +2904,13 @@ RemoveTraceCallback (
 #pragma region Application Family or OneCore Family or GameCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
+_Win32_SupportedOS_WindowsXP_
 EXTERN_C
 ULONG
 __cdecl
 TraceMessage (
     _In_ TRACELOGGER_HANDLE LoggerHandle,
-    _In_ ULONG MessageFlags,
+    _Win32_AssociatedEnum_(TRACE_MESSAGE_FLAGS) _In_ ULONG MessageFlags,
     _In_ LPCGUID MessageGuid,
     _In_ USHORT MessageNumber,
     ...
@@ -2878,11 +2922,12 @@ TraceMessage (
 #pragma region Desktop Family or OneCore Family or GameCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
 
+_Win32_SupportedOS_WindowsXP_
 EXTERN_C
 ULONG
 TraceMessageVa (
     _In_ TRACELOGGER_HANDLE LoggerHandle,
-    _In_ ULONG MessageFlags,
+    _Win32_AssociatedEnum_(TRACE_MESSAGE_FLAGS) _In_ ULONG MessageFlags,
     _In_ LPCGUID MessageGuid,
     _In_ USHORT MessageNumber,
     _In_ va_list MessageArgList
@@ -2982,3 +3027,17 @@ TraceMessageVa (
 #endif
 
 #endif /* _EVNTRACE_ */
+
+#ifndef _WIN32METADATA_EVNTRACE_SECURITY_SYSTEM_91_GROUPS_
+#define _WIN32METADATA_EVNTRACE_SECURITY_SYSTEM_91_GROUPS_
+_Win32_FlagsEnum_(TRACE_MESSAGE_FLAGS, unsigned int, TRACE_MESSAGE_COMPONENTID, TRACE_MESSAGE_GUID, TRACE_MESSAGE_SEQUENCE, TRACE_MESSAGE_SYSTEMINFO, TRACE_MESSAGE_TIMESTAMP);
+_Win32_Enum_(EVENT_TRACE_CONTROL, unsigned int, EVENT_TRACE_CONTROL_FLUSH, EVENT_TRACE_CONTROL_QUERY, EVENT_TRACE_CONTROL_STOP, EVENT_TRACE_CONTROL_UPDATE);
+_Win32_FlagsEnum_(EVENT_TRACE_FLAG, unsigned int, EVENT_TRACE_FLAG_ALPC, EVENT_TRACE_FLAG_CSWITCH, EVENT_TRACE_FLAG_DBGPRINT, EVENT_TRACE_FLAG_DISK_FILE_IO, EVENT_TRACE_FLAG_DISK_IO, EVENT_TRACE_FLAG_DISK_IO_INIT, EVENT_TRACE_FLAG_DISPATCHER, EVENT_TRACE_FLAG_DPC, EVENT_TRACE_FLAG_DRIVER, EVENT_TRACE_FLAG_FILE_IO, EVENT_TRACE_FLAG_FILE_IO_INIT, EVENT_TRACE_FLAG_IMAGE_LOAD, EVENT_TRACE_FLAG_INTERRUPT, EVENT_TRACE_FLAG_JOB, EVENT_TRACE_FLAG_MEMORY_HARD_FAULTS, EVENT_TRACE_FLAG_MEMORY_PAGE_FAULTS, EVENT_TRACE_FLAG_NETWORK_TCPIP, EVENT_TRACE_FLAG_NO_SYSCONFIG, EVENT_TRACE_FLAG_PROCESS, EVENT_TRACE_FLAG_PROCESS_COUNTERS, EVENT_TRACE_FLAG_PROFILE, EVENT_TRACE_FLAG_REGISTRY, EVENT_TRACE_FLAG_SPLIT_IO, EVENT_TRACE_FLAG_SYSTEMCALL, EVENT_TRACE_FLAG_THREAD, EVENT_TRACE_FLAG_VAMAP, EVENT_TRACE_FLAG_VIRTUAL_ALLOC);
+_Win32_AnnotateField_(EVENT_TRACE_PROPERTIES::EnableFlags, _Win32_AssociatedEnum_(EVENT_TRACE_FLAG));
+_Win32_AnnotateField_(EVENT_TRACE_PROPERTIES_V2::EnableFlags, _Win32_AssociatedEnum_(EVENT_TRACE_FLAG));
+#endif
+
+#ifndef _WIN32METADATA_EVNTRACE_FRESH_DIRECT_38_GROUPS_
+#define _WIN32METADATA_EVNTRACE_FRESH_DIRECT_38_GROUPS_
+_Win32_Enum_(ENABLECALLBACK_ENABLED_STATE, unsigned int, EVENT_CONTROL_CODE_DISABLE_PROVIDER, EVENT_CONTROL_CODE_ENABLE_PROVIDER, EVENT_CONTROL_CODE_CAPTURE_STATE);
+#endif

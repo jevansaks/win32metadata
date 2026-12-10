@@ -94,6 +94,13 @@ extern "C"{
 /* interface __MIDL_itf_ndhelper_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ INetDiagHelper;
+struct _Win32_SupportedOS_Windows7_ INetDiagHelperEx;
+struct _Win32_SupportedOS_WindowsVista_ INetDiagHelperInfo;
+struct _Win32_SupportedOS_Windows7_ INetDiagHelperUtilFactory;
+#endif
 // Copyright (C) Microsoft Corporation. All rights reserved.
 #include <winapifamily.h>
 #pragma region Desktop Family
@@ -197,7 +204,7 @@ EXTERN_C const IID IID_INetDiagHelper;
         
         virtual HRESULT STDMETHODCALLTYPE GetDiagnosticsInfo( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  DiagnosticsInfo **ppInfo) = 0;
+            _Out_  DiagnosticsInfo **ppInfo) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetKeyAttributes( 
             /* [annotation][out] */ 
@@ -207,7 +214,7 @@ EXTERN_C const IID IID_INetDiagHelper;
         
         virtual HRESULT STDMETHODCALLTYPE LowHealth( 
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pwszInstanceDescription,
+            _In_opt_  LPCWSTR pwszInstanceDescription,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppwszDescription,
             /* [annotation][out] */ 
@@ -217,7 +224,7 @@ EXTERN_C const IID IID_INetDiagHelper;
         
         virtual HRESULT STDMETHODCALLTYPE HighUtilization( 
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pwszInstanceDescription,
+            _In_opt_  LPCWSTR pwszInstanceDescription,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppwszDescription,
             /* [annotation][out] */ 
@@ -332,7 +339,7 @@ EXTERN_C const IID IID_INetDiagHelper;
         HRESULT ( STDMETHODCALLTYPE *GetDiagnosticsInfo )( 
             __RPC__in INetDiagHelper * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DiagnosticsInfo **ppInfo);
+            _Out_  DiagnosticsInfo **ppInfo);
         
         DECLSPEC_XFGVIRT(INetDiagHelper, GetKeyAttributes)
         HRESULT ( STDMETHODCALLTYPE *GetKeyAttributes )( 
@@ -346,7 +353,7 @@ EXTERN_C const IID IID_INetDiagHelper;
         HRESULT ( STDMETHODCALLTYPE *LowHealth )( 
             __RPC__in INetDiagHelper * This,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pwszInstanceDescription,
+            _In_opt_  LPCWSTR pwszInstanceDescription,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppwszDescription,
             /* [annotation][out] */ 
@@ -358,7 +365,7 @@ EXTERN_C const IID IID_INetDiagHelper;
         HRESULT ( STDMETHODCALLTYPE *HighUtilization )( 
             __RPC__in INetDiagHelper * This,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR pwszInstanceDescription,
+            _In_opt_  LPCWSTR pwszInstanceDescription,
             /* [annotation][string][out] */ 
             _Out_  LPWSTR *ppwszDescription,
             /* [annotation][out] */ 

@@ -1,3 +1,9 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_14393_ IRadialControllerConfigurationInterop;")
+cpp_quote("struct _Win32_SupportedOS_14393_ IRadialControllerInterop;")
+cpp_quote("#endif")
+
 /*  RadialController.idl
 *
 *   IDL defines for COM APIs to support interop with WinRt RadialController

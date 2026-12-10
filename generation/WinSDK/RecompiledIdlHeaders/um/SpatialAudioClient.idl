@@ -1,3 +1,13 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_15063_ ISpatialAudioClient;")
+cpp_quote("struct _Win32_SupportedOS_15063_ ISpatialAudioObject;")
+cpp_quote("struct _Win32_SupportedOS_15063_ ISpatialAudioObjectBase;")
+cpp_quote("struct _Win32_SupportedOS_15063_ ISpatialAudioObjectRenderStream;")
+cpp_quote("struct _Win32_SupportedOS_15063_ ISpatialAudioObjectRenderStreamBase;")
+cpp_quote("struct _Win32_SupportedOS_15063_ ISpatialAudioObjectRenderStreamNotify;")
+cpp_quote("#endif")
+
 cpp_quote("#include <winapifamily.h>")
 
 //

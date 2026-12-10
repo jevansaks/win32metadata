@@ -1,8 +1,53 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdlbase.Idl b/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdlbase.Idl
+index 6bb84999..e6600679 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdlbase.Idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdlbase.Idl
-@@ -1,4 +1,10 @@
+@@ -1,4 +1,54 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPipeByte;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPipeDouble;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPipeLong;")
++cpp_quote("#endif")
++
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IAgileObject;")
++cpp_quote("struct _Win32_SupportedOS_Windows81_ IAgileReference;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICallFactory;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICancelMethodCalls;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IClientSecurity;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IComThreadingInfo;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IContext;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumContextProps;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumString;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumUnknown;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IExternalConnection;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IFastRundown;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IGlobalInterfaceTable;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IGlobalOptions;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IInternalUnknown;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMarshal;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IMarshalingStream;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMultiQI;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ INoMarshal;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IProcessInitControl;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPSFactoryBuffer;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IRpcChannelBuffer;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IRpcOptions;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IRpcProxyBuffer;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IRpcStubBuffer;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IServerSecurity;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IStdMarshalInfo;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ISurrogate;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ISynchronize;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ISynchronizeContainer;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ISynchronizeEvent;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ISynchronizeHandle;")
++cpp_quote("#endif")
++
++#include <win32metadata_annotations.h>
  cpp_quote("#include <winapifamily.h>")
 +cpp_quote("#include <win32metadata_annotations.h>")
 +cpp_quote("#if defined(__cplusplus) && !defined(CINTERFACE)")
@@ -13,7 +58,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdlbase.Idl b/generati
  
  //+-------------------------------------------------------------------------
  //
-@@ -150,7 +156,7 @@ interface IMarshal : IUnknown
+@@ -150,7 +200,7 @@ interface IMarshal : IUnknown
      (
          [in, unique, annotation("_In_")] IStream *pStm,
          [in, annotation("_In_")] REFIID riid,
@@ -22,7 +67,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdlbase.Idl b/generati
      );
  
      HRESULT ReleaseMarshalData
-@@ -362,7 +368,7 @@ interface IInternalUnknown : IUnknown
+@@ -362,7 +412,7 @@ interface IInternalUnknown : IUnknown
  {
      HRESULT QueryInternalInterface(
             [in, annotation("_In_")]  REFIID riid,
@@ -31,7 +76,33 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdlbase.Idl b/generati
  }
  
  cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */")
-@@ -556,14 +562,14 @@ interface IStream : ISequentialStream
+@@ -402,6 +452,7 @@ interface IEnumUnknown : IUnknown
+     HRESULT Clone(
+         [out] IEnumUnknown **ppenum);
+ }
++_Win32_AnnotateMethod_(IEnumUnknown::Next, _Win32_PreserveResult_)
+ 
+ [
+     object,
+@@ -437,6 +488,8 @@ interface IEnumString : IUnknown
+     HRESULT Clone(
+         [out] IEnumString **ppenum);
+ }
++_Win32_AnnotateMethod_(IEnumString::Next, _Win32_PreserveResult_)
++_Win32_AnnotateMethod_(IEnumString::Skip, _Win32_PreserveResult_)
+ 
+ [
+     object,
+@@ -471,6 +524,8 @@ interface ISequentialStream : IUnknown
+         [in] ULONG cb,
+         [out] ULONG *pcbWritten);
+ }
++_Win32_AnnotateMethod_(ISequentialStream::Read, _Win32_PreserveResult_)
++_Win32_AnnotateMethod_(ISequentialStream::Write, _Win32_PreserveResult_)
+ 
+ 
+ 
+@@ -556,14 +611,14 @@ interface IStream : ISequentialStream
          [out] ULARGE_INTEGER *pcbWritten);
  
      HRESULT Commit(
@@ -48,7 +119,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdlbase.Idl b/generati
  
      HRESULT UnlockRegion(
          [in] ULARGE_INTEGER libOffset,
-@@ -572,7 +578,7 @@ interface IStream : ISequentialStream
+@@ -572,7 +627,7 @@ interface IStream : ISequentialStream
  
      HRESULT Stat(
          [out] STATSTG *pstatstg,
@@ -57,7 +128,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdlbase.Idl b/generati
  
      HRESULT Clone(
          [out] IStream **ppstm);
-@@ -715,7 +721,7 @@ interface IRpcChannelBuffer3 : IRpcChannelBuffer2
+@@ -715,7 +770,7 @@ interface IRpcChannelBuffer3 : IRpcChannelBuffer2
      (
          [in, annotation("_In_")]  RPCOLEMESSAGE *pMsg,
          [in, annotation("_In_")]  REFIID riid,
@@ -66,7 +137,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdlbase.Idl b/generati
      );
  
      HRESULT GetDestCtxEx
-@@ -993,7 +999,7 @@ interface IClientSecurity : IUnknown
+@@ -993,7 +1048,7 @@ interface IClientSecurity : IUnknown
          [out, annotation("_Out_opt_")] DWORD              *pAuthnLevel,
          [out, annotation("_Out_opt_")] DWORD              *pImpLevel,
          [out, annotation("_Outptr_result_maybenull_")] void        **pAuthInfo,
@@ -75,7 +146,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdlbase.Idl b/generati
      );
  
      HRESULT SetBlanket
-@@ -1006,7 +1012,7 @@ interface IClientSecurity : IUnknown
+@@ -1006,7 +1061,7 @@ interface IClientSecurity : IUnknown
          [in, annotation("_In_")] DWORD                     dwAuthnLevel,
          [in, annotation("_In_")] DWORD                     dwImpLevel,
          [in, annotation("_In_opt_")] void                 *pAuthInfo,
@@ -84,7 +155,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdlbase.Idl b/generati
      );
  
      HRESULT CopyProxy
-@@ -1216,7 +1222,7 @@ interface IGlobalInterfaceTable : IUnknown
+@@ -1216,7 +1271,7 @@ interface IGlobalInterfaceTable : IUnknown
      (
          [in, annotation("_In_")]  DWORD          dwCookie,
          [in, annotation("_In_")]  REFIID         riid,
@@ -93,7 +164,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdlbase.Idl b/generati
      );
  };
  
-@@ -1321,7 +1327,7 @@ interface IAsyncManager : IUnknown
+@@ -1321,7 +1376,7 @@ interface IAsyncManager : IUnknown
      HRESULT CompleteCall  ( [in, annotation("_In_")] HRESULT Result );
      HRESULT GetCallContext( 
          [in, annotation("_In_")] REFIID riid, 
@@ -102,7 +173,7 @@ diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdlbase.Idl b/generati
      HRESULT GetState      ( [out, annotation("_Out_")] ULONG *pulStateFlags);
  }
  
-@@ -1406,7 +1412,7 @@ interface IAddrExclusionControl : IUnknown
+@@ -1406,7 +1461,7 @@ interface IAddrExclusionControl : IUnknown
  
      HRESULT GetCurrentAddrExclusionList(
          [in, annotation("_In_")]REFIID riid, 

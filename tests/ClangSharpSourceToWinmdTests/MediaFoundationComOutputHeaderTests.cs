@@ -82,8 +82,7 @@ namespace ClangSharpSourceToWinmdTests
             Assert.AreEqual(30, Selectors.Length);
             Assert.IsFalse(records.Any(record => record.Split('=')[0].Contains('*')));
             foreach (string selector in Selectors) CollectionAssert.Contains(records, selector + "=[ComOutPtr]");
-            string current = File.ReadAllText(Path.Combine(LastErrorHeaderTests.RepositoryRoot(),
-                "generation", "WinSDK", "emitter.settings.rsp")).Replace("\r\n", "\n");
+            string current = FullHeaderMigrationExperimentTests.ReadRecoveryText("emitter.settings.rsp").Replace("\r\n", "\n");
             Assert.AreEqual(SyncComOutputHeaderTests.RetireRecords(ImagingComOutputHeaderTests.RetireRecords(AudioComOutputHeaderTests.RetireRecords(ClrComOutputHeaderTests.RetireRecords(ServiceComOutputHeaderTests.RetireRecords(RetireRecords(parent)))))), current, "Preserve all independent sidecars exactly.");
             CollectionAssert.AreEqual(SyncComOutputHeaderTests.RetireRecords(ImagingComOutputHeaderTests.RetireRecords(AudioComOutputHeaderTests.RetireRecords(ClrComOutputHeaderTests.RetireRecords(ServiceComOutputHeaderTests.RetireRecords(RetireRecords(parent)))))).Split('\n').Where(Contract).ToArray(),
                 current.Split('\n').Where(Contract).ToArray(), "All independent output and result records remain exact.");
@@ -131,19 +130,18 @@ namespace ClangSharpSourceToWinmdTests
         }
 
         [TestMethod]
-        public void NativeEdits_OnlyChangeSelectedSalAndAllInheritedVtableCopies()
+        public void HistoricalNativeEdits_OnlyChangeSelectedSalAndAllInheritedVtableCopies()
         {
             string originalHeader = ReadOriginal("RecompiledIdlHeaders/um/mfapi.h", checkoutBytes: true);
             Assert.IsTrue(originalHeader.All(character => character <= 127), "mfapi.h");
             CollectionAssert.AreEqual(Encoding.ASCII.GetBytes(PatchHeader("mfapi.h", originalHeader)),
-                File.ReadAllBytes(Path.Combine(LastErrorHeaderTests.RepositoryRoot(), "generation", "WinSDK",
-                    "RecompiledIdlHeaders", "um", "mfapi.h")), "mfapi.h");
+                FullHeaderMigrationExperimentTests.ReadRecoveryBytes("RecompiledIdlHeaders/um/mfapi.h"), "mfapi.h");
             foreach (string owner in IdlOwners)
             {
                 string original = Encoding.Latin1.GetString(ReadOriginalBytes(
                     "RecompiledIdlHeaders/um/" + owner));
-                string patched = Encoding.Latin1.GetString(File.ReadAllBytes(Path.Combine(LastErrorHeaderTests.RepositoryRoot(),
-                    "generation", "WinSDK", "RecompiledIdlHeaders", "um", owner)));
+                string patched = Encoding.Latin1.GetString(
+                    FullHeaderMigrationExperimentTests.ReadRecoveryBytes("RecompiledIdlHeaders/um/" + owner));
                 string[] before = original.Split('\n'), after = patched.Split('\n');
                 Assert.AreEqual(before.Length, after.Length, owner);
                 int changed = 0;

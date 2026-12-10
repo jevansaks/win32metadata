@@ -1,3 +1,10 @@
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IPrintAsyncNotifyCallback;
+struct _Win32_SupportedOS_WindowsVista_ IPrintAsyncNotifyChannel;
+struct _Win32_SupportedOS_WindowsVista_ IPrintAsyncNotifyDataObject;
+#endif
+
+#include <win32metadata_annotations.h>
 /*++
 
 Copyright (c) 2001  Microsoft Corporation
@@ -169,6 +176,7 @@ DECLARE_INTERFACE_(IPrintAsyncNotifyCallback, IUnknown)
 };
 
 #undef INTERFACE
+_Win32_SupportedOS_WindowsVista_
 
 HRESULT
 WINAPI
@@ -180,12 +188,14 @@ RegisterForPrintAsyncNotifications(
     _In_     IPrintAsyncNotifyCallback*        pCallback,
     _Out_    HANDLE*                           phNotify
     );
+_Win32_SupportedOS_WindowsVista_
 
 HRESULT
 WINAPI
 UnRegisterForPrintAsyncNotifications(
     _In_     HANDLE
     );
+_Win32_SupportedOS_WindowsVista_
 
 HRESULT
 WINAPI

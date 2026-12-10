@@ -420,6 +420,7 @@ cpp_quote("#define FWP_ACTION_NONE (0x00000007)")
 
 // No filter matched.
 cpp_quote("#define FWP_ACTION_NONE_NO_MATCH (0x00000008)")
+cpp_quote("_Win32_Enum_(FWP_ACTION_TYPE, UINT32, FWP_ACTION_BLOCK, FWP_ACTION_PERMIT, FWP_ACTION_CALLOUT_TERMINATING, FWP_ACTION_CALLOUT_INSPECTION, FWP_ACTION_CALLOUT_UNKNOWN, FWP_ACTION_CONTINUE, FWP_ACTION_NONE, FWP_ACTION_NONE_NO_MATCH);")
 
 ///////////////////////////////////////////////////////////////////////////////
 //

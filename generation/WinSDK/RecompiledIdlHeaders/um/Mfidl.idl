@@ -1,3 +1,131 @@
+cpp_quote("#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)")
+cpp_quote("enum [[clang::flag_enum]] __MIDL___MIDL_itf_mfidl_0000_0001_0001;")
+cpp_quote("#endif")
+
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFAudioPolicy;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFAudioStreamVolume;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFByteStreamBuffering;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IMFByteStreamCacheControl;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFByteStreamCacheControl2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFByteStreamHandler;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFByteStreamTimeSeek;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFClock;")
+cpp_quote("struct _Win32_SupportedOS_15063_ IMFClockConsumer;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFClockStateSink;")
+cpp_quote("struct _Win32_SupportedOS_10240_ IMFContentDecryptorContext;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFContentEnabler;")
+cpp_quote("struct _Win32_SupportedOS_10240_ IMFContentProtectionDevice;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFContentProtectionManager;")
+cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFDXGIDeviceManagerSource;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IMFFieldOfUseMFTUnlock;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFFinalizableMediaSink;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFGetService;")
+cpp_quote("struct _Win32_SupportedOS_15063_ IMFHttpDownloadRequest;")
+cpp_quote("struct _Win32_SupportedOS_15063_ IMFHttpDownloadSession;")
+cpp_quote("struct _Win32_SupportedOS_15063_ IMFHttpDownloadSessionProvider;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFInputTrustAuthority;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IMFLocalMFTRegistration;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFMediaSession;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFMediaSink;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFMediaSinkPreroll;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFMediaSource;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFMediaSourceEx;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFMediaSourcePresentationProvider;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFMediaSourceTopologyProvider;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFMediaStream;")
+cpp_quote("struct _Win32_SupportedOS_Windows81_ IMFMediaStreamSourceSampleRequest;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFMediaTypeHandler;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFMetadata;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFMetadataProvider;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFNetCredential;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFNetCredentialCache;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFNetCredentialManager;")
+cpp_quote("struct _Win32_SupportedOS_10240_ IMFNetCrossOriginSupport;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFNetProxyLocator;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFNetProxyLocatorFactory;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFNetResourceFilter;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFNetSchemeHandlerConfig;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFObjectReferenceStream;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFOutputPolicy;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFOutputSchema;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFOutputTrustAuthority;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFPMPClient;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFPMPClientApp;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFPMPHost;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFPMPHostApp;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFPMPServer;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFPresentationClock;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFPresentationDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFPresentationTimeSource;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFProtectedEnvironmentAccess;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFQualityAdvise;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IMFQualityAdvise2;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IMFQualityAdviseLimits;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFQualityManager;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFRateControl;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFRateSupport;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFRealTimeClient;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFRealTimeClientEx;")
+cpp_quote("struct _Win32_SupportedOS_19041_ IMFRelativePanelReport;")
+cpp_quote("struct _Win32_SupportedOS_19041_ IMFRelativePanelWatcher;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFRemoteDesktopPlugin;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFRemoteProxy;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFSAMIStyle;")
+cpp_quote("struct _Win32_SupportedOS_19041_ IMFSampleAllocatorControl;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFSampleGrabberSinkCallback;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IMFSampleGrabberSinkCallback2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFSampleProtection;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFSaveJob;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFSchemeHandler;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFSecureChannel;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFSeekInfo;")
+cpp_quote("struct _Win32_SupportedOS_15063_ IMFSensorActivitiesReport;")
+cpp_quote("struct _Win32_SupportedOS_15063_ IMFSensorActivitiesReportCallback;")
+cpp_quote("struct _Win32_SupportedOS_15063_ IMFSensorActivityMonitor;")
+cpp_quote("struct _Win32_SupportedOS_15063_ IMFSensorActivityReport;")
+cpp_quote("struct _Win32_SupportedOS_14393_ IMFSensorDevice;")
+cpp_quote("struct _Win32_SupportedOS_14393_ IMFSensorGroup;")
+cpp_quote("struct _Win32_SupportedOS_15063_ IMFSensorProcessActivity;")
+cpp_quote("struct _Win32_SupportedOS_17134_ IMFSensorProfile;")
+cpp_quote("struct _Win32_SupportedOS_17134_ IMFSensorProfileCollection;")
+cpp_quote("struct _Win32_SupportedOS_15063_ IMFSensorStream;")
+cpp_quote("struct _Win32_SupportedOS_15063_ IMFSensorTransformFactory;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFSequencerSource;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFShutdown;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFSignedLibrary;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFSimpleAudioVolume;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFSourceOpenMonitor;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFSourceResolver;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IMFSSLCertificateManager;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFStreamDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IMFStreamingSinkConfig;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFStreamSink;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFSystemId;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IMFTimecodeTranslate;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFTimer;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFTopoLoader;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFTopology;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFTopologyNode;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFTopologyNodeAttributeEditor;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFTrackedSample;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IMFTranscodeProfile;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IMFTranscodeSinkInfoProvider;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFTrustedInput;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFTrustedOutput;")
+cpp_quote("struct _Win32_SupportedOS_19041_ IMFVideoCaptureSampleAllocator;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFVideoProcessorControl;")
+cpp_quote("struct _Win32_SupportedOS_10240_ IMFVideoProcessorControl2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFVideoSampleAllocator;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IMFVideoSampleAllocatorCallback;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFVideoSampleAllocatorEx;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IMFVideoSampleAllocatorNotify;")
+cpp_quote("struct _Win32_SupportedOS_10240_ IMFVideoSampleAllocatorNotifyEx;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMFWorkQueueServices;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IMFWorkQueueServicesEx;")
+cpp_quote("#endif")
+
 cpp_quote("#include <winapifamily.h>")
 
 //*@@@+++@@@@******************************************************************
@@ -563,6 +691,7 @@ cpp_quote( "EXTERN_GUID( MF_PMP_SERVER_CONTEXT, 0x2f00c910, 0xd2cf, 0x4278, 0x8b
 ///     Specifies a pointer to a variable where the media session object
 ///     will be stored.
 /// </param>
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFCreateMediaSession(" )
 cpp_quote( "    IMFAttributes* pConfiguration," )
 cpp_quote( "    _Outptr_ IMFMediaSession** ppMediaSession" )
@@ -596,6 +725,7 @@ cpp_quote("#if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_PC_APP)")
 ///     will be stored
 /// </param>
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFCreatePMPMediaSession(" )
 cpp_quote( "    DWORD dwCreationFlags," )
 cpp_quote( "    IMFAttributes *pConfiguration," )
@@ -823,6 +953,7 @@ interface IMFSourceResolver : IUnknown
                 );
 }
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFCreateSourceResolver( "                )
 cpp_quote( "        /* out */     _Outptr_ IMFSourceResolver     **ppISourceResolver);" )
 
@@ -832,6 +963,7 @@ cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTI
 #pragma region Desktop Family
 cpp_quote("#if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_GAMES)")
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI CreatePropertyStore( " )
 cpp_quote( "        /* out */     _Outptr_ IPropertyStore        **ppStore);" )
 
@@ -849,6 +981,7 @@ cpp_quote( "        /* out */     _Outptr_ IPropertyStore        **ppStore);" )
 ///     The user of this function is responsible for calling PropVariantClear()
 ///     on the PROPVARIANT to ensure that the array of strings is deallocated.
 /// </remarks>
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFGetSupportedSchemes(                      ")
 cpp_quote( "       _Out_ PROPVARIANT* pPropVarSchemeArray  );  ")
 
@@ -865,6 +998,7 @@ cpp_quote( "       _Out_ PROPVARIANT* pPropVarSchemeArray  );  ")
 ///     The user of this function is responsible for calling PropVariantClear()
 ///     on the PROPVARIANT to ensure that the array of strings is deallocated.
 /// </remarks>
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFGetSupportedMimeTypes(                      ")
 cpp_quote( "       _Out_ PROPVARIANT* pPropVarMimeTypeArray  );  ")
 
@@ -2710,6 +2844,7 @@ cpp_quote("#if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_PC_APP)")
 //
 // Topology functions
 //
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFCreateTopology(" )
 cpp_quote( "    _Outptr_ IMFTopology ** ppTopo );" )
 
@@ -3342,6 +3477,7 @@ cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */")
 #pragma region PC Application Family
 cpp_quote("#if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_PC_APP)")
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFCreateTopologyNode(" )
 cpp_quote( "    MF_TOPOLOGY_TYPE NodeType," )
 cpp_quote( "    _Outptr_ IMFTopologyNode ** ppNode );" )
@@ -3364,6 +3500,7 @@ cpp_quote("#if (WINVER >= _WIN32_WINNT_WIN7) ")
 /// If the method succeeds, the return value is S_OK.
 /// If the method fails, the return value will be some failure code.
 /// </returns>
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote( "STDAPI MFGetTopoNodeCurrentType(" )
 cpp_quote( "    IMFTopologyNode* pNode," )
 cpp_quote( "    DWORD dwStreamIndex," )
@@ -3424,6 +3561,7 @@ interface IMFGetService : IUnknown
 
 }
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFGetService(" )
 cpp_quote( "    IUnknown* punkObject," )
 cpp_quote( "    REFGUID guidService," )
@@ -3707,6 +3845,7 @@ interface IMFClock : IUnknown
 /// <returns>
 ///     Return value is the current MF system time in 100ns units
 /// </returns>
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI_(MFTIME) " )
 cpp_quote( "MFGetSystemTime(" )
 cpp_quote( "    );" )
@@ -3930,6 +4069,7 @@ cpp_quote("#if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_PC_APP)")
 ///     *ppPresentationClock must be given a valid Presentation Time Source
 ///     before it will work.
 /// </remarks>
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFCreatePresentationClock(" )
 cpp_quote( "    _Outptr_ IMFPresentationClock** ppPresentationClock" )
 cpp_quote( "    );" )
@@ -4004,6 +4144,7 @@ interface IMFPresentationTimeSource : IMFClock
 ///     Pointer to a variable that will receive a pointer to a
 ///     Presentation Time Source based on system time
 /// </param>
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI" )
 cpp_quote( "MFCreateSystemTimeSource(" )
 cpp_quote( "    _Outptr_ IMFPresentationTimeSource** ppSystemTimeSource" )
@@ -4347,6 +4488,7 @@ interface IMFPresentationDescriptor : IMFAttributes
 // The IMFStreamDescriptors in the apStreamDescriptors array should be the
 // MF implementations.
 //
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFCreatePresentationDescriptor(" )
 cpp_quote( "    DWORD cStreamDescriptors," )
 cpp_quote( "    _In_reads_opt_( cStreamDescriptors ) IMFStreamDescriptor** apStreamDescriptors," )
@@ -4365,6 +4507,7 @@ cpp_quote("#if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITI
 // Given an IMFPresentationDescriptor, determines whether this presentation
 // requires that it be played in the Media Foundation Protected Environment.
 //
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("STDAPI MFRequireProtectedEnvironment(")
 cpp_quote("     _In_ IMFPresentationDescriptor* pPresentationDescriptor")
 cpp_quote("     );")
@@ -4373,12 +4516,14 @@ cpp_quote("")
 //
 // Functions to serialize and deserialize a Presentation Descriptor
 //
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFSerializePresentationDescriptor(" )
 cpp_quote( "    _In_ IMFPresentationDescriptor * pPD,")
 cpp_quote( "    _Out_ DWORD * pcbData," )
 cpp_quote( "    _Outptr_result_bytebuffer_to_(*pcbData, *pcbData) BYTE ** ppbData);" )
 cpp_quote("")
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFDeserializePresentationDescriptor(" )
 cpp_quote( "    _In_ DWORD cbData," )
 cpp_quote( "    _In_reads_( cbData ) BYTE * pbData," )
@@ -4444,6 +4589,7 @@ interface IMFStreamDescriptor : IMFAttributes
 // Instantiates the Media Foundation-provided implementations of
 // IMFStreamDescriptor
 //
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFCreateStreamDescriptor(" )
 cpp_quote( "    DWORD dwStreamIdentifier," )
 cpp_quote( "    DWORD cMediaTypes," )
@@ -4534,6 +4680,7 @@ cpp_quote("#if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)")
 // type.  To use this object, initialize it with a media type via
 // IMFMediaTypeHandler::SetCurrentMediaType.
 //
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFCreateSimpleTypeHandler(" )
 cpp_quote( "    _Outptr_ IMFMediaTypeHandler ** ppHandler );" )
 
@@ -4705,6 +4852,7 @@ cpp_quote("#if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)")
 // from IMFShutdown.
 // If the object inherits from IMFShutdown, then IMFShutdown::Shutdown is
 // called.  Regardless, this function will return success.
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI " )
 cpp_quote( "MFShutdownObject(")
 cpp_quote( "    IUnknown * pUnk );")
@@ -4717,6 +4865,7 @@ cpp_quote( "    IUnknown * pUnk );")
 ///////////////////////////////////////////////////////////////////////////////
 
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI" )
 cpp_quote( "MFCreateAudioRenderer(" )
 cpp_quote( "    IMFAttributes* pAudioAttributes," )
@@ -4736,6 +4885,7 @@ cpp_quote("#if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_PC_APP)")
 /// <param name="ppIActivate">
 ///     Returns pointer to an Audio Renderer Media Sink Activate
 /// </param>
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI" )
 cpp_quote( "MFCreateAudioRendererActivate( " )
 cpp_quote( "    _Outptr_ IMFActivate ** ppActivate " )
@@ -4825,6 +4975,7 @@ cpp_quote( "EXTERN_GUID( MF_AUDIO_RENDERER_ATTRIBUTE_STREAM_CATEGORY, 0xa9770471
 /// <param name="ppIActivate">
 ///     Returns pointer to a Video Renderer Media Sink Activate
 /// </param>
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI" )
 cpp_quote( "MFCreateVideoRendererActivate(" )
 cpp_quote( "    _In_ HWND hwndVideo, " )
@@ -4847,6 +4998,7 @@ cpp_quote("#if (WINVER >= _WIN32_WINNT_WIN7) ")
 /// <param name="ppIMediaSink">
 ///     Receives a pointer to the IMFMediaSinkInterface.  The caller must release this interface.
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote( "STDAPI" )
 cpp_quote( "MFCreateMPEG4MediaSink(" )
 cpp_quote( "    _In_ IMFByteStream* pIByteStream, " )
@@ -4871,6 +5023,7 @@ cpp_quote( "    );" )
 /// <param name="ppIMediaSink">
 ///     Receives a pointer to the IMFMediaSinkInterface.  The caller must release this interface.
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote( "STDAPI" )
 cpp_quote( "MFCreate3GPMediaSink(" )
 cpp_quote( "    _In_ IMFByteStream* pIByteStream, " )
@@ -4889,6 +5042,7 @@ cpp_quote( "    );" )
 /// <param name="ppMediaSink">
 ///     Receives a pointer to the IMFMediaSinkInterface.  The caller must release this interface.
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote( "STDAPI" )
 cpp_quote( "MFCreateMP3MediaSink(" )
 cpp_quote( "    _In_ IMFByteStream* pTargetByteStream, " )
@@ -4907,6 +5061,7 @@ cpp_quote("#if (WINVER >= _WIN32_WINNT_WIN8) ")
 /// <param name="ppMediaSink">
 ///     Receives a pointer to the IMFMediaSinkInterface.  The caller must release this interface.
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows8_")
 cpp_quote( "STDAPI" )
 cpp_quote( "MFCreateAC3MediaSink(" )
 cpp_quote( "    _In_ IMFByteStream* pTargetByteStream, " )
@@ -4924,6 +5079,7 @@ cpp_quote( "    );" )
 /// <param name="ppMediaSink">
 ///     Receives a pointer to the IMFMediaSinkInterface.  The caller must release this interface.
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows8_")
 cpp_quote( "STDAPI" )
 cpp_quote( "MFCreateADTSMediaSink(" )
 cpp_quote( "    _In_ IMFByteStream* pTargetByteStream, " )
@@ -4955,6 +5111,7 @@ cpp_quote( "    );" )
 ///     If a MFT for the requested output format could not be found or the method fails for some other reason,
 ///         the return value will be a failure code.
 /// </returns>
+cpp_quote("_Win32_SupportedOS_Windows8_")
 cpp_quote( "STDAPI" )
 cpp_quote( "MFCreateMuxSink(" )
 cpp_quote( "    _In_ GUID guidOutputSubType, " )
@@ -4978,6 +5135,7 @@ cpp_quote( "    );" )
 /// <param name="ppIMediaSink">
 ///     Receives a pointer to the IMFMediaSinkInterface.  The caller must release this interface.
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows8_")
 cpp_quote( "STDAPI" )
 cpp_quote( "MFCreateFMPEG4MediaSink(" )
 cpp_quote( "    _In_ IMFByteStream* pIByteStream, " )
@@ -5004,6 +5162,7 @@ cpp_quote("#if (WINVER >= _WIN32_WINNT_WINBLUE) ")
 /// <param name="ppIMediaSink">
 ///     Receives a pointer to the IMFMediaSink Interface.  The caller must release this interface.
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows81_")
 cpp_quote( "STDAPI" )
 cpp_quote( "MFCreateAVIMediaSink(" )
 cpp_quote( "    _In_ IMFByteStream* pIByteStream, " )
@@ -5025,6 +5184,7 @@ cpp_quote("#if (WINVER >= _WIN32_WINNT_WINBLUE) ")
 /// <param name="ppMediaSink">
 ///     Receives a pointer to the IMFMediaSinkInterface.  The caller must release this interface.
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows81_")
 cpp_quote( "STDAPI" )
 cpp_quote( "MFCreateWAVEMediaSink(" )
 cpp_quote( "    _In_ IMFByteStream* pTargetByteStream, " )
@@ -5111,6 +5271,7 @@ interface IMFTopoLoader : IUnknown
 ///     Pointer to an IMFTopoLoader pointer where the Topology Loader object
 ///     will be returned
 /// </param>
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFCreateTopoLoader(" )
 cpp_quote( "    _Outptr_ IMFTopoLoader ** ppObj );" )
 
@@ -6434,6 +6595,7 @@ interface IMFSampleGrabberSinkCallback : IMFClockStateSink
     HRESULT OnShutdown();
 }
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI" )
 cpp_quote( "MFCreateSampleGrabberSinkActivate(" )
 cpp_quote( "    IMFMediaType *pIMFMediaType,")
@@ -7068,6 +7230,7 @@ interface IMFQualityManager : IUnknown
 ///     A 3rd party can create the default MF Quality Manager using
 ///     this function. It could be used to sub-class its functionality.
 /// </remarks>
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFCreateStandardQualityManager(" )
 cpp_quote( "    _Outptr_ IMFQualityManager **ppQualityManager );" )
 
@@ -7547,6 +7710,7 @@ cpp_quote( "EXTERN_GUID( MF_TIME_FORMAT_SEGMENT_OFFSET, 0xc8b8be77, 0x869c, 0x43
 /// <param name="ppSequencer">
 ///     Returns pointer to a Sequencer.
 /// </param>
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFCreateSequencerSource(" )
 cpp_quote( "    IUnknown *pReserved," )
 cpp_quote( "    _Outptr_ IMFSequencerSource **ppSequencerSource" )
@@ -7567,6 +7731,7 @@ cpp_quote( "    );" )
 ///     Pointer to receive the PROPVARIANT that should be used with Start()
 ///     calls
 /// </param>
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFCreateSequencerSegmentOffset(" )
 cpp_quote( "    MFSequencerElementId dwId," )
 cpp_quote( "    MFTIME hnsOffset," )
@@ -7589,6 +7754,7 @@ cpp_quote("#if (WINVER >= _WIN32_WINNT_WIN7) ")
 /// <param name="ppAggSource">
 ///     Returns a pointer to the aggregated media source.
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote( "STDAPI MFCreateAggregateSource(" )
 cpp_quote( "    _In_ IMFCollection *pSourceCollection," )
 cpp_quote( "    _Outptr_ IMFMediaSource **ppAggSource" )
@@ -8447,6 +8613,7 @@ interface IMFNetCredentialCache : IUnknown
 ///     An application that implements a Credential Manager (see IMFNetCredentialManager)
 ///     should use the default Credential Cache to persist credentials.
 /// </summary>
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI ")
 cpp_quote( "MFCreateCredentialCache(")
 cpp_quote( "    _Outptr_ IMFNetCredentialCache ** ppCache);")
@@ -8721,6 +8888,7 @@ interface IMFNetProxyLocator : IUnknown
 ///     See property keys MFNETSOURCE_PROXYHOSTNAME through MFNETSOURCE_PROXYRERUNAUTODETECTION.
 /// </param>
 /// <param name=ppProxyLocator>Pointer to receive the ProxyLocator object.</param>
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFCreateProxyLocator(")
 cpp_quote( "    LPCWSTR pszProtocol," )
 cpp_quote( "    IPropertyStore* pProxyConfig, " )
@@ -8900,6 +9068,7 @@ interface IMFNetSchemeHandlerConfig : IUnknown
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFCreateNetSchemePlugin(" )
 cpp_quote( "    REFIID riid, " )
 cpp_quote( "    _COM_Outptr_ LPVOID *ppvHandler );" )
@@ -11127,6 +11296,7 @@ interface IMFPMPServer : IUnknown
                 [out, iid_is(riid)] void ** ppObject);
 };
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFCreatePMPServer(" )
 cpp_quote( "    DWORD dwCreationFlags," )
 cpp_quote( "    _Outptr_ IMFPMPServer** ppPMPServer" )
@@ -11157,6 +11327,7 @@ interface IMFRemoteDesktopPlugin : IUnknown
 /// <summary>
 /// Creates party remote manager
 /// </summary>
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "STDAPI MFCreateRemoteDesktopPlugin(")
 cpp_quote( "    _Outptr_ IMFRemoteDesktopPlugin** ppPlugin );" )
 
@@ -11166,6 +11337,7 @@ cpp_quote( "    _Outptr_ IMFRemoteDesktopPlugin** ppPlugin );" )
 //
 // CreateNamedPropertyStore
 //
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote( "EXTERN_C HRESULT STDAPICALLTYPE CreateNamedPropertyStore(" )
 cpp_quote( "        _Outptr_ INamedPropertyStore **ppStore" )
 cpp_quote( "        );" )
@@ -11268,6 +11440,7 @@ cpp_quote("#if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)")
 ///     Specifies a pointer to a variable where the sample copier transform
 ///     will be stored.
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote("STDAPI MFCreateSampleCopierMFT(_Outptr_ IMFTransform** ppCopierMFT);")
 
 //////////////////////////////////////////////////////////////////////////////
@@ -11571,6 +11744,7 @@ cpp_quote("#endif // (WINVER >= _WIN32_WINNT_WINBLUE) ")
 ///     Specifies a pointer to a variable where the transcode profile
 ///     will be stored.
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote( "STDAPI MFCreateTranscodeProfile(" )
 cpp_quote( "    _Outptr_ IMFTranscodeProfile** ppTranscodeProfile" )
 cpp_quote( "    );" )
@@ -11595,6 +11769,7 @@ cpp_quote( "    );" )
 ///     Specifies a pointer to a variable where the partial transcode topology
 ///     will be stored.
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote( "STDAPI MFCreateTranscodeTopology(" )
 cpp_quote( "    _In_ IMFMediaSource* pSrc," )
 cpp_quote( "    _In_ LPCWSTR pwszOutputFilePath," )
@@ -11630,6 +11805,7 @@ cpp_quote("#if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)")
 ///     Specifies a pointer to a variable where the partial transcode topology
 ///     will be stored.
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows8_")
 cpp_quote( "STDAPI MFCreateTranscodeTopologyFromByteStream(" )
 cpp_quote( "    _In_ IMFMediaSource* pSrc," )
 cpp_quote( "    _In_ IMFByteStream* pOutputStream," )
@@ -11662,6 +11838,7 @@ cpp_quote("#if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)")
 /// <param name="ppAvailableTypes">
 ///     Specifies a pointer to a variable to a list of the available output types.
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote( "STDAPI MFTranscodeGetAudioOutputAvailableTypes(" )
 cpp_quote( " _In_ REFGUID guidSubType," )
 cpp_quote( " _In_ DWORD dwMFTFlags," )
@@ -11697,6 +11874,7 @@ interface IMFTranscodeSinkInfoProvider : IUnknown
 /// <param name="ppActivate">
 ///    Receive pointer for a transcode sink activate.
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote(" STDAPI MFCreateTranscodeSinkActivate( ")
 cpp_quote(" _Outptr_ IMFActivate** ppActivate ); ")
 
@@ -11917,6 +12095,7 @@ interface IMFTrackedSample : IUnknown
 /////////////////////////////////////////////////////////////////////////////
 
 
+cpp_quote("_Win32_SupportedOS_Windows8_")
 cpp_quote( "STDAPI MFCreateTrackedSample(" )
 cpp_quote( "    _Outptr_ IMFTrackedSample** ppMFSample);" )
 
@@ -11928,12 +12107,14 @@ cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTI
 cpp_quote("#if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_GAMES)")
 
 /////////////////////////////////////////////////////////////////////////////
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote( "STDAPI MFCreateMFByteStreamOnStream(" )
 cpp_quote( "    IStream*        pStream," )
 cpp_quote( "    _Outptr_ IMFByteStream** ppByteStream);" )
 
 /////////////////////////////////////////////////////////////////////////////
 
+cpp_quote("_Win32_SupportedOS_Windows8_")
 cpp_quote( "STDAPI MFCreateStreamOnMFByteStream(" ) 
 cpp_quote( "    _In_ IMFByteStream* pByteStream," ) 
 cpp_quote( "    _Outptr_ IStream** ppStream);" )
@@ -11944,20 +12125,24 @@ cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_P
 #pragma region Application Family
 cpp_quote( "#if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP)" )
 
+cpp_quote("_Win32_SupportedOS_Windows8_")
 cpp_quote( "STDAPI MFCreateMFByteStreamOnStreamEx(" )
 cpp_quote( "    _In_ IUnknown* punkStream," )
 cpp_quote( "    _Outptr_ IMFByteStream** ppByteStream );" )
 
 
+cpp_quote("_Win32_SupportedOS_Windows8_")
 cpp_quote( "STDAPI MFCreateStreamOnMFByteStreamEx(" ) 
 cpp_quote( "    _In_ IMFByteStream* pByteStream," ) 
 cpp_quote( "    _In_ REFIID riid," )
 cpp_quote( "    _COM_Outptr_ void **ppv );" )
 
+cpp_quote("_Win32_SupportedOS_Windows8_")
 cpp_quote( "STDAPI MFCreateMediaTypeFromProperties(" )
 cpp_quote( "    _In_ IUnknown* punkStream," )
 cpp_quote( "    _Outptr_ IMFMediaType** ppMediaType );" )
 
+cpp_quote("_Win32_SupportedOS_Windows8_")
 cpp_quote( "STDAPI MFCreatePropertiesFromMediaType(" ) 
 cpp_quote( "    _In_ IMFMediaType* pMediaType," ) 
 cpp_quote( "    _In_ REFIID riid," )
@@ -12033,6 +12218,7 @@ cpp_quote("#if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)")
 /// <param name="pcSourceActivate">
 ///     Number of pointers in the pppSourceActivate array
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote( "STDAPI MFEnumDeviceSources(" )
 cpp_quote( "    _In_                IMFAttributes*                      pAttributes," )
 cpp_quote( "    _Outptr_result_buffer_(*pcSourceActivate) IMFActivate***    pppSourceActivate," )
@@ -12050,6 +12236,7 @@ cpp_quote( ");" )
 /// <param name="ppSource">
 ///     Returns pointer to a Device Source
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote( "STDAPI MFCreateDeviceSource(" )
 cpp_quote( "    _In_  IMFAttributes*   pAttributes," )
 cpp_quote( "    _Outptr_ IMFMediaSource** ppSource" )
@@ -12066,6 +12253,7 @@ cpp_quote( ");" )
 /// <param name="ppActivate">
 ///     Returns pointer to a Device Source Activate
 /// </param>
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote( "STDAPI MFCreateDeviceSourceActivate( " )
 cpp_quote( "    _In_  IMFAttributes*   pAttributes," )
 cpp_quote( "    _Outptr_ IMFActivate**   ppActivate" )
@@ -12377,21 +12565,25 @@ interface IMFSystemId : IUnknown
                   
 }
 
+cpp_quote("_Win32_SupportedOS_Windows8_")
 cpp_quote( "STDAPI MFCreateProtectedEnvironmentAccess( " )
 cpp_quote( "    _Outptr_ IMFProtectedEnvironmentAccess**   ppAccess" )
 cpp_quote( ");" )
 
 
+cpp_quote("_Win32_SupportedOS_Windows8_")
 cpp_quote( "STDAPI MFLoadSignedLibrary( " )
 cpp_quote( "    _In_ LPCWSTR pszName," )
 cpp_quote( "    _Outptr_ IMFSignedLibrary**   ppLib" )
 cpp_quote( ");" )
 
+cpp_quote("_Win32_SupportedOS_Windows8_")
 cpp_quote( "STDAPI MFGetSystemId( " )
 cpp_quote( "    _Outptr_ IMFSystemId** ppId" )
 cpp_quote( ");" )
 
 
+cpp_quote("_Win32_SupportedOS_Windows8_")
 cpp_quote( "STDAPI MFGetLocalId( " )
 cpp_quote( "    _In_reads_bytes_(size) const BYTE *verifier," )
 cpp_quote( "    _In_ UINT32 size," )
@@ -12558,6 +12750,7 @@ interface IMFContentProtectionDevice : IUnknown
 /// <summary>
 /// This API creates an IMFContentProtectionDevice interface for the given ProtectionSystemId.
 /// </summary>
+cpp_quote("_Win32_SupportedOS_10240_")
 cpp_quote( "STDAPI MFCreateContentProtectionDevice( " )
 cpp_quote( "   _In_ REFGUID ProtectionSystemId, " )
 cpp_quote( "   _Outptr_ IMFContentProtectionDevice **ContentProtectionDevice); " )
@@ -12565,6 +12758,7 @@ cpp_quote( "   _Outptr_ IMFContentProtectionDevice **ContentProtectionDevice); "
 /// <summary>
 /// This API checks whether there's support for a hardware security processor for the given MediaProtectionSystemId.
 /// </summary>
+cpp_quote("_Win32_SupportedOS_10240_")
 cpp_quote("STDAPI MFIsContentProtectionDeviceSupported( ")
 cpp_quote("   _In_ REFGUID ProtectionSystemId, ")
 cpp_quote("   _Out_ BOOL *isSupported); ")
@@ -12604,6 +12798,7 @@ cpp_quote("EXTERN_GUID( MF_CONTENT_PROTECTION_DEVICE_SERVICE, 0xff58436f, 0x76a0
 /// <summary>
 /// This API creates an IMFContentDecryptorContext interface for the given ProtectionSystemId.
 /// </summary>
+cpp_quote("_Win32_SupportedOS_10240_")
 cpp_quote( "STDAPI MFCreateContentDecryptorContext( " )
 cpp_quote( "   _In_ REFGUID guidMediaProtectionSystemId, " )
 cpp_quote( "   _In_opt_ IMFDXGIDeviceManager *pD3DManager, " )
@@ -13279,12 +13474,14 @@ interface IMFSensorTransformFactory : IUnknown
         );
 };
 
+cpp_quote("_Win32_SupportedOS_14393_")
 cpp_quote("STDAPI")
 cpp_quote("MFCreateSensorGroup(")
 cpp_quote("    _In_z_ LPCWSTR SensorGroupSymbolicLink,")
 cpp_quote("    _COM_Outptr_ IMFSensorGroup** ppSensorGroup")
 cpp_quote("    );")
 cpp_quote("")
+cpp_quote("_Win32_SupportedOS_15063_")
 cpp_quote("STDAPI")
 cpp_quote("MFCreateSensorStream(")
 cpp_quote("    _In_ DWORD StreamId,")
@@ -13363,6 +13560,7 @@ interface IMFSensorProfileCollection : IUnknown
         );
 };
 
+cpp_quote("_Win32_SupportedOS_17134_")
 cpp_quote("STDAPI")
 cpp_quote("MFCreateSensorProfile(")
 cpp_quote("    _In_ REFGUID ProfileType,")
@@ -13371,6 +13569,7 @@ cpp_quote("    _In_opt_z_ LPCWSTR Constraints,")
 cpp_quote("    _COM_Outptr_ IMFSensorProfile** ppProfile")
 cpp_quote("    );")
 
+cpp_quote("_Win32_SupportedOS_15063_")
 cpp_quote("STDAPI")
 cpp_quote("MFCreateSensorProfileCollection(")
 cpp_quote("    _COM_Outptr_ IMFSensorProfileCollection** ppSensorProfile")
@@ -13841,6 +14040,7 @@ interface IMFRelativePanelWatcher : IMFShutdown
 /// IMFRelativePanelWatcher pointer, representing the watcher
 /// </param>
 cpp_quote("")
+cpp_quote("_Win32_SupportedOS_19041_")
 cpp_quote("STDAPI")
 cpp_quote("MFCreateRelativePanelWatcher(")
 cpp_quote("    _In_ PCWSTR videoDeviceId,")

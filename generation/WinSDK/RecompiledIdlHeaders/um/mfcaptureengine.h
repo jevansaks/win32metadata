@@ -136,6 +136,20 @@ extern "C"{
 /* interface __MIDL_itf_mfcaptureengine_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IMFCaptureEngine;
+struct _Win32_SupportedOS_Windows8_ IMFCaptureEngineClassFactory;
+struct _Win32_SupportedOS_Windows8_ IMFCaptureEngineOnEventCallback;
+struct _Win32_SupportedOS_Windows8_ IMFCaptureEngineOnSampleCallback;
+struct _Win32_SupportedOS_Windows81_ IMFCaptureEngineOnSampleCallback2;
+struct _Win32_SupportedOS_Windows8_ IMFCapturePhotoSink;
+struct _Win32_SupportedOS_Windows8_ IMFCapturePreviewSink;
+struct _Win32_SupportedOS_Windows8_ IMFCaptureRecordSink;
+struct _Win32_SupportedOS_Windows8_ IMFCaptureSink;
+struct _Win32_SupportedOS_Windows81_ IMFCaptureSink2;
+struct _Win32_SupportedOS_Windows8_ IMFCaptureSource;
+#endif
 #include <winapifamily.h>
 #if (WINVER >= _WIN32_WINNT_WIN7) 
 #pragma region Desktop Family

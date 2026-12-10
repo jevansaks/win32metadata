@@ -85,6 +85,11 @@ extern "C"{
 /* interface __MIDL_itf_camerauicontrol_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ ICameraUIControl;
+struct _Win32_SupportedOS_Windows8_ ICameraUIControlEventCallback;
+#endif
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -186,7 +191,7 @@ EXTERN_C const IID IID_ICameraUIControlEventCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ICameraUIControlEventCallback * This,
+            __RPC__in ICameraUIControlEventCallback * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -194,35 +199,35 @@ EXTERN_C const IID IID_ICameraUIControlEventCallback;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ICameraUIControlEventCallback * This);
+            __RPC__in ICameraUIControlEventCallback * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ICameraUIControlEventCallback * This);
+            __RPC__in ICameraUIControlEventCallback * This);
         
         DECLSPEC_XFGVIRT(ICameraUIControlEventCallback, OnStartupComplete)
         void ( STDMETHODCALLTYPE *OnStartupComplete )( 
-            ICameraUIControlEventCallback * This);
+            __RPC__in ICameraUIControlEventCallback * This);
         
         DECLSPEC_XFGVIRT(ICameraUIControlEventCallback, OnSuspendComplete)
         void ( STDMETHODCALLTYPE *OnSuspendComplete )( 
-            ICameraUIControlEventCallback * This);
+            __RPC__in ICameraUIControlEventCallback * This);
         
         DECLSPEC_XFGVIRT(ICameraUIControlEventCallback, OnItemCaptured)
         void ( STDMETHODCALLTYPE *OnItemCaptured )( 
-            ICameraUIControlEventCallback * This,
+            __RPC__in ICameraUIControlEventCallback * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszPath);
         
         DECLSPEC_XFGVIRT(ICameraUIControlEventCallback, OnItemDeleted)
         void ( STDMETHODCALLTYPE *OnItemDeleted )( 
-            ICameraUIControlEventCallback * This,
+            __RPC__in ICameraUIControlEventCallback * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszPath);
         
         DECLSPEC_XFGVIRT(ICameraUIControlEventCallback, OnClosed)
         void ( STDMETHODCALLTYPE *OnClosed )( 
-            ICameraUIControlEventCallback * This);
+            __RPC__in ICameraUIControlEventCallback * This);
         
         END_INTERFACE
     } ICameraUIControlEventCallbackVtbl;
@@ -341,7 +346,7 @@ EXTERN_C const IID IID_ICameraUIControl;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            ICameraUIControl * This,
+            __RPC__in ICameraUIControl * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -349,15 +354,15 @@ EXTERN_C const IID IID_ICameraUIControl;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            ICameraUIControl * This);
+            __RPC__in ICameraUIControl * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            ICameraUIControl * This);
+            __RPC__in ICameraUIControl * This);
         
         DECLSPEC_XFGVIRT(ICameraUIControl, Show)
         HRESULT ( STDMETHODCALLTYPE *Show )( 
-            ICameraUIControl * This,
+            __RPC__in ICameraUIControl * This,
             /* [annotation][in] */ 
             _In_  IUnknown *pWindow,
             /* [annotation][in] */ 
@@ -377,39 +382,39 @@ EXTERN_C const IID IID_ICameraUIControl;
         
         DECLSPEC_XFGVIRT(ICameraUIControl, Close)
         HRESULT ( STDMETHODCALLTYPE *Close )( 
-            ICameraUIControl * This);
+            __RPC__in ICameraUIControl * This);
         
         DECLSPEC_XFGVIRT(ICameraUIControl, Suspend)
         HRESULT ( STDMETHODCALLTYPE *Suspend )( 
-            ICameraUIControl * This,
+            __RPC__in ICameraUIControl * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pbDeferralRequired);
         
         DECLSPEC_XFGVIRT(ICameraUIControl, Resume)
         HRESULT ( STDMETHODCALLTYPE *Resume )( 
-            ICameraUIControl * This);
+            __RPC__in ICameraUIControl * This);
         
         DECLSPEC_XFGVIRT(ICameraUIControl, GetCurrentViewType)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentViewType )( 
-            ICameraUIControl * This,
+            __RPC__in ICameraUIControl * This,
             /* [annotation][out] */ 
             _Out_  CameraUIControlViewType *pViewType);
         
         DECLSPEC_XFGVIRT(ICameraUIControl, GetActiveItem)
         HRESULT ( STDMETHODCALLTYPE *GetActiveItem )( 
-            ICameraUIControl * This,
+            __RPC__in ICameraUIControl * This,
             /* [annotation][out] */ 
             _Outptr_opt_  BSTR *pbstrActiveItemPath);
         
         DECLSPEC_XFGVIRT(ICameraUIControl, GetSelectedItems)
         HRESULT ( STDMETHODCALLTYPE *GetSelectedItems )( 
-            ICameraUIControl * This,
+            __RPC__in ICameraUIControl * This,
             /* [annotation][out] */ 
             _Outptr_  SAFEARRAY **ppSelectedItemPaths);
         
         DECLSPEC_XFGVIRT(ICameraUIControl, RemoveCapturedItem)
         HRESULT ( STDMETHODCALLTYPE *RemoveCapturedItem )( 
-            ICameraUIControl * This,
+            __RPC__in ICameraUIControl * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszPath);
         

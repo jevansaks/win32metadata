@@ -1,0 +1,101 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/rtlsupportapi.h b/generation/WinSDK/RecompiledIdlHeaders/um/rtlsupportapi.h
+index d2a255f4..e3ecf6a2 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/rtlsupportapi.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/rtlsupportapi.h
+@@ -45,6 +45,7 @@ extern "C" {
+ 
+ #if (NTDDI_VERSION > NTDDI_WINXP)
+ 
++_Win32_SupportedOS_WindowsXP_
+ NTSYSAPI
+ _Success_(return != 0)
+ USHORT
+@@ -60,6 +61,7 @@ RtlCaptureStackBackTrace(
+ 
+ #if (NTDDI_VERSION > NTDDI_WIN2K)
+ 
++_Win32_SupportedOS_WindowsXP_
+ NTSYSAPI
+ VOID
+ NTAPI
+@@ -120,6 +122,7 @@ typedef struct _UNWIND_HISTORY_TABLE {
+ #pragma region Application or OneCore Family or Games Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
+ 
++_Win32_SupportedOS_WindowsXP_
+ NTSYSAPI
+ VOID
+ NTAPI
+@@ -174,6 +177,7 @@ RtlInstallFunctionTableCallback(
+ 
+ #if (NTDDI_VERSION >= NTDDI_WIN8)
+ 
++_Win32_SupportedOS_Windows8_
+ NTSYSAPI
+ NTSTATUS
+ NTAPI
+@@ -186,6 +190,7 @@ RtlAddGrowableFunctionTable(
+     _In_ ULONG_PTR RangeEnd
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ NTSYSAPI
+ VOID
+ NTAPI
+@@ -194,6 +199,7 @@ RtlGrowFunctionTable(
+     _In_ ULONG NewEntryCount
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ NTSYSAPI
+ VOID
+ NTAPI
+@@ -364,6 +370,7 @@ RtlInstallFunctionTableCallback(
+ 
+ #if (NTDDI_VERSION >= NTDDI_WIN8)
+ 
++_Win32_SupportedOS_Windows8_
+ NTSYSAPI
+ NTSTATUS
+ NTAPI
+@@ -376,6 +383,7 @@ RtlAddGrowableFunctionTable(
+     _In_ ULONG_PTR RangeEnd
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ NTSYSAPI
+ VOID
+ NTAPI
+@@ -384,6 +392,7 @@ RtlGrowFunctionTable(
+     _In_ ULONG NewEntryCount
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ NTSYSAPI
+ VOID
+ NTAPI
+@@ -515,6 +524,7 @@ RtlInstallFunctionTableCallback(
+ 
+ #if (NTDDI_VERSION >= NTDDI_WIN8)
+ 
++_Win32_SupportedOS_Windows8_
+ NTSYSAPI
+ NTSTATUS
+ NTAPI
+@@ -527,6 +537,7 @@ RtlAddGrowableFunctionTable(
+     _In_ ULONG_PTR RangeEnd
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ NTSYSAPI
+ VOID
+ NTAPI
+@@ -535,6 +546,7 @@ RtlGrowFunctionTable(
+     _In_ ULONG NewEntryCount
+     );
+ 
++_Win32_SupportedOS_Windows8_
+ NTSYSAPI
+ VOID
+ NTAPI

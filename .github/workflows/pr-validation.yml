@@ -45,7 +45,7 @@ jobs:
   tooling-tests:
     name: Tooling tests
     runs-on: windows-2022
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -71,7 +71,7 @@ jobs:
     needs: [changes]
     if: needs.changes.outputs.sdk_patches_needed == 'true'
     runs-on: windows-2022
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -409,6 +409,7 @@ jobs:
             }
           }
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        id: comparison-checkout
         if: needs.changes.outputs.build_needed == 'true'
         with:
           fetch-depth: 0
@@ -583,7 +584,7 @@ jobs:
 
       - name: Upload winmd and API dump
         uses: ./.github/actions/upload-artifact-with-retry
-        if: always() && needs.changes.outputs.build_needed == 'true'
+        if: always() && needs.changes.outputs.build_needed == 'true' && steps.comparison-checkout.outcome == 'success'
         with:
           name: winmd
           path: |

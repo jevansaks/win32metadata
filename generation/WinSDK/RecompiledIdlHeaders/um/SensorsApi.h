@@ -1,3 +1,14 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ ILocationPermissions;
+struct _Win32_SupportedOS_Windows7_ ISensor;
+struct _Win32_SupportedOS_Windows7_ ISensorCollection;
+struct _Win32_SupportedOS_Windows7_ ISensorDataReport;
+struct _Win32_SupportedOS_Windows7_ ISensorEvents;
+struct _Win32_SupportedOS_Windows7_ ISensorManager;
+struct _Win32_SupportedOS_Windows7_ ISensorManagerEvents;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

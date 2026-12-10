@@ -552,6 +552,59 @@ extern "C"{
 /* interface __MIDL_itf_dvbsiparser_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IDVB_EIT2;
+struct _Win32_SupportedOS_Windows7_ IDvbComponentDescriptor;
+struct _Win32_SupportedOS_Windows7_ IDvbContentDescriptor;
+struct _Win32_SupportedOS_Windows7_ IDvbContentIdentifierDescriptor;
+struct _Win32_SupportedOS_Windows7_ IDvbDataBroadcastDescriptor;
+struct _Win32_SupportedOS_Windows7_ IDvbDataBroadcastIDDescriptor;
+struct _Win32_SupportedOS_Windows7_ IDvbDefaultAuthorityDescriptor;
+struct _Win32_SupportedOS_Windows7_ IDvbExtendedEventDescriptor;
+struct _Win32_SupportedOS_Windows7_ IDvbHDSimulcastLogicalChannelDescriptor;
+struct _Win32_SupportedOS_Windows7_ IDvbLinkageDescriptor;
+struct _Win32_SupportedOS_Windows7_ IDvbLogicalChannel2Descriptor;
+struct _Win32_SupportedOS_Windows7_ IDvbLogicalChannelDescriptor2;
+struct _Win32_SupportedOS_Windows7_ IDvbMultilingualServiceNameDescriptor;
+struct _Win32_SupportedOS_Windows7_ IDvbNetworkNameDescriptor;
+struct _Win32_SupportedOS_Windows7_ IDvbParentalRatingDescriptor;
+struct _Win32_SupportedOS_Windows7_ IDvbPrivateDataSpecifierDescriptor;
+struct _Win32_SupportedOS_Windows7_ IDvbServiceDescriptor2;
+struct _Win32_SupportedOS_Windows7_ IDvbServiceListDescriptor;
+struct _Win32_SupportedOS_Windows7_ IDvbShortEventDescriptor;
+struct _Win32_SupportedOS_Windows7_ IDvbSiParser2;
+struct _Win32_SupportedOS_Windows7_ IDvbSubtitlingDescriptor;
+struct _Win32_SupportedOS_Windows7_ IDvbTeletextDescriptor;
+struct _Win32_SupportedOS_Windows7_ IISDB_BIT;
+struct _Win32_SupportedOS_Windows7_ IISDB_CDT;
+struct _Win32_SupportedOS_Windows7_ IISDB_EMM;
+struct _Win32_SupportedOS_Windows7_ IISDB_LDT;
+struct _Win32_SupportedOS_Windows7_ IISDB_NBIT;
+struct _Win32_SupportedOS_Windows7_ IISDB_SDT;
+struct _Win32_SupportedOS_Windows7_ IISDB_SDTT;
+struct _Win32_SupportedOS_Windows7_ IIsdbAudioComponentDescriptor;
+struct _Win32_SupportedOS_Windows7_ IIsdbCAContractInformationDescriptor;
+struct _Win32_SupportedOS_Windows7_ IIsdbCADescriptor;
+struct _Win32_SupportedOS_Windows7_ IIsdbCAServiceDescriptor;
+struct _Win32_SupportedOS_Windows7_ IIsdbComponentGroupDescriptor;
+struct _Win32_SupportedOS_Windows7_ IIsdbDataContentDescriptor;
+struct _Win32_SupportedOS_Windows7_ IIsdbDigitalCopyControlDescriptor;
+struct _Win32_SupportedOS_Windows7_ IIsdbDownloadContentDescriptor;
+struct _Win32_SupportedOS_Windows7_ IIsdbEmergencyInformationDescriptor;
+struct _Win32_SupportedOS_Windows7_ IIsdbEventGroupDescriptor;
+struct _Win32_SupportedOS_Windows7_ IIsdbHierarchicalTransmissionDescriptor;
+struct _Win32_SupportedOS_Windows7_ IIsdbLogoTransmissionDescriptor;
+struct _Win32_SupportedOS_Windows7_ IIsdbSeriesDescriptor;
+struct _Win32_SupportedOS_Windows7_ IIsdbSIParameterDescriptor;
+struct _Win32_SupportedOS_Windows7_ IIsdbTerrestrialDeliverySystemDescriptor;
+struct _Win32_SupportedOS_Windows7_ IIsdbTSInformationDescriptor;
+struct _Win32_SupportedOS_Windows7_ IPBDA_EIT;
+struct _Win32_SupportedOS_Windows7_ IPBDA_Services;
+struct _Win32_SupportedOS_Windows7_ IPBDAAttributesDescriptor;
+struct _Win32_SupportedOS_Windows7_ IPBDAEntitlementDescriptor;
+struct _Win32_SupportedOS_Windows7_ IPBDASiParser;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -707,7 +760,7 @@ EXTERN_C const IID IID_IDvbSiParser;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbSiParser * This,
+            __RPC__in IDvbSiParser * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -715,27 +768,27 @@ EXTERN_C const IID IID_IDvbSiParser;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbSiParser * This);
+            __RPC__in IDvbSiParser * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbSiParser * This);
+            __RPC__in IDvbSiParser * This);
         
         DECLSPEC_XFGVIRT(IDvbSiParser, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IDvbSiParser * This,
+            __RPC__in IDvbSiParser * This,
             /* [annotation][in] */ 
             _In_  IUnknown *punkMpeg2Data);
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetPAT)
         HRESULT ( STDMETHODCALLTYPE *GetPAT )( 
-            IDvbSiParser * This,
+            __RPC__in IDvbSiParser * This,
             /* [annotation][out] */ 
             _Out_  IPAT **ppPAT);
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetCAT)
         HRESULT ( STDMETHODCALLTYPE *GetCAT )( 
-            IDvbSiParser * This,
+            __RPC__in IDvbSiParser * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTimeout,
             /* [annotation][out] */ 
@@ -743,7 +796,7 @@ EXTERN_C const IID IID_IDvbSiParser;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetPMT)
         HRESULT ( STDMETHODCALLTYPE *GetPMT )( 
-            IDvbSiParser * This,
+            __RPC__in IDvbSiParser * This,
             /* [annotation][in] */ 
             _In_  PID pid,
             /* [annotation][in] */ 
@@ -753,13 +806,13 @@ EXTERN_C const IID IID_IDvbSiParser;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetTSDT)
         HRESULT ( STDMETHODCALLTYPE *GetTSDT )( 
-            IDvbSiParser * This,
+            __RPC__in IDvbSiParser * This,
             /* [annotation][out] */ 
             _Out_  ITSDT **ppTSDT);
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetNIT)
         HRESULT ( STDMETHODCALLTYPE *GetNIT )( 
-            IDvbSiParser * This,
+            __RPC__in IDvbSiParser * This,
             /* [annotation][in] */ 
             _In_  TID tableId,
             /* [annotation][in] */ 
@@ -769,7 +822,7 @@ EXTERN_C const IID IID_IDvbSiParser;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetSDT)
         HRESULT ( STDMETHODCALLTYPE *GetSDT )( 
-            IDvbSiParser * This,
+            __RPC__in IDvbSiParser * This,
             /* [annotation][in] */ 
             _In_  TID tableId,
             /* [annotation][in] */ 
@@ -779,7 +832,7 @@ EXTERN_C const IID IID_IDvbSiParser;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetEIT)
         HRESULT ( STDMETHODCALLTYPE *GetEIT )( 
-            IDvbSiParser * This,
+            __RPC__in IDvbSiParser * This,
             /* [annotation][in] */ 
             _In_  TID tableId,
             /* [annotation][in] */ 
@@ -789,7 +842,7 @@ EXTERN_C const IID IID_IDvbSiParser;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetBAT)
         HRESULT ( STDMETHODCALLTYPE *GetBAT )( 
-            IDvbSiParser * This,
+            __RPC__in IDvbSiParser * This,
             /* [annotation][in] */ 
             _In_opt_  WORD *pwBouquetId,
             /* [annotation][out] */ 
@@ -797,7 +850,7 @@ EXTERN_C const IID IID_IDvbSiParser;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetRST)
         HRESULT ( STDMETHODCALLTYPE *GetRST )( 
-            IDvbSiParser * This,
+            __RPC__in IDvbSiParser * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTimeout,
             /* [annotation][out] */ 
@@ -805,7 +858,7 @@ EXTERN_C const IID IID_IDvbSiParser;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetST)
         HRESULT ( STDMETHODCALLTYPE *GetST )( 
-            IDvbSiParser * This,
+            __RPC__in IDvbSiParser * This,
             /* [annotation][in] */ 
             _In_  PID pid,
             /* [annotation][in] */ 
@@ -815,19 +868,19 @@ EXTERN_C const IID IID_IDvbSiParser;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetTDT)
         HRESULT ( STDMETHODCALLTYPE *GetTDT )( 
-            IDvbSiParser * This,
+            __RPC__in IDvbSiParser * This,
             /* [annotation][out] */ 
             _Out_  IDVB_TDT **ppTDT);
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetTOT)
         HRESULT ( STDMETHODCALLTYPE *GetTOT )( 
-            IDvbSiParser * This,
+            __RPC__in IDvbSiParser * This,
             /* [annotation][out] */ 
             _Out_  IDVB_TOT **ppTOT);
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetDIT)
         HRESULT ( STDMETHODCALLTYPE *GetDIT )( 
-            IDvbSiParser * This,
+            __RPC__in IDvbSiParser * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTimeout,
             /* [annotation][out] */ 
@@ -835,7 +888,7 @@ EXTERN_C const IID IID_IDvbSiParser;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetSIT)
         HRESULT ( STDMETHODCALLTYPE *GetSIT )( 
-            IDvbSiParser * This,
+            __RPC__in IDvbSiParser * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTimeout,
             /* [annotation][out] */ 
@@ -956,7 +1009,7 @@ EXTERN_C const IID IID_IDvbSiParser2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbSiParser2 * This,
+            __RPC__in IDvbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -964,27 +1017,27 @@ EXTERN_C const IID IID_IDvbSiParser2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbSiParser2 * This);
+            __RPC__in IDvbSiParser2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbSiParser2 * This);
+            __RPC__in IDvbSiParser2 * This);
         
         DECLSPEC_XFGVIRT(IDvbSiParser, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IDvbSiParser2 * This,
+            __RPC__in IDvbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  IUnknown *punkMpeg2Data);
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetPAT)
         HRESULT ( STDMETHODCALLTYPE *GetPAT )( 
-            IDvbSiParser2 * This,
+            __RPC__in IDvbSiParser2 * This,
             /* [annotation][out] */ 
             _Out_  IPAT **ppPAT);
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetCAT)
         HRESULT ( STDMETHODCALLTYPE *GetCAT )( 
-            IDvbSiParser2 * This,
+            __RPC__in IDvbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTimeout,
             /* [annotation][out] */ 
@@ -992,7 +1045,7 @@ EXTERN_C const IID IID_IDvbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetPMT)
         HRESULT ( STDMETHODCALLTYPE *GetPMT )( 
-            IDvbSiParser2 * This,
+            __RPC__in IDvbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  PID pid,
             /* [annotation][in] */ 
@@ -1002,13 +1055,13 @@ EXTERN_C const IID IID_IDvbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetTSDT)
         HRESULT ( STDMETHODCALLTYPE *GetTSDT )( 
-            IDvbSiParser2 * This,
+            __RPC__in IDvbSiParser2 * This,
             /* [annotation][out] */ 
             _Out_  ITSDT **ppTSDT);
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetNIT)
         HRESULT ( STDMETHODCALLTYPE *GetNIT )( 
-            IDvbSiParser2 * This,
+            __RPC__in IDvbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  TID tableId,
             /* [annotation][in] */ 
@@ -1018,7 +1071,7 @@ EXTERN_C const IID IID_IDvbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetSDT)
         HRESULT ( STDMETHODCALLTYPE *GetSDT )( 
-            IDvbSiParser2 * This,
+            __RPC__in IDvbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  TID tableId,
             /* [annotation][in] */ 
@@ -1028,7 +1081,7 @@ EXTERN_C const IID IID_IDvbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetEIT)
         HRESULT ( STDMETHODCALLTYPE *GetEIT )( 
-            IDvbSiParser2 * This,
+            __RPC__in IDvbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  TID tableId,
             /* [annotation][in] */ 
@@ -1038,7 +1091,7 @@ EXTERN_C const IID IID_IDvbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetBAT)
         HRESULT ( STDMETHODCALLTYPE *GetBAT )( 
-            IDvbSiParser2 * This,
+            __RPC__in IDvbSiParser2 * This,
             /* [annotation][in] */ 
             _In_opt_  WORD *pwBouquetId,
             /* [annotation][out] */ 
@@ -1046,7 +1099,7 @@ EXTERN_C const IID IID_IDvbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetRST)
         HRESULT ( STDMETHODCALLTYPE *GetRST )( 
-            IDvbSiParser2 * This,
+            __RPC__in IDvbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTimeout,
             /* [annotation][out] */ 
@@ -1054,7 +1107,7 @@ EXTERN_C const IID IID_IDvbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetST)
         HRESULT ( STDMETHODCALLTYPE *GetST )( 
-            IDvbSiParser2 * This,
+            __RPC__in IDvbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  PID pid,
             /* [annotation][in] */ 
@@ -1064,19 +1117,19 @@ EXTERN_C const IID IID_IDvbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetTDT)
         HRESULT ( STDMETHODCALLTYPE *GetTDT )( 
-            IDvbSiParser2 * This,
+            __RPC__in IDvbSiParser2 * This,
             /* [annotation][out] */ 
             _Out_  IDVB_TDT **ppTDT);
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetTOT)
         HRESULT ( STDMETHODCALLTYPE *GetTOT )( 
-            IDvbSiParser2 * This,
+            __RPC__in IDvbSiParser2 * This,
             /* [annotation][out] */ 
             _Out_  IDVB_TOT **ppTOT);
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetDIT)
         HRESULT ( STDMETHODCALLTYPE *GetDIT )( 
-            IDvbSiParser2 * This,
+            __RPC__in IDvbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTimeout,
             /* [annotation][out] */ 
@@ -1084,7 +1137,7 @@ EXTERN_C const IID IID_IDvbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetSIT)
         HRESULT ( STDMETHODCALLTYPE *GetSIT )( 
-            IDvbSiParser2 * This,
+            __RPC__in IDvbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTimeout,
             /* [annotation][out] */ 
@@ -1092,7 +1145,7 @@ EXTERN_C const IID IID_IDvbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser2, GetEIT2)
         HRESULT ( STDMETHODCALLTYPE *GetEIT2 )( 
-            IDvbSiParser2 * This,
+            __RPC__in IDvbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  TID tableId,
             /* [annotation][in] */ 
@@ -1269,7 +1322,7 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1277,27 +1330,27 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IIsdbSiParser2 * This);
+            __RPC__in IIsdbSiParser2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IIsdbSiParser2 * This);
+            __RPC__in IIsdbSiParser2 * This);
         
         DECLSPEC_XFGVIRT(IDvbSiParser, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  IUnknown *punkMpeg2Data);
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetPAT)
         HRESULT ( STDMETHODCALLTYPE *GetPAT )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][out] */ 
             _Out_  IPAT **ppPAT);
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetCAT)
         HRESULT ( STDMETHODCALLTYPE *GetCAT )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTimeout,
             /* [annotation][out] */ 
@@ -1305,7 +1358,7 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetPMT)
         HRESULT ( STDMETHODCALLTYPE *GetPMT )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  PID pid,
             /* [annotation][in] */ 
@@ -1315,13 +1368,13 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetTSDT)
         HRESULT ( STDMETHODCALLTYPE *GetTSDT )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][out] */ 
             _Out_  ITSDT **ppTSDT);
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetNIT)
         HRESULT ( STDMETHODCALLTYPE *GetNIT )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  TID tableId,
             /* [annotation][in] */ 
@@ -1331,7 +1384,7 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetSDT)
         HRESULT ( STDMETHODCALLTYPE *GetSDT )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  TID tableId,
             /* [annotation][in] */ 
@@ -1341,7 +1394,7 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetEIT)
         HRESULT ( STDMETHODCALLTYPE *GetEIT )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  TID tableId,
             /* [annotation][in] */ 
@@ -1351,7 +1404,7 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetBAT)
         HRESULT ( STDMETHODCALLTYPE *GetBAT )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_opt_  WORD *pwBouquetId,
             /* [annotation][out] */ 
@@ -1359,7 +1412,7 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetRST)
         HRESULT ( STDMETHODCALLTYPE *GetRST )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTimeout,
             /* [annotation][out] */ 
@@ -1367,7 +1420,7 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetST)
         HRESULT ( STDMETHODCALLTYPE *GetST )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  PID pid,
             /* [annotation][in] */ 
@@ -1377,19 +1430,19 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetTDT)
         HRESULT ( STDMETHODCALLTYPE *GetTDT )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][out] */ 
             _Out_  IDVB_TDT **ppTDT);
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetTOT)
         HRESULT ( STDMETHODCALLTYPE *GetTOT )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][out] */ 
             _Out_  IDVB_TOT **ppTOT);
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetDIT)
         HRESULT ( STDMETHODCALLTYPE *GetDIT )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTimeout,
             /* [annotation][out] */ 
@@ -1397,7 +1450,7 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser, GetSIT)
         HRESULT ( STDMETHODCALLTYPE *GetSIT )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTimeout,
             /* [annotation][out] */ 
@@ -1405,7 +1458,7 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IDvbSiParser2, GetEIT2)
         HRESULT ( STDMETHODCALLTYPE *GetEIT2 )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  TID tableId,
             /* [annotation][in] */ 
@@ -1417,7 +1470,7 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IIsdbSiParser2, GetSDT)
         HRESULT ( STDMETHODCALLTYPE *GetSDT )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  TID tableId,
             /* [annotation][in] */ 
@@ -1427,7 +1480,7 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IIsdbSiParser2, GetBIT)
         HRESULT ( STDMETHODCALLTYPE *GetBIT )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  TID tableId,
             /* [annotation][in] */ 
@@ -1437,7 +1490,7 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IIsdbSiParser2, GetNBIT)
         HRESULT ( STDMETHODCALLTYPE *GetNBIT )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  TID tableId,
             /* [annotation][in] */ 
@@ -1447,7 +1500,7 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IIsdbSiParser2, GetLDT)
         HRESULT ( STDMETHODCALLTYPE *GetLDT )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  TID tableId,
             /* [annotation][in] */ 
@@ -1457,7 +1510,7 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IIsdbSiParser2, GetSDTT)
         HRESULT ( STDMETHODCALLTYPE *GetSDTT )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  TID tableId,
             /* [annotation][in] */ 
@@ -1467,7 +1520,7 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IIsdbSiParser2, GetCDT)
         HRESULT ( STDMETHODCALLTYPE *GetCDT )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  TID tableId,
             /* [annotation][in] */ 
@@ -1479,7 +1532,7 @@ EXTERN_C const IID IID_IIsdbSiParser2;
         
         DECLSPEC_XFGVIRT(IIsdbSiParser2, GetEMM)
         HRESULT ( STDMETHODCALLTYPE *GetEMM )( 
-            IIsdbSiParser2 * This,
+            __RPC__in IIsdbSiParser2 * This,
             /* [annotation][in] */ 
             _In_  PID pid,
             /* [annotation][in] */ 
@@ -1708,7 +1761,7 @@ EXTERN_C const IID IID_IDVB_NIT;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDVB_NIT * This,
+            __RPC__in IDVB_NIT * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1716,15 +1769,15 @@ EXTERN_C const IID IID_IDVB_NIT;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDVB_NIT * This);
+            __RPC__in IDVB_NIT * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDVB_NIT * This);
+            __RPC__in IDVB_NIT * This);
         
         DECLSPEC_XFGVIRT(IDVB_NIT, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IDVB_NIT * This,
+            __RPC__in IDVB_NIT * This,
             /* [annotation][in] */ 
             _In_  ISectionList *pSectionList,
             /* [annotation][in] */ 
@@ -1732,25 +1785,25 @@ EXTERN_C const IID IID_IDVB_NIT;
         
         DECLSPEC_XFGVIRT(IDVB_NIT, GetVersionNumber)
         HRESULT ( STDMETHODCALLTYPE *GetVersionNumber )( 
-            IDVB_NIT * This,
+            __RPC__in IDVB_NIT * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDVB_NIT, GetNetworkId)
         HRESULT ( STDMETHODCALLTYPE *GetNetworkId )( 
-            IDVB_NIT * This,
+            __RPC__in IDVB_NIT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDVB_NIT, GetCountOfTableDescriptors)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfTableDescriptors )( 
-            IDVB_NIT * This,
+            __RPC__in IDVB_NIT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IDVB_NIT, GetTableDescriptorByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetTableDescriptorByIndex )( 
-            IDVB_NIT * This,
+            __RPC__in IDVB_NIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][out] */ 
@@ -1758,7 +1811,7 @@ EXTERN_C const IID IID_IDVB_NIT;
         
         DECLSPEC_XFGVIRT(IDVB_NIT, GetTableDescriptorByTag)
         HRESULT ( STDMETHODCALLTYPE *GetTableDescriptorByTag )( 
-            IDVB_NIT * This,
+            __RPC__in IDVB_NIT * This,
             /* [annotation][in] */ 
             _In_  BYTE bTag,
             /* [annotation][out][in] */ 
@@ -1768,13 +1821,13 @@ EXTERN_C const IID IID_IDVB_NIT;
         
         DECLSPEC_XFGVIRT(IDVB_NIT, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDVB_NIT * This,
+            __RPC__in IDVB_NIT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IDVB_NIT, GetRecordTransportStreamId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordTransportStreamId )( 
-            IDVB_NIT * This,
+            __RPC__in IDVB_NIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -1782,7 +1835,7 @@ EXTERN_C const IID IID_IDVB_NIT;
         
         DECLSPEC_XFGVIRT(IDVB_NIT, GetRecordOriginalNetworkId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordOriginalNetworkId )( 
-            IDVB_NIT * This,
+            __RPC__in IDVB_NIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -1790,7 +1843,7 @@ EXTERN_C const IID IID_IDVB_NIT;
         
         DECLSPEC_XFGVIRT(IDVB_NIT, GetRecordCountOfDescriptors)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCountOfDescriptors )( 
-            IDVB_NIT * This,
+            __RPC__in IDVB_NIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -1798,7 +1851,7 @@ EXTERN_C const IID IID_IDVB_NIT;
         
         DECLSPEC_XFGVIRT(IDVB_NIT, GetRecordDescriptorByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByIndex )( 
-            IDVB_NIT * This,
+            __RPC__in IDVB_NIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -1808,7 +1861,7 @@ EXTERN_C const IID IID_IDVB_NIT;
         
         DECLSPEC_XFGVIRT(IDVB_NIT, GetRecordDescriptorByTag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByTag )( 
-            IDVB_NIT * This,
+            __RPC__in IDVB_NIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -1820,29 +1873,29 @@ EXTERN_C const IID IID_IDVB_NIT;
         
         DECLSPEC_XFGVIRT(IDVB_NIT, RegisterForNextTable)
         HRESULT ( STDMETHODCALLTYPE *RegisterForNextTable )( 
-            IDVB_NIT * This,
+            __RPC__in IDVB_NIT * This,
             /* [annotation][in] */ 
             _In_  HANDLE hNextTableAvailable);
         
         DECLSPEC_XFGVIRT(IDVB_NIT, GetNextTable)
         HRESULT ( STDMETHODCALLTYPE *GetNextTable )( 
-            IDVB_NIT * This,
+            __RPC__in IDVB_NIT * This,
             /* [annotation][out] */ 
             _Out_  IDVB_NIT **ppNIT);
         
         DECLSPEC_XFGVIRT(IDVB_NIT, RegisterForWhenCurrent)
         HRESULT ( STDMETHODCALLTYPE *RegisterForWhenCurrent )( 
-            IDVB_NIT * This,
+            __RPC__in IDVB_NIT * This,
             /* [annotation][in] */ 
             _In_  HANDLE hNextTableIsCurrent);
         
         DECLSPEC_XFGVIRT(IDVB_NIT, ConvertNextToCurrent)
         HRESULT ( STDMETHODCALLTYPE *ConvertNextToCurrent )( 
-            IDVB_NIT * This);
+            __RPC__in IDVB_NIT * This);
         
         DECLSPEC_XFGVIRT(IDVB_NIT, GetVersionHash)
         HRESULT ( STDMETHODCALLTYPE *GetVersionHash )( 
-            IDVB_NIT * This,
+            __RPC__in IDVB_NIT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVersionHash);
         
@@ -2051,7 +2104,7 @@ EXTERN_C const IID IID_IDVB_SDT;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDVB_SDT * This,
+            __RPC__in IDVB_SDT * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2059,15 +2112,15 @@ EXTERN_C const IID IID_IDVB_SDT;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDVB_SDT * This);
+            __RPC__in IDVB_SDT * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDVB_SDT * This);
+            __RPC__in IDVB_SDT * This);
         
         DECLSPEC_XFGVIRT(IDVB_SDT, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IDVB_SDT * This,
+            __RPC__in IDVB_SDT * This,
             /* [annotation][in] */ 
             _In_  ISectionList *pSectionList,
             /* [annotation][in] */ 
@@ -2075,31 +2128,31 @@ EXTERN_C const IID IID_IDVB_SDT;
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetVersionNumber)
         HRESULT ( STDMETHODCALLTYPE *GetVersionNumber )( 
-            IDVB_SDT * This,
+            __RPC__in IDVB_SDT * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetTransportStreamId)
         HRESULT ( STDMETHODCALLTYPE *GetTransportStreamId )( 
-            IDVB_SDT * This,
+            __RPC__in IDVB_SDT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetOriginalNetworkId)
         HRESULT ( STDMETHODCALLTYPE *GetOriginalNetworkId )( 
-            IDVB_SDT * This,
+            __RPC__in IDVB_SDT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDVB_SDT * This,
+            __RPC__in IDVB_SDT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetRecordServiceId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordServiceId )( 
-            IDVB_SDT * This,
+            __RPC__in IDVB_SDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2107,7 +2160,7 @@ EXTERN_C const IID IID_IDVB_SDT;
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetRecordEITScheduleFlag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordEITScheduleFlag )( 
-            IDVB_SDT * This,
+            __RPC__in IDVB_SDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2115,7 +2168,7 @@ EXTERN_C const IID IID_IDVB_SDT;
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetRecordEITPresentFollowingFlag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordEITPresentFollowingFlag )( 
-            IDVB_SDT * This,
+            __RPC__in IDVB_SDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2123,7 +2176,7 @@ EXTERN_C const IID IID_IDVB_SDT;
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetRecordRunningStatus)
         HRESULT ( STDMETHODCALLTYPE *GetRecordRunningStatus )( 
-            IDVB_SDT * This,
+            __RPC__in IDVB_SDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2131,7 +2184,7 @@ EXTERN_C const IID IID_IDVB_SDT;
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetRecordFreeCAMode)
         HRESULT ( STDMETHODCALLTYPE *GetRecordFreeCAMode )( 
-            IDVB_SDT * This,
+            __RPC__in IDVB_SDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2139,7 +2192,7 @@ EXTERN_C const IID IID_IDVB_SDT;
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetRecordCountOfDescriptors)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCountOfDescriptors )( 
-            IDVB_SDT * This,
+            __RPC__in IDVB_SDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2147,7 +2200,7 @@ EXTERN_C const IID IID_IDVB_SDT;
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetRecordDescriptorByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByIndex )( 
-            IDVB_SDT * This,
+            __RPC__in IDVB_SDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -2157,7 +2210,7 @@ EXTERN_C const IID IID_IDVB_SDT;
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetRecordDescriptorByTag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByTag )( 
-            IDVB_SDT * This,
+            __RPC__in IDVB_SDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -2169,29 +2222,29 @@ EXTERN_C const IID IID_IDVB_SDT;
         
         DECLSPEC_XFGVIRT(IDVB_SDT, RegisterForNextTable)
         HRESULT ( STDMETHODCALLTYPE *RegisterForNextTable )( 
-            IDVB_SDT * This,
+            __RPC__in IDVB_SDT * This,
             /* [annotation][in] */ 
             _In_  HANDLE hNextTableAvailable);
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetNextTable)
         HRESULT ( STDMETHODCALLTYPE *GetNextTable )( 
-            IDVB_SDT * This,
+            __RPC__in IDVB_SDT * This,
             /* [annotation][out] */ 
             _Out_  IDVB_SDT **ppSDT);
         
         DECLSPEC_XFGVIRT(IDVB_SDT, RegisterForWhenCurrent)
         HRESULT ( STDMETHODCALLTYPE *RegisterForWhenCurrent )( 
-            IDVB_SDT * This,
+            __RPC__in IDVB_SDT * This,
             /* [annotation][in] */ 
             _In_  HANDLE hNextTableIsCurrent);
         
         DECLSPEC_XFGVIRT(IDVB_SDT, ConvertNextToCurrent)
         HRESULT ( STDMETHODCALLTYPE *ConvertNextToCurrent )( 
-            IDVB_SDT * This);
+            __RPC__in IDVB_SDT * This);
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetVersionHash)
         HRESULT ( STDMETHODCALLTYPE *GetVersionHash )( 
-            IDVB_SDT * This,
+            __RPC__in IDVB_SDT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVersionHash);
         
@@ -2315,7 +2368,7 @@ EXTERN_C const IID IID_IISDB_SDT;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2323,15 +2376,15 @@ EXTERN_C const IID IID_IISDB_SDT;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IISDB_SDT * This);
+            __RPC__in IISDB_SDT * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IISDB_SDT * This);
+            __RPC__in IISDB_SDT * This);
         
         DECLSPEC_XFGVIRT(IDVB_SDT, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][in] */ 
             _In_  ISectionList *pSectionList,
             /* [annotation][in] */ 
@@ -2339,31 +2392,31 @@ EXTERN_C const IID IID_IISDB_SDT;
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetVersionNumber)
         HRESULT ( STDMETHODCALLTYPE *GetVersionNumber )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetTransportStreamId)
         HRESULT ( STDMETHODCALLTYPE *GetTransportStreamId )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetOriginalNetworkId)
         HRESULT ( STDMETHODCALLTYPE *GetOriginalNetworkId )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetRecordServiceId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordServiceId )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2371,7 +2424,7 @@ EXTERN_C const IID IID_IISDB_SDT;
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetRecordEITScheduleFlag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordEITScheduleFlag )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2379,7 +2432,7 @@ EXTERN_C const IID IID_IISDB_SDT;
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetRecordEITPresentFollowingFlag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordEITPresentFollowingFlag )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2387,7 +2440,7 @@ EXTERN_C const IID IID_IISDB_SDT;
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetRecordRunningStatus)
         HRESULT ( STDMETHODCALLTYPE *GetRecordRunningStatus )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2395,7 +2448,7 @@ EXTERN_C const IID IID_IISDB_SDT;
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetRecordFreeCAMode)
         HRESULT ( STDMETHODCALLTYPE *GetRecordFreeCAMode )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2403,7 +2456,7 @@ EXTERN_C const IID IID_IISDB_SDT;
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetRecordCountOfDescriptors)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCountOfDescriptors )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2411,7 +2464,7 @@ EXTERN_C const IID IID_IISDB_SDT;
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetRecordDescriptorByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByIndex )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -2421,7 +2474,7 @@ EXTERN_C const IID IID_IISDB_SDT;
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetRecordDescriptorByTag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByTag )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -2433,35 +2486,35 @@ EXTERN_C const IID IID_IISDB_SDT;
         
         DECLSPEC_XFGVIRT(IDVB_SDT, RegisterForNextTable)
         HRESULT ( STDMETHODCALLTYPE *RegisterForNextTable )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][in] */ 
             _In_  HANDLE hNextTableAvailable);
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetNextTable)
         HRESULT ( STDMETHODCALLTYPE *GetNextTable )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][out] */ 
             _Out_  IDVB_SDT **ppSDT);
         
         DECLSPEC_XFGVIRT(IDVB_SDT, RegisterForWhenCurrent)
         HRESULT ( STDMETHODCALLTYPE *RegisterForWhenCurrent )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][in] */ 
             _In_  HANDLE hNextTableIsCurrent);
         
         DECLSPEC_XFGVIRT(IDVB_SDT, ConvertNextToCurrent)
         HRESULT ( STDMETHODCALLTYPE *ConvertNextToCurrent )( 
-            IISDB_SDT * This);
+            __RPC__in IISDB_SDT * This);
         
         DECLSPEC_XFGVIRT(IDVB_SDT, GetVersionHash)
         HRESULT ( STDMETHODCALLTYPE *GetVersionHash )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVersionHash);
         
         DECLSPEC_XFGVIRT(IISDB_SDT, GetRecordEITUserDefinedFlags)
         HRESULT ( STDMETHODCALLTYPE *GetRecordEITUserDefinedFlags )( 
-            IISDB_SDT * This,
+            __RPC__in IISDB_SDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2691,7 +2744,7 @@ EXTERN_C const IID IID_IDVB_EIT;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2699,15 +2752,15 @@ EXTERN_C const IID IID_IDVB_EIT;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDVB_EIT * This);
+            __RPC__in IDVB_EIT * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDVB_EIT * This);
+            __RPC__in IDVB_EIT * This);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][in] */ 
             _In_  ISectionList *pSectionList,
             /* [annotation][in] */ 
@@ -2715,49 +2768,49 @@ EXTERN_C const IID IID_IDVB_EIT;
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetVersionNumber)
         HRESULT ( STDMETHODCALLTYPE *GetVersionNumber )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetServiceId)
         HRESULT ( STDMETHODCALLTYPE *GetServiceId )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetTransportStreamId)
         HRESULT ( STDMETHODCALLTYPE *GetTransportStreamId )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetOriginalNetworkId)
         HRESULT ( STDMETHODCALLTYPE *GetOriginalNetworkId )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetSegmentLastSectionNumber)
         HRESULT ( STDMETHODCALLTYPE *GetSegmentLastSectionNumber )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetLastTableId)
         HRESULT ( STDMETHODCALLTYPE *GetLastTableId )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetRecordEventId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordEventId )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2765,7 +2818,7 @@ EXTERN_C const IID IID_IDVB_EIT;
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetRecordStartTime)
         HRESULT ( STDMETHODCALLTYPE *GetRecordStartTime )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2773,7 +2826,7 @@ EXTERN_C const IID IID_IDVB_EIT;
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetRecordDuration)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDuration )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2781,7 +2834,7 @@ EXTERN_C const IID IID_IDVB_EIT;
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetRecordRunningStatus)
         HRESULT ( STDMETHODCALLTYPE *GetRecordRunningStatus )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2789,7 +2842,7 @@ EXTERN_C const IID IID_IDVB_EIT;
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetRecordFreeCAMode)
         HRESULT ( STDMETHODCALLTYPE *GetRecordFreeCAMode )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2797,7 +2850,7 @@ EXTERN_C const IID IID_IDVB_EIT;
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetRecordCountOfDescriptors)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCountOfDescriptors )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -2805,7 +2858,7 @@ EXTERN_C const IID IID_IDVB_EIT;
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetRecordDescriptorByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByIndex )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -2815,7 +2868,7 @@ EXTERN_C const IID IID_IDVB_EIT;
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetRecordDescriptorByTag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByTag )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -2827,29 +2880,29 @@ EXTERN_C const IID IID_IDVB_EIT;
         
         DECLSPEC_XFGVIRT(IDVB_EIT, RegisterForNextTable)
         HRESULT ( STDMETHODCALLTYPE *RegisterForNextTable )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][in] */ 
             _In_  HANDLE hNextTableAvailable);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetNextTable)
         HRESULT ( STDMETHODCALLTYPE *GetNextTable )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][out] */ 
             _Out_  IDVB_EIT **ppEIT);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, RegisterForWhenCurrent)
         HRESULT ( STDMETHODCALLTYPE *RegisterForWhenCurrent )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][in] */ 
             _In_  HANDLE hNextTableIsCurrent);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, ConvertNextToCurrent)
         HRESULT ( STDMETHODCALLTYPE *ConvertNextToCurrent )( 
-            IDVB_EIT * This);
+            __RPC__in IDVB_EIT * This);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetVersionHash)
         HRESULT ( STDMETHODCALLTYPE *GetVersionHash )( 
-            IDVB_EIT * This,
+            __RPC__in IDVB_EIT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVersionHash);
         
@@ -2988,7 +3041,7 @@ EXTERN_C const IID IID_IDVB_EIT2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -2996,15 +3049,15 @@ EXTERN_C const IID IID_IDVB_EIT2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDVB_EIT2 * This);
+            __RPC__in IDVB_EIT2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDVB_EIT2 * This);
+            __RPC__in IDVB_EIT2 * This);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][in] */ 
             _In_  ISectionList *pSectionList,
             /* [annotation][in] */ 
@@ -3012,49 +3065,49 @@ EXTERN_C const IID IID_IDVB_EIT2;
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetVersionNumber)
         HRESULT ( STDMETHODCALLTYPE *GetVersionNumber )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetServiceId)
         HRESULT ( STDMETHODCALLTYPE *GetServiceId )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetTransportStreamId)
         HRESULT ( STDMETHODCALLTYPE *GetTransportStreamId )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetOriginalNetworkId)
         HRESULT ( STDMETHODCALLTYPE *GetOriginalNetworkId )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetSegmentLastSectionNumber)
         HRESULT ( STDMETHODCALLTYPE *GetSegmentLastSectionNumber )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetLastTableId)
         HRESULT ( STDMETHODCALLTYPE *GetLastTableId )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetRecordEventId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordEventId )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -3062,7 +3115,7 @@ EXTERN_C const IID IID_IDVB_EIT2;
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetRecordStartTime)
         HRESULT ( STDMETHODCALLTYPE *GetRecordStartTime )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -3070,7 +3123,7 @@ EXTERN_C const IID IID_IDVB_EIT2;
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetRecordDuration)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDuration )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -3078,7 +3131,7 @@ EXTERN_C const IID IID_IDVB_EIT2;
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetRecordRunningStatus)
         HRESULT ( STDMETHODCALLTYPE *GetRecordRunningStatus )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -3086,7 +3139,7 @@ EXTERN_C const IID IID_IDVB_EIT2;
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetRecordFreeCAMode)
         HRESULT ( STDMETHODCALLTYPE *GetRecordFreeCAMode )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -3094,7 +3147,7 @@ EXTERN_C const IID IID_IDVB_EIT2;
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetRecordCountOfDescriptors)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCountOfDescriptors )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -3102,7 +3155,7 @@ EXTERN_C const IID IID_IDVB_EIT2;
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetRecordDescriptorByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByIndex )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -3112,7 +3165,7 @@ EXTERN_C const IID IID_IDVB_EIT2;
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetRecordDescriptorByTag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByTag )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -3124,35 +3177,35 @@ EXTERN_C const IID IID_IDVB_EIT2;
         
         DECLSPEC_XFGVIRT(IDVB_EIT, RegisterForNextTable)
         HRESULT ( STDMETHODCALLTYPE *RegisterForNextTable )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][in] */ 
             _In_  HANDLE hNextTableAvailable);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetNextTable)
         HRESULT ( STDMETHODCALLTYPE *GetNextTable )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][out] */ 
             _Out_  IDVB_EIT **ppEIT);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, RegisterForWhenCurrent)
         HRESULT ( STDMETHODCALLTYPE *RegisterForWhenCurrent )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][in] */ 
             _In_  HANDLE hNextTableIsCurrent);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, ConvertNextToCurrent)
         HRESULT ( STDMETHODCALLTYPE *ConvertNextToCurrent )( 
-            IDVB_EIT2 * This);
+            __RPC__in IDVB_EIT2 * This);
         
         DECLSPEC_XFGVIRT(IDVB_EIT, GetVersionHash)
         HRESULT ( STDMETHODCALLTYPE *GetVersionHash )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVersionHash);
         
         DECLSPEC_XFGVIRT(IDVB_EIT2, GetSegmentInfo)
         HRESULT ( STDMETHODCALLTYPE *GetSegmentInfo )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbTid,
             /* [annotation][out] */ 
@@ -3160,7 +3213,7 @@ EXTERN_C const IID IID_IDVB_EIT2;
         
         DECLSPEC_XFGVIRT(IDVB_EIT2, GetRecordSection)
         HRESULT ( STDMETHODCALLTYPE *GetRecordSection )( 
-            IDVB_EIT2 * This,
+            __RPC__in IDVB_EIT2 * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -3382,7 +3435,7 @@ EXTERN_C const IID IID_IDVB_BAT;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDVB_BAT * This,
+            __RPC__in IDVB_BAT * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3390,15 +3443,15 @@ EXTERN_C const IID IID_IDVB_BAT;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDVB_BAT * This);
+            __RPC__in IDVB_BAT * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDVB_BAT * This);
+            __RPC__in IDVB_BAT * This);
         
         DECLSPEC_XFGVIRT(IDVB_BAT, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IDVB_BAT * This,
+            __RPC__in IDVB_BAT * This,
             /* [annotation][in] */ 
             _In_  ISectionList *pSectionList,
             /* [annotation][in] */ 
@@ -3406,25 +3459,25 @@ EXTERN_C const IID IID_IDVB_BAT;
         
         DECLSPEC_XFGVIRT(IDVB_BAT, GetVersionNumber)
         HRESULT ( STDMETHODCALLTYPE *GetVersionNumber )( 
-            IDVB_BAT * This,
+            __RPC__in IDVB_BAT * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDVB_BAT, GetBouquetId)
         HRESULT ( STDMETHODCALLTYPE *GetBouquetId )( 
-            IDVB_BAT * This,
+            __RPC__in IDVB_BAT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDVB_BAT, GetCountOfTableDescriptors)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfTableDescriptors )( 
-            IDVB_BAT * This,
+            __RPC__in IDVB_BAT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IDVB_BAT, GetTableDescriptorByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetTableDescriptorByIndex )( 
-            IDVB_BAT * This,
+            __RPC__in IDVB_BAT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][in] */ 
@@ -3432,7 +3485,7 @@ EXTERN_C const IID IID_IDVB_BAT;
         
         DECLSPEC_XFGVIRT(IDVB_BAT, GetTableDescriptorByTag)
         HRESULT ( STDMETHODCALLTYPE *GetTableDescriptorByTag )( 
-            IDVB_BAT * This,
+            __RPC__in IDVB_BAT * This,
             /* [annotation][in] */ 
             _In_  BYTE bTag,
             /* [annotation][out][in] */ 
@@ -3442,13 +3495,13 @@ EXTERN_C const IID IID_IDVB_BAT;
         
         DECLSPEC_XFGVIRT(IDVB_BAT, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDVB_BAT * This,
+            __RPC__in IDVB_BAT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IDVB_BAT, GetRecordTransportStreamId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordTransportStreamId )( 
-            IDVB_BAT * This,
+            __RPC__in IDVB_BAT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -3456,7 +3509,7 @@ EXTERN_C const IID IID_IDVB_BAT;
         
         DECLSPEC_XFGVIRT(IDVB_BAT, GetRecordOriginalNetworkId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordOriginalNetworkId )( 
-            IDVB_BAT * This,
+            __RPC__in IDVB_BAT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -3464,7 +3517,7 @@ EXTERN_C const IID IID_IDVB_BAT;
         
         DECLSPEC_XFGVIRT(IDVB_BAT, GetRecordCountOfDescriptors)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCountOfDescriptors )( 
-            IDVB_BAT * This,
+            __RPC__in IDVB_BAT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -3472,7 +3525,7 @@ EXTERN_C const IID IID_IDVB_BAT;
         
         DECLSPEC_XFGVIRT(IDVB_BAT, GetRecordDescriptorByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByIndex )( 
-            IDVB_BAT * This,
+            __RPC__in IDVB_BAT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -3482,7 +3535,7 @@ EXTERN_C const IID IID_IDVB_BAT;
         
         DECLSPEC_XFGVIRT(IDVB_BAT, GetRecordDescriptorByTag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByTag )( 
-            IDVB_BAT * This,
+            __RPC__in IDVB_BAT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -3494,25 +3547,25 @@ EXTERN_C const IID IID_IDVB_BAT;
         
         DECLSPEC_XFGVIRT(IDVB_BAT, RegisterForNextTable)
         HRESULT ( STDMETHODCALLTYPE *RegisterForNextTable )( 
-            IDVB_BAT * This,
+            __RPC__in IDVB_BAT * This,
             /* [annotation][in] */ 
             _In_  HANDLE hNextTableAvailable);
         
         DECLSPEC_XFGVIRT(IDVB_BAT, GetNextTable)
         HRESULT ( STDMETHODCALLTYPE *GetNextTable )( 
-            IDVB_BAT * This,
+            __RPC__in IDVB_BAT * This,
             /* [annotation][out] */ 
             _Out_  IDVB_BAT **ppBAT);
         
         DECLSPEC_XFGVIRT(IDVB_BAT, RegisterForWhenCurrent)
         HRESULT ( STDMETHODCALLTYPE *RegisterForWhenCurrent )( 
-            IDVB_BAT * This,
+            __RPC__in IDVB_BAT * This,
             /* [annotation][in] */ 
             _In_  HANDLE hNextTableIsCurrent);
         
         DECLSPEC_XFGVIRT(IDVB_BAT, ConvertNextToCurrent)
         HRESULT ( STDMETHODCALLTYPE *ConvertNextToCurrent )( 
-            IDVB_BAT * This);
+            __RPC__in IDVB_BAT * This);
         
         END_INTERFACE
     } IDVB_BATVtbl;
@@ -3660,7 +3713,7 @@ EXTERN_C const IID IID_IDVB_RST;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDVB_RST * This,
+            __RPC__in IDVB_RST * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3668,27 +3721,27 @@ EXTERN_C const IID IID_IDVB_RST;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDVB_RST * This);
+            __RPC__in IDVB_RST * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDVB_RST * This);
+            __RPC__in IDVB_RST * This);
         
         DECLSPEC_XFGVIRT(IDVB_RST, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IDVB_RST * This,
+            __RPC__in IDVB_RST * This,
             /* [annotation][in] */ 
             _In_  ISectionList *pSectionList);
         
         DECLSPEC_XFGVIRT(IDVB_RST, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDVB_RST * This,
+            __RPC__in IDVB_RST * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IDVB_RST, GetRecordTransportStreamId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordTransportStreamId )( 
-            IDVB_RST * This,
+            __RPC__in IDVB_RST * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -3696,7 +3749,7 @@ EXTERN_C const IID IID_IDVB_RST;
         
         DECLSPEC_XFGVIRT(IDVB_RST, GetRecordOriginalNetworkId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordOriginalNetworkId )( 
-            IDVB_RST * This,
+            __RPC__in IDVB_RST * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -3704,7 +3757,7 @@ EXTERN_C const IID IID_IDVB_RST;
         
         DECLSPEC_XFGVIRT(IDVB_RST, GetRecordServiceId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordServiceId )( 
-            IDVB_RST * This,
+            __RPC__in IDVB_RST * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -3712,7 +3765,7 @@ EXTERN_C const IID IID_IDVB_RST;
         
         DECLSPEC_XFGVIRT(IDVB_RST, GetRecordEventId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordEventId )( 
-            IDVB_RST * This,
+            __RPC__in IDVB_RST * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -3720,7 +3773,7 @@ EXTERN_C const IID IID_IDVB_RST;
         
         DECLSPEC_XFGVIRT(IDVB_RST, GetRecordRunningStatus)
         HRESULT ( STDMETHODCALLTYPE *GetRecordRunningStatus )( 
-            IDVB_RST * This,
+            __RPC__in IDVB_RST * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -3819,7 +3872,7 @@ EXTERN_C const IID IID_IDVB_ST;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDVB_ST * This,
+            __RPC__in IDVB_ST * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3827,27 +3880,27 @@ EXTERN_C const IID IID_IDVB_ST;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDVB_ST * This);
+            __RPC__in IDVB_ST * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDVB_ST * This);
+            __RPC__in IDVB_ST * This);
         
         DECLSPEC_XFGVIRT(IDVB_ST, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IDVB_ST * This,
+            __RPC__in IDVB_ST * This,
             /* [annotation][in] */ 
             _In_  ISectionList *pSectionList);
         
         DECLSPEC_XFGVIRT(IDVB_ST, GetDataLength)
         HRESULT ( STDMETHODCALLTYPE *GetDataLength )( 
-            IDVB_ST * This,
+            __RPC__in IDVB_ST * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDVB_ST, GetData)
         HRESULT ( STDMETHODCALLTYPE *GetData )( 
-            IDVB_ST * This,
+            __RPC__in IDVB_ST * This,
             /* [annotation][out] */ 
             _Out_  BYTE **ppData);
         
@@ -3928,7 +3981,7 @@ EXTERN_C const IID IID_IDVB_TDT;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDVB_TDT * This,
+            __RPC__in IDVB_TDT * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3936,21 +3989,21 @@ EXTERN_C const IID IID_IDVB_TDT;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDVB_TDT * This);
+            __RPC__in IDVB_TDT * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDVB_TDT * This);
+            __RPC__in IDVB_TDT * This);
         
         DECLSPEC_XFGVIRT(IDVB_TDT, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IDVB_TDT * This,
+            __RPC__in IDVB_TDT * This,
             /* [annotation][in] */ 
             _In_  ISectionList *pSectionList);
         
         DECLSPEC_XFGVIRT(IDVB_TDT, GetUTCTime)
         HRESULT ( STDMETHODCALLTYPE *GetUTCTime )( 
-            IDVB_TDT * This,
+            __RPC__in IDVB_TDT * This,
             /* [annotation][out] */ 
             _Out_  MPEG_DATE_AND_TIME *pmdtVal);
         
@@ -4046,7 +4099,7 @@ EXTERN_C const IID IID_IDVB_TOT;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDVB_TOT * This,
+            __RPC__in IDVB_TOT * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4054,33 +4107,33 @@ EXTERN_C const IID IID_IDVB_TOT;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDVB_TOT * This);
+            __RPC__in IDVB_TOT * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDVB_TOT * This);
+            __RPC__in IDVB_TOT * This);
         
         DECLSPEC_XFGVIRT(IDVB_TOT, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IDVB_TOT * This,
+            __RPC__in IDVB_TOT * This,
             /* [annotation][in] */ 
             _In_  ISectionList *pSectionList);
         
         DECLSPEC_XFGVIRT(IDVB_TOT, GetUTCTime)
         HRESULT ( STDMETHODCALLTYPE *GetUTCTime )( 
-            IDVB_TOT * This,
+            __RPC__in IDVB_TOT * This,
             /* [annotation][out] */ 
             _Out_  MPEG_DATE_AND_TIME *pmdtVal);
         
         DECLSPEC_XFGVIRT(IDVB_TOT, GetCountOfTableDescriptors)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfTableDescriptors )( 
-            IDVB_TOT * This,
+            __RPC__in IDVB_TOT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IDVB_TOT, GetTableDescriptorByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetTableDescriptorByIndex )( 
-            IDVB_TOT * This,
+            __RPC__in IDVB_TOT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][out] */ 
@@ -4088,7 +4141,7 @@ EXTERN_C const IID IID_IDVB_TOT;
         
         DECLSPEC_XFGVIRT(IDVB_TOT, GetTableDescriptorByTag)
         HRESULT ( STDMETHODCALLTYPE *GetTableDescriptorByTag )( 
-            IDVB_TOT * This,
+            __RPC__in IDVB_TOT * This,
             /* [annotation][in] */ 
             _In_  BYTE bTag,
             /* [annotation][out][in] */ 
@@ -4179,7 +4232,7 @@ EXTERN_C const IID IID_IDVB_DIT;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDVB_DIT * This,
+            __RPC__in IDVB_DIT * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4187,21 +4240,21 @@ EXTERN_C const IID IID_IDVB_DIT;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDVB_DIT * This);
+            __RPC__in IDVB_DIT * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDVB_DIT * This);
+            __RPC__in IDVB_DIT * This);
         
         DECLSPEC_XFGVIRT(IDVB_DIT, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IDVB_DIT * This,
+            __RPC__in IDVB_DIT * This,
             /* [annotation][in] */ 
             _In_  ISectionList *pSectionList);
         
         DECLSPEC_XFGVIRT(IDVB_DIT, GetTransitionFlag)
         HRESULT ( STDMETHODCALLTYPE *GetTransitionFlag )( 
-            IDVB_DIT * This,
+            __RPC__in IDVB_DIT * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfVal);
         
@@ -4355,7 +4408,7 @@ EXTERN_C const IID IID_IDVB_SIT;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDVB_SIT * This,
+            __RPC__in IDVB_SIT * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4363,15 +4416,15 @@ EXTERN_C const IID IID_IDVB_SIT;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDVB_SIT * This);
+            __RPC__in IDVB_SIT * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDVB_SIT * This);
+            __RPC__in IDVB_SIT * This);
         
         DECLSPEC_XFGVIRT(IDVB_SIT, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IDVB_SIT * This,
+            __RPC__in IDVB_SIT * This,
             /* [annotation][in] */ 
             _In_  ISectionList *pSectionList,
             /* [annotation][in] */ 
@@ -4379,19 +4432,19 @@ EXTERN_C const IID IID_IDVB_SIT;
         
         DECLSPEC_XFGVIRT(IDVB_SIT, GetVersionNumber)
         HRESULT ( STDMETHODCALLTYPE *GetVersionNumber )( 
-            IDVB_SIT * This,
+            __RPC__in IDVB_SIT * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDVB_SIT, GetCountOfTableDescriptors)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfTableDescriptors )( 
-            IDVB_SIT * This,
+            __RPC__in IDVB_SIT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IDVB_SIT, GetTableDescriptorByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetTableDescriptorByIndex )( 
-            IDVB_SIT * This,
+            __RPC__in IDVB_SIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][out] */ 
@@ -4399,7 +4452,7 @@ EXTERN_C const IID IID_IDVB_SIT;
         
         DECLSPEC_XFGVIRT(IDVB_SIT, GetTableDescriptorByTag)
         HRESULT ( STDMETHODCALLTYPE *GetTableDescriptorByTag )( 
-            IDVB_SIT * This,
+            __RPC__in IDVB_SIT * This,
             /* [annotation][in] */ 
             _In_  BYTE bTag,
             /* [annotation][out][in] */ 
@@ -4409,13 +4462,13 @@ EXTERN_C const IID IID_IDVB_SIT;
         
         DECLSPEC_XFGVIRT(IDVB_SIT, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDVB_SIT * This,
+            __RPC__in IDVB_SIT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IDVB_SIT, GetRecordServiceId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordServiceId )( 
-            IDVB_SIT * This,
+            __RPC__in IDVB_SIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -4423,7 +4476,7 @@ EXTERN_C const IID IID_IDVB_SIT;
         
         DECLSPEC_XFGVIRT(IDVB_SIT, GetRecordRunningStatus)
         HRESULT ( STDMETHODCALLTYPE *GetRecordRunningStatus )( 
-            IDVB_SIT * This,
+            __RPC__in IDVB_SIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -4431,7 +4484,7 @@ EXTERN_C const IID IID_IDVB_SIT;
         
         DECLSPEC_XFGVIRT(IDVB_SIT, GetRecordCountOfDescriptors)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCountOfDescriptors )( 
-            IDVB_SIT * This,
+            __RPC__in IDVB_SIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -4439,7 +4492,7 @@ EXTERN_C const IID IID_IDVB_SIT;
         
         DECLSPEC_XFGVIRT(IDVB_SIT, GetRecordDescriptorByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByIndex )( 
-            IDVB_SIT * This,
+            __RPC__in IDVB_SIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -4449,7 +4502,7 @@ EXTERN_C const IID IID_IDVB_SIT;
         
         DECLSPEC_XFGVIRT(IDVB_SIT, GetRecordDescriptorByTag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByTag )( 
-            IDVB_SIT * This,
+            __RPC__in IDVB_SIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -4461,13 +4514,13 @@ EXTERN_C const IID IID_IDVB_SIT;
         
         DECLSPEC_XFGVIRT(IDVB_SIT, RegisterForNextTable)
         HRESULT ( STDMETHODCALLTYPE *RegisterForNextTable )( 
-            IDVB_SIT * This,
+            __RPC__in IDVB_SIT * This,
             /* [annotation][in] */ 
             _In_  HANDLE hNextTableAvailable);
         
         DECLSPEC_XFGVIRT(IDVB_SIT, GetNextTable)
         HRESULT ( STDMETHODCALLTYPE *GetNextTable )( 
-            IDVB_SIT * This,
+            __RPC__in IDVB_SIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTimeout,
             /* [annotation][out] */ 
@@ -4475,13 +4528,13 @@ EXTERN_C const IID IID_IDVB_SIT;
         
         DECLSPEC_XFGVIRT(IDVB_SIT, RegisterForWhenCurrent)
         HRESULT ( STDMETHODCALLTYPE *RegisterForWhenCurrent )( 
-            IDVB_SIT * This,
+            __RPC__in IDVB_SIT * This,
             /* [annotation][in] */ 
             _In_  HANDLE hNextTableIsCurrent);
         
         DECLSPEC_XFGVIRT(IDVB_SIT, ConvertNextToCurrent)
         HRESULT ( STDMETHODCALLTYPE *ConvertNextToCurrent )( 
-            IDVB_SIT * This);
+            __RPC__in IDVB_SIT * This);
         
         END_INTERFACE
     } IDVB_SITVtbl;
@@ -4662,7 +4715,7 @@ EXTERN_C const IID IID_IISDB_BIT;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IISDB_BIT * This,
+            __RPC__in IISDB_BIT * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4670,15 +4723,15 @@ EXTERN_C const IID IID_IISDB_BIT;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IISDB_BIT * This);
+            __RPC__in IISDB_BIT * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IISDB_BIT * This);
+            __RPC__in IISDB_BIT * This);
         
         DECLSPEC_XFGVIRT(IISDB_BIT, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IISDB_BIT * This,
+            __RPC__in IISDB_BIT * This,
             /* [annotation][in] */ 
             _In_  ISectionList *pSectionList,
             /* [annotation][in] */ 
@@ -4686,31 +4739,31 @@ EXTERN_C const IID IID_IISDB_BIT;
         
         DECLSPEC_XFGVIRT(IISDB_BIT, GetVersionNumber)
         HRESULT ( STDMETHODCALLTYPE *GetVersionNumber )( 
-            IISDB_BIT * This,
+            __RPC__in IISDB_BIT * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IISDB_BIT, GetOriginalNetworkId)
         HRESULT ( STDMETHODCALLTYPE *GetOriginalNetworkId )( 
-            IISDB_BIT * This,
+            __RPC__in IISDB_BIT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IISDB_BIT, GetBroadcastViewPropriety)
         HRESULT ( STDMETHODCALLTYPE *GetBroadcastViewPropriety )( 
-            IISDB_BIT * This,
+            __RPC__in IISDB_BIT * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IISDB_BIT, GetCountOfTableDescriptors)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfTableDescriptors )( 
-            IISDB_BIT * This,
+            __RPC__in IISDB_BIT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IISDB_BIT, GetTableDescriptorByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetTableDescriptorByIndex )( 
-            IISDB_BIT * This,
+            __RPC__in IISDB_BIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][out] */ 
@@ -4718,7 +4771,7 @@ EXTERN_C const IID IID_IISDB_BIT;
         
         DECLSPEC_XFGVIRT(IISDB_BIT, GetTableDescriptorByTag)
         HRESULT ( STDMETHODCALLTYPE *GetTableDescriptorByTag )( 
-            IISDB_BIT * This,
+            __RPC__in IISDB_BIT * This,
             /* [annotation][in] */ 
             _In_  BYTE bTag,
             /* [annotation][out][in] */ 
@@ -4728,13 +4781,13 @@ EXTERN_C const IID IID_IISDB_BIT;
         
         DECLSPEC_XFGVIRT(IISDB_BIT, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IISDB_BIT * This,
+            __RPC__in IISDB_BIT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IISDB_BIT, GetRecordBroadcasterId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordBroadcasterId )( 
-            IISDB_BIT * This,
+            __RPC__in IISDB_BIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -4742,7 +4795,7 @@ EXTERN_C const IID IID_IISDB_BIT;
         
         DECLSPEC_XFGVIRT(IISDB_BIT, GetRecordCountOfDescriptors)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCountOfDescriptors )( 
-            IISDB_BIT * This,
+            __RPC__in IISDB_BIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -4750,7 +4803,7 @@ EXTERN_C const IID IID_IISDB_BIT;
         
         DECLSPEC_XFGVIRT(IISDB_BIT, GetRecordDescriptorByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByIndex )( 
-            IISDB_BIT * This,
+            __RPC__in IISDB_BIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -4760,7 +4813,7 @@ EXTERN_C const IID IID_IISDB_BIT;
         
         DECLSPEC_XFGVIRT(IISDB_BIT, GetRecordDescriptorByTag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByTag )( 
-            IISDB_BIT * This,
+            __RPC__in IISDB_BIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -4772,7 +4825,7 @@ EXTERN_C const IID IID_IISDB_BIT;
         
         DECLSPEC_XFGVIRT(IISDB_BIT, GetVersionHash)
         HRESULT ( STDMETHODCALLTYPE *GetVersionHash )( 
-            IISDB_BIT * This,
+            __RPC__in IISDB_BIT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVersionHash);
         
@@ -4963,7 +5016,7 @@ EXTERN_C const IID IID_IISDB_NBIT;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IISDB_NBIT * This,
+            __RPC__in IISDB_NBIT * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4971,15 +5024,15 @@ EXTERN_C const IID IID_IISDB_NBIT;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IISDB_NBIT * This);
+            __RPC__in IISDB_NBIT * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IISDB_NBIT * This);
+            __RPC__in IISDB_NBIT * This);
         
         DECLSPEC_XFGVIRT(IISDB_NBIT, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IISDB_NBIT * This,
+            __RPC__in IISDB_NBIT * This,
             /* [annotation][in] */ 
             _In_  ISectionList *pSectionList,
             /* [annotation][in] */ 
@@ -4987,25 +5040,25 @@ EXTERN_C const IID IID_IISDB_NBIT;
         
         DECLSPEC_XFGVIRT(IISDB_NBIT, GetVersionNumber)
         HRESULT ( STDMETHODCALLTYPE *GetVersionNumber )( 
-            IISDB_NBIT * This,
+            __RPC__in IISDB_NBIT * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IISDB_NBIT, GetOriginalNetworkId)
         HRESULT ( STDMETHODCALLTYPE *GetOriginalNetworkId )( 
-            IISDB_NBIT * This,
+            __RPC__in IISDB_NBIT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IISDB_NBIT, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IISDB_NBIT * This,
+            __RPC__in IISDB_NBIT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IISDB_NBIT, GetRecordInformationId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordInformationId )( 
-            IISDB_NBIT * This,
+            __RPC__in IISDB_NBIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -5013,7 +5066,7 @@ EXTERN_C const IID IID_IISDB_NBIT;
         
         DECLSPEC_XFGVIRT(IISDB_NBIT, GetRecordInformationType)
         HRESULT ( STDMETHODCALLTYPE *GetRecordInformationType )( 
-            IISDB_NBIT * This,
+            __RPC__in IISDB_NBIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -5021,7 +5074,7 @@ EXTERN_C const IID IID_IISDB_NBIT;
         
         DECLSPEC_XFGVIRT(IISDB_NBIT, GetRecordDescriptionBodyLocation)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptionBodyLocation )( 
-            IISDB_NBIT * This,
+            __RPC__in IISDB_NBIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -5029,7 +5082,7 @@ EXTERN_C const IID IID_IISDB_NBIT;
         
         DECLSPEC_XFGVIRT(IISDB_NBIT, GetRecordMessageSectionNumber)
         HRESULT ( STDMETHODCALLTYPE *GetRecordMessageSectionNumber )( 
-            IISDB_NBIT * This,
+            __RPC__in IISDB_NBIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -5037,7 +5090,7 @@ EXTERN_C const IID IID_IISDB_NBIT;
         
         DECLSPEC_XFGVIRT(IISDB_NBIT, GetRecordUserDefined)
         HRESULT ( STDMETHODCALLTYPE *GetRecordUserDefined )( 
-            IISDB_NBIT * This,
+            __RPC__in IISDB_NBIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -5045,7 +5098,7 @@ EXTERN_C const IID IID_IISDB_NBIT;
         
         DECLSPEC_XFGVIRT(IISDB_NBIT, GetRecordNumberOfKeys)
         HRESULT ( STDMETHODCALLTYPE *GetRecordNumberOfKeys )( 
-            IISDB_NBIT * This,
+            __RPC__in IISDB_NBIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -5053,7 +5106,7 @@ EXTERN_C const IID IID_IISDB_NBIT;
         
         DECLSPEC_XFGVIRT(IISDB_NBIT, GetRecordKeys)
         HRESULT ( STDMETHODCALLTYPE *GetRecordKeys )( 
-            IISDB_NBIT * This,
+            __RPC__in IISDB_NBIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -5061,7 +5114,7 @@ EXTERN_C const IID IID_IISDB_NBIT;
         
         DECLSPEC_XFGVIRT(IISDB_NBIT, GetRecordCountOfDescriptors)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCountOfDescriptors )( 
-            IISDB_NBIT * This,
+            __RPC__in IISDB_NBIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -5069,7 +5122,7 @@ EXTERN_C const IID IID_IISDB_NBIT;
         
         DECLSPEC_XFGVIRT(IISDB_NBIT, GetRecordDescriptorByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByIndex )( 
-            IISDB_NBIT * This,
+            __RPC__in IISDB_NBIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -5079,7 +5132,7 @@ EXTERN_C const IID IID_IISDB_NBIT;
         
         DECLSPEC_XFGVIRT(IISDB_NBIT, GetRecordDescriptorByTag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByTag )( 
-            IISDB_NBIT * This,
+            __RPC__in IISDB_NBIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -5091,7 +5144,7 @@ EXTERN_C const IID IID_IISDB_NBIT;
         
         DECLSPEC_XFGVIRT(IISDB_NBIT, GetVersionHash)
         HRESULT ( STDMETHODCALLTYPE *GetVersionHash )( 
-            IISDB_NBIT * This,
+            __RPC__in IISDB_NBIT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVersionHash);
         
@@ -5260,7 +5313,7 @@ EXTERN_C const IID IID_IISDB_LDT;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IISDB_LDT * This,
+            __RPC__in IISDB_LDT * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5268,15 +5321,15 @@ EXTERN_C const IID IID_IISDB_LDT;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IISDB_LDT * This);
+            __RPC__in IISDB_LDT * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IISDB_LDT * This);
+            __RPC__in IISDB_LDT * This);
         
         DECLSPEC_XFGVIRT(IISDB_LDT, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IISDB_LDT * This,
+            __RPC__in IISDB_LDT * This,
             /* [annotation][in] */ 
             _In_  ISectionList *pSectionList,
             /* [annotation][in] */ 
@@ -5284,37 +5337,37 @@ EXTERN_C const IID IID_IISDB_LDT;
         
         DECLSPEC_XFGVIRT(IISDB_LDT, GetVersionNumber)
         HRESULT ( STDMETHODCALLTYPE *GetVersionNumber )( 
-            IISDB_LDT * This,
+            __RPC__in IISDB_LDT * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IISDB_LDT, GetOriginalServiceId)
         HRESULT ( STDMETHODCALLTYPE *GetOriginalServiceId )( 
-            IISDB_LDT * This,
+            __RPC__in IISDB_LDT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IISDB_LDT, GetTransportStreamId)
         HRESULT ( STDMETHODCALLTYPE *GetTransportStreamId )( 
-            IISDB_LDT * This,
+            __RPC__in IISDB_LDT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IISDB_LDT, GetOriginalNetworkId)
         HRESULT ( STDMETHODCALLTYPE *GetOriginalNetworkId )( 
-            IISDB_LDT * This,
+            __RPC__in IISDB_LDT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IISDB_LDT, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IISDB_LDT * This,
+            __RPC__in IISDB_LDT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IISDB_LDT, GetRecordDescriptionId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptionId )( 
-            IISDB_LDT * This,
+            __RPC__in IISDB_LDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -5322,7 +5375,7 @@ EXTERN_C const IID IID_IISDB_LDT;
         
         DECLSPEC_XFGVIRT(IISDB_LDT, GetRecordCountOfDescriptors)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCountOfDescriptors )( 
-            IISDB_LDT * This,
+            __RPC__in IISDB_LDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -5330,7 +5383,7 @@ EXTERN_C const IID IID_IISDB_LDT;
         
         DECLSPEC_XFGVIRT(IISDB_LDT, GetRecordDescriptorByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByIndex )( 
-            IISDB_LDT * This,
+            __RPC__in IISDB_LDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -5340,7 +5393,7 @@ EXTERN_C const IID IID_IISDB_LDT;
         
         DECLSPEC_XFGVIRT(IISDB_LDT, GetRecordDescriptorByTag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByTag )( 
-            IISDB_LDT * This,
+            __RPC__in IISDB_LDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -5352,7 +5405,7 @@ EXTERN_C const IID IID_IISDB_LDT;
         
         DECLSPEC_XFGVIRT(IISDB_LDT, GetVersionHash)
         HRESULT ( STDMETHODCALLTYPE *GetVersionHash )( 
-            IISDB_LDT * This,
+            __RPC__in IISDB_LDT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVersionHash);
         
@@ -5565,7 +5618,7 @@ EXTERN_C const IID IID_IISDB_SDTT;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5573,15 +5626,15 @@ EXTERN_C const IID IID_IISDB_SDTT;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IISDB_SDTT * This);
+            __RPC__in IISDB_SDTT * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IISDB_SDTT * This);
+            __RPC__in IISDB_SDTT * This);
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][in] */ 
             _In_  ISectionList *pSectionList,
             /* [annotation][in] */ 
@@ -5589,43 +5642,43 @@ EXTERN_C const IID IID_IISDB_SDTT;
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetVersionNumber)
         HRESULT ( STDMETHODCALLTYPE *GetVersionNumber )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetTableIdExt)
         HRESULT ( STDMETHODCALLTYPE *GetTableIdExt )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetTransportStreamId)
         HRESULT ( STDMETHODCALLTYPE *GetTransportStreamId )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetOriginalNetworkId)
         HRESULT ( STDMETHODCALLTYPE *GetOriginalNetworkId )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetServiceId)
         HRESULT ( STDMETHODCALLTYPE *GetServiceId )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetRecordGroup)
         HRESULT ( STDMETHODCALLTYPE *GetRecordGroup )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -5633,7 +5686,7 @@ EXTERN_C const IID IID_IISDB_SDTT;
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetRecordTargetVersion)
         HRESULT ( STDMETHODCALLTYPE *GetRecordTargetVersion )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -5641,7 +5694,7 @@ EXTERN_C const IID IID_IISDB_SDTT;
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetRecordNewVersion)
         HRESULT ( STDMETHODCALLTYPE *GetRecordNewVersion )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -5649,7 +5702,7 @@ EXTERN_C const IID IID_IISDB_SDTT;
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetRecordDownloadLevel)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDownloadLevel )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -5657,7 +5710,7 @@ EXTERN_C const IID IID_IISDB_SDTT;
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetRecordVersionIndicator)
         HRESULT ( STDMETHODCALLTYPE *GetRecordVersionIndicator )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -5665,7 +5718,7 @@ EXTERN_C const IID IID_IISDB_SDTT;
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetRecordScheduleTimeShiftInformation)
         HRESULT ( STDMETHODCALLTYPE *GetRecordScheduleTimeShiftInformation )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -5673,7 +5726,7 @@ EXTERN_C const IID IID_IISDB_SDTT;
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetRecordCountOfSchedules)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCountOfSchedules )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -5681,7 +5734,7 @@ EXTERN_C const IID IID_IISDB_SDTT;
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetRecordStartTimeByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetRecordStartTimeByIndex )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -5691,7 +5744,7 @@ EXTERN_C const IID IID_IISDB_SDTT;
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetRecordDurationByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDurationByIndex )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -5701,7 +5754,7 @@ EXTERN_C const IID IID_IISDB_SDTT;
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetRecordCountOfDescriptors)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCountOfDescriptors )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -5709,7 +5762,7 @@ EXTERN_C const IID IID_IISDB_SDTT;
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetRecordDescriptorByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByIndex )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -5719,7 +5772,7 @@ EXTERN_C const IID IID_IISDB_SDTT;
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetRecordDescriptorByTag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByTag )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -5731,7 +5784,7 @@ EXTERN_C const IID IID_IISDB_SDTT;
         
         DECLSPEC_XFGVIRT(IISDB_SDTT, GetVersionHash)
         HRESULT ( STDMETHODCALLTYPE *GetVersionHash )( 
-            IISDB_SDTT * This,
+            __RPC__in IISDB_SDTT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVersionHash);
         
@@ -5913,7 +5966,7 @@ EXTERN_C const IID IID_IISDB_CDT;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IISDB_CDT * This,
+            __RPC__in IISDB_CDT * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5921,15 +5974,15 @@ EXTERN_C const IID IID_IISDB_CDT;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IISDB_CDT * This);
+            __RPC__in IISDB_CDT * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IISDB_CDT * This);
+            __RPC__in IISDB_CDT * This);
         
         DECLSPEC_XFGVIRT(IISDB_CDT, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IISDB_CDT * This,
+            __RPC__in IISDB_CDT * This,
             /* [annotation][in] */ 
             _In_  ISectionList *pSectionList,
             /* [annotation][in] */ 
@@ -5939,43 +5992,43 @@ EXTERN_C const IID IID_IISDB_CDT;
         
         DECLSPEC_XFGVIRT(IISDB_CDT, GetVersionNumber)
         HRESULT ( STDMETHODCALLTYPE *GetVersionNumber )( 
-            IISDB_CDT * This,
+            __RPC__in IISDB_CDT * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IISDB_CDT, GetDownloadDataId)
         HRESULT ( STDMETHODCALLTYPE *GetDownloadDataId )( 
-            IISDB_CDT * This,
+            __RPC__in IISDB_CDT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IISDB_CDT, GetSectionNumber)
         HRESULT ( STDMETHODCALLTYPE *GetSectionNumber )( 
-            IISDB_CDT * This,
+            __RPC__in IISDB_CDT * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IISDB_CDT, GetOriginalNetworkId)
         HRESULT ( STDMETHODCALLTYPE *GetOriginalNetworkId )( 
-            IISDB_CDT * This,
+            __RPC__in IISDB_CDT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IISDB_CDT, GetDataType)
         HRESULT ( STDMETHODCALLTYPE *GetDataType )( 
-            IISDB_CDT * This,
+            __RPC__in IISDB_CDT * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IISDB_CDT, GetCountOfTableDescriptors)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfTableDescriptors )( 
-            IISDB_CDT * This,
+            __RPC__in IISDB_CDT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IISDB_CDT, GetTableDescriptorByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetTableDescriptorByIndex )( 
-            IISDB_CDT * This,
+            __RPC__in IISDB_CDT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][out] */ 
@@ -5983,7 +6036,7 @@ EXTERN_C const IID IID_IISDB_CDT;
         
         DECLSPEC_XFGVIRT(IISDB_CDT, GetTableDescriptorByTag)
         HRESULT ( STDMETHODCALLTYPE *GetTableDescriptorByTag )( 
-            IISDB_CDT * This,
+            __RPC__in IISDB_CDT * This,
             /* [annotation][in] */ 
             _In_  BYTE bTag,
             /* [annotation][out][in] */ 
@@ -5993,19 +6046,19 @@ EXTERN_C const IID IID_IISDB_CDT;
         
         DECLSPEC_XFGVIRT(IISDB_CDT, GetSizeOfDataModule)
         HRESULT ( STDMETHODCALLTYPE *GetSizeOfDataModule )( 
-            IISDB_CDT * This,
+            __RPC__in IISDB_CDT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IISDB_CDT, GetDataModule)
         HRESULT ( STDMETHODCALLTYPE *GetDataModule )( 
-            IISDB_CDT * This,
+            __RPC__in IISDB_CDT * This,
             /* [annotation][out] */ 
             _Out_  BYTE **pbData);
         
         DECLSPEC_XFGVIRT(IISDB_CDT, GetVersionHash)
         HRESULT ( STDMETHODCALLTYPE *GetVersionHash )( 
-            IISDB_CDT * This,
+            __RPC__in IISDB_CDT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVersionHash);
         
@@ -6115,13 +6168,17 @@ EXTERN_C const IID IID_IISDB_EMM;
             _Out_  BYTE *pbBuffer) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSharedEmmMessage( 
-            WORD *pwLength,
-            BYTE **ppbMessage) = 0;
+            /* [annotation][out] */ 
+            _Out_  WORD *pwLength,
+            /* [annotation][out] */ 
+            _Out_  BYTE **ppbMessage) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetIndividualEmmMessage( 
-            IUnknown *pUnknown,
-            WORD *pwLength,
-            BYTE **ppbMessage) = 0;
+            __RPC__in_opt IUnknown *pUnknown,
+            /* [annotation][out] */ 
+            _Out_  WORD *pwLength,
+            /* [annotation][out] */ 
+            _Out_  BYTE **ppbMessage) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetVersionHash( 
             /* [annotation][out] */ 
@@ -6138,7 +6195,7 @@ EXTERN_C const IID IID_IISDB_EMM;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IISDB_EMM * This,
+            __RPC__in IISDB_EMM * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6146,15 +6203,15 @@ EXTERN_C const IID IID_IISDB_EMM;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IISDB_EMM * This);
+            __RPC__in IISDB_EMM * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IISDB_EMM * This);
+            __RPC__in IISDB_EMM * This);
         
         DECLSPEC_XFGVIRT(IISDB_EMM, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IISDB_EMM * This,
+            __RPC__in IISDB_EMM * This,
             /* [annotation][in] */ 
             _In_  ISectionList *pSectionList,
             /* [annotation][in] */ 
@@ -6162,19 +6219,19 @@ EXTERN_C const IID IID_IISDB_EMM;
         
         DECLSPEC_XFGVIRT(IISDB_EMM, GetVersionNumber)
         HRESULT ( STDMETHODCALLTYPE *GetVersionNumber )( 
-            IISDB_EMM * This,
+            __RPC__in IISDB_EMM * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IISDB_EMM, GetTableIdExtension)
         HRESULT ( STDMETHODCALLTYPE *GetTableIdExtension )( 
-            IISDB_EMM * This,
+            __RPC__in IISDB_EMM * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IISDB_EMM, GetDataBytes)
         HRESULT ( STDMETHODCALLTYPE *GetDataBytes )( 
-            IISDB_EMM * This,
+            __RPC__in IISDB_EMM * This,
             /* [annotation][out][in] */ 
             _Inout_  WORD *pwBufferLength,
             /* [annotation][out] */ 
@@ -6182,20 +6239,24 @@ EXTERN_C const IID IID_IISDB_EMM;
         
         DECLSPEC_XFGVIRT(IISDB_EMM, GetSharedEmmMessage)
         HRESULT ( STDMETHODCALLTYPE *GetSharedEmmMessage )( 
-            IISDB_EMM * This,
-            WORD *pwLength,
-            BYTE **ppbMessage);
+            __RPC__in IISDB_EMM * This,
+            /* [annotation][out] */ 
+            _Out_  WORD *pwLength,
+            /* [annotation][out] */ 
+            _Out_  BYTE **ppbMessage);
         
         DECLSPEC_XFGVIRT(IISDB_EMM, GetIndividualEmmMessage)
         HRESULT ( STDMETHODCALLTYPE *GetIndividualEmmMessage )( 
-            IISDB_EMM * This,
-            IUnknown *pUnknown,
-            WORD *pwLength,
-            BYTE **ppbMessage);
+            __RPC__in IISDB_EMM * This,
+            __RPC__in_opt IUnknown *pUnknown,
+            /* [annotation][out] */ 
+            _Out_  WORD *pwLength,
+            /* [annotation][out] */ 
+            _Out_  BYTE **ppbMessage);
         
         DECLSPEC_XFGVIRT(IISDB_EMM, GetVersionHash)
         HRESULT ( STDMETHODCALLTYPE *GetVersionHash )( 
-            IISDB_EMM * This,
+            __RPC__in IISDB_EMM * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVersionHash);
         
@@ -6310,7 +6371,7 @@ EXTERN_C const IID IID_IDvbServiceAttributeDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbServiceAttributeDescriptor * This,
+            __RPC__in IDvbServiceAttributeDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6318,33 +6379,33 @@ EXTERN_C const IID IID_IDvbServiceAttributeDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbServiceAttributeDescriptor * This);
+            __RPC__in IDvbServiceAttributeDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbServiceAttributeDescriptor * This);
+            __RPC__in IDvbServiceAttributeDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbServiceAttributeDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbServiceAttributeDescriptor * This,
+            __RPC__in IDvbServiceAttributeDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbServiceAttributeDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbServiceAttributeDescriptor * This,
+            __RPC__in IDvbServiceAttributeDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbServiceAttributeDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDvbServiceAttributeDescriptor * This,
+            __RPC__in IDvbServiceAttributeDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbServiceAttributeDescriptor, GetRecordServiceId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordServiceId )( 
-            IDvbServiceAttributeDescriptor * This,
+            __RPC__in IDvbServiceAttributeDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -6352,7 +6413,7 @@ EXTERN_C const IID IID_IDvbServiceAttributeDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbServiceAttributeDescriptor, GetRecordNumericSelectionFlag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordNumericSelectionFlag )( 
-            IDvbServiceAttributeDescriptor * This,
+            __RPC__in IDvbServiceAttributeDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -6360,7 +6421,7 @@ EXTERN_C const IID IID_IDvbServiceAttributeDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbServiceAttributeDescriptor, GetRecordVisibleServiceFlag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordVisibleServiceFlag )( 
-            IDvbServiceAttributeDescriptor * This,
+            __RPC__in IDvbServiceAttributeDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -6485,7 +6546,7 @@ EXTERN_C const IID IID_IDvbContentIdentifierDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbContentIdentifierDescriptor * This,
+            __RPC__in IDvbContentIdentifierDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6493,33 +6554,33 @@ EXTERN_C const IID IID_IDvbContentIdentifierDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbContentIdentifierDescriptor * This);
+            __RPC__in IDvbContentIdentifierDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbContentIdentifierDescriptor * This);
+            __RPC__in IDvbContentIdentifierDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbContentIdentifierDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbContentIdentifierDescriptor * This,
+            __RPC__in IDvbContentIdentifierDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbContentIdentifierDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbContentIdentifierDescriptor * This,
+            __RPC__in IDvbContentIdentifierDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbContentIdentifierDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDvbContentIdentifierDescriptor * This,
+            __RPC__in IDvbContentIdentifierDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbContentIdentifierDescriptor, GetRecordCrid)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCrid )( 
-            IDvbContentIdentifierDescriptor * This,
+            __RPC__in IDvbContentIdentifierDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -6617,7 +6678,7 @@ EXTERN_C const IID IID_IDvbDefaultAuthorityDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbDefaultAuthorityDescriptor * This,
+            __RPC__in IDvbDefaultAuthorityDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6625,27 +6686,27 @@ EXTERN_C const IID IID_IDvbDefaultAuthorityDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbDefaultAuthorityDescriptor * This);
+            __RPC__in IDvbDefaultAuthorityDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbDefaultAuthorityDescriptor * This);
+            __RPC__in IDvbDefaultAuthorityDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbDefaultAuthorityDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbDefaultAuthorityDescriptor * This,
+            __RPC__in IDvbDefaultAuthorityDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbDefaultAuthorityDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbDefaultAuthorityDescriptor * This,
+            __RPC__in IDvbDefaultAuthorityDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbDefaultAuthorityDescriptor, GetDefaultAuthority)
         HRESULT ( STDMETHODCALLTYPE *GetDefaultAuthority )( 
-            IDvbDefaultAuthorityDescriptor * This,
+            __RPC__in IDvbDefaultAuthorityDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbLength,
             /* [annotation][size_is][size_is][out] */ 
@@ -6756,7 +6817,7 @@ EXTERN_C const IID IID_IDvbSatelliteDeliverySystemDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbSatelliteDeliverySystemDescriptor * This,
+            __RPC__in IDvbSatelliteDeliverySystemDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6764,63 +6825,63 @@ EXTERN_C const IID IID_IDvbSatelliteDeliverySystemDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbSatelliteDeliverySystemDescriptor * This);
+            __RPC__in IDvbSatelliteDeliverySystemDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbSatelliteDeliverySystemDescriptor * This);
+            __RPC__in IDvbSatelliteDeliverySystemDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbSatelliteDeliverySystemDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbSatelliteDeliverySystemDescriptor * This,
+            __RPC__in IDvbSatelliteDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbSatelliteDeliverySystemDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbSatelliteDeliverySystemDescriptor * This,
+            __RPC__in IDvbSatelliteDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbSatelliteDeliverySystemDescriptor, GetFrequency)
         HRESULT ( STDMETHODCALLTYPE *GetFrequency )( 
-            IDvbSatelliteDeliverySystemDescriptor * This,
+            __RPC__in IDvbSatelliteDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IDvbSatelliteDeliverySystemDescriptor, GetOrbitalPosition)
         HRESULT ( STDMETHODCALLTYPE *GetOrbitalPosition )( 
-            IDvbSatelliteDeliverySystemDescriptor * This,
+            __RPC__in IDvbSatelliteDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDvbSatelliteDeliverySystemDescriptor, GetWestEastFlag)
         HRESULT ( STDMETHODCALLTYPE *GetWestEastFlag )( 
-            IDvbSatelliteDeliverySystemDescriptor * This,
+            __RPC__in IDvbSatelliteDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbSatelliteDeliverySystemDescriptor, GetPolarization)
         HRESULT ( STDMETHODCALLTYPE *GetPolarization )( 
-            IDvbSatelliteDeliverySystemDescriptor * This,
+            __RPC__in IDvbSatelliteDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbSatelliteDeliverySystemDescriptor, GetModulation)
         HRESULT ( STDMETHODCALLTYPE *GetModulation )( 
-            IDvbSatelliteDeliverySystemDescriptor * This,
+            __RPC__in IDvbSatelliteDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbSatelliteDeliverySystemDescriptor, GetSymbolRate)
         HRESULT ( STDMETHODCALLTYPE *GetSymbolRate )( 
-            IDvbSatelliteDeliverySystemDescriptor * This,
+            __RPC__in IDvbSatelliteDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IDvbSatelliteDeliverySystemDescriptor, GetFECInner)
         HRESULT ( STDMETHODCALLTYPE *GetFECInner )( 
-            IDvbSatelliteDeliverySystemDescriptor * This,
+            __RPC__in IDvbSatelliteDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
@@ -6939,7 +7000,7 @@ EXTERN_C const IID IID_IDvbCableDeliverySystemDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbCableDeliverySystemDescriptor * This,
+            __RPC__in IDvbCableDeliverySystemDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -6947,51 +7008,51 @@ EXTERN_C const IID IID_IDvbCableDeliverySystemDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbCableDeliverySystemDescriptor * This);
+            __RPC__in IDvbCableDeliverySystemDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbCableDeliverySystemDescriptor * This);
+            __RPC__in IDvbCableDeliverySystemDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbCableDeliverySystemDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbCableDeliverySystemDescriptor * This,
+            __RPC__in IDvbCableDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbCableDeliverySystemDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbCableDeliverySystemDescriptor * This,
+            __RPC__in IDvbCableDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbCableDeliverySystemDescriptor, GetFrequency)
         HRESULT ( STDMETHODCALLTYPE *GetFrequency )( 
-            IDvbCableDeliverySystemDescriptor * This,
+            __RPC__in IDvbCableDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IDvbCableDeliverySystemDescriptor, GetFECOuter)
         HRESULT ( STDMETHODCALLTYPE *GetFECOuter )( 
-            IDvbCableDeliverySystemDescriptor * This,
+            __RPC__in IDvbCableDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbCableDeliverySystemDescriptor, GetModulation)
         HRESULT ( STDMETHODCALLTYPE *GetModulation )( 
-            IDvbCableDeliverySystemDescriptor * This,
+            __RPC__in IDvbCableDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbCableDeliverySystemDescriptor, GetSymbolRate)
         HRESULT ( STDMETHODCALLTYPE *GetSymbolRate )( 
-            IDvbCableDeliverySystemDescriptor * This,
+            __RPC__in IDvbCableDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IDvbCableDeliverySystemDescriptor, GetFECInner)
         HRESULT ( STDMETHODCALLTYPE *GetFECInner )( 
-            IDvbCableDeliverySystemDescriptor * This,
+            __RPC__in IDvbCableDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
@@ -7120,7 +7181,7 @@ EXTERN_C const IID IID_IDvbTerrestrialDeliverySystemDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -7128,75 +7189,75 @@ EXTERN_C const IID IID_IDvbTerrestrialDeliverySystemDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbTerrestrialDeliverySystemDescriptor * This);
+            __RPC__in IDvbTerrestrialDeliverySystemDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbTerrestrialDeliverySystemDescriptor * This);
+            __RPC__in IDvbTerrestrialDeliverySystemDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrialDeliverySystemDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrialDeliverySystemDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrialDeliverySystemDescriptor, GetCentreFrequency)
         HRESULT ( STDMETHODCALLTYPE *GetCentreFrequency )( 
-            IDvbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrialDeliverySystemDescriptor, GetBandwidth)
         HRESULT ( STDMETHODCALLTYPE *GetBandwidth )( 
-            IDvbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrialDeliverySystemDescriptor, GetConstellation)
         HRESULT ( STDMETHODCALLTYPE *GetConstellation )( 
-            IDvbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrialDeliverySystemDescriptor, GetHierarchyInformation)
         HRESULT ( STDMETHODCALLTYPE *GetHierarchyInformation )( 
-            IDvbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrialDeliverySystemDescriptor, GetCodeRateHPStream)
         HRESULT ( STDMETHODCALLTYPE *GetCodeRateHPStream )( 
-            IDvbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrialDeliverySystemDescriptor, GetCodeRateLPStream)
         HRESULT ( STDMETHODCALLTYPE *GetCodeRateLPStream )( 
-            IDvbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrialDeliverySystemDescriptor, GetGuardInterval)
         HRESULT ( STDMETHODCALLTYPE *GetGuardInterval )( 
-            IDvbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrialDeliverySystemDescriptor, GetTransmissionMode)
         HRESULT ( STDMETHODCALLTYPE *GetTransmissionMode )( 
-            IDvbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrialDeliverySystemDescriptor, GetOtherFrequencyFlag)
         HRESULT ( STDMETHODCALLTYPE *GetOtherFrequencyFlag )( 
-            IDvbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
@@ -7345,7 +7406,7 @@ EXTERN_C const IID IID_IDvbTerrestrial2DeliverySystemDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbTerrestrial2DeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrial2DeliverySystemDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -7353,87 +7414,87 @@ EXTERN_C const IID IID_IDvbTerrestrial2DeliverySystemDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbTerrestrial2DeliverySystemDescriptor * This);
+            __RPC__in IDvbTerrestrial2DeliverySystemDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbTerrestrial2DeliverySystemDescriptor * This);
+            __RPC__in IDvbTerrestrial2DeliverySystemDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrial2DeliverySystemDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbTerrestrial2DeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrial2DeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrial2DeliverySystemDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbTerrestrial2DeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrial2DeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrial2DeliverySystemDescriptor, GetTagExtension)
         HRESULT ( STDMETHODCALLTYPE *GetTagExtension )( 
-            IDvbTerrestrial2DeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrial2DeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrial2DeliverySystemDescriptor, GetCentreFrequency)
         HRESULT ( STDMETHODCALLTYPE *GetCentreFrequency )( 
-            IDvbTerrestrial2DeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrial2DeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrial2DeliverySystemDescriptor, GetPLPId)
         HRESULT ( STDMETHODCALLTYPE *GetPLPId )( 
-            IDvbTerrestrial2DeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrial2DeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrial2DeliverySystemDescriptor, GetT2SystemId)
         HRESULT ( STDMETHODCALLTYPE *GetT2SystemId )( 
-            IDvbTerrestrial2DeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrial2DeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrial2DeliverySystemDescriptor, GetMultipleInputMode)
         HRESULT ( STDMETHODCALLTYPE *GetMultipleInputMode )( 
-            IDvbTerrestrial2DeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrial2DeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrial2DeliverySystemDescriptor, GetBandwidth)
         HRESULT ( STDMETHODCALLTYPE *GetBandwidth )( 
-            IDvbTerrestrial2DeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrial2DeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrial2DeliverySystemDescriptor, GetGuardInterval)
         HRESULT ( STDMETHODCALLTYPE *GetGuardInterval )( 
-            IDvbTerrestrial2DeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrial2DeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrial2DeliverySystemDescriptor, GetTransmissionMode)
         HRESULT ( STDMETHODCALLTYPE *GetTransmissionMode )( 
-            IDvbTerrestrial2DeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrial2DeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrial2DeliverySystemDescriptor, GetCellId)
         HRESULT ( STDMETHODCALLTYPE *GetCellId )( 
-            IDvbTerrestrial2DeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrial2DeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrial2DeliverySystemDescriptor, GetOtherFrequencyFlag)
         HRESULT ( STDMETHODCALLTYPE *GetOtherFrequencyFlag )( 
-            IDvbTerrestrial2DeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrial2DeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTerrestrial2DeliverySystemDescriptor, GetTFSFlag)
         HRESULT ( STDMETHODCALLTYPE *GetTFSFlag )( 
-            IDvbTerrestrial2DeliverySystemDescriptor * This,
+            __RPC__in IDvbTerrestrial2DeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
@@ -7558,7 +7619,7 @@ EXTERN_C const IID IID_IDvbFrequencyListDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbFrequencyListDescriptor * This,
+            __RPC__in IDvbFrequencyListDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -7566,39 +7627,39 @@ EXTERN_C const IID IID_IDvbFrequencyListDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbFrequencyListDescriptor * This);
+            __RPC__in IDvbFrequencyListDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbFrequencyListDescriptor * This);
+            __RPC__in IDvbFrequencyListDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbFrequencyListDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbFrequencyListDescriptor * This,
+            __RPC__in IDvbFrequencyListDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbFrequencyListDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbFrequencyListDescriptor * This,
+            __RPC__in IDvbFrequencyListDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbFrequencyListDescriptor, GetCodingType)
         HRESULT ( STDMETHODCALLTYPE *GetCodingType )( 
-            IDvbFrequencyListDescriptor * This,
+            __RPC__in IDvbFrequencyListDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbFrequencyListDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDvbFrequencyListDescriptor * This,
+            __RPC__in IDvbFrequencyListDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbFrequencyListDescriptor, GetRecordCentreFrequency)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCentreFrequency )( 
-            IDvbFrequencyListDescriptor * This,
+            __RPC__in IDvbFrequencyListDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -7691,7 +7752,7 @@ EXTERN_C const IID IID_IDvbPrivateDataSpecifierDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbPrivateDataSpecifierDescriptor * This,
+            __RPC__in IDvbPrivateDataSpecifierDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -7699,27 +7760,27 @@ EXTERN_C const IID IID_IDvbPrivateDataSpecifierDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbPrivateDataSpecifierDescriptor * This);
+            __RPC__in IDvbPrivateDataSpecifierDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbPrivateDataSpecifierDescriptor * This);
+            __RPC__in IDvbPrivateDataSpecifierDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbPrivateDataSpecifierDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbPrivateDataSpecifierDescriptor * This,
+            __RPC__in IDvbPrivateDataSpecifierDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbPrivateDataSpecifierDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbPrivateDataSpecifierDescriptor * This,
+            __RPC__in IDvbPrivateDataSpecifierDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbPrivateDataSpecifierDescriptor, GetPrivateDataSpecifier)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateDataSpecifier )( 
-            IDvbPrivateDataSpecifierDescriptor * This,
+            __RPC__in IDvbPrivateDataSpecifierDescriptor * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
@@ -7816,7 +7877,7 @@ EXTERN_C const IID IID_IDvbLogicalChannelDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbLogicalChannelDescriptor * This,
+            __RPC__in IDvbLogicalChannelDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -7824,33 +7885,33 @@ EXTERN_C const IID IID_IDvbLogicalChannelDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbLogicalChannelDescriptor * This);
+            __RPC__in IDvbLogicalChannelDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbLogicalChannelDescriptor * This);
+            __RPC__in IDvbLogicalChannelDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbLogicalChannelDescriptor * This,
+            __RPC__in IDvbLogicalChannelDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbLogicalChannelDescriptor * This,
+            __RPC__in IDvbLogicalChannelDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDvbLogicalChannelDescriptor * This,
+            __RPC__in IDvbLogicalChannelDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetRecordServiceId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordServiceId )( 
-            IDvbLogicalChannelDescriptor * This,
+            __RPC__in IDvbLogicalChannelDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -7858,7 +7919,7 @@ EXTERN_C const IID IID_IDvbLogicalChannelDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetRecordLogicalChannelNumber)
         HRESULT ( STDMETHODCALLTYPE *GetRecordLogicalChannelNumber )( 
-            IDvbLogicalChannelDescriptor * This,
+            __RPC__in IDvbLogicalChannelDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -7945,7 +8006,7 @@ EXTERN_C const IID IID_IDvbLogicalChannelDescriptor2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbLogicalChannelDescriptor2 * This,
+            __RPC__in IDvbLogicalChannelDescriptor2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -7953,33 +8014,33 @@ EXTERN_C const IID IID_IDvbLogicalChannelDescriptor2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbLogicalChannelDescriptor2 * This);
+            __RPC__in IDvbLogicalChannelDescriptor2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbLogicalChannelDescriptor2 * This);
+            __RPC__in IDvbLogicalChannelDescriptor2 * This);
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbLogicalChannelDescriptor2 * This,
+            __RPC__in IDvbLogicalChannelDescriptor2 * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbLogicalChannelDescriptor2 * This,
+            __RPC__in IDvbLogicalChannelDescriptor2 * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDvbLogicalChannelDescriptor2 * This,
+            __RPC__in IDvbLogicalChannelDescriptor2 * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetRecordServiceId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordServiceId )( 
-            IDvbLogicalChannelDescriptor2 * This,
+            __RPC__in IDvbLogicalChannelDescriptor2 * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -7987,7 +8048,7 @@ EXTERN_C const IID IID_IDvbLogicalChannelDescriptor2;
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetRecordLogicalChannelNumber)
         HRESULT ( STDMETHODCALLTYPE *GetRecordLogicalChannelNumber )( 
-            IDvbLogicalChannelDescriptor2 * This,
+            __RPC__in IDvbLogicalChannelDescriptor2 * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -7995,7 +8056,7 @@ EXTERN_C const IID IID_IDvbLogicalChannelDescriptor2;
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor2, GetRecordLogicalChannelAndVisibility)
         HRESULT ( STDMETHODCALLTYPE *GetRecordLogicalChannelAndVisibility )( 
-            IDvbLogicalChannelDescriptor2 * This,
+            __RPC__in IDvbLogicalChannelDescriptor2 * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -8134,7 +8195,7 @@ EXTERN_C const IID IID_IDvbLogicalChannel2Descriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbLogicalChannel2Descriptor * This,
+            __RPC__in IDvbLogicalChannel2Descriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -8142,33 +8203,33 @@ EXTERN_C const IID IID_IDvbLogicalChannel2Descriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbLogicalChannel2Descriptor * This);
+            __RPC__in IDvbLogicalChannel2Descriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbLogicalChannel2Descriptor * This);
+            __RPC__in IDvbLogicalChannel2Descriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbLogicalChannel2Descriptor * This,
+            __RPC__in IDvbLogicalChannel2Descriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbLogicalChannel2Descriptor * This,
+            __RPC__in IDvbLogicalChannel2Descriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDvbLogicalChannel2Descriptor * This,
+            __RPC__in IDvbLogicalChannel2Descriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetRecordServiceId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordServiceId )( 
-            IDvbLogicalChannel2Descriptor * This,
+            __RPC__in IDvbLogicalChannel2Descriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -8176,7 +8237,7 @@ EXTERN_C const IID IID_IDvbLogicalChannel2Descriptor;
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetRecordLogicalChannelNumber)
         HRESULT ( STDMETHODCALLTYPE *GetRecordLogicalChannelNumber )( 
-            IDvbLogicalChannel2Descriptor * This,
+            __RPC__in IDvbLogicalChannel2Descriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -8184,7 +8245,7 @@ EXTERN_C const IID IID_IDvbLogicalChannel2Descriptor;
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor2, GetRecordLogicalChannelAndVisibility)
         HRESULT ( STDMETHODCALLTYPE *GetRecordLogicalChannelAndVisibility )( 
-            IDvbLogicalChannel2Descriptor * This,
+            __RPC__in IDvbLogicalChannel2Descriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -8192,13 +8253,13 @@ EXTERN_C const IID IID_IDvbLogicalChannel2Descriptor;
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannel2Descriptor, GetCountOfLists)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfLists )( 
-            IDvbLogicalChannel2Descriptor * This,
+            __RPC__in IDvbLogicalChannel2Descriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannel2Descriptor, GetListId)
         HRESULT ( STDMETHODCALLTYPE *GetListId )( 
-            IDvbLogicalChannel2Descriptor * This,
+            __RPC__in IDvbLogicalChannel2Descriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bListIndex,
             /* [annotation][out] */ 
@@ -8206,7 +8267,7 @@ EXTERN_C const IID IID_IDvbLogicalChannel2Descriptor;
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannel2Descriptor, GetListNameW)
         HRESULT ( STDMETHODCALLTYPE *GetListNameW )( 
-            IDvbLogicalChannel2Descriptor * This,
+            __RPC__in IDvbLogicalChannel2Descriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bListIndex,
             /* [annotation][in] */ 
@@ -8216,7 +8277,7 @@ EXTERN_C const IID IID_IDvbLogicalChannel2Descriptor;
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannel2Descriptor, GetListCountryCode)
         HRESULT ( STDMETHODCALLTYPE *GetListCountryCode )( 
-            IDvbLogicalChannel2Descriptor * This,
+            __RPC__in IDvbLogicalChannel2Descriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bListIndex,
             /* [annotation][out] */ 
@@ -8224,7 +8285,7 @@ EXTERN_C const IID IID_IDvbLogicalChannel2Descriptor;
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannel2Descriptor, GetListCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetListCountOfRecords )( 
-            IDvbLogicalChannel2Descriptor * This,
+            __RPC__in IDvbLogicalChannel2Descriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bChannelListIndex,
             /* [annotation][out] */ 
@@ -8232,7 +8293,7 @@ EXTERN_C const IID IID_IDvbLogicalChannel2Descriptor;
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannel2Descriptor, GetListRecordServiceId)
         HRESULT ( STDMETHODCALLTYPE *GetListRecordServiceId )( 
-            IDvbLogicalChannel2Descriptor * This,
+            __RPC__in IDvbLogicalChannel2Descriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bListIndex,
             /* [annotation][in] */ 
@@ -8242,7 +8303,7 @@ EXTERN_C const IID IID_IDvbLogicalChannel2Descriptor;
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannel2Descriptor, GetListRecordLogicalChannelNumber)
         HRESULT ( STDMETHODCALLTYPE *GetListRecordLogicalChannelNumber )( 
-            IDvbLogicalChannel2Descriptor * This,
+            __RPC__in IDvbLogicalChannel2Descriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bListIndex,
             /* [annotation][in] */ 
@@ -8252,7 +8313,7 @@ EXTERN_C const IID IID_IDvbLogicalChannel2Descriptor;
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannel2Descriptor, GetListRecordLogicalChannelAndVisibility)
         HRESULT ( STDMETHODCALLTYPE *GetListRecordLogicalChannelAndVisibility )( 
-            IDvbLogicalChannel2Descriptor * This,
+            __RPC__in IDvbLogicalChannel2Descriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bListIndex,
             /* [annotation][in] */ 
@@ -8364,7 +8425,7 @@ EXTERN_C const IID IID_IDvbHDSimulcastLogicalChannelDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbHDSimulcastLogicalChannelDescriptor * This,
+            __RPC__in IDvbHDSimulcastLogicalChannelDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -8372,33 +8433,33 @@ EXTERN_C const IID IID_IDvbHDSimulcastLogicalChannelDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbHDSimulcastLogicalChannelDescriptor * This);
+            __RPC__in IDvbHDSimulcastLogicalChannelDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbHDSimulcastLogicalChannelDescriptor * This);
+            __RPC__in IDvbHDSimulcastLogicalChannelDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbHDSimulcastLogicalChannelDescriptor * This,
+            __RPC__in IDvbHDSimulcastLogicalChannelDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbHDSimulcastLogicalChannelDescriptor * This,
+            __RPC__in IDvbHDSimulcastLogicalChannelDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDvbHDSimulcastLogicalChannelDescriptor * This,
+            __RPC__in IDvbHDSimulcastLogicalChannelDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetRecordServiceId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordServiceId )( 
-            IDvbHDSimulcastLogicalChannelDescriptor * This,
+            __RPC__in IDvbHDSimulcastLogicalChannelDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -8406,7 +8467,7 @@ EXTERN_C const IID IID_IDvbHDSimulcastLogicalChannelDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor, GetRecordLogicalChannelNumber)
         HRESULT ( STDMETHODCALLTYPE *GetRecordLogicalChannelNumber )( 
-            IDvbHDSimulcastLogicalChannelDescriptor * This,
+            __RPC__in IDvbHDSimulcastLogicalChannelDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -8414,7 +8475,7 @@ EXTERN_C const IID IID_IDvbHDSimulcastLogicalChannelDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbLogicalChannelDescriptor2, GetRecordLogicalChannelAndVisibility)
         HRESULT ( STDMETHODCALLTYPE *GetRecordLogicalChannelAndVisibility )( 
-            IDvbHDSimulcastLogicalChannelDescriptor * This,
+            __RPC__in IDvbHDSimulcastLogicalChannelDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -8518,7 +8579,7 @@ EXTERN_C const IID IID_IDvbDataBroadcastIDDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbDataBroadcastIDDescriptor * This,
+            __RPC__in IDvbDataBroadcastIDDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -8526,33 +8587,33 @@ EXTERN_C const IID IID_IDvbDataBroadcastIDDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbDataBroadcastIDDescriptor * This);
+            __RPC__in IDvbDataBroadcastIDDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbDataBroadcastIDDescriptor * This);
+            __RPC__in IDvbDataBroadcastIDDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbDataBroadcastIDDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbDataBroadcastIDDescriptor * This,
+            __RPC__in IDvbDataBroadcastIDDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbDataBroadcastIDDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbDataBroadcastIDDescriptor * This,
+            __RPC__in IDvbDataBroadcastIDDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbDataBroadcastIDDescriptor, GetDataBroadcastID)
         HRESULT ( STDMETHODCALLTYPE *GetDataBroadcastID )( 
-            IDvbDataBroadcastIDDescriptor * This,
+            __RPC__in IDvbDataBroadcastIDDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDvbDataBroadcastIDDescriptor, GetIDSelectorBytes)
         HRESULT ( STDMETHODCALLTYPE *GetIDSelectorBytes )( 
-            IDvbDataBroadcastIDDescriptor * This,
+            __RPC__in IDvbDataBroadcastIDDescriptor * This,
             /* [annotation][out][in] */ 
             _Inout_  BYTE *pbLen,
             /* [annotation][out] */ 
@@ -8670,7 +8731,7 @@ EXTERN_C const IID IID_IDvbDataBroadcastDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbDataBroadcastDescriptor * This,
+            __RPC__in IDvbDataBroadcastDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -8678,45 +8739,45 @@ EXTERN_C const IID IID_IDvbDataBroadcastDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbDataBroadcastDescriptor * This);
+            __RPC__in IDvbDataBroadcastDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbDataBroadcastDescriptor * This);
+            __RPC__in IDvbDataBroadcastDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbDataBroadcastDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbDataBroadcastDescriptor * This,
+            __RPC__in IDvbDataBroadcastDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbDataBroadcastDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbDataBroadcastDescriptor * This,
+            __RPC__in IDvbDataBroadcastDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbDataBroadcastDescriptor, GetDataBroadcastID)
         HRESULT ( STDMETHODCALLTYPE *GetDataBroadcastID )( 
-            IDvbDataBroadcastDescriptor * This,
+            __RPC__in IDvbDataBroadcastDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDvbDataBroadcastDescriptor, GetComponentTag)
         HRESULT ( STDMETHODCALLTYPE *GetComponentTag )( 
-            IDvbDataBroadcastDescriptor * This,
+            __RPC__in IDvbDataBroadcastDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbDataBroadcastDescriptor, GetSelectorLength)
         HRESULT ( STDMETHODCALLTYPE *GetSelectorLength )( 
-            IDvbDataBroadcastDescriptor * This,
+            __RPC__in IDvbDataBroadcastDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbDataBroadcastDescriptor, GetSelectorBytes)
         HRESULT ( STDMETHODCALLTYPE *GetSelectorBytes )( 
-            IDvbDataBroadcastDescriptor * This,
+            __RPC__in IDvbDataBroadcastDescriptor * This,
             /* [annotation][out][in] */ 
             _Inout_  BYTE *pbLen,
             /* [annotation][out] */ 
@@ -8724,19 +8785,19 @@ EXTERN_C const IID IID_IDvbDataBroadcastDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbDataBroadcastDescriptor, GetLangID)
         HRESULT ( STDMETHODCALLTYPE *GetLangID )( 
-            IDvbDataBroadcastDescriptor * This,
+            __RPC__in IDvbDataBroadcastDescriptor * This,
             /* [annotation][out] */ 
             _Out_  ULONG *pulVal);
         
         DECLSPEC_XFGVIRT(IDvbDataBroadcastDescriptor, GetTextLength)
         HRESULT ( STDMETHODCALLTYPE *GetTextLength )( 
-            IDvbDataBroadcastDescriptor * This,
+            __RPC__in IDvbDataBroadcastDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbDataBroadcastDescriptor, GetText)
         HRESULT ( STDMETHODCALLTYPE *GetText )( 
-            IDvbDataBroadcastDescriptor * This,
+            __RPC__in IDvbDataBroadcastDescriptor * This,
             /* [annotation][out][in] */ 
             _Inout_  BYTE *pbLen,
             /* [annotation][out] */ 
@@ -8886,7 +8947,7 @@ EXTERN_C const IID IID_IDvbLinkageDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbLinkageDescriptor * This,
+            __RPC__in IDvbLinkageDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -8894,57 +8955,57 @@ EXTERN_C const IID IID_IDvbLinkageDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbLinkageDescriptor * This);
+            __RPC__in IDvbLinkageDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbLinkageDescriptor * This);
+            __RPC__in IDvbLinkageDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbLinkageDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbLinkageDescriptor * This,
+            __RPC__in IDvbLinkageDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbLinkageDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbLinkageDescriptor * This,
+            __RPC__in IDvbLinkageDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbLinkageDescriptor, GetTSId)
         HRESULT ( STDMETHODCALLTYPE *GetTSId )( 
-            IDvbLinkageDescriptor * This,
+            __RPC__in IDvbLinkageDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDvbLinkageDescriptor, GetONId)
         HRESULT ( STDMETHODCALLTYPE *GetONId )( 
-            IDvbLinkageDescriptor * This,
+            __RPC__in IDvbLinkageDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDvbLinkageDescriptor, GetServiceId)
         HRESULT ( STDMETHODCALLTYPE *GetServiceId )( 
-            IDvbLinkageDescriptor * This,
+            __RPC__in IDvbLinkageDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IDvbLinkageDescriptor, GetLinkageType)
         HRESULT ( STDMETHODCALLTYPE *GetLinkageType )( 
-            IDvbLinkageDescriptor * This,
+            __RPC__in IDvbLinkageDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbLinkageDescriptor, GetPrivateDataLength)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateDataLength )( 
-            IDvbLinkageDescriptor * This,
+            __RPC__in IDvbLinkageDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbLinkageDescriptor, GetPrivateData)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateData )( 
-            IDvbLinkageDescriptor * This,
+            __RPC__in IDvbLinkageDescriptor * This,
             /* [annotation][out][in] */ 
             _Inout_  BYTE *pbLen,
             /* [annotation][out] */ 
@@ -9070,7 +9131,7 @@ EXTERN_C const IID IID_IDvbTeletextDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbTeletextDescriptor * This,
+            __RPC__in IDvbTeletextDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -9078,33 +9139,33 @@ EXTERN_C const IID IID_IDvbTeletextDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbTeletextDescriptor * This);
+            __RPC__in IDvbTeletextDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbTeletextDescriptor * This);
+            __RPC__in IDvbTeletextDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbTeletextDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbTeletextDescriptor * This,
+            __RPC__in IDvbTeletextDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTeletextDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbTeletextDescriptor * This,
+            __RPC__in IDvbTeletextDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTeletextDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDvbTeletextDescriptor * This,
+            __RPC__in IDvbTeletextDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbTeletextDescriptor, GetRecordLangId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordLangId )( 
-            IDvbTeletextDescriptor * This,
+            __RPC__in IDvbTeletextDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -9112,7 +9173,7 @@ EXTERN_C const IID IID_IDvbTeletextDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbTeletextDescriptor, GetRecordTeletextType)
         HRESULT ( STDMETHODCALLTYPE *GetRecordTeletextType )( 
-            IDvbTeletextDescriptor * This,
+            __RPC__in IDvbTeletextDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -9120,7 +9181,7 @@ EXTERN_C const IID IID_IDvbTeletextDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbTeletextDescriptor, GetRecordMagazineNumber)
         HRESULT ( STDMETHODCALLTYPE *GetRecordMagazineNumber )( 
-            IDvbTeletextDescriptor * This,
+            __RPC__in IDvbTeletextDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -9128,7 +9189,7 @@ EXTERN_C const IID IID_IDvbTeletextDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbTeletextDescriptor, GetRecordPageNumber)
         HRESULT ( STDMETHODCALLTYPE *GetRecordPageNumber )( 
-            IDvbTeletextDescriptor * This,
+            __RPC__in IDvbTeletextDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -9251,7 +9312,7 @@ EXTERN_C const IID IID_IDvbSubtitlingDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbSubtitlingDescriptor * This,
+            __RPC__in IDvbSubtitlingDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -9259,33 +9320,33 @@ EXTERN_C const IID IID_IDvbSubtitlingDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbSubtitlingDescriptor * This);
+            __RPC__in IDvbSubtitlingDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbSubtitlingDescriptor * This);
+            __RPC__in IDvbSubtitlingDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbSubtitlingDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbSubtitlingDescriptor * This,
+            __RPC__in IDvbSubtitlingDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbSubtitlingDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbSubtitlingDescriptor * This,
+            __RPC__in IDvbSubtitlingDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbSubtitlingDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDvbSubtitlingDescriptor * This,
+            __RPC__in IDvbSubtitlingDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbSubtitlingDescriptor, GetRecordLangId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordLangId )( 
-            IDvbSubtitlingDescriptor * This,
+            __RPC__in IDvbSubtitlingDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -9293,7 +9354,7 @@ EXTERN_C const IID IID_IDvbSubtitlingDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbSubtitlingDescriptor, GetRecordSubtitlingType)
         HRESULT ( STDMETHODCALLTYPE *GetRecordSubtitlingType )( 
-            IDvbSubtitlingDescriptor * This,
+            __RPC__in IDvbSubtitlingDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -9301,7 +9362,7 @@ EXTERN_C const IID IID_IDvbSubtitlingDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbSubtitlingDescriptor, GetRecordCompositionPageID)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCompositionPageID )( 
-            IDvbSubtitlingDescriptor * This,
+            __RPC__in IDvbSubtitlingDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -9309,7 +9370,7 @@ EXTERN_C const IID IID_IDvbSubtitlingDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbSubtitlingDescriptor, GetRecordAncillaryPageID)
         HRESULT ( STDMETHODCALLTYPE *GetRecordAncillaryPageID )( 
-            IDvbSubtitlingDescriptor * This,
+            __RPC__in IDvbSubtitlingDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -9428,7 +9489,7 @@ EXTERN_C const IID IID_IDvbServiceDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbServiceDescriptor * This,
+            __RPC__in IDvbServiceDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -9436,57 +9497,57 @@ EXTERN_C const IID IID_IDvbServiceDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbServiceDescriptor * This);
+            __RPC__in IDvbServiceDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbServiceDescriptor * This);
+            __RPC__in IDvbServiceDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbServiceDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbServiceDescriptor * This,
+            __RPC__in IDvbServiceDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbServiceDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbServiceDescriptor * This,
+            __RPC__in IDvbServiceDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbServiceDescriptor, GetServiceType)
         HRESULT ( STDMETHODCALLTYPE *GetServiceType )( 
-            IDvbServiceDescriptor * This,
+            __RPC__in IDvbServiceDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbServiceDescriptor, GetServiceProviderName)
         HRESULT ( STDMETHODCALLTYPE *GetServiceProviderName )( 
-            IDvbServiceDescriptor * This,
+            __RPC__in IDvbServiceDescriptor * This,
             /* [annotation][out] */ 
             _Outptr_  unsigned char **pszName);
         
         DECLSPEC_XFGVIRT(IDvbServiceDescriptor, GetServiceProviderNameW)
         HRESULT ( STDMETHODCALLTYPE *GetServiceProviderNameW )( 
-            IDvbServiceDescriptor * This,
+            __RPC__in IDvbServiceDescriptor * This,
             /* [annotation][out] */ 
             _Outptr_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IDvbServiceDescriptor, GetServiceName)
         HRESULT ( STDMETHODCALLTYPE *GetServiceName )( 
-            IDvbServiceDescriptor * This,
+            __RPC__in IDvbServiceDescriptor * This,
             /* [annotation][out] */ 
             _Outptr_  unsigned char **pszName);
         
         DECLSPEC_XFGVIRT(IDvbServiceDescriptor, GetProcessedServiceName)
         HRESULT ( STDMETHODCALLTYPE *GetProcessedServiceName )( 
-            IDvbServiceDescriptor * This,
+            __RPC__in IDvbServiceDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IDvbServiceDescriptor, GetServiceNameEmphasized)
         HRESULT ( STDMETHODCALLTYPE *GetServiceNameEmphasized )( 
-            IDvbServiceDescriptor * This,
+            __RPC__in IDvbServiceDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BSTR *pbstrName);
         
@@ -9586,7 +9647,7 @@ EXTERN_C const IID IID_IDvbServiceDescriptor2;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbServiceDescriptor2 * This,
+            __RPC__in IDvbServiceDescriptor2 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -9594,63 +9655,63 @@ EXTERN_C const IID IID_IDvbServiceDescriptor2;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbServiceDescriptor2 * This);
+            __RPC__in IDvbServiceDescriptor2 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbServiceDescriptor2 * This);
+            __RPC__in IDvbServiceDescriptor2 * This);
         
         DECLSPEC_XFGVIRT(IDvbServiceDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbServiceDescriptor2 * This,
+            __RPC__in IDvbServiceDescriptor2 * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbServiceDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbServiceDescriptor2 * This,
+            __RPC__in IDvbServiceDescriptor2 * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbServiceDescriptor, GetServiceType)
         HRESULT ( STDMETHODCALLTYPE *GetServiceType )( 
-            IDvbServiceDescriptor2 * This,
+            __RPC__in IDvbServiceDescriptor2 * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbServiceDescriptor, GetServiceProviderName)
         HRESULT ( STDMETHODCALLTYPE *GetServiceProviderName )( 
-            IDvbServiceDescriptor2 * This,
+            __RPC__in IDvbServiceDescriptor2 * This,
             /* [annotation][out] */ 
             _Outptr_  unsigned char **pszName);
         
         DECLSPEC_XFGVIRT(IDvbServiceDescriptor, GetServiceProviderNameW)
         HRESULT ( STDMETHODCALLTYPE *GetServiceProviderNameW )( 
-            IDvbServiceDescriptor2 * This,
+            __RPC__in IDvbServiceDescriptor2 * This,
             /* [annotation][out] */ 
             _Outptr_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IDvbServiceDescriptor, GetServiceName)
         HRESULT ( STDMETHODCALLTYPE *GetServiceName )( 
-            IDvbServiceDescriptor2 * This,
+            __RPC__in IDvbServiceDescriptor2 * This,
             /* [annotation][out] */ 
             _Outptr_  unsigned char **pszName);
         
         DECLSPEC_XFGVIRT(IDvbServiceDescriptor, GetProcessedServiceName)
         HRESULT ( STDMETHODCALLTYPE *GetProcessedServiceName )( 
-            IDvbServiceDescriptor2 * This,
+            __RPC__in IDvbServiceDescriptor2 * This,
             /* [annotation][out] */ 
             _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IDvbServiceDescriptor, GetServiceNameEmphasized)
         HRESULT ( STDMETHODCALLTYPE *GetServiceNameEmphasized )( 
-            IDvbServiceDescriptor2 * This,
+            __RPC__in IDvbServiceDescriptor2 * This,
             /* [annotation][out] */ 
             _Out_  BSTR *pbstrName);
         
         DECLSPEC_XFGVIRT(IDvbServiceDescriptor2, GetServiceProviderNameW)
         HRESULT ( STDMETHODCALLTYPE *GetServiceProviderNameW )( 
-            IDvbServiceDescriptor2 * This,
+            __RPC__in IDvbServiceDescriptor2 * This,
             /* [annotation][in] */ 
             _In_  DVB_STRCONV_MODE convMode,
             /* [annotation][out] */ 
@@ -9658,7 +9719,7 @@ EXTERN_C const IID IID_IDvbServiceDescriptor2;
         
         DECLSPEC_XFGVIRT(IDvbServiceDescriptor2, GetServiceNameW)
         HRESULT ( STDMETHODCALLTYPE *GetServiceNameW )( 
-            IDvbServiceDescriptor2 * This,
+            __RPC__in IDvbServiceDescriptor2 * This,
             /* [annotation][in] */ 
             _In_  DVB_STRCONV_MODE convMode,
             /* [annotation][out] */ 
@@ -9779,7 +9840,7 @@ EXTERN_C const IID IID_IDvbServiceListDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbServiceListDescriptor * This,
+            __RPC__in IDvbServiceListDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -9787,33 +9848,33 @@ EXTERN_C const IID IID_IDvbServiceListDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbServiceListDescriptor * This);
+            __RPC__in IDvbServiceListDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbServiceListDescriptor * This);
+            __RPC__in IDvbServiceListDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbServiceListDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbServiceListDescriptor * This,
+            __RPC__in IDvbServiceListDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbServiceListDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbServiceListDescriptor * This,
+            __RPC__in IDvbServiceListDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbServiceListDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDvbServiceListDescriptor * This,
+            __RPC__in IDvbServiceListDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbServiceListDescriptor, GetRecordServiceId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordServiceId )( 
-            IDvbServiceListDescriptor * This,
+            __RPC__in IDvbServiceListDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -9821,7 +9882,7 @@ EXTERN_C const IID IID_IDvbServiceListDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbServiceListDescriptor, GetRecordServiceType)
         HRESULT ( STDMETHODCALLTYPE *GetRecordServiceType )( 
-            IDvbServiceListDescriptor * This,
+            __RPC__in IDvbServiceListDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -9936,7 +9997,7 @@ EXTERN_C const IID IID_IDvbMultilingualServiceNameDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbMultilingualServiceNameDescriptor * This,
+            __RPC__in IDvbMultilingualServiceNameDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -9944,33 +10005,33 @@ EXTERN_C const IID IID_IDvbMultilingualServiceNameDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbMultilingualServiceNameDescriptor * This);
+            __RPC__in IDvbMultilingualServiceNameDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbMultilingualServiceNameDescriptor * This);
+            __RPC__in IDvbMultilingualServiceNameDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbMultilingualServiceNameDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbMultilingualServiceNameDescriptor * This,
+            __RPC__in IDvbMultilingualServiceNameDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbMultilingualServiceNameDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbMultilingualServiceNameDescriptor * This,
+            __RPC__in IDvbMultilingualServiceNameDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbMultilingualServiceNameDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDvbMultilingualServiceNameDescriptor * This,
+            __RPC__in IDvbMultilingualServiceNameDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbMultilingualServiceNameDescriptor, GetRecordLangId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordLangId )( 
-            IDvbMultilingualServiceNameDescriptor * This,
+            __RPC__in IDvbMultilingualServiceNameDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -9978,7 +10039,7 @@ EXTERN_C const IID IID_IDvbMultilingualServiceNameDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbMultilingualServiceNameDescriptor, GetRecordServiceProviderNameW)
         HRESULT ( STDMETHODCALLTYPE *GetRecordServiceProviderNameW )( 
-            IDvbMultilingualServiceNameDescriptor * This,
+            __RPC__in IDvbMultilingualServiceNameDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][in] */ 
@@ -9988,7 +10049,7 @@ EXTERN_C const IID IID_IDvbMultilingualServiceNameDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbMultilingualServiceNameDescriptor, GetRecordServiceNameW)
         HRESULT ( STDMETHODCALLTYPE *GetRecordServiceNameW )( 
-            IDvbMultilingualServiceNameDescriptor * This,
+            __RPC__in IDvbMultilingualServiceNameDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][in] */ 
@@ -10092,7 +10153,7 @@ EXTERN_C const IID IID_IDvbNetworkNameDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbNetworkNameDescriptor * This,
+            __RPC__in IDvbNetworkNameDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -10100,33 +10161,33 @@ EXTERN_C const IID IID_IDvbNetworkNameDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbNetworkNameDescriptor * This);
+            __RPC__in IDvbNetworkNameDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbNetworkNameDescriptor * This);
+            __RPC__in IDvbNetworkNameDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbNetworkNameDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbNetworkNameDescriptor * This,
+            __RPC__in IDvbNetworkNameDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbNetworkNameDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbNetworkNameDescriptor * This,
+            __RPC__in IDvbNetworkNameDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbNetworkNameDescriptor, GetNetworkName)
         HRESULT ( STDMETHODCALLTYPE *GetNetworkName )( 
-            IDvbNetworkNameDescriptor * This,
+            __RPC__in IDvbNetworkNameDescriptor * This,
             /* [annotation][out] */ 
             _Outptr_  unsigned char **pszName);
         
         DECLSPEC_XFGVIRT(IDvbNetworkNameDescriptor, GetNetworkNameW)
         HRESULT ( STDMETHODCALLTYPE *GetNetworkNameW )( 
-            IDvbNetworkNameDescriptor * This,
+            __RPC__in IDvbNetworkNameDescriptor * This,
             /* [annotation][in] */ 
             _In_  DVB_STRCONV_MODE convMode,
             /* [annotation][out] */ 
@@ -10228,7 +10289,7 @@ EXTERN_C const IID IID_IDvbShortEventDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbShortEventDescriptor * This,
+            __RPC__in IDvbShortEventDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -10236,33 +10297,33 @@ EXTERN_C const IID IID_IDvbShortEventDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbShortEventDescriptor * This);
+            __RPC__in IDvbShortEventDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbShortEventDescriptor * This);
+            __RPC__in IDvbShortEventDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbShortEventDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbShortEventDescriptor * This,
+            __RPC__in IDvbShortEventDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbShortEventDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbShortEventDescriptor * This,
+            __RPC__in IDvbShortEventDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbShortEventDescriptor, GetLanguageCode)
         HRESULT ( STDMETHODCALLTYPE *GetLanguageCode )( 
-            IDvbShortEventDescriptor * This,
+            __RPC__in IDvbShortEventDescriptor * This,
             /* [annotation][out] */ 
             _Out_writes_(4)  unsigned char *pszCode);
         
         DECLSPEC_XFGVIRT(IDvbShortEventDescriptor, GetEventNameW)
         HRESULT ( STDMETHODCALLTYPE *GetEventNameW )( 
-            IDvbShortEventDescriptor * This,
+            __RPC__in IDvbShortEventDescriptor * This,
             /* [annotation][in] */ 
             _In_  DVB_STRCONV_MODE convMode,
             /* [annotation][out] */ 
@@ -10270,7 +10331,7 @@ EXTERN_C const IID IID_IDvbShortEventDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbShortEventDescriptor, GetTextW)
         HRESULT ( STDMETHODCALLTYPE *GetTextW )( 
-            IDvbShortEventDescriptor * This,
+            __RPC__in IDvbShortEventDescriptor * This,
             /* [annotation][in] */ 
             _In_  DVB_STRCONV_MODE convMode,
             /* [annotation][out] */ 
@@ -10417,7 +10478,7 @@ EXTERN_C const IID IID_IDvbExtendedEventDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbExtendedEventDescriptor * This,
+            __RPC__in IDvbExtendedEventDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -10425,51 +10486,51 @@ EXTERN_C const IID IID_IDvbExtendedEventDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbExtendedEventDescriptor * This);
+            __RPC__in IDvbExtendedEventDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbExtendedEventDescriptor * This);
+            __RPC__in IDvbExtendedEventDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbExtendedEventDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbExtendedEventDescriptor * This,
+            __RPC__in IDvbExtendedEventDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbExtendedEventDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbExtendedEventDescriptor * This,
+            __RPC__in IDvbExtendedEventDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbExtendedEventDescriptor, GetDescriptorNumber)
         HRESULT ( STDMETHODCALLTYPE *GetDescriptorNumber )( 
-            IDvbExtendedEventDescriptor * This,
+            __RPC__in IDvbExtendedEventDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbExtendedEventDescriptor, GetLastDescriptorNumber)
         HRESULT ( STDMETHODCALLTYPE *GetLastDescriptorNumber )( 
-            IDvbExtendedEventDescriptor * This,
+            __RPC__in IDvbExtendedEventDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbExtendedEventDescriptor, GetLanguageCode)
         HRESULT ( STDMETHODCALLTYPE *GetLanguageCode )( 
-            IDvbExtendedEventDescriptor * This,
+            __RPC__in IDvbExtendedEventDescriptor * This,
             /* [annotation][out] */ 
             _Out_writes_(4)  unsigned char *pszCode);
         
         DECLSPEC_XFGVIRT(IDvbExtendedEventDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDvbExtendedEventDescriptor * This,
+            __RPC__in IDvbExtendedEventDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbExtendedEventDescriptor, GetRecordItemW)
         HRESULT ( STDMETHODCALLTYPE *GetRecordItemW )( 
-            IDvbExtendedEventDescriptor * This,
+            __RPC__in IDvbExtendedEventDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][in] */ 
@@ -10481,7 +10542,7 @@ EXTERN_C const IID IID_IDvbExtendedEventDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbExtendedEventDescriptor, GetConcatenatedItemW)
         HRESULT ( STDMETHODCALLTYPE *GetConcatenatedItemW )( 
-            IDvbExtendedEventDescriptor * This,
+            __RPC__in IDvbExtendedEventDescriptor * This,
             /* [annotation][in] */ 
             _In_  IDvbExtendedEventDescriptor *pFollowingDescriptor,
             /* [annotation][in] */ 
@@ -10493,7 +10554,7 @@ EXTERN_C const IID IID_IDvbExtendedEventDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbExtendedEventDescriptor, GetTextW)
         HRESULT ( STDMETHODCALLTYPE *GetTextW )( 
-            IDvbExtendedEventDescriptor * This,
+            __RPC__in IDvbExtendedEventDescriptor * This,
             /* [annotation][in] */ 
             _In_  DVB_STRCONV_MODE convMode,
             /* [annotation][out] */ 
@@ -10501,7 +10562,7 @@ EXTERN_C const IID IID_IDvbExtendedEventDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbExtendedEventDescriptor, GetConcatenatedTextW)
         HRESULT ( STDMETHODCALLTYPE *GetConcatenatedTextW )( 
-            IDvbExtendedEventDescriptor * This,
+            __RPC__in IDvbExtendedEventDescriptor * This,
             /* [annotation][in] */ 
             _In_  IDvbExtendedEventDescriptor *FollowingDescriptor,
             /* [annotation][in] */ 
@@ -10511,7 +10572,7 @@ EXTERN_C const IID IID_IDvbExtendedEventDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbExtendedEventDescriptor, GetRecordItemRawBytes)
         HRESULT ( STDMETHODCALLTYPE *GetRecordItemRawBytes )( 
-            IDvbExtendedEventDescriptor * This,
+            __RPC__in IDvbExtendedEventDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -10642,7 +10703,7 @@ EXTERN_C const IID IID_IDvbComponentDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbComponentDescriptor * This,
+            __RPC__in IDvbComponentDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -10650,51 +10711,51 @@ EXTERN_C const IID IID_IDvbComponentDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbComponentDescriptor * This);
+            __RPC__in IDvbComponentDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbComponentDescriptor * This);
+            __RPC__in IDvbComponentDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbComponentDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbComponentDescriptor * This,
+            __RPC__in IDvbComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbComponentDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbComponentDescriptor * This,
+            __RPC__in IDvbComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbComponentDescriptor, GetStreamContent)
         HRESULT ( STDMETHODCALLTYPE *GetStreamContent )( 
-            IDvbComponentDescriptor * This,
+            __RPC__in IDvbComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbComponentDescriptor, GetComponentType)
         HRESULT ( STDMETHODCALLTYPE *GetComponentType )( 
-            IDvbComponentDescriptor * This,
+            __RPC__in IDvbComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbComponentDescriptor, GetComponentTag)
         HRESULT ( STDMETHODCALLTYPE *GetComponentTag )( 
-            IDvbComponentDescriptor * This,
+            __RPC__in IDvbComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbComponentDescriptor, GetLanguageCode)
         HRESULT ( STDMETHODCALLTYPE *GetLanguageCode )( 
-            IDvbComponentDescriptor * This,
+            __RPC__in IDvbComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_writes_(4)  unsigned char *pszCode);
         
         DECLSPEC_XFGVIRT(IDvbComponentDescriptor, GetTextW)
         HRESULT ( STDMETHODCALLTYPE *GetTextW )( 
-            IDvbComponentDescriptor * This,
+            __RPC__in IDvbComponentDescriptor * This,
             /* [annotation][in] */ 
             _In_  DVB_STRCONV_MODE convMode,
             /* [annotation][out] */ 
@@ -10809,7 +10870,7 @@ EXTERN_C const IID IID_IDvbContentDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbContentDescriptor * This,
+            __RPC__in IDvbContentDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -10817,33 +10878,33 @@ EXTERN_C const IID IID_IDvbContentDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbContentDescriptor * This);
+            __RPC__in IDvbContentDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbContentDescriptor * This);
+            __RPC__in IDvbContentDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbContentDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbContentDescriptor * This,
+            __RPC__in IDvbContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbContentDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbContentDescriptor * This,
+            __RPC__in IDvbContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbContentDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDvbContentDescriptor * This,
+            __RPC__in IDvbContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbContentDescriptor, GetRecordContentNibbles)
         HRESULT ( STDMETHODCALLTYPE *GetRecordContentNibbles )( 
-            IDvbContentDescriptor * This,
+            __RPC__in IDvbContentDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -10853,7 +10914,7 @@ EXTERN_C const IID IID_IDvbContentDescriptor;
         
         DECLSPEC_XFGVIRT(IDvbContentDescriptor, GetRecordUserNibbles)
         HRESULT ( STDMETHODCALLTYPE *GetRecordUserNibbles )( 
-            IDvbContentDescriptor * This,
+            __RPC__in IDvbContentDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -10956,7 +11017,7 @@ EXTERN_C const IID IID_IDvbParentalRatingDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDvbParentalRatingDescriptor * This,
+            __RPC__in IDvbParentalRatingDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -10964,33 +11025,33 @@ EXTERN_C const IID IID_IDvbParentalRatingDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDvbParentalRatingDescriptor * This);
+            __RPC__in IDvbParentalRatingDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDvbParentalRatingDescriptor * This);
+            __RPC__in IDvbParentalRatingDescriptor * This);
         
         DECLSPEC_XFGVIRT(IDvbParentalRatingDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IDvbParentalRatingDescriptor * This,
+            __RPC__in IDvbParentalRatingDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbParentalRatingDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IDvbParentalRatingDescriptor * This,
+            __RPC__in IDvbParentalRatingDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbParentalRatingDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IDvbParentalRatingDescriptor * This,
+            __RPC__in IDvbParentalRatingDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IDvbParentalRatingDescriptor, GetRecordRating)
         HRESULT ( STDMETHODCALLTYPE *GetRecordRating )( 
-            IDvbParentalRatingDescriptor * This,
+            __RPC__in IDvbParentalRatingDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -11100,7 +11161,7 @@ EXTERN_C const IID IID_IIsdbTerrestrialDeliverySystemDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IIsdbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IIsdbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11108,51 +11169,51 @@ EXTERN_C const IID IID_IIsdbTerrestrialDeliverySystemDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IIsdbTerrestrialDeliverySystemDescriptor * This);
+            __RPC__in IIsdbTerrestrialDeliverySystemDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IIsdbTerrestrialDeliverySystemDescriptor * This);
+            __RPC__in IIsdbTerrestrialDeliverySystemDescriptor * This);
         
         DECLSPEC_XFGVIRT(IIsdbTerrestrialDeliverySystemDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IIsdbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IIsdbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbTerrestrialDeliverySystemDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IIsdbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IIsdbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbTerrestrialDeliverySystemDescriptor, GetAreaCode)
         HRESULT ( STDMETHODCALLTYPE *GetAreaCode )( 
-            IIsdbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IIsdbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IIsdbTerrestrialDeliverySystemDescriptor, GetGuardInterval)
         HRESULT ( STDMETHODCALLTYPE *GetGuardInterval )( 
-            IIsdbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IIsdbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbTerrestrialDeliverySystemDescriptor, GetTransmissionMode)
         HRESULT ( STDMETHODCALLTYPE *GetTransmissionMode )( 
-            IIsdbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IIsdbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbTerrestrialDeliverySystemDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IIsdbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IIsdbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbTerrestrialDeliverySystemDescriptor, GetRecordFrequency)
         HRESULT ( STDMETHODCALLTYPE *GetRecordFrequency )( 
-            IIsdbTerrestrialDeliverySystemDescriptor * This,
+            __RPC__in IIsdbTerrestrialDeliverySystemDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -11281,7 +11342,7 @@ EXTERN_C const IID IID_IIsdbTSInformationDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IIsdbTSInformationDescriptor * This,
+            __RPC__in IIsdbTSInformationDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11289,33 +11350,33 @@ EXTERN_C const IID IID_IIsdbTSInformationDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IIsdbTSInformationDescriptor * This);
+            __RPC__in IIsdbTSInformationDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IIsdbTSInformationDescriptor * This);
+            __RPC__in IIsdbTSInformationDescriptor * This);
         
         DECLSPEC_XFGVIRT(IIsdbTSInformationDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IIsdbTSInformationDescriptor * This,
+            __RPC__in IIsdbTSInformationDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbTSInformationDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IIsdbTSInformationDescriptor * This,
+            __RPC__in IIsdbTSInformationDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbTSInformationDescriptor, GetRemoteControlKeyId)
         HRESULT ( STDMETHODCALLTYPE *GetRemoteControlKeyId )( 
-            IIsdbTSInformationDescriptor * This,
+            __RPC__in IIsdbTSInformationDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbTSInformationDescriptor, GetTSNameW)
         HRESULT ( STDMETHODCALLTYPE *GetTSNameW )( 
-            IIsdbTSInformationDescriptor * This,
+            __RPC__in IIsdbTSInformationDescriptor * This,
             /* [annotation][in] */ 
             _In_  DVB_STRCONV_MODE convMode,
             /* [annotation][out] */ 
@@ -11323,13 +11384,13 @@ EXTERN_C const IID IID_IIsdbTSInformationDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbTSInformationDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IIsdbTSInformationDescriptor * This,
+            __RPC__in IIsdbTSInformationDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbTSInformationDescriptor, GetRecordTransmissionTypeInfo)
         HRESULT ( STDMETHODCALLTYPE *GetRecordTransmissionTypeInfo )( 
-            IIsdbTSInformationDescriptor * This,
+            __RPC__in IIsdbTSInformationDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -11337,7 +11398,7 @@ EXTERN_C const IID IID_IIsdbTSInformationDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbTSInformationDescriptor, GetRecordNumberOfServices)
         HRESULT ( STDMETHODCALLTYPE *GetRecordNumberOfServices )( 
-            IIsdbTSInformationDescriptor * This,
+            __RPC__in IIsdbTSInformationDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -11345,7 +11406,7 @@ EXTERN_C const IID IID_IIsdbTSInformationDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbTSInformationDescriptor, GetRecordServiceIdByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetRecordServiceIdByIndex )( 
-            IIsdbTSInformationDescriptor * This,
+            __RPC__in IIsdbTSInformationDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][in] */ 
@@ -11473,7 +11534,7 @@ EXTERN_C const IID IID_IIsdbDigitalCopyControlDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IIsdbDigitalCopyControlDescriptor * This,
+            __RPC__in IIsdbDigitalCopyControlDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11481,27 +11542,27 @@ EXTERN_C const IID IID_IIsdbDigitalCopyControlDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IIsdbDigitalCopyControlDescriptor * This);
+            __RPC__in IIsdbDigitalCopyControlDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IIsdbDigitalCopyControlDescriptor * This);
+            __RPC__in IIsdbDigitalCopyControlDescriptor * This);
         
         DECLSPEC_XFGVIRT(IIsdbDigitalCopyControlDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IIsdbDigitalCopyControlDescriptor * This,
+            __RPC__in IIsdbDigitalCopyControlDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbDigitalCopyControlDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IIsdbDigitalCopyControlDescriptor * This,
+            __RPC__in IIsdbDigitalCopyControlDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbDigitalCopyControlDescriptor, GetCopyControl)
         HRESULT ( STDMETHODCALLTYPE *GetCopyControl )( 
-            IIsdbDigitalCopyControlDescriptor * This,
+            __RPC__in IIsdbDigitalCopyControlDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbDigitalRecordingControlData,
             /* [annotation][out] */ 
@@ -11513,13 +11574,13 @@ EXTERN_C const IID IID_IIsdbDigitalCopyControlDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbDigitalCopyControlDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IIsdbDigitalCopyControlDescriptor * This,
+            __RPC__in IIsdbDigitalCopyControlDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbDigitalCopyControlDescriptor, GetRecordCopyControl)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCopyControl )( 
-            IIsdbDigitalCopyControlDescriptor * This,
+            __RPC__in IIsdbDigitalCopyControlDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -11666,7 +11727,7 @@ EXTERN_C const IID IID_IIsdbAudioComponentDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IIsdbAudioComponentDescriptor * This,
+            __RPC__in IIsdbAudioComponentDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11674,93 +11735,93 @@ EXTERN_C const IID IID_IIsdbAudioComponentDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IIsdbAudioComponentDescriptor * This);
+            __RPC__in IIsdbAudioComponentDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IIsdbAudioComponentDescriptor * This);
+            __RPC__in IIsdbAudioComponentDescriptor * This);
         
         DECLSPEC_XFGVIRT(IIsdbAudioComponentDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IIsdbAudioComponentDescriptor * This,
+            __RPC__in IIsdbAudioComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbAudioComponentDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IIsdbAudioComponentDescriptor * This,
+            __RPC__in IIsdbAudioComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbAudioComponentDescriptor, GetStreamContent)
         HRESULT ( STDMETHODCALLTYPE *GetStreamContent )( 
-            IIsdbAudioComponentDescriptor * This,
+            __RPC__in IIsdbAudioComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbAudioComponentDescriptor, GetComponentType)
         HRESULT ( STDMETHODCALLTYPE *GetComponentType )( 
-            IIsdbAudioComponentDescriptor * This,
+            __RPC__in IIsdbAudioComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbAudioComponentDescriptor, GetComponentTag)
         HRESULT ( STDMETHODCALLTYPE *GetComponentTag )( 
-            IIsdbAudioComponentDescriptor * This,
+            __RPC__in IIsdbAudioComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbAudioComponentDescriptor, GetStreamType)
         HRESULT ( STDMETHODCALLTYPE *GetStreamType )( 
-            IIsdbAudioComponentDescriptor * This,
+            __RPC__in IIsdbAudioComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbAudioComponentDescriptor, GetSimulcastGroupTag)
         HRESULT ( STDMETHODCALLTYPE *GetSimulcastGroupTag )( 
-            IIsdbAudioComponentDescriptor * This,
+            __RPC__in IIsdbAudioComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbAudioComponentDescriptor, GetESMultiLingualFlag)
         HRESULT ( STDMETHODCALLTYPE *GetESMultiLingualFlag )( 
-            IIsdbAudioComponentDescriptor * This,
+            __RPC__in IIsdbAudioComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfVal);
         
         DECLSPEC_XFGVIRT(IIsdbAudioComponentDescriptor, GetMainComponentFlag)
         HRESULT ( STDMETHODCALLTYPE *GetMainComponentFlag )( 
-            IIsdbAudioComponentDescriptor * This,
+            __RPC__in IIsdbAudioComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfVal);
         
         DECLSPEC_XFGVIRT(IIsdbAudioComponentDescriptor, GetQualityIndicator)
         HRESULT ( STDMETHODCALLTYPE *GetQualityIndicator )( 
-            IIsdbAudioComponentDescriptor * This,
+            __RPC__in IIsdbAudioComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbAudioComponentDescriptor, GetSamplingRate)
         HRESULT ( STDMETHODCALLTYPE *GetSamplingRate )( 
-            IIsdbAudioComponentDescriptor * This,
+            __RPC__in IIsdbAudioComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbAudioComponentDescriptor, GetLanguageCode)
         HRESULT ( STDMETHODCALLTYPE *GetLanguageCode )( 
-            IIsdbAudioComponentDescriptor * This,
+            __RPC__in IIsdbAudioComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_writes_(4)  unsigned char *pszCode);
         
         DECLSPEC_XFGVIRT(IIsdbAudioComponentDescriptor, GetLanguageCode2)
         HRESULT ( STDMETHODCALLTYPE *GetLanguageCode2 )( 
-            IIsdbAudioComponentDescriptor * This,
+            __RPC__in IIsdbAudioComponentDescriptor * This,
             /* [annotation][out] */ 
             _Out_writes_(4)  unsigned char *pszCode);
         
         DECLSPEC_XFGVIRT(IIsdbAudioComponentDescriptor, GetTextW)
         HRESULT ( STDMETHODCALLTYPE *GetTextW )( 
-            IIsdbAudioComponentDescriptor * This,
+            __RPC__in IIsdbAudioComponentDescriptor * This,
             /* [annotation][in] */ 
             _In_  DVB_STRCONV_MODE convMode,
             /* [annotation][out] */ 
@@ -11914,7 +11975,7 @@ EXTERN_C const IID IID_IIsdbDataContentDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IIsdbDataContentDescriptor * This,
+            __RPC__in IIsdbDataContentDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -11922,45 +11983,45 @@ EXTERN_C const IID IID_IIsdbDataContentDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IIsdbDataContentDescriptor * This);
+            __RPC__in IIsdbDataContentDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IIsdbDataContentDescriptor * This);
+            __RPC__in IIsdbDataContentDescriptor * This);
         
         DECLSPEC_XFGVIRT(IIsdbDataContentDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IIsdbDataContentDescriptor * This,
+            __RPC__in IIsdbDataContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbDataContentDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IIsdbDataContentDescriptor * This,
+            __RPC__in IIsdbDataContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbDataContentDescriptor, GetDataComponentId)
         HRESULT ( STDMETHODCALLTYPE *GetDataComponentId )( 
-            IIsdbDataContentDescriptor * This,
+            __RPC__in IIsdbDataContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IIsdbDataContentDescriptor, GetEntryComponent)
         HRESULT ( STDMETHODCALLTYPE *GetEntryComponent )( 
-            IIsdbDataContentDescriptor * This,
+            __RPC__in IIsdbDataContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbDataContentDescriptor, GetSelectorLength)
         HRESULT ( STDMETHODCALLTYPE *GetSelectorLength )( 
-            IIsdbDataContentDescriptor * This,
+            __RPC__in IIsdbDataContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbDataContentDescriptor, GetSelectorBytes)
         HRESULT ( STDMETHODCALLTYPE *GetSelectorBytes )( 
-            IIsdbDataContentDescriptor * This,
+            __RPC__in IIsdbDataContentDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bBufLength,
             /* [annotation][out] */ 
@@ -11968,13 +12029,13 @@ EXTERN_C const IID IID_IIsdbDataContentDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbDataContentDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IIsdbDataContentDescriptor * This,
+            __RPC__in IIsdbDataContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbDataContentDescriptor, GetRecordComponentRef)
         HRESULT ( STDMETHODCALLTYPE *GetRecordComponentRef )( 
-            IIsdbDataContentDescriptor * This,
+            __RPC__in IIsdbDataContentDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -11982,13 +12043,13 @@ EXTERN_C const IID IID_IIsdbDataContentDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbDataContentDescriptor, GetLanguageCode)
         HRESULT ( STDMETHODCALLTYPE *GetLanguageCode )( 
-            IIsdbDataContentDescriptor * This,
+            __RPC__in IIsdbDataContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_writes_(4)  unsigned char *pszCode);
         
         DECLSPEC_XFGVIRT(IIsdbDataContentDescriptor, GetTextW)
         HRESULT ( STDMETHODCALLTYPE *GetTextW )( 
-            IIsdbDataContentDescriptor * This,
+            __RPC__in IIsdbDataContentDescriptor * This,
             /* [annotation][in] */ 
             _In_  DVB_STRCONV_MODE convMode,
             /* [annotation][out] */ 
@@ -12126,7 +12187,7 @@ EXTERN_C const IID IID_IIsdbCAContractInformationDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IIsdbCAContractInformationDescriptor * This,
+            __RPC__in IIsdbCAContractInformationDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -12134,45 +12195,45 @@ EXTERN_C const IID IID_IIsdbCAContractInformationDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IIsdbCAContractInformationDescriptor * This);
+            __RPC__in IIsdbCAContractInformationDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IIsdbCAContractInformationDescriptor * This);
+            __RPC__in IIsdbCAContractInformationDescriptor * This);
         
         DECLSPEC_XFGVIRT(IIsdbCAContractInformationDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IIsdbCAContractInformationDescriptor * This,
+            __RPC__in IIsdbCAContractInformationDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbCAContractInformationDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IIsdbCAContractInformationDescriptor * This,
+            __RPC__in IIsdbCAContractInformationDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbCAContractInformationDescriptor, GetCASystemId)
         HRESULT ( STDMETHODCALLTYPE *GetCASystemId )( 
-            IIsdbCAContractInformationDescriptor * This,
+            __RPC__in IIsdbCAContractInformationDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IIsdbCAContractInformationDescriptor, GetCAUnitId)
         HRESULT ( STDMETHODCALLTYPE *GetCAUnitId )( 
-            IIsdbCAContractInformationDescriptor * This,
+            __RPC__in IIsdbCAContractInformationDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbCAContractInformationDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IIsdbCAContractInformationDescriptor * This,
+            __RPC__in IIsdbCAContractInformationDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbCAContractInformationDescriptor, GetRecordComponentTag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordComponentTag )( 
-            IIsdbCAContractInformationDescriptor * This,
+            __RPC__in IIsdbCAContractInformationDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -12180,13 +12241,13 @@ EXTERN_C const IID IID_IIsdbCAContractInformationDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbCAContractInformationDescriptor, GetContractVerificationInfoLength)
         HRESULT ( STDMETHODCALLTYPE *GetContractVerificationInfoLength )( 
-            IIsdbCAContractInformationDescriptor * This,
+            __RPC__in IIsdbCAContractInformationDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbCAContractInformationDescriptor, GetContractVerificationInfo)
         HRESULT ( STDMETHODCALLTYPE *GetContractVerificationInfo )( 
-            IIsdbCAContractInformationDescriptor * This,
+            __RPC__in IIsdbCAContractInformationDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bBufLength,
             /* [annotation][out] */ 
@@ -12194,7 +12255,7 @@ EXTERN_C const IID IID_IIsdbCAContractInformationDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbCAContractInformationDescriptor, GetFeeNameW)
         HRESULT ( STDMETHODCALLTYPE *GetFeeNameW )( 
-            IIsdbCAContractInformationDescriptor * This,
+            __RPC__in IIsdbCAContractInformationDescriptor * This,
             /* [annotation][in] */ 
             _In_  DVB_STRCONV_MODE convMode,
             /* [annotation][out] */ 
@@ -12327,7 +12388,7 @@ EXTERN_C const IID IID_IIsdbEventGroupDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IIsdbEventGroupDescriptor * This,
+            __RPC__in IIsdbEventGroupDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -12335,39 +12396,39 @@ EXTERN_C const IID IID_IIsdbEventGroupDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IIsdbEventGroupDescriptor * This);
+            __RPC__in IIsdbEventGroupDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IIsdbEventGroupDescriptor * This);
+            __RPC__in IIsdbEventGroupDescriptor * This);
         
         DECLSPEC_XFGVIRT(IIsdbEventGroupDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IIsdbEventGroupDescriptor * This,
+            __RPC__in IIsdbEventGroupDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbEventGroupDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IIsdbEventGroupDescriptor * This,
+            __RPC__in IIsdbEventGroupDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbEventGroupDescriptor, GetGroupType)
         HRESULT ( STDMETHODCALLTYPE *GetGroupType )( 
-            IIsdbEventGroupDescriptor * This,
+            __RPC__in IIsdbEventGroupDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbEventGroupDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IIsdbEventGroupDescriptor * This,
+            __RPC__in IIsdbEventGroupDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbEventGroupDescriptor, GetRecordEvent)
         HRESULT ( STDMETHODCALLTYPE *GetRecordEvent )( 
-            IIsdbEventGroupDescriptor * This,
+            __RPC__in IIsdbEventGroupDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -12377,13 +12438,13 @@ EXTERN_C const IID IID_IIsdbEventGroupDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbEventGroupDescriptor, GetCountOfRefRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRefRecords )( 
-            IIsdbEventGroupDescriptor * This,
+            __RPC__in IIsdbEventGroupDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbEventGroupDescriptor, GetRefRecordEvent)
         HRESULT ( STDMETHODCALLTYPE *GetRefRecordEvent )( 
-            IIsdbEventGroupDescriptor * This,
+            __RPC__in IIsdbEventGroupDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -12544,7 +12605,7 @@ EXTERN_C const IID IID_IIsdbComponentGroupDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IIsdbComponentGroupDescriptor * This,
+            __RPC__in IIsdbComponentGroupDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -12552,39 +12613,39 @@ EXTERN_C const IID IID_IIsdbComponentGroupDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IIsdbComponentGroupDescriptor * This);
+            __RPC__in IIsdbComponentGroupDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IIsdbComponentGroupDescriptor * This);
+            __RPC__in IIsdbComponentGroupDescriptor * This);
         
         DECLSPEC_XFGVIRT(IIsdbComponentGroupDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IIsdbComponentGroupDescriptor * This,
+            __RPC__in IIsdbComponentGroupDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbComponentGroupDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IIsdbComponentGroupDescriptor * This,
+            __RPC__in IIsdbComponentGroupDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbComponentGroupDescriptor, GetComponentGroupType)
         HRESULT ( STDMETHODCALLTYPE *GetComponentGroupType )( 
-            IIsdbComponentGroupDescriptor * This,
+            __RPC__in IIsdbComponentGroupDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbComponentGroupDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IIsdbComponentGroupDescriptor * This,
+            __RPC__in IIsdbComponentGroupDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbComponentGroupDescriptor, GetRecordGroupId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordGroupId )( 
-            IIsdbComponentGroupDescriptor * This,
+            __RPC__in IIsdbComponentGroupDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -12592,7 +12653,7 @@ EXTERN_C const IID IID_IIsdbComponentGroupDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbComponentGroupDescriptor, GetRecordNumberOfCAUnit)
         HRESULT ( STDMETHODCALLTYPE *GetRecordNumberOfCAUnit )( 
-            IIsdbComponentGroupDescriptor * This,
+            __RPC__in IIsdbComponentGroupDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -12600,7 +12661,7 @@ EXTERN_C const IID IID_IIsdbComponentGroupDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbComponentGroupDescriptor, GetRecordCAUnitCAUnitId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCAUnitCAUnitId )( 
-            IIsdbComponentGroupDescriptor * This,
+            __RPC__in IIsdbComponentGroupDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][in] */ 
@@ -12610,7 +12671,7 @@ EXTERN_C const IID IID_IIsdbComponentGroupDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbComponentGroupDescriptor, GetRecordCAUnitNumberOfComponents)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCAUnitNumberOfComponents )( 
-            IIsdbComponentGroupDescriptor * This,
+            __RPC__in IIsdbComponentGroupDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][in] */ 
@@ -12620,7 +12681,7 @@ EXTERN_C const IID IID_IIsdbComponentGroupDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbComponentGroupDescriptor, GetRecordCAUnitComponentTag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCAUnitComponentTag )( 
-            IIsdbComponentGroupDescriptor * This,
+            __RPC__in IIsdbComponentGroupDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][in] */ 
@@ -12632,7 +12693,7 @@ EXTERN_C const IID IID_IIsdbComponentGroupDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbComponentGroupDescriptor, GetRecordTotalBitRate)
         HRESULT ( STDMETHODCALLTYPE *GetRecordTotalBitRate )( 
-            IIsdbComponentGroupDescriptor * This,
+            __RPC__in IIsdbComponentGroupDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -12640,7 +12701,7 @@ EXTERN_C const IID IID_IIsdbComponentGroupDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbComponentGroupDescriptor, GetRecordTextW)
         HRESULT ( STDMETHODCALLTYPE *GetRecordTextW )( 
-            IIsdbComponentGroupDescriptor * This,
+            __RPC__in IIsdbComponentGroupDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][in] */ 
@@ -12781,7 +12842,7 @@ EXTERN_C const IID IID_IIsdbSeriesDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IIsdbSeriesDescriptor * This,
+            __RPC__in IIsdbSeriesDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -12789,45 +12850,45 @@ EXTERN_C const IID IID_IIsdbSeriesDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IIsdbSeriesDescriptor * This);
+            __RPC__in IIsdbSeriesDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IIsdbSeriesDescriptor * This);
+            __RPC__in IIsdbSeriesDescriptor * This);
         
         DECLSPEC_XFGVIRT(IIsdbSeriesDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IIsdbSeriesDescriptor * This,
+            __RPC__in IIsdbSeriesDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbSeriesDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IIsdbSeriesDescriptor * This,
+            __RPC__in IIsdbSeriesDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbSeriesDescriptor, GetSeriesId)
         HRESULT ( STDMETHODCALLTYPE *GetSeriesId )( 
-            IIsdbSeriesDescriptor * This,
+            __RPC__in IIsdbSeriesDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IIsdbSeriesDescriptor, GetRepeatLabel)
         HRESULT ( STDMETHODCALLTYPE *GetRepeatLabel )( 
-            IIsdbSeriesDescriptor * This,
+            __RPC__in IIsdbSeriesDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbSeriesDescriptor, GetProgramPattern)
         HRESULT ( STDMETHODCALLTYPE *GetProgramPattern )( 
-            IIsdbSeriesDescriptor * This,
+            __RPC__in IIsdbSeriesDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbSeriesDescriptor, GetExpireDate)
         HRESULT ( STDMETHODCALLTYPE *GetExpireDate )( 
-            IIsdbSeriesDescriptor * This,
+            __RPC__in IIsdbSeriesDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfValid,
             /* [annotation][out] */ 
@@ -12835,19 +12896,19 @@ EXTERN_C const IID IID_IIsdbSeriesDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbSeriesDescriptor, GetEpisodeNumber)
         HRESULT ( STDMETHODCALLTYPE *GetEpisodeNumber )( 
-            IIsdbSeriesDescriptor * This,
+            __RPC__in IIsdbSeriesDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IIsdbSeriesDescriptor, GetLastEpisodeNumber)
         HRESULT ( STDMETHODCALLTYPE *GetLastEpisodeNumber )( 
-            IIsdbSeriesDescriptor * This,
+            __RPC__in IIsdbSeriesDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IIsdbSeriesDescriptor, GetSeriesNameW)
         HRESULT ( STDMETHODCALLTYPE *GetSeriesNameW )( 
-            IIsdbSeriesDescriptor * This,
+            __RPC__in IIsdbSeriesDescriptor * This,
             /* [annotation][in] */ 
             _In_  DVB_STRCONV_MODE convMode,
             /* [annotation][out] */ 
@@ -13026,7 +13087,7 @@ EXTERN_C const IID IID_IIsdbDownloadContentDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IIsdbDownloadContentDescriptor * This,
+            __RPC__in IIsdbDownloadContentDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -13034,27 +13095,27 @@ EXTERN_C const IID IID_IIsdbDownloadContentDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IIsdbDownloadContentDescriptor * This);
+            __RPC__in IIsdbDownloadContentDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IIsdbDownloadContentDescriptor * This);
+            __RPC__in IIsdbDownloadContentDescriptor * This);
         
         DECLSPEC_XFGVIRT(IIsdbDownloadContentDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IIsdbDownloadContentDescriptor * This,
+            __RPC__in IIsdbDownloadContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbDownloadContentDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IIsdbDownloadContentDescriptor * This,
+            __RPC__in IIsdbDownloadContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbDownloadContentDescriptor, GetFlags)
         HRESULT ( STDMETHODCALLTYPE *GetFlags )( 
-            IIsdbDownloadContentDescriptor * This,
+            __RPC__in IIsdbDownloadContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BOOL *pfReboot,
             /* [annotation][out] */ 
@@ -13068,55 +13129,55 @@ EXTERN_C const IID IID_IIsdbDownloadContentDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbDownloadContentDescriptor, GetComponentSize)
         HRESULT ( STDMETHODCALLTYPE *GetComponentSize )( 
-            IIsdbDownloadContentDescriptor * This,
+            __RPC__in IIsdbDownloadContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IIsdbDownloadContentDescriptor, GetDownloadId)
         HRESULT ( STDMETHODCALLTYPE *GetDownloadId )( 
-            IIsdbDownloadContentDescriptor * This,
+            __RPC__in IIsdbDownloadContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IIsdbDownloadContentDescriptor, GetTimeOutValueDII)
         HRESULT ( STDMETHODCALLTYPE *GetTimeOutValueDII )( 
-            IIsdbDownloadContentDescriptor * This,
+            __RPC__in IIsdbDownloadContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IIsdbDownloadContentDescriptor, GetLeakRate)
         HRESULT ( STDMETHODCALLTYPE *GetLeakRate )( 
-            IIsdbDownloadContentDescriptor * This,
+            __RPC__in IIsdbDownloadContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IIsdbDownloadContentDescriptor, GetComponentTag)
         HRESULT ( STDMETHODCALLTYPE *GetComponentTag )( 
-            IIsdbDownloadContentDescriptor * This,
+            __RPC__in IIsdbDownloadContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbDownloadContentDescriptor, GetCompatiblityDescriptorLength)
         HRESULT ( STDMETHODCALLTYPE *GetCompatiblityDescriptorLength )( 
-            IIsdbDownloadContentDescriptor * This,
+            __RPC__in IIsdbDownloadContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwLength);
         
         DECLSPEC_XFGVIRT(IIsdbDownloadContentDescriptor, GetCompatiblityDescriptor)
         HRESULT ( STDMETHODCALLTYPE *GetCompatiblityDescriptor )( 
-            IIsdbDownloadContentDescriptor * This,
+            __RPC__in IIsdbDownloadContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE **ppbData);
         
         DECLSPEC_XFGVIRT(IIsdbDownloadContentDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IIsdbDownloadContentDescriptor * This,
+            __RPC__in IIsdbDownloadContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IIsdbDownloadContentDescriptor, GetRecordModuleId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordModuleId )( 
-            IIsdbDownloadContentDescriptor * This,
+            __RPC__in IIsdbDownloadContentDescriptor * This,
             /* [annotation][in] */ 
             _In_  WORD wRecordIndex,
             /* [annotation][out] */ 
@@ -13124,7 +13185,7 @@ EXTERN_C const IID IID_IIsdbDownloadContentDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbDownloadContentDescriptor, GetRecordModuleSize)
         HRESULT ( STDMETHODCALLTYPE *GetRecordModuleSize )( 
-            IIsdbDownloadContentDescriptor * This,
+            __RPC__in IIsdbDownloadContentDescriptor * This,
             /* [annotation][in] */ 
             _In_  WORD wRecordIndex,
             /* [annotation][out] */ 
@@ -13132,7 +13193,7 @@ EXTERN_C const IID IID_IIsdbDownloadContentDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbDownloadContentDescriptor, GetRecordModuleInfoLength)
         HRESULT ( STDMETHODCALLTYPE *GetRecordModuleInfoLength )( 
-            IIsdbDownloadContentDescriptor * This,
+            __RPC__in IIsdbDownloadContentDescriptor * This,
             /* [annotation][in] */ 
             _In_  WORD wRecordIndex,
             /* [annotation][out] */ 
@@ -13140,7 +13201,7 @@ EXTERN_C const IID IID_IIsdbDownloadContentDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbDownloadContentDescriptor, GetRecordModuleInfo)
         HRESULT ( STDMETHODCALLTYPE *GetRecordModuleInfo )( 
-            IIsdbDownloadContentDescriptor * This,
+            __RPC__in IIsdbDownloadContentDescriptor * This,
             /* [annotation][in] */ 
             _In_  WORD wRecordIndex,
             /* [annotation][out] */ 
@@ -13148,13 +13209,13 @@ EXTERN_C const IID IID_IIsdbDownloadContentDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbDownloadContentDescriptor, GetTextLanguageCode)
         HRESULT ( STDMETHODCALLTYPE *GetTextLanguageCode )( 
-            IIsdbDownloadContentDescriptor * This,
+            __RPC__in IIsdbDownloadContentDescriptor * This,
             /* [annotation][out] */ 
             _Out_writes_(4)  unsigned char *szCode);
         
         DECLSPEC_XFGVIRT(IIsdbDownloadContentDescriptor, GetTextW)
         HRESULT ( STDMETHODCALLTYPE *GetTextW )( 
-            IIsdbDownloadContentDescriptor * This,
+            __RPC__in IIsdbDownloadContentDescriptor * This,
             /* [annotation][in] */ 
             _In_  DVB_STRCONV_MODE convMode,
             /* [annotation][out] */ 
@@ -13301,7 +13362,7 @@ EXTERN_C const IID IID_IIsdbLogoTransmissionDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IIsdbLogoTransmissionDescriptor * This,
+            __RPC__in IIsdbLogoTransmissionDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -13309,51 +13370,51 @@ EXTERN_C const IID IID_IIsdbLogoTransmissionDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IIsdbLogoTransmissionDescriptor * This);
+            __RPC__in IIsdbLogoTransmissionDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IIsdbLogoTransmissionDescriptor * This);
+            __RPC__in IIsdbLogoTransmissionDescriptor * This);
         
         DECLSPEC_XFGVIRT(IIsdbLogoTransmissionDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IIsdbLogoTransmissionDescriptor * This,
+            __RPC__in IIsdbLogoTransmissionDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbLogoTransmissionDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IIsdbLogoTransmissionDescriptor * This,
+            __RPC__in IIsdbLogoTransmissionDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbLogoTransmissionDescriptor, GetLogoTransmissionType)
         HRESULT ( STDMETHODCALLTYPE *GetLogoTransmissionType )( 
-            IIsdbLogoTransmissionDescriptor * This,
+            __RPC__in IIsdbLogoTransmissionDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbLogoTransmissionDescriptor, GetLogoId)
         HRESULT ( STDMETHODCALLTYPE *GetLogoId )( 
-            IIsdbLogoTransmissionDescriptor * This,
+            __RPC__in IIsdbLogoTransmissionDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IIsdbLogoTransmissionDescriptor, GetLogoVersion)
         HRESULT ( STDMETHODCALLTYPE *GetLogoVersion )( 
-            IIsdbLogoTransmissionDescriptor * This,
+            __RPC__in IIsdbLogoTransmissionDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IIsdbLogoTransmissionDescriptor, GetDownloadDataId)
         HRESULT ( STDMETHODCALLTYPE *GetDownloadDataId )( 
-            IIsdbLogoTransmissionDescriptor * This,
+            __RPC__in IIsdbLogoTransmissionDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IIsdbLogoTransmissionDescriptor, GetLogoCharW)
         HRESULT ( STDMETHODCALLTYPE *GetLogoCharW )( 
-            IIsdbLogoTransmissionDescriptor * This,
+            __RPC__in IIsdbLogoTransmissionDescriptor * This,
             /* [annotation][in] */ 
             _In_  DVB_STRCONV_MODE convMode,
             /* [annotation][out] */ 
@@ -13480,7 +13541,7 @@ EXTERN_C const IID IID_IIsdbSIParameterDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IIsdbSIParameterDescriptor * This,
+            __RPC__in IIsdbSIParameterDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -13488,45 +13549,45 @@ EXTERN_C const IID IID_IIsdbSIParameterDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IIsdbSIParameterDescriptor * This);
+            __RPC__in IIsdbSIParameterDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IIsdbSIParameterDescriptor * This);
+            __RPC__in IIsdbSIParameterDescriptor * This);
         
         DECLSPEC_XFGVIRT(IIsdbSIParameterDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IIsdbSIParameterDescriptor * This,
+            __RPC__in IIsdbSIParameterDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbSIParameterDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IIsdbSIParameterDescriptor * This,
+            __RPC__in IIsdbSIParameterDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbSIParameterDescriptor, GetParameterVersion)
         HRESULT ( STDMETHODCALLTYPE *GetParameterVersion )( 
-            IIsdbSIParameterDescriptor * This,
+            __RPC__in IIsdbSIParameterDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbSIParameterDescriptor, GetUpdateTime)
         HRESULT ( STDMETHODCALLTYPE *GetUpdateTime )( 
-            IIsdbSIParameterDescriptor * This,
+            __RPC__in IIsdbSIParameterDescriptor * This,
             /* [annotation][out] */ 
             _Out_  MPEG_DATE *pVal);
         
         DECLSPEC_XFGVIRT(IIsdbSIParameterDescriptor, GetRecordNumberOfTable)
         HRESULT ( STDMETHODCALLTYPE *GetRecordNumberOfTable )( 
-            IIsdbSIParameterDescriptor * This,
+            __RPC__in IIsdbSIParameterDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbSIParameterDescriptor, GetTableId)
         HRESULT ( STDMETHODCALLTYPE *GetTableId )( 
-            IIsdbSIParameterDescriptor * This,
+            __RPC__in IIsdbSIParameterDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -13534,7 +13595,7 @@ EXTERN_C const IID IID_IIsdbSIParameterDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbSIParameterDescriptor, GetTableDescriptionLength)
         HRESULT ( STDMETHODCALLTYPE *GetTableDescriptionLength )( 
-            IIsdbSIParameterDescriptor * This,
+            __RPC__in IIsdbSIParameterDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -13542,7 +13603,7 @@ EXTERN_C const IID IID_IIsdbSIParameterDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbSIParameterDescriptor, GetTableDescriptionBytes)
         HRESULT ( STDMETHODCALLTYPE *GetTableDescriptionBytes )( 
-            IIsdbSIParameterDescriptor * This,
+            __RPC__in IIsdbSIParameterDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out][in] */ 
@@ -13672,7 +13733,7 @@ EXTERN_C const IID IID_IIsdbEmergencyInformationDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IIsdbEmergencyInformationDescriptor * This,
+            __RPC__in IIsdbEmergencyInformationDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -13680,33 +13741,33 @@ EXTERN_C const IID IID_IIsdbEmergencyInformationDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IIsdbEmergencyInformationDescriptor * This);
+            __RPC__in IIsdbEmergencyInformationDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IIsdbEmergencyInformationDescriptor * This);
+            __RPC__in IIsdbEmergencyInformationDescriptor * This);
         
         DECLSPEC_XFGVIRT(IIsdbEmergencyInformationDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IIsdbEmergencyInformationDescriptor * This,
+            __RPC__in IIsdbEmergencyInformationDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbEmergencyInformationDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IIsdbEmergencyInformationDescriptor * This,
+            __RPC__in IIsdbEmergencyInformationDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbEmergencyInformationDescriptor, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IIsdbEmergencyInformationDescriptor * This,
+            __RPC__in IIsdbEmergencyInformationDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbEmergencyInformationDescriptor, GetServiceId)
         HRESULT ( STDMETHODCALLTYPE *GetServiceId )( 
-            IIsdbEmergencyInformationDescriptor * This,
+            __RPC__in IIsdbEmergencyInformationDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -13714,7 +13775,7 @@ EXTERN_C const IID IID_IIsdbEmergencyInformationDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbEmergencyInformationDescriptor, GetStartEndFlag)
         HRESULT ( STDMETHODCALLTYPE *GetStartEndFlag )( 
-            IIsdbEmergencyInformationDescriptor * This,
+            __RPC__in IIsdbEmergencyInformationDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -13722,7 +13783,7 @@ EXTERN_C const IID IID_IIsdbEmergencyInformationDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbEmergencyInformationDescriptor, GetSignalLevel)
         HRESULT ( STDMETHODCALLTYPE *GetSignalLevel )( 
-            IIsdbEmergencyInformationDescriptor * This,
+            __RPC__in IIsdbEmergencyInformationDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -13730,7 +13791,7 @@ EXTERN_C const IID IID_IIsdbEmergencyInformationDescriptor;
         
         DECLSPEC_XFGVIRT(IIsdbEmergencyInformationDescriptor, GetAreaCode)
         HRESULT ( STDMETHODCALLTYPE *GetAreaCode )( 
-            IIsdbEmergencyInformationDescriptor * This,
+            __RPC__in IIsdbEmergencyInformationDescriptor * This,
             /* [annotation][in] */ 
             _In_  BYTE bRecordIndex,
             /* [annotation][out] */ 
@@ -13845,7 +13906,7 @@ EXTERN_C const IID IID_IIsdbCADescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IIsdbCADescriptor * This,
+            __RPC__in IIsdbCADescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -13853,45 +13914,45 @@ EXTERN_C const IID IID_IIsdbCADescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IIsdbCADescriptor * This);
+            __RPC__in IIsdbCADescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IIsdbCADescriptor * This);
+            __RPC__in IIsdbCADescriptor * This);
         
         DECLSPEC_XFGVIRT(IIsdbCADescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IIsdbCADescriptor * This,
+            __RPC__in IIsdbCADescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbCADescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IIsdbCADescriptor * This,
+            __RPC__in IIsdbCADescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbCADescriptor, GetCASystemId)
         HRESULT ( STDMETHODCALLTYPE *GetCASystemId )( 
-            IIsdbCADescriptor * This,
+            __RPC__in IIsdbCADescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IIsdbCADescriptor, GetReservedBits)
         HRESULT ( STDMETHODCALLTYPE *GetReservedBits )( 
-            IIsdbCADescriptor * This,
+            __RPC__in IIsdbCADescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbCADescriptor, GetCAPID)
         HRESULT ( STDMETHODCALLTYPE *GetCAPID )( 
-            IIsdbCADescriptor * This,
+            __RPC__in IIsdbCADescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IIsdbCADescriptor, GetPrivateDataBytes)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateDataBytes )( 
-            IIsdbCADescriptor * This,
+            __RPC__in IIsdbCADescriptor * This,
             /* [annotation][out][in] */ 
             _Inout_  BYTE *pbBufferLength,
             /* [annotation][out] */ 
@@ -14001,7 +14062,7 @@ EXTERN_C const IID IID_IIsdbCAServiceDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IIsdbCAServiceDescriptor * This,
+            __RPC__in IIsdbCAServiceDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -14009,45 +14070,45 @@ EXTERN_C const IID IID_IIsdbCAServiceDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IIsdbCAServiceDescriptor * This);
+            __RPC__in IIsdbCAServiceDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IIsdbCAServiceDescriptor * This);
+            __RPC__in IIsdbCAServiceDescriptor * This);
         
         DECLSPEC_XFGVIRT(IIsdbCAServiceDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IIsdbCAServiceDescriptor * This,
+            __RPC__in IIsdbCAServiceDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbCAServiceDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IIsdbCAServiceDescriptor * This,
+            __RPC__in IIsdbCAServiceDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbCAServiceDescriptor, GetCASystemId)
         HRESULT ( STDMETHODCALLTYPE *GetCASystemId )( 
-            IIsdbCAServiceDescriptor * This,
+            __RPC__in IIsdbCAServiceDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IIsdbCAServiceDescriptor, GetCABroadcasterGroupId)
         HRESULT ( STDMETHODCALLTYPE *GetCABroadcasterGroupId )( 
-            IIsdbCAServiceDescriptor * This,
+            __RPC__in IIsdbCAServiceDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbCAServiceDescriptor, GetMessageControl)
         HRESULT ( STDMETHODCALLTYPE *GetMessageControl )( 
-            IIsdbCAServiceDescriptor * This,
+            __RPC__in IIsdbCAServiceDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbCAServiceDescriptor, GetServiceIds)
         HRESULT ( STDMETHODCALLTYPE *GetServiceIds )( 
-            IIsdbCAServiceDescriptor * This,
+            __RPC__in IIsdbCAServiceDescriptor * This,
             /* [annotation][out][in] */ 
             _Inout_  BYTE *pbNumServiceIds,
             /* [annotation][out] */ 
@@ -14155,7 +14216,7 @@ EXTERN_C const IID IID_IIsdbHierarchicalTransmissionDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IIsdbHierarchicalTransmissionDescriptor * This,
+            __RPC__in IIsdbHierarchicalTransmissionDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -14163,45 +14224,45 @@ EXTERN_C const IID IID_IIsdbHierarchicalTransmissionDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IIsdbHierarchicalTransmissionDescriptor * This);
+            __RPC__in IIsdbHierarchicalTransmissionDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IIsdbHierarchicalTransmissionDescriptor * This);
+            __RPC__in IIsdbHierarchicalTransmissionDescriptor * This);
         
         DECLSPEC_XFGVIRT(IIsdbHierarchicalTransmissionDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IIsdbHierarchicalTransmissionDescriptor * This,
+            __RPC__in IIsdbHierarchicalTransmissionDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbHierarchicalTransmissionDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IIsdbHierarchicalTransmissionDescriptor * This,
+            __RPC__in IIsdbHierarchicalTransmissionDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbHierarchicalTransmissionDescriptor, GetFutureUse1)
         HRESULT ( STDMETHODCALLTYPE *GetFutureUse1 )( 
-            IIsdbHierarchicalTransmissionDescriptor * This,
+            __RPC__in IIsdbHierarchicalTransmissionDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbHierarchicalTransmissionDescriptor, GetQualityLevel)
         HRESULT ( STDMETHODCALLTYPE *GetQualityLevel )( 
-            IIsdbHierarchicalTransmissionDescriptor * This,
+            __RPC__in IIsdbHierarchicalTransmissionDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbHierarchicalTransmissionDescriptor, GetFutureUse2)
         HRESULT ( STDMETHODCALLTYPE *GetFutureUse2 )( 
-            IIsdbHierarchicalTransmissionDescriptor * This,
+            __RPC__in IIsdbHierarchicalTransmissionDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IIsdbHierarchicalTransmissionDescriptor, GetReferencePid)
         HRESULT ( STDMETHODCALLTYPE *GetReferencePid )( 
-            IIsdbHierarchicalTransmissionDescriptor * This,
+            __RPC__in IIsdbHierarchicalTransmissionDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
@@ -14317,7 +14378,7 @@ EXTERN_C const IID IID_IPBDASiParser;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IPBDASiParser * This,
+            __RPC__in IPBDASiParser * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -14325,21 +14386,21 @@ EXTERN_C const IID IID_IPBDASiParser;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IPBDASiParser * This);
+            __RPC__in IPBDASiParser * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IPBDASiParser * This);
+            __RPC__in IPBDASiParser * This);
         
         DECLSPEC_XFGVIRT(IPBDASiParser, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IPBDASiParser * This,
+            __RPC__in IPBDASiParser * This,
             /* [annotation][in] */ 
             _In_  IUnknown *punk);
         
         DECLSPEC_XFGVIRT(IPBDASiParser, GetEIT)
         HRESULT ( STDMETHODCALLTYPE *GetEIT )( 
-            IPBDASiParser * This,
+            __RPC__in IPBDASiParser * This,
             /* [annotation][in] */ 
             _In_  DWORD dwSize,
             /* [annotation][in] */ 
@@ -14349,7 +14410,7 @@ EXTERN_C const IID IID_IPBDASiParser;
         
         DECLSPEC_XFGVIRT(IPBDASiParser, GetServices)
         HRESULT ( STDMETHODCALLTYPE *GetServices )( 
-            IPBDASiParser * This,
+            __RPC__in IPBDASiParser * This,
             /* [annotation][in] */ 
             _In_  DWORD dwSize,
             /* [annotation][in] */ 
@@ -14490,7 +14551,7 @@ EXTERN_C const IID IID_IPBDA_EIT;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IPBDA_EIT * This,
+            __RPC__in IPBDA_EIT * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -14498,15 +14559,15 @@ EXTERN_C const IID IID_IPBDA_EIT;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IPBDA_EIT * This);
+            __RPC__in IPBDA_EIT * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IPBDA_EIT * This);
+            __RPC__in IPBDA_EIT * This);
         
         DECLSPEC_XFGVIRT(IPBDA_EIT, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IPBDA_EIT * This,
+            __RPC__in IPBDA_EIT * This,
             /* [annotation][in] */ 
             _In_  DWORD size,
             /* [annotation][size_is][in] */ 
@@ -14514,31 +14575,31 @@ EXTERN_C const IID IID_IPBDA_EIT;
         
         DECLSPEC_XFGVIRT(IPBDA_EIT, GetTableId)
         HRESULT ( STDMETHODCALLTYPE *GetTableId )( 
-            IPBDA_EIT * This,
+            __RPC__in IPBDA_EIT * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IPBDA_EIT, GetVersionNumber)
         HRESULT ( STDMETHODCALLTYPE *GetVersionNumber )( 
-            IPBDA_EIT * This,
+            __RPC__in IPBDA_EIT * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IPBDA_EIT, GetServiceIdx)
         HRESULT ( STDMETHODCALLTYPE *GetServiceIdx )( 
-            IPBDA_EIT * This,
+            __RPC__in IPBDA_EIT * This,
             /* [annotation][out] */ 
             _Out_  ULONG64 *plwVal);
         
         DECLSPEC_XFGVIRT(IPBDA_EIT, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IPBDA_EIT * This,
+            __RPC__in IPBDA_EIT * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IPBDA_EIT, GetRecordEventId)
         HRESULT ( STDMETHODCALLTYPE *GetRecordEventId )( 
-            IPBDA_EIT * This,
+            __RPC__in IPBDA_EIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -14546,7 +14607,7 @@ EXTERN_C const IID IID_IPBDA_EIT;
         
         DECLSPEC_XFGVIRT(IPBDA_EIT, GetRecordStartTime)
         HRESULT ( STDMETHODCALLTYPE *GetRecordStartTime )( 
-            IPBDA_EIT * This,
+            __RPC__in IPBDA_EIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -14554,7 +14615,7 @@ EXTERN_C const IID IID_IPBDA_EIT;
         
         DECLSPEC_XFGVIRT(IPBDA_EIT, GetRecordDuration)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDuration )( 
-            IPBDA_EIT * This,
+            __RPC__in IPBDA_EIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -14562,7 +14623,7 @@ EXTERN_C const IID IID_IPBDA_EIT;
         
         DECLSPEC_XFGVIRT(IPBDA_EIT, GetRecordCountOfDescriptors)
         HRESULT ( STDMETHODCALLTYPE *GetRecordCountOfDescriptors )( 
-            IPBDA_EIT * This,
+            __RPC__in IPBDA_EIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -14570,7 +14631,7 @@ EXTERN_C const IID IID_IPBDA_EIT;
         
         DECLSPEC_XFGVIRT(IPBDA_EIT, GetRecordDescriptorByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByIndex )( 
-            IPBDA_EIT * This,
+            __RPC__in IPBDA_EIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -14580,7 +14641,7 @@ EXTERN_C const IID IID_IPBDA_EIT;
         
         DECLSPEC_XFGVIRT(IPBDA_EIT, GetRecordDescriptorByTag)
         HRESULT ( STDMETHODCALLTYPE *GetRecordDescriptorByTag )( 
-            IPBDA_EIT * This,
+            __RPC__in IPBDA_EIT * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][in] */ 
@@ -14699,7 +14760,7 @@ EXTERN_C const IID IID_IPBDA_Services;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IPBDA_Services * This,
+            __RPC__in IPBDA_Services * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -14707,15 +14768,15 @@ EXTERN_C const IID IID_IPBDA_Services;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IPBDA_Services * This);
+            __RPC__in IPBDA_Services * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IPBDA_Services * This);
+            __RPC__in IPBDA_Services * This);
         
         DECLSPEC_XFGVIRT(IPBDA_Services, Initialize)
         HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IPBDA_Services * This,
+            __RPC__in IPBDA_Services * This,
             /* [annotation][in] */ 
             _In_  DWORD size,
             /* [annotation][size_is][in] */ 
@@ -14723,13 +14784,13 @@ EXTERN_C const IID IID_IPBDA_Services;
         
         DECLSPEC_XFGVIRT(IPBDA_Services, GetCountOfRecords)
         HRESULT ( STDMETHODCALLTYPE *GetCountOfRecords )( 
-            IPBDA_Services * This,
+            __RPC__in IPBDA_Services * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwVal);
         
         DECLSPEC_XFGVIRT(IPBDA_Services, GetRecordByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetRecordByIndex )( 
-            IPBDA_Services * This,
+            __RPC__in IPBDA_Services * This,
             /* [annotation][in] */ 
             _In_  DWORD dwRecordIndex,
             /* [annotation][out] */ 
@@ -14818,7 +14879,7 @@ EXTERN_C const IID IID_IPBDAEntitlementDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IPBDAEntitlementDescriptor * This,
+            __RPC__in IPBDAEntitlementDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -14826,27 +14887,27 @@ EXTERN_C const IID IID_IPBDAEntitlementDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IPBDAEntitlementDescriptor * This);
+            __RPC__in IPBDAEntitlementDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IPBDAEntitlementDescriptor * This);
+            __RPC__in IPBDAEntitlementDescriptor * This);
         
         DECLSPEC_XFGVIRT(IPBDAEntitlementDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IPBDAEntitlementDescriptor * This,
+            __RPC__in IPBDAEntitlementDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IPBDAEntitlementDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IPBDAEntitlementDescriptor * This,
+            __RPC__in IPBDAEntitlementDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IPBDAEntitlementDescriptor, GetToken)
         HRESULT ( STDMETHODCALLTYPE *GetToken )( 
-            IPBDAEntitlementDescriptor * This,
+            __RPC__in IPBDAEntitlementDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE **ppbTokenBuffer,
             /* [annotation][out] */ 
@@ -14935,7 +14996,7 @@ EXTERN_C const IID IID_IPBDAAttributesDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IPBDAAttributesDescriptor * This,
+            __RPC__in IPBDAAttributesDescriptor * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -14943,27 +15004,27 @@ EXTERN_C const IID IID_IPBDAAttributesDescriptor;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IPBDAAttributesDescriptor * This);
+            __RPC__in IPBDAAttributesDescriptor * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IPBDAAttributesDescriptor * This);
+            __RPC__in IPBDAAttributesDescriptor * This);
         
         DECLSPEC_XFGVIRT(IPBDAAttributesDescriptor, GetTag)
         HRESULT ( STDMETHODCALLTYPE *GetTag )( 
-            IPBDAAttributesDescriptor * This,
+            __RPC__in IPBDAAttributesDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE *pbVal);
         
         DECLSPEC_XFGVIRT(IPBDAAttributesDescriptor, GetLength)
         HRESULT ( STDMETHODCALLTYPE *GetLength )( 
-            IPBDAAttributesDescriptor * This,
+            __RPC__in IPBDAAttributesDescriptor * This,
             /* [annotation][out] */ 
             _Out_  WORD *pwVal);
         
         DECLSPEC_XFGVIRT(IPBDAAttributesDescriptor, GetAttributePayload)
         HRESULT ( STDMETHODCALLTYPE *GetAttributePayload )( 
-            IPBDAAttributesDescriptor * This,
+            __RPC__in IPBDAAttributesDescriptor * This,
             /* [annotation][out] */ 
             _Out_  BYTE **ppbAttributeBuffer,
             /* [annotation][out] */ 

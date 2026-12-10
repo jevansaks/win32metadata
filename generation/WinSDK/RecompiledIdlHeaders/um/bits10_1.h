@@ -104,6 +104,11 @@ extern "C"{
 /* interface __MIDL_itf_bits10_1_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_15063_ IBackgroundCopyCallback3;
+struct _Win32_SupportedOS_15063_ IBackgroundCopyFile6;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -332,7 +337,7 @@ EXTERN_C const IID IID_IBackgroundCopyFile6;
         HRESULT ( STDMETHODCALLTYPE *GetFileRanges )( 
             __RPC__in IBackgroundCopyFile6 * This,
             /* [annotation][unique][out][in] */ 
-            _Inout_  DWORD *RangeCount,
+            _Inout_opt_  DWORD *RangeCount,
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*RangeCount)  BG_FILE_RANGE **Ranges);
         

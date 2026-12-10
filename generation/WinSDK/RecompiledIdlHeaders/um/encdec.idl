@@ -1,3 +1,14 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IDTFilter;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IDTFilter2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDTFilter3;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IDTFilterConfig;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IETFilter;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IETFilterConfig;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IXDSCodec;")
+cpp_quote("#endif")
+
 // --------------------------------------------------------
 // EncDecTag.idl
 //

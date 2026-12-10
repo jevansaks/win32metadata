@@ -1,9 +1,31 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wia_lh.h b/generation/WinSDK/RecompiledIdlHeaders/um/wia_lh.h
-index 5dee0e1f..196a676d 100644
+index 5dee0e1f..5f11982c 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/wia_lh.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/wia_lh.h
-@@ -3772,7 +3772,7 @@ EXTERN_C const IID IID_IWiaItem2;
+@@ -1,3 +1,21 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows2000_ IEnumWIA_DEV_CAPS;
++struct _Win32_SupportedOS_Windows2000_ IEnumWIA_DEV_INFO;
++struct _Win32_SupportedOS_Windows2000_ IEnumWIA_FORMAT_INFO;
++struct _Win32_SupportedOS_Windows2000_ IEnumWiaItem;
++struct _Win32_SupportedOS_Windows2000_ IWiaDataCallback;
++struct _Win32_SupportedOS_Windows2000_ IWiaDataTransfer;
++struct _Win32_SupportedOS_Windows2000_ IWiaDevMgr;
++struct _Win32_SupportedOS_Windows2000_ IWiaEventCallback;
++struct _Win32_SupportedOS_Windows2000_ IWiaItem;
++struct _Win32_SupportedOS_Windows2000_ IWiaItemExtras;
++struct _Win32_SupportedOS_Windows2000_ IWiaLog;
++struct _Win32_SupportedOS_Windows2000_ IWiaLogEx;
++struct _Win32_SupportedOS_Windows2000_ IWiaNotifyDevMgr;
++struct _Win32_SupportedOS_Windows2000_ IWiaPropertyStorage;
++#endif
++
+ 
+ 
+ /* this ALWAYS GENERATED file contains the definitions for the interfaces */
+@@ -3772,7 +3790,7 @@ EXTERN_C const IID IID_IWiaItem2;
              /* [in] */ LONG lFlags,
              /* [in] */ BSTR bstrName,
              /* [in] */ REFIID riidExtensionInterface,
@@ -12,7 +34,7 @@ index 5dee0e1f..196a676d 100644
          
          virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE GetParentItem( 
              /* [out] */ __RPC__deref_out_opt IWiaItem2 **ppIWiaItem2) = 0;
-@@ -3898,7 +3898,7 @@ EXTERN_C const IID IID_IWiaItem2;
+@@ -3898,7 +3916,7 @@ EXTERN_C const IID IID_IWiaItem2;
              /* [in] */ LONG lFlags,
              /* [in] */ BSTR bstrName,
              /* [in] */ REFIID riidExtensionInterface,

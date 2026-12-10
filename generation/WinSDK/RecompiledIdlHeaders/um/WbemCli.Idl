@@ -1,3 +1,34 @@
+cpp_quote("#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)")
+cpp_quote("enum [[clang::flag_enum]] tag_WBEM_GENERIC_FLAG_TYPE;")
+cpp_quote("#endif")
+
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IEnumWbemClassObject;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMofCompiler;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IUnsecuredApartment;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemBackupRestore;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemBackupRestoreEx;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemCallResult;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemClassObject;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemConfigureRefresher;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemContext;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemHiPerfEnum;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemLocator;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemObjectAccess;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemObjectSink;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemObjectSinkEx;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemObjectTextSrc;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemQualifierSet;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemRefresher;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemServices;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemShutdown;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWbemStatusCodeText;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IWbemUnsecuredApartment;")
+cpp_quote("#endif")
+
+cpp_quote("#include <win32metadata_annotations.h>")
+#include <win32metadata_annotations.h>
 //
 // copyright information moved after library declaration
 //
@@ -845,6 +876,9 @@ interface IEnumWbemClassObject : IUnknown
         [in] ULONG nCount
         );
 };
+_Win32_AnnotateMethod_(IEnumWbemClassObject::Next, _Win32_PreserveResult_)
+_Win32_AnnotateMethod_(IEnumWbemClassObject::NextAsync, _Win32_PreserveResult_)
+_Win32_AnnotateMethod_(IEnumWbemClassObject::Skip, _Win32_PreserveResult_)
 
 /////////////////////////////////////////////////////////////////////////
 
@@ -1459,6 +1493,31 @@ interface IWbemConfigureRefresher : IUnknown
 
 };
 
+
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::CreateClassEnumAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::CreateInstanceEnumAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::DeleteClassAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::DeleteInstanceAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::ExecMethodAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::ExecNotificationQueryAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::ExecQueryAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::GetObjectAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::PutClassAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::PutInstanceAsync, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::CreateClassEnum, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::CreateInstanceEnum, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::DeleteClass, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::DeleteInstance, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::ExecMethod, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::ExecNotificationQuery, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::ExecQuery, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::GetObject, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::OpenNamespace, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::PutClass, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::PutInstance, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemServices::QueryObjectSink, lFlags, _Win32_AssociatedEnum_(WBEM_GENERIC_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemClassObject::GetNames, lFlags, _Win32_AssociatedEnum_(WBEM_CONDITION_FLAG_TYPE));")
+cpp_quote("_Win32_AnnotateParameter_(IWbemClassObject::CompareTo, lFlags, _Win32_AssociatedEnum_(WBEM_COMPARISON_FLAG));")
 
 cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_PKG_WINMGMT) */")
 #pragma endregion

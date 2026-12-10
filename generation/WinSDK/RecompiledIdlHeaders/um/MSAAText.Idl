@@ -1,3 +1,14 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAccClientDocMgr;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAccDictionary;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAccServerDocMgr;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ICoCreatedLocally;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ICoCreateLocally;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ITfMSAAControl;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVersionInfo;")
+cpp_quote("#endif")
+
 // MSAAText.idl : IDL source for MSAAText.dll
 //
 

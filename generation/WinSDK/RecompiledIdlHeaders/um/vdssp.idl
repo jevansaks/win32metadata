@@ -1,3 +1,22 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsAdvancedDisk;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsAdvancedDisk2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsCreatePartitionEx;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsDisk;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsDisk2;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IVdsDisk3;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsDiskOnline;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsPack;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsPack2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsRemovable;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsSwProvider;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsVolume;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IVdsVolume2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsVolumeOnline;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IVdsVolumePlex;")
+cpp_quote("#endif")
+
 //+---------------------------------------------------------------------------
 //
 //    Microsoft Windows

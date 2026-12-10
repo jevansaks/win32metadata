@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /////////////////////////////////////////////////////////////////////////////
 //
 // olectl.h     OLE Control interfaces
@@ -406,24 +407,28 @@ typedef VARIANT_BOOL OLE_ENABLEDEFAULTBOOL;
 #if (WINVER >= 0x0400)
 #define OCM_NOTIFY            (OCM__BASE + WM_NOTIFY)
 #endif
+_Win32_SupportedOS_Windows2000_
 
 
 /////////////////////////////////////////////////////////////////////////////
 // Self-registration APIs (to be implemented by server DLL)
 
 STDAPI DllRegisterServer(void);
+_Win32_SupportedOS_Windows2000_
 
 STDAPI DllUnregisterServer(void);
+_Win32_SupportedOS_Windows2000_
 
 
 /////////////////////////////////////////////////////////////////////////////
 // Property frame APIs
 
 WINOLECTLAPI OleCreatePropertyFrame(HWND hwndOwner, UINT x, UINT y,
-    LPCOLESTR lpszCaption, ULONG cObjects, LPUNKNOWN FAR* ppUnk, ULONG cPages,
-    LPCLSID pPageClsID, LCID lcid, DWORD dwReserved, LPVOID pvReserved);
-
-WINOLECTLAPI OleCreatePropertyFrameIndirect(LPOCPFIPARAMS lpParams);
+    LPCOLESTR lpszCaption, ULONG cObjects, _In_ LPUNKNOWN FAR* ppUnk, ULONG cPages,
+    _In_ LPCLSID pPageClsID, LCID lcid, DWORD dwReserved, LPVOID pvReserved);
+_Win32_SupportedOS_Windows2000_
+WINOLECTLAPI OleCreatePropertyFrameIndirect(_In_ LPOCPFIPARAMS lpParams);
+_Win32_SupportedOS_Windows2000_
 
 
 /////////////////////////////////////////////////////////////////////////////
@@ -432,19 +437,24 @@ WINOLECTLAPI OleCreatePropertyFrameIndirect(LPOCPFIPARAMS lpParams);
 WINOLECTLAPI OleTranslateColor(OLE_COLOR clr, HPALETTE hpal,
     COLORREF* lpcolorref);
 
+_Win32_SupportedOS_Windows2000_
 WINOLECTLAPI OleCreateFontIndirect(LPFONTDESC lpFontDesc, REFIID riid,
     _COM_Outptr_ LPVOID FAR* lplpvObj);
 
+_Win32_SupportedOS_Windows2000_
 WINOLECTLAPI OleCreatePictureIndirect(LPPICTDESC lpPictDesc, REFIID riid,
     BOOL fOwn, _COM_Outptr_ LPVOID FAR* lplpvObj);
 
+_Win32_SupportedOS_Windows2000_
 WINOLECTLAPI OleLoadPicture(LPSTREAM lpstream, LONG lSize, BOOL fRunmode,
     REFIID riid, _COM_Outptr_ LPVOID FAR* lplpvObj);
 
+_Win32_SupportedOS_Windows2000_
 WINOLECTLAPI OleLoadPictureEx(LPSTREAM lpstream, LONG lSize, BOOL fRunmode,
     REFIID riid, DWORD xSizeDesired, DWORD ySizeDesired, DWORD dwFlags,
-    LPVOID FAR* lplpvObj);
+    _Out_ LPVOID FAR* lplpvObj);
 
+_Win32_SupportedOS_Windows2000_
 WINOLECTLAPI OleLoadPicturePath(  _In_ LPOLESTR  szURLorPath,
 				  LPUNKNOWN punkCaller,
 				  DWORD     dwReserved,
@@ -460,6 +470,7 @@ WINOLECTLAPI OleLoadPictureFileEx(VARIANT varFileName,
 
 WINOLECTLAPI OleSavePictureFile(LPDISPATCH lpdispPicture,
     BSTR bstrFileName);
+_Win32_SupportedOS_Windows2000_
 
 WINOLECTLAPI_(HCURSOR) OleIconToCursor(HINSTANCE hinstExe, HICON hIcon);
 

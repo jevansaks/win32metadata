@@ -1,0 +1,17 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/FhCfg.idl b/generation/WinSDK/RecompiledIdlHeaders/um/FhCfg.idl
+index af4a24ce..7db45e52 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/FhCfg.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/FhCfg.idl
+@@ -1,3 +1,11 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IFhConfigMgr;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IFhReassociation;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IFhScopeIterator;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IFhTarget;")
++cpp_quote("#endif")
++
+ cpp_quote("/*******************************************************************************/" )
+ cpp_quote("/*                                                                             */" )
+ cpp_quote("/*    Copyright (C) 2010 Microsoft Corporation.  All rights reserved.          */" )

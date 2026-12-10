@@ -81,6 +81,12 @@ extern "C"{
 /* interface __MIDL_itf_emptyvc_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IEmptyVolumeCache;
+struct _Win32_SupportedOS_Windows2000_ IEmptyVolumeCache2;
+struct _Win32_SupportedOS_Windows2000_ IEmptyVolumeCacheCallBack;
+#endif
 //=--------------------------------------------------------------------------=
 // emptyvc.h
 //=--------------------------------------------------------------------------=
@@ -148,7 +154,7 @@ EXTERN_C const IID IID_IEmptyVolumeCacheCallBack;
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pcwszStatus) = 0;
+            _In_opt_  LPCWSTR pcwszStatus) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE PurgeProgress( 
             /* [annotation][in] */ 
@@ -158,7 +164,7 @@ EXTERN_C const IID IID_IEmptyVolumeCacheCallBack;
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pcwszStatus) = 0;
+            _In_opt_  LPCWSTR pcwszStatus) = 0;
         
     };
     
@@ -193,7 +199,7 @@ EXTERN_C const IID IID_IEmptyVolumeCacheCallBack;
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pcwszStatus);
+            _In_opt_  LPCWSTR pcwszStatus);
         
         DECLSPEC_XFGVIRT(IEmptyVolumeCacheCallBack, PurgeProgress)
         HRESULT ( STDMETHODCALLTYPE *PurgeProgress )( 
@@ -205,7 +211,7 @@ EXTERN_C const IID IID_IEmptyVolumeCacheCallBack;
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pcwszStatus);
+            _In_opt_  LPCWSTR pcwszStatus);
         
         END_INTERFACE
     } IEmptyVolumeCacheCallBackVtbl;
@@ -334,7 +340,7 @@ EXTERN_C const IID IID_IEmptyVolumeCache;
         
         DECLSPEC_XFGVIRT(IEmptyVolumeCache, Initialize)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IEmptyVolumeCache * This,
+            __RPC__in IEmptyVolumeCache * This,
             /* [annotation][in] */ 
             _In_  HKEY hkRegKey,
             /* [annotation][in] */ 
@@ -494,7 +500,7 @@ EXTERN_C const IID IID_IEmptyVolumeCache2;
         
         DECLSPEC_XFGVIRT(IEmptyVolumeCache, Initialize)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Initialize )( 
-            IEmptyVolumeCache2 * This,
+            __RPC__in IEmptyVolumeCache2 * This,
             /* [annotation][in] */ 
             _In_  HKEY hkRegKey,
             /* [annotation][in] */ 
@@ -536,7 +542,7 @@ EXTERN_C const IID IID_IEmptyVolumeCache2;
         
         DECLSPEC_XFGVIRT(IEmptyVolumeCache2, InitializeEx)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *InitializeEx )( 
-            IEmptyVolumeCache2 * This,
+            __RPC__in IEmptyVolumeCache2 * This,
             /* [annotation][in] */ 
             _In_  HKEY hkRegKey,
             /* [annotation][in] */ 

@@ -133,6 +133,16 @@ extern "C"{
 /* interface __MIDL_itf_bits_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IBackgroundCopyCallback;
+struct _Win32_SupportedOS_WindowsXP_ IBackgroundCopyError;
+struct _Win32_SupportedOS_WindowsXP_ IBackgroundCopyFile;
+struct _Win32_SupportedOS_WindowsXP_ IBackgroundCopyJob;
+struct _Win32_SupportedOS_WindowsXP_ IBackgroundCopyManager;
+struct _Win32_SupportedOS_WindowsXP_ IEnumBackgroundCopyFiles;
+struct _Win32_SupportedOS_WindowsXP_ IEnumBackgroundCopyJobs;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -283,7 +293,7 @@ EXTERN_C const IID IID_IEnumBackgroundCopyFiles;
             _In_  ULONG celt,
             /* [length_is][size_is][out] */ __RPC__out_ecount_part(celt, pceltFetched ? *pceltFetched : celt) IBackgroundCopyFile **rgelt,
             /* [annotation][unique][out][in] */ 
-            _Inout_  ULONG *pceltFetched) = 0;
+            _Inout_opt_  ULONG *pceltFetched) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Skip( 
             /* [annotation][in] */ 
@@ -331,7 +341,7 @@ EXTERN_C const IID IID_IEnumBackgroundCopyFiles;
             _In_  ULONG celt,
             /* [length_is][size_is][out] */ __RPC__out_ecount_part(celt, pceltFetched ? *pceltFetched : celt) IBackgroundCopyFile **rgelt,
             /* [annotation][unique][out][in] */ 
-            _Inout_  ULONG *pceltFetched);
+            _Inout_opt_  ULONG *pceltFetched);
         
         DECLSPEC_XFGVIRT(IEnumBackgroundCopyFiles, Skip)
         HRESULT ( STDMETHODCALLTYPE *Skip )( 
@@ -751,9 +761,9 @@ EXTERN_C const IID IID_IBackgroundCopyJob;
             /* [annotation][in] */ 
             _In_  BG_JOB_PROXY_USAGE ProxyUsage,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *ProxyList,
+            _In_opt_  const WCHAR *ProxyList,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *ProxyBypassList) = 0;
+            _In_opt_  const WCHAR *ProxyBypassList) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetProxySettings( 
             /* [annotation][out] */ 
@@ -966,9 +976,9 @@ EXTERN_C const IID IID_IBackgroundCopyJob;
             /* [annotation][in] */ 
             _In_  BG_JOB_PROXY_USAGE ProxyUsage,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *ProxyList,
+            _In_opt_  const WCHAR *ProxyList,
             /* [annotation][unique][string][in] */ 
-            _In_  const WCHAR *ProxyBypassList);
+            _In_opt_  const WCHAR *ProxyBypassList);
         
         DECLSPEC_XFGVIRT(IBackgroundCopyJob, GetProxySettings)
         HRESULT ( STDMETHODCALLTYPE *GetProxySettings )( 
@@ -1134,7 +1144,7 @@ EXTERN_C const IID IID_IEnumBackgroundCopyJobs;
             _In_  ULONG celt,
             /* [length_is][size_is][out] */ __RPC__out_ecount_part(celt, pceltFetched ? *pceltFetched : celt) IBackgroundCopyJob **rgelt,
             /* [annotation][unique][out][in] */ 
-            _Inout_  ULONG *pceltFetched) = 0;
+            _Inout_opt_  ULONG *pceltFetched) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Skip( 
             /* [annotation][in] */ 
@@ -1182,7 +1192,7 @@ EXTERN_C const IID IID_IEnumBackgroundCopyJobs;
             _In_  ULONG celt,
             /* [length_is][size_is][out] */ __RPC__out_ecount_part(celt, pceltFetched ? *pceltFetched : celt) IBackgroundCopyJob **rgelt,
             /* [annotation][unique][out][in] */ 
-            _Inout_  ULONG *pceltFetched);
+            _Inout_opt_  ULONG *pceltFetched);
         
         DECLSPEC_XFGVIRT(IEnumBackgroundCopyJobs, Skip)
         HRESULT ( STDMETHODCALLTYPE *Skip )( 

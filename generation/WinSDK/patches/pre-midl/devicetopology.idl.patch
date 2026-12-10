@@ -1,9 +1,41 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/devicetopology.idl b/generation/WinSDK/RecompiledIdlHeaders/um/devicetopology.idl
-index 97c9dc15..81e504ff 100644
+index 97c9dc15..7450a4ef 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/devicetopology.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/devicetopology.idl
-@@ -1339,7 +1339,7 @@ interface IPart : IUnknown
+@@ -1,3 +1,31 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioAutoGainControl;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioBass;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioChannelConfig;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioInputSelector;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioLoudness;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioMidrange;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioMute;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioOutputSelector;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioPeakMeter;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioTreble;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IAudioVolumeLevel;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IConnector;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IControlChangeNotify;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IControlInterface;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDeviceSpecificProperty;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IDeviceTopology;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IKsFormatSupport;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IKsJackDescription;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IKsJackDescription2;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IKsJackSinkInformation;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IPart;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IPartsList;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IPerChannelDbLevel;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ ISubunit;")
++cpp_quote("#endif")
++
+ cpp_quote("#include <winapifamily.h>")
+ //**@@@*@@@****************************************************
+ //
+@@ -1339,7 +1367,7 @@ interface IPart : IUnknown
      //
      [id(11), helpstring("method Activate")]
  

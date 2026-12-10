@@ -1,9 +1,71 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wmsdkidl.idl b/generation/WinSDK/RecompiledIdlHeaders/um/wmsdkidl.idl
-index eb0664bf..3cc5d60f 100644
+index eb0664bf..ef69a008 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/wmsdkidl.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/wmsdkidl.idl
-@@ -5470,7 +5470,7 @@ interface IWMReaderAccelerator : IUnknown
+@@ -1,3 +1,21 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IWMBackupRestoreProps;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDeviceRegistration;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IWMDRMEditor;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDRMMessageParser;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IWMDRMReader;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDRMReader2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDRMReader3;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDRMTranscryptor;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IWMDRMWriter;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDRMWriter2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMDRMWriter3;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IWMLicenseBackup;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IWMLicenseRestore;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IWMProximityDetection;")
++cpp_quote("#endif")
++
+ //*@@@+++@@@@******************************************************************
+ //
+ // Microsoft Windows Media
+@@ -1949,19 +1967,30 @@ cpp_quote( "#define WM_MAX_STREAMS                  0x3f" )
+ //
+ // This function examines a file and determines whether or not it is DRM protected.
+ //
++cpp_quote("_Win32_SupportedOS_Windows2000_")
+ cpp_quote( "HRESULT STDMETHODCALLTYPE WMIsContentProtected( const WCHAR *pwszFileName, BOOL *pfIsProtected );" )
+ ///////////////////////////////////////////////////////////////////////////////
+ 
++cpp_quote("_Win32_SupportedOS_Windows2000_")
+ cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateWriter( IUnknown* pUnkCert, IWMWriter **ppWriter );" )
++cpp_quote("_Win32_SupportedOS_Windows2000_")
+ cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateReader( IUnknown* pUnkCert, DWORD dwRights, IWMReader **ppReader );" )
++cpp_quote("_Win32_SupportedOS_Windows2000_")
+ cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateSyncReader( IUnknown* pUnkCert, DWORD dwRights, IWMSyncReader **ppSyncReader );" )
++cpp_quote("_Win32_SupportedOS_Windows2000_")
+ cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateEditor( IWMMetadataEditor **ppEditor );" )
++cpp_quote("_Win32_SupportedOS_Windows2000_")
+ cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateIndexer( IWMIndexer **ppIndexer );" )
++cpp_quote("_Win32_SupportedOS_Windows2000_")
+ cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateBackupRestorer( IUnknown *pCallback, IWMLicenseBackup **ppBackup );" )
+ 
++cpp_quote("_Win32_SupportedOS_Windows2000_")
+ cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateProfileManager( IWMProfileManager **ppProfileManager );" )
++cpp_quote("_Win32_SupportedOS_Windows2000_")
+ cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateWriterFileSink( IWMWriterFileSink **ppSink );" )
++cpp_quote("_Win32_SupportedOS_Windows2000_")
+ cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateWriterNetworkSink( IWMWriterNetworkSink **ppSink );" )
++cpp_quote("_Win32_SupportedOS_Windows2000_")
+ cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateWriterPushSink( IWMWriterPushSink **ppSink );" )
+ cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateDeviceRegistration( IWMDeviceRegistration **ppDevReg );" )
+ cpp_quote( "HRESULT STDMETHODCALLTYPE WMCreateDRMTranscryptor( IWMDRMTranscryptor **ppTranscryptor );" )
+@@ -5297,7 +5326,7 @@ interface IWMDRMMessageParser : IUnknown
+     // the Device Certificate, Device Id and action
+     //
+     HRESULT ParseLicenseRequestMsg(
+-            [in, size_is(pbLicenseRequestMsg)] BYTE *pbLicenseRequestMsg,
++            [in, size_is(cbLicenseRequestMsg)] BYTE *pbLicenseRequestMsg,
+             [in] DWORD cbLicenseRequestMsg,
+             [out] INSSBuffer **ppDeviceCert,
+             [out] DRM_VAL16 *pDeviceSerialNumber,
+@@ -5470,7 +5499,7 @@ interface IWMReaderAccelerator : IUnknown
  {
      HRESULT GetCodecInterface( [in]             DWORD  dwOutputNum,
                                 [in]             REFIID riid,

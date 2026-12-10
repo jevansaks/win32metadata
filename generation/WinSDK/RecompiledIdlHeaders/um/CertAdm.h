@@ -1,3 +1,14 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Server2003_ ICertAdmin;
+struct _Win32_SupportedOS_Server2003_ ICertAdmin2;
+struct _Win32_SupportedOS_Server2008_ IOCSPAdmin;
+struct _Win32_SupportedOS_Server2008_ IOCSPCAConfiguration;
+struct _Win32_SupportedOS_Server2008_ IOCSPCAConfigurationCollection;
+struct _Win32_SupportedOS_Server2008_ IOCSPProperty;
+struct _Win32_SupportedOS_Server2008_ IOCSPPropertyCollection;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

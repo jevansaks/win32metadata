@@ -59,6 +59,8 @@ EscapeCommFunction(
     _In_ DWORD dwFunc
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 _Success_(return != FALSE)
 BOOL
@@ -85,6 +87,8 @@ GetCommModemStatus(
     _Out_ LPDWORD lpModemStat
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 BOOL
 WINAPI
@@ -93,6 +97,8 @@ GetCommProperties(
     _Inout_ LPCOMMPROP lpCommProp
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 BOOL
 WINAPI
@@ -117,6 +123,8 @@ PurgeComm(
     _In_ DWORD dwFlags
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 BOOL
 WINAPI
@@ -141,6 +149,8 @@ SetCommMask(
     _In_ DWORD dwEvtMask
     );
 
+_Win32_SetLastError_
+_Win32_SupportedOS_WindowsXP_
 WINBASEAPI
 BOOL
 WINAPI

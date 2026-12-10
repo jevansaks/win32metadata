@@ -1,3 +1,8 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_17763_ ID3D12Device5;")
+cpp_quote("#endif")
+
 /*-------------------------------------------------------------------------------------
  *
  * Copyright (c) Microsoft Corporation
@@ -3066,7 +3071,7 @@ cpp_quote( "typedef HRESULT (WINAPI* PFN_D3D12_CREATE_ROOT_SIGNATURE_DESERIALIZE
 cpp_quote( "                                     _In_reads_bytes_(SrcDataSizeInBytes) LPCVOID pSrcData," )
 cpp_quote( "                                     _In_ SIZE_T SrcDataSizeInBytes," )
 cpp_quote( "                                     _In_ REFIID pRootSignatureDeserializerInterface," )
-cpp_quote( "                                     _Out_ void** ppRootSignatureDeserializer);" )
+cpp_quote( "                                     _COM_Outptr_ void** ppRootSignatureDeserializer);" )
 cpp_quote( "" )
 cpp_quote( "HRESULT WINAPI D3D12CreateRootSignatureDeserializer(")
 cpp_quote( "                                     _In_reads_bytes_(SrcDataSizeInBytes) LPCVOID pSrcData," )
@@ -3088,7 +3093,7 @@ cpp_quote( "typedef HRESULT (WINAPI* PFN_D3D12_CREATE_VERSIONED_ROOT_SIGNATURE_D
 cpp_quote( "                                     _In_reads_bytes_(SrcDataSizeInBytes) LPCVOID pSrcData," )
 cpp_quote( "                                     _In_ SIZE_T SrcDataSizeInBytes," )
 cpp_quote( "                                     _In_ REFIID pRootSignatureDeserializerInterface," )
-cpp_quote( "                                     _Out_ void** ppRootSignatureDeserializer);" )
+cpp_quote( "                                     _COM_Outptr_ void** ppRootSignatureDeserializer);" )
 cpp_quote( "" )
 cpp_quote( "HRESULT WINAPI D3D12CreateVersionedRootSignatureDeserializer(")
 cpp_quote( "                                     _In_reads_bytes_(SrcDataSizeInBytes) LPCVOID pSrcData," )
@@ -3101,7 +3106,7 @@ cpp_quote("                                     _In_reads_bytes_(SrcDataSizeInBy
 cpp_quote("                                     _In_ SIZE_T SrcDataSizeInBytes,")
 cpp_quote("                                     _In_ LPCWSTR RootSignatureSubobjectName,")
 cpp_quote("                                     _In_ REFIID pRootSignatureDeserializerInterface,")
-cpp_quote("                                     _Out_ void** ppRootSignatureDeserializer);")
+cpp_quote("                                     _COM_Outptr_ void** ppRootSignatureDeserializer);")
 cpp_quote("")
 cpp_quote("HRESULT WINAPI D3D12CreateVersionedRootSignatureDeserializerFromSubobjectInLibrary(")
 cpp_quote("                                     _In_reads_bytes_(SrcDataSizeInBytes) LPCVOID pSrcData,")
@@ -3693,14 +3698,14 @@ interface ID3D12GraphicsCommandList
         [annotation("_In_")] FLOAT Depth,
         [annotation("_In_")] UINT8 Stencil,
         [annotation("_In_")] UINT NumRects,
-        [annotation("_In_reads_(NumRects)")] const D3D12_RECT* pRects
+        [annotation("_In_reads_opt_(NumRects)")] const D3D12_RECT* pRects
         );
 
     void ClearRenderTargetView(
         [annotation("_In_")] D3D12_CPU_DESCRIPTOR_HANDLE RenderTargetView,
         [annotation("_In_")] const FLOAT ColorRGBA[4],
         [annotation("_In_")] UINT NumRects,
-        [annotation("_In_reads_(NumRects)")] const D3D12_RECT* pRects
+        [annotation("_In_reads_opt_(NumRects)")] const D3D12_RECT* pRects
         );
 
     void ClearUnorderedAccessViewUint(

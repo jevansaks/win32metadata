@@ -1,3 +1,22 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Server2012_ IFsrmAccessDeniedRemediationClient;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmAction;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmActionCommand;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmActionEmail;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmActionEmail2;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmActionEventLog;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmActionReport;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmCollection;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmCommittableCollection;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmDerivedObjectsResult;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmExportImport;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmMutableCollection;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmObject;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmPathMapper;")
+cpp_quote("struct _Win32_SupportedOS_Server2008_ IFsrmSetting;")
+cpp_quote("#endif")
+
 //////////////////////////////////////
 //        Imports
 //

@@ -1,3 +1,11 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICatalogCollection;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICatalogObject;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICOMAdminCatalog;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ICOMAdminCatalog2;")
+cpp_quote("#endif")
+
 // comadmin.idl : IDL source for comadmin.dll
 //
 
@@ -1066,6 +1074,11 @@ library COMAdmin
         COMAdminErrCannotCopyEventClass = COMADMIN_E_CANNOT_ALIAS_EVENTCLASS
     } COMAdminErrorCodes;
 }
+
+cpp_quote("_Win32_AnnotateParameter_(ICOMAdminCatalog::InstallApplication, lOptions, _Win32_AssociatedEnum_(COMAdminApplicationInstallOptions));")
+cpp_quote("_Win32_AnnotateParameter_(ICOMAdminCatalog::ExportApplication, lOptions, _Win32_AssociatedEnum_(COMAdminApplicationExportOptions));")
+cpp_quote("_Win32_AnnotateParameter_(ICOMAdminCatalog2::InstallPartition, lOptions, _Win32_AssociatedEnum_(COMAdminApplicationInstallOptions));")
+cpp_quote("_Win32_AnnotateParameter_(ICOMAdminCatalog2::ExportPartition, lOptions, _Win32_AssociatedEnum_(COMAdminApplicationExportOptions));")
 
 cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */")
 #pragma endregion

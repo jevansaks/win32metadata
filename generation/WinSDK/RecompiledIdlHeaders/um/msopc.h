@@ -303,6 +303,10 @@ extern "C"{
 /* interface __MIDL_itf_msopc_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IOpcFactory;
+#endif
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -311,6 +315,11 @@ extern "C"{
 //--------------------------------------------------------------------------
 #include <winapifamily.h>
 #if (NTDDI_VERSION >= NTDDI_WIN7)
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IOpcPartUri;
+struct _Win32_SupportedOS_Windows7_ IOpcUri;
+#endif
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -349,19 +358,19 @@ EXTERN_C const IID IID_IOpcUri;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetRelationshipsPartUri( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **relationshipPartUri) = 0;
+            _Out_  IOpcPartUri **relationshipPartUri) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetRelativeUri( 
             /* [annotation][in] */ 
             _In_  IOpcPartUri *targetPartUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUri **relativeUri) = 0;
+            _Out_  IUri **relativeUri) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CombinePartUri( 
             /* [annotation][in] */ 
             _In_  IUri *relativeUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **combinedUri) = 0;
+            _Out_  IOpcPartUri **combinedUri) = 0;
         
     };
     
@@ -554,7 +563,7 @@ EXTERN_C const IID IID_IOpcUri;
         HRESULT ( STDMETHODCALLTYPE *GetRelationshipsPartUri )( 
             __RPC__in IOpcUri * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **relationshipPartUri);
+            _Out_  IOpcPartUri **relationshipPartUri);
         
         DECLSPEC_XFGVIRT(IOpcUri, GetRelativeUri)
         HRESULT ( STDMETHODCALLTYPE *GetRelativeUri )( 
@@ -562,7 +571,7 @@ EXTERN_C const IID IID_IOpcUri;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *targetPartUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUri **relativeUri);
+            _Out_  IUri **relativeUri);
         
         DECLSPEC_XFGVIRT(IOpcUri, CombinePartUri)
         HRESULT ( STDMETHODCALLTYPE *CombinePartUri )( 
@@ -570,7 +579,7 @@ EXTERN_C const IID IID_IOpcUri;
             /* [annotation][in] */ 
             _In_  IUri *relativeUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **combinedUri);
+            _Out_  IOpcPartUri **combinedUri);
         
         END_INTERFACE
     } IOpcUriVtbl;
@@ -710,15 +719,15 @@ EXTERN_C const IID IID_IOpcPartUri;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INT32 *comparisonResult) = 0;
+            _Out_  INT32 *comparisonResult) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSourceUri( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcUri **sourceUri) = 0;
+            _Out_  IOpcUri **sourceUri) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE IsRelationshipsPartUri( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isRelationshipUri) = 0;
+            _Out_  BOOL *isRelationshipUri) = 0;
         
     };
     
@@ -911,7 +920,7 @@ EXTERN_C const IID IID_IOpcPartUri;
         HRESULT ( STDMETHODCALLTYPE *GetRelationshipsPartUri )( 
             __RPC__in IOpcPartUri * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **relationshipPartUri);
+            _Out_  IOpcPartUri **relationshipPartUri);
         
         DECLSPEC_XFGVIRT(IOpcUri, GetRelativeUri)
         HRESULT ( STDMETHODCALLTYPE *GetRelativeUri )( 
@@ -919,7 +928,7 @@ EXTERN_C const IID IID_IOpcPartUri;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *targetPartUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUri **relativeUri);
+            _Out_  IUri **relativeUri);
         
         DECLSPEC_XFGVIRT(IOpcUri, CombinePartUri)
         HRESULT ( STDMETHODCALLTYPE *CombinePartUri )( 
@@ -927,7 +936,7 @@ EXTERN_C const IID IID_IOpcPartUri;
             /* [annotation][in] */ 
             _In_  IUri *relativeUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **combinedUri);
+            _Out_  IOpcPartUri **combinedUri);
         
         DECLSPEC_XFGVIRT(IOpcPartUri, ComparePartUri)
         HRESULT ( STDMETHODCALLTYPE *ComparePartUri )( 
@@ -935,19 +944,19 @@ EXTERN_C const IID IID_IOpcPartUri;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  INT32 *comparisonResult);
+            _Out_  INT32 *comparisonResult);
         
         DECLSPEC_XFGVIRT(IOpcPartUri, GetSourceUri)
         HRESULT ( STDMETHODCALLTYPE *GetSourceUri )( 
             __RPC__in IOpcPartUri * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcUri **sourceUri);
+            _Out_  IOpcUri **sourceUri);
         
         DECLSPEC_XFGVIRT(IOpcPartUri, IsRelationshipsPartUri)
         HRESULT ( STDMETHODCALLTYPE *IsRelationshipsPartUri )( 
             __RPC__in IOpcPartUri * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *isRelationshipUri);
+            _Out_  BOOL *isRelationshipUri);
         
         END_INTERFACE
     } IOpcPartUriVtbl;
@@ -1241,6 +1250,16 @@ enum __MIDL___MIDL_itf_msopc_0000_0002_0003
 #pragma endregion
 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IOpcPackage;
+struct _Win32_SupportedOS_Windows7_ IOpcPart;
+struct _Win32_SupportedOS_Windows7_ IOpcPartEnumerator;
+struct _Win32_SupportedOS_Windows7_ IOpcPartSet;
+struct _Win32_SupportedOS_Windows7_ IOpcRelationship;
+struct _Win32_SupportedOS_Windows7_ IOpcRelationshipEnumerator;
+struct _Win32_SupportedOS_Windows7_ IOpcRelationshipSet;
+#endif
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -1282,6 +1301,30 @@ DEFINE_ENUM_FLAG_OPERATORS(OPC_WRITE_FLAGS);
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP) */
 #pragma endregion
 #endif // (NTDDI >= NTDDI_WIN7)
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IOpcCertificateEnumerator;
+struct _Win32_SupportedOS_Windows7_ IOpcCertificateSet;
+struct _Win32_SupportedOS_Windows7_ IOpcDigitalSignature;
+struct _Win32_SupportedOS_Windows7_ IOpcDigitalSignatureEnumerator;
+struct _Win32_SupportedOS_Windows7_ IOpcDigitalSignatureManager;
+struct _Win32_SupportedOS_Windows7_ IOpcRelationshipSelector;
+struct _Win32_SupportedOS_Windows7_ IOpcRelationshipSelectorEnumerator;
+struct _Win32_SupportedOS_Windows7_ IOpcRelationshipSelectorSet;
+struct _Win32_SupportedOS_Windows7_ IOpcSignatureCustomObject;
+struct _Win32_SupportedOS_Windows7_ IOpcSignatureCustomObjectEnumerator;
+struct _Win32_SupportedOS_Windows7_ IOpcSignatureCustomObjectSet;
+struct _Win32_SupportedOS_Windows7_ IOpcSignaturePartReference;
+struct _Win32_SupportedOS_Windows7_ IOpcSignaturePartReferenceEnumerator;
+struct _Win32_SupportedOS_Windows7_ IOpcSignaturePartReferenceSet;
+struct _Win32_SupportedOS_Windows7_ IOpcSignatureReference;
+struct _Win32_SupportedOS_Windows7_ IOpcSignatureReferenceEnumerator;
+struct _Win32_SupportedOS_Windows7_ IOpcSignatureReferenceSet;
+struct _Win32_SupportedOS_Windows7_ IOpcSignatureRelationshipReference;
+struct _Win32_SupportedOS_Windows7_ IOpcSignatureRelationshipReferenceEnumerator;
+struct _Win32_SupportedOS_Windows7_ IOpcSignatureRelationshipReferenceSet;
+struct _Win32_SupportedOS_Windows7_ IOpcSigningOptions;
+#endif
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -1388,11 +1431,11 @@ EXTERN_C const IID IID_IOpcPackage;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetPartSet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartSet **partSet) = 0;
+            _Out_  IOpcPartSet **partSet) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetRelationshipSet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipSet **relationshipSet) = 0;
+            _Out_  IOpcRelationshipSet **relationshipSet) = 0;
         
     };
     
@@ -1423,13 +1466,13 @@ EXTERN_C const IID IID_IOpcPackage;
         HRESULT ( STDMETHODCALLTYPE *GetPartSet )( 
             __RPC__in IOpcPackage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartSet **partSet);
+            _Out_  IOpcPartSet **partSet);
         
         DECLSPEC_XFGVIRT(IOpcPackage, GetRelationshipSet)
         HRESULT ( STDMETHODCALLTYPE *GetRelationshipSet )( 
             __RPC__in IOpcPackage * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipSet **relationshipSet);
+            _Out_  IOpcRelationshipSet **relationshipSet);
         
         END_INTERFACE
     } IOpcPackageVtbl;
@@ -1488,23 +1531,23 @@ EXTERN_C const IID IID_IOpcPart;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetRelationshipSet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipSet **relationshipSet) = 0;
+            _Out_  IOpcRelationshipSet **relationshipSet) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetContentStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream) = 0;
+            _Out_  IStream **stream) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **name) = 0;
+            _Out_  IOpcPartUri **name) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetContentType( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *contentType) = 0;
+            _Out_  LPWSTR *contentType) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCompressionOptions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_COMPRESSION_OPTIONS *compressionOptions) = 0;
+            _Out_  OPC_COMPRESSION_OPTIONS *compressionOptions) = 0;
         
     };
     
@@ -1535,31 +1578,31 @@ EXTERN_C const IID IID_IOpcPart;
         HRESULT ( STDMETHODCALLTYPE *GetRelationshipSet )( 
             __RPC__in IOpcPart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipSet **relationshipSet);
+            _Out_  IOpcRelationshipSet **relationshipSet);
         
         DECLSPEC_XFGVIRT(IOpcPart, GetContentStream)
         HRESULT ( STDMETHODCALLTYPE *GetContentStream )( 
             __RPC__in IOpcPart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream);
+            _Out_  IStream **stream);
         
         DECLSPEC_XFGVIRT(IOpcPart, GetName)
         HRESULT ( STDMETHODCALLTYPE *GetName )( 
             __RPC__in IOpcPart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **name);
+            _Out_  IOpcPartUri **name);
         
         DECLSPEC_XFGVIRT(IOpcPart, GetContentType)
         HRESULT ( STDMETHODCALLTYPE *GetContentType )( 
             __RPC__in IOpcPart * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *contentType);
+            _Out_  LPWSTR *contentType);
         
         DECLSPEC_XFGVIRT(IOpcPart, GetCompressionOptions)
         HRESULT ( STDMETHODCALLTYPE *GetCompressionOptions )( 
             __RPC__in IOpcPart * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_COMPRESSION_OPTIONS *compressionOptions);
+            _Out_  OPC_COMPRESSION_OPTIONS *compressionOptions);
         
         END_INTERFACE
     } IOpcPartVtbl;
@@ -1627,23 +1670,23 @@ EXTERN_C const IID IID_IOpcRelationship;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetId( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *relationshipIdentifier) = 0;
+            _Out_  LPWSTR *relationshipIdentifier) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetRelationshipType( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *relationshipType) = 0;
+            _Out_  LPWSTR *relationshipType) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSourceUri( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcUri **sourceUri) = 0;
+            _Out_  IOpcUri **sourceUri) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetTargetUri( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUri **targetUri) = 0;
+            _Out_  IUri **targetUri) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetTargetMode( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_URI_TARGET_MODE *targetMode) = 0;
+            _Out_  OPC_URI_TARGET_MODE *targetMode) = 0;
         
     };
     
@@ -1674,31 +1717,31 @@ EXTERN_C const IID IID_IOpcRelationship;
         HRESULT ( STDMETHODCALLTYPE *GetId )( 
             __RPC__in IOpcRelationship * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *relationshipIdentifier);
+            _Out_  LPWSTR *relationshipIdentifier);
         
         DECLSPEC_XFGVIRT(IOpcRelationship, GetRelationshipType)
         HRESULT ( STDMETHODCALLTYPE *GetRelationshipType )( 
             __RPC__in IOpcRelationship * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *relationshipType);
+            _Out_  LPWSTR *relationshipType);
         
         DECLSPEC_XFGVIRT(IOpcRelationship, GetSourceUri)
         HRESULT ( STDMETHODCALLTYPE *GetSourceUri )( 
             __RPC__in IOpcRelationship * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcUri **sourceUri);
+            _Out_  IOpcUri **sourceUri);
         
         DECLSPEC_XFGVIRT(IOpcRelationship, GetTargetUri)
         HRESULT ( STDMETHODCALLTYPE *GetTargetUri )( 
             __RPC__in IOpcRelationship * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUri **targetUri);
+            _Out_  IUri **targetUri);
         
         DECLSPEC_XFGVIRT(IOpcRelationship, GetTargetMode)
         HRESULT ( STDMETHODCALLTYPE *GetTargetMode )( 
             __RPC__in IOpcRelationship * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_URI_TARGET_MODE *targetMode);
+            _Out_  OPC_URI_TARGET_MODE *targetMode);
         
         END_INTERFACE
     } IOpcRelationshipVtbl;
@@ -1768,7 +1811,7 @@ EXTERN_C const IID IID_IOpcPartSet;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPart **part) = 0;
+            _Out_  IOpcPart **part) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePart( 
             /* [annotation][in] */ 
@@ -1778,7 +1821,7 @@ EXTERN_C const IID IID_IOpcPartSet;
             /* [annotation][in] */ 
             _In_  OPC_COMPRESSION_OPTIONS compressionOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPart **part) = 0;
+            _Out_  IOpcPart **part) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE DeletePart( 
             /* [annotation][in] */ 
@@ -1788,11 +1831,11 @@ EXTERN_C const IID IID_IOpcPartSet;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *partExists) = 0;
+            _Out_  BOOL *partExists) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartEnumerator **partEnumerator) = 0;
+            _Out_  IOpcPartEnumerator **partEnumerator) = 0;
         
     };
     
@@ -1825,7 +1868,7 @@ EXTERN_C const IID IID_IOpcPartSet;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPart **part);
+            _Out_  IOpcPart **part);
         
         DECLSPEC_XFGVIRT(IOpcPartSet, CreatePart)
         HRESULT ( STDMETHODCALLTYPE *CreatePart )( 
@@ -1837,7 +1880,7 @@ EXTERN_C const IID IID_IOpcPartSet;
             /* [annotation][in] */ 
             _In_  OPC_COMPRESSION_OPTIONS compressionOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPart **part);
+            _Out_  IOpcPart **part);
         
         DECLSPEC_XFGVIRT(IOpcPartSet, DeletePart)
         HRESULT ( STDMETHODCALLTYPE *DeletePart )( 
@@ -1851,13 +1894,13 @@ EXTERN_C const IID IID_IOpcPartSet;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *name,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *partExists);
+            _Out_  BOOL *partExists);
         
         DECLSPEC_XFGVIRT(IOpcPartSet, GetEnumerator)
         HRESULT ( STDMETHODCALLTYPE *GetEnumerator )( 
             __RPC__in IOpcPartSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartEnumerator **partEnumerator);
+            _Out_  IOpcPartEnumerator **partEnumerator);
         
         END_INTERFACE
     } IOpcPartSetVtbl;
@@ -1927,11 +1970,11 @@ EXTERN_C const IID IID_IOpcRelationshipSet;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR relationshipIdentifier,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationship **relationship) = 0;
+            _Out_  IOpcRelationship **relationship) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateRelationship( 
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR relationshipIdentifier,
+            _In_opt_  LPCWSTR relationshipIdentifier,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR relationshipType,
             /* [annotation][in] */ 
@@ -1939,7 +1982,7 @@ EXTERN_C const IID IID_IOpcRelationshipSet;
             /* [annotation][in] */ 
             _In_  OPC_URI_TARGET_MODE targetMode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationship **relationship) = 0;
+            _Out_  IOpcRelationship **relationship) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE DeleteRelationship( 
             /* [annotation][string][in] */ 
@@ -1949,21 +1992,21 @@ EXTERN_C const IID IID_IOpcRelationshipSet;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR relationshipIdentifier,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *relationshipExists) = 0;
+            _Out_  BOOL *relationshipExists) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipEnumerator **relationshipEnumerator) = 0;
+            _Out_  IOpcRelationshipEnumerator **relationshipEnumerator) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetEnumeratorForType( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR relationshipType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipEnumerator **relationshipEnumerator) = 0;
+            _Out_  IOpcRelationshipEnumerator **relationshipEnumerator) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetRelationshipsContentStream( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **contents) = 0;
+            _Out_  IStream **contents) = 0;
         
     };
     
@@ -1996,13 +2039,13 @@ EXTERN_C const IID IID_IOpcRelationshipSet;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR relationshipIdentifier,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationship **relationship);
+            _Out_  IOpcRelationship **relationship);
         
         DECLSPEC_XFGVIRT(IOpcRelationshipSet, CreateRelationship)
         HRESULT ( STDMETHODCALLTYPE *CreateRelationship )( 
             __RPC__in IOpcRelationshipSet * This,
             /* [annotation][unique][string][in] */ 
-            _In_  LPCWSTR relationshipIdentifier,
+            _In_opt_  LPCWSTR relationshipIdentifier,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR relationshipType,
             /* [annotation][in] */ 
@@ -2010,7 +2053,7 @@ EXTERN_C const IID IID_IOpcRelationshipSet;
             /* [annotation][in] */ 
             _In_  OPC_URI_TARGET_MODE targetMode,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationship **relationship);
+            _Out_  IOpcRelationship **relationship);
         
         DECLSPEC_XFGVIRT(IOpcRelationshipSet, DeleteRelationship)
         HRESULT ( STDMETHODCALLTYPE *DeleteRelationship )( 
@@ -2024,13 +2067,13 @@ EXTERN_C const IID IID_IOpcRelationshipSet;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR relationshipIdentifier,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *relationshipExists);
+            _Out_  BOOL *relationshipExists);
         
         DECLSPEC_XFGVIRT(IOpcRelationshipSet, GetEnumerator)
         HRESULT ( STDMETHODCALLTYPE *GetEnumerator )( 
             __RPC__in IOpcRelationshipSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipEnumerator **relationshipEnumerator);
+            _Out_  IOpcRelationshipEnumerator **relationshipEnumerator);
         
         DECLSPEC_XFGVIRT(IOpcRelationshipSet, GetEnumeratorForType)
         HRESULT ( STDMETHODCALLTYPE *GetEnumeratorForType )( 
@@ -2038,13 +2081,13 @@ EXTERN_C const IID IID_IOpcRelationshipSet;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR relationshipType,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipEnumerator **relationshipEnumerator);
+            _Out_  IOpcRelationshipEnumerator **relationshipEnumerator);
         
         DECLSPEC_XFGVIRT(IOpcRelationshipSet, GetRelationshipsContentStream)
         HRESULT ( STDMETHODCALLTYPE *GetRelationshipsContentStream )( 
             __RPC__in IOpcRelationshipSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **contents);
+            _Out_  IStream **contents);
         
         END_INTERFACE
     } IOpcRelationshipSetVtbl;
@@ -2118,19 +2161,19 @@ EXTERN_C const IID IID_IOpcPartEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MovePrevious( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasPrevious) = 0;
+            _Out_  BOOL *hasPrevious) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPart **part) = 0;
+            _Out_  IOpcPart **part) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartEnumerator **copy) = 0;
+            _Out_  IOpcPartEnumerator **copy) = 0;
         
     };
     
@@ -2161,25 +2204,25 @@ EXTERN_C const IID IID_IOpcPartEnumerator;
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IOpcPartEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         DECLSPEC_XFGVIRT(IOpcPartEnumerator, MovePrevious)
         HRESULT ( STDMETHODCALLTYPE *MovePrevious )( 
             __RPC__in IOpcPartEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasPrevious);
+            _Out_  BOOL *hasPrevious);
         
         DECLSPEC_XFGVIRT(IOpcPartEnumerator, GetCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IOpcPartEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPart **part);
+            _Out_  IOpcPart **part);
         
         DECLSPEC_XFGVIRT(IOpcPartEnumerator, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IOpcPartEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartEnumerator **copy);
+            _Out_  IOpcPartEnumerator **copy);
         
         END_INTERFACE
     } IOpcPartEnumeratorVtbl;
@@ -2244,19 +2287,19 @@ EXTERN_C const IID IID_IOpcRelationshipEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MovePrevious( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasPrevious) = 0;
+            _Out_  BOOL *hasPrevious) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationship **relationship) = 0;
+            _Out_  IOpcRelationship **relationship) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipEnumerator **copy) = 0;
+            _Out_  IOpcRelationshipEnumerator **copy) = 0;
         
     };
     
@@ -2287,25 +2330,25 @@ EXTERN_C const IID IID_IOpcRelationshipEnumerator;
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IOpcRelationshipEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         DECLSPEC_XFGVIRT(IOpcRelationshipEnumerator, MovePrevious)
         HRESULT ( STDMETHODCALLTYPE *MovePrevious )( 
             __RPC__in IOpcRelationshipEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasPrevious);
+            _Out_  BOOL *hasPrevious);
         
         DECLSPEC_XFGVIRT(IOpcRelationshipEnumerator, GetCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IOpcRelationshipEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationship **relationship);
+            _Out_  IOpcRelationship **relationship);
         
         DECLSPEC_XFGVIRT(IOpcRelationshipEnumerator, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IOpcRelationshipEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipEnumerator **copy);
+            _Out_  IOpcRelationshipEnumerator **copy);
         
         END_INTERFACE
     } IOpcRelationshipEnumeratorVtbl;
@@ -2370,15 +2413,15 @@ EXTERN_C const IID IID_IOpcSignaturePartReference;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetPartName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partName) = 0;
+            _Out_  IOpcPartUri **partName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetContentType( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *contentType) = 0;
+            _Out_  LPWSTR *contentType) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDigestMethod( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *digestMethod) = 0;
+            _Out_  LPWSTR *digestMethod) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDigestValue( 
             /* [annotation][size_is][size_is][out] */ 
@@ -2388,7 +2431,7 @@ EXTERN_C const IID IID_IOpcSignaturePartReference;
         
         virtual HRESULT STDMETHODCALLTYPE GetTransformMethod( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_CANONICALIZATION_METHOD *transformMethod) = 0;
+            _Out_  OPC_CANONICALIZATION_METHOD *transformMethod) = 0;
         
     };
     
@@ -2419,19 +2462,19 @@ EXTERN_C const IID IID_IOpcSignaturePartReference;
         HRESULT ( STDMETHODCALLTYPE *GetPartName )( 
             __RPC__in IOpcSignaturePartReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partName);
+            _Out_  IOpcPartUri **partName);
         
         DECLSPEC_XFGVIRT(IOpcSignaturePartReference, GetContentType)
         HRESULT ( STDMETHODCALLTYPE *GetContentType )( 
             __RPC__in IOpcSignaturePartReference * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *contentType);
+            _Out_  LPWSTR *contentType);
         
         DECLSPEC_XFGVIRT(IOpcSignaturePartReference, GetDigestMethod)
         HRESULT ( STDMETHODCALLTYPE *GetDigestMethod )( 
             __RPC__in IOpcSignaturePartReference * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *digestMethod);
+            _Out_  LPWSTR *digestMethod);
         
         DECLSPEC_XFGVIRT(IOpcSignaturePartReference, GetDigestValue)
         HRESULT ( STDMETHODCALLTYPE *GetDigestValue )( 
@@ -2445,7 +2488,7 @@ EXTERN_C const IID IID_IOpcSignaturePartReference;
         HRESULT ( STDMETHODCALLTYPE *GetTransformMethod )( 
             __RPC__in IOpcSignaturePartReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_CANONICALIZATION_METHOD *transformMethod);
+            _Out_  OPC_CANONICALIZATION_METHOD *transformMethod);
         
         END_INTERFACE
     } IOpcSignaturePartReferenceVtbl;
@@ -2513,11 +2556,11 @@ EXTERN_C const IID IID_IOpcSignatureRelationshipReference;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetSourceUri( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcUri **sourceUri) = 0;
+            _Out_  IOpcUri **sourceUri) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDigestMethod( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *digestMethod) = 0;
+            _Out_  LPWSTR *digestMethod) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDigestValue( 
             /* [annotation][size_is][size_is][out] */ 
@@ -2527,15 +2570,15 @@ EXTERN_C const IID IID_IOpcSignatureRelationshipReference;
         
         virtual HRESULT STDMETHODCALLTYPE GetTransformMethod( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_CANONICALIZATION_METHOD *transformMethod) = 0;
+            _Out_  OPC_CANONICALIZATION_METHOD *transformMethod) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetRelationshipSigningOption( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_RELATIONSHIPS_SIGNING_OPTION *relationshipSigningOption) = 0;
+            _Out_  OPC_RELATIONSHIPS_SIGNING_OPTION *relationshipSigningOption) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetRelationshipSelectorEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipSelectorEnumerator **selectorEnumerator) = 0;
+            _Out_  IOpcRelationshipSelectorEnumerator **selectorEnumerator) = 0;
         
     };
     
@@ -2566,13 +2609,13 @@ EXTERN_C const IID IID_IOpcSignatureRelationshipReference;
         HRESULT ( STDMETHODCALLTYPE *GetSourceUri )( 
             __RPC__in IOpcSignatureRelationshipReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcUri **sourceUri);
+            _Out_  IOpcUri **sourceUri);
         
         DECLSPEC_XFGVIRT(IOpcSignatureRelationshipReference, GetDigestMethod)
         HRESULT ( STDMETHODCALLTYPE *GetDigestMethod )( 
             __RPC__in IOpcSignatureRelationshipReference * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *digestMethod);
+            _Out_  LPWSTR *digestMethod);
         
         DECLSPEC_XFGVIRT(IOpcSignatureRelationshipReference, GetDigestValue)
         HRESULT ( STDMETHODCALLTYPE *GetDigestValue )( 
@@ -2586,19 +2629,19 @@ EXTERN_C const IID IID_IOpcSignatureRelationshipReference;
         HRESULT ( STDMETHODCALLTYPE *GetTransformMethod )( 
             __RPC__in IOpcSignatureRelationshipReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_CANONICALIZATION_METHOD *transformMethod);
+            _Out_  OPC_CANONICALIZATION_METHOD *transformMethod);
         
         DECLSPEC_XFGVIRT(IOpcSignatureRelationshipReference, GetRelationshipSigningOption)
         HRESULT ( STDMETHODCALLTYPE *GetRelationshipSigningOption )( 
             __RPC__in IOpcSignatureRelationshipReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_RELATIONSHIPS_SIGNING_OPTION *relationshipSigningOption);
+            _Out_  OPC_RELATIONSHIPS_SIGNING_OPTION *relationshipSigningOption);
         
         DECLSPEC_XFGVIRT(IOpcSignatureRelationshipReference, GetRelationshipSelectorEnumerator)
         HRESULT ( STDMETHODCALLTYPE *GetRelationshipSelectorEnumerator )( 
             __RPC__in IOpcSignatureRelationshipReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipSelectorEnumerator **selectorEnumerator);
+            _Out_  IOpcRelationshipSelectorEnumerator **selectorEnumerator);
         
         END_INTERFACE
     } IOpcSignatureRelationshipReferenceVtbl;
@@ -2669,11 +2712,11 @@ EXTERN_C const IID IID_IOpcRelationshipSelector;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetSelectorType( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_RELATIONSHIP_SELECTOR *selector) = 0;
+            _Out_  OPC_RELATIONSHIP_SELECTOR *selector) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSelectionCriterion( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *selectionCriterion) = 0;
+            _Out_  LPWSTR *selectionCriterion) = 0;
         
     };
     
@@ -2704,13 +2747,13 @@ EXTERN_C const IID IID_IOpcRelationshipSelector;
         HRESULT ( STDMETHODCALLTYPE *GetSelectorType )( 
             __RPC__in IOpcRelationshipSelector * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_RELATIONSHIP_SELECTOR *selector);
+            _Out_  OPC_RELATIONSHIP_SELECTOR *selector);
         
         DECLSPEC_XFGVIRT(IOpcRelationshipSelector, GetSelectionCriterion)
         HRESULT ( STDMETHODCALLTYPE *GetSelectionCriterion )( 
             __RPC__in IOpcRelationshipSelector * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *selectionCriterion);
+            _Out_  LPWSTR *selectionCriterion);
         
         END_INTERFACE
     } IOpcRelationshipSelectorVtbl;
@@ -2769,23 +2812,23 @@ EXTERN_C const IID IID_IOpcSignatureReference;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetId( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *referenceId) = 0;
+            _Out_  LPWSTR *referenceId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetUri( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUri **referenceUri) = 0;
+            _Out_  IUri **referenceUri) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetType( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *type) = 0;
+            _Out_  LPWSTR *type) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetTransformMethod( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_CANONICALIZATION_METHOD *transformMethod) = 0;
+            _Out_  OPC_CANONICALIZATION_METHOD *transformMethod) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDigestMethod( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *digestMethod) = 0;
+            _Out_  LPWSTR *digestMethod) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetDigestValue( 
             /* [annotation][size_is][size_is][out] */ 
@@ -2822,31 +2865,31 @@ EXTERN_C const IID IID_IOpcSignatureReference;
         HRESULT ( STDMETHODCALLTYPE *GetId )( 
             __RPC__in IOpcSignatureReference * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *referenceId);
+            _Out_  LPWSTR *referenceId);
         
         DECLSPEC_XFGVIRT(IOpcSignatureReference, GetUri)
         HRESULT ( STDMETHODCALLTYPE *GetUri )( 
             __RPC__in IOpcSignatureReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUri **referenceUri);
+            _Out_  IUri **referenceUri);
         
         DECLSPEC_XFGVIRT(IOpcSignatureReference, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
             __RPC__in IOpcSignatureReference * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *type);
+            _Out_  LPWSTR *type);
         
         DECLSPEC_XFGVIRT(IOpcSignatureReference, GetTransformMethod)
         HRESULT ( STDMETHODCALLTYPE *GetTransformMethod )( 
             __RPC__in IOpcSignatureReference * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_CANONICALIZATION_METHOD *transformMethod);
+            _Out_  OPC_CANONICALIZATION_METHOD *transformMethod);
         
         DECLSPEC_XFGVIRT(IOpcSignatureReference, GetDigestMethod)
         HRESULT ( STDMETHODCALLTYPE *GetDigestMethod )( 
             __RPC__in IOpcSignatureReference * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *digestMethod);
+            _Out_  LPWSTR *digestMethod);
         
         DECLSPEC_XFGVIRT(IOpcSignatureReference, GetDigestValue)
         HRESULT ( STDMETHODCALLTYPE *GetDigestValue )( 
@@ -3028,7 +3071,7 @@ EXTERN_C const IID IID_IOpcDigitalSignature;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignaturePartName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **signaturePartName) = 0;
+            _Out_  IOpcPartUri **signaturePartName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignatureMethod( 
             /* [annotation][retval][string][out] */ 
@@ -3036,7 +3079,7 @@ EXTERN_C const IID IID_IOpcDigitalSignature;
         
         virtual HRESULT STDMETHODCALLTYPE GetCanonicalizationMethod( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_CANONICALIZATION_METHOD *canonicalizationMethod) = 0;
+            _Out_  OPC_CANONICALIZATION_METHOD *canonicalizationMethod) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignatureValue( 
             /* [annotation][size_is][size_is][out] */ 
@@ -3046,11 +3089,11 @@ EXTERN_C const IID IID_IOpcDigitalSignature;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignaturePartReferenceEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignaturePartReferenceEnumerator **partReferenceEnumerator) = 0;
+            _Out_  IOpcSignaturePartReferenceEnumerator **partReferenceEnumerator) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignatureRelationshipReferenceEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureRelationshipReferenceEnumerator **relationshipReferenceEnumerator) = 0;
+            _Out_  IOpcSignatureRelationshipReferenceEnumerator **relationshipReferenceEnumerator) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSigningTime( 
             /* [annotation][retval][string][out] */ 
@@ -3058,23 +3101,23 @@ EXTERN_C const IID IID_IOpcDigitalSignature;
         
         virtual HRESULT STDMETHODCALLTYPE GetTimeFormat( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_SIGNATURE_TIME_FORMAT *timeFormat) = 0;
+            _Out_  OPC_SIGNATURE_TIME_FORMAT *timeFormat) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPackageObjectReference( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureReference **packageObjectReference) = 0;
+            _Out_  IOpcSignatureReference **packageObjectReference) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCertificateEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcCertificateEnumerator **certificateEnumerator) = 0;
+            _Out_  IOpcCertificateEnumerator **certificateEnumerator) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCustomReferenceEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureReferenceEnumerator **customReferenceEnumerator) = 0;
+            _Out_  IOpcSignatureReferenceEnumerator **customReferenceEnumerator) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCustomObjectEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureCustomObjectEnumerator **customObjectEnumerator) = 0;
+            _Out_  IOpcSignatureCustomObjectEnumerator **customObjectEnumerator) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignatureXml( 
             /* [annotation][size_is][size_is][out] */ 
@@ -3093,7 +3136,7 @@ EXTERN_C const IID IID_IOpcDigitalSignature;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IOpcDigitalSignature * This,
+            __RPC__in IOpcDigitalSignature * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3101,15 +3144,15 @@ EXTERN_C const IID IID_IOpcDigitalSignature;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IOpcDigitalSignature * This);
+            __RPC__in IOpcDigitalSignature * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IOpcDigitalSignature * This);
+            __RPC__in IOpcDigitalSignature * This);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignature, GetNamespaces)
         HRESULT ( STDMETHODCALLTYPE *GetNamespaces )( 
-            IOpcDigitalSignature * This,
+            __RPC__in IOpcDigitalSignature * This,
             /* [annotation][size_is][size_is][out] */ 
             __RPC__deref_out_ecount_full_opt(*count)  LPWSTR **prefixes,
             /* [annotation][size_is][size_is][out] */ 
@@ -3119,31 +3162,31 @@ EXTERN_C const IID IID_IOpcDigitalSignature;
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignature, GetSignatureId)
         HRESULT ( STDMETHODCALLTYPE *GetSignatureId )( 
-            IOpcDigitalSignature * This,
+            __RPC__in IOpcDigitalSignature * This,
             /* [annotation][retval][string][out] */ 
             __RPC__deref_out_opt_string  LPWSTR *signatureId);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignature, GetSignaturePartName)
         HRESULT ( STDMETHODCALLTYPE *GetSignaturePartName )( 
-            IOpcDigitalSignature * This,
+            __RPC__in IOpcDigitalSignature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **signaturePartName);
+            _Out_  IOpcPartUri **signaturePartName);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignature, GetSignatureMethod)
         HRESULT ( STDMETHODCALLTYPE *GetSignatureMethod )( 
-            IOpcDigitalSignature * This,
+            __RPC__in IOpcDigitalSignature * This,
             /* [annotation][retval][string][out] */ 
             __RPC__deref_out_opt_string  LPWSTR *signatureMethod);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignature, GetCanonicalizationMethod)
         HRESULT ( STDMETHODCALLTYPE *GetCanonicalizationMethod )( 
-            IOpcDigitalSignature * This,
+            __RPC__in IOpcDigitalSignature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_CANONICALIZATION_METHOD *canonicalizationMethod);
+            _Out_  OPC_CANONICALIZATION_METHOD *canonicalizationMethod);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignature, GetSignatureValue)
         HRESULT ( STDMETHODCALLTYPE *GetSignatureValue )( 
-            IOpcDigitalSignature * This,
+            __RPC__in IOpcDigitalSignature * This,
             /* [annotation][size_is][size_is][out] */ 
             __RPC__deref_out_ecount_full_opt(*count)  UINT8 **signatureValue,
             /* [annotation][out] */ 
@@ -3151,55 +3194,55 @@ EXTERN_C const IID IID_IOpcDigitalSignature;
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignature, GetSignaturePartReferenceEnumerator)
         HRESULT ( STDMETHODCALLTYPE *GetSignaturePartReferenceEnumerator )( 
-            IOpcDigitalSignature * This,
+            __RPC__in IOpcDigitalSignature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignaturePartReferenceEnumerator **partReferenceEnumerator);
+            _Out_  IOpcSignaturePartReferenceEnumerator **partReferenceEnumerator);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignature, GetSignatureRelationshipReferenceEnumerator)
         HRESULT ( STDMETHODCALLTYPE *GetSignatureRelationshipReferenceEnumerator )( 
-            IOpcDigitalSignature * This,
+            __RPC__in IOpcDigitalSignature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureRelationshipReferenceEnumerator **relationshipReferenceEnumerator);
+            _Out_  IOpcSignatureRelationshipReferenceEnumerator **relationshipReferenceEnumerator);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignature, GetSigningTime)
         HRESULT ( STDMETHODCALLTYPE *GetSigningTime )( 
-            IOpcDigitalSignature * This,
+            __RPC__in IOpcDigitalSignature * This,
             /* [annotation][retval][string][out] */ 
             __RPC__deref_out_opt_string  LPWSTR *signingTime);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignature, GetTimeFormat)
         HRESULT ( STDMETHODCALLTYPE *GetTimeFormat )( 
-            IOpcDigitalSignature * This,
+            __RPC__in IOpcDigitalSignature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_SIGNATURE_TIME_FORMAT *timeFormat);
+            _Out_  OPC_SIGNATURE_TIME_FORMAT *timeFormat);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignature, GetPackageObjectReference)
         HRESULT ( STDMETHODCALLTYPE *GetPackageObjectReference )( 
-            IOpcDigitalSignature * This,
+            __RPC__in IOpcDigitalSignature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureReference **packageObjectReference);
+            _Out_  IOpcSignatureReference **packageObjectReference);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignature, GetCertificateEnumerator)
         HRESULT ( STDMETHODCALLTYPE *GetCertificateEnumerator )( 
-            IOpcDigitalSignature * This,
+            __RPC__in IOpcDigitalSignature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcCertificateEnumerator **certificateEnumerator);
+            _Out_  IOpcCertificateEnumerator **certificateEnumerator);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignature, GetCustomReferenceEnumerator)
         HRESULT ( STDMETHODCALLTYPE *GetCustomReferenceEnumerator )( 
-            IOpcDigitalSignature * This,
+            __RPC__in IOpcDigitalSignature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureReferenceEnumerator **customReferenceEnumerator);
+            _Out_  IOpcSignatureReferenceEnumerator **customReferenceEnumerator);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignature, GetCustomObjectEnumerator)
         HRESULT ( STDMETHODCALLTYPE *GetCustomObjectEnumerator )( 
-            IOpcDigitalSignature * This,
+            __RPC__in IOpcDigitalSignature * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureCustomObjectEnumerator **customObjectEnumerator);
+            _Out_  IOpcSignatureCustomObjectEnumerator **customObjectEnumerator);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignature, GetSignatureXml)
         HRESULT ( STDMETHODCALLTYPE *GetSignatureXml )( 
-            IOpcDigitalSignature * This,
+            __RPC__in IOpcDigitalSignature * This,
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*count)  UINT8 **signatureXml,
             /* [annotation][out] */ 
@@ -3301,7 +3344,7 @@ EXTERN_C const IID IID_IOpcSigningOptions;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetSignatureId( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *signatureId) = 0;
+            _Out_  LPWSTR *signatureId) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetSignatureId( 
             /* [annotation][in] */ 
@@ -3309,7 +3352,7 @@ EXTERN_C const IID IID_IOpcSigningOptions;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignatureMethod( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *signatureMethod) = 0;
+            _Out_  LPWSTR *signatureMethod) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetSignatureMethod( 
             /* [annotation][in] */ 
@@ -3317,7 +3360,7 @@ EXTERN_C const IID IID_IOpcSigningOptions;
         
         virtual HRESULT STDMETHODCALLTYPE GetDefaultDigestMethod( 
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *digestMethod) = 0;
+            _Out_  LPWSTR *digestMethod) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetDefaultDigestMethod( 
             /* [annotation][in] */ 
@@ -3325,7 +3368,7 @@ EXTERN_C const IID IID_IOpcSigningOptions;
         
         virtual HRESULT STDMETHODCALLTYPE GetCertificateEmbeddingOption( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_CERTIFICATE_EMBEDDING_OPTION *embeddingOption) = 0;
+            _Out_  OPC_CERTIFICATE_EMBEDDING_OPTION *embeddingOption) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetCertificateEmbeddingOption( 
             /* [annotation][in] */ 
@@ -3333,7 +3376,7 @@ EXTERN_C const IID IID_IOpcSigningOptions;
         
         virtual HRESULT STDMETHODCALLTYPE GetTimeFormat( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_SIGNATURE_TIME_FORMAT *timeFormat) = 0;
+            _Out_  OPC_SIGNATURE_TIME_FORMAT *timeFormat) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetTimeFormat( 
             /* [annotation][in] */ 
@@ -3341,31 +3384,31 @@ EXTERN_C const IID IID_IOpcSigningOptions;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignaturePartReferenceSet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignaturePartReferenceSet **partReferenceSet) = 0;
+            _Out_  IOpcSignaturePartReferenceSet **partReferenceSet) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignatureRelationshipReferenceSet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureRelationshipReferenceSet **relationshipReferenceSet) = 0;
+            _Out_  IOpcSignatureRelationshipReferenceSet **relationshipReferenceSet) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCustomObjectSet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureCustomObjectSet **customObjectSet) = 0;
+            _Out_  IOpcSignatureCustomObjectSet **customObjectSet) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCustomReferenceSet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureReferenceSet **customReferenceSet) = 0;
+            _Out_  IOpcSignatureReferenceSet **customReferenceSet) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCertificateSet( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcCertificateSet **certificateSet) = 0;
+            _Out_  IOpcCertificateSet **certificateSet) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignaturePartName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **signaturePartName) = 0;
+            _Out_  IOpcPartUri **signaturePartName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetSignaturePartName( 
             /* [annotation][unique][in] */ 
-            _In_  IOpcPartUri *signaturePartName) = 0;
+            _In_opt_  IOpcPartUri *signaturePartName) = 0;
         
     };
     
@@ -3396,7 +3439,7 @@ EXTERN_C const IID IID_IOpcSigningOptions;
         HRESULT ( STDMETHODCALLTYPE *GetSignatureId )( 
             __RPC__in IOpcSigningOptions * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *signatureId);
+            _Out_  LPWSTR *signatureId);
         
         DECLSPEC_XFGVIRT(IOpcSigningOptions, SetSignatureId)
         HRESULT ( STDMETHODCALLTYPE *SetSignatureId )( 
@@ -3408,7 +3451,7 @@ EXTERN_C const IID IID_IOpcSigningOptions;
         HRESULT ( STDMETHODCALLTYPE *GetSignatureMethod )( 
             __RPC__in IOpcSigningOptions * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *signatureMethod);
+            _Out_  LPWSTR *signatureMethod);
         
         DECLSPEC_XFGVIRT(IOpcSigningOptions, SetSignatureMethod)
         HRESULT ( STDMETHODCALLTYPE *SetSignatureMethod )( 
@@ -3420,7 +3463,7 @@ EXTERN_C const IID IID_IOpcSigningOptions;
         HRESULT ( STDMETHODCALLTYPE *GetDefaultDigestMethod )( 
             __RPC__in IOpcSigningOptions * This,
             /* [annotation][retval][string][out] */ 
-            _Out_retval_  LPWSTR *digestMethod);
+            _Out_  LPWSTR *digestMethod);
         
         DECLSPEC_XFGVIRT(IOpcSigningOptions, SetDefaultDigestMethod)
         HRESULT ( STDMETHODCALLTYPE *SetDefaultDigestMethod )( 
@@ -3432,7 +3475,7 @@ EXTERN_C const IID IID_IOpcSigningOptions;
         HRESULT ( STDMETHODCALLTYPE *GetCertificateEmbeddingOption )( 
             __RPC__in IOpcSigningOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_CERTIFICATE_EMBEDDING_OPTION *embeddingOption);
+            _Out_  OPC_CERTIFICATE_EMBEDDING_OPTION *embeddingOption);
         
         DECLSPEC_XFGVIRT(IOpcSigningOptions, SetCertificateEmbeddingOption)
         HRESULT ( STDMETHODCALLTYPE *SetCertificateEmbeddingOption )( 
@@ -3444,7 +3487,7 @@ EXTERN_C const IID IID_IOpcSigningOptions;
         HRESULT ( STDMETHODCALLTYPE *GetTimeFormat )( 
             __RPC__in IOpcSigningOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_SIGNATURE_TIME_FORMAT *timeFormat);
+            _Out_  OPC_SIGNATURE_TIME_FORMAT *timeFormat);
         
         DECLSPEC_XFGVIRT(IOpcSigningOptions, SetTimeFormat)
         HRESULT ( STDMETHODCALLTYPE *SetTimeFormat )( 
@@ -3456,43 +3499,43 @@ EXTERN_C const IID IID_IOpcSigningOptions;
         HRESULT ( STDMETHODCALLTYPE *GetSignaturePartReferenceSet )( 
             __RPC__in IOpcSigningOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignaturePartReferenceSet **partReferenceSet);
+            _Out_  IOpcSignaturePartReferenceSet **partReferenceSet);
         
         DECLSPEC_XFGVIRT(IOpcSigningOptions, GetSignatureRelationshipReferenceSet)
         HRESULT ( STDMETHODCALLTYPE *GetSignatureRelationshipReferenceSet )( 
             __RPC__in IOpcSigningOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureRelationshipReferenceSet **relationshipReferenceSet);
+            _Out_  IOpcSignatureRelationshipReferenceSet **relationshipReferenceSet);
         
         DECLSPEC_XFGVIRT(IOpcSigningOptions, GetCustomObjectSet)
         HRESULT ( STDMETHODCALLTYPE *GetCustomObjectSet )( 
             __RPC__in IOpcSigningOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureCustomObjectSet **customObjectSet);
+            _Out_  IOpcSignatureCustomObjectSet **customObjectSet);
         
         DECLSPEC_XFGVIRT(IOpcSigningOptions, GetCustomReferenceSet)
         HRESULT ( STDMETHODCALLTYPE *GetCustomReferenceSet )( 
             __RPC__in IOpcSigningOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureReferenceSet **customReferenceSet);
+            _Out_  IOpcSignatureReferenceSet **customReferenceSet);
         
         DECLSPEC_XFGVIRT(IOpcSigningOptions, GetCertificateSet)
         HRESULT ( STDMETHODCALLTYPE *GetCertificateSet )( 
             __RPC__in IOpcSigningOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcCertificateSet **certificateSet);
+            _Out_  IOpcCertificateSet **certificateSet);
         
         DECLSPEC_XFGVIRT(IOpcSigningOptions, GetSignaturePartName)
         HRESULT ( STDMETHODCALLTYPE *GetSignaturePartName )( 
             __RPC__in IOpcSigningOptions * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **signaturePartName);
+            _Out_  IOpcPartUri **signaturePartName);
         
         DECLSPEC_XFGVIRT(IOpcSigningOptions, SetSignaturePartName)
         HRESULT ( STDMETHODCALLTYPE *SetSignaturePartName )( 
             __RPC__in IOpcSigningOptions * This,
             /* [annotation][unique][in] */ 
-            _In_  IOpcPartUri *signaturePartName);
+            _In_opt_  IOpcPartUri *signaturePartName);
         
         END_INTERFACE
     } IOpcSigningOptionsVtbl;
@@ -3596,15 +3639,15 @@ EXTERN_C const IID IID_IOpcDigitalSignatureManager;
     public:
         virtual HRESULT STDMETHODCALLTYPE GetSignatureOriginPartName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **signatureOriginPartName) = 0;
+            _Out_  IOpcPartUri **signatureOriginPartName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetSignatureOriginPartName( 
             /* [annotation][unique][in] */ 
-            _In_  IOpcPartUri *signatureOriginPartName) = 0;
+            _In_opt_  IOpcPartUri *signatureOriginPartName) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSignatureEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcDigitalSignatureEnumerator **signatureEnumerator) = 0;
+            _Out_  IOpcDigitalSignatureEnumerator **signatureEnumerator) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RemoveSignature( 
             /* [annotation][in] */ 
@@ -3612,7 +3655,7 @@ EXTERN_C const IID IID_IOpcDigitalSignatureManager;
         
         virtual HRESULT STDMETHODCALLTYPE CreateSigningOptions( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSigningOptions **signingOptions) = 0;
+            _Out_  IOpcSigningOptions **signingOptions) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Validate( 
             /* [annotation][in] */ 
@@ -3620,7 +3663,7 @@ EXTERN_C const IID IID_IOpcDigitalSignatureManager;
             /* [annotation][in] */ 
             _In_  const CERT_CONTEXT *certificate,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_SIGNATURE_VALIDATION_RESULT *validationResult) = 0;
+            _Out_  OPC_SIGNATURE_VALIDATION_RESULT *validationResult) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Sign( 
             /* [annotation][in] */ 
@@ -3628,7 +3671,7 @@ EXTERN_C const IID IID_IOpcDigitalSignatureManager;
             /* [annotation][in] */ 
             _In_  IOpcSigningOptions *signingOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcDigitalSignature **digitalSignature) = 0;
+            _Out_  IOpcDigitalSignature **digitalSignature) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ReplaceSignatureXml( 
             /* [annotation][in] */ 
@@ -3638,7 +3681,7 @@ EXTERN_C const IID IID_IOpcDigitalSignatureManager;
             /* [annotation][in] */ 
             _In_  UINT32 count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcDigitalSignature **digitalSignature) = 0;
+            _Out_  IOpcDigitalSignature **digitalSignature) = 0;
         
     };
     
@@ -3651,7 +3694,7 @@ EXTERN_C const IID IID_IOpcDigitalSignatureManager;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IOpcDigitalSignatureManager * This,
+            __RPC__in IOpcDigitalSignatureManager * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -3659,65 +3702,65 @@ EXTERN_C const IID IID_IOpcDigitalSignatureManager;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IOpcDigitalSignatureManager * This);
+            __RPC__in IOpcDigitalSignatureManager * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IOpcDigitalSignatureManager * This);
+            __RPC__in IOpcDigitalSignatureManager * This);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignatureManager, GetSignatureOriginPartName)
         HRESULT ( STDMETHODCALLTYPE *GetSignatureOriginPartName )( 
-            IOpcDigitalSignatureManager * This,
+            __RPC__in IOpcDigitalSignatureManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **signatureOriginPartName);
+            _Out_  IOpcPartUri **signatureOriginPartName);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignatureManager, SetSignatureOriginPartName)
         HRESULT ( STDMETHODCALLTYPE *SetSignatureOriginPartName )( 
-            IOpcDigitalSignatureManager * This,
+            __RPC__in IOpcDigitalSignatureManager * This,
             /* [annotation][unique][in] */ 
-            _In_  IOpcPartUri *signatureOriginPartName);
+            _In_opt_  IOpcPartUri *signatureOriginPartName);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignatureManager, GetSignatureEnumerator)
         HRESULT ( STDMETHODCALLTYPE *GetSignatureEnumerator )( 
-            IOpcDigitalSignatureManager * This,
+            __RPC__in IOpcDigitalSignatureManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcDigitalSignatureEnumerator **signatureEnumerator);
+            _Out_  IOpcDigitalSignatureEnumerator **signatureEnumerator);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignatureManager, RemoveSignature)
         HRESULT ( STDMETHODCALLTYPE *RemoveSignature )( 
-            IOpcDigitalSignatureManager * This,
+            __RPC__in IOpcDigitalSignatureManager * This,
             /* [annotation][in] */ 
             _In_  IOpcPartUri *signaturePartName);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignatureManager, CreateSigningOptions)
         HRESULT ( STDMETHODCALLTYPE *CreateSigningOptions )( 
-            IOpcDigitalSignatureManager * This,
+            __RPC__in IOpcDigitalSignatureManager * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSigningOptions **signingOptions);
+            _Out_  IOpcSigningOptions **signingOptions);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignatureManager, Validate)
         HRESULT ( STDMETHODCALLTYPE *Validate )( 
-            IOpcDigitalSignatureManager * This,
+            __RPC__in IOpcDigitalSignatureManager * This,
             /* [annotation][in] */ 
             _In_  IOpcDigitalSignature *signature,
             /* [annotation][in] */ 
             _In_  const CERT_CONTEXT *certificate,
             /* [annotation][retval][out] */ 
-            _Out_retval_  OPC_SIGNATURE_VALIDATION_RESULT *validationResult);
+            _Out_  OPC_SIGNATURE_VALIDATION_RESULT *validationResult);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignatureManager, Sign)
         HRESULT ( STDMETHODCALLTYPE *Sign )( 
-            IOpcDigitalSignatureManager * This,
+            __RPC__in IOpcDigitalSignatureManager * This,
             /* [annotation][in] */ 
             _In_  const CERT_CONTEXT *certificate,
             /* [annotation][in] */ 
             _In_  IOpcSigningOptions *signingOptions,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcDigitalSignature **digitalSignature);
+            _Out_  IOpcDigitalSignature **digitalSignature);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignatureManager, ReplaceSignatureXml)
         HRESULT ( STDMETHODCALLTYPE *ReplaceSignatureXml )( 
-            IOpcDigitalSignatureManager * This,
+            __RPC__in IOpcDigitalSignatureManager * This,
             /* [annotation][in] */ 
             _In_  IOpcPartUri *signaturePartName,
             /* [annotation][size_is][in] */ 
@@ -3725,7 +3768,7 @@ EXTERN_C const IID IID_IOpcDigitalSignatureManager;
             /* [annotation][in] */ 
             _In_  UINT32 count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcDigitalSignature **digitalSignature);
+            _Out_  IOpcDigitalSignature **digitalSignature);
         
         END_INTERFACE
     } IOpcDigitalSignatureManagerVtbl;
@@ -3802,19 +3845,19 @@ EXTERN_C const IID IID_IOpcSignaturePartReferenceEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MovePrevious( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasPrevious) = 0;
+            _Out_  BOOL *hasPrevious) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignaturePartReference **partReference) = 0;
+            _Out_  IOpcSignaturePartReference **partReference) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignaturePartReferenceEnumerator **copy) = 0;
+            _Out_  IOpcSignaturePartReferenceEnumerator **copy) = 0;
         
     };
     
@@ -3845,25 +3888,25 @@ EXTERN_C const IID IID_IOpcSignaturePartReferenceEnumerator;
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IOpcSignaturePartReferenceEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         DECLSPEC_XFGVIRT(IOpcSignaturePartReferenceEnumerator, MovePrevious)
         HRESULT ( STDMETHODCALLTYPE *MovePrevious )( 
             __RPC__in IOpcSignaturePartReferenceEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasPrevious);
+            _Out_  BOOL *hasPrevious);
         
         DECLSPEC_XFGVIRT(IOpcSignaturePartReferenceEnumerator, GetCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IOpcSignaturePartReferenceEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignaturePartReference **partReference);
+            _Out_  IOpcSignaturePartReference **partReference);
         
         DECLSPEC_XFGVIRT(IOpcSignaturePartReferenceEnumerator, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IOpcSignaturePartReferenceEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignaturePartReferenceEnumerator **copy);
+            _Out_  IOpcSignaturePartReferenceEnumerator **copy);
         
         END_INTERFACE
     } IOpcSignaturePartReferenceEnumeratorVtbl;
@@ -3928,19 +3971,19 @@ EXTERN_C const IID IID_IOpcSignatureRelationshipReferenceEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MovePrevious( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasPrevious) = 0;
+            _Out_  BOOL *hasPrevious) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureRelationshipReference **relationshipReference) = 0;
+            _Out_  IOpcSignatureRelationshipReference **relationshipReference) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureRelationshipReferenceEnumerator **copy) = 0;
+            _Out_  IOpcSignatureRelationshipReferenceEnumerator **copy) = 0;
         
     };
     
@@ -3971,25 +4014,25 @@ EXTERN_C const IID IID_IOpcSignatureRelationshipReferenceEnumerator;
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IOpcSignatureRelationshipReferenceEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         DECLSPEC_XFGVIRT(IOpcSignatureRelationshipReferenceEnumerator, MovePrevious)
         HRESULT ( STDMETHODCALLTYPE *MovePrevious )( 
             __RPC__in IOpcSignatureRelationshipReferenceEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasPrevious);
+            _Out_  BOOL *hasPrevious);
         
         DECLSPEC_XFGVIRT(IOpcSignatureRelationshipReferenceEnumerator, GetCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IOpcSignatureRelationshipReferenceEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureRelationshipReference **relationshipReference);
+            _Out_  IOpcSignatureRelationshipReference **relationshipReference);
         
         DECLSPEC_XFGVIRT(IOpcSignatureRelationshipReferenceEnumerator, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IOpcSignatureRelationshipReferenceEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureRelationshipReferenceEnumerator **copy);
+            _Out_  IOpcSignatureRelationshipReferenceEnumerator **copy);
         
         END_INTERFACE
     } IOpcSignatureRelationshipReferenceEnumeratorVtbl;
@@ -4054,19 +4097,19 @@ EXTERN_C const IID IID_IOpcRelationshipSelectorEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MovePrevious( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasPrevious) = 0;
+            _Out_  BOOL *hasPrevious) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipSelector **relationshipSelector) = 0;
+            _Out_  IOpcRelationshipSelector **relationshipSelector) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipSelectorEnumerator **copy) = 0;
+            _Out_  IOpcRelationshipSelectorEnumerator **copy) = 0;
         
     };
     
@@ -4097,25 +4140,25 @@ EXTERN_C const IID IID_IOpcRelationshipSelectorEnumerator;
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IOpcRelationshipSelectorEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         DECLSPEC_XFGVIRT(IOpcRelationshipSelectorEnumerator, MovePrevious)
         HRESULT ( STDMETHODCALLTYPE *MovePrevious )( 
             __RPC__in IOpcRelationshipSelectorEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasPrevious);
+            _Out_  BOOL *hasPrevious);
         
         DECLSPEC_XFGVIRT(IOpcRelationshipSelectorEnumerator, GetCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IOpcRelationshipSelectorEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipSelector **relationshipSelector);
+            _Out_  IOpcRelationshipSelector **relationshipSelector);
         
         DECLSPEC_XFGVIRT(IOpcRelationshipSelectorEnumerator, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IOpcRelationshipSelectorEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipSelectorEnumerator **copy);
+            _Out_  IOpcRelationshipSelectorEnumerator **copy);
         
         END_INTERFACE
     } IOpcRelationshipSelectorEnumeratorVtbl;
@@ -4180,19 +4223,19 @@ EXTERN_C const IID IID_IOpcSignatureReferenceEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MovePrevious( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasPrevious) = 0;
+            _Out_  BOOL *hasPrevious) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureReference **reference) = 0;
+            _Out_  IOpcSignatureReference **reference) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureReferenceEnumerator **copy) = 0;
+            _Out_  IOpcSignatureReferenceEnumerator **copy) = 0;
         
     };
     
@@ -4223,25 +4266,25 @@ EXTERN_C const IID IID_IOpcSignatureReferenceEnumerator;
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IOpcSignatureReferenceEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         DECLSPEC_XFGVIRT(IOpcSignatureReferenceEnumerator, MovePrevious)
         HRESULT ( STDMETHODCALLTYPE *MovePrevious )( 
             __RPC__in IOpcSignatureReferenceEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasPrevious);
+            _Out_  BOOL *hasPrevious);
         
         DECLSPEC_XFGVIRT(IOpcSignatureReferenceEnumerator, GetCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IOpcSignatureReferenceEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureReference **reference);
+            _Out_  IOpcSignatureReference **reference);
         
         DECLSPEC_XFGVIRT(IOpcSignatureReferenceEnumerator, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IOpcSignatureReferenceEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureReferenceEnumerator **copy);
+            _Out_  IOpcSignatureReferenceEnumerator **copy);
         
         END_INTERFACE
     } IOpcSignatureReferenceEnumeratorVtbl;
@@ -4306,19 +4349,19 @@ EXTERN_C const IID IID_IOpcSignatureCustomObjectEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MovePrevious( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasPrevious) = 0;
+            _Out_  BOOL *hasPrevious) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureCustomObject **customObject) = 0;
+            _Out_  IOpcSignatureCustomObject **customObject) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureCustomObjectEnumerator **copy) = 0;
+            _Out_  IOpcSignatureCustomObjectEnumerator **copy) = 0;
         
     };
     
@@ -4349,25 +4392,25 @@ EXTERN_C const IID IID_IOpcSignatureCustomObjectEnumerator;
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IOpcSignatureCustomObjectEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         DECLSPEC_XFGVIRT(IOpcSignatureCustomObjectEnumerator, MovePrevious)
         HRESULT ( STDMETHODCALLTYPE *MovePrevious )( 
             __RPC__in IOpcSignatureCustomObjectEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasPrevious);
+            _Out_  BOOL *hasPrevious);
         
         DECLSPEC_XFGVIRT(IOpcSignatureCustomObjectEnumerator, GetCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IOpcSignatureCustomObjectEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureCustomObject **customObject);
+            _Out_  IOpcSignatureCustomObject **customObject);
         
         DECLSPEC_XFGVIRT(IOpcSignatureCustomObjectEnumerator, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IOpcSignatureCustomObjectEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureCustomObjectEnumerator **copy);
+            _Out_  IOpcSignatureCustomObjectEnumerator **copy);
         
         END_INTERFACE
     } IOpcSignatureCustomObjectEnumeratorVtbl;
@@ -4432,19 +4475,19 @@ EXTERN_C const IID IID_IOpcCertificateEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MovePrevious( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasPrevious) = 0;
+            _Out_  BOOL *hasPrevious) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  const CERT_CONTEXT **certificate) = 0;
+            _Out_  const CERT_CONTEXT **certificate) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcCertificateEnumerator **copy) = 0;
+            _Out_  IOpcCertificateEnumerator **copy) = 0;
         
     };
     
@@ -4457,7 +4500,7 @@ EXTERN_C const IID IID_IOpcCertificateEnumerator;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IOpcCertificateEnumerator * This,
+            __RPC__in IOpcCertificateEnumerator * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -4465,35 +4508,35 @@ EXTERN_C const IID IID_IOpcCertificateEnumerator;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IOpcCertificateEnumerator * This);
+            __RPC__in IOpcCertificateEnumerator * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IOpcCertificateEnumerator * This);
+            __RPC__in IOpcCertificateEnumerator * This);
         
         DECLSPEC_XFGVIRT(IOpcCertificateEnumerator, MoveNext)
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
-            IOpcCertificateEnumerator * This,
+            __RPC__in IOpcCertificateEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         DECLSPEC_XFGVIRT(IOpcCertificateEnumerator, MovePrevious)
         HRESULT ( STDMETHODCALLTYPE *MovePrevious )( 
-            IOpcCertificateEnumerator * This,
+            __RPC__in IOpcCertificateEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasPrevious);
+            _Out_  BOOL *hasPrevious);
         
         DECLSPEC_XFGVIRT(IOpcCertificateEnumerator, GetCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
-            IOpcCertificateEnumerator * This,
+            __RPC__in IOpcCertificateEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  const CERT_CONTEXT **certificate);
+            _Out_  const CERT_CONTEXT **certificate);
         
         DECLSPEC_XFGVIRT(IOpcCertificateEnumerator, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
-            IOpcCertificateEnumerator * This,
+            __RPC__in IOpcCertificateEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcCertificateEnumerator **copy);
+            _Out_  IOpcCertificateEnumerator **copy);
         
         END_INTERFACE
     } IOpcCertificateEnumeratorVtbl;
@@ -4558,19 +4601,19 @@ EXTERN_C const IID IID_IOpcDigitalSignatureEnumerator;
     public:
         virtual HRESULT STDMETHODCALLTYPE MoveNext( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext) = 0;
+            _Out_  BOOL *hasNext) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE MovePrevious( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasPrevious) = 0;
+            _Out_  BOOL *hasPrevious) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetCurrent( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcDigitalSignature **digitalSignature) = 0;
+            _Out_  IOpcDigitalSignature **digitalSignature) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Clone( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcDigitalSignatureEnumerator **copy) = 0;
+            _Out_  IOpcDigitalSignatureEnumerator **copy) = 0;
         
     };
     
@@ -4601,25 +4644,25 @@ EXTERN_C const IID IID_IOpcDigitalSignatureEnumerator;
         HRESULT ( STDMETHODCALLTYPE *MoveNext )( 
             __RPC__in IOpcDigitalSignatureEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasNext);
+            _Out_  BOOL *hasNext);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignatureEnumerator, MovePrevious)
         HRESULT ( STDMETHODCALLTYPE *MovePrevious )( 
             __RPC__in IOpcDigitalSignatureEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BOOL *hasPrevious);
+            _Out_  BOOL *hasPrevious);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignatureEnumerator, GetCurrent)
         HRESULT ( STDMETHODCALLTYPE *GetCurrent )( 
             __RPC__in IOpcDigitalSignatureEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcDigitalSignature **digitalSignature);
+            _Out_  IOpcDigitalSignature **digitalSignature);
         
         DECLSPEC_XFGVIRT(IOpcDigitalSignatureEnumerator, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
             __RPC__in IOpcDigitalSignatureEnumerator * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcDigitalSignatureEnumerator **copy);
+            _Out_  IOpcDigitalSignatureEnumerator **copy);
         
         END_INTERFACE
     } IOpcDigitalSignatureEnumeratorVtbl;
@@ -4686,11 +4729,11 @@ EXTERN_C const IID IID_IOpcSignaturePartReferenceSet;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR digestMethod,
+            _In_opt_  LPCWSTR digestMethod,
             /* [annotation][in] */ 
             _In_  OPC_CANONICALIZATION_METHOD transformMethod,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignaturePartReference **partReference) = 0;
+            _Out_  IOpcSignaturePartReference **partReference) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Delete( 
             /* [annotation][in] */ 
@@ -4698,7 +4741,7 @@ EXTERN_C const IID IID_IOpcSignaturePartReferenceSet;
         
         virtual HRESULT STDMETHODCALLTYPE GetEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignaturePartReferenceEnumerator **partReferenceEnumerator) = 0;
+            _Out_  IOpcSignaturePartReferenceEnumerator **partReferenceEnumerator) = 0;
         
     };
     
@@ -4731,11 +4774,11 @@ EXTERN_C const IID IID_IOpcSignaturePartReferenceSet;
             /* [annotation][in] */ 
             _In_  IOpcPartUri *partUri,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR digestMethod,
+            _In_opt_  LPCWSTR digestMethod,
             /* [annotation][in] */ 
             _In_  OPC_CANONICALIZATION_METHOD transformMethod,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignaturePartReference **partReference);
+            _Out_  IOpcSignaturePartReference **partReference);
         
         DECLSPEC_XFGVIRT(IOpcSignaturePartReferenceSet, Delete)
         HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -4747,7 +4790,7 @@ EXTERN_C const IID IID_IOpcSignaturePartReferenceSet;
         HRESULT ( STDMETHODCALLTYPE *GetEnumerator )( 
             __RPC__in IOpcSignaturePartReferenceSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignaturePartReferenceEnumerator **partReferenceEnumerator);
+            _Out_  IOpcSignaturePartReferenceEnumerator **partReferenceEnumerator);
         
         END_INTERFACE
     } IOpcSignaturePartReferenceSetVtbl;
@@ -4811,15 +4854,15 @@ EXTERN_C const IID IID_IOpcSignatureRelationshipReferenceSet;
             /* [annotation][in] */ 
             _In_  IOpcUri *sourceUri,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR digestMethod,
+            _In_opt_  LPCWSTR digestMethod,
             /* [annotation][in] */ 
             _In_  OPC_RELATIONSHIPS_SIGNING_OPTION relationshipSigningOption,
             /* [annotation][unique][in] */ 
-            _In_  IOpcRelationshipSelectorSet *selectorSet,
+            _In_opt_  IOpcRelationshipSelectorSet *selectorSet,
             /* [annotation][in] */ 
             _In_  OPC_CANONICALIZATION_METHOD transformMethod,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureRelationshipReference **relationshipReference) = 0;
+            _Out_  IOpcSignatureRelationshipReference **relationshipReference) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreateRelationshipSelectorSet( 
             /* [annotation][out] */ 
@@ -4831,7 +4874,7 @@ EXTERN_C const IID IID_IOpcSignatureRelationshipReferenceSet;
         
         virtual HRESULT STDMETHODCALLTYPE GetEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureRelationshipReferenceEnumerator **relationshipReferenceEnumerator) = 0;
+            _Out_  IOpcSignatureRelationshipReferenceEnumerator **relationshipReferenceEnumerator) = 0;
         
     };
     
@@ -4864,15 +4907,15 @@ EXTERN_C const IID IID_IOpcSignatureRelationshipReferenceSet;
             /* [annotation][in] */ 
             _In_  IOpcUri *sourceUri,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR digestMethod,
+            _In_opt_  LPCWSTR digestMethod,
             /* [annotation][in] */ 
             _In_  OPC_RELATIONSHIPS_SIGNING_OPTION relationshipSigningOption,
             /* [annotation][unique][in] */ 
-            _In_  IOpcRelationshipSelectorSet *selectorSet,
+            _In_opt_  IOpcRelationshipSelectorSet *selectorSet,
             /* [annotation][in] */ 
             _In_  OPC_CANONICALIZATION_METHOD transformMethod,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureRelationshipReference **relationshipReference);
+            _Out_  IOpcSignatureRelationshipReference **relationshipReference);
         
         DECLSPEC_XFGVIRT(IOpcSignatureRelationshipReferenceSet, CreateRelationshipSelectorSet)
         HRESULT ( STDMETHODCALLTYPE *CreateRelationshipSelectorSet )( 
@@ -4890,7 +4933,7 @@ EXTERN_C const IID IID_IOpcSignatureRelationshipReferenceSet;
         HRESULT ( STDMETHODCALLTYPE *GetEnumerator )( 
             __RPC__in IOpcSignatureRelationshipReferenceSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureRelationshipReferenceEnumerator **relationshipReferenceEnumerator);
+            _Out_  IOpcSignatureRelationshipReferenceEnumerator **relationshipReferenceEnumerator);
         
         END_INTERFACE
     } IOpcSignatureRelationshipReferenceSetVtbl;
@@ -4959,7 +5002,7 @@ EXTERN_C const IID IID_IOpcRelationshipSelectorSet;
             /* [annotation][in] */ 
             _In_  LPCWSTR selectionCriterion,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipSelector **relationshipSelector) = 0;
+            _Out_  IOpcRelationshipSelector **relationshipSelector) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Delete( 
             /* [annotation][in] */ 
@@ -4967,7 +5010,7 @@ EXTERN_C const IID IID_IOpcRelationshipSelectorSet;
         
         virtual HRESULT STDMETHODCALLTYPE GetEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipSelectorEnumerator **relationshipSelectorEnumerator) = 0;
+            _Out_  IOpcRelationshipSelectorEnumerator **relationshipSelectorEnumerator) = 0;
         
     };
     
@@ -5002,7 +5045,7 @@ EXTERN_C const IID IID_IOpcRelationshipSelectorSet;
             /* [annotation][in] */ 
             _In_  LPCWSTR selectionCriterion,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipSelector **relationshipSelector);
+            _Out_  IOpcRelationshipSelector **relationshipSelector);
         
         DECLSPEC_XFGVIRT(IOpcRelationshipSelectorSet, Delete)
         HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -5014,7 +5057,7 @@ EXTERN_C const IID IID_IOpcRelationshipSelectorSet;
         HRESULT ( STDMETHODCALLTYPE *GetEnumerator )( 
             __RPC__in IOpcRelationshipSelectorSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcRelationshipSelectorEnumerator **relationshipSelectorEnumerator);
+            _Out_  IOpcRelationshipSelectorEnumerator **relationshipSelectorEnumerator);
         
         END_INTERFACE
     } IOpcRelationshipSelectorSetVtbl;
@@ -5078,15 +5121,15 @@ EXTERN_C const IID IID_IOpcSignatureReferenceSet;
             /* [annotation][in] */ 
             _In_  IUri *referenceUri,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR referenceId,
+            _In_opt_  LPCWSTR referenceId,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR type,
+            _In_opt_  LPCWSTR type,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR digestMethod,
+            _In_opt_  LPCWSTR digestMethod,
             /* [annotation][in] */ 
             _In_  OPC_CANONICALIZATION_METHOD transformMethod,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureReference **reference) = 0;
+            _Out_  IOpcSignatureReference **reference) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Delete( 
             /* [annotation][in] */ 
@@ -5094,7 +5137,7 @@ EXTERN_C const IID IID_IOpcSignatureReferenceSet;
         
         virtual HRESULT STDMETHODCALLTYPE GetEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureReferenceEnumerator **referenceEnumerator) = 0;
+            _Out_  IOpcSignatureReferenceEnumerator **referenceEnumerator) = 0;
         
     };
     
@@ -5127,15 +5170,15 @@ EXTERN_C const IID IID_IOpcSignatureReferenceSet;
             /* [annotation][in] */ 
             _In_  IUri *referenceUri,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR referenceId,
+            _In_opt_  LPCWSTR referenceId,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR type,
+            _In_opt_  LPCWSTR type,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR digestMethod,
+            _In_opt_  LPCWSTR digestMethod,
             /* [annotation][in] */ 
             _In_  OPC_CANONICALIZATION_METHOD transformMethod,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureReference **reference);
+            _Out_  IOpcSignatureReference **reference);
         
         DECLSPEC_XFGVIRT(IOpcSignatureReferenceSet, Delete)
         HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -5147,7 +5190,7 @@ EXTERN_C const IID IID_IOpcSignatureReferenceSet;
         HRESULT ( STDMETHODCALLTYPE *GetEnumerator )( 
             __RPC__in IOpcSignatureReferenceSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureReferenceEnumerator **referenceEnumerator);
+            _Out_  IOpcSignatureReferenceEnumerator **referenceEnumerator);
         
         END_INTERFACE
     } IOpcSignatureReferenceSetVtbl;
@@ -5213,7 +5256,7 @@ EXTERN_C const IID IID_IOpcSignatureCustomObjectSet;
             /* [annotation][in] */ 
             _In_  UINT32 count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureCustomObject **customObject) = 0;
+            _Out_  IOpcSignatureCustomObject **customObject) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Delete( 
             /* [annotation][in] */ 
@@ -5221,7 +5264,7 @@ EXTERN_C const IID IID_IOpcSignatureCustomObjectSet;
         
         virtual HRESULT STDMETHODCALLTYPE GetEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureCustomObjectEnumerator **customObjectEnumerator) = 0;
+            _Out_  IOpcSignatureCustomObjectEnumerator **customObjectEnumerator) = 0;
         
     };
     
@@ -5256,7 +5299,7 @@ EXTERN_C const IID IID_IOpcSignatureCustomObjectSet;
             /* [annotation][in] */ 
             _In_  UINT32 count,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureCustomObject **customObject);
+            _Out_  IOpcSignatureCustomObject **customObject);
         
         DECLSPEC_XFGVIRT(IOpcSignatureCustomObjectSet, Delete)
         HRESULT ( STDMETHODCALLTYPE *Delete )( 
@@ -5268,7 +5311,7 @@ EXTERN_C const IID IID_IOpcSignatureCustomObjectSet;
         HRESULT ( STDMETHODCALLTYPE *GetEnumerator )( 
             __RPC__in IOpcSignatureCustomObjectSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcSignatureCustomObjectEnumerator **customObjectEnumerator);
+            _Out_  IOpcSignatureCustomObjectEnumerator **customObjectEnumerator);
         
         END_INTERFACE
     } IOpcSignatureCustomObjectSetVtbl;
@@ -5338,7 +5381,7 @@ EXTERN_C const IID IID_IOpcCertificateSet;
         
         virtual HRESULT STDMETHODCALLTYPE GetEnumerator( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcCertificateEnumerator **certificateEnumerator) = 0;
+            _Out_  IOpcCertificateEnumerator **certificateEnumerator) = 0;
         
     };
     
@@ -5351,7 +5394,7 @@ EXTERN_C const IID IID_IOpcCertificateSet;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IOpcCertificateSet * This,
+            __RPC__in IOpcCertificateSet * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -5359,29 +5402,29 @@ EXTERN_C const IID IID_IOpcCertificateSet;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IOpcCertificateSet * This);
+            __RPC__in IOpcCertificateSet * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IOpcCertificateSet * This);
+            __RPC__in IOpcCertificateSet * This);
         
         DECLSPEC_XFGVIRT(IOpcCertificateSet, Add)
         HRESULT ( STDMETHODCALLTYPE *Add )( 
-            IOpcCertificateSet * This,
+            __RPC__in IOpcCertificateSet * This,
             /* [annotation][in] */ 
             _In_  const CERT_CONTEXT *certificate);
         
         DECLSPEC_XFGVIRT(IOpcCertificateSet, Remove)
         HRESULT ( STDMETHODCALLTYPE *Remove )( 
-            IOpcCertificateSet * This,
+            __RPC__in IOpcCertificateSet * This,
             /* [annotation][in] */ 
             _In_  const CERT_CONTEXT *certificate);
         
         DECLSPEC_XFGVIRT(IOpcCertificateSet, GetEnumerator)
         HRESULT ( STDMETHODCALLTYPE *GetEnumerator )( 
-            IOpcCertificateSet * This,
+            __RPC__in IOpcCertificateSet * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcCertificateEnumerator **certificateEnumerator);
+            _Out_  IOpcCertificateEnumerator **certificateEnumerator);
         
         END_INTERFACE
     } IOpcCertificateSetVtbl;
@@ -5443,13 +5486,13 @@ EXTERN_C const IID IID_IOpcFactory;
     public:
         virtual HRESULT STDMETHODCALLTYPE CreatePackageRootUri( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcUri **rootUri) = 0;
+            _Out_  IOpcUri **rootUri) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePartUri( 
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pwzUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri) = 0;
+            _Out_  IOpcPartUri **partUri) = 0;
         
         virtual /* [local] */ HRESULT STDMETHODCALLTYPE CreateStreamOnFile( 
             /* [annotation][string][in] */ 
@@ -5457,15 +5500,15 @@ EXTERN_C const IID IID_IOpcFactory;
             /* [annotation][in] */ 
             _In_  OPC_STREAM_IO_MODE ioMode,
             /* [annotation][unique][in] */ 
-            _In_  LPSECURITY_ATTRIBUTES securityAttributes,
+            _In_opt_  LPSECURITY_ATTRIBUTES securityAttributes,
             /* [annotation][in] */ 
             _In_  DWORD dwFlagsAndAttributes,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream) = 0;
+            _Out_  IStream **stream) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CreatePackage( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPackage **package) = 0;
+            _Out_  IOpcPackage **package) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE ReadPackageFromStream( 
             /* [annotation][in] */ 
@@ -5473,7 +5516,7 @@ EXTERN_C const IID IID_IOpcFactory;
             /* [annotation][in] */ 
             _In_  OPC_READ_FLAGS flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPackage **package) = 0;
+            _Out_  IOpcPackage **package) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE WritePackageToStream( 
             /* [annotation][in] */ 
@@ -5487,7 +5530,7 @@ EXTERN_C const IID IID_IOpcFactory;
             /* [annotation][in] */ 
             _In_  IOpcPackage *package,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcDigitalSignatureManager **signatureManager) = 0;
+            _Out_  IOpcDigitalSignatureManager **signatureManager) = 0;
         
     };
     
@@ -5518,7 +5561,7 @@ EXTERN_C const IID IID_IOpcFactory;
         HRESULT ( STDMETHODCALLTYPE *CreatePackageRootUri )( 
             __RPC__in IOpcFactory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcUri **rootUri);
+            _Out_  IOpcUri **rootUri);
         
         DECLSPEC_XFGVIRT(IOpcFactory, CreatePartUri)
         HRESULT ( STDMETHODCALLTYPE *CreatePartUri )( 
@@ -5526,27 +5569,27 @@ EXTERN_C const IID IID_IOpcFactory;
             /* [annotation][string][in] */ 
             _In_  LPCWSTR pwzUri,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPartUri **partUri);
+            _Out_  IOpcPartUri **partUri);
         
         DECLSPEC_XFGVIRT(IOpcFactory, CreateStreamOnFile)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *CreateStreamOnFile )( 
-            IOpcFactory * This,
+            __RPC__in IOpcFactory * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR filename,
             /* [annotation][in] */ 
             _In_  OPC_STREAM_IO_MODE ioMode,
             /* [annotation][unique][in] */ 
-            _In_  LPSECURITY_ATTRIBUTES securityAttributes,
+            _In_opt_  LPSECURITY_ATTRIBUTES securityAttributes,
             /* [annotation][in] */ 
             _In_  DWORD dwFlagsAndAttributes,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IStream **stream);
+            _Out_  IStream **stream);
         
         DECLSPEC_XFGVIRT(IOpcFactory, CreatePackage)
         HRESULT ( STDMETHODCALLTYPE *CreatePackage )( 
             __RPC__in IOpcFactory * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPackage **package);
+            _Out_  IOpcPackage **package);
         
         DECLSPEC_XFGVIRT(IOpcFactory, ReadPackageFromStream)
         HRESULT ( STDMETHODCALLTYPE *ReadPackageFromStream )( 
@@ -5556,7 +5599,7 @@ EXTERN_C const IID IID_IOpcFactory;
             /* [annotation][in] */ 
             _In_  OPC_READ_FLAGS flags,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcPackage **package);
+            _Out_  IOpcPackage **package);
         
         DECLSPEC_XFGVIRT(IOpcFactory, WritePackageToStream)
         HRESULT ( STDMETHODCALLTYPE *WritePackageToStream )( 
@@ -5574,7 +5617,7 @@ EXTERN_C const IID IID_IOpcFactory;
             /* [annotation][in] */ 
             _In_  IOpcPackage *package,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IOpcDigitalSignatureManager **signatureManager);
+            _Out_  IOpcDigitalSignatureManager **signatureManager);
         
         END_INTERFACE
     } IOpcFactoryVtbl;

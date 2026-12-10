@@ -79,6 +79,12 @@ extern "C"{
 /* interface __MIDL_itf_mfmediacapture_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IAdvancedMediaCapture;
+struct _Win32_SupportedOS_Windows8_ IAdvancedMediaCaptureInitializationSettings;
+struct _Win32_SupportedOS_Windows8_ IAdvancedMediaCaptureSettings;
+#endif
 #include <winapifamily.h>
 #if (NTDDI_VERSION >= NTDDI_WIN8)
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP)
@@ -117,7 +123,7 @@ EXTERN_C const IID IID_IAdvancedMediaCaptureInitializationSettings;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IAdvancedMediaCaptureInitializationSettings * This,
+            __RPC__in IAdvancedMediaCaptureInitializationSettings * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -125,15 +131,15 @@ EXTERN_C const IID IID_IAdvancedMediaCaptureInitializationSettings;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IAdvancedMediaCaptureInitializationSettings * This);
+            __RPC__in IAdvancedMediaCaptureInitializationSettings * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IAdvancedMediaCaptureInitializationSettings * This);
+            __RPC__in IAdvancedMediaCaptureInitializationSettings * This);
         
         DECLSPEC_XFGVIRT(IAdvancedMediaCaptureInitializationSettings, SetDirectxDeviceManager)
         HRESULT ( STDMETHODCALLTYPE *SetDirectxDeviceManager )( 
-            IAdvancedMediaCaptureInitializationSettings * This,
+            __RPC__in IAdvancedMediaCaptureInitializationSettings * This,
             /* [annotation][in] */ 
             _In_  IMFDXGIDeviceManager *value);
         
@@ -204,7 +210,7 @@ EXTERN_C const IID IID_IAdvancedMediaCaptureSettings;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IAdvancedMediaCaptureSettings * This,
+            __RPC__in IAdvancedMediaCaptureSettings * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -212,15 +218,15 @@ EXTERN_C const IID IID_IAdvancedMediaCaptureSettings;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IAdvancedMediaCaptureSettings * This);
+            __RPC__in IAdvancedMediaCaptureSettings * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IAdvancedMediaCaptureSettings * This);
+            __RPC__in IAdvancedMediaCaptureSettings * This);
         
         DECLSPEC_XFGVIRT(IAdvancedMediaCaptureSettings, GetDirectxDeviceManager)
         HRESULT ( STDMETHODCALLTYPE *GetDirectxDeviceManager )( 
-            IAdvancedMediaCaptureSettings * This,
+            __RPC__in IAdvancedMediaCaptureSettings * This,
             /* [annotation][out] */ 
             _Out_  IMFDXGIDeviceManager **value);
         

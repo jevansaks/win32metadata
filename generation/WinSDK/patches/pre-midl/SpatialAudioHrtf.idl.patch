@@ -1,0 +1,15 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/SpatialAudioHrtf.idl b/generation/WinSDK/RecompiledIdlHeaders/um/SpatialAudioHrtf.idl
+index f143e19f..6e5a6ec1 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/SpatialAudioHrtf.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/SpatialAudioHrtf.idl
+@@ -1,3 +1,9 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_15063_ ISpatialAudioObjectForHrtf;")
++cpp_quote("struct _Win32_SupportedOS_15063_ ISpatialAudioObjectRenderStreamForHrtf;")
++cpp_quote("#endif")
++
+ cpp_quote("#include <winapifamily.h>")
+ 
+ //

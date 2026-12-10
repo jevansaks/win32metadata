@@ -1,9 +1,109 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/axextend.idl b/generation/WinSDK/RecompiledIdlHeaders/um/axextend.idl
-index ce058111..b4afeef7 100644
+index ce058111..a84b284d 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/axextend.idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/axextend.idl
-@@ -986,7 +986,7 @@ interface ICaptureGraphBuilder : IUnknown {
+@@ -1,3 +1,91 @@
++cpp_quote("#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)")
++cpp_quote("enum [[clang::flag_enum]] __MIDL___MIDL_itf_strmif_0000_0026_0002;")
++cpp_quote("enum [[clang::flag_enum]] __MIDL___MIDL_itf_strmif_0000_0023_0001;")
++cpp_quote("#endif")
++
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMFilterGraphCallback;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IResourceManager;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMAnalogVideoDecoder;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IAMAsyncReaderTimestampScaling;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMAudioInputMixer;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAMAudioRendererStats;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMBufferNegotiation;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMCameraControl;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAMCertifiedOutputProtection;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMClockAdjust;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAMClockSlave;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMCopyCaptureFileProgress;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMCrossbar;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAMDecoderCaps;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMDeviceRemoval;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMDroppedFrames;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMExtDevice;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMExtTransport;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMFilterMiscFlags;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMGraphBuilderCallback;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAMGraphStreams;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAMLatency;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMOpenProgress;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAMOverlayFX;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ IAMPluginControl;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAMPushSource;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMResourceControl;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMStreamConfig;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMStreamControl;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMStreamSelect;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMTimecodeDisplay;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMTimecodeGenerator;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMTimecodeReader;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMTuner;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMTVAudio;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMTVTuner;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMVfwCaptureDialogs;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMVfwCompressDialogs;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMVideoCompression;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMVideoControl;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IAMVideoDecimationProperties;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAMVideoProcAmp;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAsyncReader;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ICaptureGraphBuilder2;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IConfigAviMux;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IConfigInterleaving;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IDecimateVideoImage;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IDistributorNotify;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IDVEnc;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IDVRGB219;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IDVSplitter;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IEnumStreamIdMap;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IFileSinkFilter;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IFileSinkFilter2;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IFileSourceFilter;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IFilterGraph2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IFilterGraph3;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IFilterMapper2;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IFilterMapper3;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IGetCapabilitiesKey;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IGraphBuilder;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IGraphVersion;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IIPDVDec;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMediaEventSink;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMediaPropertyBag;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMpeg2Demultiplexer;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMPEG2StreamIdMap;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOverlay;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOverlayNotify;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOverlayNotify2;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPersistMediaPropertyBag;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IQualityControl;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IRegisterServiceProvider;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IResourceConsumer;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ISeekingPassThru;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IStreamBuilder;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IVideoFrameStep;")
++cpp_quote("#endif")
++
++cpp_quote("#include <win32metadata_annotations.h>")
++#include <win32metadata_annotations.h>
+ //------------------------------------------------------------------------------
+ // File: AXExtend.idl
+ //
+@@ -136,6 +224,7 @@ interface IEnumRegFilters : IUnknown {
+         [out AM_ANNOTATION("_Out_")] IEnumRegFilters **ppEnum
+     );
+ }
++_Win32_AnnotateMethod_(IEnumRegFilters::Next, _Win32_PreserveResult_)
+ 
+ 
+ typedef IEnumRegFilters *PENUMREGFILTERS;
+@@ -986,7 +1075,7 @@ interface ICaptureGraphBuilder : IUnknown {
      [in, unique AM_ANNOTATION("_In_opt_")] const GUID *pCategory, // can be NULL for all pins
      [in] IBaseFilter *pf,
      [in] REFIID riid,
@@ -12,7 +112,7 @@ index ce058111..b4afeef7 100644
      [call_as(FindInterface)] HRESULT RemoteFindInterface(
      [in, unique AM_ANNOTATION("_In_opt_")] const GUID *pCategory, // can be NULL for all pins
      [in] IBaseFilter *pf,
-@@ -1108,7 +1108,7 @@ interface ICaptureGraphBuilder2 : IUnknown {
+@@ -1108,7 +1197,7 @@ interface ICaptureGraphBuilder2 : IUnknown {
      [in AM_ANNOTATION("_In_opt_")] const GUID *pType,     // Audio/Video/??? or NULL (don't care)
      [in] IBaseFilter *pf,
      [in] REFIID riid,

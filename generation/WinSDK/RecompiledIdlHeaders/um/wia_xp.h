@@ -1,3 +1,21 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IEnumWIA_DEV_CAPS;
+struct _Win32_SupportedOS_Windows2000_ IEnumWIA_DEV_INFO;
+struct _Win32_SupportedOS_Windows2000_ IEnumWIA_FORMAT_INFO;
+struct _Win32_SupportedOS_Windows2000_ IEnumWiaItem;
+struct _Win32_SupportedOS_Windows2000_ IWiaDataCallback;
+struct _Win32_SupportedOS_Windows2000_ IWiaDataTransfer;
+struct _Win32_SupportedOS_Windows2000_ IWiaDevMgr;
+struct _Win32_SupportedOS_Windows2000_ IWiaEventCallback;
+struct _Win32_SupportedOS_Windows2000_ IWiaItem;
+struct _Win32_SupportedOS_Windows2000_ IWiaItemExtras;
+struct _Win32_SupportedOS_Windows2000_ IWiaLog;
+struct _Win32_SupportedOS_Windows2000_ IWiaLogEx;
+struct _Win32_SupportedOS_Windows2000_ IWiaNotifyDevMgr;
+struct _Win32_SupportedOS_Windows2000_ IWiaPropertyStorage;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

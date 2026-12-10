@@ -1070,7 +1070,7 @@ EXTERN_C const IID IID_IPrintClassObjectFactory;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _Outptr_  void **ppNewObject) = 0;
+            _COM_Outptr_  void **ppNewObject) = 0;
         
     };
     
@@ -1104,7 +1104,7 @@ EXTERN_C const IID IID_IPrintClassObjectFactory;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
-            _Outptr_  void **ppNewObject);
+            _COM_Outptr_  void **ppNewObject);
         
         END_INTERFACE
     } IPrintClassObjectFactoryVtbl;

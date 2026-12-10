@@ -1,3 +1,43 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAdviseSinkEx;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IClassFactory2;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IConnectionPoint;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IConnectionPointContainer;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumConnectionPoints;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumConnections;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumOleUndoUnits;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IFont;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IFontDisp;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IObjectWithSite;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleControl;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleControlSite;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleInPlaceObjectWindowless;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleInPlaceSiteEx;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleInPlaceSiteWindowless;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleParentUndoUnit;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleUndoManager;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IOleUndoUnit;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPerPropertyBrowsing;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPersistStreamInit;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPicture;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPictureDisp;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPointerInactive;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPropertyNotifySink;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPropertyPage;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPropertyPage2;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPropertyPageSite;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IProvideClassInfo;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IProvideClassInfo2;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IProvideMultipleClassInfo;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IQuickActivate;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ISimpleFrameSite;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ ISpecifyPropertyPages;")
+cpp_quote("struct _Win32_SupportedOS_Windows2000_ IViewObjectEx;")
+cpp_quote("#endif")
+
+#include <win32metadata_annotations.h>
+cpp_quote("#include <win32metadata_annotations.h>")
 cpp_quote("#include <winapifamily.h>")
 
 //+---------------------------------------------------------------------------
@@ -230,6 +270,7 @@ interface IEnumConnections : IUnknown
                 [out] IEnumConnections ** ppEnum
             );
 }
+_Win32_AnnotateMethod_(IEnumConnections::Next, _Win32_PreserveResult_)
 
 
 [
@@ -305,6 +346,7 @@ interface IEnumConnectionPoints : IUnknown
                 [out] IEnumConnectionPoints ** ppEnum
             );
 }
+_Win32_AnnotateMethod_(IEnumConnectionPoints::Next, _Win32_PreserveResult_)
 
 
 [
@@ -548,6 +590,7 @@ interface IOleControlSite : IUnknown
                 void
             );
 }
+_Win32_AnnotateParameter_(IOleControlSite::TransformCoords, dwFlags, _Win32_AssociatedEnum_(XFORMCOORDS))
 
 
 [
@@ -668,6 +711,7 @@ interface IPropertyPageSite : IUnknown
                 [in] MSG * pMsg
             );
 }
+_Win32_AnnotateParameter_(IPropertyPageSite::OnStatusChange, dwFlags, _Win32_AssociatedEnum_(PROPPAGESTATUS))
 
 
 [
@@ -761,6 +805,7 @@ interface IPersistMemory : IPersist
                 void
             );
 }
+_Win32_AnnotateMethod_(IPersistMemory::IsDirty, _Win32_PreserveResult_)
 
 
 [
@@ -794,6 +839,7 @@ interface IPersistStreamInit : IPersist
                 void
             );
 }
+_Win32_AnnotateMethod_(IPersistStreamInit::IsDirty, _Win32_PreserveResult_)
 
 
 [
@@ -1520,6 +1566,7 @@ interface IEnumOleUndoUnits : IUnknown
                 [out] IEnumOleUndoUnits ** ppEnum
             );
 }
+_Win32_AnnotateMethod_(IEnumOleUndoUnits::Next, _Win32_PreserveResult_)
 
 
 [
@@ -1583,6 +1630,7 @@ cpp_quote("#define SID_SOleUndoManager IID_IOleUndoManager")
                 [in] BOOL fEnable
             );
 }
+_Win32_AnnotateMethod_(IOleUndoManager::Close, _Win32_PreserveResult_)
 
 
 [
@@ -1620,6 +1668,8 @@ interface IPointerInactive : IUnknown
                 [in] BOOL fSetAlways
             );
 }
+_Win32_AnnotateParameter_(IPointerInactive::GetActivationPolicy, pdwPolicy, _Win32_AssociatedEnum_(POINTERINACTIVE))
+
 
 
 [
@@ -1810,6 +1860,7 @@ interface IPersistPropertyBag2 : IPersist
                 void
             );
 }
+_Win32_AnnotateMethod_(IPersistPropertyBag2::IsDirty, _Win32_PreserveResult_)
 
 cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM) */")
 #pragma endregion

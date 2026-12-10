@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*++
 
 Copyright (c) Microsoft Corporation
@@ -168,6 +169,7 @@ Return Value:
 HRESULT indicating success or failure.
 
 --*/
+_Win32_SupportedOS_Windows81_
 HRESULT WINAPI
 GetDeviceRegistrationInfo(
     _In_  REGISTRATION_INFORMATION_CLASS DeviceInformationClass,
@@ -191,6 +193,7 @@ Return Value:
     HRESULT indicating success or failure.
 
 --*/
+_Win32_SupportedOS_Windows81_
 HRESULT WINAPI
 IsDeviceRegisteredWithManagement(
     _Out_ BOOL *pfIsDeviceRegisteredWithManagement,
@@ -213,6 +216,7 @@ Return Value:
     HRESULT indicating success or failure.
 
 --*/
+_Win32_SupportedOS_Windows81_
 HRESULT WINAPI
 IsManagementRegistrationAllowed(
     _Out_ BOOL *pfIsManagementRegistrationAllowed
@@ -236,6 +240,7 @@ HRESULT WINAPI
 IsMdmUxWithoutAadAllowed(
     _Out_ BOOL* isEnrollmentAllowed
     );
+_Win32_SupportedOS_Windows81_
 
 /*++
 Routine Description:
@@ -274,6 +279,7 @@ Return Value:
     ppMgmtInfo - Struct containing MDM service URIs
 
 --*/
+_Win32_SupportedOS_Windows81_
 HRESULT WINAPI
 DiscoverManagementService(
     _In_z_              LPCWSTR                         pszUPN,
@@ -297,6 +303,7 @@ Return Value:
 HRESULT indicating success or failure.
 
 --*/
+_Win32_SupportedOS_Windows81_
 HRESULT WINAPI
 RegisterDeviceWithManagementUsingAADCredentials(HANDLE UserToken);
 
@@ -317,6 +324,7 @@ Return Value:
 HRESULT indicating success or failure.
 
 --*/
+_Win32_SupportedOS_Windows81_
 HRESULT WINAPI
 RegisterDeviceWithManagementUsingAADDeviceCredentials();
 
@@ -359,6 +367,7 @@ Return Value:
     HRESULT indicating success or failure.
 
 --*/
+_Win32_SupportedOS_Windows81_
 HRESULT WINAPI
 RegisterDeviceWithManagement(
     _In_z_                  LPCWSTR     pszUPN,
@@ -381,6 +390,7 @@ Return Value:
     HRESULT indicating success or failure.
 
 --*/
+_Win32_SupportedOS_Windows81_
 HRESULT WINAPI
 UnregisterDeviceWithManagement(
     _In_opt_z_ LPCWSTR enrollmentID
@@ -435,6 +445,7 @@ SetDeviceManagementConfigInfo(
     _In_ PCWSTR providerID,
     _In_ PCWSTR configString
     );    
+_Win32_SupportedOS_Windows81_
 
 
 /*++
@@ -462,6 +473,7 @@ GetManagementAppHyperlink(
 
 #if (NTDDI_VERSION > NTDDI_WINBLUE || \
 (NTDDI_VERSION == NTDDI_WINBLUE && defined(WINBLUE_KBSPRING14)))
+_Win32_SupportedOS_Windows81_
 
 /*++
 Routine Description:

@@ -1,3 +1,8 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_10240_ IXAPOHrtfParameters;
+#endif
+
 //
 // Copyright (c) Microsoft Corporation.  All rights reserved.
 //

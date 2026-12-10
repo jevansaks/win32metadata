@@ -31,6 +31,55 @@ remain unchanged.
 
 [ConstantsScraper](../sources/MetadataUtils/ConstantsScraper.cs) walks the header files included within [Partitions](../generation/WinSDK/Partitions) and generates C# constants based on regular expression pattern matching.
 
+Compiler-evaluated `.headerGlobals.cs` declarations supply associated-constant
+fallbacks and alias types. They do not suppress a genuine ordinary declaration:
+after ordinary writers close, the scraper verifies overlapping constants have
+the same bound primitive type and value and preserve every fallback annotation's
+bound type, constructor and typed arguments,
+without modifying the generated fallback inputs. Repeated constants scrapes
+therefore retain the same alias-type seeds. Before namespace movement or syntax
+cleaning, the emitter verifies and consumes duplicate fallback AST nodes only in
+its private `obj/<architecture>` compilation copies, independently per source
+directory. Ordinary declaration positions remain unchanged. Unmatched fallbacks
+remain in their original companion; conflicts or unprovable overlaps fail rather
+than losing a fact.
+
+The header producer retains native associated-constant type/value facts in
+`.headerBindings.cs`, a separate binding input excluded from the public C#
+compilation. The constants scraper regenerates `.headerGlobals.cs` from those
+reusable facts. Unmatched fallbacks retain their native types and annotations.
+Where ordinary scraping supplies a public declaration, the derived fallback
+uses that public type with a checked conversion of the original native value;
+the same strict public/public type, value and annotation guard still applies.
+Identifier aliases depending on these facts use the final public type, including
+forward chains, without changing ordinary literal inference or declaration order.
+
+Compiler-only `.headerConstants.cs` facts remain available for binding and
+deduplication but cannot alone enable public constant aliases. A genuine public
+declaration, including a reusable `.headerGlobals.cs` fallback with the same
+name, still supplies alias eligibility and its public type rather than a
+compiler backing's type.
+For a public header enum constituent, aliases remain eligible when both the
+public enum member and its compiler backing belong to the traversed header's
+namespace. Such aliases use that owner's native backing type, not the projected
+enum storage or an unrelated namespace's same-spelled compiler fact. This
+ownership is checked before the emitter's existing namespace movement.
+
+Generated `.headerConstantOrigins.json` companions independently retain Clang
+physical spelling origins for directly defined macro constituents. Exact defining
+directives, full companion-relative header paths and content hashes authenticate native ownership;
+the public enum namespace is not the native header owner. The constants scraper
+may bind an otherwise ineligible cross-partition alias only to one proven native
+owner in that traversed physical header, retaining the native type and public
+alias namespace. Ambiguous owners refuse. These private JSON facts never enter
+the public C# or metadata compilation.
+The versioned backing marker requires matching origin, backing and enum hashes;
+missing or stale companions refuse and must be regenerated. Unmarked legacy
+companions retain only the prior conservative same-namespace eligibility, never
+the cross-partition extension. The producer deletes obsolete origin companions
+when rewriting outputs. Unproven expression origins do not enable cross-owner
+aliases; no global or basename-only lookup supplies missing provenance.
+
 The base settings passed into ConstantsScraper are defined within [baseSettings.ConstantsScraper.rsp](../sources/GeneratorSdk/tools/assets/scraper/baseSettings.ConstantsScraper.rsp).
 
 Project-specific settings are included within [ConstantsScraper.settings.rsp](../generation/WinSDK/ConstantsScraper.settings.rsp).

@@ -180,6 +180,21 @@ extern "C"{
 /* interface __MIDL_itf_audioclient_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IAudioCaptureClient;
+struct _Win32_SupportedOS_WindowsVista_ IAudioClient;
+struct _Win32_SupportedOS_Windows8_ IAudioClient2;
+struct _Win32_SupportedOS_10240_ IAudioClient3;
+struct _Win32_SupportedOS_WindowsVista_ IAudioClock;
+struct _Win32_SupportedOS_Windows7_ IAudioClock2;
+struct _Win32_SupportedOS_Windows7_ IAudioClockAdjustment;
+struct _Win32_SupportedOS_WindowsVista_ IAudioRenderClient;
+struct _Win32_SupportedOS_WindowsVista_ IAudioStreamVolume;
+struct _Win32_SupportedOS_WindowsVista_ IChannelAudioVolume;
+struct _Win32_SupportedOS_WindowsVista_ ISimpleAudioVolume;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #if 0
 typedef /* [hidden][restricted] */ LONGLONG REFERENCE_TIME;
@@ -486,6 +501,15 @@ EXTERN_C const IID IID_IAudioClient;
 
 #endif 	/* __IAudioClient_INTERFACE_DEFINED__ */
 
+
+/* interface __MIDL_itf_audioclient_0000_0001 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IAudioClient::IsFormatSupported, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_audioclient_0000_0001_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_audioclient_0000_0001_v0_0_s_ifspec;
 
 #ifndef __IAudioClient2_INTERFACE_DEFINED__
 #define __IAudioClient2_INTERFACE_DEFINED__

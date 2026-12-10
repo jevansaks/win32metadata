@@ -1,3 +1,10 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDDeviceHost;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDDeviceHostNotify;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IWSDServiceMessaging;")
+cpp_quote("#endif")
+
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -34,12 +41,14 @@ interface IWSDDeviceHost;
 interface IWSDDeviceHostNotify;
 interface IWSDServiceMessaging;
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("HRESULT WINAPI")
 cpp_quote("WSDCreateDeviceHost(")
 cpp_quote("    _In_ LPCWSTR pszLocalId,")
 cpp_quote("    IWSDXMLContext* pContext,")
 cpp_quote("    _Outptr_ IWSDDeviceHost** ppDeviceHost);")
 
+cpp_quote("_Win32_SupportedOS_WindowsVista_")
 cpp_quote("HRESULT WINAPI")
 cpp_quote("WSDCreateDeviceHostAdvanced(")
 cpp_quote("    _In_ LPCWSTR pszLocalId,")
@@ -49,6 +58,7 @@ cpp_quote("    DWORD dwHostAddressCount,")
 cpp_quote("    _Outptr_ IWSDDeviceHost** ppDeviceHost);")
 
 cpp_quote("#if (WINVER >= _WIN32_WINNT_WIN7)")
+cpp_quote("_Win32_SupportedOS_Windows7_")
 cpp_quote("HRESULT WINAPI")
 cpp_quote("WSDCreateDeviceHost2(")
 cpp_quote("    _In_ LPCWSTR pszLocalId,")

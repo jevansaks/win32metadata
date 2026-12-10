@@ -1,3 +1,57 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDVB_EIT2;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbComponentDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbContentDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbContentIdentifierDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbDataBroadcastDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbDataBroadcastIDDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbDefaultAuthorityDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbExtendedEventDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbHDSimulcastLogicalChannelDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbLinkageDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbLogicalChannel2Descriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbLogicalChannelDescriptor2;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbMultilingualServiceNameDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbNetworkNameDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbParentalRatingDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbPrivateDataSpecifierDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbServiceDescriptor2;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbServiceListDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbShortEventDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbSiParser2;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbSubtitlingDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IDvbTeletextDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IISDB_BIT;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IISDB_CDT;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IISDB_EMM;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IISDB_LDT;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IISDB_NBIT;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IISDB_SDT;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IISDB_SDTT;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IIsdbAudioComponentDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IIsdbCAContractInformationDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IIsdbCADescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IIsdbCAServiceDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IIsdbComponentGroupDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IIsdbDataContentDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IIsdbDigitalCopyControlDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IIsdbDownloadContentDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IIsdbEmergencyInformationDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IIsdbEventGroupDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IIsdbHierarchicalTransmissionDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IIsdbLogoTransmissionDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IIsdbSeriesDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IIsdbSIParameterDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IIsdbTerrestrialDeliverySystemDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IIsdbTSInformationDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IPBDA_EIT;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IPBDA_Services;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IPBDAAttributesDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IPBDAEntitlementDescriptor;")
+cpp_quote("struct _Win32_SupportedOS_Windows7_ IPBDASiParser;")
+cpp_quote("#endif")
+
 //
 // Copyright (c) Microsoft Corporation.  All rights reserved.
 //
@@ -1008,13 +1062,13 @@ interface IISDB_EMM;
         );
 
         HRESULT GetSharedEmmMessage(
-            /*[out]*/ WORD * pwLength,
-            /*[out]*/ BYTE ** ppbMessage);      // If this method succeeds, the client must release by CoTaskMemFree 
+            [out] WORD * pwLength,
+            [out] BYTE ** ppbMessage);      // If this method succeeds, the client must release by CoTaskMemFree
 
         HRESULT GetIndividualEmmMessage(
             /*[in]*/  IUnknown * pUnknown,
-            /*[out]*/ WORD * pwLength,
-            /*[out]*/ BYTE ** ppbMessage);      // If this method succeeds, the client must release by CoTaskMemFree
+            [out] WORD * pwLength,
+            [out] BYTE ** ppbMessage);      // If this method succeeds, the client must release by CoTaskMemFree
 
         HRESULT GetVersionHash([out] DWORD * pdwVersionHash);
     };

@@ -1,3 +1,10 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IABContainer;
+struct _Win32_SupportedOS_Windows2000_ IDistList;
+struct _Win32_SupportedOS_Windows2000_ IMailUser;
+struct _Win32_SupportedOS_Windows2000_ IMAPITable;
+#endif
 /*
  *  WABDEFS.H
  *

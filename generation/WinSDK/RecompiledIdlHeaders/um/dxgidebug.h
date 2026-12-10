@@ -80,6 +80,15 @@ extern "C"{
 /* interface __MIDL_itf_dxgidebug_0000_0000 */
 /* [local] */ 
 
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] DXGI_DEBUG_RLO_FLAGS;
+#endif
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IDXGIDebug;
+struct _Win32_SupportedOS_Windows81_ IDXGIDebug1;
+struct _Win32_SupportedOS_Windows8_ IDXGIInfoQueue;
+#endif
 #include <winapifamily.h>
 #pragma region Application Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_GAMES)
@@ -394,7 +403,7 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -402,15 +411,15 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDXGIInfoQueue * This);
+            __RPC__in IDXGIInfoQueue * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDXGIInfoQueue * This);
+            __RPC__in IDXGIInfoQueue * This);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, SetMessageCountLimit)
         HRESULT ( STDMETHODCALLTYPE *SetMessageCountLimit )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer,
             /* [annotation] */ 
@@ -418,13 +427,13 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, ClearStoredMessages)
         void ( STDMETHODCALLTYPE *ClearStoredMessages )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, GetMessage)
         HRESULT ( STDMETHODCALLTYPE *GetMessage )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer,
             /* [annotation] */ 
@@ -436,43 +445,43 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, GetNumStoredMessagesAllowedByRetrievalFilters)
         UINT64 ( STDMETHODCALLTYPE *GetNumStoredMessagesAllowedByRetrievalFilters )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, GetNumStoredMessages)
         UINT64 ( STDMETHODCALLTYPE *GetNumStoredMessages )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, GetNumMessagesDiscardedByMessageCountLimit)
         UINT64 ( STDMETHODCALLTYPE *GetNumMessagesDiscardedByMessageCountLimit )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, GetMessageCountLimit)
         UINT64 ( STDMETHODCALLTYPE *GetMessageCountLimit )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, GetNumMessagesAllowedByStorageFilter)
         UINT64 ( STDMETHODCALLTYPE *GetNumMessagesAllowedByStorageFilter )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, GetNumMessagesDeniedByStorageFilter)
         UINT64 ( STDMETHODCALLTYPE *GetNumMessagesDeniedByStorageFilter )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, AddStorageFilterEntries)
         HRESULT ( STDMETHODCALLTYPE *AddStorageFilterEntries )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer,
             /* [annotation] */ 
@@ -480,7 +489,7 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, GetStorageFilter)
         HRESULT ( STDMETHODCALLTYPE *GetStorageFilter )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer,
             /* [annotation] */ 
@@ -490,31 +499,31 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, ClearStorageFilter)
         void ( STDMETHODCALLTYPE *ClearStorageFilter )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, PushEmptyStorageFilter)
         HRESULT ( STDMETHODCALLTYPE *PushEmptyStorageFilter )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, PushDenyAllStorageFilter)
         HRESULT ( STDMETHODCALLTYPE *PushDenyAllStorageFilter )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, PushCopyOfStorageFilter)
         HRESULT ( STDMETHODCALLTYPE *PushCopyOfStorageFilter )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, PushStorageFilter)
         HRESULT ( STDMETHODCALLTYPE *PushStorageFilter )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer,
             /* [annotation] */ 
@@ -522,19 +531,19 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, PopStorageFilter)
         void ( STDMETHODCALLTYPE *PopStorageFilter )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, GetStorageFilterStackSize)
         UINT ( STDMETHODCALLTYPE *GetStorageFilterStackSize )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, AddRetrievalFilterEntries)
         HRESULT ( STDMETHODCALLTYPE *AddRetrievalFilterEntries )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer,
             /* [annotation] */ 
@@ -542,7 +551,7 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, GetRetrievalFilter)
         HRESULT ( STDMETHODCALLTYPE *GetRetrievalFilter )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer,
             /* [annotation] */ 
@@ -552,31 +561,31 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, ClearRetrievalFilter)
         void ( STDMETHODCALLTYPE *ClearRetrievalFilter )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, PushEmptyRetrievalFilter)
         HRESULT ( STDMETHODCALLTYPE *PushEmptyRetrievalFilter )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, PushDenyAllRetrievalFilter)
         HRESULT ( STDMETHODCALLTYPE *PushDenyAllRetrievalFilter )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, PushCopyOfRetrievalFilter)
         HRESULT ( STDMETHODCALLTYPE *PushCopyOfRetrievalFilter )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, PushRetrievalFilter)
         HRESULT ( STDMETHODCALLTYPE *PushRetrievalFilter )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer,
             /* [annotation] */ 
@@ -584,19 +593,19 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, PopRetrievalFilter)
         void ( STDMETHODCALLTYPE *PopRetrievalFilter )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, GetRetrievalFilterStackSize)
         UINT ( STDMETHODCALLTYPE *GetRetrievalFilterStackSize )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, AddMessage)
         HRESULT ( STDMETHODCALLTYPE *AddMessage )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer,
             /* [annotation] */ 
@@ -610,7 +619,7 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, AddApplicationMessage)
         HRESULT ( STDMETHODCALLTYPE *AddApplicationMessage )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_INFO_QUEUE_MESSAGE_SEVERITY Severity,
             /* [annotation] */ 
@@ -618,7 +627,7 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, SetBreakOnCategory)
         HRESULT ( STDMETHODCALLTYPE *SetBreakOnCategory )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer,
             /* [annotation] */ 
@@ -628,7 +637,7 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, SetBreakOnSeverity)
         HRESULT ( STDMETHODCALLTYPE *SetBreakOnSeverity )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer,
             /* [annotation] */ 
@@ -638,7 +647,7 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, SetBreakOnID)
         HRESULT ( STDMETHODCALLTYPE *SetBreakOnID )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer,
             /* [annotation] */ 
@@ -648,7 +657,7 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, GetBreakOnCategory)
         BOOL ( STDMETHODCALLTYPE *GetBreakOnCategory )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer,
             /* [annotation] */ 
@@ -656,7 +665,7 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, GetBreakOnSeverity)
         BOOL ( STDMETHODCALLTYPE *GetBreakOnSeverity )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer,
             /* [annotation] */ 
@@ -664,7 +673,7 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, GetBreakOnID)
         BOOL ( STDMETHODCALLTYPE *GetBreakOnID )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer,
             /* [annotation] */ 
@@ -672,7 +681,7 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, SetMuteDebugOutput)
         void ( STDMETHODCALLTYPE *SetMuteDebugOutput )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer,
             /* [annotation] */ 
@@ -680,7 +689,7 @@ EXTERN_C const IID IID_IDXGIInfoQueue;
         
         DECLSPEC_XFGVIRT(IDXGIInfoQueue, GetMuteDebugOutput)
         BOOL ( STDMETHODCALLTYPE *GetMuteDebugOutput )( 
-            IDXGIInfoQueue * This,
+            __RPC__in IDXGIInfoQueue * This,
             /* [annotation] */ 
             _In_  DXGI_DEBUG_ID Producer);
         
@@ -859,7 +868,7 @@ EXTERN_C const IID IID_IDXGIDebug;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDXGIDebug * This,
+            __RPC__in IDXGIDebug * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -867,15 +876,15 @@ EXTERN_C const IID IID_IDXGIDebug;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDXGIDebug * This);
+            __RPC__in IDXGIDebug * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDXGIDebug * This);
+            __RPC__in IDXGIDebug * This);
         
         DECLSPEC_XFGVIRT(IDXGIDebug, ReportLiveObjects)
         HRESULT ( STDMETHODCALLTYPE *ReportLiveObjects )( 
-            IDXGIDebug * This,
+            __RPC__in IDXGIDebug * This,
             GUID apiid,
             DXGI_DEBUG_RLO_FLAGS flags);
         
@@ -948,7 +957,7 @@ EXTERN_C const IID IID_IDXGIDebug1;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDXGIDebug1 * This,
+            __RPC__in IDXGIDebug1 * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -956,29 +965,29 @@ EXTERN_C const IID IID_IDXGIDebug1;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDXGIDebug1 * This);
+            __RPC__in IDXGIDebug1 * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDXGIDebug1 * This);
+            __RPC__in IDXGIDebug1 * This);
         
         DECLSPEC_XFGVIRT(IDXGIDebug, ReportLiveObjects)
         HRESULT ( STDMETHODCALLTYPE *ReportLiveObjects )( 
-            IDXGIDebug1 * This,
+            __RPC__in IDXGIDebug1 * This,
             GUID apiid,
             DXGI_DEBUG_RLO_FLAGS flags);
         
         DECLSPEC_XFGVIRT(IDXGIDebug1, EnableLeakTrackingForThread)
         void ( STDMETHODCALLTYPE *EnableLeakTrackingForThread )( 
-            IDXGIDebug1 * This);
+            __RPC__in IDXGIDebug1 * This);
         
         DECLSPEC_XFGVIRT(IDXGIDebug1, DisableLeakTrackingForThread)
         void ( STDMETHODCALLTYPE *DisableLeakTrackingForThread )( 
-            IDXGIDebug1 * This);
+            __RPC__in IDXGIDebug1 * This);
         
         DECLSPEC_XFGVIRT(IDXGIDebug1, IsLeakTrackingEnabledForThread)
         BOOL ( STDMETHODCALLTYPE *IsLeakTrackingEnabledForThread )( 
-            IDXGIDebug1 * This);
+            __RPC__in IDXGIDebug1 * This);
         
         END_INTERFACE
     } IDXGIDebug1Vtbl;

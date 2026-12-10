@@ -1,3 +1,14 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IWebApplicationActivation;
+struct _Win32_SupportedOS_Windows8_ IWebApplicationAuthoringMode;
+struct _Win32_SupportedOS_Windows8_ IWebApplicationHost;
+struct _Win32_SupportedOS_Windows8_ IWebApplicationNavigationEvents;
+struct _Win32_SupportedOS_Windows8_ IWebApplicationScriptEvents;
+struct _Win32_SupportedOS_Windows8_ IWebApplicationUIEvents;
+struct _Win32_SupportedOS_Windows8_ IWebApplicationUpdateEvents;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

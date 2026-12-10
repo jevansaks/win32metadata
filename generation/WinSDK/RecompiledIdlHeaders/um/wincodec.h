@@ -419,6 +419,51 @@ extern "C"{
 /* interface __MIDL_itf_wincodec_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ IWICBitmap;
+struct _Win32_SupportedOS_WindowsXP_ IWICBitmapClipper;
+struct _Win32_SupportedOS_WindowsXP_ IWICBitmapCodecInfo;
+struct _Win32_SupportedOS_WindowsXP_ IWICBitmapCodecProgressNotification;
+struct _Win32_SupportedOS_WindowsXP_ IWICBitmapDecoder;
+struct _Win32_SupportedOS_WindowsXP_ IWICBitmapDecoderInfo;
+struct _Win32_SupportedOS_WindowsXP_ IWICBitmapEncoderInfo;
+struct _Win32_SupportedOS_WindowsXP_ IWICBitmapFlipRotator;
+struct _Win32_SupportedOS_WindowsXP_ IWICBitmapFrameDecode;
+struct _Win32_SupportedOS_WindowsXP_ IWICBitmapFrameEncode;
+struct _Win32_SupportedOS_WindowsXP_ IWICBitmapLock;
+struct _Win32_SupportedOS_WindowsXP_ IWICBitmapScaler;
+struct _Win32_SupportedOS_WindowsXP_ IWICBitmapSource;
+struct _Win32_SupportedOS_WindowsXP_ IWICBitmapSourceTransform;
+struct _Win32_SupportedOS_WindowsXP_ IWICColorContext;
+struct _Win32_SupportedOS_WindowsXP_ IWICColorTransform;
+struct _Win32_SupportedOS_WindowsXP_ IWICComponentInfo;
+struct _Win32_SupportedOS_Windows81_ IWICDdsDecoder;
+struct _Win32_SupportedOS_Windows81_ IWICDdsEncoder;
+struct _Win32_SupportedOS_Windows81_ IWICDdsFrameDecode;
+struct _Win32_SupportedOS_WindowsXP_ IWICDevelopRaw;
+struct _Win32_SupportedOS_WindowsXP_ IWICDevelopRawNotificationCallback;
+struct _Win32_SupportedOS_WindowsXP_ IWICEnumMetadataItem;
+struct _Win32_SupportedOS_WindowsXP_ IWICFastMetadataEncoder;
+struct _Win32_SupportedOS_WindowsXP_ IWICFormatConverter;
+struct _Win32_SupportedOS_WindowsXP_ IWICFormatConverterInfo;
+struct _Win32_SupportedOS_Windows8_ IWICImageEncoder;
+struct _Win32_SupportedOS_WindowsXP_ IWICImagingFactory;
+struct _Win32_SupportedOS_Windows8_ IWICImagingFactory2;
+struct _Win32_SupportedOS_10240_ IWICJpegFrameDecode;
+struct _Win32_SupportedOS_10240_ IWICJpegFrameEncode;
+struct _Win32_SupportedOS_WindowsXP_ IWICMetadataQueryReader;
+struct _Win32_SupportedOS_WindowsXP_ IWICMetadataQueryWriter;
+struct _Win32_SupportedOS_WindowsXP_ IWICPalette;
+struct _Win32_SupportedOS_WindowsXP_ IWICPixelFormatInfo;
+struct _Win32_SupportedOS_Windows7_ IWICPixelFormatInfo2;
+struct _Win32_SupportedOS_Windows81_ IWICPlanarBitmapFrameEncode;
+struct _Win32_SupportedOS_Windows81_ IWICPlanarBitmapSourceTransform;
+struct _Win32_SupportedOS_Windows81_ IWICPlanarFormatConverter;
+struct _Win32_SupportedOS_Windows7_ IWICProgressCallback;
+struct _Win32_SupportedOS_Windows7_ IWICProgressiveLevelControl;
+struct _Win32_SupportedOS_WindowsXP_ IWICStream;
+#endif
 #include <intsafe.h>
 #include <dcommon.h>
 #define WINCODEC_SDK_VERSION1 0x0236
@@ -3457,7 +3502,7 @@ EXTERN_C const IID IID_IWICStream;
         HRESULT ( STDMETHODCALLTYPE *Commit )( 
             __RPC__in IWICStream * This,
             /* [annotation][in] */ 
-            _In_  DWORD grfCommitFlags);
+            _In_ _Win32_AssociatedEnum_(STGC)  DWORD grfCommitFlags);
         
         DECLSPEC_XFGVIRT(IStream, Revert)
         HRESULT ( STDMETHODCALLTYPE *Revert )( 
@@ -3471,7 +3516,7 @@ EXTERN_C const IID IID_IWICStream;
             /* [annotation][in] */ 
             _In_  ULARGE_INTEGER cb,
             /* [annotation][in] */ 
-            _In_  DWORD dwLockType);
+            _In_ _Win32_AssociatedEnum_(LOCKTYPE)  DWORD dwLockType);
         
         DECLSPEC_XFGVIRT(IStream, UnlockRegion)
         HRESULT ( STDMETHODCALLTYPE *UnlockRegion )( 
@@ -3489,7 +3534,7 @@ EXTERN_C const IID IID_IWICStream;
             /* [annotation][out] */ 
             _Out_  STATSTG *pstatstg,
             /* [annotation][in] */ 
-            _In_  DWORD grfStatFlag);
+            _In_ _Win32_AssociatedEnum_(STATFLAG)  DWORD grfStatFlag);
         
         DECLSPEC_XFGVIRT(IStream, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
@@ -9957,11 +10002,13 @@ EXTERN_C const IID IID_IWICImagingFactory3;
 /* [local] */ 
 
 #endif
+_Win32_SupportedOS_WindowsXP_
 HRESULT WINAPI WICConvertBitmapSource(
      _In_ REFWICPixelFormatGUID dstFormat, // Destination pixel format
      _In_ IWICBitmapSource  *pISrc,    // Source bitmap
      _Outptr_ IWICBitmapSource **ppIDst   // Destination bitmap, a copy or addrefed source
      );
+_Win32_SupportedOS_WindowsXP_
 HRESULT WINAPI WICCreateBitmapFromSection(
      _In_ UINT width,
      _In_ UINT height,
@@ -9971,6 +10018,7 @@ HRESULT WINAPI WICCreateBitmapFromSection(
      _In_ UINT offset,
      _Outptr_ IWICBitmap **ppIBitmap
      );
+_Win32_SupportedOS_Windows7_
 HRESULT WINAPI WICCreateBitmapFromSectionEx(
      _In_ UINT width,
      _In_ UINT height,
@@ -9981,16 +10029,19 @@ HRESULT WINAPI WICCreateBitmapFromSectionEx(
      _In_ WICSectionAccessLevel desiredAccessLevel,
      _Outptr_ IWICBitmap **ppIBitmap
      );
+_Win32_SupportedOS_WindowsXP_
 HRESULT WINAPI WICMapGuidToShortName(
     _In_ REFGUID guid,
     _In_ UINT cchName,
     _Inout_updates_opt_(cchName) WCHAR *wzName,
     _Out_ UINT *pcchActual
    );
+_Win32_SupportedOS_WindowsXP_
 HRESULT WINAPI WICMapShortNameToGuid(
     _In_ PCWSTR wzName,
     _Out_ GUID *pguid
    );
+_Win32_SupportedOS_WindowsXP_
 HRESULT WINAPI WICMapSchemaToName(
     _In_ REFGUID guidMetadataFormat,
     _In_ LPWSTR pwzSchema,

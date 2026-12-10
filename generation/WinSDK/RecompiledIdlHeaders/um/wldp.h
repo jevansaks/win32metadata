@@ -468,6 +468,7 @@ typedef HRESULT(WINAPI *PWLDP_QUERYDYNAMICODETRUST_API)(
 // This routine queries Windows Lockdown mode.
 // 
 
+_Win32_ImportLibrary_("Wldp.dll")
 HRESULT
 WINAPI
 WldpQueryWindowsLockdownMode(
@@ -498,6 +499,7 @@ typedef HRESULT(WINAPI* PWLDP_QUERYDEVICESECURITYINFORMATION_API)(
 // This routine queries CI lock down restriction. 
 //
 
+_Win32_ImportLibrary_("Wldp.dll")
 HRESULT
 WINAPI
 WldpQueryWindowsLockdownRestriction(
@@ -511,6 +513,7 @@ typedef HRESULT(WINAPI *PWLDP_QUERYWINDOWSLOCKDOWNRESTRICTION_API)(
 // This routine sets CI lock down restriction.
 //
 
+_Win32_ImportLibrary_("Wldp.dll")
 HRESULT
 WINAPI
 WldpSetWindowsLockdownRestriction(
@@ -527,6 +530,7 @@ typedef HRESULT(WINAPI *PWLDP_SETWINDOWSLOCKDOWNRESTRICTION_API)(
 //
 // This routine queries if a particular PackageFamilyName would pass the currently installed CIPolicy
 //
+_Win32_ImportLibrary_("Wldp.dll")
 HRESULT
 WINAPI
 WldpIsAppApprovedByPolicy(
@@ -543,6 +547,7 @@ typedef HRESULT(WINAPI *PWLDP_ISAPPAPPROVEDBYPOLICY_API)(
 
 #if NTDDI_VERSION >= NTDDI_WIN10_MN
 
+_Win32_ImportLibrary_("Wldp.dll")
 HRESULT
 WINAPI
 WldpQueryPolicySettingEnabled(
@@ -555,6 +560,7 @@ typedef HRESULT(WINAPI *PWLDP_QUERYPOLICYSETTINGENABLED_API)(
     _Out_ PBOOL Enabled
     );
 
+_Win32_ImportLibrary_("Wldp.dll")
 HRESULT
 WINAPI
 WldpQueryPolicySettingEnabled2(
@@ -570,6 +576,7 @@ typedef HRESULT(WINAPI *PWLDP_QUERYPOLICYSETTINGENABLED2_API)(
 //
 //    This function checks the security watermark state of 10x system
 //
+_Win32_ImportLibrary_("Wldp.dll")
 HRESULT
 WINAPI
 WldpIsWcosProductionConfiguration(
@@ -578,6 +585,7 @@ WldpIsWcosProductionConfiguration(
 
 typedef HRESULT(WINAPI *PWLDP_ISWCOSPRODUCTIONCONFIGURATION_API)(_Out_ PBOOL IsProductionConfiguration);
 
+_Win32_ImportLibrary_("Wldp.dll")
 HRESULT
 WINAPI
 WldpResetWcosProductionConfiguration();
@@ -587,6 +595,7 @@ typedef HRESULT(WINAPI *PWLDP_RESETWCOSPRODUCTIONCONFIGURATION_API)();
 //
 //    This function checks the security configuration state of the non-10x system
 //
+_Win32_ImportLibrary_("Wldp.dll")
 HRESULT
 WINAPI
 WldpIsProductionConfiguration(
@@ -595,6 +604,7 @@ WldpIsProductionConfiguration(
 
 typedef HRESULT(WINAPI *PWLDP_ISPRODUCTIONCONFIGURATION_API)(_Out_ PBOOL IsProductionConfiguration);
 
+_Win32_ImportLibrary_("Wldp.dll")
 HRESULT
 WINAPI
 WldpResetProductionConfiguration(VOID);

@@ -74,6 +74,11 @@ extern "C"{
 /* interface __MIDL_itf_mfspatialaudio_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_15063_ IMFSpatialAudioObjectBuffer;
+struct _Win32_SupportedOS_15063_ IMFSpatialAudioSample;
+#endif
 #pragma region Application Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP)
 
@@ -127,7 +132,7 @@ EXTERN_C const IID IID_IMFSpatialAudioObjectBuffer;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IMFSpatialAudioObjectBuffer * This,
+            __RPC__in IMFSpatialAudioObjectBuffer * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -135,15 +140,15 @@ EXTERN_C const IID IID_IMFSpatialAudioObjectBuffer;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IMFSpatialAudioObjectBuffer * This);
+            __RPC__in IMFSpatialAudioObjectBuffer * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IMFSpatialAudioObjectBuffer * This);
+            __RPC__in IMFSpatialAudioObjectBuffer * This);
         
         DECLSPEC_XFGVIRT(IMFMediaBuffer, Lock)
         HRESULT ( STDMETHODCALLTYPE *Lock )( 
-            IMFSpatialAudioObjectBuffer * This,
+            __RPC__in IMFSpatialAudioObjectBuffer * This,
             /* [annotation][out] */ 
             _Outptr_result_bytebuffer_to_(*pcbMaxLength, *pcbCurrentLength)  BYTE **ppbBuffer,
             /* [annotation][out] */ 
@@ -153,53 +158,53 @@ EXTERN_C const IID IID_IMFSpatialAudioObjectBuffer;
         
         DECLSPEC_XFGVIRT(IMFMediaBuffer, Unlock)
         HRESULT ( STDMETHODCALLTYPE *Unlock )( 
-            IMFSpatialAudioObjectBuffer * This);
+            __RPC__in IMFSpatialAudioObjectBuffer * This);
         
         DECLSPEC_XFGVIRT(IMFMediaBuffer, GetCurrentLength)
         HRESULT ( STDMETHODCALLTYPE *GetCurrentLength )( 
-            IMFSpatialAudioObjectBuffer * This,
+            __RPC__in IMFSpatialAudioObjectBuffer * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcbCurrentLength);
         
         DECLSPEC_XFGVIRT(IMFMediaBuffer, SetCurrentLength)
         HRESULT ( STDMETHODCALLTYPE *SetCurrentLength )( 
-            IMFSpatialAudioObjectBuffer * This,
+            __RPC__in IMFSpatialAudioObjectBuffer * This,
             /* [annotation][in] */ 
             _In_  DWORD cbCurrentLength);
         
         DECLSPEC_XFGVIRT(IMFMediaBuffer, GetMaxLength)
         HRESULT ( STDMETHODCALLTYPE *GetMaxLength )( 
-            IMFSpatialAudioObjectBuffer * This,
+            __RPC__in IMFSpatialAudioObjectBuffer * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcbMaxLength);
         
         DECLSPEC_XFGVIRT(IMFSpatialAudioObjectBuffer, SetID)
         HRESULT ( STDMETHODCALLTYPE *SetID )( 
-            IMFSpatialAudioObjectBuffer * This,
+            __RPC__in IMFSpatialAudioObjectBuffer * This,
             /* [annotation][in] */ 
             _In_  UINT32 u32ID);
         
         DECLSPEC_XFGVIRT(IMFSpatialAudioObjectBuffer, GetID)
         HRESULT ( STDMETHODCALLTYPE *GetID )( 
-            IMFSpatialAudioObjectBuffer * This,
+            __RPC__in IMFSpatialAudioObjectBuffer * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *pu32ID);
         
         DECLSPEC_XFGVIRT(IMFSpatialAudioObjectBuffer, SetType)
         HRESULT ( STDMETHODCALLTYPE *SetType )( 
-            IMFSpatialAudioObjectBuffer * This,
+            __RPC__in IMFSpatialAudioObjectBuffer * This,
             /* [annotation][in] */ 
             _In_  AudioObjectType type);
         
         DECLSPEC_XFGVIRT(IMFSpatialAudioObjectBuffer, GetType)
         HRESULT ( STDMETHODCALLTYPE *GetType )( 
-            IMFSpatialAudioObjectBuffer * This,
+            __RPC__in IMFSpatialAudioObjectBuffer * This,
             /* [annotation][out] */ 
             _Out_  AudioObjectType *pType);
         
         DECLSPEC_XFGVIRT(IMFSpatialAudioObjectBuffer, GetMetadataItems)
         HRESULT ( STDMETHODCALLTYPE *GetMetadataItems )( 
-            IMFSpatialAudioObjectBuffer * This,
+            __RPC__in IMFSpatialAudioObjectBuffer * This,
             /* [annotation][out] */ 
             _Outptr_result_nullonfailure_  ISpatialAudioMetadataItems **ppMetadataItems);
         
@@ -308,7 +313,7 @@ EXTERN_C const IID IID_IMFSpatialAudioSample;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -316,89 +321,89 @@ EXTERN_C const IID IID_IMFSpatialAudioSample;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IMFSpatialAudioSample * This);
+            __RPC__in IMFSpatialAudioSample * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IMFSpatialAudioSample * This);
+            __RPC__in IMFSpatialAudioSample * This);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetItem)
         HRESULT ( STDMETHODCALLTYPE *GetItem )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
-            /* [full][out][in] */ PROPVARIANT *pValue);
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
+            /* [full][out][in] */ __RPC__inout_opt PROPVARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetItemType)
         HRESULT ( STDMETHODCALLTYPE *GetItemType )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  MF_ATTRIBUTE_TYPE *pType);
         
         DECLSPEC_XFGVIRT(IMFAttributes, CompareItem)
         HRESULT ( STDMETHODCALLTYPE *CompareItem )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
-            REFPROPVARIANT Value,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
+            __RPC__in REFPROPVARIANT Value,
             /* [annotation][out] */ 
             _Out_  BOOL *pbResult);
         
         DECLSPEC_XFGVIRT(IMFAttributes, Compare)
         HRESULT ( STDMETHODCALLTYPE *Compare )( 
-            IMFSpatialAudioSample * This,
-            IMFAttributes *pTheirs,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in_opt IMFAttributes *pTheirs,
             MF_ATTRIBUTES_MATCH_TYPE MatchType,
             /* [annotation][out] */ 
             _Out_  BOOL *pbResult);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetUINT32)
         HRESULT ( STDMETHODCALLTYPE *GetUINT32 )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  UINT32 *punValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetUINT64)
         HRESULT ( STDMETHODCALLTYPE *GetUINT64 )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  UINT64 *punValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetDouble)
         HRESULT ( STDMETHODCALLTYPE *GetDouble )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  double *pfValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetGUID)
         HRESULT ( STDMETHODCALLTYPE *GetGUID )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  GUID *pguidValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetStringLength)
         HRESULT ( STDMETHODCALLTYPE *GetStringLength )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  UINT32 *pcchLength);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetString)
         HRESULT ( STDMETHODCALLTYPE *GetString )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
             /* [annotation][size_is][out] */ 
             _Out_writes_(cchBufSize)  LPWSTR pwszValue,
             UINT32 cchBufSize,
-            /* [full][out][in] */ UINT32 *pcchLength);
+            /* [full][out][in] */ __RPC__inout_opt UINT32 *pcchLength);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetAllocatedString)
         HRESULT ( STDMETHODCALLTYPE *GetAllocatedString )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*pcchLength + 1)  LPWSTR *ppwszValue,
             /* [annotation][out] */ 
@@ -406,24 +411,24 @@ EXTERN_C const IID IID_IMFSpatialAudioSample;
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetBlobSize)
         HRESULT ( STDMETHODCALLTYPE *GetBlobSize )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
             /* [annotation][out] */ 
             _Out_  UINT32 *pcbBlobSize);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetBlob)
         HRESULT ( STDMETHODCALLTYPE *GetBlob )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
             /* [annotation][size_is][out] */ 
             _Out_writes_(cbBufSize)  UINT8 *pBuf,
             UINT32 cbBufSize,
-            /* [full][out][in] */ UINT32 *pcbBlobSize);
+            /* [full][out][in] */ __RPC__inout_opt UINT32 *pcbBlobSize);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetAllocatedBlob)
         HRESULT ( STDMETHODCALLTYPE *GetAllocatedBlob )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
             /* [annotation][size_is][size_is][out] */ 
             _Out_writes_(*pcbSize)  UINT8 **ppBuf,
             /* [annotation][out] */ 
@@ -431,146 +436,146 @@ EXTERN_C const IID IID_IMFSpatialAudioSample;
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetUnknown)
         HRESULT ( STDMETHODCALLTYPE *GetUnknown )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
-            REFIID riid,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
+            __RPC__in REFIID riid,
             /* [annotation][iid_is][out] */ 
             _COM_Outptr_  LPVOID *ppv);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetItem)
         HRESULT ( STDMETHODCALLTYPE *SetItem )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
-            REFPROPVARIANT Value);
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
+            __RPC__in REFPROPVARIANT Value);
         
         DECLSPEC_XFGVIRT(IMFAttributes, DeleteItem)
         HRESULT ( STDMETHODCALLTYPE *DeleteItem )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey);
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey);
         
         DECLSPEC_XFGVIRT(IMFAttributes, DeleteAllItems)
         HRESULT ( STDMETHODCALLTYPE *DeleteAllItems )( 
-            IMFSpatialAudioSample * This);
+            __RPC__in IMFSpatialAudioSample * This);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetUINT32)
         HRESULT ( STDMETHODCALLTYPE *SetUINT32 )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
             UINT32 unValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetUINT64)
         HRESULT ( STDMETHODCALLTYPE *SetUINT64 )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
             UINT64 unValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetDouble)
         HRESULT ( STDMETHODCALLTYPE *SetDouble )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
             double fValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetGUID)
         HRESULT ( STDMETHODCALLTYPE *SetGUID )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
-            REFGUID guidValue);
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
+            __RPC__in REFGUID guidValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetString)
         HRESULT ( STDMETHODCALLTYPE *SetString )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR wszValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetBlob)
         HRESULT ( STDMETHODCALLTYPE *SetBlob )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
             /* [annotation][size_is][in] */ 
             _In_reads_(cbBufSize)  const UINT8 *pBuf,
             UINT32 cbBufSize);
         
         DECLSPEC_XFGVIRT(IMFAttributes, SetUnknown)
         HRESULT ( STDMETHODCALLTYPE *SetUnknown )( 
-            IMFSpatialAudioSample * This,
-            REFGUID guidKey,
+            __RPC__in IMFSpatialAudioSample * This,
+            __RPC__in REFGUID guidKey,
             /* [annotation][in] */ 
             _In_  IUnknown *pUnknown);
         
         DECLSPEC_XFGVIRT(IMFAttributes, LockStore)
         HRESULT ( STDMETHODCALLTYPE *LockStore )( 
-            IMFSpatialAudioSample * This);
+            __RPC__in IMFSpatialAudioSample * This);
         
         DECLSPEC_XFGVIRT(IMFAttributes, UnlockStore)
         HRESULT ( STDMETHODCALLTYPE *UnlockStore )( 
-            IMFSpatialAudioSample * This);
+            __RPC__in IMFSpatialAudioSample * This);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetCount)
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][out] */ 
             _Out_  UINT32 *pcItems);
         
         DECLSPEC_XFGVIRT(IMFAttributes, GetItemByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetItemByIndex )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             UINT32 unIndex,
             /* [annotation][out] */ 
             _Out_  GUID *pguidKey,
-            /* [full][out][in] */ PROPVARIANT *pValue);
+            /* [full][out][in] */ __RPC__inout_opt PROPVARIANT *pValue);
         
         DECLSPEC_XFGVIRT(IMFAttributes, CopyAllItems)
         HRESULT ( STDMETHODCALLTYPE *CopyAllItems )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][in] */ 
             _In_  IMFAttributes *pDest);
         
         DECLSPEC_XFGVIRT(IMFSample, GetSampleFlags)
         HRESULT ( STDMETHODCALLTYPE *GetSampleFlags )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwSampleFlags);
         
         DECLSPEC_XFGVIRT(IMFSample, SetSampleFlags)
         HRESULT ( STDMETHODCALLTYPE *SetSampleFlags )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][in] */ 
             _In_  DWORD dwSampleFlags);
         
         DECLSPEC_XFGVIRT(IMFSample, GetSampleTime)
         HRESULT ( STDMETHODCALLTYPE *GetSampleTime )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][out] */ 
             _Out_  LONGLONG *phnsSampleTime);
         
         DECLSPEC_XFGVIRT(IMFSample, SetSampleTime)
         HRESULT ( STDMETHODCALLTYPE *SetSampleTime )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][in] */ 
             _In_  LONGLONG hnsSampleTime);
         
         DECLSPEC_XFGVIRT(IMFSample, GetSampleDuration)
         HRESULT ( STDMETHODCALLTYPE *GetSampleDuration )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][out] */ 
             _Out_  LONGLONG *phnsSampleDuration);
         
         DECLSPEC_XFGVIRT(IMFSample, SetSampleDuration)
         HRESULT ( STDMETHODCALLTYPE *SetSampleDuration )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][in] */ 
             _In_  LONGLONG hnsSampleDuration);
         
         DECLSPEC_XFGVIRT(IMFSample, GetBufferCount)
         HRESULT ( STDMETHODCALLTYPE *GetBufferCount )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwBufferCount);
         
         DECLSPEC_XFGVIRT(IMFSample, GetBufferByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetBufferByIndex )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][out] */ 
@@ -578,53 +583,53 @@ EXTERN_C const IID IID_IMFSpatialAudioSample;
         
         DECLSPEC_XFGVIRT(IMFSample, ConvertToContiguousBuffer)
         HRESULT ( STDMETHODCALLTYPE *ConvertToContiguousBuffer )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][out] */ 
             _Out_  IMFMediaBuffer **ppBuffer);
         
         DECLSPEC_XFGVIRT(IMFSample, AddBuffer)
         HRESULT ( STDMETHODCALLTYPE *AddBuffer )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][in] */ 
             _In_  IMFMediaBuffer *pBuffer);
         
         DECLSPEC_XFGVIRT(IMFSample, RemoveBufferByIndex)
         HRESULT ( STDMETHODCALLTYPE *RemoveBufferByIndex )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex);
         
         DECLSPEC_XFGVIRT(IMFSample, RemoveAllBuffers)
         HRESULT ( STDMETHODCALLTYPE *RemoveAllBuffers )( 
-            IMFSpatialAudioSample * This);
+            __RPC__in IMFSpatialAudioSample * This);
         
         DECLSPEC_XFGVIRT(IMFSample, GetTotalLength)
         HRESULT ( STDMETHODCALLTYPE *GetTotalLength )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pcbTotalLength);
         
         DECLSPEC_XFGVIRT(IMFSample, CopyToBuffer)
         HRESULT ( STDMETHODCALLTYPE *CopyToBuffer )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][in] */ 
             _In_  IMFMediaBuffer *pBuffer);
         
         DECLSPEC_XFGVIRT(IMFSpatialAudioSample, GetObjectCount)
         HRESULT ( STDMETHODCALLTYPE *GetObjectCount )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwObjectCount);
         
         DECLSPEC_XFGVIRT(IMFSpatialAudioSample, AddSpatialAudioObject)
         HRESULT ( STDMETHODCALLTYPE *AddSpatialAudioObject )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][in] */ 
             _In_  IMFSpatialAudioObjectBuffer *pAudioObjBuffer);
         
         DECLSPEC_XFGVIRT(IMFSpatialAudioSample, GetSpatialAudioObjectByIndex)
         HRESULT ( STDMETHODCALLTYPE *GetSpatialAudioObjectByIndex )( 
-            IMFSpatialAudioSample * This,
+            __RPC__in IMFSpatialAudioSample * This,
             /* [annotation][in] */ 
             _In_  DWORD dwIndex,
             /* [annotation][out] */ 

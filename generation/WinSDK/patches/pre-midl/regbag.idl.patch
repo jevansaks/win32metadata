@@ -1,0 +1,23 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/regbag.idl b/generation/WinSDK/RecompiledIdlHeaders/um/regbag.idl
+index 12e13832..060c3b5e 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/regbag.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/regbag.idl
+@@ -1,3 +1,8 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ ICreatePropBagOnRegKey;")
++cpp_quote("#endif")
++
+ //------------------------------------------------------------------------------
+ // File: RegBag.idl
+ //
+@@ -52,7 +57,7 @@ interface ICreatePropBagOnRegKey : IUnknown {
+ 	// also, you must CoTaskMemFree the name string from GetPropertyInfo
+ 	// if you write a value of VT_EMPTY or VT_NULL the property will be removed from the bag and the corresponding
+ 	// registry info will be deleted.
+-	HRESULT Create([in] HKEY hkey, [in] LPCOLESTR subkey, [in] DWORD ulOptions, [in] DWORD samDesired, REFIID iid, [out] LPVOID *ppBag);
++	HRESULT Create([in] HKEY hkey, [in] LPCOLESTR subkey, [in] DWORD ulOptions, [in] DWORD samDesired, REFIID iid, [out, annotation("_COM_Outptr_")] LPVOID *ppBag);
+ };
+ 
+ 

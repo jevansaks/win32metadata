@@ -1,3 +1,11 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUrlAccessor;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUrlAccessor2;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IUrlAccessor3;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IUrlAccessor4;")
+cpp_quote("#endif")
+
 //+----------------------------------------------------------------------------
 //
 //  Microsoft (R) Search

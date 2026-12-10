@@ -1,3 +1,13 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_10240_ IOplockBreakingHandler;")
+cpp_quote("struct _Win32_SupportedOS_10240_ IRandomAccessStreamFileAccessMode;")
+cpp_quote("struct _Win32_SupportedOS_10240_ IStorageFolderHandleAccess;")
+cpp_quote("struct _Win32_SupportedOS_10240_ IStorageItemHandleAccess;")
+cpp_quote("struct _Win32_SupportedOS_10240_ IUnbufferedFileHandleOplockCallback;")
+cpp_quote("struct _Win32_SupportedOS_10240_ IUnbufferedFileHandleProvider;")
+cpp_quote("#endif")
+
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows

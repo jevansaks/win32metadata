@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 
 /**********************************************************************/
@@ -224,7 +225,9 @@ typedef BOOL    (CALLBACK* IMCENUMPROC)(HIMC, LPARAM);
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 
+_Win32_SupportedOS_WindowsXP_
 HKL  WINAPI ImmInstallIMEA(_In_ LPCSTR lpszIMEFileName, _In_ LPCSTR lpszLayoutText);
+_Win32_SupportedOS_WindowsXP_
 HKL  WINAPI ImmInstallIMEW(_In_ LPCWSTR lpszIMEFileName, _In_ LPCWSTR lpszLayoutText);
 #ifdef UNICODE
 #define ImmInstallIME  ImmInstallIMEW
@@ -232,9 +235,12 @@ HKL  WINAPI ImmInstallIMEW(_In_ LPCWSTR lpszIMEFileName, _In_ LPCWSTR lpszLayout
 #define ImmInstallIME  ImmInstallIMEA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsXP_
 HWND WINAPI ImmGetDefaultIMEWnd(IN HWND);
 
+_Win32_SupportedOS_WindowsXP_
 UINT WINAPI ImmGetDescriptionA(IN HKL, _Out_writes_opt_(uBufLen) LPSTR lpszDescription, IN UINT uBufLen);
+_Win32_SupportedOS_WindowsXP_
 UINT WINAPI ImmGetDescriptionW(IN HKL, _Out_writes_opt_(uBufLen) LPWSTR lpszDescription, IN UINT uBufLen);
 #ifdef UNICODE
 #define ImmGetDescription  ImmGetDescriptionW
@@ -242,7 +248,9 @@ UINT WINAPI ImmGetDescriptionW(IN HKL, _Out_writes_opt_(uBufLen) LPWSTR lpszDesc
 #define ImmGetDescription  ImmGetDescriptionA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsXP_
 UINT WINAPI ImmGetIMEFileNameA(IN HKL, _Out_writes_opt_(uBufLen) LPSTR lpszFileName, IN UINT uBufLen);
+_Win32_SupportedOS_WindowsXP_
 UINT WINAPI ImmGetIMEFileNameW(IN HKL, _Out_writes_opt_(uBufLen) LPWSTR lpszFileName, IN UINT uBufLen);
 #ifdef UNICODE
 #define ImmGetIMEFileName  ImmGetIMEFileNameW
@@ -250,38 +258,53 @@ UINT WINAPI ImmGetIMEFileNameW(IN HKL, _Out_writes_opt_(uBufLen) LPWSTR lpszFile
 #define ImmGetIMEFileName  ImmGetIMEFileNameA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsXP_
 DWORD WINAPI ImmGetProperty(IN HKL, IN DWORD);
 
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmIsIME(IN HKL);
 
-BOOL WINAPI ImmSimulateHotKey(IN HWND, IN DWORD);
+_Win32_SupportedOS_WindowsXP_
+BOOL WINAPI ImmSimulateHotKey(IN HWND, _Win32_AssociatedEnum_(IME_HOTKEY_IDENTIFIER) IN DWORD);
 
+_Win32_SupportedOS_WindowsXP_
 HIMC WINAPI ImmCreateContext(void);
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmDestroyContext(IN HIMC);
+_Win32_SupportedOS_WindowsXP_
 HIMC WINAPI ImmGetContext(IN HWND);
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmReleaseContext(IN HWND, IN HIMC);
+_Win32_SupportedOS_WindowsXP_
 HIMC WINAPI ImmAssociateContext(IN HWND, IN HIMC);
 #if (WINVER >= 0x040A)
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmAssociateContextEx(_In_ HWND, _In_ HIMC, _In_ DWORD);
 #endif /* WINVER >= 0x040A */
 
-LONG  WINAPI ImmGetCompositionStringA(IN HIMC, IN DWORD, _Out_writes_bytes_opt_(dwBufLen) LPVOID lpBuf, IN DWORD dwBufLen);
-LONG  WINAPI ImmGetCompositionStringW(IN HIMC, IN DWORD, _Out_writes_bytes_opt_(dwBufLen) LPVOID lpBuf, IN DWORD dwBufLen);
+_Win32_SupportedOS_WindowsXP_
+LONG  WINAPI ImmGetCompositionStringA(IN HIMC, _Win32_AssociatedEnum_(IME_COMPOSITION_STRING) IN DWORD, _Out_writes_bytes_opt_(dwBufLen) LPVOID lpBuf, IN DWORD dwBufLen);
+_Win32_SupportedOS_WindowsXP_
+LONG  WINAPI ImmGetCompositionStringW(IN HIMC, _Win32_AssociatedEnum_(IME_COMPOSITION_STRING) IN DWORD, _Out_writes_bytes_opt_(dwBufLen) LPVOID lpBuf, IN DWORD dwBufLen);
 #ifdef UNICODE
 #define ImmGetCompositionString  ImmGetCompositionStringW
 #else
 #define ImmGetCompositionString  ImmGetCompositionStringA
 #endif // !UNICODE
 
-BOOL  WINAPI ImmSetCompositionStringA(IN HIMC, IN DWORD dwIndex, _In_reads_bytes_opt_(dwCompLen) LPVOID lpComp, IN DWORD dwCompLen, _In_reads_bytes_opt_(dwReadLen) LPVOID lpRead, IN DWORD dwReadLen);
-BOOL  WINAPI ImmSetCompositionStringW(IN HIMC, IN DWORD dwIndex, _In_reads_bytes_opt_(dwCompLen) LPVOID lpComp, IN DWORD dwCompLen, _In_reads_bytes_opt_(dwReadLen) LPVOID lpRead, IN DWORD dwReadLen);
+_Win32_SupportedOS_WindowsXP_
+BOOL  WINAPI ImmSetCompositionStringA(IN HIMC, _Win32_AssociatedEnum_(SET_COMPOSITION_STRING_TYPE) IN DWORD dwIndex, _In_reads_bytes_opt_(dwCompLen) LPVOID lpComp, IN DWORD dwCompLen, _In_reads_bytes_opt_(dwReadLen) LPVOID lpRead, IN DWORD dwReadLen);
+_Win32_SupportedOS_WindowsXP_
+BOOL  WINAPI ImmSetCompositionStringW(IN HIMC, _Win32_AssociatedEnum_(SET_COMPOSITION_STRING_TYPE) IN DWORD dwIndex, _In_reads_bytes_opt_(dwCompLen) LPVOID lpComp, IN DWORD dwCompLen, _In_reads_bytes_opt_(dwReadLen) LPVOID lpRead, IN DWORD dwReadLen);
 #ifdef UNICODE
 #define ImmSetCompositionString  ImmSetCompositionStringW
 #else
 #define ImmSetCompositionString  ImmSetCompositionStringA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsXP_
 DWORD WINAPI ImmGetCandidateListCountA(IN HIMC, _Out_ LPDWORD lpdwListCount);
+_Win32_SupportedOS_WindowsXP_
 DWORD WINAPI ImmGetCandidateListCountW(IN HIMC, _Out_ LPDWORD lpdwListCount);
 #ifdef UNICODE
 #define ImmGetCandidateListCount  ImmGetCandidateListCountW
@@ -289,7 +312,9 @@ DWORD WINAPI ImmGetCandidateListCountW(IN HIMC, _Out_ LPDWORD lpdwListCount);
 #define ImmGetCandidateListCount  ImmGetCandidateListCountA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsXP_
 DWORD WINAPI ImmGetCandidateListA(IN HIMC, IN DWORD deIndex, _Out_writes_bytes_opt_(dwBufLen) LPCANDIDATELIST lpCandList, IN DWORD dwBufLen);
+_Win32_SupportedOS_WindowsXP_
 DWORD WINAPI ImmGetCandidateListW(IN HIMC, IN DWORD deIndex, _Out_writes_bytes_opt_(dwBufLen) LPCANDIDATELIST lpCandList, IN DWORD dwBufLen);
 #ifdef UNICODE
 #define ImmGetCandidateList  ImmGetCandidateListW
@@ -297,21 +322,29 @@ DWORD WINAPI ImmGetCandidateListW(IN HIMC, IN DWORD deIndex, _Out_writes_bytes_o
 #define ImmGetCandidateList  ImmGetCandidateListA
 #endif // !UNICODE
 
-DWORD WINAPI ImmGetGuideLineA(_In_ HIMC, _In_ DWORD dwIndex, _Out_writes_bytes_opt_(dwBufLen) LPSTR lpBuf, _In_ DWORD dwBufLen);
-DWORD WINAPI ImmGetGuideLineW(_In_ HIMC, _In_ DWORD dwIndex, _Out_writes_bytes_opt_(dwBufLen) LPWSTR lpBuf, _In_ DWORD dwBufLen);
+_Win32_SupportedOS_WindowsXP_
+DWORD WINAPI ImmGetGuideLineA(_In_ HIMC, _Win32_AssociatedEnum_(GET_GUIDE_LINE_TYPE) _In_ DWORD dwIndex, _Out_writes_bytes_opt_(dwBufLen) LPSTR lpBuf, _In_ DWORD dwBufLen);
+_Win32_SupportedOS_WindowsXP_
+DWORD WINAPI ImmGetGuideLineW(_In_ HIMC, _Win32_AssociatedEnum_(GET_GUIDE_LINE_TYPE) _In_ DWORD dwIndex, _Out_writes_bytes_opt_(dwBufLen) LPWSTR lpBuf, _In_ DWORD dwBufLen);
 #ifdef UNICODE
 #define ImmGetGuideLine  ImmGetGuideLineW
 #else
 #define ImmGetGuideLine  ImmGetGuideLineA
 #endif // !UNICODE
 
-BOOL WINAPI ImmGetConversionStatus(IN HIMC, _Out_opt_ LPDWORD lpfdwConversion, _Out_opt_ LPDWORD lpfdwSentence);
-BOOL WINAPI ImmSetConversionStatus(IN HIMC, IN DWORD, IN DWORD);
+_Win32_SupportedOS_WindowsXP_
+BOOL WINAPI ImmGetConversionStatus(IN HIMC, _Out_opt_ LPDWORD lpfdwConversion, _Win32_AssociatedEnum_(IME_SENTENCE_MODE) _Out_opt_ LPDWORD lpfdwSentence);
+_Win32_SupportedOS_WindowsXP_
+BOOL WINAPI ImmSetConversionStatus(IN HIMC, IN DWORD, _Win32_AssociatedEnum_(IME_SENTENCE_MODE) IN DWORD);
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmGetOpenStatus(IN HIMC);
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmSetOpenStatus(IN HIMC, IN BOOL);
 
 #if defined(_WINGDI_) && !defined(NOGDI)
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmGetCompositionFontA(IN HIMC, _Out_ LPLOGFONTA lplf);
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmGetCompositionFontW(IN HIMC, _Out_ LPLOGFONTW lplf);
 #ifdef UNICODE
 #define ImmGetCompositionFont  ImmGetCompositionFontW
@@ -319,7 +352,9 @@ BOOL WINAPI ImmGetCompositionFontW(IN HIMC, _Out_ LPLOGFONTW lplf);
 #define ImmGetCompositionFont  ImmGetCompositionFontA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmSetCompositionFontA(IN HIMC, _In_ LPLOGFONTA lplf);
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmSetCompositionFontW(IN HIMC, _In_ LPLOGFONTW lplf);
 #ifdef UNICODE
 #define ImmSetCompositionFont  ImmSetCompositionFontW
@@ -328,7 +363,9 @@ BOOL WINAPI ImmSetCompositionFontW(IN HIMC, _In_ LPLOGFONTW lplf);
 #endif // !UNICODE
 #endif  // defined(_WINGDI_) && !defined(NOGDI)
 
+_Win32_SupportedOS_WindowsXP_
 BOOL    WINAPI ImmConfigureIMEA(IN HKL, IN HWND, IN DWORD, IN LPVOID);
+_Win32_SupportedOS_WindowsXP_
 BOOL    WINAPI ImmConfigureIMEW(IN HKL, IN HWND, IN DWORD, IN LPVOID);
 #ifdef UNICODE
 #define ImmConfigureIME  ImmConfigureIMEW
@@ -336,32 +373,45 @@ BOOL    WINAPI ImmConfigureIMEW(IN HKL, IN HWND, IN DWORD, IN LPVOID);
 #define ImmConfigureIME  ImmConfigureIMEA
 #endif // !UNICODE
 
-LRESULT WINAPI ImmEscapeA(IN HKL, IN HIMC, IN UINT, IN LPVOID);
-LRESULT WINAPI ImmEscapeW(IN HKL, IN HIMC, IN UINT, IN LPVOID);
+_Win32_SupportedOS_WindowsXP_
+LRESULT WINAPI ImmEscapeA(IN HKL, IN HIMC, _Win32_AssociatedEnum_(IME_ESCAPE) IN UINT, IN LPVOID);
+_Win32_SupportedOS_WindowsXP_
+LRESULT WINAPI ImmEscapeW(IN HKL, IN HIMC, _Win32_AssociatedEnum_(IME_ESCAPE) IN UINT, IN LPVOID);
 #ifdef UNICODE
 #define ImmEscape  ImmEscapeW
 #else
 #define ImmEscape  ImmEscapeA
 #endif // !UNICODE
 
-DWORD   WINAPI ImmGetConversionListA(IN HKL, IN HIMC, _In_ LPCSTR lpSrc, _Out_writes_bytes_(dwBufLen) LPCANDIDATELIST lpDst, IN DWORD dwBufLen, IN UINT uFlag);
-DWORD   WINAPI ImmGetConversionListW(IN HKL, IN HIMC, _In_ LPCWSTR lpSrc, _Out_writes_bytes_(dwBufLen) LPCANDIDATELIST lpDst, IN DWORD dwBufLen, IN UINT uFlag);
+_Win32_SupportedOS_WindowsXP_
+DWORD   WINAPI ImmGetConversionListA(IN HKL, IN HIMC, _In_ LPCSTR lpSrc, _Out_writes_bytes_(dwBufLen) LPCANDIDATELIST lpDst, IN DWORD dwBufLen, _Win32_AssociatedEnum_(GET_CONVERSION_LIST_FLAG) IN UINT uFlag);
+_Win32_SupportedOS_WindowsXP_
+DWORD   WINAPI ImmGetConversionListW(IN HKL, IN HIMC, _In_ LPCWSTR lpSrc, _Out_writes_bytes_(dwBufLen) LPCANDIDATELIST lpDst, IN DWORD dwBufLen, _Win32_AssociatedEnum_(GET_CONVERSION_LIST_FLAG) IN UINT uFlag);
 #ifdef UNICODE
 #define ImmGetConversionList  ImmGetConversionListW
 #else
 #define ImmGetConversionList  ImmGetConversionListA
 #endif // !UNICODE
 
-BOOL    WINAPI ImmNotifyIME(IN HIMC, IN DWORD dwAction, IN DWORD dwIndex, IN DWORD dwValue);
+_Win32_SupportedOS_WindowsXP_
+BOOL    WINAPI ImmNotifyIME(IN HIMC, _Win32_AssociatedEnum_(NOTIFY_IME_ACTION) IN DWORD dwAction, _Win32_AssociatedEnum_(NOTIFY_IME_INDEX) IN DWORD dwIndex, IN DWORD dwValue);
 
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmGetStatusWindowPos(IN HIMC, _Out_ LPPOINT lpptPos);
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmSetStatusWindowPos(IN HIMC, _In_ LPPOINT lpptPos);
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmGetCompositionWindow(IN HIMC, _Out_ LPCOMPOSITIONFORM lpCompForm);
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmSetCompositionWindow(IN HIMC, _In_ LPCOMPOSITIONFORM lpCompForm);
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmGetCandidateWindow(IN HIMC, IN DWORD, _Out_ LPCANDIDATEFORM lpCandidate);
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmSetCandidateWindow(IN HIMC, _In_ LPCANDIDATEFORM lpCandidate);
 
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmIsUIMessageA(IN HWND, IN UINT, IN WPARAM, IN LPARAM);
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmIsUIMessageW(IN HWND, IN UINT, IN WPARAM, IN LPARAM);
 #ifdef UNICODE
 #define ImmIsUIMessage  ImmIsUIMessageW
@@ -369,6 +419,7 @@ BOOL WINAPI ImmIsUIMessageW(IN HWND, IN UINT, IN WPARAM, IN LPARAM);
 #define ImmIsUIMessage  ImmIsUIMessageA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsXP_
 UINT WINAPI ImmGetVirtualKey(IN HWND);
 
 typedef int (CALLBACK *REGISTERWORDENUMPROCA)(_In_ LPCSTR lpszReading, DWORD, _In_ LPCSTR lpszString, LPVOID);
@@ -379,7 +430,9 @@ typedef int (CALLBACK *REGISTERWORDENUMPROCW)(_In_ LPCWSTR lpszReading, DWORD, _
 #define REGISTERWORDENUMPROC  REGISTERWORDENUMPROCA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmRegisterWordA(IN HKL, _In_ LPCSTR lpszReading, IN DWORD, _In_ LPCSTR lpszRegister);
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmRegisterWordW(IN HKL, _In_ LPCWSTR lpszReading, IN DWORD, _In_ LPCWSTR lpszRegister);
 #ifdef UNICODE
 #define ImmRegisterWord  ImmRegisterWordW
@@ -387,7 +440,9 @@ BOOL WINAPI ImmRegisterWordW(IN HKL, _In_ LPCWSTR lpszReading, IN DWORD, _In_ LP
 #define ImmRegisterWord  ImmRegisterWordA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmUnregisterWordA(IN HKL, _In_ LPCSTR lpszReading, IN DWORD, _In_ LPCSTR lpszUnregister);
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmUnregisterWordW(IN HKL, _In_ LPCWSTR lpszReading, IN DWORD, _In_ LPCWSTR lpszUnregister);
 #ifdef UNICODE
 #define ImmUnregisterWord  ImmUnregisterWordW
@@ -395,7 +450,9 @@ BOOL WINAPI ImmUnregisterWordW(IN HKL, _In_ LPCWSTR lpszReading, IN DWORD, _In_ 
 #define ImmUnregisterWord  ImmUnregisterWordA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsXP_
 UINT WINAPI ImmGetRegisterWordStyleA(IN HKL, IN UINT nItem, _Out_writes_(nItem) LPSTYLEBUFA lpStyleBuf);
+_Win32_SupportedOS_WindowsXP_
 UINT WINAPI ImmGetRegisterWordStyleW(IN HKL, IN UINT nItem, _Out_writes_(nItem) LPSTYLEBUFW lpStyleBuf);
 #ifdef UNICODE
 #define ImmGetRegisterWordStyle  ImmGetRegisterWordStyleW
@@ -403,7 +460,9 @@ UINT WINAPI ImmGetRegisterWordStyleW(IN HKL, IN UINT nItem, _Out_writes_(nItem) 
 #define ImmGetRegisterWordStyle  ImmGetRegisterWordStyleA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsXP_
 UINT WINAPI ImmEnumRegisterWordA(IN HKL, IN REGISTERWORDENUMPROCA, _In_opt_ LPCSTR lpszReading, IN DWORD, _In_opt_ LPCSTR lpszRegister, IN LPVOID);
+_Win32_SupportedOS_WindowsXP_
 UINT WINAPI ImmEnumRegisterWordW(IN HKL, IN REGISTERWORDENUMPROCW, _In_opt_ LPCWSTR lpszReading, IN DWORD, _In_opt_ LPCWSTR lpszRegister, IN LPVOID);
 #ifdef UNICODE
 #define ImmEnumRegisterWord  ImmEnumRegisterWordW
@@ -412,9 +471,13 @@ UINT WINAPI ImmEnumRegisterWordW(IN HKL, IN REGISTERWORDENUMPROCW, _In_opt_ LPCW
 #endif // !UNICODE
 
 #if (WINVER >= 0x040A)
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmDisableIME(IN DWORD);
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmEnumInputContext(DWORD idThread, IMCENUMPROC lpfn, LPARAM lParam);
+_Win32_SupportedOS_WindowsXP_
 DWORD WINAPI ImmGetImeMenuItemsA(IN HIMC, IN DWORD, IN DWORD, _Out_opt_ LPIMEMENUITEMINFOA lpImeParentMenu, _Out_writes_bytes_opt_(dwSize) LPIMEMENUITEMINFOA lpImeMenu, IN DWORD dwSize);
+_Win32_SupportedOS_WindowsXP_
 DWORD WINAPI ImmGetImeMenuItemsW(IN HIMC, IN DWORD, IN DWORD, _Out_opt_ LPIMEMENUITEMINFOW lpImeParentMenu, _Out_writes_bytes_opt_(dwSize) LPIMEMENUITEMINFOW lpImeMenu, IN DWORD dwSize);
 #ifdef UNICODE
 #define ImmGetImeMenuItems  ImmGetImeMenuItemsW
@@ -422,10 +485,12 @@ DWORD WINAPI ImmGetImeMenuItemsW(IN HIMC, IN DWORD, IN DWORD, _Out_opt_ LPIMEMEN
 #define ImmGetImeMenuItems  ImmGetImeMenuItemsA
 #endif // !UNICODE
 
+_Win32_SupportedOS_WindowsXP_
 BOOL WINAPI ImmDisableTextFrameService(DWORD idThread);
 #endif /* WINVER >= 0x040A */
 
 #if (WINVER >= 0x0602)
+_Win32_SupportedOS_Windows8_
 BOOL WINAPI ImmDisableLegacyIME(void);
 #endif /* WINVER >= 0x0602 */
 
@@ -777,5 +842,27 @@ BOOL WINAPI ImmDisableLegacyIME(void);
 }
 #endif
 
+
+_Win32_Enum_(IGP_ID, unsigned int,
+    IGP_GETIMEVERSION,
+    IGP_PROPERTY,
+    IGP_CONVERSION,
+    IGP_SENTENCE,
+    IGP_UI,
+    IGP_SETCOMPSTR,
+    IGP_SELECT);
+
 #endif  // _IMM_
 
+#ifndef _WIN32METADATA_IMM_NATIVE_C_64_GROUPS_
+#define _WIN32METADATA_IMM_NATIVE_C_64_GROUPS_
+_Win32_Enum_(SET_COMPOSITION_STRING_TYPE, unsigned int, SCS_SETSTR, SCS_CHANGEATTR, SCS_CHANGECLAUSE, SCS_SETRECONVERTSTRING, SCS_QUERYRECONVERTSTRING);
+_Win32_Enum_(GET_GUIDE_LINE_TYPE, unsigned int, GGL_LEVEL, GGL_INDEX, GGL_STRING, GGL_PRIVATE);
+_Win32_Enum_(NOTIFY_IME_INDEX, unsigned int, CPS_CANCEL, CPS_COMPLETE, CPS_CONVERT, CPS_REVERT);
+_Win32_Enum_(NOTIFY_IME_ACTION, unsigned int, NI_CHANGECANDIDATELIST, NI_CLOSECANDIDATE, NI_COMPOSITIONSTR, NI_IMEMENUSELECTED, NI_OPENCANDIDATE, NI_SELECTCANDIDATESTR, NI_SETCANDIDATE_PAGESIZE, NI_SETCANDIDATE_PAGESTART);
+_Win32_Enum_(GET_CONVERSION_LIST_FLAG, unsigned int, GCL_CONVERSION, GCL_REVERSECONVERSION, GCL_REVERSE_LENGTH);
+_Win32_FlagsEnum_(IME_SENTENCE_MODE, unsigned int, IME_SMODE_NONE, IME_SMODE_PLAURALCLAUSE, IME_SMODE_SINGLECONVERT, IME_SMODE_AUTOMATIC, IME_SMODE_PHRASEPREDICT, IME_SMODE_CONVERSATION, IME_SMODE_RESERVED);
+_Win32_FlagsEnum_(IME_COMPOSITION_STRING, unsigned int, GCS_COMPREADSTR, GCS_COMPREADATTR, GCS_COMPREADCLAUSE, GCS_COMPSTR, GCS_COMPATTR, GCS_COMPCLAUSE, GCS_CURSORPOS, GCS_DELTASTART, GCS_RESULTREADSTR, GCS_RESULTREADCLAUSE, GCS_RESULTSTR, GCS_RESULTCLAUSE);
+_Win32_Enum_(IME_ESCAPE, unsigned int, IME_ESC_QUERY_SUPPORT, IME_ESC_RESERVED_FIRST, IME_ESC_RESERVED_LAST, IME_ESC_PRIVATE_FIRST, IME_ESC_PRIVATE_LAST, IME_ESC_SEQUENCE_TO_INTERNAL, IME_ESC_GET_EUDC_DICTIONARY, IME_ESC_SET_EUDC_DICTIONARY, IME_ESC_MAX_KEY, IME_ESC_IME_NAME, IME_ESC_SYNC_HOTKEY, IME_ESC_HANJA_MODE, IME_ESC_AUTOMATA, IME_ESC_PRIVATE_HOTKEY, IME_ESC_GETHELPFILENAME);
+_Win32_Enum_(IME_HOTKEY_IDENTIFIER, unsigned int, IME_CHOTKEY_IME_NONIME_TOGGLE, IME_CHOTKEY_SHAPE_TOGGLE, IME_CHOTKEY_SYMBOL_TOGGLE, IME_JHOTKEY_CLOSE_OPEN, IME_KHOTKEY_SHAPE_TOGGLE, IME_KHOTKEY_HANJACONVERT, IME_KHOTKEY_ENGLISH, IME_THOTKEY_IME_NONIME_TOGGLE, IME_THOTKEY_SHAPE_TOGGLE, IME_THOTKEY_SYMBOL_TOGGLE, IME_ITHOTKEY_RESEND_RESULTSTR, IME_ITHOTKEY_PREVIOUS_COMPOSITION, IME_ITHOTKEY_UISTYLE_TOGGLE, IME_ITHOTKEY_RECONVERTSTRING);
+#endif

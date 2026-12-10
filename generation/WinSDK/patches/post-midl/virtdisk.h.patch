@@ -1,0 +1,460 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/virtdisk.h b/generation/WinSDK/RecompiledIdlHeaders/um/virtdisk.h
+index eca95e90..e0abc9f5 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/virtdisk.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/virtdisk.h
+@@ -123,7 +123,11 @@ typedef struct _OPEN_VIRTUAL_DISK_PARAMETERS
+ #if defined(__midl)
+ typedef [v1_enum] enum _VIRTUAL_DISK_ACCESS_MASK {
+ #else
+-typedef enum _VIRTUAL_DISK_ACCESS_MASK {
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_VIRTUAL_DISK_ACCESS_MASK {
+ #endif
+     VIRTUAL_DISK_ACCESS_NONE                = 0x00000000,
+     VIRTUAL_DISK_ACCESS_ATTACH_RO           = 0x00010000,
+@@ -149,7 +153,11 @@ DEFINE_ENUM_FLAG_OPERATORS(VIRTUAL_DISK_ACCESS_MASK);
+ #endif
+ 
+ // Flags for OpenVirtualDisk
+-typedef enum _OPEN_VIRTUAL_DISK_FLAG
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_OPEN_VIRTUAL_DISK_FLAG
+ {
+     OPEN_VIRTUAL_DISK_FLAG_NONE                = 0x00000000,
+ 
+@@ -205,6 +213,7 @@ typedef enum _OPEN_VIRTUAL_DISK_FLAG
+ DEFINE_ENUM_FLAG_OPERATORS(OPEN_VIRTUAL_DISK_FLAG);
+ #endif
+ 
++_Win32_SupportedOS_Windows7_
+ DWORD
+ WINAPI
+ OpenVirtualDisk(
+@@ -314,7 +323,11 @@ typedef struct _CREATE_VIRTUAL_DISK_PARAMETERS
+ 
+ 
+ // Flags for CreateVirtualDisk
+-typedef enum _CREATE_VIRTUAL_DISK_FLAG
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_CREATE_VIRTUAL_DISK_FLAG
+ {
+     CREATE_VIRTUAL_DISK_FLAG_NONE                          = 0x0,
+ 
+@@ -394,6 +407,7 @@ DEFINE_ENUM_FLAG_OPERATORS(CREATE_VIRTUAL_DISK_FLAG);
+ #endif
+ 
+ 
++_Win32_SupportedOS_Windows7_
+ DWORD
+ WINAPI
+ CreateVirtualDisk(
+@@ -446,7 +460,11 @@ typedef struct _ATTACH_VIRTUAL_DISK_PARAMETERS
+ #endif // VIRTDISK_DEFINE_FLAGS
+ 
+ // Flags for AttachVirtualDisk
+-typedef enum _ATTACH_VIRTUAL_DISK_FLAG
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_ATTACH_VIRTUAL_DISK_FLAG
+ {
+     ATTACH_VIRTUAL_DISK_FLAG_NONE                           = 0x00000000,
+ 
+@@ -496,6 +514,7 @@ typedef enum _ATTACH_VIRTUAL_DISK_FLAG
+ DEFINE_ENUM_FLAG_OPERATORS(ATTACH_VIRTUAL_DISK_FLAG);
+ #endif
+ 
++_Win32_SupportedOS_Windows7_
+ DWORD
+ WINAPI
+ AttachVirtualDisk(
+@@ -516,7 +535,11 @@ AttachVirtualDisk(
+ #endif // VIRTDISK_DEFINE_FLAGS
+ 
+ // Flags for DetachVirtualDisk
+-typedef enum _DETACH_VIRTUAL_DISK_FLAG
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_DETACH_VIRTUAL_DISK_FLAG
+ {
+     DETACH_VIRTUAL_DISK_FLAG_NONE                = 0x00000000,
+ 
+@@ -528,6 +551,7 @@ typedef enum _DETACH_VIRTUAL_DISK_FLAG
+ DEFINE_ENUM_FLAG_OPERATORS(DETACH_VIRTUAL_DISK_FLAG);
+ #endif
+ 
++_Win32_SupportedOS_Windows7_
+ DWORD
+ WINAPI
+ DetachVirtualDisk(
+@@ -542,6 +566,7 @@ DetachVirtualDisk(
+ // GetVirtualDiskPhysicalPath
+ //
+ 
++_Win32_SupportedOS_Windows7_
+ DWORD
+ WINAPI
+ GetVirtualDiskPhysicalPath(
+@@ -568,7 +593,11 @@ GetAllAttachedVirtualDiskPhysicalPaths(
+ //
+ 
+ // Flags for dependent disks
+-typedef enum _DEPENDENT_DISK_FLAG
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_DEPENDENT_DISK_FLAG
+ {
+     DEPENDENT_DISK_FLAG_NONE                         = 0x00000000,
+ 
+@@ -691,7 +720,11 @@ typedef struct _STORAGE_DEPENDENCY_INFO
+ #endif // VIRTDISK_DEFINE_FLAGS
+ 
+ // Flags for GetStorageDependencyInformation
+-typedef enum _GET_STORAGE_DEPENDENCY_FLAG
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_GET_STORAGE_DEPENDENCY_FLAG
+ {
+     GET_STORAGE_DEPENDENCY_FLAG_NONE         = 0x00000000,
+ 
+@@ -713,6 +746,7 @@ DEFINE_ENUM_FLAG_OPERATORS(GET_STORAGE_DEPENDENCY_FLAG);
+ 
+ #if !defined(VIRTDISK_DEFINE_FLAGS)
+ 
++_Win32_SupportedOS_Windows7_
+ DWORD
+ WINAPI
+ GetStorageDependencyInformation(
+@@ -816,6 +850,7 @@ typedef struct _GET_VIRTUAL_DISK_INFO
+ #define VIRTUAL_DISK_MAXIMUM_CHANGE_TRACKING_ID_LENGTH 256
+ 
+ _Success_(return == ERROR_SUCCESS)
++_Win32_SupportedOS_Windows7_
+ DWORD
+ WINAPI
+ GetVirtualDiskInformation(
+@@ -879,6 +914,7 @@ typedef struct _SET_VIRTUAL_DISK_INFO
+ } SET_VIRTUAL_DISK_INFO, *PSET_VIRTUAL_DISK_INFO;
+ 
+ 
++_Win32_SupportedOS_Windows7_
+ DWORD
+ WINAPI
+ SetVirtualDiskInformation(
+@@ -889,6 +925,7 @@ SetVirtualDiskInformation(
+ 
+ #if (NTDDI_VERSION >= NTDDI_WIN8)
+ 
++_Win32_SupportedOS_Windows8_
+ DWORD
+ WINAPI
+ EnumerateVirtualDiskMetadata(
+@@ -898,6 +935,7 @@ EnumerateVirtualDiskMetadata(
+     );
+ 
+ 
++_Win32_SupportedOS_Windows8_
+ DWORD
+ WINAPI
+ GetVirtualDiskMetadata(
+@@ -908,6 +946,7 @@ GetVirtualDiskMetadata(
+     );
+ 
+ 
++_Win32_SupportedOS_Windows8_
+ DWORD
+ WINAPI
+ SetVirtualDiskMetadata(
+@@ -918,6 +957,7 @@ SetVirtualDiskMetadata(
+     );
+ 
+ 
++_Win32_SupportedOS_Windows8_
+ DWORD
+ WINAPI
+ DeleteVirtualDiskMetadata(
+@@ -940,6 +980,7 @@ typedef struct _VIRTUAL_DISK_PROGRESS
+ } VIRTUAL_DISK_PROGRESS, *PVIRTUAL_DISK_PROGRESS;
+ 
+ 
++_Win32_SupportedOS_Windows7_
+ DWORD WINAPI
+ GetVirtualDiskOperationProgress(
+     _In_      HANDLE                 VirtualDiskHandle,
+@@ -978,7 +1019,11 @@ typedef struct _COMPACT_VIRTUAL_DISK_PARAMETERS
+ 
+ 
+ // Flags for CompactVirtualDisk
+-typedef enum _COMPACT_VIRTUAL_DISK_FLAG
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_COMPACT_VIRTUAL_DISK_FLAG
+ {
+     COMPACT_VIRTUAL_DISK_FLAG_NONE                 = 0x00000000,
+     COMPACT_VIRTUAL_DISK_FLAG_NO_ZERO_SCAN         = 0x00000001,
+@@ -990,6 +1035,7 @@ typedef enum _COMPACT_VIRTUAL_DISK_FLAG
+ DEFINE_ENUM_FLAG_OPERATORS(COMPACT_VIRTUAL_DISK_FLAG);
+ #endif
+ 
++_Win32_SupportedOS_Windows7_
+ DWORD
+ WINAPI
+ CompactVirtualDisk(
+@@ -1039,7 +1085,11 @@ typedef struct _MERGE_VIRTUAL_DISK_PARAMETERS
+ 
+ 
+ // Flags for MergeVirtualDisk
+-typedef enum _MERGE_VIRTUAL_DISK_FLAG
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_MERGE_VIRTUAL_DISK_FLAG
+ {
+     MERGE_VIRTUAL_DISK_FLAG_NONE                 = 0x00000000,
+ 
+@@ -1049,6 +1099,7 @@ typedef enum _MERGE_VIRTUAL_DISK_FLAG
+ DEFINE_ENUM_FLAG_OPERATORS(MERGE_VIRTUAL_DISK_FLAG);
+ #endif
+ 
++_Win32_SupportedOS_Windows7_
+ DWORD
+ WINAPI
+ MergeVirtualDisk(
+@@ -1089,7 +1140,11 @@ typedef struct _EXPAND_VIRTUAL_DISK_PARAMETERS
+ 
+ 
+ // Flags for ExpandVirtualDisk
+-typedef enum _EXPAND_VIRTUAL_DISK_FLAG
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_EXPAND_VIRTUAL_DISK_FLAG
+ {
+     EXPAND_VIRTUAL_DISK_FLAG_NONE                 = 0x00000000,
+     EXPAND_VIRTUAL_DISK_FLAG_NOTIFY_CHANGE        = 0x00000001,
+@@ -1100,6 +1155,7 @@ typedef enum _EXPAND_VIRTUAL_DISK_FLAG
+ DEFINE_ENUM_FLAG_OPERATORS(EXPAND_VIRTUAL_DISK_FLAG);
+ #endif
+ 
++_Win32_SupportedOS_Windows7_
+ DWORD
+ WINAPI
+ ExpandVirtualDisk(
+@@ -1139,7 +1195,11 @@ typedef struct _RESIZE_VIRTUAL_DISK_PARAMETERS
+ 
+ 
+ // Flags for ResizeVirtualDisk
+-typedef enum _RESIZE_VIRTUAL_DISK_FLAG
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_RESIZE_VIRTUAL_DISK_FLAG
+ {
+     RESIZE_VIRTUAL_DISK_FLAG_NONE                                 = 0x0,
+ 
+@@ -1161,6 +1221,7 @@ DEFINE_ENUM_FLAG_OPERATORS(RESIZE_VIRTUAL_DISK_FLAG);
+ 
+ #if (NTDDI_VERSION >= NTDDI_WIN8)
+ 
++_Win32_SupportedOS_Windows8_
+ DWORD
+ WINAPI
+ ResizeVirtualDisk(
+@@ -1201,7 +1262,11 @@ typedef struct _MIRROR_VIRTUAL_DISK_PARAMETERS
+ 
+ 
+ // Flags for MirrorVirtualDisk
+-typedef enum _MIRROR_VIRTUAL_DISK_FLAG
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_MIRROR_VIRTUAL_DISK_FLAG
+ {
+     MIRROR_VIRTUAL_DISK_FLAG_NONE                   = 0x00000000,
+     MIRROR_VIRTUAL_DISK_FLAG_EXISTING_FILE          = 0x00000001,
+@@ -1217,6 +1282,7 @@ DEFINE_ENUM_FLAG_OPERATORS(MIRROR_VIRTUAL_DISK_FLAG);
+ 
+ #if (NTDDI_VERSION >= NTDDI_WIN8)
+ 
++_Win32_SupportedOS_Windows8_
+ DWORD
+ WINAPI
+ MirrorVirtualDisk(
+@@ -1235,6 +1301,7 @@ MirrorVirtualDisk(
+ 
+ #if (NTDDI_VERSION >= NTDDI_WIN8)
+ 
++_Win32_SupportedOS_Windows8_
+ DWORD
+ WINAPI
+ BreakMirrorVirtualDisk(
+@@ -1249,6 +1316,7 @@ BreakMirrorVirtualDisk(
+ 
+ #if (NTDDI_VERSION >= NTDDI_WIN8)
+ 
++_Win32_SupportedOS_Windows8_
+ DWORD
+ WINAPI
+ AddVirtualDiskParent(
+@@ -1265,7 +1333,11 @@ typedef struct _QUERY_CHANGES_VIRTUAL_DISK_RANGE {
+ } QUERY_CHANGES_VIRTUAL_DISK_RANGE, *PQUERY_CHANGES_VIRTUAL_DISK_RANGE;
+ 
+ // Flags for QueryChangesVirtualDisk
+-typedef enum _QUERY_CHANGES_VIRTUAL_DISK_FLAG
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_QUERY_CHANGES_VIRTUAL_DISK_FLAG
+ {
+     QUERY_CHANGES_VIRTUAL_DISK_FLAG_NONE          = 0x00000000,
+ 
+@@ -1275,7 +1347,11 @@ typedef enum _QUERY_CHANGES_VIRTUAL_DISK_FLAG
+ DEFINE_ENUM_FLAG_OPERATORS(QUERY_CHANGES_VIRTUAL_DISK_FLAG);
+ #endif
+ 
+-typedef enum _TAKE_SNAPSHOT_VHDSET_FLAG
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_TAKE_SNAPSHOT_VHDSET_FLAG
+ {
+     TAKE_SNAPSHOT_VHDSET_FLAG_NONE          = 0x00000000,
+     TAKE_SNAPSHOT_VHDSET_FLAG_WRITEABLE     = 0x00000001,
+@@ -1306,7 +1382,11 @@ typedef struct _TAKE_SNAPSHOT_VHDSET_PARAMETERS
+     };
+ } TAKE_SNAPSHOT_VHDSET_PARAMETERS, *PTAKE_SNAPSHOT_VHDSET_PARAMETERS;
+ 
+-typedef enum _DELETE_SNAPSHOT_VHDSET_FLAG
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_DELETE_SNAPSHOT_VHDSET_FLAG
+ {
+     DELETE_SNAPSHOT_VHDSET_FLAG_NONE           = 0x00000000,
+     DELETE_SNAPSHOT_VHDSET_FLAG_PERSIST_RCT    = 0x00000001,
+@@ -1346,7 +1426,11 @@ typedef enum _MODIFY_VHDSET_VERSION
+ 
+ } MODIFY_VHDSET_VERSION, *PMODIFY_VHDSET_VERSION;
+ 
+-typedef enum _MODIFY_VHDSET_FLAG
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_MODIFY_VHDSET_FLAG
+ {
+     MODIFY_VHDSET_FLAG_NONE               = 0x00000000,
+     MODIFY_VHDSET_FLAG_WRITEABLE_SNAPSHOT = 0x00000001,
+@@ -1375,7 +1459,11 @@ typedef struct _MODIFY_VHDSET_PARAMETERS
+     };
+ } MODIFY_VHDSET_PARAMETERS, *PMODIFY_VHDSET_PARAMETERS;
+ 
+-typedef enum _APPLY_SNAPSHOT_VHDSET_FLAG
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_APPLY_SNAPSHOT_VHDSET_FLAG
+ {
+     APPLY_SNAPSHOT_VHDSET_FLAG_NONE      = 0x00000000,
+     APPLY_SNAPSHOT_VHDSET_FLAG_WRITEABLE = 0x00000001,
+@@ -1408,7 +1496,11 @@ typedef struct _APPLY_SNAPSHOT_VHDSET_PARAMETERS
+ 
+ } APPLY_SNAPSHOT_VHDSET_PARAMETERS, *PAPPLY_SNAPSHOT_VHDSET_PARAMETERS;
+ 
+-typedef enum _RAW_SCSI_VIRTUAL_DISK_FLAG
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_RAW_SCSI_VIRTUAL_DISK_FLAG
+ {
+     RAW_SCSI_VIRTUAL_DISK_FLAG_NONE   = 0X00000000
+ 
+@@ -1474,6 +1566,7 @@ typedef struct _RAW_SCSI_VIRTUAL_DISK_RESPONSE
+ 
+ #if (NTDDI_VERSION >= NTDDI_WINTHRESHOLD)
+ 
++_Win32_SupportedOS_10240_
+ DWORD
+ WINAPI
+ QueryChangesVirtualDisk (
+@@ -1487,6 +1580,7 @@ QueryChangesVirtualDisk (
+     _Out_ PULONG64 ProcessedLength
+     );
+ 
++_Win32_SupportedOS_10240_
+ DWORD
+ WINAPI
+ TakeSnapshotVhdSet (
+@@ -1495,6 +1589,7 @@ TakeSnapshotVhdSet (
+     _In_ TAKE_SNAPSHOT_VHDSET_FLAG Flags
+     );
+ 
++_Win32_SupportedOS_10240_
+ DWORD
+ WINAPI
+ DeleteSnapshotVhdSet (
+@@ -1503,6 +1598,7 @@ DeleteSnapshotVhdSet (
+     _In_ DELETE_SNAPSHOT_VHDSET_FLAG Flags
+     );
+ 
++_Win32_SupportedOS_10240_
+ DWORD
+ WINAPI
+ ModifyVhdSet (
+@@ -1511,6 +1607,7 @@ ModifyVhdSet (
+     _In_ MODIFY_VHDSET_FLAG Flags
+     );
+ 
++_Win32_SupportedOS_10240_
+ DWORD
+ WINAPI
+ ApplySnapshotVhdSet (
+@@ -1519,6 +1616,7 @@ ApplySnapshotVhdSet (
+     _In_ APPLY_SNAPSHOT_VHDSET_FLAG Flags
+     );
+ 
++_Win32_SupportedOS_10240_
+ DWORD
+ WINAPI
+ RawSCSIVirtualDisk(
+@@ -1562,7 +1660,11 @@ typedef struct _FORK_VIRTUAL_DISK_PARAMETERS
+ } FORK_VIRTUAL_DISK_PARAMETERS, *PFORK_VIRTUAL_DISK_PARAMETERS;
+ 
+ // Flags for ForkVirtualDisk
+-typedef enum _FORK_VIRTUAL_DISK_FLAG
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++_FORK_VIRTUAL_DISK_FLAG
+ {
+     FORK_VIRTUAL_DISK_FLAG_NONE          = 0x00000000,
+     FORK_VIRTUAL_DISK_FLAG_EXISTING_FILE = 0x00000001,

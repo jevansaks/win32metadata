@@ -161,6 +161,15 @@ extern "C"{
 /* interface __MIDL_itf_casetup_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ ICertificateEnrollmentPolicyServerSetup;
+struct _Win32_SupportedOS_Windows7_ ICertificateEnrollmentServerSetup;
+struct _Win32_SupportedOS_Server2008_ ICertSrvSetup;
+struct _Win32_SupportedOS_Server2008_ ICertSrvSetupKeyInformation;
+struct _Win32_SupportedOS_Server2008_ ICertSrvSetupKeyInformationCollection;
+struct _Win32_SupportedOS_Server2008_ IMSCEPSetup;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -186,7 +195,7 @@ EXTERN_C const IID IID_ICertSrvSetupKeyInformation;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ProviderName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ProviderName( 
             /* [annotation][in] */ 
@@ -194,7 +203,7 @@ EXTERN_C const IID IID_ICertSrvSetupKeyInformation;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Length( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal) = 0;
+            _Out_  LONG *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Length( 
             /* [annotation][in] */ 
@@ -202,7 +211,7 @@ EXTERN_C const IID IID_ICertSrvSetupKeyInformation;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Existing( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal) = 0;
+            _Out_  VARIANT_BOOL *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_Existing( 
             /* [annotation][in] */ 
@@ -210,7 +219,7 @@ EXTERN_C const IID IID_ICertSrvSetupKeyInformation;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ContainerName( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ContainerName( 
             /* [annotation][in] */ 
@@ -218,7 +227,7 @@ EXTERN_C const IID IID_ICertSrvSetupKeyInformation;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_HashAlgorithm( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_HashAlgorithm( 
             /* [annotation][in] */ 
@@ -226,7 +235,7 @@ EXTERN_C const IID IID_ICertSrvSetupKeyInformation;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ExistingCACertificate( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual /* [helpstring][id][propput] */ HRESULT STDMETHODCALLTYPE put_ExistingCACertificate( 
             /* [annotation][in] */ 
@@ -288,7 +297,7 @@ EXTERN_C const IID IID_ICertSrvSetupKeyInformation;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ICertSrvSetupKeyInformation * This,
+            __RPC__in ICertSrvSetupKeyInformation * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -310,7 +319,7 @@ EXTERN_C const IID IID_ICertSrvSetupKeyInformation;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ProviderName )( 
             __RPC__in ICertSrvSetupKeyInformation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ICertSrvSetupKeyInformation, put_ProviderName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ProviderName )( 
@@ -322,7 +331,7 @@ EXTERN_C const IID IID_ICertSrvSetupKeyInformation;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Length )( 
             __RPC__in ICertSrvSetupKeyInformation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal);
+            _Out_  LONG *pVal);
         
         DECLSPEC_XFGVIRT(ICertSrvSetupKeyInformation, put_Length)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Length )( 
@@ -334,7 +343,7 @@ EXTERN_C const IID IID_ICertSrvSetupKeyInformation;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Existing )( 
             __RPC__in ICertSrvSetupKeyInformation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pVal);
+            _Out_  VARIANT_BOOL *pVal);
         
         DECLSPEC_XFGVIRT(ICertSrvSetupKeyInformation, put_Existing)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_Existing )( 
@@ -346,7 +355,7 @@ EXTERN_C const IID IID_ICertSrvSetupKeyInformation;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ContainerName )( 
             __RPC__in ICertSrvSetupKeyInformation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ICertSrvSetupKeyInformation, put_ContainerName)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ContainerName )( 
@@ -358,7 +367,7 @@ EXTERN_C const IID IID_ICertSrvSetupKeyInformation;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_HashAlgorithm )( 
             __RPC__in ICertSrvSetupKeyInformation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ICertSrvSetupKeyInformation, put_HashAlgorithm)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_HashAlgorithm )( 
@@ -370,7 +379,7 @@ EXTERN_C const IID IID_ICertSrvSetupKeyInformation;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ExistingCACertificate )( 
             __RPC__in ICertSrvSetupKeyInformation * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(ICertSrvSetupKeyInformation, put_ExistingCACertificate)
         /* [helpstring][id][propput] */ HRESULT ( STDMETHODCALLTYPE *put_ExistingCACertificate )( 
@@ -478,17 +487,17 @@ EXTERN_C const IID IID_ICertSrvSetupKeyInformationCollection;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get__NewEnum( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppVal) = 0;
+            _Out_  IUnknown **ppVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Item( 
             /* [annotation][in] */ 
             _In_  LONG Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_Count( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal) = 0;
+            _Out_  LONG *pVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Add( 
             /* [annotation][in] */ 
@@ -550,7 +559,7 @@ EXTERN_C const IID IID_ICertSrvSetupKeyInformationCollection;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ICertSrvSetupKeyInformationCollection * This,
+            __RPC__in ICertSrvSetupKeyInformationCollection * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -572,7 +581,7 @@ EXTERN_C const IID IID_ICertSrvSetupKeyInformationCollection;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get__NewEnum )( 
             __RPC__in ICertSrvSetupKeyInformationCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  IUnknown **ppVal);
+            _Out_  IUnknown **ppVal);
         
         DECLSPEC_XFGVIRT(ICertSrvSetupKeyInformationCollection, get_Item)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Item )( 
@@ -580,13 +589,13 @@ EXTERN_C const IID IID_ICertSrvSetupKeyInformationCollection;
             /* [annotation][in] */ 
             _In_  LONG Index,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(ICertSrvSetupKeyInformationCollection, get_Count)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_Count )( 
             __RPC__in ICertSrvSetupKeyInformationCollection * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal);
+            _Out_  LONG *pVal);
         
         DECLSPEC_XFGVIRT(ICertSrvSetupKeyInformationCollection, Add)
         HRESULT ( STDMETHODCALLTYPE *Add )( 
@@ -701,11 +710,11 @@ EXTERN_C const IID IID_ICertSrvSetup;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CAErrorId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal) = 0;
+            _Out_  LONG *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_CAErrorString( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE InitializeDefaults( 
             /* [annotation][in] */ 
@@ -717,7 +726,7 @@ EXTERN_C const IID IID_ICertSrvSetup;
             /* [annotation][in] */ 
             _In_  CASetupProperty propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pPropertyValue) = 0;
+            _Out_  VARIANT *pPropertyValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetCASetupProperty( 
             /* [annotation][in] */ 
@@ -729,37 +738,37 @@ EXTERN_C const IID IID_ICertSrvSetup;
             /* [annotation][in] */ 
             _In_  CASetupProperty propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbEditable) = 0;
+            _Out_  VARIANT_BOOL *pbEditable) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetSupportedCATypes( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pCATypes) = 0;
+            _Out_  VARIANT *pCATypes) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetProviderNameList( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetKeyLengthList( 
             /* [annotation][in] */ 
             _In_  const BSTR bstrProviderName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHashAlgorithmList( 
             /* [annotation][in] */ 
             _In_  const BSTR bstrProviderName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetPrivateKeyContainerList( 
             /* [annotation][in] */ 
             _In_  const BSTR bstrProviderName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetExistingCACertificates( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICertSrvSetupKeyInformationCollection **ppVal) = 0;
+            _Out_  ICertSrvSetupKeyInformationCollection **ppVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE CAImportPFX( 
             /* [annotation][in] */ 
@@ -769,7 +778,7 @@ EXTERN_C const IID IID_ICertSrvSetup;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL bOverwriteExistingKey,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICertSrvSetupKeyInformation **ppVal) = 0;
+            _Out_  ICertSrvSetupKeyInformation **ppVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetCADistinguishedName( 
             /* [annotation][in] */ 
@@ -863,7 +872,7 @@ EXTERN_C const IID IID_ICertSrvSetup;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ICertSrvSetup * This,
+            __RPC__in ICertSrvSetup * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -885,13 +894,13 @@ EXTERN_C const IID IID_ICertSrvSetup;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CAErrorId )( 
             __RPC__in ICertSrvSetup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal);
+            _Out_  LONG *pVal);
         
         DECLSPEC_XFGVIRT(ICertSrvSetup, get_CAErrorString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_CAErrorString )( 
             __RPC__in ICertSrvSetup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ICertSrvSetup, InitializeDefaults)
         HRESULT ( STDMETHODCALLTYPE *InitializeDefaults )( 
@@ -907,7 +916,7 @@ EXTERN_C const IID IID_ICertSrvSetup;
             /* [annotation][in] */ 
             _In_  CASetupProperty propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pPropertyValue);
+            _Out_  VARIANT *pPropertyValue);
         
         DECLSPEC_XFGVIRT(ICertSrvSetup, SetCASetupProperty)
         HRESULT ( STDMETHODCALLTYPE *SetCASetupProperty )( 
@@ -923,19 +932,19 @@ EXTERN_C const IID IID_ICertSrvSetup;
             /* [annotation][in] */ 
             _In_  CASetupProperty propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbEditable);
+            _Out_  VARIANT_BOOL *pbEditable);
         
         DECLSPEC_XFGVIRT(ICertSrvSetup, GetSupportedCATypes)
         HRESULT ( STDMETHODCALLTYPE *GetSupportedCATypes )( 
             __RPC__in ICertSrvSetup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pCATypes);
+            _Out_  VARIANT *pCATypes);
         
         DECLSPEC_XFGVIRT(ICertSrvSetup, GetProviderNameList)
         HRESULT ( STDMETHODCALLTYPE *GetProviderNameList )( 
             __RPC__in ICertSrvSetup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(ICertSrvSetup, GetKeyLengthList)
         HRESULT ( STDMETHODCALLTYPE *GetKeyLengthList )( 
@@ -943,7 +952,7 @@ EXTERN_C const IID IID_ICertSrvSetup;
             /* [annotation][in] */ 
             _In_  const BSTR bstrProviderName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(ICertSrvSetup, GetHashAlgorithmList)
         HRESULT ( STDMETHODCALLTYPE *GetHashAlgorithmList )( 
@@ -951,7 +960,7 @@ EXTERN_C const IID IID_ICertSrvSetup;
             /* [annotation][in] */ 
             _In_  const BSTR bstrProviderName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(ICertSrvSetup, GetPrivateKeyContainerList)
         HRESULT ( STDMETHODCALLTYPE *GetPrivateKeyContainerList )( 
@@ -959,13 +968,13 @@ EXTERN_C const IID IID_ICertSrvSetup;
             /* [annotation][in] */ 
             _In_  const BSTR bstrProviderName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(ICertSrvSetup, GetExistingCACertificates)
         HRESULT ( STDMETHODCALLTYPE *GetExistingCACertificates )( 
             __RPC__in ICertSrvSetup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICertSrvSetupKeyInformationCollection **ppVal);
+            _Out_  ICertSrvSetupKeyInformationCollection **ppVal);
         
         DECLSPEC_XFGVIRT(ICertSrvSetup, CAImportPFX)
         HRESULT ( STDMETHODCALLTYPE *CAImportPFX )( 
@@ -977,7 +986,7 @@ EXTERN_C const IID IID_ICertSrvSetup;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL bOverwriteExistingKey,
             /* [annotation][retval][out] */ 
-            _Out_retval_  ICertSrvSetupKeyInformation **ppVal);
+            _Out_  ICertSrvSetupKeyInformation **ppVal);
         
         DECLSPEC_XFGVIRT(ICertSrvSetup, SetCADistinguishedName)
         HRESULT ( STDMETHODCALLTYPE *SetCADistinguishedName )( 
@@ -1180,11 +1189,11 @@ EXTERN_C const IID IID_IMSCEPSetup;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MSCEPErrorId( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal) = 0;
+            _Out_  LONG *pVal) = 0;
         
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_MSCEPErrorString( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE InitializeDefaults( void) = 0;
         
@@ -1192,7 +1201,7 @@ EXTERN_C const IID IID_IMSCEPSetup;
             /* [annotation][in] */ 
             _In_  MSCEPSetupProperty propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetMSCEPSetupProperty( 
             /* [annotation][in] */ 
@@ -1208,13 +1217,13 @@ EXTERN_C const IID IID_IMSCEPSetup;
         
         virtual HRESULT STDMETHODCALLTYPE IsMSCEPStoreEmpty( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbEmpty) = 0;
+            _Out_  VARIANT_BOOL *pbEmpty) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetProviderNameList( 
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL bExchange,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetKeyLengthList( 
             /* [annotation][in] */ 
@@ -1222,7 +1231,7 @@ EXTERN_C const IID IID_IMSCEPSetup;
             /* [annotation][in] */ 
             _In_  const BSTR bstrProviderName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal) = 0;
+            _Out_  VARIANT *pVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Install( void) = 0;
         
@@ -1286,7 +1295,7 @@ EXTERN_C const IID IID_IMSCEPSetup;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IMSCEPSetup * This,
+            __RPC__in IMSCEPSetup * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1308,13 +1317,13 @@ EXTERN_C const IID IID_IMSCEPSetup;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MSCEPErrorId )( 
             __RPC__in IMSCEPSetup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  LONG *pVal);
+            _Out_  LONG *pVal);
         
         DECLSPEC_XFGVIRT(IMSCEPSetup, get_MSCEPErrorString)
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_MSCEPErrorString )( 
             __RPC__in IMSCEPSetup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(IMSCEPSetup, InitializeDefaults)
         HRESULT ( STDMETHODCALLTYPE *InitializeDefaults )( 
@@ -1326,7 +1335,7 @@ EXTERN_C const IID IID_IMSCEPSetup;
             /* [annotation][in] */ 
             _In_  MSCEPSetupProperty propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(IMSCEPSetup, SetMSCEPSetupProperty)
         HRESULT ( STDMETHODCALLTYPE *SetMSCEPSetupProperty )( 
@@ -1348,7 +1357,7 @@ EXTERN_C const IID IID_IMSCEPSetup;
         HRESULT ( STDMETHODCALLTYPE *IsMSCEPStoreEmpty )( 
             __RPC__in IMSCEPSetup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT_BOOL *pbEmpty);
+            _Out_  VARIANT_BOOL *pbEmpty);
         
         DECLSPEC_XFGVIRT(IMSCEPSetup, GetProviderNameList)
         HRESULT ( STDMETHODCALLTYPE *GetProviderNameList )( 
@@ -1356,7 +1365,7 @@ EXTERN_C const IID IID_IMSCEPSetup;
             /* [annotation][in] */ 
             _In_  VARIANT_BOOL bExchange,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(IMSCEPSetup, GetKeyLengthList)
         HRESULT ( STDMETHODCALLTYPE *GetKeyLengthList )( 
@@ -1366,7 +1375,7 @@ EXTERN_C const IID IID_IMSCEPSetup;
             /* [annotation][in] */ 
             _In_  const BSTR bstrProviderName,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pVal);
+            _Out_  VARIANT *pVal);
         
         DECLSPEC_XFGVIRT(IMSCEPSetup, Install)
         HRESULT ( STDMETHODCALLTYPE *Install )( 
@@ -1500,7 +1509,7 @@ EXTERN_C const IID IID_ICertificateEnrollmentServerSetup;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ErrorString( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE InitializeInstallDefaults( void) = 0;
         
@@ -1508,7 +1517,7 @@ EXTERN_C const IID IID_ICertificateEnrollmentServerSetup;
             /* [annotation][in] */ 
             _In_  CESSetupProperty propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pPropertyValue) = 0;
+            _Out_  VARIANT *pPropertyValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetProperty( 
             /* [annotation][in] */ 
@@ -1584,7 +1593,7 @@ EXTERN_C const IID IID_ICertificateEnrollmentServerSetup;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ICertificateEnrollmentServerSetup * This,
+            __RPC__in ICertificateEnrollmentServerSetup * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1606,7 +1615,7 @@ EXTERN_C const IID IID_ICertificateEnrollmentServerSetup;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ErrorString )( 
             __RPC__in ICertificateEnrollmentServerSetup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ICertificateEnrollmentServerSetup, InitializeInstallDefaults)
         HRESULT ( STDMETHODCALLTYPE *InitializeInstallDefaults )( 
@@ -1618,7 +1627,7 @@ EXTERN_C const IID IID_ICertificateEnrollmentServerSetup;
             /* [annotation][in] */ 
             _In_  CESSetupProperty propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pPropertyValue);
+            _Out_  VARIANT *pPropertyValue);
         
         DECLSPEC_XFGVIRT(ICertificateEnrollmentServerSetup, SetProperty)
         HRESULT ( STDMETHODCALLTYPE *SetProperty )( 
@@ -1748,7 +1757,7 @@ EXTERN_C const IID IID_ICertificateEnrollmentPolicyServerSetup;
     public:
         virtual /* [helpstring][id][propget] */ HRESULT STDMETHODCALLTYPE get_ErrorString( 
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal) = 0;
+            _Out_  BSTR *pVal) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE InitializeInstallDefaults( void) = 0;
         
@@ -1756,7 +1765,7 @@ EXTERN_C const IID IID_ICertificateEnrollmentPolicyServerSetup;
             /* [annotation][in] */ 
             _In_  CEPSetupProperty propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pPropertyValue) = 0;
+            _Out_  VARIANT *pPropertyValue) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE SetProperty( 
             /* [annotation][in] */ 
@@ -1825,7 +1834,7 @@ EXTERN_C const IID IID_ICertificateEnrollmentPolicyServerSetup;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            ICertificateEnrollmentPolicyServerSetup * This,
+            __RPC__in ICertificateEnrollmentPolicyServerSetup * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -1847,7 +1856,7 @@ EXTERN_C const IID IID_ICertificateEnrollmentPolicyServerSetup;
         /* [helpstring][id][propget] */ HRESULT ( STDMETHODCALLTYPE *get_ErrorString )( 
             __RPC__in ICertificateEnrollmentPolicyServerSetup * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pVal);
+            _Out_  BSTR *pVal);
         
         DECLSPEC_XFGVIRT(ICertificateEnrollmentPolicyServerSetup, InitializeInstallDefaults)
         HRESULT ( STDMETHODCALLTYPE *InitializeInstallDefaults )( 
@@ -1859,7 +1868,7 @@ EXTERN_C const IID IID_ICertificateEnrollmentPolicyServerSetup;
             /* [annotation][in] */ 
             _In_  CEPSetupProperty propertyId,
             /* [annotation][retval][out] */ 
-            _Out_retval_  VARIANT *pPropertyValue);
+            _Out_  VARIANT *pPropertyValue);
         
         DECLSPEC_XFGVIRT(ICertificateEnrollmentPolicyServerSetup, SetProperty)
         HRESULT ( STDMETHODCALLTYPE *SetProperty )( 

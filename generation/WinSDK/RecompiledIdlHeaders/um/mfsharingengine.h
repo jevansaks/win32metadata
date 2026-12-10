@@ -115,6 +115,17 @@ extern "C"{
 /* interface __MIDL_itf_mfsharingengine_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IMFImageSharingEngine;
+struct _Win32_SupportedOS_Windows8_ IMFImageSharingEngineClassFactory;
+struct _Win32_SupportedOS_Windows8_ IMFMediaSharingEngine;
+struct _Win32_SupportedOS_Windows8_ IMFMediaSharingEngineClassFactory;
+struct _Win32_SupportedOS_Windows8_ IMFSharingEngineClassFactory;
+struct _Win32_SupportedOS_Windows8_ IPlayToControl;
+struct _Win32_SupportedOS_Windows81_ IPlayToControlWithCapabilities;
+struct _Win32_SupportedOS_Windows8_ IPlayToSourceClassFactory;
+#endif
 #include <winapifamily.h>
 #if (WINVER >= _WIN32_WINNT_WIN8) 
 #pragma region Desktop Family

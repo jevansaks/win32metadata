@@ -1,0 +1,23 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/RTSCOM.h b/generation/WinSDK/RecompiledIdlHeaders/um/RTSCOM.h
+index 2c06791a..14a57767 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/RTSCOM.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/RTSCOM.h
+@@ -1,3 +1,17 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_WindowsXP_ IDynamicRenderer;
++struct _Win32_SupportedOS_WindowsXP_ IGestureRecognizer;
++struct _Win32_SupportedOS_WindowsXP_ IRealTimeStylus;
++struct _Win32_SupportedOS_WindowsVista_ IRealTimeStylus2;
++struct _Win32_SupportedOS_Windows7_ IRealTimeStylus3;
++struct _Win32_SupportedOS_WindowsXP_ IRealTimeStylusSynchronization;
++struct _Win32_SupportedOS_WindowsXP_ IStrokeBuilder;
++struct _Win32_SupportedOS_WindowsXP_ IStylusAsyncPlugin;
++struct _Win32_SupportedOS_WindowsXP_ IStylusPlugin;
++struct _Win32_SupportedOS_WindowsXP_ IStylusSyncPlugin;
++#endif
++
+ 
+ 
+ /* this ALWAYS GENERATED file contains the definitions for the interfaces */

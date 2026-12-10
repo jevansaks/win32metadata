@@ -94,6 +94,14 @@ extern "C"{
 /* interface __MIDL_itf_vidcap_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsXP_ ICameraControl;
+struct _Win32_SupportedOS_WindowsXP_ IKsNodeControl;
+struct _Win32_SupportedOS_WindowsXP_ IKsTopologyInfo;
+struct _Win32_SupportedOS_WindowsXP_ ISelector;
+struct _Win32_SupportedOS_WindowsXP_ IVideoProcAmp;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)

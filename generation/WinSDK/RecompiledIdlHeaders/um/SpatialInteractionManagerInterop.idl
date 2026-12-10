@@ -1,3 +1,8 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_15063_ ISpatialInteractionManagerInterop;")
+cpp_quote("#endif")
+
 /*  SpatialInteractionManagerInterop.idl
  *
  *	IDL defines for COM APIs to support interop with Windows.UI.Input.Spatial.SpatialInteractionManager

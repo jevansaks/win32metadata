@@ -1,3 +1,11 @@
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows7_ IDirect3D9ExOverlayExtension;
+struct _Win32_SupportedOS_Windows7_ IDirect3DAuthenticatedChannel9;
+struct _Win32_SupportedOS_Windows7_ IDirect3DCryptoSession9;
+struct _Win32_SupportedOS_Windows7_ IDirect3DDevice9Video;
+#endif
+
 /*==========================================================================;
  *
  *  Copyright (C) Microsoft Corporation.  All Rights Reserved.

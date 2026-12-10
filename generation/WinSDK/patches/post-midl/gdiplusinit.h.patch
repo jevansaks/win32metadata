@@ -1,0 +1,21 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/gdiplusinit.h b/generation/WinSDK/RecompiledIdlHeaders/um/gdiplusinit.h
+index 4fe4b832..d37eab70 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/gdiplusinit.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/gdiplusinit.h
+@@ -144,6 +144,7 @@ struct GdiplusStartupOutput
+ // input  - may not be NULL
+ // output - may be NULL only if input->SuppressBackgroundThread is FALSE.
+ 
++_Win32_SupportedOS_WindowsXP_
+ extern "C" Status WINAPI GdiplusStartup(
+     OUT ULONG_PTR *token,
+     const GdiplusStartupInput *input,
+@@ -155,6 +156,7 @@ extern "C" Status WINAPI GdiplusStartup(
+ // GDI+ API's may not be called after GdiplusShutdown. Pay careful attention
+ // to GDI+ object destructors.
+ 
++_Win32_SupportedOS_WindowsXP_
+ extern "C" VOID WINAPI GdiplusShutdown(ULONG_PTR token);
+ 
+ #if _MSC_VER >= 1200

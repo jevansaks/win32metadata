@@ -107,6 +107,12 @@ extern "C"{
 /* interface __MIDL_itf_wmiutils_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_WindowsVista_ IWbemPath;
+struct _Win32_SupportedOS_WindowsVista_ IWbemPathKeyList;
+struct _Win32_SupportedOS_WindowsVista_ IWbemQuery;
+#endif
 /*******************************************************************************/
 /*                                                                             */
 /*    Copyright (c) Microsoft Corporation.  All rights reserved.               */
@@ -289,7 +295,7 @@ EXTERN_C const IID IID_IWbemPathKeyList;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWbemPathKeyList * This,
+            __RPC__in IWbemPathKeyList * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -297,21 +303,21 @@ EXTERN_C const IID IID_IWbemPathKeyList;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWbemPathKeyList * This);
+            __RPC__in IWbemPathKeyList * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWbemPathKeyList * This);
+            __RPC__in IWbemPathKeyList * This);
         
         DECLSPEC_XFGVIRT(IWbemPathKeyList, GetCount)
         HRESULT ( STDMETHODCALLTYPE *GetCount )( 
-            IWbemPathKeyList * This,
+            __RPC__in IWbemPathKeyList * This,
             /* [annotation][out] */ 
             _Out_  ULONG *puKeyCount);
         
         DECLSPEC_XFGVIRT(IWbemPathKeyList, SetKey)
         HRESULT ( STDMETHODCALLTYPE *SetKey )( 
-            IWbemPathKeyList * This,
+            __RPC__in IWbemPathKeyList * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR wszName,
             /* [annotation][in] */ 
@@ -323,7 +329,7 @@ EXTERN_C const IID IID_IWbemPathKeyList;
         
         DECLSPEC_XFGVIRT(IWbemPathKeyList, SetKey2)
         HRESULT ( STDMETHODCALLTYPE *SetKey2 )( 
-            IWbemPathKeyList * This,
+            __RPC__in IWbemPathKeyList * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR wszName,
             /* [annotation][in] */ 
@@ -335,7 +341,7 @@ EXTERN_C const IID IID_IWbemPathKeyList;
         
         DECLSPEC_XFGVIRT(IWbemPathKeyList, GetKey)
         HRESULT ( STDMETHODCALLTYPE *GetKey )( 
-            IWbemPathKeyList * This,
+            __RPC__in IWbemPathKeyList * This,
             /* [annotation][in] */ 
             _In_  ULONG uKeyIx,
             /* [annotation][in] */ 
@@ -353,7 +359,7 @@ EXTERN_C const IID IID_IWbemPathKeyList;
         
         DECLSPEC_XFGVIRT(IWbemPathKeyList, GetKey2)
         HRESULT ( STDMETHODCALLTYPE *GetKey2 )( 
-            IWbemPathKeyList * This,
+            __RPC__in IWbemPathKeyList * This,
             /* [annotation][in] */ 
             _In_  ULONG uKeyIx,
             /* [annotation][in] */ 
@@ -369,7 +375,7 @@ EXTERN_C const IID IID_IWbemPathKeyList;
         
         DECLSPEC_XFGVIRT(IWbemPathKeyList, RemoveKey)
         HRESULT ( STDMETHODCALLTYPE *RemoveKey )( 
-            IWbemPathKeyList * This,
+            __RPC__in IWbemPathKeyList * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR wszName,
             /* [annotation][in] */ 
@@ -377,19 +383,19 @@ EXTERN_C const IID IID_IWbemPathKeyList;
         
         DECLSPEC_XFGVIRT(IWbemPathKeyList, RemoveAllKeys)
         HRESULT ( STDMETHODCALLTYPE *RemoveAllKeys )( 
-            IWbemPathKeyList * This,
+            __RPC__in IWbemPathKeyList * This,
             /* [annotation][in] */ 
             _In_  ULONG uFlags);
         
         DECLSPEC_XFGVIRT(IWbemPathKeyList, MakeSingleton)
         HRESULT ( STDMETHODCALLTYPE *MakeSingleton )( 
-            IWbemPathKeyList * This,
+            __RPC__in IWbemPathKeyList * This,
             /* [annotation][in] */ 
             _In_  boolean bSet);
         
         DECLSPEC_XFGVIRT(IWbemPathKeyList, GetInfo)
         HRESULT ( STDMETHODCALLTYPE *GetInfo )( 
-            IWbemPathKeyList * This,
+            __RPC__in IWbemPathKeyList * This,
             /* [annotation][in] */ 
             _In_  ULONG uRequestedInfo,
             /* [annotation][out] */ 
@@ -397,7 +403,7 @@ EXTERN_C const IID IID_IWbemPathKeyList;
         
         DECLSPEC_XFGVIRT(IWbemPathKeyList, GetText)
         HRESULT ( STDMETHODCALLTYPE *GetText )( 
-            IWbemPathKeyList * This,
+            __RPC__in IWbemPathKeyList * This,
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][out][in] */ 
@@ -635,7 +641,7 @@ EXTERN_C const IID IID_IWbemPath;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -643,15 +649,15 @@ EXTERN_C const IID IID_IWbemPath;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWbemPath * This);
+            __RPC__in IWbemPath * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWbemPath * This);
+            __RPC__in IWbemPath * This);
         
         DECLSPEC_XFGVIRT(IWbemPath, SetText)
         HRESULT ( STDMETHODCALLTYPE *SetText )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][in] */ 
             _In_  ULONG uMode,
             /* [annotation][in] */ 
@@ -659,7 +665,7 @@ EXTERN_C const IID IID_IWbemPath;
         
         DECLSPEC_XFGVIRT(IWbemPath, GetText)
         HRESULT ( STDMETHODCALLTYPE *GetText )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][out][in] */ 
@@ -669,7 +675,7 @@ EXTERN_C const IID IID_IWbemPath;
         
         DECLSPEC_XFGVIRT(IWbemPath, GetInfo)
         HRESULT ( STDMETHODCALLTYPE *GetInfo )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][in] */ 
             _In_  ULONG uRequestedInfo,
             /* [annotation][out] */ 
@@ -677,13 +683,13 @@ EXTERN_C const IID IID_IWbemPath;
         
         DECLSPEC_XFGVIRT(IWbemPath, SetServer)
         HRESULT ( STDMETHODCALLTYPE *SetServer )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR Name);
         
         DECLSPEC_XFGVIRT(IWbemPath, GetServer)
         HRESULT ( STDMETHODCALLTYPE *GetServer )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][out][in] */ 
             _Inout_  ULONG *puNameBufLength,
             /* [annotation][string][out][in] */ 
@@ -691,13 +697,13 @@ EXTERN_C const IID IID_IWbemPath;
         
         DECLSPEC_XFGVIRT(IWbemPath, GetNamespaceCount)
         HRESULT ( STDMETHODCALLTYPE *GetNamespaceCount )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][out] */ 
             _Out_  ULONG *puCount);
         
         DECLSPEC_XFGVIRT(IWbemPath, SetNamespaceAt)
         HRESULT ( STDMETHODCALLTYPE *SetNamespaceAt )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][in] */ 
             _In_  ULONG uIndex,
             /* [annotation][string][in] */ 
@@ -705,7 +711,7 @@ EXTERN_C const IID IID_IWbemPath;
         
         DECLSPEC_XFGVIRT(IWbemPath, GetNamespaceAt)
         HRESULT ( STDMETHODCALLTYPE *GetNamespaceAt )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][in] */ 
             _In_  ULONG uIndex,
             /* [annotation][out][in] */ 
@@ -715,23 +721,23 @@ EXTERN_C const IID IID_IWbemPath;
         
         DECLSPEC_XFGVIRT(IWbemPath, RemoveNamespaceAt)
         HRESULT ( STDMETHODCALLTYPE *RemoveNamespaceAt )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][in] */ 
             _In_  ULONG uIndex);
         
         DECLSPEC_XFGVIRT(IWbemPath, RemoveAllNamespaces)
         HRESULT ( STDMETHODCALLTYPE *RemoveAllNamespaces )( 
-            IWbemPath * This);
+            __RPC__in IWbemPath * This);
         
         DECLSPEC_XFGVIRT(IWbemPath, GetScopeCount)
         HRESULT ( STDMETHODCALLTYPE *GetScopeCount )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][out] */ 
             _Out_  ULONG *puCount);
         
         DECLSPEC_XFGVIRT(IWbemPath, SetScope)
         HRESULT ( STDMETHODCALLTYPE *SetScope )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][in] */ 
             _In_  ULONG uIndex,
             /* [annotation][in] */ 
@@ -739,7 +745,7 @@ EXTERN_C const IID IID_IWbemPath;
         
         DECLSPEC_XFGVIRT(IWbemPath, SetScopeFromText)
         HRESULT ( STDMETHODCALLTYPE *SetScopeFromText )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][in] */ 
             _In_  ULONG uIndex,
             /* [annotation][in] */ 
@@ -747,7 +753,7 @@ EXTERN_C const IID IID_IWbemPath;
         
         DECLSPEC_XFGVIRT(IWbemPath, GetScope)
         HRESULT ( STDMETHODCALLTYPE *GetScope )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][in] */ 
             _In_  ULONG uIndex,
             /* [annotation][out][in] */ 
@@ -759,7 +765,7 @@ EXTERN_C const IID IID_IWbemPath;
         
         DECLSPEC_XFGVIRT(IWbemPath, GetScopeAsText)
         HRESULT ( STDMETHODCALLTYPE *GetScopeAsText )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][in] */ 
             _In_  ULONG uIndex,
             /* [annotation][out][in] */ 
@@ -769,23 +775,23 @@ EXTERN_C const IID IID_IWbemPath;
         
         DECLSPEC_XFGVIRT(IWbemPath, RemoveScope)
         HRESULT ( STDMETHODCALLTYPE *RemoveScope )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][in] */ 
             _In_  ULONG uIndex);
         
         DECLSPEC_XFGVIRT(IWbemPath, RemoveAllScopes)
         HRESULT ( STDMETHODCALLTYPE *RemoveAllScopes )( 
-            IWbemPath * This);
+            __RPC__in IWbemPath * This);
         
         DECLSPEC_XFGVIRT(IWbemPath, SetClassName)
         HRESULT ( STDMETHODCALLTYPE *SetClassName )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR Name);
         
         DECLSPEC_XFGVIRT(IWbemPath, GetClassName)
         HRESULT ( STDMETHODCALLTYPE *GetClassName )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][out][in] */ 
             _Inout_  ULONG *puBuffLength,
             /* [annotation][string][out][in] */ 
@@ -793,13 +799,13 @@ EXTERN_C const IID IID_IWbemPath;
         
         DECLSPEC_XFGVIRT(IWbemPath, GetKeyList)
         HRESULT ( STDMETHODCALLTYPE *GetKeyList )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][out] */ 
             _Out_  IWbemPathKeyList **pOut);
         
         DECLSPEC_XFGVIRT(IWbemPath, CreateClassPart)
         HRESULT ( STDMETHODCALLTYPE *CreateClassPart )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][in] */ 
             _In_  long lFlags,
             /* [annotation][string][in] */ 
@@ -807,13 +813,13 @@ EXTERN_C const IID IID_IWbemPath;
         
         DECLSPEC_XFGVIRT(IWbemPath, DeleteClassPart)
         HRESULT ( STDMETHODCALLTYPE *DeleteClassPart )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][in] */ 
             _In_  long lFlags);
         
         DECLSPEC_XFGVIRT(IWbemPath, IsRelative)
         BOOL ( STDMETHODCALLTYPE *IsRelative )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][string][in] */ 
             _In_  LPWSTR wszMachine,
             /* [annotation][string][in] */ 
@@ -821,7 +827,7 @@ EXTERN_C const IID IID_IWbemPath;
         
         DECLSPEC_XFGVIRT(IWbemPath, IsRelativeOrChild)
         BOOL ( STDMETHODCALLTYPE *IsRelativeOrChild )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][string][in] */ 
             _In_  LPWSTR wszMachine,
             /* [annotation][string][in] */ 
@@ -831,13 +837,13 @@ EXTERN_C const IID IID_IWbemPath;
         
         DECLSPEC_XFGVIRT(IWbemPath, IsLocal)
         BOOL ( STDMETHODCALLTYPE *IsLocal )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR wszMachine);
         
         DECLSPEC_XFGVIRT(IWbemPath, IsSameClassName)
         BOOL ( STDMETHODCALLTYPE *IsSameClassName )( 
-            IWbemPath * This,
+            __RPC__in IWbemPath * This,
             /* [annotation][string][in] */ 
             _In_  LPCWSTR wszClass);
         
@@ -1035,7 +1041,7 @@ EXTERN_C const IID IID_IWbemQuery;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IWbemQuery * This,
+            __RPC__in IWbemQuery * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -1043,19 +1049,19 @@ EXTERN_C const IID IID_IWbemQuery;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IWbemQuery * This);
+            __RPC__in IWbemQuery * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IWbemQuery * This);
+            __RPC__in IWbemQuery * This);
         
         DECLSPEC_XFGVIRT(IWbemQuery, Empty)
         HRESULT ( STDMETHODCALLTYPE *Empty )( 
-            IWbemQuery * This);
+            __RPC__in IWbemQuery * This);
         
         DECLSPEC_XFGVIRT(IWbemQuery, SetLanguageFeatures)
         HRESULT ( STDMETHODCALLTYPE *SetLanguageFeatures )( 
-            IWbemQuery * This,
+            __RPC__in IWbemQuery * This,
             /* [annotation][in] */ 
             _In_  ULONG uFlags,
             /* [annotation][in] */ 
@@ -1065,7 +1071,7 @@ EXTERN_C const IID IID_IWbemQuery;
         
         DECLSPEC_XFGVIRT(IWbemQuery, TestLanguageFeatures)
         HRESULT ( STDMETHODCALLTYPE *TestLanguageFeatures )( 
-            IWbemQuery * This,
+            __RPC__in IWbemQuery * This,
             /* [annotation][in] */ 
             _In_  ULONG uFlags,
             /* [annotation][out][in] */ 
@@ -1075,7 +1081,7 @@ EXTERN_C const IID IID_IWbemQuery;
         
         DECLSPEC_XFGVIRT(IWbemQuery, Parse)
         HRESULT ( STDMETHODCALLTYPE *Parse )( 
-            IWbemQuery * This,
+            __RPC__in IWbemQuery * This,
             /* [annotation][in] */ 
             _In_  LPCWSTR pszLang,
             /* [annotation][in] */ 
@@ -1085,7 +1091,7 @@ EXTERN_C const IID IID_IWbemQuery;
         
         DECLSPEC_XFGVIRT(IWbemQuery, GetAnalysis)
         HRESULT ( STDMETHODCALLTYPE *GetAnalysis )( 
-            IWbemQuery * This,
+            __RPC__in IWbemQuery * This,
             /* [annotation][in] */ 
             _In_  ULONG uAnalysisType,
             /* [annotation][in] */ 
@@ -1095,13 +1101,13 @@ EXTERN_C const IID IID_IWbemQuery;
         
         DECLSPEC_XFGVIRT(IWbemQuery, FreeMemory)
         HRESULT ( STDMETHODCALLTYPE *FreeMemory )( 
-            IWbemQuery * This,
+            __RPC__in IWbemQuery * This,
             /* [annotation][in] */ 
             _In_  LPVOID pMem);
         
         DECLSPEC_XFGVIRT(IWbemQuery, GetQueryInfo)
         HRESULT ( STDMETHODCALLTYPE *GetQueryInfo )( 
-            IWbemQuery * This,
+            __RPC__in IWbemQuery * This,
             /* [annotation][in] */ 
             _In_  ULONG uAnalysisType,
             /* [annotation][in] */ 

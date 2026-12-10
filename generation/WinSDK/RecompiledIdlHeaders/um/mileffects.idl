@@ -1,3 +1,29 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffect;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectConnections;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectConnectionsInfo;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectConnector;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectConnectorInfo;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectEvents;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectFactory;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectGroup;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectGroupImpl;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectImpl;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectInputConnector;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectInteriorInputConnector;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectInteriorOutputConnector;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectOutputConnector;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectOutputConnectorImpl;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectPrimitive;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectPrimitiveImpl;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectRenderContext;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffectRenderContextImpl;")
+cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IMILBitmapEffects;")
+cpp_quote("#endif")
+
+cpp_quote("#include <win32metadata_annotations.h>")
+#include <win32metadata_annotations.h>
 /*++ BUILD Version: 0001    // Increment this if a change has global effects
 
 Copyright (c) 2004 Microsoft Corporation
@@ -482,6 +508,7 @@ interface IMILBitmapEffectOutputConnectorImpl : IUnknown
 
 
 };
+_Win32_AnnotateMethod_(IMILBitmapEffectPrimitiveImpl::IsDirty, _Win32_PreserveResult_)
 
 cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */")
 #pragma endregion

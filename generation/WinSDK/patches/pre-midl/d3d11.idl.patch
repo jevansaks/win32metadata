@@ -1,0 +1,61 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/d3d11.idl b/generation/WinSDK/RecompiledIdlHeaders/um/d3d11.idl
+index 21925c0c..c1b00be6 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/d3d11.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/d3d11.idl
+@@ -1,3 +1,55 @@
++cpp_quote("#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)")
++cpp_quote("enum [[clang::flag_enum]] D3D11_BIND_FLAG;")
++cpp_quote("enum [[clang::flag_enum]] D3D11_CPU_ACCESS_FLAG;")
++cpp_quote("enum [[clang::flag_enum]] D3D11_RESOURCE_MISC_FLAG;")
++cpp_quote("enum [[clang::flag_enum]] D3D11_CLEAR_FLAG;")
++cpp_quote("#endif")
++
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11Asynchronous;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ ID3D11AuthenticatedChannel;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11BlendState;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11Buffer;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11ClassInstance;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11ClassLinkage;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11CommandList;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11ComputeShader;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11Counter;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ ID3D11CryptoSession;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11DepthStencilState;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11DepthStencilView;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11Device;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11DeviceChild;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11DeviceContext;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11DomainShader;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11GeometryShader;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11HullShader;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11InputLayout;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11PixelShader;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11Predicate;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11Query;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11RasterizerState;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11RenderTargetView;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11Resource;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11SamplerState;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11ShaderResourceView;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11Texture1D;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11Texture2D;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11Texture3D;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11UnorderedAccessView;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11VertexShader;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ ID3D11VideoContext;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ ID3D11VideoDecoder;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ ID3D11VideoDecoderOutputView;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ ID3D11VideoDevice;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ ID3D11VideoProcessor;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ ID3D11VideoProcessorEnumerator;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ ID3D11VideoProcessorInputView;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ ID3D11VideoProcessorOutputView;")
++cpp_quote("struct _Win32_SupportedOS_Windows7_ ID3D11View;")
++cpp_quote("#endif")
++
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ //
+ // D3D11 IDL

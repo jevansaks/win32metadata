@@ -1382,6 +1382,7 @@ public:
 
 
 extern "C"  {
+    _Win32_SupportedOS_Windows7_
     HRESULT STDAPICALLTYPE CreateVssExpressWriterInternal
         (
         _Out_ IVssExpressWriter **ppWriter

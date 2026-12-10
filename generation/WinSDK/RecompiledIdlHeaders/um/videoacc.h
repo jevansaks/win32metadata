@@ -72,6 +72,11 @@ extern "C"{
 /* interface __MIDL_itf_videoacc_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IAMVideoAccelerator;
+struct _Win32_SupportedOS_Windows2000_ IAMVideoAcceleratorNotify;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -156,7 +161,7 @@ EXTERN_C const IID IID_IAMVideoAcceleratorNotify;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IAMVideoAcceleratorNotify * This,
+            __RPC__in IAMVideoAcceleratorNotify * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -164,15 +169,15 @@ EXTERN_C const IID IID_IAMVideoAcceleratorNotify;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IAMVideoAcceleratorNotify * This);
+            __RPC__in IAMVideoAcceleratorNotify * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IAMVideoAcceleratorNotify * This);
+            __RPC__in IAMVideoAcceleratorNotify * This);
         
         DECLSPEC_XFGVIRT(IAMVideoAcceleratorNotify, GetUncompSurfacesInfo)
         HRESULT ( STDMETHODCALLTYPE *GetUncompSurfacesInfo )( 
-            IAMVideoAcceleratorNotify * This,
+            __RPC__in IAMVideoAcceleratorNotify * This,
             /* [annotation][in] */ 
             _In_  const GUID *pGuid,
             /* [annotation][out][in] */ 
@@ -180,13 +185,13 @@ EXTERN_C const IID IID_IAMVideoAcceleratorNotify;
         
         DECLSPEC_XFGVIRT(IAMVideoAcceleratorNotify, SetUncompSurfacesInfo)
         HRESULT ( STDMETHODCALLTYPE *SetUncompSurfacesInfo )( 
-            IAMVideoAcceleratorNotify * This,
+            __RPC__in IAMVideoAcceleratorNotify * This,
             /* [annotation][in] */ 
             _In_  DWORD dwActualUncompSurfacesAllocated);
         
         DECLSPEC_XFGVIRT(IAMVideoAcceleratorNotify, GetCreateVideoAcceleratorData)
         HRESULT ( STDMETHODCALLTYPE *GetCreateVideoAcceleratorData )( 
-            IAMVideoAcceleratorNotify * This,
+            __RPC__in IAMVideoAcceleratorNotify * This,
             /* [annotation][in] */ 
             _In_  const GUID *pGuid,
             /* [annotation][out] */ 
@@ -357,7 +362,7 @@ EXTERN_C const IID IID_IAMVideoAccelerator;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IAMVideoAccelerator * This,
+            __RPC__in IAMVideoAccelerator * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -365,15 +370,15 @@ EXTERN_C const IID IID_IAMVideoAccelerator;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IAMVideoAccelerator * This);
+            __RPC__in IAMVideoAccelerator * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IAMVideoAccelerator * This);
+            __RPC__in IAMVideoAccelerator * This);
         
         DECLSPEC_XFGVIRT(IAMVideoAccelerator, GetVideoAcceleratorGUIDs)
         HRESULT ( STDMETHODCALLTYPE *GetVideoAcceleratorGUIDs )( 
-            IAMVideoAccelerator * This,
+            __RPC__in IAMVideoAccelerator * This,
             /* [annotation][out][in] */ 
             _Inout_  LPDWORD pdwNumGuidsSupported,
             /* [annotation][out][in] */ 
@@ -381,7 +386,7 @@ EXTERN_C const IID IID_IAMVideoAccelerator;
         
         DECLSPEC_XFGVIRT(IAMVideoAccelerator, GetUncompFormatsSupported)
         HRESULT ( STDMETHODCALLTYPE *GetUncompFormatsSupported )( 
-            IAMVideoAccelerator * This,
+            __RPC__in IAMVideoAccelerator * This,
             /* [annotation][in] */ 
             _In_  const GUID *pGuid,
             /* [annotation][out][in] */ 
@@ -391,7 +396,7 @@ EXTERN_C const IID IID_IAMVideoAccelerator;
         
         DECLSPEC_XFGVIRT(IAMVideoAccelerator, GetInternalMemInfo)
         HRESULT ( STDMETHODCALLTYPE *GetInternalMemInfo )( 
-            IAMVideoAccelerator * This,
+            __RPC__in IAMVideoAccelerator * This,
             /* [annotation][in] */ 
             _In_  const GUID *pGuid,
             /* [annotation][in] */ 
@@ -401,7 +406,7 @@ EXTERN_C const IID IID_IAMVideoAccelerator;
         
         DECLSPEC_XFGVIRT(IAMVideoAccelerator, GetCompBufferInfo)
         HRESULT ( STDMETHODCALLTYPE *GetCompBufferInfo )( 
-            IAMVideoAccelerator * This,
+            __RPC__in IAMVideoAccelerator * This,
             /* [annotation][in] */ 
             _In_  const GUID *pGuid,
             /* [annotation][in] */ 
@@ -413,7 +418,7 @@ EXTERN_C const IID IID_IAMVideoAccelerator;
         
         DECLSPEC_XFGVIRT(IAMVideoAccelerator, GetInternalCompBufferInfo)
         HRESULT ( STDMETHODCALLTYPE *GetInternalCompBufferInfo )( 
-            IAMVideoAccelerator * This,
+            __RPC__in IAMVideoAccelerator * This,
             /* [annotation][out][in] */ 
             _Inout_  LPDWORD pdwNumTypesCompBuffers,
             /* [annotation][out] */ 
@@ -421,19 +426,19 @@ EXTERN_C const IID IID_IAMVideoAccelerator;
         
         DECLSPEC_XFGVIRT(IAMVideoAccelerator, BeginFrame)
         HRESULT ( STDMETHODCALLTYPE *BeginFrame )( 
-            IAMVideoAccelerator * This,
+            __RPC__in IAMVideoAccelerator * This,
             /* [annotation][in] */ 
             _In_  const AMVABeginFrameInfo *amvaBeginFrameInfo);
         
         DECLSPEC_XFGVIRT(IAMVideoAccelerator, EndFrame)
         HRESULT ( STDMETHODCALLTYPE *EndFrame )( 
-            IAMVideoAccelerator * This,
+            __RPC__in IAMVideoAccelerator * This,
             /* [annotation][in] */ 
             _In_  const AMVAEndFrameInfo *pEndFrameInfo);
         
         DECLSPEC_XFGVIRT(IAMVideoAccelerator, GetBuffer)
         HRESULT ( STDMETHODCALLTYPE *GetBuffer )( 
-            IAMVideoAccelerator * This,
+            __RPC__in IAMVideoAccelerator * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTypeIndex,
             /* [annotation][in] */ 
@@ -447,7 +452,7 @@ EXTERN_C const IID IID_IAMVideoAccelerator;
         
         DECLSPEC_XFGVIRT(IAMVideoAccelerator, ReleaseBuffer)
         HRESULT ( STDMETHODCALLTYPE *ReleaseBuffer )( 
-            IAMVideoAccelerator * This,
+            __RPC__in IAMVideoAccelerator * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTypeIndex,
             /* [annotation][in] */ 
@@ -455,7 +460,7 @@ EXTERN_C const IID IID_IAMVideoAccelerator;
         
         DECLSPEC_XFGVIRT(IAMVideoAccelerator, Execute)
         HRESULT ( STDMETHODCALLTYPE *Execute )( 
-            IAMVideoAccelerator * This,
+            __RPC__in IAMVideoAccelerator * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFunction,
             /* [annotation][in] */ 
@@ -473,7 +478,7 @@ EXTERN_C const IID IID_IAMVideoAccelerator;
         
         DECLSPEC_XFGVIRT(IAMVideoAccelerator, QueryRenderStatus)
         HRESULT ( STDMETHODCALLTYPE *QueryRenderStatus )( 
-            IAMVideoAccelerator * This,
+            __RPC__in IAMVideoAccelerator * This,
             /* [annotation][in] */ 
             _In_  DWORD dwTypeIndex,
             /* [annotation][in] */ 
@@ -483,7 +488,7 @@ EXTERN_C const IID IID_IAMVideoAccelerator;
         
         DECLSPEC_XFGVIRT(IAMVideoAccelerator, DisplayFrame)
         HRESULT ( STDMETHODCALLTYPE *DisplayFrame )( 
-            IAMVideoAccelerator * This,
+            __RPC__in IAMVideoAccelerator * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlipToIndex,
             /* [annotation][in] */ 

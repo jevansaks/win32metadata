@@ -1,0 +1,18 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/sdoias.idl b/generation/WinSDK/RecompiledIdlHeaders/um/sdoias.idl
+index c655cb47..117cf73e 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/sdoias.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/sdoias.idl
+@@ -1,3 +1,12 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ ISdo;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ ISdoCollection;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ ISdoDictionaryOld;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ ISdoMachine;")
++cpp_quote("struct _Win32_SupportedOS_Server2008_ ISdoServiceControl;")
++cpp_quote("#endif")
++
+ /////////////////////////////////////////////////////////////////////////////
+ // Copyright (c) Microsoft Corporation. All rights reserved.
+ //

@@ -107,6 +107,14 @@ extern "C"{
 /* interface __MIDL_itf_mobsync_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ ISyncMgrEnumItems;
+struct _Win32_SupportedOS_Windows2000_ ISyncMgrRegister;
+struct _Win32_SupportedOS_Windows2000_ ISyncMgrSynchronize;
+struct _Win32_SupportedOS_Windows2000_ ISyncMgrSynchronizeCallback;
+struct _Win32_SupportedOS_Windows2000_ ISyncMgrSynchronizeInvoke;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -221,7 +229,7 @@ EXTERN_C const IID IID_ISyncMgrSynchronizeCallback;
             /* [annotation][in] */ 
             _In_  ULONG cItems,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cItems)  const GUID *pItemIDs) = 0;
+            _In_reads_opt_(cItems)  const GUID *pItemIDs) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE EnableModeless( 
             /* [annotation][in] */ 
@@ -231,7 +239,7 @@ EXTERN_C const IID IID_ISyncMgrSynchronizeCallback;
             /* [annotation][in] */ 
             _In_  REFGUID ItemID,
             /* [annotation][unique][in] */ 
-            _In_  const SYNCMGRPROGRESSITEM *pSyncProgressItem) = 0;
+            _In_opt_  const SYNCMGRPROGRESSITEM *pSyncProgressItem) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE LogError( 
             /* [annotation][in] */ 
@@ -239,7 +247,7 @@ EXTERN_C const IID IID_ISyncMgrSynchronizeCallback;
             /* [annotation][in] */ 
             _In_  LPCWSTR pszErrorText,
             /* [annotation][unique][in] */ 
-            _In_  const SYNCMGRLOGERRORINFO *pSyncLogError) = 0;
+            _In_opt_  const SYNCMGRLOGERRORINFO *pSyncLogError) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE DeleteLogError( 
             /* [annotation][in] */ 
@@ -249,7 +257,7 @@ EXTERN_C const IID IID_ISyncMgrSynchronizeCallback;
         
         virtual HRESULT STDMETHODCALLTYPE EstablishConnection( 
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwszConnection,
+            _In_opt_  LPCWSTR pwszConnection,
             /* [annotation][in] */ 
             _In_  DWORD dwReserved) = 0;
         
@@ -304,7 +312,7 @@ EXTERN_C const IID IID_ISyncMgrSynchronizeCallback;
             /* [annotation][in] */ 
             _In_  ULONG cItems,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cItems)  const GUID *pItemIDs);
+            _In_reads_opt_(cItems)  const GUID *pItemIDs);
         
         DECLSPEC_XFGVIRT(ISyncMgrSynchronizeCallback, EnableModeless)
         HRESULT ( STDMETHODCALLTYPE *EnableModeless )( 
@@ -318,7 +326,7 @@ EXTERN_C const IID IID_ISyncMgrSynchronizeCallback;
             /* [annotation][in] */ 
             _In_  REFGUID ItemID,
             /* [annotation][unique][in] */ 
-            _In_  const SYNCMGRPROGRESSITEM *pSyncProgressItem);
+            _In_opt_  const SYNCMGRPROGRESSITEM *pSyncProgressItem);
         
         DECLSPEC_XFGVIRT(ISyncMgrSynchronizeCallback, LogError)
         HRESULT ( STDMETHODCALLTYPE *LogError )( 
@@ -328,7 +336,7 @@ EXTERN_C const IID IID_ISyncMgrSynchronizeCallback;
             /* [annotation][in] */ 
             _In_  LPCWSTR pszErrorText,
             /* [annotation][unique][in] */ 
-            _In_  const SYNCMGRLOGERRORINFO *pSyncLogError);
+            _In_opt_  const SYNCMGRLOGERRORINFO *pSyncLogError);
         
         DECLSPEC_XFGVIRT(ISyncMgrSynchronizeCallback, DeleteLogError)
         HRESULT ( STDMETHODCALLTYPE *DeleteLogError )( 
@@ -342,7 +350,7 @@ EXTERN_C const IID IID_ISyncMgrSynchronizeCallback;
         HRESULT ( STDMETHODCALLTYPE *EstablishConnection )( 
             __RPC__in ISyncMgrSynchronizeCallback * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwszConnection,
+            _In_opt_  LPCWSTR pwszConnection,
             /* [annotation][in] */ 
             _In_  DWORD dwReserved);
         
@@ -634,7 +642,7 @@ EXTERN_C const IID IID_ISyncMgrSynchronize;
             /* [annotation][in] */ 
             _In_  DWORD cbCookie,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbCookie)  const BYTE *lpCookie) = 0;
+            _In_reads_opt_(cbCookie)  const BYTE *lpCookie) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetHandlerInfo( 
             /* [annotation][out] */ 
@@ -660,7 +668,7 @@ EXTERN_C const IID IID_ISyncMgrSynchronize;
         
         virtual HRESULT STDMETHODCALLTYPE SetProgressCallback( 
             /* [annotation][unique][in] */ 
-            _In_  ISyncMgrSynchronizeCallback *lpCallBack) = 0;
+            _In_opt_  ISyncMgrSynchronizeCallback *lpCallBack) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE PrepareForSync( 
             /* [annotation][in] */ 
@@ -723,7 +731,7 @@ EXTERN_C const IID IID_ISyncMgrSynchronize;
             /* [annotation][in] */ 
             _In_  DWORD cbCookie,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbCookie)  const BYTE *lpCookie);
+            _In_reads_opt_(cbCookie)  const BYTE *lpCookie);
         
         DECLSPEC_XFGVIRT(ISyncMgrSynchronize, GetHandlerInfo)
         HRESULT ( STDMETHODCALLTYPE *GetHandlerInfo )( 
@@ -759,7 +767,7 @@ EXTERN_C const IID IID_ISyncMgrSynchronize;
         HRESULT ( STDMETHODCALLTYPE *SetProgressCallback )( 
             __RPC__in ISyncMgrSynchronize * This,
             /* [annotation][unique][in] */ 
-            _In_  ISyncMgrSynchronizeCallback *lpCallBack);
+            _In_opt_  ISyncMgrSynchronizeCallback *lpCallBack);
         
         DECLSPEC_XFGVIRT(ISyncMgrSynchronize, PrepareForSync)
         HRESULT ( STDMETHODCALLTYPE *PrepareForSync )( 
@@ -891,7 +899,7 @@ EXTERN_C const IID IID_ISyncMgrSynchronizeInvoke;
             /* [annotation][in] */ 
             _In_  DWORD cbCookie,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbCookie)  const BYTE *pCookie) = 0;
+            _In_reads_opt_(cbCookie)  const BYTE *pCookie) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE UpdateAll( void) = 0;
         
@@ -930,7 +938,7 @@ EXTERN_C const IID IID_ISyncMgrSynchronizeInvoke;
             /* [annotation][in] */ 
             _In_  DWORD cbCookie,
             /* [annotation][size_is][unique][in] */ 
-            _In_reads_(cbCookie)  const BYTE *pCookie);
+            _In_reads_opt_(cbCookie)  const BYTE *pCookie);
         
         DECLSPEC_XFGVIRT(ISyncMgrSynchronizeInvoke, UpdateAll)
         HRESULT ( STDMETHODCALLTYPE *UpdateAll )( 
@@ -1006,7 +1014,7 @@ EXTERN_C const IID IID_ISyncMgrRegister;
             /* [annotation][in] */ 
             _In_  REFCLSID clsidHandler,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwszDescription,
+            _In_opt_  LPCWSTR pwszDescription,
             /* [annotation][in] */ 
             _In_  DWORD dwSyncMgrRegisterFlags) = 0;
         
@@ -1053,7 +1061,7 @@ EXTERN_C const IID IID_ISyncMgrRegister;
             /* [annotation][in] */ 
             _In_  REFCLSID clsidHandler,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR pwszDescription,
+            _In_opt_  LPCWSTR pwszDescription,
             /* [annotation][in] */ 
             _In_  DWORD dwSyncMgrRegisterFlags);
         

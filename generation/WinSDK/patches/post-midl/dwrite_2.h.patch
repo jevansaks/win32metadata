@@ -1,0 +1,24 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dwrite_2.h b/generation/WinSDK/RecompiledIdlHeaders/um/dwrite_2.h
+index 2ad25e69..d5ad228b 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/dwrite_2.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/dwrite_2.h
+@@ -1,3 +1,18 @@
++#include <win32metadata_annotations.h>
++#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
++struct _Win32_SupportedOS_Windows81_ IDWriteColorGlyphRunEnumerator;
++struct _Win32_SupportedOS_Windows81_ IDWriteFactory2;
++struct _Win32_SupportedOS_Windows81_ IDWriteFont2;
++struct _Win32_SupportedOS_Windows81_ IDWriteFontFace2;
++struct _Win32_SupportedOS_Windows81_ IDWriteFontFallback;
++struct _Win32_SupportedOS_Windows81_ IDWriteFontFallbackBuilder;
++struct _Win32_SupportedOS_Windows81_ IDWriteRenderingParams2;
++struct _Win32_SupportedOS_Windows81_ IDWriteTextAnalyzer2;
++struct _Win32_SupportedOS_Windows81_ IDWriteTextFormat1;
++struct _Win32_SupportedOS_Windows81_ IDWriteTextLayout2;
++struct _Win32_SupportedOS_Windows81_ IDWriteTextRenderer1;
++#endif
++
+ //+--------------------------------------------------------------------------
+ //
+ //  Copyright (c) Microsoft Corporation.  All rights reserved.

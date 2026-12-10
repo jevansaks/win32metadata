@@ -1,3 +1,14 @@
+cpp_quote("#include <win32metadata_annotations.h>")
+cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IActivateAudioInterfaceAsyncOperation;")
+cpp_quote("struct _Win32_SupportedOS_Windows8_ IActivateAudioInterfaceCompletionHandler;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMMDevice;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMMDeviceCollection;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMMDeviceEnumerator;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMMEndpoint;")
+cpp_quote("struct _Win32_SupportedOS_WindowsVista_ IMMNotificationClient;")
+cpp_quote("#endif")
+
 //**@@@*@@@****************************************************
 //
 // Copyright (C) Microsoft Corporation. All rights reserved.
@@ -663,6 +674,7 @@ cpp_quote("// * a COM interface identifier")
 cpp_quote("// * activation parameters specific to the interface being activated")
 cpp_quote("// and asynchronously returns a pointer to the specified interface")
 cpp_quote("// ----------------------------------------------------------------------")
+cpp_quote("_Win32_SupportedOS_Windows8_")
 cpp_quote("STDAPI ActivateAudioInterfaceAsync(")
 cpp_quote("    _In_ LPCWSTR deviceInterfacePath,")
 cpp_quote("    _In_ REFIID riid,")

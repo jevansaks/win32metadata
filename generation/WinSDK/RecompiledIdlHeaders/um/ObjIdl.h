@@ -800,6 +800,42 @@ extern "C"{
 /* interface __MIDL_itf_objidl_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IAdviseSink;
+struct _Win32_SupportedOS_Windows2000_ IAdviseSink2;
+struct _Win32_SupportedOS_Windows8_ IApartmentShutdown;
+struct _Win32_SupportedOS_Windows2000_ IBindCtx;
+struct _Win32_SupportedOS_Windows2000_ IBlockingLock;
+struct _Win32_SupportedOS_Windows2000_ IClassActivator;
+struct _Win32_SupportedOS_Windows2000_ IDataAdviseHolder;
+struct _Win32_SupportedOS_Windows2000_ IDataObject;
+struct _Win32_SupportedOS_Windows2000_ IDirectWriterLock;
+struct _Win32_SupportedOS_Windows2000_ IEnumFORMATETC;
+struct _Win32_SupportedOS_Windows2000_ IEnumMoniker;
+struct _Win32_SupportedOS_Windows2000_ IEnumSTATDATA;
+struct _Win32_SupportedOS_Windows2000_ IEnumSTATSTG;
+struct _Win32_SupportedOS_Windows2000_ IFillLockBytes;
+struct _Win32_SupportedOS_Windows2000_ IForegroundTransfer;
+struct _Win32_SupportedOS_WindowsXP_ IInitializeSpy;
+struct _Win32_SupportedOS_Windows2000_ ILayoutStorage;
+struct _Win32_SupportedOS_Windows2000_ ILockBytes;
+struct _Win32_SupportedOS_Windows2000_ IMallocSpy;
+struct _Win32_SupportedOS_Windows2000_ IMessageFilter;
+struct _Win32_SupportedOS_Windows2000_ IMoniker;
+struct _Win32_SupportedOS_Windows2000_ IPersist;
+struct _Win32_SupportedOS_Windows2000_ IPersistFile;
+struct _Win32_SupportedOS_Windows2000_ IPersistStorage;
+struct _Win32_SupportedOS_Windows2000_ IPersistStream;
+struct _Win32_SupportedOS_Windows2000_ IProcessLock;
+struct _Win32_SupportedOS_Windows2000_ IProgressNotify;
+struct _Win32_SupportedOS_Windows2000_ IRootStorage;
+struct _Win32_SupportedOS_Windows2000_ IROTData;
+struct _Win32_SupportedOS_Windows2000_ IRunnableObject;
+struct _Win32_SupportedOS_Windows2000_ IRunningObjectTable;
+struct _Win32_SupportedOS_Windows2000_ IStorage;
+struct _Win32_SupportedOS_Windows2000_ ISurrogateService;
+#endif
 #include <winapifamily.h>
 #include <win32metadata_annotations.h>
 //+-------------------------------------------------------------------------
@@ -833,6 +869,47 @@ extern "C"{
 #endif
 #if ( _MSC_VER >= 1020 )
 #pragma once
+#endif
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IPipeByte;
+struct _Win32_SupportedOS_Windows2000_ IPipeDouble;
+struct _Win32_SupportedOS_Windows2000_ IPipeLong;
+#endif
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows8_ IAgileObject;
+struct _Win32_SupportedOS_Windows81_ IAgileReference;
+struct _Win32_SupportedOS_Windows2000_ ICallFactory;
+struct _Win32_SupportedOS_Windows2000_ ICancelMethodCalls;
+struct _Win32_SupportedOS_Windows2000_ IClientSecurity;
+struct _Win32_SupportedOS_Windows2000_ IComThreadingInfo;
+struct _Win32_SupportedOS_Windows2000_ IContext;
+struct _Win32_SupportedOS_Windows2000_ IEnumContextProps;
+struct _Win32_SupportedOS_Windows2000_ IEnumString;
+struct _Win32_SupportedOS_Windows2000_ IEnumUnknown;
+struct _Win32_SupportedOS_Windows2000_ IExternalConnection;
+struct _Win32_SupportedOS_Windows8_ IFastRundown;
+struct _Win32_SupportedOS_Windows2000_ IGlobalInterfaceTable;
+struct _Win32_SupportedOS_WindowsVista_ IGlobalOptions;
+struct _Win32_SupportedOS_Windows2000_ IInternalUnknown;
+struct _Win32_SupportedOS_Windows2000_ IMarshal;
+struct _Win32_SupportedOS_Windows8_ IMarshalingStream;
+struct _Win32_SupportedOS_Windows2000_ IMultiQI;
+struct _Win32_SupportedOS_Windows8_ INoMarshal;
+struct _Win32_SupportedOS_Windows2000_ IProcessInitControl;
+struct _Win32_SupportedOS_Windows2000_ IPSFactoryBuffer;
+struct _Win32_SupportedOS_Windows2000_ IRpcChannelBuffer;
+struct _Win32_SupportedOS_Windows2000_ IRpcOptions;
+struct _Win32_SupportedOS_Windows2000_ IRpcProxyBuffer;
+struct _Win32_SupportedOS_Windows2000_ IRpcStubBuffer;
+struct _Win32_SupportedOS_Windows2000_ IServerSecurity;
+struct _Win32_SupportedOS_Windows2000_ IStdMarshalInfo;
+struct _Win32_SupportedOS_Windows2000_ ISurrogate;
+struct _Win32_SupportedOS_Windows2000_ ISynchronize;
+struct _Win32_SupportedOS_Windows2000_ ISynchronizeContainer;
+struct _Win32_SupportedOS_Windows2000_ ISynchronizeEvent;
+struct _Win32_SupportedOS_Windows2000_ ISynchronizeHandle;
 #endif
 #include <winapifamily.h>
 #include <win32metadata_annotations.h>
@@ -2414,6 +2491,15 @@ void __RPC_STUB IEnumUnknown_RemoteNext_Stub(
 #endif 	/* __IEnumUnknown_INTERFACE_DEFINED__ */
 
 
+/* interface __MIDL_itf_objidl_0000_0011 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IEnumUnknown::Next, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_objidl_0000_0011_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_objidl_0000_0011_v0_0_s_ifspec;
+
 #ifndef __IEnumString_INTERFACE_DEFINED__
 #define __IEnumString_INTERFACE_DEFINED__
 
@@ -2562,6 +2648,16 @@ void __RPC_STUB IEnumString_RemoteNext_Stub(
 
 #endif 	/* __IEnumString_INTERFACE_DEFINED__ */
 
+
+/* interface __MIDL_itf_objidl_0000_0012 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IEnumString::Next, _Win32_PreserveResult_);
+_WIN32META_ANNOTATE_METHOD_(IEnumString::Skip, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_objidl_0000_0012_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_objidl_0000_0012_v0_0_s_ifspec;
 
 #ifndef __ISequentialStream_INTERFACE_DEFINED__
 #define __ISequentialStream_INTERFACE_DEFINED__
@@ -2712,6 +2808,16 @@ void __RPC_STUB ISequentialStream_RemoteWrite_Stub(
 
 #endif 	/* __ISequentialStream_INTERFACE_DEFINED__ */
 
+
+/* interface __MIDL_itf_objidl_0000_0013 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(ISequentialStream::Read, _Win32_PreserveResult_);
+_WIN32META_ANNOTATE_METHOD_(ISequentialStream::Write, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_objidl_0000_0013_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_objidl_0000_0013_v0_0_s_ifspec;
 
 #ifndef __IStream_INTERFACE_DEFINED__
 #define __IStream_INTERFACE_DEFINED__
@@ -10206,6 +10312,8 @@ void __RPC_STUB IEnumMoniker_RemoteNext_Stub(
 /* interface __MIDL_itf_objidl_0000_0065 */
 /* [local] */ 
 
+_WIN32META_ANNOTATE_METHOD_(IEnumMoniker::Next, _Win32_PreserveResult_);
+_WIN32META_ANNOTATE_METHOD_(IEnumMoniker::Skip, _Win32_PreserveResult_);
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */
 #pragma endregion
 #pragma region Desktop Family or OneCore Family
@@ -10797,6 +10905,15 @@ EXTERN_C const IID IID_IPersistStream;
 #endif 	/* __IPersistStream_INTERFACE_DEFINED__ */
 
 
+/* interface __MIDL_itf_objidl_0000_0069 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IPersistStream::IsDirty, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_objidl_0000_0069_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_objidl_0000_0069_v0_0_s_ifspec;
+
 #ifndef __IMoniker_INTERFACE_DEFINED__
 #define __IMoniker_INTERFACE_DEFINED__
 
@@ -11276,6 +11393,7 @@ void __RPC_STUB IMoniker_RemoteBindToStorage_Stub(
 /* interface __MIDL_itf_objidl_0000_0070 */
 /* [local] */ 
 
+_WIN32META_ANNOTATE_METHOD_(IMoniker::IsEqual, _Win32_PreserveResult_);
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */
 #pragma endregion
 #pragma region Desktop Family or OneCore Family
@@ -12178,6 +12296,15 @@ EXTERN_C const IID IID_IPersistFile;
 #endif 	/* __IPersistFile_INTERFACE_DEFINED__ */
 
 
+/* interface __MIDL_itf_objidl_0000_0074 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IPersistFile::IsDirty, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_objidl_0000_0074_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_objidl_0000_0074_v0_0_s_ifspec;
+
 #ifndef __IPersistStorage_INTERFACE_DEFINED__
 #define __IPersistStorage_INTERFACE_DEFINED__
 
@@ -12341,6 +12468,7 @@ EXTERN_C const IID IID_IPersistStorage;
 /* interface __MIDL_itf_objidl_0000_0075 */
 /* [local] */ 
 
+_WIN32META_ANNOTATE_METHOD_(IPersistStorage::IsDirty, _Win32_PreserveResult_);
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM) */
 #pragma endregion
 #pragma region Application Family or OneCore Family or Games Family
@@ -12768,6 +12896,15 @@ void __RPC_STUB IEnumFORMATETC_RemoteNext_Stub(
 
 #endif 	/* __IEnumFORMATETC_INTERFACE_DEFINED__ */
 
+
+/* interface __MIDL_itf_objidl_0000_0077 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IEnumFORMATETC::Next, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_objidl_0000_0077_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_objidl_0000_0077_v0_0_s_ifspec;
 
 #ifndef __IEnumSTATDATA_INTERFACE_DEFINED__
 #define __IEnumSTATDATA_INTERFACE_DEFINED__
@@ -14324,6 +14461,8 @@ void __RPC_STUB IDataObject_RemoteSetData_Stub(
 /* interface __MIDL_itf_objidl_0000_0082 */
 /* [local] */ 
 
+_WIN32META_ANNOTATE_METHOD_(IDataObject::GetCanonicalFormatEtc, _Win32_PreserveResult_);
+_WIN32META_ANNOTATE_METHOD_(IDataObject::QueryGetData, _Win32_PreserveResult_);
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */
 #pragma endregion
 #pragma region Desktop Family or OneCore Family or Games Family

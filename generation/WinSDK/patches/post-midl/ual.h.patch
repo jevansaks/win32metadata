@@ -1,0 +1,31 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ual.h b/generation/WinSDK/RecompiledIdlHeaders/um/ual.h
+index c54fe7f6..0569719f 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/ual.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/ual.h
+@@ -33,21 +33,25 @@ typedef struct tagUAL_DATA_BLOB
+     WCHAR               UserName[MAX_PATH];
+ } UAL_DATA_BLOB, *PUAL_DATA_BLOB;
+ 
++_Win32_SupportedOS_Windows8_
+ HRESULT
+ WINAPI
+ UalStart(
+     _In_ PUAL_DATA_BLOB Data);
+ 
++_Win32_SupportedOS_Windows8_
+ HRESULT
+ WINAPI
+ UalStop(
+     _In_ PUAL_DATA_BLOB Data);
+     
++_Win32_SupportedOS_Windows8_
+ HRESULT
+ WINAPI
+ UalInstrument(
+     _In_ PUAL_DATA_BLOB Data);
+     
++_Win32_SupportedOS_Windows8_
+ HRESULT
+ WINAPI
+ UalRegisterProduct(

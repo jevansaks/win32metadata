@@ -100,6 +100,15 @@ extern "C"{
 /* interface __MIDL_itf_textstor_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
+#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)
+struct _Win32_SupportedOS_Windows2000_ IAnchor;
+struct _Win32_SupportedOS_Windows2000_ ITextStoreACP;
+struct _Win32_SupportedOS_Windows8_ ITextStoreACP2;
+struct _Win32_SupportedOS_Windows2000_ ITextStoreACPSink;
+struct _Win32_SupportedOS_Windows2000_ ITextStoreAnchor;
+struct _Win32_SupportedOS_Windows2000_ ITextStoreAnchorSink;
+#endif
 #include <winapifamily.h>
 #pragma region Application Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP)
@@ -465,7 +474,7 @@ EXTERN_C const IID IID_ITextStoreACP;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs) = 0;
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RequestAttrsAtPosition( 
             /* [annotation][in] */ 
@@ -473,7 +482,7 @@ EXTERN_C const IID IID_ITextStoreACP;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags) = 0;
         
@@ -483,7 +492,7 @@ EXTERN_C const IID IID_ITextStoreACP;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags) = 0;
         
@@ -495,7 +504,7 @@ EXTERN_C const IID IID_ITextStoreACP;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][out] */ 
@@ -766,7 +775,7 @@ EXTERN_C const IID IID_ITextStoreACP;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs);
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs);
         
         DECLSPEC_XFGVIRT(ITextStoreACP, RequestAttrsAtPosition)
         HRESULT ( STDMETHODCALLTYPE *RequestAttrsAtPosition )( 
@@ -776,7 +785,7 @@ EXTERN_C const IID IID_ITextStoreACP;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags);
         
@@ -788,7 +797,7 @@ EXTERN_C const IID IID_ITextStoreACP;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags);
         
@@ -802,7 +811,7 @@ EXTERN_C const IID IID_ITextStoreACP;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][out] */ 
@@ -1169,7 +1178,7 @@ EXTERN_C const IID IID_ITextStoreACP2;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs) = 0;
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RequestAttrsAtPosition( 
             /* [annotation][in] */ 
@@ -1177,7 +1186,7 @@ EXTERN_C const IID IID_ITextStoreACP2;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags) = 0;
         
@@ -1187,7 +1196,7 @@ EXTERN_C const IID IID_ITextStoreACP2;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags) = 0;
         
@@ -1199,7 +1208,7 @@ EXTERN_C const IID IID_ITextStoreACP2;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][out] */ 
@@ -1464,7 +1473,7 @@ EXTERN_C const IID IID_ITextStoreACP2;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs);
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs);
         
         DECLSPEC_XFGVIRT(ITextStoreACP2, RequestAttrsAtPosition)
         HRESULT ( STDMETHODCALLTYPE *RequestAttrsAtPosition )( 
@@ -1474,7 +1483,7 @@ EXTERN_C const IID IID_ITextStoreACP2;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags);
         
@@ -1486,7 +1495,7 @@ EXTERN_C const IID IID_ITextStoreACP2;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags);
         
@@ -1500,7 +1509,7 @@ EXTERN_C const IID IID_ITextStoreACP2;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][out] */ 
@@ -2261,7 +2270,7 @@ EXTERN_C const IID IID_ITextStoreAnchor;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs) = 0;
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RequestAttrsAtPosition( 
             /* [annotation][in] */ 
@@ -2269,7 +2278,7 @@ EXTERN_C const IID IID_ITextStoreAnchor;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags) = 0;
         
@@ -2279,7 +2288,7 @@ EXTERN_C const IID IID_ITextStoreAnchor;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags) = 0;
         
@@ -2291,7 +2300,7 @@ EXTERN_C const IID IID_ITextStoreAnchor;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][out] */ 
@@ -2548,7 +2557,7 @@ EXTERN_C const IID IID_ITextStoreAnchor;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs);
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs);
         
         DECLSPEC_XFGVIRT(ITextStoreAnchor, RequestAttrsAtPosition)
         HRESULT ( STDMETHODCALLTYPE *RequestAttrsAtPosition )( 
@@ -2558,7 +2567,7 @@ EXTERN_C const IID IID_ITextStoreAnchor;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags);
         
@@ -2570,7 +2579,7 @@ EXTERN_C const IID IID_ITextStoreAnchor;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags);
         
@@ -2584,7 +2593,7 @@ EXTERN_C const IID IID_ITextStoreAnchor;
             /* [annotation][in] */ 
             _In_  ULONG cFilterAttrs,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
+            _In_reads_opt_(cFilterAttrs)  const TS_ATTRID *paFilterAttrs,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][out] */ 

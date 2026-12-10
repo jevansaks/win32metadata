@@ -481,12 +481,14 @@ RouterRegisterForPrintAsyncNotifications(
 
 
 
+_Win32_ImportLibrary_("SPOOLSS.dll")
 HRESULT
 WINAPI
 RouterUnregisterForPrintAsyncNotifications(
     _In_ HANDLE  hNotify
     );
 
+_Win32_ImportLibrary_("SPOOLSS.dll")
 HRESULT
 WINAPI
 RouterCreatePrintAsyncNotificationChannel(
@@ -498,12 +500,13 @@ RouterCreatePrintAsyncNotificationChannel(
     _Outptr_ IPrintAsyncNotifyChannel            **ppIAsynchNotification
     );
 
+_Win32_ImportLibrary_("SPOOLSS.dll")
 HRESULT
 WINAPI
 RouterGetPrintClassObject(
     _In_        PCWSTR   pPrinter,
     _In_        REFIID   riid,
-    _Outptr_ VOID     **ppv
+    _COM_Outptr_ VOID     **ppv
     );
 
 

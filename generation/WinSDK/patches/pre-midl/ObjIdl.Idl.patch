@@ -1,15 +1,70 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdl.Idl b/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdl.Idl
-index c7c6f492..d34f4e7e 100644
+index c7c6f492..35a32a10 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdl.Idl
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/ObjIdl.Idl
-@@ -1,4 +1,5 @@
+@@ -1,4 +1,43 @@
++cpp_quote("#include <win32metadata_annotations.h>")
++cpp_quote("#if defined(WIN32METADATA) && defined(__cplusplus) && !defined(CINTERFACE)")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAdviseSink;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IAdviseSink2;")
++cpp_quote("struct _Win32_SupportedOS_Windows8_ IApartmentShutdown;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IBindCtx;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IBlockingLock;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IClassActivator;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IDataAdviseHolder;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IDataObject;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IDirectWriterLock;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumFORMATETC;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumMoniker;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumSTATDATA;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IEnumSTATSTG;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IFillLockBytes;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IForegroundTransfer;")
++cpp_quote("struct _Win32_SupportedOS_WindowsXP_ IInitializeSpy;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ILayoutStorage;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ILockBytes;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMallocSpy;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMessageFilter;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IMoniker;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPersist;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPersistFile;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPersistStorage;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IPersistStream;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IProcessLock;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IProgressNotify;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IRootStorage;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IROTData;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IRunnableObject;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IRunningObjectTable;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ IStorage;")
++cpp_quote("struct _Win32_SupportedOS_Windows2000_ ISurrogateService;")
++cpp_quote("#endif")
++
++#include <win32metadata_annotations.h>
  cpp_quote("#include <winapifamily.h>")
 +cpp_quote("#include <win32metadata_annotations.h>")
  
  //+-------------------------------------------------------------------------
  //
-@@ -538,7 +539,7 @@ interface IMoniker : IPersistStream
+@@ -350,6 +389,8 @@ interface IEnumMoniker : IUnknown
+     HRESULT Clone(
+         [out] IEnumMoniker **ppenum);
+ }
++_Win32_AnnotateMethod_(IEnumMoniker::Next, _Win32_PreserveResult_)
++_Win32_AnnotateMethod_(IEnumMoniker::Skip, _Win32_PreserveResult_)
+ 
+ cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */")
+ #pragma endregion
+@@ -494,6 +535,7 @@ interface IPersistStream : IPersist
+     );
+ 
+ }
++_Win32_AnnotateMethod_(IPersistStream::IsDirty, _Win32_PreserveResult_)
+ 
+ [
+     object,
+@@ -538,7 +580,7 @@ interface IMoniker : IPersistStream
          [in, unique, annotation("_In_")] IBindCtx *pbc,
          [in, unique, annotation("_In_opt_")] IMoniker *pmkToLeft,
          [in, annotation("_In_")] REFIID riidResult,
@@ -18,7 +73,7 @@ index c7c6f492..d34f4e7e 100644
  
      [call_as(BindToObject)]
      HRESULT RemoteBindToObject(
-@@ -552,7 +553,7 @@ interface IMoniker : IPersistStream
+@@ -552,7 +594,7 @@ interface IMoniker : IPersistStream
          [in, unique, annotation("_In_")] IBindCtx *pbc,
          [in, unique, annotation("_In_opt_")] IMoniker *pmkToLeft,
          [in, annotation("_In_")] REFIID riid,
@@ -27,7 +82,15 @@ index c7c6f492..d34f4e7e 100644
  
      [call_as(BindToStorage)]
      HRESULT RemoteBindToStorage(
-@@ -759,7 +760,7 @@ interface IStorage : IUnknown
+@@ -619,6 +661,7 @@ interface IMoniker : IPersistStream
+         [out] DWORD *pdwMksys);
+ 
+ }
++_Win32_AnnotateMethod_(IMoniker::IsEqual, _Win32_PreserveResult_)
+ 
+ cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */")
+ #pragma endregion
+@@ -759,7 +802,7 @@ interface IStorage : IUnknown
          [in, string] const OLECHAR * pwcsName,
          [in, unique] IStorage *pstgDest,
          [in, string] const OLECHAR *pwcsNewName,
@@ -36,3 +99,36 @@ index c7c6f492..d34f4e7e 100644
  
      HRESULT Commit(
          [in] DWORD grfCommitFlags);
+@@ -852,6 +895,7 @@ interface IPersistFile : IPersist
+         [out] LPOLESTR *ppszFileName
+     );
+ }
++_Win32_AnnotateMethod_(IPersistFile::IsDirty, _Win32_PreserveResult_)
+ 
+ [
+     object,
+@@ -895,6 +939,7 @@ interface IPersistStorage : IPersist
+         void
+     );
+ }
++_Win32_AnnotateMethod_(IPersistStorage::IsDirty, _Win32_PreserveResult_)
+ 
+ cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM) */")
+ #pragma endregion
+@@ -1018,6 +1063,7 @@ midl_pragma warning( default: 2480 )
+     HRESULT Clone(
+         [out] IEnumFORMATETC **ppenum);
+ }
++_Win32_AnnotateMethod_(IEnumFORMATETC::Next, _Win32_PreserveResult_)
+ 
+ [
+     object,
+@@ -1479,6 +1525,8 @@ interface IDataObject : IUnknown
+         [out] IEnumSTATDATA **ppenumAdvise);
+ 
+ }
++_Win32_AnnotateMethod_(IDataObject::GetCanonicalFormatEtc, _Win32_PreserveResult_)
++_Win32_AnnotateMethod_(IDataObject::QueryGetData, _Win32_PreserveResult_)
+ 
+ cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */")
+ #pragma endregion
