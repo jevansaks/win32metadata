@@ -257,6 +257,12 @@ namespace ClangSharpSourceToWinmd
             private static void RemoveHeaderAssociation(List<AttributeSyntax> attributes) =>
                 attributes?.RemoveAll(attribute => attribute.Name.ToString() is "AssociatedEnum" or "AssociatedEnumAttribute");
 
+            private static bool MatchesAttributeName(AttributeSyntax attribute, string name, string suffix = "")
+            {
+                string attributeName = attribute.Name.ToString();
+                return attributeName == name + suffix || attributeName == name + "Attribute" + suffix;
+            }
+
             private static void VerifyOwnedRemaps(string fullName, string[] ownedNames,
                 SyntaxList<AttributeListSyntax> attributes, List<AttributeSyntax> remaps)
             {
@@ -265,11 +271,9 @@ namespace ClangSharpSourceToWinmd
                     var existing = attributes.SelectMany(list => list.Attributes)
                         .Where(attribute => attribute.Name.ToString() == ownedName).ToArray();
                     var matching = (remaps ?? Enumerable.Empty<AttributeSyntax>())
-                        .Where(remap => remap.Name.ToString() == ownedName ||
-                            remap.Name.ToString() == ownedName + "Attribute").ToArray();
+                        .Where(remap => MatchesAttributeName(remap, ownedName)).ToArray();
                     foreach (var remap in remaps ?? Enumerable.Empty<AttributeSyntax>())
-                        if (remap.Name.ToString() == ownedName + EncodeHelpers.AttributeToRemoveSuffix ||
-                            remap.Name.ToString() == ownedName + "Attribute" + EncodeHelpers.AttributeToRemoveSuffix)
+                        if (MatchesAttributeName(remap, ownedName, EncodeHelpers.AttributeToRemoveSuffix))
                             throw new FormatException($"{fullName}: legacy remap conflicts with native {ownedName}.");
                     // Parameterless enum markers are idempotent, unlike ordered repeated value facts.
                     bool matchingEnumMarker = (ownedName is "Flags" or "ScopedEnum") && existing.Length == 1 &&
@@ -779,12 +783,12 @@ namespace ClangSharpSourceToWinmd
                     VerifyOwnedRemaps(enumName, nativeEnumFacts, node.AttributeLists, listAttributes);
                     if (associatedConstants.Length != 0 && listAttributes != null)
                     {
-                        var legacy = listAttributes.Where(attribute => attribute.Name.ToString() is
-                            "AssociatedConstant" or "AssociatedConstantAttribute").ToArray();
-                        if (listAttributes.Any(attribute => attribute.Name.ToString() ==
-                            "AssociatedConstant" + EncodeHelpers.AttributeToRemoveSuffix) ||
+                        var legacy = listAttributes.Where(attribute => MatchesAttributeName(attribute, "AssociatedConstant")).ToArray();
+                        if (listAttributes.Any(attribute => MatchesAttributeName(attribute,
+                            "AssociatedConstant", EncodeHelpers.AttributeToRemoveSuffix)) ||
                             legacy.Length != 0 && (legacy.Length != associatedConstants.Length ||
-                            legacy.Select(attribute => attribute.ArgumentList?.ToString()).Distinct(StringComparer.Ordinal).Count() != legacy.Length ||
+                            legacy.Select(attribute => (attribute.ArgumentList?.Arguments.FirstOrDefault()?.Expression as LiteralExpressionSyntax)?
+                                .Token.ValueText).Distinct(StringComparer.Ordinal).Count() != legacy.Length ||
                             legacy.Any(attribute => attribute.ArgumentList?.Arguments.Count != 1 ||
                                 attribute.ArgumentList.Arguments[0].Expression is not LiteralExpressionSyntax literal ||
                                 !associatedConstants.Contains(literal.Token.ValueText, StringComparer.Ordinal))))

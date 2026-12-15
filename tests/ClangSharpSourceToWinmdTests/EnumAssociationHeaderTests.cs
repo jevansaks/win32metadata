@@ -36,7 +36,9 @@ namespace ClangSharpSourceToWinmdTests
                 var remaps = new Dictionary<string, string>();
                 if (mode.Legacy)
                     foreach (string name in new[] { "First", "Second", "Native" })
-                        remaps.Add(name, "[AssociatedConstant(\"LOOSE\")][AssociatedConstant(\"OTHER\")]");
+                        remaps.Add(name, mode.Header ?
+                            "[AssociatedConstantAttribute(\"OTHER\" )][AssociatedConstant(\"LOOSE\")]" :
+                            "[AssociatedConstant(\"LOOSE\")][AssociatedConstant(\"OTHER\")]");
                 string output = fixture.Emit(remaps);
                 Save(output, "loose-" + target + "-" + mode.Header + "-" + mode.Legacy);
                 using var pe = new PEReader(File.OpenRead(output));
@@ -79,7 +81,9 @@ namespace ClangSharpSourceToWinmdTests
         [DataRow("[AssociatedConstant(\"DIFFERENT\")]")]
         [DataRow("[AssociatedConstant(\"LOOSE\")]")]
         [DataRow("[AssociatedConstant(\"LOOSE\")][AssociatedConstant(\"LOOSE\")]")]
+        [DataRow("[AssociatedConstant(\"LOOSE\")][AssociatedConstant(\"LOOSE\" )]")]
         [DataRow("[-AssociatedConstant]")]
+        [DataRow("[-AssociatedConstantAttribute]")]
         public void ConflictingLegacyLooseAssociations_CannotReplaceNativeSet(string legacy)
         {
             using var fixture = new LastErrorHeaderTests.Fixture();
