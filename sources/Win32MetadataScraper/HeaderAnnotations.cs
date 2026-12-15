@@ -26,8 +26,6 @@ namespace Win32MetadataScraper
         private readonly List<(Decl Declaration, Attr Attribute, string Name)> constantAssociations = new();
         private readonly Dictionary<string, ClangSharp.Type> enumStorage = new(StringComparer.Ordinal);
         private readonly Dictionary<string, (string Version, Cursor Source)> supportedFunctions = new(StringComparer.Ordinal);
-        private readonly SupportedOSScopes supportedScopes = new();
-        private readonly HashSet<NamedDecl> supportedDeclarations = new();
         private readonly Dictionary<Decl, (string Version, Cursor Source)> explicitSupportedOS = new();
         public Dictionary<string, string> SupportedTypes { get; } = new(StringComparer.Ordinal);
         private readonly Dictionary<string, (string Module, Attr Attribute)> importLibraries = new(StringComparer.Ordinal);
@@ -179,7 +177,6 @@ namespace Win32MetadataScraper
 
         public void Visit(Decl declaration)
         {
-            this.supportedScopes.Visit(declaration);
             var markers = declaration.Attrs.Where(a => a.Kind == CX_AttrKind.CX_AttrKind_Annotate &&
                 (a.Spelling == Owner + "Method" || a.Spelling == Owner + "Field" ||
                 a.Spelling.StartsWith(Owner + "Parameter(", StringComparison.Ordinal))).ToArray();
@@ -191,9 +188,6 @@ namespace Win32MetadataScraper
                 this.carriers.Add((carrier, markers[0]));
                 return;
             }
-            if (declaration is NamedDecl named &&
-                (declaration is FunctionDecl or RecordDecl or EnumDecl or TypedefDecl))
-                this.supportedDeclarations.Add(named);
             if (declaration is FunctionDecl declaredFunction)
             {
                 string name = QualifiedName(declaredFunction);
@@ -630,8 +624,6 @@ namespace Win32MetadataScraper
             if (this.explicitSupportedOS.TryGetValue(declaration.CanonicalDecl, out var existing) && existing.Version != version)
                 throw Error(attribute, "Conflicting SupportedOSPlatform annotations on native redeclarations.");
             this.explicitSupportedOS[declaration.CanonicalDecl] = (version, attribute);
-            if (declaration is NamedDecl named)
-                this.supportedDeclarations.Add(named);
             foreach (var other in declaration.Attrs.Where(a => a.Kind == CX_AttrKind.CX_AttrKind_Annotate &&
                 a.Spelling.StartsWith(SupportedOSAnnotation.Prefix, StringComparison.Ordinal)))
             {
@@ -643,46 +635,27 @@ namespace Win32MetadataScraper
             }
         }
 
-        public void ResolveSupportedOS(TranslationUnit unit, NativeTypedefs typedefs, IReadOnlyList<string> arguments)
+        public void ResolveSupportedOS(NativeTypedefs typedefs)
         {
-            this.supportedScopes.Resolve(unit, arguments);
-            var resolved = new Dictionary<Decl, (NamedDecl Target, string Version, Cursor Source)>();
-            foreach (var target in this.supportedDeclarations)
+            foreach (var annotation in this.explicitSupportedOS)
             {
-                bool explicitAnnotation = this.explicitSupportedOS.TryGetValue(target.CanonicalDecl, out var fact);
-                if (!explicitAnnotation)
-                {
-                    if (target is FunctionDecl function && (function.HasBody || function.IsDefaulted || function.IsDeleted) ||
-                        target is VarDecl or EnumConstantDecl)
-                        continue;
-                    fact = this.supportedScopes.Default(target);
-                    if (fact.Version == null) continue;
-                }
+                var target = (NamedDecl)annotation.Key;
+                var fact = annotation.Value;
                 if (target is TypedefDecl alias && !typedefs.IsNominal(alias) && !IsDefiningCallback(alias))
-                {
-                    if (explicitAnnotation)
-                        throw SupportedError(fact.Source, "SupportedOSPlatform typedefs require a projected callback or selected native typedef; flattened aliases have no independent emitted use site.");
-                    continue;
-                }
-                if (resolved.TryGetValue(target.CanonicalDecl, out var previous) && previous.Version != fact.Version)
-                    throw SupportedError(fact.Source, "Conflicting SupportedOS defaults on native redeclarations; supply explicit availability.");
-                resolved[target.CanonicalDecl] = (target, fact.Version, fact.Source);
-            }
-            foreach (var fact in resolved.Values)
-            {
-                if (fact.Target is FunctionDecl &&
-                    this.functionDeclarations[QualifiedName(fact.Target)].Count != 1)
+                    throw SupportedError(fact.Source, "SupportedOSPlatform typedefs require a projected callback or selected native typedef; flattened aliases have no independent emitted use site.");
+                if (target is FunctionDecl &&
+                    this.functionDeclarations[QualifiedName(target)].Count != 1)
                     throw SupportedError(fact.Source, "SupportedOSPlatform on overloaded native names cannot be projected independently without annotating neighboring overloads.");
-                if (fact.Target is TypedefDecl alias && typedefs.IsNominal(alias))
-                    this.SupportedTypes[QualifiedName(alias)] = fact.Version;
-                else if (fact.Target is FunctionDecl && fact.Target is not CXXMethodDecl)
+                if (target is TypedefDecl nominal && typedefs.IsNominal(nominal))
+                    this.SupportedTypes[QualifiedName(nominal)] = fact.Version;
+                else if (target is FunctionDecl && target is not CXXMethodDecl)
                 {
-                    if (this.supportedFunctions.TryGetValue(fact.Target.Name, out var previous) && previous.Version != fact.Version)
+                    if (this.supportedFunctions.TryGetValue(target.Name, out var previous) && previous.Version != fact.Version)
                         throw SupportedError(fact.Source, "Conflicting SupportedOSPlatform on overloaded native names.");
-                    this.supportedFunctions[fact.Target.Name] = (fact.Version, fact.Source);
+                    this.supportedFunctions[target.Name] = (fact.Version, fact.Source);
                 }
                 else
-                    this.AddNativeFact((NamedDecl)fact.Target.CanonicalDecl,
+                    this.AddNativeFact(target,
                         NativePayload(SupportedOSAnnotation.Prefix + "(\"" + fact.Version + "\")"));
             }
         }

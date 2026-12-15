@@ -10,6 +10,7 @@
 #define _Win32_SetLastError_ _WIN32META_ANNOTATION_("SetLastError")
 #define _Win32_PreserveResult_ _WIN32META_ANNOTATION_("PreserveResult")
 #define _Win32_ImportLibrary_(module) _WIN32META_ANNOTATION_("ImportLibrary(" #module ")")
+// Compatibility transport for existing availability facts, not new SDK authoring.
 #define _WIN32META_OS_VERSION_Windows2000 "SupportedOSPlatform(\"windows5.0\")"
 #define _WIN32META_OS_VERSION_WindowsXP "SupportedOSPlatform(\"windows5.1.2600\")"
 #define _WIN32META_OS_VERSION_WindowsVista "SupportedOSPlatform(\"windows6.0.6000\")"
@@ -54,21 +55,6 @@
 #define _Win32_SupportedOS_Server2012_ _WIN32META_ANNOTATION_(_WIN32META_OS_VERSION(Server2012))
 #define _Win32_SupportedOS_Server2016_ _WIN32META_ANNOTATION_(_WIN32META_OS_VERSION(Server2016))
 
-#if defined(WIN32METADATA) && defined(__clang__)
-#if defined(__cplusplus)
-#define _WIN32META_OS_MARKER_(message) static_assert(1, message);
-#else
-#define _WIN32META_OS_MARKER_(message) _Static_assert(1, message);
-#endif
-// Compiler declarations retain expansion/include identity, including in a PCH.
-// Unlike pragma attributes, these markers neither accumulate nor cross includes.
-#define _Win32_SupportedOS_BEGIN_(os) \
-    _WIN32META_OS_MARKER_("Win32Metadata.SupportedOSBegin:" "Win32Metadata." _WIN32META_OS_VERSION(os))
-#define _Win32_SupportedOS_END_() _WIN32META_OS_MARKER_("Win32Metadata.SupportedOSEnd")
-#else
-#define _Win32_SupportedOS_BEGIN_(os)
-#define _Win32_SupportedOS_END_()
-#endif
 #define _Win32_Retval_ _WIN32META_ANNOTATION_("RetVal")
 #define _Win32_Retained_ _WIN32META_ANNOTATION_("Retained")
 #define _Win32_ContainsInteriorPointers_ _WIN32META_ANNOTATION_("ContainsInteriorPointers")

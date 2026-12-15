@@ -230,26 +230,20 @@ same-allocation relationship from the API contract, not infer it from pointer fi
 
 ### Records, interfaces, and enums
 
-Attributes appear between the declaration keyword and name.
+Use existing native attributes where available, such as flags on enums:
 
 ```cpp
-struct _Win32_SupportedOS_10240_ DESCRIPTION {
-    DWORD cbSize;
-};
-```
-
-```cpp
-enum class _Win32_SupportedOS_10240_ [[clang::flag_enum]] OPTION : unsigned long {
+enum class [[clang::flag_enum]] OPTION : unsigned long {
     OPTION_NONE = 0,
 };
 ```
 
 ### Typedefs and callback aliases
 
-Type metadata precedes the typedef.
+Type metadata precedes the complete typedef declaration. Callback identity comes
+from native typedef relationships, without a custom availability annotation:
 
 ```cpp
-_Win32_SupportedOS_10240_
 typedef BOOL(WINAPI *PUBLIC_CALLBACK)(DWORD value);
 ```
 
@@ -293,11 +287,13 @@ Scalar typedef identity is not recovered by this callback layer. `VARTYPE` is
 `VARENUM` declaration. PInvokeGenerator erases its named declaration while retaining
 16-bit use-site storage. The existing `autoTypes` path creates wrapper structs
 from configuration; it is not an AST scalar-typedef transport. Recovering scalar
-identity and genuine `_Win32_AlsoUsableFor_` metadata on such typedefs therefore
-requires a separate emission capability. Those sidecars remain, and owned
-typedef annotations are still diagnosed rather than silently lost. Alias chains,
+identity and genuine `_Win32_AlsoUsableFor_` metadata on such typedefs uses the
+separate native-typedef emission layer, not callback recovery. Remaining sidecars
+are unchanged here, and unsupported typedef annotations are diagnosed rather than
+silently lost. Alias chains,
 namespace-qualified callback identity, annotated alias declarations, synthetic
-enums, namespace coloring, and handle/producer representation are not claimed here.
+enums, namespace coloring, and handle/producer representation are not claimed by
+this callback recovery layer.
 
 ## Attribute solution matrix
 
@@ -305,7 +301,7 @@ enums, namespace coloring, and handle/producer representation are not claimed he
 | --- | --- | --- |
 | `SetLastError` / P/Invoke `SupportsLastError` | `_Win32_SetLastError_` | Function. No existing SAL annotation means that an API sets thread last error; sets the ECMA-335 P/Invoke flag. |
 | P/Invoke module override | `_Win32_ImportLibrary_("name.dll")` | Function. Overrides import-library scan results. |
-| `SupportedOSPlatform("windows...")` | One fixed `_Win32_SupportedOS_*_` macro from the menu below, or `_Win32_SupportedOS_BEGIN_(os)` / `_Win32_SupportedOS_END_()` for a [scoped default](#scoped-supportedos-defaults) | Function, method, record, enum, or typedef. The macro expands to the canonical version string so authors cannot mistype it. An explicit declaration annotation overrides scoped defaults. |
+| `SupportedOSPlatform("windows...")` | Native version guards such as `NTDDI_VERSION` and `_WIN32_WINNT`; inference is not implemented yet | Do not introduce custom declaration annotations or scoped defaults. Existing explicit payloads remain [compatibility transport](#supported-os-native-guards-and-compatibility), not the future authoring strategy. |
 | preserve exact return/result | `_Win32_PreserveResult_` | Function or method. The projection must preserve the exact result; COM metadata uses standard `MethodImplAttributes.PreserveSig`. |
 | `RAIIFree("CloseX")` and repeated `InvalidHandleValue(value)` | `_Win32_RAIIFree_(CloseX, invalid...)` | Producer function/method return or output parameter only. The first argument identifies the cleanup function. The remaining arguments are optional integer literals or object-like macros such as `INVALID_HANDLE_VALUE`. The consumer resolves macros in the declaration's preprocessor context, evaluates each constant expression, and emits one `RAIIFree` attribute plus one `InvalidHandleValue` attribute for each supplied invalid value. |
 | `NullNullTerminated` | Existing SAL `_NullNull_terminated_` | Return, parameter, field, or typedef. No custom annotation is required. |
@@ -322,10 +318,23 @@ enums, namespace coloring, and handle/producer representation are not claimed he
 | scoped enum | Native `enum class` | Emitted as `ScopedEnum`. Existing scoped SDK enums are supported, but synthetic bags of constants use ordinary unscoped enums. |
 | flags enum | `[[clang::flag_enum]]` | Enum. Emitted with flags semantics. |
 
-### Supported OS macro menu
+### Supported OS: native guards and compatibility
 
-The annotation header defines only the versions currently present in
-`supportedOS.rsp`. Each per-declaration macro expands to a fixed annotation payload:
+Following [microsoft/win32metadata#2408](https://github.com/microsoft/win32metadata/pull/2408),
+derive availability from existing native `#if`/`#ifdef` version guards rather than
+custom SupportedOS annotations, either per declaration or BEGIN/END scopes.
+Where SDK guards disagree with documented availability, correct the guards rather
+than introducing a second authored version floor.
+
+Guard inference is not implemented in this reader. Parsing an active declaration
+does not establish the conditions under which it exists; header/legacy parity is
+not proof of guard inference. Keep remaining `supportedOS.rsp` entries until
+inference coverage and discrepancy review justify their retirement. Legacy values
+must not become fallback inputs to the new inference path.
+
+The annotation header retains the following fixed macros solely to transport
+already-authored availability facts during the transition. Each expands to the
+existing canonical payload; this is not a menu for new SDK authoring:
 
 ```cpp
 _Win32_SupportedOS_Windows2000_
@@ -350,138 +359,21 @@ _Win32_SupportedOS_Server2012_
 _Win32_SupportedOS_Server2016_
 ```
 
-New versions require a reviewed entry in the canonical version table and the
-corresponding fixed macro, rather than a free-form version on individual declarations
-or scopes. The scope lookup must share that table, not introduce a divergent
-version menu.
-
-The current explicit-availability implementation and its final-winmd coverage are
+The compatibility reader's implementation and final-winmd coverage are
 documented in [SDK header patches](../../sdk_patches.md#explicit-supported-os-availability).
-Direct callback-pointer typedefs have an emitted delegate use site; scalar typedefs,
-record/enum aliases, and callback typedef aliases do not gain independent identity
-in this layer. Ordinary function facts merge into the existing generator attribute
-configuration so earlier declarations in another header do not lose availability.
-Unsupported typedef targets and late-only method annotations fail explicitly rather
-than treating AST acceptance as projection support.
+Existing explicit facts resolve across canonical native redeclarations and named
+Method carriers without container-to-member inheritance. Functions merge into the
+existing generator attribute configuration; methods and other supported declarations
+use the existing native payload transport. Defining callbacks and native typedefs
+already selected for nominal emission retain their emitted use sites. Flattened
+aliases, unsupported targets, conflicting facts, and overloaded native names fail
+with source locations rather than silently losing or spreading availability.
+This layer does not add nominal identity or change callback alias recovery.
 
 Existing compiler/SAL facts remain the preferred source for attributes already expressed
 by native syntax, including `noreturn`, architecture guards, alignment, native typedef
 identity, bitfields, UUIDs, packing, parameter direction, optionality, and array sizes.
 The custom annotations are fallbacks where existing syntax is absent or wrong.
-
-### Scoped SupportedOS defaults
-
-`_Win32_SupportedOS_BEGIN_(WindowsVista)` pushes an authored supported-OS default;
-`_Win32_SupportedOS_END_()` pops it and restores the enclosing default. Nested scopes
-override, rather than combine, defaults. An explicit per-declaration
-`_Win32_SupportedOS_*_` annotation wins over every scoped default. The innermost
-applicable scope wins otherwise, not the greatest version.
-
-Implementations must provide end-to-end reader resolution before enabling scope
-authoring. Scopes factor reviewed availability facts already being migrated; grouping
-declarations must not infer new OS floors. The emitted annotation remains the existing
-`SupportedOSPlatform` payload; no new emitted metadata schema or runtime attribute is
-required.
-
-#### Macro definition
-
-The `_Win32_SupportedOS_BEGIN_` argument is a token from the existing per-declaration
-menu, without the `_Win32_SupportedOS_` prefix or trailing underscore. This definition
-illustrates the Vista and Windows7 entries of the shared canonical version table,
-including their per-declaration spellings. The complete table must retain
-the other reviewed entries above. `_WIN32META_ANNOTATION_` is the existing transport
-helper.
-
-```cpp
-#define _WIN32META_OS_STRINGIFY_RAW(...) #__VA_ARGS__
-#define _WIN32META_OS_STRINGIFY(...) _WIN32META_OS_STRINGIFY_RAW(__VA_ARGS__)
-#define _WIN32META_OS_PRAGMA(...) _Pragma(_WIN32META_OS_STRINGIFY(__VA_ARGS__))
-
-#define _WIN32META_OS_VERSION_WindowsVista "SupportedOSPlatform(\"windows6.0.6000\")"
-#define _WIN32META_OS_VERSION_Windows7 "SupportedOSPlatform(\"windows6.1\")"
-#define _WIN32META_OS_VERSION_RAW(os) _WIN32META_OS_VERSION_##os
-#define _WIN32META_OS_VERSION(os) _WIN32META_OS_VERSION_RAW(os)
-
-#define _Win32_SupportedOS_WindowsVista_ \
-    _WIN32META_ANNOTATION_(_WIN32META_OS_VERSION(WindowsVista))
-#define _Win32_SupportedOS_Windows7_ \
-    _WIN32META_ANNOTATION_(_WIN32META_OS_VERSION(Windows7))
-
-#if defined(WIN32METADATA) && defined(__clang__)
-#define _Win32_SupportedOS_BEGIN_(os) \
-    _WIN32META_OS_PRAGMA(clang attribute win32_os.push( \
-        __attribute__((annotate(_WIN32META_OS_VERSION(os)))), \
-        apply_to = any(function, record, enum, type_alias)))
-#define _Win32_SupportedOS_END_() \
-    _WIN32META_OS_PRAGMA(clang attribute win32_os.pop)
-#else
-#define _Win32_SupportedOS_BEGIN_(os)
-#define _Win32_SupportedOS_END_()
-#endif
-```
-
-The two-stage variadic stringification expands the payload before `_Pragma`
-stringification; the two-stage token lookup also permits an OS token supplied by a
-macro. Push and pop use the same `win32_os` pragma namespace. Both public scope macros
-are empty outside Clang metadata compilation, including ordinary MSVC builds with or
-without `WIN32METADATA`; the fixed declaration macros retain their existing no-op
-behavior.
-
-ClangSharp 21.1.8.4 with native Clang 21.1.8 supports this namespaced pragma transport.
-The subject filter is exactly `any(function, record, enum, type_alias)`: `typedef` is
-not a valid pragma matcher; `type_alias` covers genuine typedefs and callback typedefs.
-C++ `using` aliases can reach the compiler AST, but the current reader does not support
-`TypeAliasDecl`; the matcher alone does not establish end-to-end alias support.
-
-#### Nesting and applicability
-
-These APIs are fictional; comments describe the effective metadata after reader
-resolution, not a change to native declarations:
-
-```cpp
-void ExampleBeforeScope(void); // No scoped default.
-
-_Win32_SupportedOS_BEGIN_(WindowsVista)
-void ExampleVista(void); // Vista default.
-
-_Win32_SupportedOS_BEGIN_(Windows7)
-void ExampleWindows7(void); // Windows7 default.
-_Win32_SupportedOS_Windows8_
-void ExampleExplicitWindows8(void); // Explicit Windows8 wins.
-_Win32_SupportedOS_END_()
-
-void ExampleVistaAgain(void); // Vista default restored.
-_Win32_SupportedOS_END_()
-
-void ExampleAfterScope(void); // No scoped default.
-```
-
-A default applies to eligible declarations lexically inside the scope in the same
-physical header/expansion file and include instance. Eligible COM methods and nested
-types receive the default independently when their declarations are within that scope.
-An annotation on a record or interface alone does not imply inheritance by its members;
-parameters and fields are not scope targets.
-
-An included header does not inherit the including header's default. It may establish
-its own balanced scopes. A declaration-producing macro is evaluated at its expansion
-file and include instance, not merely the file where its replacement text was spelled.
-Pair every `BEGIN` and `END` within the same file and include instance, balanced in
-each active preprocessing path; an included file cannot pop its caller's scope.
-
-#### Future acceptance coverage
-
-These are implementation acceptance cases, not completed broad validation. The small
-x64 transport/final-winmd fixture does not establish cross-architecture, full-SDK, or
-PCH behavior.
-
-| Case | Required result |
-| --- | --- |
-| Nesting and explicit precedence | Verify Vista -> Windows7 -> Vista -> no default, plus before/after absence and an explicit later-version annotation inside a scope. Also nest an earlier version inside a later one and use an earlier explicit value: lexical/explicit precedence must win, not greatest-version selection. |
-| Pairing and diagnostics | Cover active/inactive conditional paths, unknown tokens, unmatched pops, unclosed scopes, cross-file pairing, invalid targets, and conflicting explicit annotations. Errors retain source locations. |
-| Includes and expansions | Cover transitive and repeated includes, independently scoped included headers, and declaration-producing macros expanded in another file. No caller-default leakage or lost genuine explicit annotations. |
-| Declaration shapes | Cover C and C++ functions, records, enums, genuine typedefs/callbacks, eligible nested types, and COM methods, without inferring member inheritance from a container annotation. Do not count AST-only C++ `using` coverage as reader support. |
-| Native no-op behavior | Compile ordinary C/C++ with MSVC with and without `WIN32METADATA`, and Clang without it. Preserve native types, layouts, calling conventions, symbols, and vtables. |
-| Final metadata | Read back effective annotations and required absence from final x86, x64, and ARM64 winmds, including COM methods and callbacks. Validate full-SDK and PCH/include reuse separately rather than extrapolating from a small fixture. |
 
 ### Vocabulary not included in the initial implementation
 
@@ -615,7 +507,7 @@ duplicating the complete scan-derived mapping.
 | Existing source | Header representation |
 | --- | --- |
 | `WithSetLastError.rsp` | `_Win32_SetLastError_` on each function. |
-| `supportedOS.rsp` | The matching fixed `_Win32_SupportedOS_*_` macro on the owning declaration, or a reviewed [scoped default](#scoped-supportedos-defaults) in the owning header after reader support and acceptance coverage exist. |
+| `supportedOS.rsp` | Future native version-guard inference. Retain remaining entries until inference coverage and discrepancy review are ready; existing explicit facts are compatibility only, not a further custom-annotation migration. |
 | `libMappingsManual.rsp` | `_Win32_ImportLibrary_`; scanning remains default. |
 | `libMappings.rsp` | Import-library scan, with header override only where needed. |
 | `autoTypes.json` | Move cleanup and invalid-value semantics to producer returns/output parameters; no typedef ownership and no pseudo handles. |

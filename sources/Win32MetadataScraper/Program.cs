@@ -137,8 +137,7 @@ class Program
 
             var translationFlags = CXTranslationUnit_IncludeAttributedTypes
                                  | CXTranslationUnit_VisitImplicitAttributes;
-            // PCH identities need their serialized records. Ordinary includes use
-            // native inclusion stacks without sending every macro to the generator.
+            // Retain records for PCH consumption and explicitly requested macro bindings.
             if (clangArgs.Contains("-include-pch", StringComparer.Ordinal) ||
                 configOptions.HasFlag(PInvokeGeneratorConfigurationOptions.GenerateMacroBindings))
                 translationFlags |= CXTranslationUnit_DetailedPreprocessingRecord;
@@ -283,7 +282,7 @@ class Program
             }
             nativeTypedefs.Configure(settings.GetValueOrDefault("--native-typedef") ?? new List<string>(),
                 ns, traversalNames, mergedRemaps, callbackTypes, allExcludes);
-            annotations.ResolveSupportedOS(translationUnit, nativeTypedefs, clangArgs);
+            annotations.ResolveSupportedOS(nativeTypedefs);
             annotations.MergeSupportedFunctions(supportedAttributes, mergedRemaps);
             annotations.MergeNativeFacts(supportedAttributes, allExcludes);
             settings["--with-type"] = callbackTypes.Select(pair => $"{pair.Key}={pair.Value}").ToList();

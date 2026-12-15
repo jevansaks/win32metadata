@@ -338,8 +338,6 @@ generate-cpp-attributes
             }
 
             public string NativeObject => Path.Combine(this.directory, "abi.obj");
-            public string OrdinaryNativeObject => Path.Combine(this.directory, "ordinary.obj");
-            public string MetadataNativeObject => Path.Combine(this.directory, "metadata.obj");
 
             public void AssertNativeAbi(string arch, int pointerSize, string language, string additionalDeclarations = "")
             {
