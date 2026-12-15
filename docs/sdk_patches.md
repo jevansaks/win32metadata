@@ -915,9 +915,16 @@ winmd; this migration does not add SDK scrapes or paired benchmark builds.
 
 ## Explicit supported-OS availability
 
-The explicit-availability layer reuses the specification's fixed
-`_Win32_SupportedOS_*_` menu, with no scoped defaults or new representation.
-It moves 178 distinct `supportedOS.rsp` facts to 182 native declarations:
+Following [microsoft/win32metadata#2408](https://github.com/microsoft/win32metadata/pull/2408),
+future availability is derived from native version guards, not custom declaration
+annotations or scoped defaults. Guard inference is not implemented here.
+The existing fixed `_Win32_SupportedOS_*_` macros and canonical payloads remain
+compatibility transport for already-authored facts; they do not authorize further
+annotation migration. Remaining sidecars stay until inference coverage and
+discrepancy review justify retirement, without becoming fallback inputs to that path.
+
+The earlier explicit-availability pilot moved 178 distinct `supportedOS.rsp` facts
+to 182 native declarations:
 38 WinHTTP functions, all 16 sidecar-backed error-handling functions, all five
 handle functions, 82 `combaseapi.h` functions, 35 `objbase.h` functions, and
 the `IMalloc`, `ISequentialStream`, and `IStream` interface identities in both
@@ -925,9 +932,9 @@ the `IMalloc`, `ISequentialStream`, and `IStream` interface identities in both
 `CoFileTimeNow` is declared in both COM function owners and carries the same fact
 at both declarations. The three interfaces share definition guards across their
 two header owners, so both must receive the fact regardless of include order.
-Only the exact matching sidecar lines are retired.
+Only the exact matching sidecar lines were retired.
 Functions with no existing availability fact remain unannotated; native version
-guards alone do not authorize an inferred minimum version.
+guards are not yet interpreted by this reader.
 
 The selected owners contain no sidecar-backed native enum, plain record, callback
 typedef, or individual COM-method availability to retire. No unrelated API fact is
@@ -943,7 +950,7 @@ header supplies an earlier unannotated declaration (as with `PropVariantCopy`),
 without requiring a second SDK parse or annotation patches on every redeclaration.
 Ordinary MSVC C/C++ builds, including `WIN32METADATA` without Clang, see empty helpers.
 
-COM availability is authored only in `pre-midl/ObjIdlbase.Idl.patch` alongside
+The pilot's COM availability is preserved in `pre-midl/ObjIdlbase.Idl.patch` alongside
 the existing pre-MIDL parameter edits. Its existing `cpp_quote` block emits
 C++-only annotated forward declarations of the three existing interface identities;
 Clang propagates the attributes to their definitions. `ObjIdl.Idl` textually includes
@@ -961,20 +968,19 @@ architectures and compare object bytes apart from the COFF timestamp.
 
 Concrete pre-existing projection boundaries remain explicit:
 
-- Scalar typedefs, record/enum aliases, and aliases of callback typedefs have no
-  independent projected availability use site. Annotating them fails; annotate the
-  owning record/enum or the direct callback-pointer typedef instead. This layer
-  does not add scalar identity or change callback alias recovery.
-- An ordinary function annotation can appear after an unannotated declaration;
-  final-winmd tests cover an earlier header and remapped public names. A method
-  annotation must be on its first native method declaration; late-only method
-  annotations are not reliably transported by PInvokeGenerator and fail at the
-  native source location instead of being silently dropped.
+- Defining callbacks and native typedefs already selected for nominal emission
+  retain availability at their emitted use sites. Flattened aliases have no
+  independent use site and fail with source locations. This layer does not add
+  scalar identity or change callback alias recovery.
+- Explicit facts resolve across canonical native redeclarations and named Method
+  carriers. Final-winmd fixtures cover earlier unannotated function declarations,
+  remapped public names, and Method carriers without container-to-member inheritance.
+  Overloaded native names fail rather than applying a name selector to neighbors.
 - Ordinary legacy `SupportedOSPlatform` cleanup still removes attributes from
   interface methods. An explicitly authored native method annotation uses the
   owned transport and survives at the emitted method, not its return parameter.
-- Scoped defaults remain later work; AST acceptance alone is not final-winmd
-  coverage or authorization to add a new availability floor.
+- Custom availability scopes are withdrawn, not deferred authoring work. AST
+  acceptance alone is not final-winmd coverage or evidence of guard inference.
 
 ## Result and lifetime marker support
 

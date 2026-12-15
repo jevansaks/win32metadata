@@ -6,7 +6,23 @@
 
 ---
 
-## Executive Summary
+## Current SupportedOS decision
+
+[microsoft/win32metadata#2408](https://github.com/microsoft/win32metadata/pull/2408)
+supersedes the original custom OS-version annotation proposal: derive availability
+from native `NTDDI_VERSION`, `_WIN32_WINNT`, and related guards. Correct SDK guards
+where they disagree with documented availability; do not introduce custom
+per-declaration annotations or BEGIN/END scopes.
+
+Guard inference is not implemented yet. Existing canonical explicit payloads remain
+compatibility transport so already-authored facts are not erased during the
+transition. Keep remaining `supportedOS.rsp` entries until inference coverage and
+discrepancy review justify retirement; they are not fallback inputs to the future
+inference path. The historical compiler experiments below demonstrate annotation
+transport, not guard-derived availability or authorization for further migration.
+See the [current specification](shift-left-annotation-spec.md#supported-os-native-guards-and-compatibility).
+
+## Executive Summary (March 2026 proposal)
 
 Win32metadata currently defines critical API semantics — RAII handles, enum groupings,
 SetLastError behavior, OS version support, and more — in **sidecar files** (`.rsp`, `.json`)
@@ -18,7 +34,7 @@ to ingested SDK headers until the official SDK adopts them.
 **Key finding (March 2026):** ClangSharp v18+ (via PR [#552](https://github.com/dotnet/ClangSharp/pull/552))
 added `[NativeAnnotation("...")]` support that preserves `__attribute__((annotate(...)))`
 on **all declaration types** — functions, parameters, struct fields, and return values.
-This repo currently pins v17.0.1 which only supports parameter-level annotations.
+At the time of this proposal, the repo pinned v17.0.1, which only supported parameter-level annotations.
 **Upgrading ClangSharp to v18+ unblocks the entire shift-left strategy with no
 workarounds or extraction tools needed.**
 
@@ -205,9 +221,6 @@ compilation pattern:
 // Function calls SetLastError on failure
 #define _Sets_last_error_              _W32M_anno0("setlasterror")
 
-// Minimum OS version required (e.g., "10.0.19041")
-#define _Min_os_version_(ver)          _W32M_anno1("minversion", #ver)
-
 // Function's return value must be freed with the named function
 #define _Must_close_with_(func)        _W32M_anno1("raiifree", #func)
 
@@ -321,7 +334,6 @@ private AttributeSyntax ProcessWin32MetadataAnnotation(string annotation)
         "raiifree"        => MakeAttribute("RAIIFree", value),
         "closeapi"        => MakeAttribute("RAIIFree", value),
         "invalidhandle"   => MakeAttribute("InvalidHandleValue", long.Parse(value)),
-        "minversion"      => MakeAttribute("SupportedOSPlatform", $"windows{value}"),
         "comoutptr"       => MakeAttribute("ComOutPtr"),
         "donotrelease"    => MakeAttribute("DoNotRelease"),
         "notnullterm"     => MakeAttribute("NotNullTerminated"),
@@ -353,7 +365,7 @@ These express *semantic properties of the API* and should be in the headers.
 | Class | Current Location | Header Annotation | Entries | Difficulty |
 |---|---|---|---|---|
 | **SetLastError** | `WithSetLastError.rsp` | `_Sets_last_error_` on function | ~1,600 | Low |
-| **OS Version** | `supportedOS.rsp` | `_Min_os_version_(...)` on function | ~8,600 | Low |
+| **OS Version** | `supportedOS.rsp` | Native version-guard inference (not implemented); retain remaining sidecars | ~8,600 | Requires coverage and discrepancy review |
 | **RAII/Close API** | `autoTypes.json` | `_Close_handle_with_(...)` on typedef | ~60 | Low |
 | **Invalid Handle Values** | `autoTypes.json` | `_Invalid_handle_(...)` on typedef | ~40 | Low |
 | **AlsoUsableFor** | `autoTypes.json` | `_Also_usable_for_(...)` on typedef | ~10 | Low |
@@ -432,18 +444,6 @@ annotations to them during ingestion.
       "placement": "before-return-type",
       "status": "pending",
       "sourceRsp": "WithSetLastError.rsp"
-    },
-    {
-      "id": "minversion-AmsiInitialize",
-      "header": "um/amsi.h",
-      "target": {
-        "kind": "function",
-        "name": "AmsiInitialize"
-      },
-      "annotation": "_Min_os_version_(10.0.10240)",
-      "placement": "before-return-type",
-      "status": "pending",
-      "sourceRsp": "supportedOS.rsp"
     },
     {
       "id": "raii-HANDLE",
@@ -547,19 +547,24 @@ as the current `--with-setlasterror` rsp entry.
 
 ### Phase 2: Simple Function Annotations
 
-**Goal:** Move the three largest function-level sidecar files into header annotations.
+**Goal:** Move function-level facts to the appropriate native source, not a
+parallel availability annotation vocabulary.
 
 | Sub-phase | Sidecar File | Entries | What Moves |
 |---|---|---|---|
 | 2a | `WithSetLastError.rsp` | ~1,600 | `_Sets_last_error_` on each function |
-| 2b | `supportedOS.rsp` | ~8,600 | `_Min_os_version_(...)` on each function |
+| 2b | `supportedOS.rsp` | ~8,600 | Future native version-guard inference; no further custom-annotation migration |
 | 2c | `libMappingsManual.rsp` | ~190 | `#pragma comment(lib, "...")` in headers |
 
-**Approach:** For each sub-phase:
+**Approach for annotation-based sub-phases (not availability):**
 1. Generate `patches.json` entries from the current `.rsp` file (scripted conversion)
 2. Implement the patch application tool
 3. Remove the corresponding `.rsp` entries as patches take over
 4. Validate winmd output is identical via `CompareBinToLastRelease.ps1`
+
+Availability needs guard inference and discrepancy review before further sidecar
+retirement. Do not generate SupportedOS annotation patches from the old values or
+treat those values as fallback inputs to the new inference path.
 
 ### Phase 3: Parameter and Return Value Annotations
 
@@ -732,10 +737,13 @@ Target: 80%+ coverage for Category A metadata within the first two phases.
 
 ## Validation Results (March 2026)
 
+These historical compiler-transport observations are not current authoring policy
+or evidence of guard inference. The SupportedOS proposal was superseded above.
+
 We rigorously tested every proposed annotation through ClangSharp v17.0.1 and v18.1.0.4.
 **Full details in `annotation-validation-results.md`.** Test files in `obj/annotation-validation/`.
 
-### ClangSharp v17.0.1 (currently pinned): Parameter-Only Support
+### ClangSharp v17.0.1 (pinned in the March experiment): Parameter-Only Support
 
 `__attribute__((annotate("w32m:...")))` on **function parameters** is preserved as
 `[CppAttributeList("w32m:...")]`. All other placements (functions, return values,

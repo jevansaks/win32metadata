@@ -27,6 +27,16 @@ Physical expansion offsets are retained because macro-backed declaration extents
 not always directly tokenizable. Prefix checks, including invalid placement failures,
 remain unchanged.
 
+Supported-OS availability is to be derived from native version guards, following
+[microsoft/win32metadata#2408](https://github.com/microsoft/win32metadata/pull/2408).
+Guard inference is not implemented here. Existing explicit canonical availability
+payloads remain compatibility transport through the same AST walk and emitter;
+they do not authorize new declaration annotations, scoped defaults, or further
+sidecar migration. Canonical redeclarations and named method carriers preserve
+existing facts without container-to-member inheritance. Ordinary translation units
+do not enable detailed preprocessing records; PCH consumption and explicitly
+requested macro bindings retain them.
+
 ### ConstantsScraper
 
 [ConstantsScraper](../sources/MetadataUtils/ConstantsScraper.cs) walks the header files included within [Partitions](../generation/WinSDK/Partitions) and generates C# constants based on regular expression pattern matching.

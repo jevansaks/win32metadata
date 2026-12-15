@@ -1,5 +1,59 @@
 # Annotation Validation Results
 
+## Current SupportedOS compatibility reader
+
+The production C# reader uses .NET 10 and ClangSharp 21.1.8.4. The older
+experiments below are historical compiler-transport observations, not proof of
+current final metadata support.
+
+Following [microsoft/win32metadata#2408](https://github.com/microsoft/win32metadata/pull/2408),
+future availability comes from native version guards, not custom per-declaration
+annotations or BEGIN/END scopes. Guard inference is not implemented here.
+Existing fixed macros and canonical payloads are compatibility transport for
+already-authored facts only. Remaining sidecars stay until inference coverage and
+discrepancy review are ready; they must not become fallback inputs to the new path.
+
+Explicit availability resolves across canonical native redeclarations and named
+Method carriers for projected functions/methods, records, enums, and genuine typedefs.
+Availability on overloaded native C++ names is diagnosed rather than applying one
+declaration's availability to its neighbors through a projected-name selector.
+Members do not inherit their container's availability. Parameters and fields are
+not supported targets; constants require explicit availability.
+Constant targets must be non-local const variables with an initializer (including
+an initialized native definition reached through a redeclaration), or enum members.
+Const-qualified parameters are rejected, including named parameter carriers.
+Function-body locals, including static locals, are rejected rather than treated
+as projected constants.
+Native typedef availability follows the existing nominal selection policy and
+callback projection, rather than inventing independently emitted scalar/record
+aliases or treating AST-only C++ `using` declarations as reader support.
+Nested record/enum coverage uses the emitter's existing projected record shapes;
+this reader change does not add new nested COM-interface type projections.
+Invalid explicit targets, unknown versions, and conflicting explicit facts fail
+with source locations before output is written.
+Unrelated native assertions are ignored by this reader; failing assertions still
+fail compilation. Ordinary translation units do not enable detailed preprocessing
+records, avoiding the pinned binding generator's expensive traversal. PCH consumption
+and explicitly requested macro bindings retain them. Explicit facts in PCHs do not
+require serialized include-instance records.
+
+Run the bounded compatibility and PCH cases with:
+
+```powershell
+dotnet test tests\ClangSharpSourceToWinmdTests -c Release --filter "SupportedOS"
+```
+
+`SupportedOSCompatibilityTests` reads positive and absent attributes from final x86,
+x64, and ARM64 WinMDs for constants, callbacks, selected nominal aliases, and Method
+carriers. Its repeated-header/PCH cases compare complete normal and PCH-reused WinMD
+bytes, with and without serialized preprocessing records. `SupportedOSHeaderTests`
+retains existing SDK-owner and header/legacy parity coverage, including the absence
+of invented availability from guards. The ordinary/metadata native C/C++ object
+checks remain in `LastErrorHeaderTests`. These fixtures are not a substitute for
+ordinary full-SDK CI output qualification.
+
+## Historical experiments
+
 *Validated: March 2026*
 *ClangSharp: v17.0.1 and v18.1.0.4 | Clang: via libclang | Platform: x64*
 
