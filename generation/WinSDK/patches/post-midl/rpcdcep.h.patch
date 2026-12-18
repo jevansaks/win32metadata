@@ -1,0 +1,16 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/rpcdcep.h b/generation/WinSDK/RecompiledIdlHeaders/shared/rpcdcep.h
+index 2c1cb293..a8bf75e8 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/shared/rpcdcep.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/shared/rpcdcep.h
+@@ -481,8 +481,8 @@ RPC_STATUS
+ RPC_ENTRY
+ I_RpcNsInterfaceExported (
+     IN unsigned long EntryNameSyntax,
+-    IN unsigned short *EntryName,
+-    IN RPC_SERVER_INTERFACE * RpcInterfaceInformation
++    _In_ unsigned short *EntryName,
++    _In_ RPC_SERVER_INTERFACE * RpcInterfaceInformation
+     );
+ 
+ RPCRTAPI

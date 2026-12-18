@@ -1,0 +1,253 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/bcrypt.h b/generation/WinSDK/RecompiledIdlHeaders/shared/bcrypt.h
+index 91415072..c4b91635 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/shared/bcrypt.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/shared/bcrypt.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ //+---------------------------------------------------------------------------
+ //
+ //  Microsoft Windows
+@@ -459,9 +460,13 @@ typedef struct _BCryptBufferDesc {
+ //
+ 
+ typedef PVOID BCRYPT_HANDLE;
++_Win32_AlsoUsableFor_(BCRYPT_HANDLE)
+ typedef PVOID BCRYPT_ALG_HANDLE;
++_Win32_AlsoUsableFor_(BCRYPT_HANDLE)
+ typedef PVOID BCRYPT_KEY_HANDLE;
++_Win32_AlsoUsableFor_(BCRYPT_HANDLE)
+ typedef PVOID BCRYPT_HASH_HANDLE;
++_Win32_AlsoUsableFor_(BCRYPT_HANDLE)
+ typedef PVOID BCRYPT_SECRET_HANDLE;
+ 
+ //
+@@ -1281,7 +1286,7 @@ BCryptOpenAlgorithmProvider(
+     _Out_       BCRYPT_ALG_HANDLE   *phAlgorithm,
+     _In_z_      LPCWSTR pszAlgId,
+     _In_opt_z_  LPCWSTR pszImplementation,
+-    _In_        ULONG   dwFlags);
++    _Win32_AssociatedEnum_(BCRYPT_OPEN_ALGORITHM_PROVIDER_FLAGS) _In_        ULONG   dwFlags);
+ 
+ 
+ 
+@@ -1317,7 +1322,7 @@ _Must_inspect_result_
+ NTSTATUS
+ WINAPI
+ BCryptEnumAlgorithms(
+-    _In_    ULONG   dwAlgOperations,
++    _Win32_AssociatedEnum_(BCRYPT_OPERATION) _In_    ULONG   dwAlgOperations,
+     _Out_   ULONG   *pAlgCount,
+     _Out_   BCRYPT_ALGORITHM_IDENTIFIER **ppAlgList,
+     _In_    ULONG   dwFlags);
+@@ -1417,7 +1422,7 @@ BCryptEncrypt(
+     _Out_writes_bytes_to_opt_(cbOutput, *pcbResult) PUCHAR   pbOutput,
+     _In_                                        ULONG   cbOutput,
+     _Out_                                       ULONG   *pcbResult,
+-    _In_                                        ULONG   dwFlags);
++    _Win32_AssociatedEnum_(BCRYPT_FLAGS) _In_                                        ULONG   dwFlags);
+ 
+ 
+ _Must_inspect_result_
+@@ -1433,7 +1438,7 @@ BCryptDecrypt(
+     _Out_writes_bytes_to_opt_(cbOutput, *pcbResult) PUCHAR   pbOutput,
+     _In_                                        ULONG   cbOutput,
+     _Out_                                       ULONG   *pcbResult,
+-    _In_                                        ULONG   dwFlags);
++    _Win32_AssociatedEnum_(BCRYPT_FLAGS) _In_                                        ULONG   dwFlags);
+ 
+ 
+ _Must_inspect_result_
+@@ -1527,7 +1532,7 @@ BCryptSignHash(
+     _Out_writes_bytes_to_opt_(cbOutput, *pcbResult) PUCHAR   pbOutput,
+     _In_                                        ULONG   cbOutput,
+     _Out_                                       ULONG   *pcbResult,
+-    _In_                                        ULONG   dwFlags);
++    _Win32_AssociatedEnum_(BCRYPT_FLAGS) _In_                                        ULONG   dwFlags);
+ 
+ 
+ _Must_inspect_result_
+@@ -1540,7 +1545,7 @@ BCryptVerifySignature(
+     _In_                        ULONG   cbHash,
+     _In_reads_bytes_(cbSignature)    PUCHAR   pbSignature,
+     _In_                        ULONG   cbSignature,
+-    _In_                        ULONG   dwFlags);
++    _Win32_AssociatedEnum_(BCRYPT_FLAGS) _In_                        ULONG   dwFlags);
+ 
+ 
+ _Must_inspect_result_
+@@ -1689,7 +1694,7 @@ BCryptGenRandom(
+     _In_opt_                        BCRYPT_ALG_HANDLE   hAlgorithm,
+     _Out_writes_bytes_(cbBuffer)    PUCHAR  pbBuffer,
+     _In_                            ULONG   cbBuffer,
+-    _In_                            ULONG   dwFlags);
++    _Win32_AssociatedEnum_(BCRYPTGENRANDOM_FLAGS) _In_                            ULONG   dwFlags);
+ 
+ 
+ #if (NTDDI_VERSION >= NTDDI_WIN7)
+@@ -1990,7 +1995,7 @@ NTSTATUS
+ WINAPI
+ BCryptQueryProviderRegistration(
+     _In_z_ LPCWSTR pszProvider,
+-    _In_ ULONG dwMode,
++    _Win32_AssociatedEnum_(BCRYPT_QUERY_PROVIDER_MODE) _In_ ULONG dwMode,
+     _In_ ULONG dwInterface,
+     _Inout_ ULONG* pcbBuffer,
+     _Outptr_opt_result_bytebuffer_all_maybenull_(*pcbBuffer) PCRYPT_PROVIDER_REG *ppBuffer);
+@@ -2009,7 +2014,7 @@ _Must_inspect_result_
+ NTSTATUS
+ WINAPI
+ BCryptCreateContext(
+-    _In_ ULONG dwTable,
++    _Win32_AssociatedEnum_(BCRYPT_TABLE) _In_ ULONG dwTable,
+     _In_z_ LPCWSTR pszContext,
+     _In_opt_ PCRYPT_CONTEXT_CONFIG pConfig); // Optional
+ 
+@@ -2017,14 +2022,14 @@ _Must_inspect_result_
+ NTSTATUS
+ WINAPI
+ BCryptDeleteContext(
+-    _In_ ULONG dwTable,
++    _Win32_AssociatedEnum_(BCRYPT_TABLE) _In_ ULONG dwTable,
+     _In_z_ LPCWSTR pszContext);
+ 
+ _Must_inspect_result_
+ NTSTATUS
+ WINAPI
+ BCryptEnumContexts(
+-    _In_ ULONG dwTable,
++    _Win32_AssociatedEnum_(BCRYPT_TABLE) _In_ ULONG dwTable,
+     _Inout_ ULONG* pcbBuffer,
+     _Outptr_opt_result_bytebuffer_all_maybenull_(*pcbBuffer) PCRYPT_CONTEXTS *ppBuffer);
+ 
+@@ -2032,7 +2037,7 @@ _Must_inspect_result_
+ NTSTATUS
+ WINAPI
+ BCryptConfigureContext(
+-    _In_ ULONG dwTable,
++    _Win32_AssociatedEnum_(BCRYPT_TABLE) _In_ ULONG dwTable,
+     _In_z_ LPCWSTR pszContext,
+     _In_ PCRYPT_CONTEXT_CONFIG pConfig);
+ 
+@@ -2040,7 +2045,7 @@ _Must_inspect_result_
+ NTSTATUS
+ WINAPI
+ BCryptQueryContextConfiguration(
+-    _In_ ULONG dwTable,
++    _Win32_AssociatedEnum_(BCRYPT_TABLE) _In_ ULONG dwTable,
+     _In_z_ LPCWSTR pszContext,
+     _Inout_ ULONG* pcbBuffer,
+     _Outptr_opt_result_bytebuffer_all_maybenull_(*pcbBuffer) PCRYPT_CONTEXT_CONFIG *ppBuffer);
+@@ -2049,7 +2054,7 @@ _Must_inspect_result_
+ NTSTATUS
+ WINAPI
+ BCryptAddContextFunction(
+-    _In_ ULONG dwTable,
++    _Win32_AssociatedEnum_(BCRYPT_TABLE) _In_ ULONG dwTable,
+     _In_z_ LPCWSTR pszContext,
+     _In_ ULONG dwInterface,
+     _In_z_ LPCWSTR pszFunction,
+@@ -2059,7 +2064,7 @@ _Must_inspect_result_
+ NTSTATUS
+ WINAPI
+ BCryptRemoveContextFunction(
+-    _In_ ULONG dwTable,
++    _Win32_AssociatedEnum_(BCRYPT_TABLE) _In_ ULONG dwTable,
+     _In_z_ LPCWSTR pszContext,
+     _In_ ULONG dwInterface,
+     _In_z_ LPCWSTR pszFunction);
+@@ -2068,7 +2073,7 @@ _Must_inspect_result_
+ NTSTATUS
+ WINAPI
+ BCryptEnumContextFunctions(
+-    _In_ ULONG dwTable,
++    _Win32_AssociatedEnum_(BCRYPT_TABLE) _In_ ULONG dwTable,
+     _In_z_ LPCWSTR pszContext,
+     _In_ ULONG dwInterface,
+     _Inout_ ULONG* pcbBuffer,
+@@ -2078,7 +2083,7 @@ _Must_inspect_result_
+ NTSTATUS
+ WINAPI
+ BCryptConfigureContextFunction(
+-    _In_ ULONG dwTable,
++    _Win32_AssociatedEnum_(BCRYPT_TABLE) _In_ ULONG dwTable,
+     _In_z_ LPCWSTR pszContext,
+     _In_ ULONG dwInterface,
+     _In_z_ LPCWSTR pszFunction,
+@@ -2088,7 +2093,7 @@ _Must_inspect_result_
+ NTSTATUS
+ WINAPI
+ BCryptQueryContextFunctionConfiguration(
+-    _In_ ULONG dwTable,
++    _Win32_AssociatedEnum_(BCRYPT_TABLE) _In_ ULONG dwTable,
+     _In_z_ LPCWSTR pszContext,
+     _In_ ULONG dwInterface,
+     _In_z_ LPCWSTR pszFunction,
+@@ -2100,7 +2105,7 @@ _Must_inspect_result_
+ NTSTATUS
+ WINAPI
+ BCryptEnumContextFunctionProviders(
+-    _In_ ULONG dwTable,
++    _Win32_AssociatedEnum_(BCRYPT_TABLE) _In_ ULONG dwTable,
+     _In_z_ LPCWSTR pszContext,
+     _In_ ULONG dwInterface,
+     _In_z_ LPCWSTR pszFunction,
+@@ -2111,7 +2116,7 @@ _Must_inspect_result_
+ NTSTATUS
+ WINAPI
+ BCryptSetContextFunctionProperty(
+-    _In_ ULONG dwTable,
++    _Win32_AssociatedEnum_(BCRYPT_TABLE) _In_ ULONG dwTable,
+     _In_z_ LPCWSTR pszContext,
+     _In_ ULONG dwInterface,
+     _In_z_ LPCWSTR pszFunction,
+@@ -2123,7 +2128,7 @@ _Must_inspect_result_
+ NTSTATUS
+ WINAPI
+ BCryptQueryContextFunctionProperty(
+-    _In_ ULONG dwTable,
++    _Win32_AssociatedEnum_(BCRYPT_TABLE) _In_ ULONG dwTable,
+     _In_z_ LPCWSTR pszContext,
+     _In_ ULONG dwInterface,
+     _In_z_ LPCWSTR pszFunction,
+@@ -2175,8 +2180,8 @@ BCryptResolveProviders(
+     _In_opt_ ULONG dwInterface,
+     _In_opt_z_ LPCWSTR pszFunction,
+     _In_opt_z_ LPCWSTR pszProvider,
+-    _In_ ULONG dwMode,
+-    _In_ ULONG dwFlags,
++    _Win32_AssociatedEnum_(BCRYPT_QUERY_PROVIDER_MODE) _In_ ULONG dwMode,
++    _Win32_AssociatedEnum_(BCRYPT_RESOLVE_PROVIDERS_FLAGS) _In_ ULONG dwFlags,
+     _Inout_ ULONG* pcbBuffer,
+     _Outptr_opt_result_bytebuffer_all_maybenull_(*pcbBuffer) PCRYPT_PROVIDER_REFS *ppBuffer);
+ 
+@@ -2218,3 +2223,29 @@ CngGetFipsAlgorithmMode(
+ #pragma warning(pop)
+ #endif
+ 
++#ifndef _WIN32METADATA_BCRYPT_SECURITY_SYSTEM_91_GROUPS_
++#define _WIN32METADATA_BCRYPT_SECURITY_SYSTEM_91_GROUPS_
++_Win32_Enum_(BCRYPT_TABLE, unsigned int, CRYPT_LOCAL, CRYPT_DOMAIN);
++_Win32_AnnotateField_(CRYPT_INTERFACE_REG::dwFlags, _Win32_AssociatedEnum_(BCRYPT_TABLE));
++_Win32_Enum_(BCRYPT_QUERY_PROVIDER_MODE, unsigned int, CRYPT_ANY, CRYPT_UM, CRYPT_KM, CRYPT_MM);
++_Win32_FlagsEnum_(BCRYPT_OPEN_ALGORITHM_PROVIDER_FLAGS, unsigned int, BCRYPT_ALG_HANDLE_HMAC_FLAG, BCRYPT_PROV_DISPATCH, BCRYPT_HASH_REUSABLE_FLAG);
++_Win32_FlagsEnum_(BCRYPT_RESOLVE_PROVIDERS_FLAGS, unsigned int, CRYPT_ALL_FUNCTIONS, CRYPT_ALL_PROVIDERS);
++_Win32_FlagsEnum_(CRYPT_IMAGE_REF_FLAGS, unsigned int, CRYPT_MIN_DEPENDENCIES, CRYPT_PROCESS_ISOLATE);
++_Win32_AnnotateField_(CRYPT_IMAGE_REF::dwFlags, _Win32_AssociatedEnum_(CRYPT_IMAGE_REF_FLAGS));
++_Win32_FlagsEnum_(CRYPT_CONTEXT_CONFIG_FLAGS, unsigned int, CRYPT_EXCLUSIVE, CRYPT_OVERRIDE);
++_Win32_AnnotateField_(CRYPT_CONTEXT_CONFIG::dwFlags, _Win32_AssociatedEnum_(CRYPT_CONTEXT_CONFIG_FLAGS));
++_Win32_Enum_(BCRYPT_DSA_MAGIC, unsigned int, BCRYPT_DSA_PUBLIC_MAGIC, BCRYPT_DSA_PRIVATE_MAGIC);
++_Win32_AnnotateField_(BCRYPT_DSA_KEY_BLOB_V2::dwMagic, _Win32_AssociatedEnum_(BCRYPT_DSA_MAGIC));
++_Win32_AnnotateField_(BCRYPT_DSA_KEY_BLOB::dwMagic, _Win32_AssociatedEnum_(BCRYPT_DSA_MAGIC));
++_Win32_Enum_(BCRYPT_RSAKEY_BLOB_MAGIC, unsigned int, BCRYPT_RSAPUBLIC_MAGIC, BCRYPT_RSAPRIVATE_MAGIC, BCRYPT_RSAFULLPRIVATE_MAGIC);
++_Win32_AnnotateField_(BCRYPT_RSAKEY_BLOB::Magic, _Win32_AssociatedEnum_(BCRYPT_RSAKEY_BLOB_MAGIC));
++_Win32_Enum_(BCRYPT_DH_KEY_BLOB_MAGIC, unsigned int, BCRYPT_DH_PUBLIC_MAGIC, BCRYPT_DH_PRIVATE_MAGIC);
++_Win32_AnnotateField_(BCRYPT_DH_KEY_BLOB::dwMagic, _Win32_AssociatedEnum_(BCRYPT_DH_KEY_BLOB_MAGIC));
++_Win32_Enum_(BCRYPTGENRANDOM_FLAGS, unsigned int, BCRYPT_RNG_USE_ENTROPY_IN_BUFFER, BCRYPT_USE_SYSTEM_PREFERRED_RNG);
++#endif
++
++#ifndef _WIN32METADATA_BCRYPT_OPERATION_AND_PADDING_GROUPS_
++#define _WIN32METADATA_BCRYPT_OPERATION_AND_PADDING_GROUPS_
++_Win32_FlagsEnum_(BCRYPT_OPERATION, unsigned int, BCRYPT_CIPHER_OPERATION, BCRYPT_HASH_OPERATION, BCRYPT_ASYMMETRIC_ENCRYPTION_OPERATION, BCRYPT_SECRET_AGREEMENT_OPERATION, BCRYPT_SIGNATURE_OPERATION, BCRYPT_RNG_OPERATION);
++_Win32_FlagsEnum_(BCRYPT_FLAGS, unsigned int, BCRYPT_BLOCK_PADDING, BCRYPT_PAD_NONE, BCRYPT_PAD_OAEP, BCRYPT_PAD_PKCS1, BCRYPT_PAD_PSS);
++#endif

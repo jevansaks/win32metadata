@@ -1,0 +1,29 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/errhandlingapi.h b/generation/WinSDK/RecompiledIdlHeaders/um/errhandlingapi.h
+index bbe0c939..65af4dfd 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/errhandlingapi.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/errhandlingapi.h
+@@ -14,6 +14,7 @@
+ #define _ERRHANDLING_H_
+ 
+ #include <apiset.h>
++#include <win32metadata_annotations.h>
+ #include <apisetcconv.h>
+ #include <minwindef.h>
+ 
+@@ -88,6 +89,7 @@ GetLastError(
+ 
+ #endif
+ 
++_Win32_SetLastError_
+ WINBASEAPI
+ VOID
+ WINAPI
+@@ -237,6 +239,7 @@ GetThreadErrorMode(
+     VOID
+     );
+ 
++_Win32_SetLastError_
+ WINBASEAPI
+ BOOL
+ WINAPI

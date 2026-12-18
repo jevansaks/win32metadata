@@ -234,7 +234,7 @@ EXTERN_C const IID IID_IDXGIAdapter5;
         DECLSPEC_XFGVIRT(IDXGIAdapter, GetDesc)
         HRESULT ( STDMETHODCALLTYPE *GetDesc )( 
             IDXGIAdapter5 * This,
-            /* [annotation][out] */ 
+            /* [annotation][retval][out] */ 
             _Out_  DXGI_ADAPTER_DESC *pDesc);
         
         DECLSPEC_XFGVIRT(IDXGIAdapter, CheckInterfaceSupport)
@@ -248,13 +248,13 @@ EXTERN_C const IID IID_IDXGIAdapter5;
         DECLSPEC_XFGVIRT(IDXGIAdapter1, GetDesc1)
         HRESULT ( STDMETHODCALLTYPE *GetDesc1 )( 
             IDXGIAdapter5 * This,
-            /* [annotation][out] */ 
+            /* [retval][annotation][out] */ 
             _Out_  DXGI_ADAPTER_DESC1 *pDesc);
         
         DECLSPEC_XFGVIRT(IDXGIAdapter2, GetDesc2)
         HRESULT ( STDMETHODCALLTYPE *GetDesc2 )( 
             IDXGIAdapter5 * This,
-            /* [annotation][out] */ 
+            /* [retval][annotation][out] */ 
             _Out_  DXGI_ADAPTER_DESC2 *pDesc);
         
         DECLSPEC_XFGVIRT(IDXGIAdapter3, RegisterHardwareContentProtectionTeardownStatusEvent)
@@ -308,7 +308,7 @@ EXTERN_C const IID IID_IDXGIAdapter5;
         DECLSPEC_XFGVIRT(IDXGIAdapter4, GetDesc3)
         HRESULT ( STDMETHODCALLTYPE *GetDesc3 )( 
             IDXGIAdapter5 * This,
-            /* [annotation][out] */ 
+            /* [retval][annotation][out] */ 
             _Out_  DXGI_ADAPTER_DESC3 *pDesc);
         
         DECLSPEC_XFGVIRT(IDXGIAdapter5, GetDesc4)
@@ -595,7 +595,7 @@ EXTERN_C const IID IID_IDXGISwapChain5;
         DECLSPEC_XFGVIRT(IDXGISwapChain, GetDesc)
         HRESULT ( STDMETHODCALLTYPE *GetDesc )( 
             IDXGISwapChain5 * This,
-            /* [annotation][out] */ 
+            /* [retval][annotation][out] */ 
             _Out_  DXGI_SWAP_CHAIN_DESC *pDesc);
         
         DECLSPEC_XFGVIRT(IDXGISwapChain, ResizeBuffers)
@@ -639,13 +639,13 @@ EXTERN_C const IID IID_IDXGISwapChain5;
         DECLSPEC_XFGVIRT(IDXGISwapChain1, GetDesc1)
         HRESULT ( STDMETHODCALLTYPE *GetDesc1 )( 
             IDXGISwapChain5 * This,
-            /* [annotation][out] */ 
+            /* [retval][annotation][out] */ 
             _Out_  DXGI_SWAP_CHAIN_DESC1 *pDesc);
         
         DECLSPEC_XFGVIRT(IDXGISwapChain1, GetFullscreenDesc)
         HRESULT ( STDMETHODCALLTYPE *GetFullscreenDesc )( 
             IDXGISwapChain5 * This,
-            /* [annotation][out] */ 
+            /* [retval][annotation][out] */ 
             _Out_  DXGI_SWAP_CHAIN_FULLSCREEN_DESC *pDesc);
         
         DECLSPEC_XFGVIRT(IDXGISwapChain1, GetHwnd)

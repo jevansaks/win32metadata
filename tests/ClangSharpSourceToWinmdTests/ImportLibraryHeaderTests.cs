@@ -137,13 +137,18 @@ namespace ClangSharpSourceToWinmdTests
         {
             string root = LastErrorHeaderTests.RepositoryRoot();
             string include = Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0");
-            string header = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", owner));
+            string annotated = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", owner));
             string prefix = "#include <windows.h>\n";
             if (owner == "webauthnplugin.h")
                 prefix += File.ReadAllText(Path.Combine(include, "um", "webauthn.h")) + "\n";
             else
-                header = string.Join("\n", Regex.Matches(header, @"(?m)^HWND\s+WINAPI\s+\w+\([^;]+;")
-                    .Cast<Match>().Select(match => match.Value));
+            {
+                // Only the import declarations are in this slice, not the HTML_HELP_COMMAND group.
+                annotated = string.Join("\n", Regex.Matches(annotated, @"(?m)^_Win32_ImportLibrary_\([^)]+\) HWND\s+WINAPI\s+\w+\([^;]+;")
+                    .Cast<Match>().Select(match => match.Value.Replace("_Win32_AssociatedEnum_(HTML_HELP_COMMAND) ", "")));
+            }
+            string marker = $"_Win32_ImportLibrary_(\"{module}\")";
+            string header = Regex.Replace(annotated, Regex.Escape(marker) + @"\s+", "");
             const string declaration = @"(?m)^(?:HRESULT|void|HWND)\s+WINAPI\s+(\w+)\(";
             var names = Regex.Matches(header, declaration).Select(match => match.Groups[1].Value).ToArray();
             Assert.AreEqual(count, names.Length);
@@ -160,7 +165,6 @@ namespace ClangSharpSourceToWinmdTests
                 string.Join("\n", names.Select(name => name + "=" + module)));
             Assert.AreEqual(0, legacy.ExitCode, legacy.Output);
             byte[] expected = File.ReadAllBytes(fixture.Emit());
-            string annotated = Regex.Replace(header, declaration, $"_Win32_ImportLibrary_(\"{module}\") $&");
             var result = fixture.Scrape(prefix + annotated, target, sal: true, extraSettings: settings);
             Assert.AreEqual(0, result.ExitCode, result.Output);
             string output = fixture.Emit();

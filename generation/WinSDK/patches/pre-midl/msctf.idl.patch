@@ -1,0 +1,14 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/msctf.idl b/generation/WinSDK/RecompiledIdlHeaders/um/msctf.idl
+index c88f8b83..3eea4c22 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/msctf.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/msctf.idl
+@@ -2723,7 +2723,7 @@ interface ITfCandidateListUIElement : ITfUIElement
+     HRESULT GetCount([out] UINT *puCount);
+     HRESULT GetSelection([out] UINT *puIndex);
+     HRESULT GetString([in] UINT uIndex, [out] BSTR *pstr);
+-    HRESULT GetPageIndex([out, size_is(uSize), length_is(*puPageCnt)] UINT *pIndex,
++    HRESULT GetPageIndex([out, size_is(uSize), length_is(*puPageCnt), annotation("_Out_writes_to_opt_(uSize,*puPageCnt)")] UINT *pIndex,
+                          [in] UINT uSize,
+                          [out] UINT *puPageCnt);
+     HRESULT SetPageIndex([in, size_is(uPageCnt)] UINT *pIndex,

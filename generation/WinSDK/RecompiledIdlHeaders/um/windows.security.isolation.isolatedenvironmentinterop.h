@@ -67,8 +67,8 @@ extern "C"{
 /* [local] */ 
 
 #pragma warning(push)
-#pragma warning(disable:4668) 
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4668)
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #include <winapifamily.h>

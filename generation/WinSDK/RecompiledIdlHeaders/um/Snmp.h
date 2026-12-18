@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*++
 
 Copyright (C) 1992-1999 Microsoft Corporation
@@ -292,18 +293,18 @@ SNMP_FUNC_TYPE
 SnmpExtensionQuery(
     BYTE              bPduType,
     SnmpVarBindList * pVarBindList,
-    AsnInteger32 *    pErrorStatus,
+    _Win32_AssociatedEnum_(SNMP_ERROR_STATUS) AsnInteger32 *    pErrorStatus,
     AsnInteger32 *    pErrorIndex
     );
 
 BOOL
 SNMP_FUNC_TYPE
 SnmpExtensionQueryEx(
-    UINT              nRequestType,
+    _Win32_AssociatedEnum_(SNMP_EXTENSION_REQUEST_TYPE) UINT              nRequestType,
     UINT              nTransactionId,
     SnmpVarBindList * pVarBindList,
     AsnOctetString *  pContextInfo,
-    AsnInteger32 *    pErrorStatus,
+    _Win32_AssociatedEnum_(SNMP_ERROR_STATUS) AsnInteger32 *    pErrorStatus,
     AsnInteger32 *    pErrorIndex
     );
 
@@ -311,7 +312,7 @@ BOOL
 SNMP_FUNC_TYPE
 SnmpExtensionTrap(
     AsnObjectIdentifier * pEnterpriseOid,
-    AsnInteger32 *        pGenericTrapId,
+    _Win32_AssociatedEnum_(SNMP_GENERICTRAP) AsnInteger32 *        pGenericTrapId,
     AsnInteger32 *        pSpecificTrapId,
     AsnTimeticks *        pTimeStamp,
     SnmpVarBindList *     pVarBindList
@@ -381,6 +382,7 @@ SnmpUtilOidCpy(
     AsnObjectIdentifier * pOidDst,
     AsnObjectIdentifier * pOidSrc
     );
+_Win32_SetLastError_
 
 SNMPAPI
 SNMP_FUNC_TYPE
@@ -529,13 +531,13 @@ SnmpSvcGetUptime(
 VOID
 SNMP_FUNC_TYPE
 SnmpSvcSetLogLevel(
-    INT nLogLevel
+    _Win32_AssociatedEnum_(SNMP_LOG) INT nLogLevel
     );
 
 VOID
 SNMP_FUNC_TYPE
 SnmpSvcSetLogType(
-    INT nLogType
+    _Win32_AssociatedEnum_(SNMP_OUTPUT_LOG_TYPE) INT nLogType
     );
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -565,7 +567,7 @@ SnmpSvcSetLogType(
 VOID
 SNMP_FUNC_TYPE
 SnmpUtilDbgPrint(
-    IN INT nLogLevel,   // see log levels above...
+    _Win32_AssociatedEnum_(SNMP_LOG) IN INT nLogLevel,   // see log levels above...
     _In_ _Printf_format_string_ LPSTR szFormat,
     IN ...
     );
@@ -676,3 +678,20 @@ SnmpUtilDbgPrint(
 #pragma endregion
 
 #endif // _INC_SNMP
+
+#ifndef _WIN32METADATA_SNMP_MANUAL_28_GROUPS_
+#define _WIN32METADATA_SNMP_MANUAL_28_GROUPS_
+_Win32_Enum_(SNMP_OUTPUT_LOG_TYPE, unsigned int, SNMP_OUTPUT_TO_CONSOLE, SNMP_OUTPUT_TO_LOGFILE, SNMP_OUTPUT_TO_DEBUGGER);
+_Win32_Enum_(SNMP_LOG, int, SNMP_LOG_SILENT, SNMP_LOG_FATAL, SNMP_LOG_ERROR, SNMP_LOG_WARNING, SNMP_LOG_TRACE, SNMP_LOG_VERBOSE);
+#endif
+
+#ifndef _WIN32METADATA_SNMP_NATIVE_OWNER_16_GROUPS_
+#define _WIN32METADATA_SNMP_NATIVE_OWNER_16_GROUPS_
+_Win32_Enum_(SNMP_EXTENSION_REQUEST_TYPE, unsigned int, SNMP_EXTENSION_GET, SNMP_EXTENSION_GET_NEXT, SNMP_EXTENSION_SET_TEST, SNMP_EXTENSION_SET_COMMIT, SNMP_EXTENSION_SET_UNDO, SNMP_EXTENSION_SET_CLEANUP);
+#endif
+
+#ifndef _WIN32METADATA_SNMP_NATIVE_ABI_RESIDUAL_GROUPS_
+#define _WIN32METADATA_SNMP_NATIVE_ABI_RESIDUAL_GROUPS_
+_Win32_Enum_(SNMP_GENERICTRAP, unsigned long, SNMP_GENERICTRAP_COLDSTART, SNMP_GENERICTRAP_WARMSTART, SNMP_GENERICTRAP_LINKDOWN, SNMP_GENERICTRAP_LINKUP, SNMP_GENERICTRAP_AUTHFAILURE, SNMP_GENERICTRAP_EGPNEIGHLOSS, SNMP_GENERICTRAP_ENTERSPECIFIC);
+_Win32_Enum_(SNMP_ERROR_STATUS, unsigned long, SNMP_ERRORSTATUS_NOERROR, SNMP_ERRORSTATUS_TOOBIG, SNMP_ERRORSTATUS_NOSUCHNAME, SNMP_ERRORSTATUS_BADVALUE, SNMP_ERRORSTATUS_READONLY, SNMP_ERRORSTATUS_GENERR, SNMP_ERRORSTATUS_NOACCESS, SNMP_ERRORSTATUS_WRONGTYPE, SNMP_ERRORSTATUS_WRONGLENGTH, SNMP_ERRORSTATUS_WRONGENCODING, SNMP_ERRORSTATUS_WRONGVALUE, SNMP_ERRORSTATUS_NOCREATION, SNMP_ERRORSTATUS_INCONSISTENTVALUE, SNMP_ERRORSTATUS_RESOURCEUNAVAILABLE, SNMP_ERRORSTATUS_COMMITFAILED, SNMP_ERRORSTATUS_UNDOFAILED, SNMP_ERRORSTATUS_AUTHORIZATIONERROR, SNMP_ERRORSTATUS_NOTWRITABLE, SNMP_ERRORSTATUS_INCONSISTENTNAME);
+#endif

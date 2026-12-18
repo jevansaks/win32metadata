@@ -1,0 +1,39 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/cfapi.h b/generation/WinSDK/RecompiledIdlHeaders/um/cfapi.h
+index 2171807b..2eb40a83 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/cfapi.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/cfapi.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ /*++
+ 
+ Copyright (c) Microsoft Corporation.  All rights reserved.
+@@ -541,7 +542,7 @@ CfGetTransferKey(
+ STDAPI_(VOID)
+ CfReleaseTransferKey(
+     _In_ HANDLE FileHandle,
+-    _Out_ CF_TRANSFER_KEY* TransferKey
++    _In_ CF_TRANSFER_KEY* TransferKey
+     );
+ 
+ 
+@@ -760,12 +761,18 @@ typedef enum CF_OPEN_FILE_FLAGS {
+ } CF_OPEN_FILE_FLAGS;
+ 
+ DEFINE_ENUM_FLAG_OPERATORS( CF_OPEN_FILE_FLAGS );
++#if defined(WIN32METADATA) && defined(__clang__)
++STDAPI_(VOID)
++CfCloseHandle(
++    _In_ HANDLE FileHandle
++    );
++#endif
+ 
+ STDAPI
+ CfOpenFileWithOplock (
+     _In_ LPCWSTR FilePath,
+     _In_ CF_OPEN_FILE_FLAGS Flags,
+-    _Out_ PHANDLE ProtectedHandle
++    _Out_ _Win32_RAIIFree_(CfCloseHandle) PHANDLE ProtectedHandle
+     );
+ 
+ STDAPI_( BOOLEAN )

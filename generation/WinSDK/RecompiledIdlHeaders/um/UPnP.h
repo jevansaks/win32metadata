@@ -333,10 +333,10 @@ extern "C"{
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #pragma warning(pop)

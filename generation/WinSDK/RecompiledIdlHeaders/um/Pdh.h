@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*++
 
 Copyright (c) Microsoft Corporation. All rights reserved.
@@ -312,7 +313,7 @@ typedef struct _PDH_LOG_SERVICE_QUERY_INFO_W {
 
 PDH_FUNCTION
 PdhGetDllVersion(
-    _Out_opt_ LPDWORD lpdwVersion
+    _Win32_AssociatedEnum_(PDH_DLL_VERSION) _Out_opt_ LPDWORD lpdwVersion
 );
 
 //
@@ -407,7 +408,7 @@ PdhCloseQuery(
 PDH_FUNCTION
 PdhGetFormattedCounterValue(
     _In_      PDH_HCOUNTER          hCounter,
-    _In_      DWORD                 dwFormat,
+    _Win32_AssociatedEnum_(PDH_FMT) _In_      DWORD                 dwFormat,
     _Out_opt_ LPDWORD               lpdwType,
     _Out_     PPDH_FMT_COUNTERVALUE pValue
 );
@@ -416,7 +417,7 @@ _Success_(return == ERROR_SUCCESS)
 PDH_FUNCTION
 PdhGetFormattedCounterArrayA(
     _In_    PDH_HCOUNTER hCounter,
-    _In_    DWORD        dwFormat,
+    _Win32_AssociatedEnum_(PDH_FMT) _In_    DWORD        dwFormat,
     _Inout_ LPDWORD      lpdwBufferSize,
     _Out_   LPDWORD      lpdwItemCount,
     _Out_writes_bytes_opt_(* lpdwBufferSize) PPDH_FMT_COUNTERVALUE_ITEM_A ItemBuffer
@@ -426,7 +427,7 @@ _Success_(return == ERROR_SUCCESS)
 PDH_FUNCTION
 PdhGetFormattedCounterArrayW(
     _In_    PDH_HCOUNTER hCounter,
-    _In_    DWORD        dwFormat,
+    _Win32_AssociatedEnum_(PDH_FMT) _In_    DWORD        dwFormat,
     _Inout_ LPDWORD      lpdwBufferSize,
     _Out_   LPDWORD      lpdwItemCount,
     _Out_writes_bytes_opt_(* lpdwBufferSize) PPDH_FMT_COUNTERVALUE_ITEM_W ItemBuffer
@@ -475,7 +476,7 @@ PdhGetRawCounterArrayW(
 PDH_FUNCTION
 PdhCalculateCounterFromRawValue(
     _In_  PDH_HCOUNTER          hCounter,
-    _In_  DWORD                 dwFormat,
+    _Win32_AssociatedEnum_(PDH_FMT) _In_  DWORD                 dwFormat,
     _In_  PPDH_RAW_COUNTER      rawValue1,
     _In_  PPDH_RAW_COUNTER      rawValue2,
     _Out_ PPDH_FMT_COUNTERVALUE fmtValue
@@ -484,7 +485,7 @@ PdhCalculateCounterFromRawValue(
 PDH_FUNCTION
 PdhComputeCounterStatistics(
     _In_  PDH_HCOUNTER     hCounter,
-    _In_  DWORD            dwFormat,
+    _Win32_AssociatedEnum_(PDH_FMT) _In_  DWORD            dwFormat,
     _In_  DWORD            dwFirstEntry,
     _In_  DWORD            dwNumEntries,
     _In_  PPDH_RAW_COUNTER lpRawValueArray,
@@ -550,7 +551,7 @@ PdhEnumObjectsW(
     _In_opt_ LPCWSTR szMachineName,
     _Out_writes_opt_(* pcchBufferSize) PZZWSTR mszObjectList,
     _Inout_  LPDWORD pcchBufferSize,
-    _In_     DWORD   dwDetailLevel,
+    _In_     _Win32_AssociatedEnum_(PERF_DETAIL) DWORD   dwDetailLevel,
     _In_     BOOL    bRefresh
 );
 
@@ -560,7 +561,7 @@ PdhEnumObjectsA(
     _In_opt_ LPCSTR  szMachineName,
     _Out_writes_opt_(* pcchBufferSize) PZZSTR mszObjectList,
     _Inout_  LPDWORD pcchBufferSize,
-    _In_     DWORD   dwDetailLevel,
+    _In_     _Win32_AssociatedEnum_(PERF_DETAIL) DWORD   dwDetailLevel,
     _In_     BOOL    bRefresh
 );
 
@@ -573,7 +574,7 @@ PdhEnumObjectItemsW(
     _Inout_  LPDWORD pcchCounterListLength,
     _Out_writes_opt_(* pcchInstanceListLength) PZZWSTR mszInstanceList,
     _Inout_  LPDWORD pcchInstanceListLength,
-    _In_     DWORD   dwDetailLevel,
+    _In_     _Win32_AssociatedEnum_(PERF_DETAIL) DWORD   dwDetailLevel,
     _In_     DWORD   dwFlags
 );
 
@@ -586,7 +587,7 @@ PdhEnumObjectItemsA(
     _Inout_  LPDWORD pcchCounterListLength,
     _Out_writes_opt_(* pcchInstanceListLength) PZZSTR mszInstanceList,
     _Inout_  LPDWORD pcchInstanceListLength,
-    _In_     DWORD   dwDetailLevel,
+    _In_     _Win32_AssociatedEnum_(PERF_DETAIL) DWORD   dwDetailLevel,
     _In_     DWORD   dwFlags
 );
 
@@ -595,7 +596,7 @@ PdhMakeCounterPathW(
     _In_    PPDH_COUNTER_PATH_ELEMENTS_W pCounterPathElements,
     _Out_writes_opt_(* pcchBufferSize)   LPWSTR szFullPathBuffer,
     _Inout_ LPDWORD                      pcchBufferSize,
-    _In_    DWORD                        dwFlags
+    _In_    _Win32_AssociatedEnum_(PDH_PATH_FLAGS) DWORD                        dwFlags
 );
 
 PDH_FUNCTION
@@ -603,7 +604,7 @@ PdhMakeCounterPathA(
     _In_    PPDH_COUNTER_PATH_ELEMENTS_A pCounterPathElements,
     _Out_writes_opt_(* pcchBufferSize)   LPSTR szFullPathBuffer,
     _Inout_ LPDWORD                      pcchBufferSize,
-    _In_    DWORD                        dwFlags
+    _In_    _Win32_AssociatedEnum_(PDH_PATH_FLAGS) DWORD                        dwFlags
 );
 
 _Success_(return == ERROR_SUCCESS)
@@ -626,6 +627,11 @@ PdhParseCounterPathA(
 
 #define PDH_PATH_WBEM_RESULT ((DWORD) 0x00000001)
 #define PDH_PATH_WBEM_INPUT  ((DWORD) 0x00000002)
+
+#if defined(WIN32METADATA) && defined(__clang__)
+const unsigned int PDH_PATH_WBEM_NONE = 0;
+_Win32_Enum_(PDH_PATH_FLAGS, unsigned int, PDH_PATH_WBEM_RESULT, PDH_PATH_WBEM_INPUT, PDH_PATH_WBEM_NONE);
+#endif
 
 #define PDH_PATH_LANG_FLAGS(LangId, Flags)  ((DWORD)(((LangId & 0x0000FFFF) << 16) | (Flags & 0x0000FFFF)))
 
@@ -978,8 +984,8 @@ PdhExpandWildCardPathW(
 PDH_FUNCTION
 PdhOpenLogW(
     _In_     LPCWSTR     szLogFileName,
-    _In_     DWORD       dwAccessFlags,
-    _Inout_  LPDWORD     lpdwLogType,
+    _Win32_AssociatedEnum_(PDH_LOG) _In_     DWORD       dwAccessFlags,
+    _Win32_AssociatedEnum_(PDH_LOG_TYPE) _Inout_  LPDWORD     lpdwLogType,
     _In_opt_ PDH_HQUERY  hQuery,
     _In_     DWORD       dwMaxSize,
     _In_opt_ LPCWSTR     szUserCaption,
@@ -989,8 +995,8 @@ PdhOpenLogW(
 PDH_FUNCTION
 PdhOpenLogA(
     _In_     LPCSTR       szLogFileName,
-    _In_     DWORD        dwAccessFlags,
-    _Inout_  LPDWORD      lpdwLogType,
+    _Win32_AssociatedEnum_(PDH_LOG) _In_     DWORD        dwAccessFlags,
+    _Win32_AssociatedEnum_(PDH_LOG_TYPE) _Inout_  LPDWORD      lpdwLogType,
     _In_opt_ PDH_HQUERY   hQuery,
     _In_     DWORD        dwMaxSize,
     _In_opt_ LPCSTR       szUserCaption,
@@ -1032,10 +1038,15 @@ PdhCloseLog(
 //
 #define PDH_FLAGS_FILE_BROWSER_ONLY ((DWORD) 0x00000001)
 
+#if defined(WIN32METADATA) && defined(__clang__)
+const unsigned int PDH_FLAGS_NONE = 0;
+_Win32_Enum_(PDH_SELECT_DATA_SOURCE_FLAGS, unsigned int, PDH_FLAGS_FILE_BROWSER_ONLY, PDH_FLAGS_NONE);
+#endif
+
 PDH_FUNCTION
 PdhSelectDataSourceW(
     _In_    HWND    hWndOwner,
-    _In_    DWORD   dwFlags,
+    _In_    _Win32_AssociatedEnum_(PDH_SELECT_DATA_SOURCE_FLAGS) DWORD   dwFlags,
     _Inout_updates_(* pcchBufferLength) LPWSTR  szDataSource,
     _Inout_ LPDWORD pcchBufferLength
 );
@@ -1043,7 +1054,7 @@ PdhSelectDataSourceW(
 PDH_FUNCTION
 PdhSelectDataSourceA(
     _In_    HWND    hWndOwner,
-    _In_    DWORD   dwFlags,
+    _In_    _Win32_AssociatedEnum_(PDH_SELECT_DATA_SOURCE_FLAGS) DWORD   dwFlags,
     _Inout_updates_(* pcchBufferLength) LPSTR   szDataSource,
     _Inout_ LPDWORD pcchBufferLength
 );
@@ -1088,7 +1099,7 @@ PdhCollectQueryDataEx(
 PDH_FUNCTION
 PdhFormatFromRawValue(
     _In_  DWORD                   dwCounterType,
-    _In_  DWORD                   dwFormat,
+    _Win32_AssociatedEnum_(PDH_FMT) _In_  DWORD                   dwFormat,
     _In_opt_ LONGLONG*            pTimeBase,
     _In_  PPDH_RAW_COUNTER        pRawValue1,
     _In_  PPDH_RAW_COUNTER        pRawValue2,
@@ -1117,7 +1128,7 @@ PdhReadRawLogRecord(
 
 PDH_FUNCTION
 PdhSetDefaultRealTimeDataSource(
-    _In_ DWORD dwDataSourceId
+    _Win32_AssociatedEnum_(REAL_TIME_DATA_SOURCE_ID_FLAGS) _In_ DWORD dwDataSourceId
 );
 
 #if (_WIN32_WINDOWS >= 0x0501 || _WIN32_WINNT >= 0x0501 || (defined(NTDDI_VERSION) && NTDDI_VERSION >= NTDDI_WINXP))
@@ -1162,7 +1173,7 @@ PdhEnumObjectsHW(
     _In_opt_ LPCWSTR  szMachineName,
     _Out_writes_opt_(* pcchBufferSize) PZZWSTR   mszObjectList,
     _Inout_  LPDWORD  pcchBufferSize,
-    _In_     DWORD    dwDetailLevel,
+    _In_     _Win32_AssociatedEnum_(PERF_DETAIL) DWORD    dwDetailLevel,
     _In_     BOOL     bRefresh
 ) ;
 
@@ -1172,7 +1183,7 @@ PdhEnumObjectsHA(
     _In_opt_ LPCSTR   szMachineName,
     _Out_writes_opt_(* pcchBufferSize) PZZSTR    mszObjectList,
     _Inout_  LPDWORD  pcchBufferSize,
-    _In_     DWORD    dwDetailLevel,
+    _In_     _Win32_AssociatedEnum_(PERF_DETAIL) DWORD    dwDetailLevel,
     _In_     BOOL     bRefresh
 );
 
@@ -1185,7 +1196,7 @@ PdhEnumObjectItemsHW(
     _Inout_  LPDWORD  pcchCounterListLength,
     _Out_writes_opt_(* pcchInstanceListLength) PZZWSTR   mszInstanceList,
     _Inout_  LPDWORD  pcchInstanceListLength,
-    _In_     DWORD    dwDetailLevel,
+    _In_     _Win32_AssociatedEnum_(PERF_DETAIL) DWORD    dwDetailLevel,
     _In_     DWORD    dwFlags
 );
 
@@ -1198,7 +1209,7 @@ PdhEnumObjectItemsHA(
     _Inout_  LPDWORD  pcchCounterListLength,
     _Out_writes_opt_(* pcchInstanceListLength) PZZSTR    mszInstanceList,
     _Inout_  LPDWORD  pcchInstanceListLength,
-    _In_     DWORD    dwDetailLevel,
+    _In_     _Win32_AssociatedEnum_(PERF_DETAIL) DWORD    dwDetailLevel,
     _In_     DWORD    dwFlags
 );
 
@@ -1486,3 +1497,14 @@ PdhSetLogSetRunID(
 #pragma endregion
 
 #endif //_PDH_H_
+
+#ifndef _WIN32METADATA_PDH_SECURITY_SYSTEM_91_GROUPS_
+#define _WIN32METADATA_PDH_SECURITY_SYSTEM_91_GROUPS_
+_Win32_Enum_(PERF_DETAIL, unsigned int, PERF_DETAIL_NOVICE, PERF_DETAIL_ADVANCED, PERF_DETAIL_EXPERT, PERF_DETAIL_WIZARD);
+_Win32_Enum_(REAL_TIME_DATA_SOURCE_ID_FLAGS, unsigned int, DATA_SOURCE_REGISTRY, DATA_SOURCE_WBEM);
+_Win32_Enum_(PDH_FMT, unsigned int, PDH_FMT_DOUBLE, PDH_FMT_LARGE, PDH_FMT_LONG);
+_Win32_Enum_(PDH_LOG_TYPE, unsigned int, PDH_LOG_TYPE_UNDEFINED, PDH_LOG_TYPE_CSV, PDH_LOG_TYPE_SQL, PDH_LOG_TYPE_TSV, PDH_LOG_TYPE_BINARY, PDH_LOG_TYPE_PERFMON);
+_Win32_AnnotateField_(PDH_RAW_LOG_RECORD::dwRecordType, _Win32_AssociatedEnum_(PDH_LOG_TYPE));
+_Win32_Enum_(PDH_LOG, unsigned int, PDH_LOG_READ_ACCESS, PDH_LOG_WRITE_ACCESS, PDH_LOG_UPDATE_ACCESS);
+_Win32_Enum_(PDH_DLL_VERSION, unsigned int, PDH_CVERSION_WIN50, PDH_VERSION);
+#endif

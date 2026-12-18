@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*===========================================================================
 
 Copyright (c) Microsoft Corporation. All rights reserved.
@@ -1044,7 +1045,7 @@ STDAPI SHSetKnownFolderPath(_In_ REFKNOWNFOLDERID rfid,
                             _In_ PCWSTR pszPath);
 
 STDAPI SHGetKnownFolderPath(_In_ REFKNOWNFOLDERID rfid,
-                            _In_ DWORD /* KNOWN_FOLDER_FLAG */ dwFlags,
+                            _Win32_AssociatedEnum_(KNOWN_FOLDER_FLAG) _In_ DWORD /* KNOWN_FOLDER_FLAG */ dwFlags,
                             _In_opt_ HANDLE hToken,
                             _Outptr_ PWSTR *ppszPath); // free *ppszPath with CoTaskMemFree
 
@@ -1056,7 +1057,7 @@ STDAPI SHGetKnownFolderItem(_In_ REFKNOWNFOLDERID rfid,
                             _In_ KNOWN_FOLDER_FLAG flags,
                             _In_opt_ HANDLE hToken,
                             _In_ REFIID riid,
-                            _Outptr_ void **ppv);
+                            _COM_Outptr_ void **ppv);
 #endif // NTDDI_WIN7
 
 #if (NTDDI_VERSION >= NTDDI_WIN2K)
@@ -2196,6 +2197,10 @@ typedef enum
     SCNRT_DISABLE = 1,
 } SCNRT_STATUS;
 
+#if defined(WIN32METADATA) && defined(__clang__)
+SHSTDAPI_(BOOL) SHChangeNotification_Unlock(_In_ HANDLE hLock);
+#endif
+_Win32_RAIIFree_(SHChangeNotification_Unlock)
 SHSTDAPI_(HANDLE) SHChangeNotification_Lock(_In_ HANDLE hChange, DWORD dwProcId, _Outptr_opt_result_buffer_(2) PIDLIST_ABSOLUTE **pppidl, _Out_opt_ LONG *plEvent);
 SHSTDAPI_(BOOL) SHChangeNotification_Unlock(_In_ HANDLE hLock);
 // The pidls that are given to the view via the ChangeNotifyEvents are simple Pidls,
@@ -2279,10 +2284,10 @@ SHSTDAPI_(int) RestartDialog(_In_opt_ HWND hwnd, _In_opt_ PCWSTR pszPrompt, DWOR
 SHSTDAPI_(int) RestartDialogEx(_In_opt_ HWND hwnd, _In_opt_ PCWSTR pszPrompt, DWORD dwReturn, DWORD dwReasonCode);
 #endif
 
-SHSTDAPI SHCoCreateInstance(_In_opt_ PCWSTR pszCLSID, _In_opt_ const CLSID *pclsid, _In_opt_ IUnknown *pUnkOuter, _In_ REFIID riid, _Outptr_ void **ppv);
+SHSTDAPI SHCoCreateInstance(_In_opt_ PCWSTR pszCLSID, _In_opt_ const CLSID *pclsid, _In_opt_ IUnknown *pUnkOuter, _In_ REFIID riid, _COM_Outptr_ void **ppv);
 
 #if (NTDDI_VERSION >= NTDDI_VISTA)
-SHSTDAPI SHCreateDataObject(_In_opt_ PCIDLIST_ABSOLUTE pidlFolder, _In_ UINT cidl, _In_reads_opt_(cidl) PCUITEMID_CHILD_ARRAY apidl, _In_opt_ IDataObject *pdtInner, _In_ REFIID riid, _Outptr_ void **ppv);
+SHSTDAPI SHCreateDataObject(_In_opt_ PCIDLIST_ABSOLUTE pidlFolder, _In_ UINT cidl, _In_reads_opt_(cidl) PCUITEMID_CHILD_ARRAY apidl, _In_opt_ IDataObject *pdtInner, _In_ REFIID riid, _COM_Outptr_ void **ppv);
 #endif
 SHSTDAPI CIDLData_CreateFromIDArray(_In_ PCIDLIST_ABSOLUTE pidlFolder, _In_ UINT cidl, _In_reads_opt_(cidl) PCUIDLIST_RELATIVE_ARRAY apidl, _Outptr_ IDataObject **ppdtobj);
 SHSTDAPI SHCreateStdEnumFmtEtc(_In_ UINT cfmt, _In_reads_(cfmt) const FORMATETC afmt[], _Outptr_ IEnumFORMATETC **ppenumFormatEtc);
@@ -2342,6 +2347,7 @@ SHSTDAPI_(BOOL) PathIsExe(_In_ PCWSTR pszPath);
 
 SHSTDAPI_(int) PathCleanupSpec(_In_opt_ PCWSTR pszDir, _Inout_ PWSTR pszSpec);
 
+_Win32_SetLastError_
 SHSTDAPI_(int) PathResolve(_Inout_updates_(MAX_PATH) PWSTR pszPath, _In_opt_ PZPCWSTR dirs, UINT fFlags);
 SHSTDAPI_(BOOL) GetFileNameFromBrowse(_In_opt_ HWND hwnd, _Inout_updates_(cchFilePath) PWSTR pszFilePath, UINT cchFilePath,
                                       _In_opt_ PCWSTR pszWorkingDir, _In_ PCWSTR pszDefExt, _In_opt_ PCWSTR pszFilters, _In_opt_ PCWSTR pszTitle);
@@ -2721,8 +2727,10 @@ SHSTDAPI SHStartNetConnectionDialogW(_In_opt_ HWND hwnd, _In_opt_ LPCWSTR pszRem
 #else
 #define SHStartNetConnectionDialog  SHStartNetConnectionDialogA
 #endif // !UNICODE
+_Win32_PreserveResult_
 SHSTDAPI SHDefExtractIconA(_In_ LPCSTR pszIconFile, int iIndex, UINT uFlags,
                            _Out_opt_ HICON *phiconLarge, _Out_opt_ HICON *phiconSmall, UINT nIconSize);
+_Win32_PreserveResult_
 SHSTDAPI SHDefExtractIconW(_In_ LPCWSTR pszIconFile, int iIndex, UINT uFlags,
                            _Out_opt_ HICON *phiconLarge, _Out_opt_ HICON *phiconSmall, UINT nIconSize);
 #ifdef UNICODE
@@ -2734,7 +2742,11 @@ SHSTDAPI SHDefExtractIconW(_In_ LPCWSTR pszIconFile, int iIndex, UINT uFlags,
 // Elevation
 
 // OpenAsInfo flags
-enum tagOPEN_AS_INFO_FLAGS {
+enum
+#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
+[[clang::flag_enum]]
+#endif
+tagOPEN_AS_INFO_FLAGS {
     OAIF_ALLOW_REGISTRATION = 0x00000001,     // enable the "always use this file" checkbox (NOTE if you don't pass this, it will be disabled)
     OAIF_REGISTER_EXT       = 0x00000002,     // do the registration after the user hits "ok"
     OAIF_EXEC               = 0x00000004,     // execute file after registering
@@ -3017,7 +3029,7 @@ typedef struct {
 // used in the implemetnation of ::GetUIObjectOf()
 
 #if (NTDDI_VERSION >= NTDDI_VISTA)
-SHSTDAPI SHCreateDefaultContextMenu(_In_ const DEFCONTEXTMENU *pdcm, _In_ REFIID riid, _Outptr_ void **ppv);
+SHSTDAPI SHCreateDefaultContextMenu(_In_ const DEFCONTEXTMENU *pdcm, _In_ REFIID riid, _COM_Outptr_ void **ppv);
 #endif // NTDDI_VISTA
 
 // structure for lParam of DFM_INFOKECOMMANDEX
@@ -3400,18 +3412,18 @@ SHSTDAPI_(void) SHGetSettings(_Out_ SHELLFLAGSTATE *psfs, DWORD dwMask);
 // Given a pidl, you can get an interface pointer (as specified by riid) of the pidl's parent folder (in ppv)
 // If ppidlLast is non-NULL, you can also get the pidl of the last item.
 //
-SHSTDAPI SHBindToParent(_In_ PCIDLIST_ABSOLUTE pidl, _In_ REFIID riid, _Outptr_ void **ppv, _Outptr_opt_ PCUITEMID_CHILD *ppidlLast);
+SHSTDAPI SHBindToParent(_In_ PCIDLIST_ABSOLUTE pidl, _In_ REFIID riid, _COM_Outptr_ void **ppv, _Outptr_opt_ PCUITEMID_CHILD *ppidlLast);
 
 #if (NTDDI_VERSION >= NTDDI_VISTA)
 
 // Same as SHBindToParent, except you also specify which root to use.
-SHSTDAPI SHBindToFolderIDListParent(_In_opt_ IShellFolder *psfRoot, _In_ PCUIDLIST_RELATIVE pidl, _In_ REFIID riid, _Outptr_ void **ppv, _Outptr_opt_ PCUITEMID_CHILD *ppidlLast);
+SHSTDAPI SHBindToFolderIDListParent(_In_opt_ IShellFolder *psfRoot, _In_ PCUIDLIST_RELATIVE pidl, _In_ REFIID riid, _COM_Outptr_ void **ppv, _Outptr_opt_ PCUITEMID_CHILD *ppidlLast);
 
 // same as SHBindToFolderIDListParent but with a IBindCtx *pbc;
-SHSTDAPI SHBindToFolderIDListParentEx(_In_opt_ IShellFolder *psfRoot, _In_ PCUIDLIST_RELATIVE pidl, _In_opt_ IBindCtx *ppbc, _In_ REFIID riid, _Outptr_ void **ppv, _Outptr_opt_ PCUITEMID_CHILD *ppidlLast);
+SHSTDAPI SHBindToFolderIDListParentEx(_In_opt_ IShellFolder *psfRoot, _In_ PCUIDLIST_RELATIVE pidl, _In_opt_ IBindCtx *ppbc, _In_ REFIID riid, _COM_Outptr_ void **ppv, _Outptr_opt_ PCUITEMID_CHILD *ppidlLast);
 
 // helper function that gets the desktop object, then calls BindToObject on that
-SHSTDAPI SHBindToObject(_In_opt_ IShellFolder *psf, _In_ PCUIDLIST_RELATIVE pidl, _In_opt_ IBindCtx *pbc, _In_ REFIID riid, _Outptr_ void **ppv);
+SHSTDAPI SHBindToObject(_In_opt_ IShellFolder *psf, _In_ PCUIDLIST_RELATIVE pidl, _In_opt_ IBindCtx *pbc, _In_ REFIID riid, _COM_Outptr_ void **ppv);
 
 #endif // NTDDI_VISTA
 
@@ -3556,7 +3568,7 @@ SHSTDAPI SHPropStgWriteMultiple(_In_ IPropertyStorage* pps, _Inout_opt_ UINT* pu
 
 #if (NTDDI_VERSION >= NTDDI_WINXP)
 SHSTDAPI SHCreateFileExtractIconA(_In_ LPCSTR pszFile, _In_ DWORD dwFileAttributes, _In_ REFIID riid, _Outptr_ void **ppv);
-SHSTDAPI SHCreateFileExtractIconW(_In_ LPCWSTR pszFile, _In_ DWORD dwFileAttributes, _In_ REFIID riid, _Outptr_ void **ppv);
+SHSTDAPI SHCreateFileExtractIconW(_In_ LPCWSTR pszFile, _In_ DWORD dwFileAttributes, _In_ REFIID riid, _COM_Outptr_ void **ppv);
 #ifdef UNICODE
 #define SHCreateFileExtractIcon  SHCreateFileExtractIconW
 #else
@@ -3565,6 +3577,7 @@ SHSTDAPI SHCreateFileExtractIconW(_In_ LPCWSTR pszFile, _In_ DWORD dwFileAttribu
 
 SHSTDAPI SHLimitInputEdit(_In_ HWND hwndEdit, _In_ IShellFolder *psf);
 
+_Win32_PreserveResult_
 STDAPI SHGetAttributesFromDataObject(_In_opt_ IDataObject *pdo, DWORD dwAttributeMask, _Out_opt_ DWORD *pdwAttributes, _Out_opt_ UINT *pcItems);
 
 #endif  // NTDDI_WINXP
@@ -3580,7 +3593,7 @@ SHSTDAPI_(int) PickIconDlg(_In_opt_ HWND hwnd, _Inout_updates_(cchIconPath) PWST
 
 #if (NTDDI_VERSION >= NTDDI_WIN7)
 // returns an IStream or IStorage via riid/ppv
-STDAPI StgMakeUniqueName(_In_ IStorage *pstgParent, _In_ PCWSTR pszFileSpec, _In_ DWORD grfMode, _In_ REFIID riid, _Outptr_ void **ppv);
+STDAPI StgMakeUniqueName(_In_ IStorage *pstgParent, _In_ PCWSTR pszFileSpec, _In_ DWORD grfMode, _In_ REFIID riid, _COM_Outptr_ void **ppv);
 #endif // NTDDI_WIN7
 
 #if (_WIN32_IE >= _WIN32_IE_IE70)

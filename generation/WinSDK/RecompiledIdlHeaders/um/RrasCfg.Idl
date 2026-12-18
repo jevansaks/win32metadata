@@ -274,8 +274,8 @@ interface IEAPProviderConfig2 : IEAPProviderConfig
               HWND hWnd,
               const BYTE* pConfigDataIn,
               DWORD dwSizeOfConfigDataIn,
-              BYTE** ppConfigDataOut,
-              DWORD* pdwSizeOfConfigDataOut
+              [out] BYTE** ppConfigDataOut,
+              [out] DWORD* pdwSizeOfConfigDataOut
               );
 
    // Called during upgrade to retrieve the EAP type's global config, so that
@@ -287,8 +287,8 @@ interface IEAPProviderConfig2 : IEAPProviderConfig
    // will not first call Initialize or later call Uninitialize.
    HRESULT GetGlobalConfig(
               DWORD dwEapTypeId,
-              BYTE** ppConfigDataOut,
-              DWORD* pdwSizeOfConfigDataOut
+              [out] BYTE** ppConfigDataOut,
+              [out] DWORD* pdwSizeOfConfigDataOut
               );
 };
 
@@ -306,8 +306,8 @@ interface IEAPProviderConfig3 : IEAPProviderConfig2
               HWND hWnd,
               const BYTE* pConfigDataIn,
               DWORD dwSizeOfConfigDataIn,
-              BYTE** ppConfigDataOut,
-              DWORD* pdwSizeOfConfigDataOut,
+              [out] BYTE** ppConfigDataOut,
+              [out] DWORD* pdwSizeOfConfigDataOut,
               ULONG_PTR uReserved
               );
 };

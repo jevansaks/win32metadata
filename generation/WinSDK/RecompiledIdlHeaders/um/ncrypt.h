@@ -1,4 +1,5 @@
 #include <winapifamily.h>
+#include <win32metadata_annotations.h>
 //+---------------------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -314,7 +315,9 @@ typedef BCryptBufferDesc* PNCryptBufferDesc;
 //
 
 typedef ULONG_PTR NCRYPT_HANDLE;
+_Win32_AlsoUsableFor_(NCRYPT_HANDLE)
 typedef ULONG_PTR NCRYPT_PROV_HANDLE;
+_Win32_AlsoUsableFor_(NCRYPT_HANDLE)
 typedef ULONG_PTR NCRYPT_KEY_HANDLE;
 typedef ULONG_PTR NCRYPT_HASH_HANDLE;
 typedef ULONG_PTR NCRYPT_SECRET_HANDLE;
@@ -739,7 +742,7 @@ typedef struct _NCryptAlgorithmName
 {
     LPWSTR  pszName;
     DWORD   dwClass;            // the CNG interface that supports this algorithm
-    DWORD   dwAlgOperations;    // the types of operations supported by this algorithm
+    _Win32_AssociatedEnum_(NCRYPT_OPERATION) DWORD   dwAlgOperations;    // the types of operations supported by this algorithm
     DWORD   dwFlags;
 } NCryptAlgorithmName;
 // certenrolls_end
@@ -749,7 +752,7 @@ SECURITY_STATUS
 WINAPI
 NCryptEnumAlgorithms(
     _In_    NCRYPT_PROV_HANDLE hProvider,
-    _In_    DWORD   dwAlgOperations,
+    _Win32_AssociatedEnum_(NCRYPT_OPERATION) _In_    DWORD   dwAlgOperations,
     _Out_   DWORD * pdwAlgCount,
     _Outptr_result_buffer_(*pdwAlgCount) NCryptAlgorithmName **ppAlgList,
     _In_    DWORD   dwFlags);
@@ -817,6 +820,11 @@ NCryptFreeBuffer(
     _Pre_notnull_ PVOID   pvInput);
 
 
+SECURITY_STATUS
+WINAPI
+NCryptFreeObject(
+    _In_    NCRYPT_HANDLE hObject);
+
 
 // NCryptOpenKey flags
 #define NCRYPT_MACHINE_KEY_FLAG         0x00000020
@@ -833,9 +841,9 @@ SECURITY_STATUS
 WINAPI
 NCryptOpenKey(
     _In_    NCRYPT_PROV_HANDLE hProvider,
-    _Out_   NCRYPT_KEY_HANDLE *phKey,
+    _Out_ _Win32_RAIIFree_(NCryptFreeObject, 0) NCRYPT_KEY_HANDLE *phKey,
     _In_    LPCWSTR pszKeyName,
-    _In_opt_ DWORD  dwLegacyKeySpec,
+    _Win32_AssociatedEnum_(CERT_KEY_SPEC) _In_opt_ DWORD  dwLegacyKeySpec,
     _In_    DWORD   dwFlags);
 
 
@@ -849,10 +857,10 @@ SECURITY_STATUS
 WINAPI
 NCryptCreatePersistedKey(
     _In_    NCRYPT_PROV_HANDLE hProvider,
-    _Out_   NCRYPT_KEY_HANDLE *phKey,
+    _Out_ _Win32_RAIIFree_(NCryptFreeObject, 0) NCRYPT_KEY_HANDLE *phKey,
     _In_    LPCWSTR pszAlgId,
     _In_opt_ LPCWSTR pszKeyName,
-    _In_    DWORD   dwLegacyKeySpec,
+    _Win32_AssociatedEnum_(CERT_KEY_SPEC) _In_    DWORD   dwLegacyKeySpec,
     _In_    DWORD   dwFlags);
 
 
@@ -1459,7 +1467,7 @@ NCryptImportKey(
     _In_opt_ NCRYPT_KEY_HANDLE hImportKey,
     _In_    LPCWSTR pszBlobType,
     _In_opt_ NCryptBufferDesc *pParameterList,
-    _Out_   NCRYPT_KEY_HANDLE *phKey,
+    _Out_ _Win32_RAIIFree_(NCryptFreeObject, 0) NCRYPT_KEY_HANDLE *phKey,
     _In_reads_bytes_(cbData) PBYTE pbData,
     _In_    DWORD   cbData,
     _In_    DWORD   dwFlags);
@@ -1518,13 +1526,6 @@ NCryptDeleteKey(
 
 
 
-SECURITY_STATUS
-WINAPI
-NCryptFreeObject(
-    _In_    NCRYPT_HANDLE hObject);
-
-
-
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 BOOL
@@ -1537,10 +1538,10 @@ SECURITY_STATUS
 WINAPI
 NCryptTranslateHandle(
     _Out_opt_ NCRYPT_PROV_HANDLE *phProvider,
-    _Out_   NCRYPT_KEY_HANDLE *phKey,
+    _Out_ _Win32_RAIIFree_(NCryptFreeObject, 0) NCRYPT_KEY_HANDLE *phKey,
     _In_    HCRYPTPROV hLegacyProv,
     _In_opt_ HCRYPTKEY hLegacyKey,
-    _In_opt_ DWORD  dwLegacyKeySpec,
+    _Win32_AssociatedEnum_(CERT_KEY_SPEC) _In_opt_ DWORD  dwLegacyKeySpec,
     _In_    DWORD   dwFlags);
 
 #endif // WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
@@ -1661,3 +1662,18 @@ NCryptVerifyClaim(
 
 #endif // __NCRYPT_H__
 
+#ifndef _WIN32METADATA_NCRYPT_SECURITY_SYSTEM_91_GROUPS_
+#define _WIN32METADATA_NCRYPT_SECURITY_SYSTEM_91_GROUPS_
+_Win32_Enum_(NCRYPT_ALGORITHM_NAME_CLASS, unsigned int, NCRYPT_ASYMMETRIC_ENCRYPTION_INTERFACE, NCRYPT_SECRET_AGREEMENT_INTERFACE, NCRYPT_SIGNATURE_INTERFACE);
+_Win32_AnnotateField_(NCryptAlgorithmName::dwClass, _Win32_AssociatedEnum_(NCRYPT_ALGORITHM_NAME_CLASS));
+#endif
+
+#ifndef _WIN32METADATA_NCRYPT_FRESH_DIRECT_38_GROUPS_
+#define _WIN32METADATA_NCRYPT_FRESH_DIRECT_38_GROUPS_
+_Win32_AnnotateField_(NCryptKeyName::dwLegacyKeySpec, _Win32_AssociatedEnum_(CERT_KEY_SPEC));
+#endif
+
+#ifndef _WIN32METADATA_NCRYPT_NEXT_NATIVE_10_GROUPS_
+#define _WIN32METADATA_NCRYPT_NEXT_NATIVE_10_GROUPS_
+_Win32_FlagsEnum_(NCRYPT_OPERATION, unsigned int, NCRYPT_CIPHER_OPERATION, NCRYPT_HASH_OPERATION, NCRYPT_ASYMMETRIC_ENCRYPTION_OPERATION, NCRYPT_SECRET_AGREEMENT_OPERATION, NCRYPT_SIGNATURE_OPERATION);
+#endif

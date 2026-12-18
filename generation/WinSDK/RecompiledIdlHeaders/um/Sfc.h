@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 
 /*++
 
@@ -55,6 +56,7 @@ typedef struct _PROTECTED_FILE_DATA {
     WCHAR   FileName[MAX_PATH];
     DWORD   FileNumber;
 } PROTECTED_FILE_DATA, *PPROTECTED_FILE_DATA;
+_Win32_SetLastError_
 
 
 BOOL

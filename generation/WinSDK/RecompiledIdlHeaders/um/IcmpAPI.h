@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*++
 
 Copyright (c) 1991-1999  Microsoft Corporation
@@ -49,6 +50,17 @@ Notes:
 #ifdef __cplusplus
 extern "C" {
 #endif
+#if defined(WIN32METADATA) && defined(__clang__)
+_Win32_SetLastError_
+IPHLPAPI_DLL_LINKAGE
+BOOL
+WINAPI
+IcmpCloseHandle(
+    _In_ HANDLE  IcmpHandle
+    );
+#endif
+_Win32_RAIIFree_(IcmpCloseHandle)
+_Win32_SetLastError_
 
 //
 // Exported Routines.
@@ -83,6 +95,8 @@ IcmpCreateFile(
     );
 
 #if (NTDDI_VERSION >= NTDDI_WINXP)
+_Win32_RAIIFree_(IcmpCloseHandle)
+_Win32_SetLastError_
 //++
 //
 // Routine Name:
@@ -111,6 +125,7 @@ Icmp6CreateFile(
     VOID
     );
 #endif
+_Win32_SetLastError_
 
 //++
 //
@@ -193,6 +208,7 @@ IcmpCloseHandle(
 
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
+_Win32_SetLastError_
 
 IPHLPAPI_DLL_LINKAGE
 DWORD
@@ -203,7 +219,7 @@ IcmpSendEcho(
     _In_reads_bytes_(RequestSize)   LPVOID                   RequestData,
     _In_                       WORD                     RequestSize,
     _In_opt_                   PIP_OPTION_INFORMATION   RequestOptions,
-    _Out_writes_bytes_(ReplySize)    LPVOID                   ReplyBuffer,
+    _Win32_ContainsInteriorPointers_ _Out_writes_bytes_(ReplySize)    LPVOID                   ReplyBuffer,
     _In_range_(>=, sizeof(ICMP_ECHO_REPLY) + RequestSize + 8)
     DWORD                    ReplySize,
     _In_                       DWORD                    Timeout
@@ -282,6 +298,7 @@ IcmpSendEcho(
 
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
+_Win32_SetLastError_
 
 IPHLPAPI_DLL_LINKAGE
 DWORD
@@ -299,7 +316,7 @@ IcmpSendEcho2(
     _In_reads_bytes_(RequestSize)    LPVOID                   RequestData,
     _In_                        WORD                     RequestSize,
     _In_opt_                    PIP_OPTION_INFORMATION   RequestOptions,
-    _Out_writes_bytes_(ReplySize)     LPVOID                   ReplyBuffer,
+    _Win32_ContainsInteriorPointers_ _Out_writes_bytes_(ReplySize)     LPVOID                   ReplyBuffer,
     _In_range_(>=, sizeof(ICMP_ECHO_REPLY) + RequestSize + 8)
     DWORD                    ReplySize,
     _In_                        DWORD                    Timeout
@@ -312,6 +329,7 @@ IcmpSendEcho2(
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
 #if (NTDDI_VERSION >= NTDDI_VISTASP1)
+_Win32_SetLastError_
 IPHLPAPI_DLL_LINKAGE
 DWORD
 WINAPI
@@ -329,7 +347,7 @@ IcmpSendEcho2Ex(
     _In_reads_bytes_(RequestSize)   LPVOID                   RequestData,
     _In_                       WORD                     RequestSize,
     _In_opt_                   PIP_OPTION_INFORMATION   RequestOptions,
-    _Out_writes_bytes_(ReplySize)    LPVOID                   ReplyBuffer,
+    _Win32_ContainsInteriorPointers_ _Out_writes_bytes_(ReplySize)    LPVOID                   ReplyBuffer,
     _In_range_(>=, sizeof(ICMP_ECHO_REPLY) + RequestSize + 8)
     DWORD                    ReplySize,
     _In_                       DWORD                    Timeout
@@ -343,6 +361,7 @@ IcmpSendEcho2Ex(
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
 #if (NTDDI_VERSION >= NTDDI_WINXP)
+_Win32_SetLastError_
 IPHLPAPI_DLL_LINKAGE
 DWORD
 WINAPI
@@ -396,17 +415,19 @@ Icmp6SendEcho2(
 
 #pragma region Desktop Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
+_Win32_SetLastError_
 
 IPHLPAPI_DLL_LINKAGE
 DWORD
 WINAPI
 IcmpParseReplies(
-    _Out_writes_bytes_(ReplySize)   LPVOID                   ReplyBuffer,
+    _Win32_ContainsInteriorPointers_ _Out_writes_bytes_(ReplySize)   LPVOID                   ReplyBuffer,
     _In_range_(>=, sizeof(ICMP_ECHO_REPLY) + 8)
     DWORD                    ReplySize
     );
 
 #if (NTDDI_VERSION >= NTDDI_WINXP)
+_Win32_SetLastError_
 IPHLPAPI_DLL_LINKAGE
 DWORD
 WINAPI

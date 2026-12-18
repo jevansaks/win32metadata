@@ -1,0 +1,428 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wincred.h b/generation/WinSDK/RecompiledIdlHeaders/um/wincred.h
+index c1a091cc..d0af9ac5 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/wincred.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/wincred.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ /*++ BUILD Version: 0001    // Increment this if a change has global effects
+ 
+ Copyright (c) 2000 Microsoft Corporation
+@@ -857,6 +858,7 @@ typedef PCREDUI_INFOA PCREDUI_INFO;
+ //
+ 
+ #define CRED_PRESERVE_CREDENTIAL_BLOB 0x1
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+@@ -865,6 +867,7 @@ CredWriteW (
+     _In_ PCREDENTIALW Credential,
+     _In_ DWORD Flags
+     );
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+@@ -879,6 +882,7 @@ CredWriteA (
+ #else
+ #define CredWrite CredWriteA
+ #endif // UNICODE
++_Win32_SetLastError_
+ 
+ 
+ WINADVAPI
+@@ -886,17 +890,18 @@ BOOL
+ WINAPI
+ CredReadW (
+     _In_ LPCWSTR TargetName,
+-    _In_ DWORD Type,
++    _Win32_AssociatedEnum_(CRED_TYPE) _In_ DWORD Type,
+     _Reserved_ DWORD Flags,
+     _Out_ PCREDENTIALW *Credential
+     );
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+ WINAPI
+ CredReadA (
+     _In_ LPCSTR TargetName,
+-    _In_ DWORD Type,
++    _Win32_AssociatedEnum_(CRED_TYPE) _In_ DWORD Type,
+     _Reserved_ DWORD Flags,
+     _Out_ PCREDENTIALA *Credential
+     );
+@@ -913,23 +918,25 @@ CredReadA (
+ //
+ 
+ #define CRED_ENUMERATE_ALL_CREDENTIALS 0x1
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+ WINAPI
+ CredEnumerateW (
+     _In_opt_ LPCWSTR Filter,
+-    _Reserved_ DWORD Flags,
++    _Win32_AssociatedEnum_(CRED_ENUMERATE_FLAGS) _Reserved_ DWORD Flags,
+     _Out_ DWORD *Count,
+     _Outptr_result_buffer_(*Count) PCREDENTIALW **Credential
+     );
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+ WINAPI
+ CredEnumerateA (
+     _In_opt_ LPCSTR Filter,
+-    _Reserved_ DWORD Flags,
++    _Win32_AssociatedEnum_(CRED_ENUMERATE_FLAGS) _Reserved_ DWORD Flags,
+     _Out_ DWORD *Count,
+     _Outptr_result_buffer_(*Count) PCREDENTIALA **Credential
+     );
+@@ -939,6 +946,7 @@ CredEnumerateA (
+ #else
+ #define CredEnumerate CredEnumerateA
+ #endif // UNICODE
++_Win32_SetLastError_
+ 
+ 
+ WINADVAPI
+@@ -949,6 +957,7 @@ CredWriteDomainCredentialsW (
+     _In_ PCREDENTIALW Credential,
+     _In_ DWORD Flags
+     );
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+@@ -972,6 +981,7 @@ CredWriteDomainCredentialsA (
+ //
+ 
+ #define CRED_CACHE_TARGET_INFORMATION 0x1
++_Win32_SetLastError_
+ 
+ 
+ WINADVAPI
+@@ -983,6 +993,7 @@ CredReadDomainCredentialsW (
+     _Out_ DWORD *Count,
+     _Outptr_result_buffer_(*Count) PCREDENTIALW **Credential
+     );
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+@@ -999,6 +1010,7 @@ CredReadDomainCredentialsA (
+ #else
+ #define CredReadDomainCredentials CredReadDomainCredentialsA
+ #endif // UNICODE
++_Win32_SetLastError_
+ 
+ 
+ WINADVAPI
+@@ -1006,16 +1018,17 @@ BOOL
+ WINAPI
+ CredDeleteW (
+     _In_ LPCWSTR TargetName,
+-    _In_ DWORD Type,
++    _Win32_AssociatedEnum_(CRED_TYPE) _In_ DWORD Type,
+     _Reserved_ DWORD Flags
+     );
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+ WINAPI
+ CredDeleteA (
+     _In_ LPCSTR TargetName,
+-    _In_ DWORD Type,
++    _Win32_AssociatedEnum_(CRED_TYPE) _In_ DWORD Type,
+     _Reserved_ DWORD Flags
+     );
+ 
+@@ -1030,6 +1043,7 @@ CredDeleteA (
+ 
+ #pragma region Desktop Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+@@ -1037,9 +1051,10 @@ WINAPI
+ CredRenameW (
+     _In_ LPCWSTR OldTargetName,
+     _In_ LPCWSTR NewTargetName,
+-    _In_ DWORD Type,
++    _Win32_AssociatedEnum_(CRED_TYPE) _In_ DWORD Type,
+     _Reserved_ DWORD Flags
+     );
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+@@ -1047,7 +1062,7 @@ WINAPI
+ CredRenameA (
+     _In_ LPCSTR OldTargetName,
+     _In_ LPCSTR NewTargetName,
+-    _In_ DWORD Type,
++    _Win32_AssociatedEnum_(CRED_TYPE) _In_ DWORD Type,
+     _Reserved_ DWORD Flags
+     );
+ 
+@@ -1068,6 +1083,7 @@ CredRenameA (
+ //
+ 
+ #define CRED_ALLOW_NAME_RESOLUTION 0x1
++_Win32_SetLastError_
+ 
+ 
+ WINADVAPI
+@@ -1078,6 +1094,7 @@ CredGetTargetInfoW (
+     _In_ DWORD Flags,
+     _Out_ PCREDENTIAL_TARGET_INFORMATIONW *TargetInfo
+     );
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+@@ -1093,6 +1110,7 @@ CredGetTargetInfoA (
+ #else
+ #define CredGetTargetInfo CredGetTargetInfoA
+ #endif // UNICODE
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+@@ -1102,6 +1120,7 @@ CredMarshalCredentialW(
+     _In_ PVOID Credential,
+     _Out_ LPWSTR *MarshaledCredential
+     );
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+@@ -1117,6 +1136,7 @@ CredMarshalCredentialA(
+ #else
+ #define CredMarshalCredential CredMarshalCredentialA
+ #endif // UNICODE
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+@@ -1126,6 +1146,7 @@ CredUnmarshalCredentialW(
+     _Out_ PCRED_MARSHAL_TYPE CredType,
+     _Out_ PVOID *Credential
+     );
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+@@ -1167,12 +1188,13 @@ CredIsMarshaledCredentialA(
+ #else
+ #define CredIsMarshaledCredential CredIsMarshaledCredentialA
+ #endif // UNICODE
++_Win32_SetLastError_
+ 
+ CREDUIAPI
+ BOOL
+ WINAPI
+ CredUnPackAuthenticationBufferW(
+-    _In_ DWORD                                      dwFlags,
++    _Win32_AssociatedEnum_(CRED_PACK_FLAGS) _In_ DWORD                                      dwFlags,
+     _In_reads_bytes_(cbAuthBuffer) PVOID                 pAuthBuffer,
+     _In_ DWORD                                      cbAuthBuffer,
+     _Out_writes_opt_(*pcchMaxUserName) LPWSTR       pszUserName,
+@@ -1182,12 +1204,13 @@ CredUnPackAuthenticationBufferW(
+     _Out_writes_opt_(*pcchMaxPassword) LPWSTR       pszPassword,
+     _Inout_ DWORD*                                  pcchMaxPassword
+     );
++_Win32_SetLastError_
+ 
+ CREDUIAPI
+ BOOL
+ WINAPI
+ CredUnPackAuthenticationBufferA(
+-    _In_ DWORD                                      dwFlags,
++    _Win32_AssociatedEnum_(CRED_PACK_FLAGS) _In_ DWORD                                      dwFlags,
+     _In_reads_bytes_(cbAuthBuffer) PVOID                 pAuthBuffer,
+     _In_ DWORD                                      cbAuthBuffer,
+     _Out_writes_opt_(*pcchlMaxUserName) LPSTR       pszUserName,
+@@ -1203,23 +1226,25 @@ CredUnPackAuthenticationBufferA(
+ #else
+ #define CredUnPackAuthenticationBuffer CredUnPackAuthenticationBufferA
+ #endif //UNICODE
++_Win32_SetLastError_
+ 
+ CREDUIAPI
+ BOOL
+ WINAPI
+ CredPackAuthenticationBufferW(
+-    _In_ DWORD                                      dwFlags,
++    _Win32_AssociatedEnum_(CRED_PACK_FLAGS) _In_ DWORD                                      dwFlags,
+     _In_ LPWSTR                                     pszUserName,
+     _In_ LPWSTR                                     pszPassword,
+     _Out_writes_bytes_opt_(*pcbPackedCredentials) PBYTE   pPackedCredentials,
+     _Inout_ DWORD*                                  pcbPackedCredentials
+     );
++_Win32_SetLastError_
+ 
+ CREDUIAPI
+ BOOL
+ WINAPI
+ CredPackAuthenticationBufferA(
+-    _In_ DWORD                                      dwFlags,
++    _Win32_AssociatedEnum_(CRED_PACK_FLAGS) _In_ DWORD                                      dwFlags,
+     _In_ LPSTR                                      pszUserName,
+     _In_ LPSTR                                      pszPassword,
+     _Out_writes_bytes_opt_(*pcbPackedCredentials) PBYTE   pPackedCredentials,
+@@ -1237,6 +1262,7 @@ CredPackAuthenticationBufferA(
+ 
+ #pragma region Desktop Family or OneCore Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
++_Win32_SetLastError_
+ 
+ _Success_(return)
+ WINADVAPI
+@@ -1267,6 +1293,7 @@ CredProtectEx(
+     _Inout_ DWORD*                          pcchMaxChars,
+     _Out_opt_ CRED_PROTECTION_TYPE*         ProtectionType
+     );
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+@@ -1285,6 +1312,7 @@ CredProtectA(
+ #else
+ #define CredProtect CredProtectA
+ #endif //UNICODE
++_Win32_SetLastError_
+ 
+ _Success_(return)
+ WINADVAPI
+@@ -1313,6 +1341,7 @@ CredUnprotectEx(
+     _Out_writes_to_opt_(*pcchMaxChars, *pcchMaxChars) LPWSTR pszCredentials,
+     _Inout_ DWORD*                              pcchMaxChars
+     );
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+@@ -1330,6 +1359,7 @@ CredUnprotectA(
+ #else
+ #define CredUnprotect CredUnprotectA
+ #endif //UNICODE
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+@@ -1338,6 +1368,7 @@ CredIsProtectedW(
+     _In_ LPWSTR                 pszProtectedCredentials,
+     _Out_ CRED_PROTECTION_TYPE* pProtectionType
+     );
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+@@ -1352,6 +1383,7 @@ CredIsProtectedA(
+ #else
+ #define CredIsProtected CredIsProtectedA
+ #endif //UNICODE
++_Win32_SetLastError_
+ 
+ 
+ 
+@@ -1364,6 +1396,7 @@ CredFindBestCredentialW (
+     _In_  DWORD         Flags,
+     _Out_ PCREDENTIALW *Credential
+     );
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL
+@@ -1380,6 +1413,7 @@ CredFindBestCredentialA (
+ #else
+ #define CredFindBestCredential CredFindBestCredentialA
+ #endif // UNICODE
++_Win32_SetLastError_
+ 
+ 
+ 
+@@ -1419,7 +1453,7 @@ CredUIPromptForCredentialsW(
+     _Inout_updates_(ulPasswordBufferSize) PWSTR pszPassword,
+     _In_ ULONG ulPasswordBufferSize,
+     _Inout_opt_ BOOL *save,
+-    _In_ DWORD dwFlags
++    _Win32_AssociatedEnum_(CREDUI_FLAGS) _In_ DWORD dwFlags
+     );
+ 
+ CREDUIAPI
+@@ -1435,7 +1469,7 @@ CredUIPromptForCredentialsA(
+     _Inout_updates_(ulPasswordBufferSize) PSTR pszPassword,
+     _In_ ULONG ulPasswordBufferSize,
+     _Inout_opt_ BOOL *save,
+-    _In_ DWORD dwFlags
++    _Win32_AssociatedEnum_(CREDUI_FLAGS) _In_ DWORD dwFlags
+     );
+ 
+ #ifdef UNICODE
+@@ -1456,7 +1490,7 @@ CredUIPromptForWindowsCredentialsW(
+     _Outptr_result_bytebuffer_to_(*pulOutAuthBufferSize, *pulOutAuthBufferSize) LPVOID * ppvOutAuthBuffer,
+     _Out_ ULONG * pulOutAuthBufferSize,
+     _Inout_opt_ BOOL *pfSave,
+-    _In_ DWORD dwFlags
++    _Win32_AssociatedEnum_(CREDUIWIN_FLAGS) _In_ DWORD dwFlags
+     );
+ 
+ CREDUIAPI
+@@ -1471,7 +1505,7 @@ CredUIPromptForWindowsCredentialsA(
+     _Outptr_result_bytebuffer_to_(*pulOutAuthBufferSize, *pulOutAuthBufferSize) LPVOID * ppvOutAuthBuffer,
+     _Out_ ULONG * pulOutAuthBufferSize,
+     _Inout_opt_ BOOL *pfSave,
+-    _In_ DWORD dwFlags
++    _Win32_AssociatedEnum_(CREDUIWIN_FLAGS) _In_ DWORD dwFlags
+     );
+ 
+ #ifdef UNICODE
+@@ -1523,7 +1557,7 @@ CredUICmdLinePromptForCredentialsW(
+     _Inout_updates_(ulPasswordBufferSize) PWSTR pszPassword,
+     _In_ ULONG ulPasswordBufferSize,
+     _Inout_opt_ PBOOL pfSave,
+-    _In_ DWORD dwFlags
++    _Win32_AssociatedEnum_(CREDUI_FLAGS) _In_ DWORD dwFlags
+     );
+ 
+ CREDUIAPI
+@@ -1538,7 +1572,7 @@ CredUICmdLinePromptForCredentialsA(
+     _Inout_updates_(ulPasswordBufferSize) PSTR pszPassword,
+     _In_ ULONG ulPasswordBufferSize,
+     _Inout_opt_ PBOOL pfSave,
+-    _In_ DWORD dwFlags
++    _Win32_AssociatedEnum_(CREDUI_FLAGS) _In_ DWORD dwFlags
+     );
+ 
+ #ifdef UNICODE
+@@ -1609,4 +1643,23 @@ CredUIReadSSOCredW (
+ 
+ #endif // _WINCRED_H_
+ 
++#ifndef _WIN32METADATA_WINCRED_GROUPS_
++#define _WIN32METADATA_WINCRED_GROUPS_
++_Win32_FlagsEnum_(CRED_FLAGS, unsigned long, CRED_FLAGS_PASSWORD_FOR_CERT, CRED_FLAGS_PROMPT_NOW, CRED_FLAGS_USERNAME_TARGET, CRED_FLAGS_OWF_CRED_BLOB, CRED_FLAGS_REQUIRE_CONFIRMATION, CRED_FLAGS_WILDCARD_MATCH, CRED_FLAGS_VSM_PROTECTED, CRED_FLAGS_NGC_CERT, CRED_FLAGS_VALID_FLAGS, CRED_FLAGS_VALID_INPUT_FLAGS);
++_Win32_AnnotateField_(CREDENTIALA::Flags, _Win32_AssociatedEnum_(CRED_FLAGS));
++_Win32_AnnotateField_(CREDENTIALW::Flags, _Win32_AssociatedEnum_(CRED_FLAGS));
++_Win32_Enum_(CRED_TYPE, unsigned long, CRED_TYPE_GENERIC, CRED_TYPE_DOMAIN_PASSWORD, CRED_TYPE_DOMAIN_CERTIFICATE, CRED_TYPE_DOMAIN_VISIBLE_PASSWORD, CRED_TYPE_GENERIC_CERTIFICATE, CRED_TYPE_DOMAIN_EXTENDED, CRED_TYPE_MAXIMUM, CRED_TYPE_MAXIMUM_EX);
++_Win32_AnnotateField_(CREDENTIALA::Type, _Win32_AssociatedEnum_(CRED_TYPE));
++_Win32_AnnotateField_(CREDENTIALW::Type, _Win32_AssociatedEnum_(CRED_TYPE));
++_Win32_Enum_(CRED_PERSIST, unsigned long, CRED_PERSIST_NONE, CRED_PERSIST_SESSION, CRED_PERSIST_LOCAL_MACHINE, CRED_PERSIST_ENTERPRISE);
++_Win32_AnnotateField_(CREDENTIALA::Persist, _Win32_AssociatedEnum_(CRED_PERSIST));
++_Win32_AnnotateField_(CREDENTIALW::Persist, _Win32_AssociatedEnum_(CRED_PERSIST));
++_Win32_FlagsEnum_(CRED_PACK_FLAGS, unsigned long, CRED_PACK_PROTECTED_CREDENTIALS, CRED_PACK_WOW_BUFFER, CRED_PACK_GENERIC_CREDENTIALS, CRED_PACK_ID_PROVIDER_CREDENTIALS);
++#endif
+ 
++#ifndef _WIN32METADATA_WINCRED_EXPLICIT_183_GROUPS_
++#define _WIN32METADATA_WINCRED_EXPLICIT_183_GROUPS_
++_Win32_FlagsEnum_(CREDUI_FLAGS, unsigned int, CREDUI_FLAGS_ALWAYS_SHOW_UI, CREDUI_FLAGS_COMPLETE_USERNAME, CREDUI_FLAGS_DO_NOT_PERSIST, CREDUI_FLAGS_EXCLUDE_CERTIFICATES, CREDUI_FLAGS_EXPECT_CONFIRMATION, CREDUI_FLAGS_GENERIC_CREDENTIALS, CREDUI_FLAGS_INCORRECT_PASSWORD, CREDUI_FLAGS_KEEP_USERNAME, CREDUI_FLAGS_PASSWORD_ONLY_OK, CREDUI_FLAGS_PERSIST, CREDUI_FLAGS_REQUEST_ADMINISTRATOR, CREDUI_FLAGS_REQUIRE_CERTIFICATE, CREDUI_FLAGS_REQUIRE_SMARTCARD, CREDUI_FLAGS_SERVER_CREDENTIAL, CREDUI_FLAGS_SHOW_SAVE_CHECK_BOX, CREDUI_FLAGS_USERNAME_TARGET_CREDENTIALS, CREDUI_FLAGS_VALIDATE_USERNAME);
++_Win32_FlagsEnum_(CRED_ENUMERATE_FLAGS, unsigned int, CRED_ENUMERATE_ALL_CREDENTIALS);
++_Win32_FlagsEnum_(CREDUIWIN_FLAGS, unsigned int, CREDUIWIN_GENERIC, CREDUIWIN_CHECKBOX, CREDUIWIN_AUTHPACKAGE_ONLY, CREDUIWIN_IN_CRED_ONLY, CREDUIWIN_ENUMERATE_ADMINS, CREDUIWIN_ENUMERATE_CURRENT_USER, CREDUIWIN_SECURE_PROMPT, CREDUIWIN_PREPROMPTING, CREDUIWIN_PACK_32_WOW);
++#endif

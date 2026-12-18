@@ -1,0 +1,14 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Filter.idl b/generation/WinSDK/RecompiledIdlHeaders/um/Filter.idl
+index 9ef001e7..365fe28a 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/Filter.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/Filter.idl
+@@ -151,7 +151,7 @@ interface IFilter : IUnknown
+     [local]
+     SCODE BindRegion([in] FILTERREGION origPos,
+                      [in] REFIID riid,
+-                     [out] void ** ppunk );
++                     [out, annotation("_COM_Outptr_")] void ** ppunk );
+ 
+ }
+ 

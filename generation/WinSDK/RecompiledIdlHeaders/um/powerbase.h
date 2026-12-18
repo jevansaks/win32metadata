@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /********************************************************************************
 *                                                                               *
 * powerbase.h -- ApiSet Contract for api-ms-win-power-base-l1-1-0               *
@@ -57,6 +58,7 @@ CallNtPowerInformation(
 #ifdef _OVERRIDE_NTSTATUS_
 #undef NTSTATUS
 #endif
+_Win32_SetLastError_
 
 BOOLEAN
 WINAPI

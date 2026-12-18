@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 //---------------------------------------------------------------------------
 // Copyright (c) Microsoft Corporation.  All rights reserved.
 //---------------------------------------------------------------------------
@@ -67,7 +68,7 @@ typedef interface IDCompositionVisual                    IDCompositionVisual;
 STDAPI DCompositionCreateDevice(
     _In_opt_ IDXGIDevice *dxgiDevice,
     _In_ REFIID iid,
-    _Outptr_ void **dcompositionDevice
+    _COM_Outptr_ void **dcompositionDevice
     );
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WINBLUE)
@@ -84,7 +85,7 @@ STDAPI DCompositionCreateDevice(
 STDAPI DCompositionCreateDevice2(
     _In_opt_ IUnknown *renderingDevice,
     _In_ REFIID iid,
-    _Outptr_ void **dcompositionDevice
+    _COM_Outptr_ void **dcompositionDevice
     );
 #endif  // (_WIN32_WINNT >= _WIN32_WINNT_WINBLUE)
 
@@ -102,7 +103,7 @@ STDAPI DCompositionCreateDevice2(
 STDAPI DCompositionCreateDevice3(
     _In_opt_ IUnknown *renderingDevice,
     _In_ REFIID iid,
-    _Outptr_ void **dcompositionDevice
+    _COM_Outptr_ void **dcompositionDevice
     );
 
 #endif  // (_WIN32_WINNT >= _WIN32_WINNT_WINTHRESHOLD)
@@ -190,7 +191,7 @@ STDAPI DCompositionGetStatistics(
     _In_ COMPOSITION_FRAME_ID frameId,
     _Out_ COMPOSITION_FRAME_STATS* frameStats,
     _In_ UINT targetIdCount,
-    _Out_writes_opt_(targetCount) COMPOSITION_TARGET_ID* targetIds,
+    _Out_writes_opt_(targetIdCount) COMPOSITION_TARGET_ID* targetIds,
     _Out_opt_ UINT* actualTargetIdCount);
 
 //+-----------------------------------------------------------------------------
@@ -205,7 +206,7 @@ STDAPI DCompositionGetStatistics(
 STDAPI DCompositionGetTargetStatistics(
     _In_ COMPOSITION_FRAME_ID frameId,
     _In_ const COMPOSITION_TARGET_ID* targetId,
-    _Out_ COMPOSITION_TARGET_STATS* targetStats);
+    _Win32_Retval_ _Out_ COMPOSITION_TARGET_STATS* targetStats);
 
 //+-----------------------------------------------------------------------------
 //
@@ -259,7 +260,7 @@ DECLARE_INTERFACE_IID_(IDCompositionDevice, IUnknown, "C37EA93A-E7AA-450D-B16F-9
 
     // Gets timing information about the composition engine.
     STDMETHOD(GetFrameStatistics)(THIS_
-        _Out_ DCOMPOSITION_FRAME_STATISTICS *statistics
+        _Win32_Retval_ _Out_ DCOMPOSITION_FRAME_STATISTICS *statistics
         ) PURE;
 
     // Creates a composition target bound to a window represented by an HWND.
@@ -1240,7 +1241,7 @@ DECLARE_INTERFACE_IID_(IDCompositionSurface, IUnknown, "BB8A4953-2C99-4F5A-96F5-
     STDMETHOD(BeginDraw)(THIS_
         _In_opt_ const RECT *updateRect,
         _In_ REFIID iid,
-        _Outptr_ void **updateObject,
+        _COM_Outptr_ void **updateObject,
         _Out_ POINT *updateOffset
         ) PURE;
 
@@ -1318,7 +1319,7 @@ DECLARE_INTERFACE_IID_(IDCompositionDevice2, IUnknown, "75F6468D-1B8E-447C-9BC6-
 
     // Gets timing information about the composition engine.
     STDMETHOD(GetFrameStatistics)(THIS_
-        _Out_ DCOMPOSITION_FRAME_STATISTICS *statistics
+        _Win32_Retval_ _Out_ DCOMPOSITION_FRAME_STATISTICS *statistics
         ) PURE;
 
     // Creates a new visual object.
@@ -2435,7 +2436,7 @@ DECLARE_INTERFACE_IID_(IDCompositionTexture, IUnknown, "929BB1AA-725F-433B-ABD7-
     STDMETHOD(GetAvailableFence)(THIS_
         _Out_ UINT64* fenceValue,
         _In_ REFIID iid,
-        _Outptr_result_maybenull_ void** availableFence) PURE;
+        _COM_Outptr_result_maybenull_ void** availableFence) PURE;
 };
 
 //+-----------------------------------------------------------------------------

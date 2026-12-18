@@ -1,0 +1,23 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/DvbSiParser.idl b/generation/WinSDK/RecompiledIdlHeaders/um/DvbSiParser.idl
+index 3d27ef4e..11881bb8 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/DvbSiParser.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/DvbSiParser.idl
+@@ -1008,13 +1008,13 @@ interface IISDB_EMM;
+         );
+ 
+         HRESULT GetSharedEmmMessage(
+-            /*[out]*/ WORD * pwLength,
+-            /*[out]*/ BYTE ** ppbMessage);      // If this method succeeds, the client must release by CoTaskMemFree 
++            [out] WORD * pwLength,
++            [out] BYTE ** ppbMessage);      // If this method succeeds, the client must release by CoTaskMemFree
+ 
+         HRESULT GetIndividualEmmMessage(
+             /*[in]*/  IUnknown * pUnknown,
+-            /*[out]*/ WORD * pwLength,
+-            /*[out]*/ BYTE ** ppbMessage);      // If this method succeeds, the client must release by CoTaskMemFree
++            [out] WORD * pwLength,
++            [out] BYTE ** ppbMessage);      // If this method succeeds, the client must release by CoTaskMemFree
+ 
+         HRESULT GetVersionHash([out] DWORD * pdwVersionHash);
+     };

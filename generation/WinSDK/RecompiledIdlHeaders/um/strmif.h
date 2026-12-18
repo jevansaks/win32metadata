@@ -1176,6 +1176,7 @@ EXTERN_C const IID IID_ICreateDevEnum;
 
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -1520,6 +1521,7 @@ EXTERN_C const IID IID_IPin;
 /* interface __MIDL_itf_strmif_0000_0002 */
 /* [local] */ 
 
+_WIN32META_ANNOTATE_METHOD_(IPin::QueryAccept, _Win32_PreserveResult_);
 typedef IPin *PPIN;
 
 
@@ -1660,6 +1662,7 @@ EXTERN_C const IID IID_IEnumPins;
 /* interface __MIDL_itf_strmif_0000_0003 */
 /* [local] */ 
 
+_WIN32META_ANNOTATE_METHOD_(IEnumPins::Next, _Win32_PreserveResult_);
 typedef IEnumPins *PENUMPINS;
 
 
@@ -1800,6 +1803,7 @@ EXTERN_C const IID IID_IEnumMediaTypes;
 /* interface __MIDL_itf_strmif_0000_0004 */
 /* [local] */ 
 
+_WIN32META_ANNOTATE_METHOD_(IEnumMediaTypes::Next, _Win32_PreserveResult_);
 typedef IEnumMediaTypes *PENUMMEDIATYPES;
 
 
@@ -2140,6 +2144,7 @@ EXTERN_C const IID IID_IEnumFilters;
 /* interface __MIDL_itf_strmif_0000_0006 */
 /* [local] */ 
 
+_WIN32META_ANNOTATE_METHOD_(IEnumFilters::Next, _Win32_PreserveResult_);
 typedef IEnumFilters *PENUMFILTERS;
 
 
@@ -3210,6 +3215,9 @@ EXTERN_C const IID IID_IMediaSample;
 /* interface __MIDL_itf_strmif_0000_0012 */
 /* [local] */ 
 
+_WIN32META_ANNOTATE_METHOD_(IMediaSample::IsDiscontinuity, _Win32_PreserveResult_);
+_WIN32META_ANNOTATE_METHOD_(IMediaSample::IsPreroll, _Win32_PreserveResult_);
+_WIN32META_ANNOTATE_METHOD_(IMediaSample::IsSyncPoint, _Win32_PreserveResult_);
 typedef IMediaSample *PMEDIASAMPLE;
 
 
@@ -4652,9 +4660,15 @@ enum tagAM_MEDIAEVENT_FLAGS
 };
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] __MIDL___MIDL_itf_strmif_0000_0026_0002;
+enum [[clang::flag_enum]] __MIDL___MIDL_itf_strmif_0000_0023_0001;
+#endif
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Application Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP)
@@ -4996,6 +5010,7 @@ EXTERN_C const IID IID_ICodecAPI;
 /* interface __MIDL_itf_strmif_0000_0021 */
 /* [local] */ 
 
+_WIN32META_ANNOTATE_METHOD_(ICodecAPI::IsModifiable, _Win32_PreserveResult_);
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP) */
 #pragma endregion
 
@@ -5199,6 +5214,7 @@ EXTERN_C const IID IID_IEnumRegFilters;
 /* interface __MIDL_itf_strmif_0000_0022 */
 /* [local] */ 
 
+_WIN32META_ANNOTATE_METHOD_(IEnumRegFilters::Next, _Win32_PreserveResult_);
 typedef IEnumRegFilters *PENUMREGFILTERS;
 
 
@@ -7436,7 +7452,7 @@ EXTERN_C const IID IID_ICaptureGraphBuilder;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _Out_  void **ppint) = 0;
+            _COM_Outptr_  void **ppint) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RenderStream( 
             /* [annotation][in] */ 
@@ -7537,7 +7553,7 @@ EXTERN_C const IID IID_ICaptureGraphBuilder;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _Out_  void **ppint);
+            _COM_Outptr_  void **ppint);
         
         DECLSPEC_XFGVIRT(ICaptureGraphBuilder, RenderStream)
         HRESULT ( STDMETHODCALLTYPE *RenderStream )( 
@@ -7794,7 +7810,7 @@ EXTERN_C const IID IID_ICaptureGraphBuilder2;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _Out_  void **ppint) = 0;
+            _COM_Outptr_  void **ppint) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RenderStream( 
             /* [annotation][in] */ 
@@ -7917,7 +7933,7 @@ EXTERN_C const IID IID_ICaptureGraphBuilder2;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _Out_  void **ppint);
+            _COM_Outptr_  void **ppint);
         
         DECLSPEC_XFGVIRT(ICaptureGraphBuilder2, RenderStream)
         HRESULT ( STDMETHODCALLTYPE *RenderStream )( 
@@ -8105,7 +8121,7 @@ EXTERN_C const IID IID_IFilterGraph2;
             /* [annotation][in] */ 
             _In_  IBindCtx *pCtx,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR lpcwstrFilterName,
+            _In_opt_  LPCWSTR lpcwstrFilterName,
             /* [annotation][out] */ 
             _Out_  IBaseFilter **ppFilter) = 0;
         
@@ -8256,7 +8272,7 @@ EXTERN_C const IID IID_IFilterGraph2;
             /* [annotation][in] */ 
             _In_  IBindCtx *pCtx,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR lpcwstrFilterName,
+            _In_opt_  LPCWSTR lpcwstrFilterName,
             /* [annotation][out] */ 
             _Out_  IBaseFilter **ppFilter);
         
@@ -8524,7 +8540,7 @@ EXTERN_C const IID IID_IFilterGraph3;
             /* [annotation][in] */ 
             _In_  IBindCtx *pCtx,
             /* [annotation][unique][in] */ 
-            _In_  LPCWSTR lpcwstrFilterName,
+            _In_opt_  LPCWSTR lpcwstrFilterName,
             /* [annotation][out] */ 
             _Out_  IBaseFilter **ppFilter);
         
@@ -11296,10 +11312,10 @@ EXTERN_C const IID IID_IAMBufferNegotiation;
 /* [local] */ 
 
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #pragma warning(pop)
@@ -14100,7 +14116,7 @@ EXTERN_C const IID IID_IMediaPropertyBag;
             /* [annotation][out][in] */ 
             _Inout_  VARIANT *pVar,
             /* [annotation][unique][in] */ 
-            _In_  IErrorLog *pErrorLog);
+            _In_opt_  IErrorLog *pErrorLog);
         
         DECLSPEC_XFGVIRT(IPropertyBag, Write)
         HRESULT ( STDMETHODCALLTYPE *Write )( 
@@ -19364,7 +19380,8 @@ EXTERN_C const IID IID_IAMDecoderCaps;
     {
     public:
         virtual HRESULT STDMETHODCALLTYPE GetDecoderCaps( 
-            /* [in] */ DWORD dwCapIndex,
+            /* [annotation][in] */ 
+            _In_  DWORD dwCapIndex,
             /* [annotation][out] */ 
             _Out_  DWORD *lpdwCap) = 0;
         
@@ -19396,7 +19413,8 @@ EXTERN_C const IID IID_IAMDecoderCaps;
         DECLSPEC_XFGVIRT(IAMDecoderCaps, GetDecoderCaps)
         HRESULT ( STDMETHODCALLTYPE *GetDecoderCaps )( 
             IAMDecoderCaps * This,
-            /* [in] */ DWORD dwCapIndex,
+            /* [annotation][in] */ 
+            _In_  DWORD dwCapIndex,
             /* [annotation][out] */ 
             _Out_  DWORD *lpdwCap);
         
@@ -19899,6 +19917,7 @@ EXTERN_C const IID IID_IAMPluginControl;
 
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */
 #pragma endregion
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -20028,6 +20047,15 @@ EXTERN_C const IID IID_IPinConnection;
 
 #endif 	/* __IPinConnection_INTERFACE_DEFINED__ */
 
+
+/* interface __MIDL_itf_strmif_0000_0112 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IPinConnection::IsEndPin, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_strmif_0000_0112_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_strmif_0000_0112_v0_0_s_ifspec;
 
 #ifndef __IPinFlowControl_INTERFACE_DEFINED__
 #define __IPinFlowControl_INTERFACE_DEFINED__
@@ -26679,7 +26707,7 @@ EXTERN_C const IID IID_IDvdGraphBuilder;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _Out_  void **ppvIF) = 0;
+            _COM_Outptr_  void **ppvIF) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE RenderDvdVideoVolume( 
             /* [annotation][in] */ 
@@ -26726,7 +26754,7 @@ EXTERN_C const IID IID_IDvdGraphBuilder;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _Out_  void **ppvIF);
+            _COM_Outptr_  void **ppvIF);
         
         DECLSPEC_XFGVIRT(IDvdGraphBuilder, RenderDvdVideoVolume)
         HRESULT ( STDMETHODCALLTYPE *RenderDvdVideoVolume )( 

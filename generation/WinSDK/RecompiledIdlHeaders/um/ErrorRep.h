@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /******************************************************************************
 
 Copyright (c) Microsoft Corporation.  All rights reserved.
@@ -39,8 +40,10 @@ typedef enum tagEFaultRepRetVal
 } EFaultRepRetVal;
 
 EFaultRepRetVal APIENTRY ReportFault(_In_ LPEXCEPTION_POINTERS pep, _In_ DWORD dwOpt);
+_Win32_SetLastError_
 
 BOOL            APIENTRY AddERExcludedApplicationA(_In_ LPCSTR szApplication);
+_Win32_SetLastError_
 BOOL            APIENTRY AddERExcludedApplicationW(_In_ LPCWSTR wszApplication);
 
 

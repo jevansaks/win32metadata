@@ -1,4 +1,5 @@
-﻿//+---------------------------------------------------------------------------
+﻿#include <win32metadata_annotations.h>
+//+---------------------------------------------------------------------------
 //
 //  Microsoft Windows
 //  Copyright (C) Microsoft Corporation, 1992-1999.
@@ -695,7 +696,7 @@ typedef struct _SCHANNEL_CERT_HASH_STORE
 typedef struct _SCHANNEL_ALERT_TOKEN
 {
     DWORD   dwTokenType;            // SCHANNEL_ALERT
-    DWORD   dwAlertType;
+    _Win32_AssociatedEnum_(SCHANNEL_ALERT_TOKEN_ALERT_TYPE) DWORD   dwAlertType;
     DWORD   dwAlertNumber;
 } SCHANNEL_ALERT_TOKEN;
 
@@ -739,7 +740,7 @@ typedef struct _SCHANNEL_ALERT_TOKEN
 typedef struct _SCHANNEL_SESSION_TOKEN
 {
     DWORD   dwTokenType;        // SCHANNEL_SESSION
-    DWORD   dwFlags;
+    _Win32_AssociatedEnum_(SCHANNEL_SESSION_TOKEN_FLAGS) DWORD   dwFlags;
 } SCHANNEL_SESSION_TOKEN;
 
 
@@ -1159,3 +1160,13 @@ SslDeserializeCertificateStore(
 #pragma endregion
 
 #endif //__SCHANNEL_H__
+
+#ifndef _WIN32METADATA_SCHANNEL_MANUAL_28_GROUPS_
+#define _WIN32METADATA_SCHANNEL_MANUAL_28_GROUPS_
+_Win32_Enum_(SCHANNEL_ALERT_TOKEN_ALERT_TYPE, unsigned int, TLS1_ALERT_WARNING, TLS1_ALERT_FATAL);
+#endif
+
+#ifndef _WIN32METADATA_SCHANNEL_NATIVE_OWNER_16_GROUPS_
+#define _WIN32METADATA_SCHANNEL_NATIVE_OWNER_16_GROUPS_
+_Win32_Enum_(SCHANNEL_SESSION_TOKEN_FLAGS, unsigned int, SSL_SESSION_ENABLE_RECONNECTS, SSL_SESSION_DISABLE_RECONNECTS);
+#endif

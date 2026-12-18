@@ -1,0 +1,16 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/activprof.idl b/generation/WinSDK/RecompiledIdlHeaders/um/activprof.idl
+index 7e361c43..a7da2e4a 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/activprof.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/activprof.idl
+@@ -1,3 +1,10 @@
++cpp_quote("#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)")
++cpp_quote("enum [[clang::flag_enum]] __MIDL___MIDL_itf_activprof_0000_0000_0002;")
++cpp_quote("enum [[clang::flag_enum]] __MIDL___MIDL_itf_activprof_0000_0002_0004;")
++cpp_quote("enum [[clang::flag_enum]] __MIDL___MIDL_itf_activprof_0000_0002_0001;")
++cpp_quote("enum [[clang::flag_enum]] __MIDL___MIDL_itf_activprof_0000_0002_0003;")
++cpp_quote("#endif")
++
+ cpp_quote("//=--------------------------------------------------------------------------=")
+ cpp_quote("// ActivProf.h")
+ cpp_quote("//=--------------------------------------------------------------------------=")

@@ -114,10 +114,10 @@ extern "C"{
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #pragma warning(pop)
@@ -619,7 +619,7 @@ EXTERN_C const IID IID_IFunctionInstance;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _Outptr_  void **ppvObject);
+            _COM_Outptr_  void **ppvObject);
         
         DECLSPEC_XFGVIRT(IFunctionInstance, GetID)
         HRESULT ( STDMETHODCALLTYPE *GetID )( 

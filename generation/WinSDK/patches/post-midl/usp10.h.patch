@@ -1,0 +1,41 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/usp10.h b/generation/WinSDK/RecompiledIdlHeaders/um/usp10.h
+index 793ad1fd..4b88a17d 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/usp10.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/usp10.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ /*++
+ 
+    Copyright (c) Microsoft Corporation. All rights reserved.
+@@ -1719,7 +1720,7 @@ _Check_return_ HRESULT WINAPI ScriptStringValidate(
+ _Check_return_ HRESULT WINAPI ScriptStringOut(
+     _In_reads_(1) SCRIPT_STRING_ANALYSIS   ssa,            //In  Analysis with glyphs
+     int                                     iX,             //In
+-    int                                     iY,             //In
++    int                                     iY,             _Win32_AssociatedEnum_(ETO_OPTIONS) //In
+     UINT                                    uOptions,       //In  ExtTextOut options
+     _In_reads_opt_(1) const RECT           *prc,           //In  Clipping rectangle (iff ETO_CLIPPED)
+     int                                     iMinSel,        //In  Logical selection. Set iMinSel>=iMaxSel for no selection
+@@ -1761,10 +1762,11 @@ _Check_return_ HRESULT WINAPI ScriptStringOut(
+ //                       side from left to right.
+ 
+ 
++_Win32_PreserveResult_
+ _Check_return_ HRESULT WINAPI ScriptIsComplex(
+     _In_reads_(cInChars) const WCHAR   *pwcInChars,    //In  String to be tested
+     int                                 cInChars,       //In  Length in characters
+-    DWORD                               dwFlags);       //In  Flags (see above)
++    _Win32_AssociatedEnum_(SCRIPT_IS_COMPLEX_FLAGS) DWORD                               dwFlags);       //In  Flags (see above)
+ 
+ 
+ 
+@@ -2231,3 +2233,8 @@ _Check_return_ HRESULT WINAPI ScriptPositionSingleGlyph(
+ #pragma endregion
+ 
+ #endif
++
++#ifndef _WIN32METADATA_USP10_MANUAL_28_GROUPS_
++#define _WIN32METADATA_USP10_MANUAL_28_GROUPS_
++_Win32_Enum_(SCRIPT_IS_COMPLEX_FLAGS, unsigned int, SIC_ASCIIDIGIT, SIC_COMPLEX, SIC_NEUTRAL);
++#endif

@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 
 
@@ -113,74 +114,74 @@ WINOLEAPI  OleQueryCreateFromData(IN LPDATAOBJECT pSrcDataObject);
 
 /* Object creation APIs */
 
-WINOLEAPI  OleCreate(IN REFCLSID rclsid, IN REFIID riid, IN DWORD renderopt,
+WINOLEAPI  OleCreate(IN REFCLSID rclsid, IN REFIID riid, _Win32_AssociatedEnum_(OLERENDER) IN DWORD renderopt,
                 IN LPFORMATETC pFormatEtc, IN LPOLECLIENTSITE pClientSite,
                 IN LPSTORAGE pStg, OUT LPVOID FAR* ppvObj);
 
 _Check_return_
 WINOLEAPI  OleCreateEx(IN REFCLSID rclsid, IN REFIID riid, IN DWORD dwFlags,
-                IN DWORD renderopt, IN ULONG cFormats, IN DWORD* rgAdvf,
+                _Win32_AssociatedEnum_(OLERENDER) IN DWORD renderopt, IN ULONG cFormats, IN DWORD* rgAdvf,
                 IN LPFORMATETC rgFormatEtc, IN IAdviseSink FAR* lpAdviseSink,
                 OUT DWORD FAR* rgdwConnection, IN LPOLECLIENTSITE pClientSite,
                 IN LPSTORAGE pStg, OUT LPVOID FAR* ppvObj);
 
 WINOLEAPI  OleCreateFromData(IN LPDATAOBJECT pSrcDataObj, IN REFIID riid,
-                IN DWORD renderopt, IN LPFORMATETC pFormatEtc,
+                _Win32_AssociatedEnum_(OLERENDER) IN DWORD renderopt, IN LPFORMATETC pFormatEtc,
                 IN LPOLECLIENTSITE pClientSite, IN LPSTORAGE pStg,
                 OUT LPVOID FAR* ppvObj);
 
 _Check_return_
 WINOLEAPI  OleCreateFromDataEx(IN LPDATAOBJECT pSrcDataObj, IN REFIID riid,
-                IN DWORD dwFlags, IN DWORD renderopt, IN ULONG cFormats, IN DWORD* rgAdvf,
+                IN DWORD dwFlags, _Win32_AssociatedEnum_(OLERENDER) IN DWORD renderopt, IN ULONG cFormats, IN DWORD* rgAdvf,
                 IN LPFORMATETC rgFormatEtc, IN IAdviseSink FAR* lpAdviseSink,
                 OUT DWORD FAR* rgdwConnection, IN LPOLECLIENTSITE pClientSite,
                 IN LPSTORAGE pStg, OUT LPVOID FAR* ppvObj);
 
 WINOLEAPI  OleCreateLinkFromData(IN LPDATAOBJECT pSrcDataObj, IN REFIID riid,
-                IN DWORD renderopt, IN LPFORMATETC pFormatEtc,
+                _Win32_AssociatedEnum_(OLERENDER) IN DWORD renderopt, IN LPFORMATETC pFormatEtc,
                 IN LPOLECLIENTSITE pClientSite, IN LPSTORAGE pStg,
                 OUT LPVOID FAR* ppvObj);
 
 _Check_return_
 WINOLEAPI  OleCreateLinkFromDataEx(IN LPDATAOBJECT pSrcDataObj, IN REFIID riid,
-                IN DWORD dwFlags, IN DWORD renderopt, IN ULONG cFormats, IN DWORD* rgAdvf,
+                IN DWORD dwFlags, _Win32_AssociatedEnum_(OLERENDER) IN DWORD renderopt, IN ULONG cFormats, IN DWORD* rgAdvf,
                 IN LPFORMATETC rgFormatEtc, IN IAdviseSink FAR* lpAdviseSink,
                 OUT IN DWORD FAR* rgdwConnection, IN LPOLECLIENTSITE pClientSite,
                 IN LPSTORAGE pStg, OUT LPVOID FAR* ppvObj);
 
 WINOLEAPI  OleCreateStaticFromData(IN LPDATAOBJECT pSrcDataObj, IN REFIID iid,
-                IN DWORD renderopt, IN LPFORMATETC pFormatEtc,
+                _Win32_AssociatedEnum_(OLERENDER) IN DWORD renderopt, IN LPFORMATETC pFormatEtc,
                 IN LPOLECLIENTSITE pClientSite, IN LPSTORAGE pStg,
                 OUT LPVOID FAR* ppvObj);
 
 
 WINOLEAPI  OleCreateLink(IN LPMONIKER pmkLinkSrc, IN REFIID riid,
-            IN DWORD renderopt, IN LPFORMATETC lpFormatEtc,
+            _Win32_AssociatedEnum_(OLERENDER) IN DWORD renderopt, IN LPFORMATETC lpFormatEtc,
             IN LPOLECLIENTSITE pClientSite, IN LPSTORAGE pStg, OUT LPVOID FAR* ppvObj);
 
 WINOLEAPI  OleCreateLinkEx(IN LPMONIKER pmkLinkSrc, IN REFIID riid,
-            IN DWORD dwFlags, IN DWORD renderopt, IN ULONG cFormats, IN DWORD* rgAdvf,
+            IN DWORD dwFlags, _Win32_AssociatedEnum_(OLERENDER) IN DWORD renderopt, IN ULONG cFormats, IN DWORD* rgAdvf,
             IN LPFORMATETC rgFormatEtc, IN IAdviseSink FAR* lpAdviseSink,
             OUT DWORD FAR* rgdwConnection, IN LPOLECLIENTSITE pClientSite,
             IN LPSTORAGE pStg, OUT LPVOID FAR* ppvObj);
 
 WINOLEAPI  OleCreateLinkToFile(IN LPCOLESTR lpszFileName, IN REFIID riid,
-            IN DWORD renderopt, IN LPFORMATETC lpFormatEtc,
+            _Win32_AssociatedEnum_(OLERENDER) IN DWORD renderopt, IN LPFORMATETC lpFormatEtc,
             IN LPOLECLIENTSITE pClientSite, IN LPSTORAGE pStg, OUT LPVOID FAR* ppvObj);
 
 WINOLEAPI  OleCreateLinkToFileEx(IN LPCOLESTR lpszFileName, IN REFIID riid,
-            IN DWORD dwFlags, IN DWORD renderopt, IN ULONG cFormats, IN DWORD* rgAdvf,
+            IN DWORD dwFlags, _Win32_AssociatedEnum_(OLERENDER) IN DWORD renderopt, IN ULONG cFormats, IN DWORD* rgAdvf,
             IN LPFORMATETC rgFormatEtc, IN IAdviseSink FAR* lpAdviseSink,
             OUT DWORD FAR* rgdwConnection, IN LPOLECLIENTSITE pClientSite,
             IN LPSTORAGE pStg, OUT LPVOID FAR* ppvObj);
 
 WINOLEAPI  OleCreateFromFile(IN REFCLSID rclsid, IN LPCOLESTR lpszFileName, IN REFIID riid,
-            IN DWORD renderopt, IN LPFORMATETC lpFormatEtc,
+            _Win32_AssociatedEnum_(OLERENDER) IN DWORD renderopt, IN LPFORMATETC lpFormatEtc,
             IN LPOLECLIENTSITE pClientSite, IN LPSTORAGE pStg, OUT LPVOID FAR* ppvObj);
 
 _Check_return_
 WINOLEAPI  OleCreateFromFileEx(IN REFCLSID rclsid, IN LPCOLESTR lpszFileName, IN REFIID riid,
-            IN DWORD dwFlags, IN DWORD renderopt, IN ULONG cFormats, IN DWORD* rgAdvf,
+            IN DWORD dwFlags, _Win32_AssociatedEnum_(OLERENDER) IN DWORD renderopt, IN ULONG cFormats, IN DWORD* rgAdvf,
             IN LPFORMATETC rgFormatEtc, IN IAdviseSink FAR* lpAdviseSink,
             OUT DWORD FAR* rgdwConnection, IN LPOLECLIENTSITE pClientSite,
             IN LPSTORAGE pStg, OUT LPVOID FAR* ppvObj);
@@ -190,7 +191,7 @@ WINOLEAPI  OleLoad(IN LPSTORAGE pStg, IN REFIID riid, IN LPOLECLIENTSITE pClient
 
 WINOLEAPI  OleSave(_In_ LPPERSISTSTORAGE pPS, _In_ LPSTORAGE pStg, _In_ BOOL fSameAsLoad);
 
-WINOLEAPI  OleLoadFromStream( IN LPSTREAM pStm, IN REFIID iidInterface, OUT LPVOID FAR* ppvObj);
+WINOLEAPI  OleLoadFromStream( IN LPSTREAM pStm, IN REFIID iidInterface, _COM_Outptr_ LPVOID FAR* ppvObj);
 WINOLEAPI  OleSaveToStream( IN LPPERSISTSTREAM pPStm, IN LPSTREAM pStm );
 
 
@@ -202,6 +203,7 @@ WINOLEAPI  OleNoteObjectVisible(IN LPUNKNOWN pUnknown, IN BOOL fVisible);
 
 WINOLEAPI  RegisterDragDrop(IN HWND hwnd, IN LPDROPTARGET pDropTarget);
 WINOLEAPI  RevokeDragDrop(IN HWND hwnd);
+_Win32_PreserveResult_
 WINOLEAPI  DoDragDrop(IN LPDATAOBJECT pDataObj, IN LPDROPSOURCE pDropSource,
             IN DWORD dwOKEffects, OUT LPDWORD pdwEffect);
 
@@ -235,8 +237,8 @@ WINOLEAPI              OleTranslateAccelerator (IN LPOLEINPLACEFRAME lpFrame,
 
 /* Helper APIs */
 
-WINOLEAPI_(HANDLE) OleDuplicateData (IN HANDLE hSrc, IN CLIPFORMAT cfFormat,
-                        IN UINT uiFlags);
+WINOLEAPI_(HANDLE) OleDuplicateData (IN HANDLE hSrc, _Win32_AssociatedEnum_(CLIPBOARD_FORMAT) IN CLIPFORMAT cfFormat,
+                        _Win32_AssociatedEnum_(GLOBAL_ALLOC_FLAGS) IN UINT uiFlags);
 
 
 
@@ -252,11 +254,11 @@ WINOLEAPI_(void)   ReleaseStgMedium(IN LPSTGMEDIUM);
 WINOLEAPI          CreateOleAdviseHolder(_Out_ LPOLEADVISEHOLDER FAR* ppOAHolder);
 
 WINOLEAPI          OleCreateDefaultHandler(IN REFCLSID clsid, IN LPUNKNOWN pUnkOuter,
-                    IN REFIID riid, OUT LPVOID FAR* lplpObj);
+                    IN REFIID riid, _COM_Outptr_ LPVOID FAR* lplpObj);
 
 WINOLEAPI          OleCreateEmbeddingHelper(IN REFCLSID clsid, IN LPUNKNOWN pUnkOuter,
-                    IN DWORD flags, IN LPCLASSFACTORY pCF,
-                    IN REFIID riid, OUT LPVOID FAR* lplpObj);
+                    _Win32_AssociatedEnum_(EMBDHLP_FLAGS) IN DWORD flags, IN LPCLASSFACTORY pCF,
+                    IN REFIID riid, _COM_Outptr_ LPVOID FAR* lplpObj);
 
 WINOLEAPI_(BOOL)   IsAccelerator(IN HACCEL hAccel, IN int cAccelEntries, IN LPMSG lpMsg,
                                         OUT WORD FAR* lpwCmd);
@@ -266,6 +268,7 @@ WINOLEAPI_(HGLOBAL) OleGetIconOfFile(_In_ LPOLESTR lpszPath, IN BOOL fUseFileAsL
 
 WINOLEAPI_(HGLOBAL) OleGetIconOfClass(IN REFCLSID rclsid, _In_opt_ LPOLESTR lpszLabel,
                                         IN BOOL fUseTypeAsLabel);
+_Win32_SetLastError_
 
 WINOLEAPI_(HGLOBAL) OleMetafilePictFromIconAndLabel(IN HICON hIcon, _In_ LPOLESTR lpszLabel,
                                         _In_ LPOLESTR lpszSourceFile, IN UINT iIconIndex);
@@ -274,7 +277,7 @@ WINOLEAPI_(HGLOBAL) OleMetafilePictFromIconAndLabel(IN HICON hIcon, _In_ LPOLEST
 
 /* Registration Database Helper APIs */
 
-_Check_return_ WINOLEAPI                  OleRegGetUserType (IN REFCLSID clsid, IN DWORD dwFormOfType,
+_Check_return_ WINOLEAPI                  OleRegGetUserType (IN REFCLSID clsid, _Win32_AssociatedEnum_(USERCLASSTYPE) IN DWORD dwFormOfType,
                                         _Outptr_ LPOLESTR FAR* pszUserType);
 
 WINOLEAPI                  OleRegGetMiscStatus     (IN REFCLSID clsid, IN DWORD dwAspect,
@@ -387,3 +390,7 @@ WINOLEAPI OleConvertOLESTREAMToIStorageEx2
 #pragma warning(pop)
 #endif
 
+#ifndef _WIN32METADATA_OLE2_NATIVE_C_64_GROUPS_
+#define _WIN32METADATA_OLE2_NATIVE_C_64_GROUPS_
+_Win32_FlagsEnum_(EMBDHLP_FLAGS, unsigned int, EMBDHLP_INPROC_HANDLER, EMBDHLP_INPROC_SERVER, EMBDHLP_CREATENOW, EMBDHLP_DELAYCREATE);
+#endif

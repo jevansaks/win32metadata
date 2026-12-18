@@ -73,6 +73,9 @@ extern "C"{
 /* interface __MIDL_itf_ddstream_0000_0000 */
 /* [local] */ 
 
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] __MIDL___MIDL_itf_ddstream_0000_0000_0001;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -166,7 +169,7 @@ EXTERN_C const IID IID_IDirectDrawMediaStream;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDirectDrawMediaStream * This,
+            __RPC__in IDirectDrawMediaStream * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -174,21 +177,21 @@ EXTERN_C const IID IID_IDirectDrawMediaStream;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDirectDrawMediaStream * This);
+            __RPC__in IDirectDrawMediaStream * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDirectDrawMediaStream * This);
+            __RPC__in IDirectDrawMediaStream * This);
         
         DECLSPEC_XFGVIRT(IMediaStream, GetMultiMediaStream)
         HRESULT ( STDMETHODCALLTYPE *GetMultiMediaStream )( 
-            IDirectDrawMediaStream * This,
+            __RPC__in IDirectDrawMediaStream * This,
             /* [annotation][out] */ 
             _Out_  IMultiMediaStream **ppMultiMediaStream);
         
         DECLSPEC_XFGVIRT(IMediaStream, GetInformation)
         HRESULT ( STDMETHODCALLTYPE *GetInformation )( 
-            IDirectDrawMediaStream * This,
+            __RPC__in IDirectDrawMediaStream * This,
             /* [annotation][out] */ 
             _Out_  MSPID *pPurposeId,
             /* [annotation][out] */ 
@@ -196,7 +199,7 @@ EXTERN_C const IID IID_IDirectDrawMediaStream;
         
         DECLSPEC_XFGVIRT(IMediaStream, SetSameFormat)
         HRESULT ( STDMETHODCALLTYPE *SetSameFormat )( 
-            IDirectDrawMediaStream * This,
+            __RPC__in IDirectDrawMediaStream * This,
             /* [annotation][in] */ 
             _In_  IMediaStream *pStreamThatHasDesiredFormat,
             /* [annotation][in] */ 
@@ -204,7 +207,7 @@ EXTERN_C const IID IID_IDirectDrawMediaStream;
         
         DECLSPEC_XFGVIRT(IMediaStream, AllocateSample)
         HRESULT ( STDMETHODCALLTYPE *AllocateSample )( 
-            IDirectDrawMediaStream * This,
+            __RPC__in IDirectDrawMediaStream * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][out] */ 
@@ -212,7 +215,7 @@ EXTERN_C const IID IID_IDirectDrawMediaStream;
         
         DECLSPEC_XFGVIRT(IMediaStream, CreateSharedSample)
         HRESULT ( STDMETHODCALLTYPE *CreateSharedSample )( 
-            IDirectDrawMediaStream * This,
+            __RPC__in IDirectDrawMediaStream * This,
             /* [annotation][in] */ 
             _In_  IStreamSample *pExistingSample,
             /* [annotation][in] */ 
@@ -222,12 +225,12 @@ EXTERN_C const IID IID_IDirectDrawMediaStream;
         
         DECLSPEC_XFGVIRT(IMediaStream, SendEndOfStream)
         HRESULT ( STDMETHODCALLTYPE *SendEndOfStream )( 
-            IDirectDrawMediaStream * This,
+            __RPC__in IDirectDrawMediaStream * This,
             DWORD dwFlags);
         
         DECLSPEC_XFGVIRT(IDirectDrawMediaStream, GetFormat)
         HRESULT ( STDMETHODCALLTYPE *GetFormat )( 
-            IDirectDrawMediaStream * This,
+            __RPC__in IDirectDrawMediaStream * This,
             /* [annotation][out] */ 
             _Out_  DDSURFACEDESC *pDDSDCurrent,
             /* [annotation][out] */ 
@@ -239,7 +242,7 @@ EXTERN_C const IID IID_IDirectDrawMediaStream;
         
         DECLSPEC_XFGVIRT(IDirectDrawMediaStream, SetFormat)
         HRESULT ( STDMETHODCALLTYPE *SetFormat )( 
-            IDirectDrawMediaStream * This,
+            __RPC__in IDirectDrawMediaStream * This,
             /* [annotation][in] */ 
             _In_  const DDSURFACEDESC *pDDSurfaceDesc,
             /* [annotation][in] */ 
@@ -247,19 +250,19 @@ EXTERN_C const IID IID_IDirectDrawMediaStream;
         
         DECLSPEC_XFGVIRT(IDirectDrawMediaStream, GetDirectDraw)
         HRESULT ( STDMETHODCALLTYPE *GetDirectDraw )( 
-            IDirectDrawMediaStream * This,
+            __RPC__in IDirectDrawMediaStream * This,
             /* [annotation][out] */ 
             _Out_  IDirectDraw **ppDirectDraw);
         
         DECLSPEC_XFGVIRT(IDirectDrawMediaStream, SetDirectDraw)
         HRESULT ( STDMETHODCALLTYPE *SetDirectDraw )( 
-            IDirectDrawMediaStream * This,
+            __RPC__in IDirectDrawMediaStream * This,
             /* [annotation][in] */ 
             _In_  IDirectDraw *pDirectDraw);
         
         DECLSPEC_XFGVIRT(IDirectDrawMediaStream, CreateSample)
         HRESULT ( STDMETHODCALLTYPE *CreateSample )( 
-            IDirectDrawMediaStream * This,
+            __RPC__in IDirectDrawMediaStream * This,
             /* [annotation][in] */ 
             _In_  IDirectDrawSurface *pSurface,
             /* [annotation][in] */ 
@@ -271,7 +274,7 @@ EXTERN_C const IID IID_IDirectDrawMediaStream;
         
         DECLSPEC_XFGVIRT(IDirectDrawMediaStream, GetTimePerFrame)
         HRESULT ( STDMETHODCALLTYPE *GetTimePerFrame )( 
-            IDirectDrawMediaStream * This,
+            __RPC__in IDirectDrawMediaStream * This,
             /* [annotation][out] */ 
             _Out_  STREAM_TIME *pFrameTime);
         
@@ -382,7 +385,7 @@ EXTERN_C const IID IID_IDirectDrawStreamSample;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IDirectDrawStreamSample * This,
+            __RPC__in IDirectDrawStreamSample * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -390,21 +393,21 @@ EXTERN_C const IID IID_IDirectDrawStreamSample;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IDirectDrawStreamSample * This);
+            __RPC__in IDirectDrawStreamSample * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IDirectDrawStreamSample * This);
+            __RPC__in IDirectDrawStreamSample * This);
         
         DECLSPEC_XFGVIRT(IStreamSample, GetMediaStream)
         HRESULT ( STDMETHODCALLTYPE *GetMediaStream )( 
-            IDirectDrawStreamSample * This,
+            __RPC__in IDirectDrawStreamSample * This,
             /* [annotation][in] */ 
             _In_  IMediaStream **ppMediaStream);
         
         DECLSPEC_XFGVIRT(IStreamSample, GetSampleTimes)
         HRESULT ( STDMETHODCALLTYPE *GetSampleTimes )( 
-            IDirectDrawStreamSample * This,
+            __RPC__in IDirectDrawStreamSample * This,
             /* [annotation][out] */ 
             _Out_  STREAM_TIME *pStartTime,
             /* [annotation][out] */ 
@@ -414,7 +417,7 @@ EXTERN_C const IID IID_IDirectDrawStreamSample;
         
         DECLSPEC_XFGVIRT(IStreamSample, SetSampleTimes)
         HRESULT ( STDMETHODCALLTYPE *SetSampleTimes )( 
-            IDirectDrawStreamSample * This,
+            __RPC__in IDirectDrawStreamSample * This,
             /* [annotation][in] */ 
             _In_  const STREAM_TIME *pStartTime,
             /* [annotation][in] */ 
@@ -422,7 +425,7 @@ EXTERN_C const IID IID_IDirectDrawStreamSample;
         
         DECLSPEC_XFGVIRT(IStreamSample, Update)
         HRESULT ( STDMETHODCALLTYPE *Update )( 
-            IDirectDrawStreamSample * This,
+            __RPC__in IDirectDrawStreamSample * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][in] */ 
@@ -434,7 +437,7 @@ EXTERN_C const IID IID_IDirectDrawStreamSample;
         
         DECLSPEC_XFGVIRT(IStreamSample, CompletionStatus)
         HRESULT ( STDMETHODCALLTYPE *CompletionStatus )( 
-            IDirectDrawStreamSample * This,
+            __RPC__in IDirectDrawStreamSample * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][in] */ 
@@ -442,7 +445,7 @@ EXTERN_C const IID IID_IDirectDrawStreamSample;
         
         DECLSPEC_XFGVIRT(IDirectDrawStreamSample, GetSurface)
         HRESULT ( STDMETHODCALLTYPE *GetSurface )( 
-            IDirectDrawStreamSample * This,
+            __RPC__in IDirectDrawStreamSample * This,
             /* [annotation][out] */ 
             _Out_  IDirectDrawSurface **ppDirectDrawSurface,
             /* [annotation][out] */ 
@@ -450,7 +453,7 @@ EXTERN_C const IID IID_IDirectDrawStreamSample;
         
         DECLSPEC_XFGVIRT(IDirectDrawStreamSample, SetRect)
         HRESULT ( STDMETHODCALLTYPE *SetRect )( 
-            IDirectDrawStreamSample * This,
+            __RPC__in IDirectDrawStreamSample * This,
             /* [annotation][in] */ 
             _In_  const RECT *pRect);
         

@@ -1,3 +1,7 @@
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] tag_IdentityUpdateEvent;
+#endif
+
 
 
 /* this ALWAYS GENERATED file contains the definitions for the interfaces */

@@ -1,0 +1,128 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h b/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h
+index 6a4a1b56..cdbd379e 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/powrprof.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ /*****************************************************************************\
+ *                                                                             *
+ * powrprof.h - - Interface for powrprof.dll, the power policy applicator      *
+@@ -202,6 +203,7 @@ typedef PWRSCHEMESENUMPROC_V2 *PWRSCHEMESENUMPROC;
+ typedef PWRSCHEMESENUMPROC_V1 *PWRSCHEMESENUMPROC;
+ 
+ #endif
++_Win32_SetLastError_
+ 
+ // Public function prototypes
+ 
+@@ -210,23 +212,27 @@ GetPwrDiskSpindownRange(
+     _Out_ PUINT puiMax,
+     _Out_ PUINT puiMin
+     );
++_Win32_SetLastError_
+ 
+ STDAPI_(BOOLEAN)
+ EnumPwrSchemes(
+     _In_ PWRSCHEMESENUMPROC lpfn,
+     _In_ LPARAM lParam
+     );
++_Win32_SetLastError_
+ 
+ STDAPI_(BOOLEAN)
+ ReadGlobalPwrPolicy(
+     _In_ PGLOBAL_POWER_POLICY pGlobalPowerPolicy
+     );
++_Win32_SetLastError_
+ 
+ STDAPI_(BOOLEAN)
+ ReadPwrScheme(
+     _In_ UINT uiID,
+     _Out_ PPOWER_POLICY pPowerPolicy
+     );
++_Win32_SetLastError_
+ 
+ STDAPI_(BOOLEAN)
+ WritePwrScheme(
+@@ -235,21 +241,25 @@ WritePwrScheme(
+     _In_opt_ LPCWSTR lpszDescription,
+     _In_ PPOWER_POLICY lpScheme
+     );
++_Win32_SetLastError_
+ 
+ STDAPI_(BOOLEAN)
+ WriteGlobalPwrPolicy(
+         _In_ PGLOBAL_POWER_POLICY pGlobalPowerPolicy
+     );
++_Win32_SetLastError_
+ 
+ STDAPI_(BOOLEAN)
+ DeletePwrScheme(
+         _In_ UINT uiID
+         );
++_Win32_SetLastError_
+ 
+ STDAPI_(BOOLEAN)
+ GetActivePwrScheme(
+         _Out_ PUINT puiID
+     );
++_Win32_SetLastError_
+ 
+ STDAPI_(BOOLEAN)
+ SetActivePwrScheme(
+@@ -277,6 +287,7 @@ STDAPI_(BOOLEAN)
+ IsAdminOverrideActive(
+     _In_ PADMINISTRATOR_POWER_POLICY papp
+     );
++_Win32_SetLastError_
+ 
+ STDAPI_(BOOLEAN)
+ SetSuspendState(
+@@ -284,12 +295,14 @@ SetSuspendState(
+     _In_ BOOLEAN bForce,
+     _In_ BOOLEAN bWakeupEventsDisabled
+     );
++_Win32_SetLastError_
+ 
+ STDAPI_(BOOLEAN)
+ GetCurrentPowerPolicies(
+     _Out_ PGLOBAL_POWER_POLICY pGlobalPowerPolicy,
+     _Out_ PPOWER_POLICY pPowerPolicy
+     );
++_Win32_SetLastError_
+ 
+ STDAPI_(BOOLEAN)
+ CanUserWritePwrScheme(
+@@ -297,6 +310,7 @@ CanUserWritePwrScheme(
+         );
+ 
+ #if (NTDDI_VERSION >= NTDDI_WINXP)
++_Win32_SetLastError_
+ //
+ // deprecated.
+ //
+@@ -308,6 +322,7 @@ ReadProcessorPwrScheme(
+ #endif
+ 
+ #if (NTDDI_VERSION >= NTDDI_WINXP)
++_Win32_SetLastError_
+ //
+ // deprecated.
+ //
+@@ -422,7 +437,7 @@ STDAPI_(DWORD)
+ PowerSettingAccessCheckEx (
+     _In_ POWER_DATA_ACCESSOR AccessFlags,
+     _In_opt_ CONST GUID *PowerGuid,
+-    _In_ REGSAM AccessType
++    _Win32_AssociatedEnum_(REG_SAM_FLAGS) _In_ REGSAM AccessType
+     );
+ #endif
+ 
+@@ -1057,6 +1072,7 @@ DevicePowerEnumDevices(
+ #endif
+ 
+ #if (NTDDI_VERSION >= NTDDI_WS03)
++_Win32_SetLastError_
+ STDAPI_(DWORD)
+ DevicePowerSetDeviceState(
+     _In_ LPCWSTR DeviceDescription,

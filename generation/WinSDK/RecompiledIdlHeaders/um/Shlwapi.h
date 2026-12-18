@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 
 /*****************************************************************************\
 *                                                                             *
@@ -542,7 +543,9 @@ LWSTDAPI_(LPWSTR)  PathBuildRootW(_Out_writes_(4) LPWSTR pszRoot, int iDrive);
 #else
 #define PathBuildRoot  PathBuildRootA
 #endif // !UNICODE
+_Win32_SetLastError_
 LWSTDAPI_(BOOL)     PathCanonicalizeA(_Out_writes_(MAX_PATH) LPSTR pszBuf, _In_ LPCSTR pszPath);
+_Win32_SetLastError_
 LWSTDAPI_(BOOL)     PathCanonicalizeW(_Out_writes_(MAX_PATH) LPWSTR pszBuf, _In_ LPCWSTR pszPath);
 LWSTDAPI_(LPSTR)  PathCombineA(_Out_writes_(MAX_PATH) LPSTR pszDest, _In_opt_ LPCSTR pszDir, _In_opt_ LPCSTR pszFile);
 LWSTDAPI_(LPWSTR)  PathCombineW(_Out_writes_(MAX_PATH) LPWSTR pszDest, _In_opt_ LPCWSTR pszDir, _In_opt_ LPCWSTR pszFile);
@@ -557,7 +560,9 @@ LWSTDAPI_(BOOL)     PathCompactPathExA(_Out_writes_(cchMax) LPSTR pszOut, _In_ L
 LWSTDAPI_(BOOL)     PathCompactPathExW(_Out_writes_(cchMax) LPWSTR pszOut, _In_ LPCWSTR pszSrc, _In_ UINT cchMax, _In_ DWORD dwFlags);
 LWSTDAPI_(int)      PathCommonPrefixA(_In_ LPCSTR pszFile1, _In_ LPCSTR pszFile2, _Out_writes_opt_(MAX_PATH) LPSTR achPath);
 LWSTDAPI_(int)      PathCommonPrefixW(_In_ LPCWSTR pszFile1, _In_ LPCWSTR pszFile2, _Out_writes_opt_(MAX_PATH) LPWSTR achPath);
+_Win32_SetLastError_
 LWSTDAPI_(BOOL)     PathFileExistsA(_In_ LPCSTR pszPath);
+_Win32_SetLastError_
 LWSTDAPI_(BOOL)     PathFileExistsW(_In_ LPCWSTR pszPath);
 #ifdef UNICODE
 #define PathFileExists  PathFileExistsW
@@ -1790,13 +1795,13 @@ DECLARE_INTERFACE_IID_( IQueryAssociations, IUnknown, "c46ca590-3c3f-11d2-bee6-0
     STDMETHOD (GetString)(THIS_ _In_ ASSOCF flags, _In_ ASSOCSTR str, _In_opt_ LPCWSTR pszExtra, _Out_writes_opt_(*pcchOut) LPWSTR pszOut, _Inout_ DWORD *pcchOut) PURE;
     STDMETHOD (GetKey)(THIS_ _In_ ASSOCF flags, _In_ ASSOCKEY key, _In_opt_ LPCWSTR pszExtra, _Out_ HKEY *phkeyOut) PURE;
     STDMETHOD (GetData)(THIS_ _In_ ASSOCF flags, _In_ ASSOCDATA data, _In_opt_ LPCWSTR pszExtra, _Out_writes_bytes_opt_(*pcbOut) void * pvOut, _Inout_opt_ DWORD *pcbOut) PURE;
-    STDMETHOD (GetEnum)(THIS_ _In_ ASSOCF flags, _In_ ASSOCENUM assocenum, _In_opt_ LPCWSTR pszExtra, _In_ REFIID riid, _Outptr_ void **ppvOut) PURE;
+    STDMETHOD (GetEnum)(THIS_ _In_ ASSOCF flags, _In_ ASSOCENUM assocenum, _In_opt_ LPCWSTR pszExtra, _In_ REFIID riid, _COM_Outptr_ void **ppvOut) PURE;
 };
 
 
 // use CLSID_QueryAssociations for clsid, object implements IQueryAssociations
 // AssocCreateForClasses() is the more functional version of this API
-LWSTDAPI AssocCreate(_In_ CLSID clsid, _In_ REFIID riid, _Outptr_ void **ppv);
+LWSTDAPI AssocCreate(_In_ CLSID clsid, _In_ REFIID riid, _COM_Outptr_ void **ppv);
 
 // Retrieve an array of class keys from an IQueryAssociations object
 // if the caller is just interested in the primary class key,
@@ -1805,15 +1810,19 @@ LWSTDAPI AssocCreate(_In_ CLSID clsid, _In_ REFIID riid, _Outptr_ void **ppv);
 STDAPI_(DWORD) SHGetAssocKeys(_In_ IQueryAssociations *pqa, _Out_writes_to_(cKeys, return) HKEY *rgKeys, DWORD cKeys);
 
 //  wrappers for the interface
+_Win32_PreserveResult_
 LWSTDAPI AssocQueryStringA(_In_ ASSOCF flags, _In_ ASSOCSTR str, _In_ LPCSTR pszAssoc, _In_opt_ LPCSTR pszExtra, _Out_writes_opt_(*pcchOut) LPSTR pszOut, _Inout_ DWORD *pcchOut);
 //  wrappers for the interface
+_Win32_PreserveResult_
 LWSTDAPI AssocQueryStringW(_In_ ASSOCF flags, _In_ ASSOCSTR str, _In_ LPCWSTR pszAssoc, _In_opt_ LPCWSTR pszExtra, _Out_writes_opt_(*pcchOut) LPWSTR pszOut, _Inout_ DWORD *pcchOut);
 #ifdef UNICODE
 #define AssocQueryString  AssocQueryStringW
 #else
 #define AssocQueryString  AssocQueryStringA
 #endif // !UNICODE
+_Win32_PreserveResult_
 LWSTDAPI AssocQueryStringByKeyA(_In_ ASSOCF flags, _In_ ASSOCSTR str, _In_ HKEY hkAssoc, _In_opt_ LPCSTR pszExtra, _Out_writes_opt_(*pcchOut) LPSTR pszOut, _Inout_ DWORD *pcchOut);
+_Win32_PreserveResult_
 LWSTDAPI AssocQueryStringByKeyW(_In_ ASSOCF flags, _In_ ASSOCSTR str, _In_ HKEY hkAssoc, _In_opt_ LPCWSTR pszExtra, _Out_writes_opt_(*pcchOut) LPWSTR pszOut, _Inout_ DWORD *pcchOut);
 #ifdef UNICODE
 #define AssocQueryStringByKey  AssocQueryStringByKeyW
@@ -1982,7 +1991,7 @@ DWORD WINAPI StopWatchFlush(void);
     LWSTDAPI_(void) IUnknown_AtomicRelease(_Inout_opt_ void ** ppunk);
     LWSTDAPI IUnknown_GetWindow(_In_ IUnknown* punk, _Out_ HWND* phwnd);
     LWSTDAPI IUnknown_SetSite(_In_ IUnknown *punk, _In_opt_ IUnknown *punkSite);
-    LWSTDAPI IUnknown_GetSite(_In_ IUnknown *punk, _In_ REFIID riid, _Outptr_ void **ppv);
+    LWSTDAPI IUnknown_GetSite(_In_ IUnknown *punk, _In_ REFIID riid, _COM_Outptr_ void **ppv);
     LWSTDAPI IUnknown_QueryService(_In_opt_ IUnknown* punk, _In_ REFGUID guidService, _In_ REFIID riid, _COM_Outptr_ void ** ppvOut);
 
 
@@ -2035,7 +2044,7 @@ LWSTDAPI IStream_Copy(_In_ IStream *pstmFrom, _In_ IStream *pstmTo, DWORD cb);
 #define SHGVSPB_USERDEFAULTS        (SHGVSPB_PERUSER | SHGVSPB_ALLFOLDERS)
 #define SHGVSPB_GLOBALDEFAULTS      (SHGVSPB_ALLUSERS | SHGVSPB_ALLFOLDERS)
 
-LWSTDAPI SHGetViewStatePropertyBag(_In_opt_ PCIDLIST_ABSOLUTE pidl, _In_opt_ PCWSTR pszBagName, DWORD dwFlags, _In_ REFIID riid, _Outptr_ void **ppv);
+LWSTDAPI SHGetViewStatePropertyBag(_In_opt_ PCIDLIST_ABSOLUTE pidl, _In_opt_ PCWSTR pszBagName, DWORD dwFlags, _In_ REFIID riid, _COM_Outptr_ void **ppv);
 #endif  // (_WIN32_IE >= 0x0600)
 
 // SHFormatDateTime flags
@@ -2165,7 +2174,7 @@ LWSTDAPI_(WCHAR) SHStripMneumonicW(_Inout_ LPWSTR pszMenu);
 #define OS_MEDIACENTER              35          // eHome Freestyle Project
 #define OS_APPLIANCE                36          // Windows .NET Appliance Server
 
-LWSTDAPI_(BOOL) IsOS(DWORD dwOS);
+LWSTDAPI_(BOOL) IsOS(_Win32_AssociatedEnum_(OS) DWORD dwOS);
 
 #endif // NO_SHLWAPI_ISOS
 
@@ -2252,8 +2261,10 @@ LWSTDAPI_(long) SHGlobalCounterDecrement(const SHGLOBALCOUNTER id);
 
 #if (_WIN32_IE >= 0x0603)
 LWSTDAPI_(HANDLE)   SHAllocShared(_In_reads_bytes_opt_(dwSize) const void *pvData, _In_ DWORD dwSize, _In_ DWORD dwProcessId);
+_Win32_SetLastError_
 LWSTDAPI_(BOOL)     SHFreeShared(_In_ HANDLE hData, _In_ DWORD dwProcessId);
 LWSTDAPI_(void *)   SHLockShared(_In_ HANDLE hData, _In_ DWORD dwProcessId);
+_Win32_SetLastError_
 LWSTDAPI_(BOOL)     SHUnlockShared(_In_reads_(_Inexpressible_("header-preceded")) void *pvData);
 #endif // _WIN32_IE >= 0x0603
 
@@ -2411,7 +2422,7 @@ LWSTDAPI        SHGetInverseCMAP(_Out_writes_bytes_(cbMap) BYTE *pbMap, ULONG cb
 #define SHACF_AUTOAPPEND_FORCE_ON       0x40000000  // Ignore the registry default and force the feature on. (Also know as AutoComplete)
 #define SHACF_AUTOAPPEND_FORCE_OFF      0x80000000  // Ignore the registry default and force the feature off. (Also know as AutoComplete)
 
-LWSTDAPI SHAutoComplete(_In_ HWND hwndEdit, DWORD dwFlags);
+LWSTDAPI SHAutoComplete(_In_ HWND hwndEdit, _Win32_AssociatedEnum_(SHELL_AUTOCOMPLETE_FLAGS) DWORD dwFlags);
 
 #if (_WIN32_IE >= _WIN32_IE_IE60SP2)
 LWSTDAPI SHCreateThreadRef(_Inout_ LONG *pcRef, _Outptr_ IUnknown **ppunk);
@@ -2454,8 +2465,10 @@ enum
 
 
 typedef DWORD SHCT_FLAGS;   // SHCreateThread flags values
+_Win32_SetLastError_
 
 LWSTDAPI_(BOOL) SHCreateThread(_In_ LPTHREAD_START_ROUTINE pfnThreadProc, _In_opt_ void *pData, _In_ SHCT_FLAGS flags, _In_opt_ LPTHREAD_START_ROUTINE pfnCallback);
+_Win32_SetLastError_
 LWSTDAPI_(BOOL) SHCreateThreadWithHandle(_In_ LPTHREAD_START_ROUTINE pfnThreadProc, _In_opt_ void *pData, _In_ SHCT_FLAGS flags, _In_opt_ LPTHREAD_START_ROUTINE pfnCallback, _Out_opt_ HANDLE *pHandle);
 
 #if (NTDDI_VERSION >= NTDDI_WIN8)
@@ -2723,3 +2736,8 @@ __inline PWSTR PathSkipRootW(_In_ PWSTR pszPath)
 
 #endif  // _INC_SHLWAPI
 
+#ifndef _WIN32METADATA_SHLWAPI_NATIVE_C_64_GROUPS_
+#define _WIN32METADATA_SHLWAPI_NATIVE_C_64_GROUPS_
+_Win32_Enum_(OS, unsigned int, OS_WINDOWS, OS_NT, OS_WIN95ORGREATER, OS_NT4ORGREATER, OS_WIN98ORGREATER, OS_WIN98_GOLD, OS_WIN2000ORGREATER, OS_WIN2000PRO, OS_WIN2000SERVER, OS_WIN2000ADVSERVER, OS_WIN2000DATACENTER, OS_WIN2000TERMINAL, OS_EMBEDDED, OS_TERMINALCLIENT, OS_TERMINALREMOTEADMIN, OS_WIN95_GOLD, OS_MEORGREATER, OS_XPORGREATER, OS_HOME, OS_PROFESSIONAL, OS_DATACENTER, OS_ADVSERVER, OS_SERVER, OS_TERMINALSERVER, OS_PERSONALTERMINALSERVER, OS_FASTUSERSWITCHING, OS_WELCOMELOGONUI, OS_DOMAINMEMBER, OS_ANYSERVER, OS_WOW6432, OS_WEBSERVER, OS_SMALLBUSINESSSERVER, OS_TABLETPC, OS_SERVERADMINUI, OS_MEDIACENTER, OS_APPLIANCE);
+_Win32_FlagsEnum_(SHELL_AUTOCOMPLETE_FLAGS, unsigned int, SHACF_DEFAULT, SHACF_FILESYSTEM, SHACF_URLALL, SHACF_URLHISTORY, SHACF_URLMRU, SHACF_USETAB, SHACF_FILESYS_ONLY, SHACF_FILESYS_DIRS, SHACF_VIRTUAL_NAMESPACE, SHACF_AUTOSUGGEST_FORCE_ON, SHACF_AUTOSUGGEST_FORCE_OFF, SHACF_AUTOAPPEND_FORCE_ON, SHACF_AUTOAPPEND_FORCE_OFF);
+#endif

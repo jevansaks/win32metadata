@@ -1,0 +1,810 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WinNls.h b/generation/WinSDK/RecompiledIdlHeaders/um/WinNls.h
+index 3cb4a2f6..6c002572 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/WinNls.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/WinNls.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ /*++
+ 
+ Copyright (c) Microsoft Corporation  All rights reserved.
+@@ -1638,6 +1639,7 @@ GetOEMCP(void);
+ 
+ #pragma region Desktop or Pc Family or OneCore or Games Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP |WINAPI_PARTITION_PC_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
++_Win32_SetLastError_
+ 
+ DEPRECATED("Use Unicode. The information in this structure cannot represent all encodings accuratedly and may be unreliable on many machines. Set DISABLE_NLS_DEPRECATION to disable this warning.")
+ WINBASEAPI
+@@ -1652,6 +1654,7 @@ GetCPInfo(
+ 
+ #pragma region Desktop or Pc Family or OneCore Family or Games Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP |WINAPI_PARTITION_PC_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
++_Win32_SetLastError_
+ 
+ DEPRECATED("Use Unicode. The information in this structure cannot represent all encodings accurately and may be unreliable on many machines. Set DISABLE_NLS_DEPRECATION to disable this warning.")
+ WINBASEAPI
+@@ -1661,6 +1664,7 @@ GetCPInfoExA(
+     _In_ UINT          CodePage,
+     _In_ DWORD         dwFlags,
+     _Out_ LPCPINFOEXA  lpCPInfoEx);
++_Win32_SetLastError_
+ DEPRECATED("Use Unicode. The information in this structure cannot represent all encodings accurately and may be unreliable on many machines. Set DISABLE_NLS_DEPRECATION to disable this warning.")
+ WINBASEAPI
+ BOOL
+@@ -1737,6 +1741,7 @@ CompareString(
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
+ 
+ #if (WINVER >= 0x0600)
++_Win32_SetLastError_
+ 
+ // DEPRECATED: FindNLSStringEx is preferred
+ WINBASEAPI
+@@ -1758,6 +1763,7 @@ FindNLSString(
+ 
+ #pragma region Desktop or OneCore or Games Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
++_Win32_SetLastError_
+ 
+ // DEPRECATED: LCMapStringEx is preferred
+ WINBASEAPI
+@@ -1773,6 +1779,7 @@ LCMapStringW(
+ #ifdef UNICODE
+ #define LCMapString  LCMapStringW
+ #endif
++_Win32_SetLastError_
+ 
+ // DEPRECATED: Use Unicode, LCMapStringEx is preferred
+ WINBASEAPI
+@@ -1794,6 +1801,7 @@ LCMapStringA(
+ 
+ #pragma region Application Family or OneCore or Games Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
++_Win32_SetLastError_
+ 
+ // DEPRECATED: GetLocaleInfoEx is preferred
+ WINBASEAPI
+@@ -1808,6 +1816,7 @@ GetLocaleInfoW(
+ #ifdef UNICODE
+ #define GetLocaleInfo  GetLocaleInfoW
+ #endif
++_Win32_SetLastError_
+ 
+ // DEPRECATED: Use Unicode. GetLocaleInfoEx is preferred
+ WINBASEAPI
+@@ -1829,6 +1838,7 @@ GetLocaleInfoA(
+ 
+ #pragma region Application or OneCore Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ BOOL
+@@ -1837,6 +1847,7 @@ SetLocaleInfoA(
+     _In_ LCID     Locale,
+     _In_ LCTYPE   LCType,
+     _In_ LPCSTR  lpLCData);
++_Win32_SetLastError_
+ WINBASEAPI
+ BOOL
+ WINAPI
+@@ -1851,6 +1862,7 @@ SetLocaleInfoW(
+ #endif // !UNICODE
+ 
+ #if (WINVER >= 0x040A)
++_Win32_SetLastError_
+ 
+ // DEPRECATED: GetCalendarInfoEx is preferred
+ WINBASEAPI
+@@ -1863,6 +1875,7 @@ GetCalendarInfoA(
+     _Out_writes_opt_(cchData) LPSTR   lpCalData,
+     _In_ int      cchData,
+     _Out_opt_ LPDWORD  lpValue);
++_Win32_SetLastError_
+ // DEPRECATED: GetCalendarInfoEx is preferred
+ WINBASEAPI
+ int
+@@ -1879,6 +1892,7 @@ GetCalendarInfoW(
+ #else
+ #define GetCalendarInfo  GetCalendarInfoA
+ #endif // !UNICODE
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ BOOL
+@@ -1888,6 +1902,7 @@ SetCalendarInfoA(
+     _In_ CALID    Calendar,
+     _In_ CALTYPE  CalType,
+     _In_ LPCSTR  lpCalData);
++_Win32_SetLastError_
+ WINBASEAPI
+ BOOL
+ WINAPI
+@@ -1939,6 +1954,7 @@ LoadStringByReference(
+ 
+ #pragma region Application Family or OneCore Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
++_Win32_SetLastError_
+ 
+ DEPRECATED("Use Unicode. The information provided by this structure is inaccurate for some encodings and may be unreliable on many machines.")
+ WINBASEAPI         
+@@ -1947,6 +1963,7 @@ WINAPI
+ IsDBCSLeadByte(    
+     _In_ BYTE  TestChar 
+     );
++_Win32_SetLastError_
+ 
+ DEPRECATED("Use Unicode. The information provided by this structure is inaccurate for some encodings and may be unreliable on many machines.")
+ WINBASEAPI
+@@ -1964,6 +1981,7 @@ IsDBCSLeadByteEx(
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
+ 
+ #if (WINVER >= 0x0600)
++_Win32_SetLastError_
+ 
+ // Use of Locale Names is preferred, LCIDs are deprecated.
+ // This function is provided to enable compatibility with legacy data sets only.
+@@ -1973,6 +1991,7 @@ WINAPI
+ LocaleNameToLCID(
+     _In_ LPCWSTR lpName,
+     _In_ DWORD dwFlags);
++_Win32_SetLastError_
+ 
+ // Use of Locale Names is preferred, LCIDs are deprecated.
+ // This function is provided to enable compatibility with legacy data sets only.
+@@ -1995,6 +2014,7 @@ LCIDToLocaleName(
+ 
+ // DEPRECATED: GetDurationFormatEx is preferred
+ #if (WINVER >= 0x0600)
++_Win32_SetLastError_
+ WINBASEAPI
+ int
+ WINAPI
+@@ -2013,6 +2033,7 @@ GetDurationFormat(
+ 
+ #pragma region Desktop Family or OneCore or Games Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
++_Win32_SetLastError_
+ 
+ // DEPRECATED: GetNumberFormatEx is preferred
+ WINBASEAPI
+@@ -2025,6 +2046,7 @@ GetNumberFormatA(
+     _In_opt_ CONST NUMBERFMTA *lpFormat,
+     _Out_writes_opt_(cchNumber) LPSTR          lpNumberStr,
+     _In_ int              cchNumber);
++_Win32_SetLastError_
+ // DEPRECATED: GetNumberFormatEx is preferred
+ WINBASEAPI
+ int
+@@ -2041,6 +2063,7 @@ GetNumberFormatW(
+ #else
+ #define GetNumberFormat  GetNumberFormatA
+ #endif // !UNICODE
++_Win32_SetLastError_
+ 
+ // DEPRECATED: GetCurrencyFormatEx is preferred
+ WINBASEAPI
+@@ -2053,6 +2076,7 @@ GetCurrencyFormatA(
+     _In_opt_ CONST CURRENCYFMTA *lpFormat,
+     _Out_writes_opt_(cchCurrency) LPSTR            lpCurrencyStr,
+     _In_ int                cchCurrency);
++_Win32_SetLastError_
+ // DEPRECATED: GetCurrencyFormatEx is preferred
+ WINBASEAPI
+ int
+@@ -2075,6 +2099,7 @@ GetCurrencyFormatW(
+ 
+ #pragma region Desktop Family or OneCore Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
++_Win32_SetLastError_
+ 
+ // DEPRECATED: EnumCalendarInfoExEx is preferred
+ WINBASEAPI
+@@ -2085,6 +2110,7 @@ EnumCalendarInfoA(
+     _In_ LCID              Locale,
+     _In_ CALID             Calendar,
+     _In_ CALTYPE           CalType);
++_Win32_SetLastError_
+ // DEPRECATED: EnumCalendarInfoExEx is preferred
+ WINBASEAPI
+ BOOL
+@@ -2101,6 +2127,7 @@ EnumCalendarInfoW(
+ #endif // !UNICODE
+ 
+ #if(WINVER >= 0x0500)
++_Win32_SetLastError_
+ // DEPRECATED: EnumCalendarInfoExEx is preferred
+ WINBASEAPI
+ BOOL
+@@ -2110,6 +2137,7 @@ EnumCalendarInfoExA(
+     _In_ LCID                Locale,
+     _In_ CALID               Calendar,
+     _In_ CALTYPE             CalType);
++_Win32_SetLastError_
+ // DEPRECATED: EnumCalendarInfoExEx is preferred
+ WINBASEAPI
+ BOOL
+@@ -2125,6 +2153,7 @@ EnumCalendarInfoExW(
+ #define EnumCalendarInfoEx  EnumCalendarInfoExA
+ #endif // !UNICODE
+ #endif /* WINVER >= 0x0500 */
++_Win32_SetLastError_
+ 
+ // DEPRECATED: EnumTimeFormatsEx is preferred
+ WINBASEAPI
+@@ -2133,7 +2162,8 @@ WINAPI
+ EnumTimeFormatsA(
+     _In_ TIMEFMT_ENUMPROCA lpTimeFmtEnumProc,
+     _In_ LCID              Locale,
+-    _In_ DWORD             dwFlags);
++    _Win32_AssociatedEnum_(TIME_FORMAT_FLAGS) _In_ DWORD             dwFlags);
++_Win32_SetLastError_
+ // DEPRECATED: EnumTimeFormatsEx is preferred
+ WINBASEAPI
+ BOOL
+@@ -2141,12 +2171,13 @@ WINAPI
+ EnumTimeFormatsW(
+     _In_ TIMEFMT_ENUMPROCW lpTimeFmtEnumProc,
+     _In_ LCID              Locale,
+-    _In_ DWORD             dwFlags);
++    _Win32_AssociatedEnum_(TIME_FORMAT_FLAGS) _In_ DWORD             dwFlags);
+ #ifdef UNICODE
+ #define EnumTimeFormats  EnumTimeFormatsW
+ #else
+ #define EnumTimeFormats  EnumTimeFormatsA
+ #endif // !UNICODE
++_Win32_SetLastError_
+ 
+ // DEPRECATED: EnumDateFormatsExEx is preferred
+ WINBASEAPI
+@@ -2156,6 +2187,7 @@ EnumDateFormatsA(
+     _In_ DATEFMT_ENUMPROCA lpDateFmtEnumProc,
+     _In_ LCID              Locale,
+     _In_ DWORD             dwFlags);
++_Win32_SetLastError_
+ // DEPRECATED: EnumDateFormatsExEx is preferred
+ WINBASEAPI
+ BOOL
+@@ -2171,6 +2203,7 @@ EnumDateFormatsW(
+ #endif // !UNICODE
+ 
+ #if(WINVER >= 0x0500)
++_Win32_SetLastError_
+ // DEPRECATED: EnumDateFormatsExEx is preferred
+ WINBASEAPI
+ BOOL
+@@ -2179,6 +2212,7 @@ EnumDateFormatsExA(
+     _In_ DATEFMT_ENUMPROCEXA lpDateFmtEnumProcEx,
+     _In_ LCID                Locale,
+     _In_ DWORD               dwFlags);
++_Win32_SetLastError_
+ // DEPRECATED: EnumDateFormatsExEx is preferred
+ WINBASEAPI
+ BOOL
+@@ -2207,8 +2241,9 @@ BOOL
+ WINAPI
+ IsValidLanguageGroup(
+     _In_ LGRPID  LanguageGroup,
+-    _In_ DWORD   dwFlags);
++    _Win32_AssociatedEnum_(ENUM_SYSTEM_LANGUAGE_GROUPS_FLAGS) _In_ DWORD   dwFlags);
+ #endif /* WINVER >= 0x0500 */
++_Win32_SetLastError_
+ 
+ // DEPRECATED: GetNLSVersionEx is preferred
+ WINBASEAPI
+@@ -2231,13 +2266,14 @@ BOOL
+ WINAPI
+ IsValidLocale(
+     _In_ LCID   Locale,
+-    _In_ DWORD  dwFlags);
++    _Win32_AssociatedEnum_(IS_VALID_LOCALE_FLAGS) _In_ DWORD  dwFlags);
+ 
+ #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM) */
+ #pragma endregion
+ 
+ #pragma region Application Family or OneCore or Games Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
++_Win32_SetLastError_
+ 
+ // GetGeoInfoEx is preferred where available
+ DEPRECATED("The GeoID concept is obsolete. Use GetGeoInfoEx instead. Set DISABLE_NLS_DEPRECATION to disable this warning.")
+@@ -2250,6 +2286,7 @@ GetGeoInfoA(
+     _Out_writes_opt_(cchData) LPSTR     lpGeoData,
+     _In_ int         cchData,
+     _In_ LANGID      LangId);
++_Win32_SetLastError_
+ // GetGeoInfoEx is preferred where available
+ DEPRECATED("The GeoID concept is obsolete. Use GetGeoInfoEx instead. Set DISABLE_NLS_DEPRECATION to disable this warning.")
+ WINBASEAPI
+@@ -2268,6 +2305,7 @@ GetGeoInfoW(
+ #endif // !UNICODE
+ 
+ #if (NTDDI_VERSION >= NTDDI_WIN10_RS3)
++_Win32_SetLastError_
+ WINBASEAPI
+ int
+ WINAPI
+@@ -2283,6 +2321,7 @@ GetGeoInfoEx(
+ 
+ #pragma region Desktop or PC Family or OneCore Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_PC_APP | WINAPI_PARTITION_SYSTEM)
++_Win32_SetLastError_
+ 
+ // EnumSystemGeoNames is preferred where available
+ DEPRECATED("The GeoID concept is obsolete. Use EnumSystemGoNames instead. Set DISABLE_NLS_DEPRECATION to disable this warning.")
+@@ -2295,6 +2334,7 @@ EnumSystemGeoID(
+     _In_ GEO_ENUMPROC    lpGeoEnumProc);
+ 
+ #if (NTDDI_VERSION >= NTDDI_WIN10_RS3)
++_Win32_SetLastError_
+ WINBASEAPI
+ BOOL
+ WINAPI
+@@ -2317,6 +2357,7 @@ GEOID
+ WINAPI
+ GetUserGeoID(
+     _In_ GEOCLASS    GeoClass);
++_Win32_SetLastError_
+ 
+ /**
+  * Note: This API was added in the Windows 10 Fall Creators Update.
+@@ -2336,6 +2377,7 @@ GetUserDefaultGeoName(
+ 
+ #pragma region Desktop Family or OneCore Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
++_Win32_SetLastError_
+ 
+ // GetUserDefaultGeoName is preferred where available
+ // Applications are recommended to not change user settings themselves.
+@@ -2347,6 +2389,7 @@ SetUserGeoID(
+     _In_ GEOID       GeoId);
+ 
+ #if (NTDDI_VERSION >= NTDDI_WIN10_RS3)
++_Win32_SetLastError_
+ // Applications are recommended to not change user settings themselves.
+ WINBASEAPI
+ BOOL
+@@ -2445,6 +2488,7 @@ GetUserDefaultLCID(void);
+ 
+ #pragma region Desktop Family or OneCore Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ LANGID
+@@ -2458,6 +2502,7 @@ WINBASEAPI
+ LANGID
+ WINAPI
+ GetThreadUILanguage(void);
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ BOOL
+@@ -2468,6 +2513,7 @@ GetProcessPreferredUILanguages(
+     _Out_writes_opt_(*pcchLanguagesBuffer) PZZWSTR pwszLanguagesBuffer,
+     _Inout_ PULONG pcchLanguagesBuffer
+ );
++_Win32_SetLastError_
+ 
+ 
+ WINBASEAPI
+@@ -2487,6 +2533,7 @@ SetProcessPreferredUILanguages(
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_PHONE_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
+ 
+ #if(WINVER >= 0x0600)
++_Win32_SetLastError_
+ WINBASEAPI
+ BOOL
+ WINAPI
+@@ -2506,6 +2553,7 @@ GetUserPreferredUILanguages (
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
+ 
+ #if(WINVER >= 0x0600)
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ BOOL
+@@ -2516,6 +2564,7 @@ GetSystemPreferredUILanguages (
+     _Out_writes_opt_(*pcchLanguagesBuffer) PZZWSTR pwszLanguagesBuffer,
+     _Inout_ PULONG pcchLanguagesBuffer
+ );
++_Win32_SetLastError_
+ 
+ 
+ WINBASEAPI
+@@ -2537,6 +2586,7 @@ SetThreadPreferredUILanguages(
+     _In_opt_    PCZZWSTR pwszLanguagesBuffer,
+     _Out_opt_   PULONG pulNumLanguages
+ );
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ _Success_(return!=FALSE)
+@@ -2547,6 +2597,7 @@ GetFileMUIInfo(
+     _In_                PCWSTR          pcwszFilePath,
+     _Inout_updates_bytes_to_opt_(*pcbFileMUIInfo,*pcbFileMUIInfo) PFILEMUIINFO    pFileMUIInfo,
+     _Inout_             DWORD*          pcbFileMUIInfo);
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ BOOL
+@@ -2560,6 +2611,7 @@ GetFileMUIPath(
+     _Inout_         PULONG pcchFileMUIPath,
+     _Inout_         PULONGLONG pululEnumerator
+ );
++_Win32_SetLastError_
+ 
+ 
+ WINBASEAPI
+@@ -2645,6 +2697,7 @@ GetStringTypeExA(
+ #ifndef UNICODE
+ #define GetStringTypeEx  GetStringTypeExA
+ #endif
++_Win32_SetLastError_
+ 
+ 
+ //
+@@ -2667,12 +2720,13 @@ GetStringTypeA(
+     _In_reads_(cchSrc) LPCSTR   lpSrcStr,
+     _In_ int      cchSrc,
+     _Out_ LPWORD  lpCharType);
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ int
+ WINAPI
+ FoldStringA(
+-    _In_ DWORD    dwMapFlags,
++    _Win32_AssociatedEnum_(FOLD_STRING_MAP_FLAGS) _In_ DWORD    dwMapFlags,
+     _In_reads_(cchSrc) LPCSTR  lpSrcStr,
+     _In_ int      cchSrc,
+     _Out_writes_opt_(cchDest) LPSTR  lpDestStr,
+@@ -2688,6 +2742,7 @@ FoldStringA(
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
+ 
+ #if(WINVER >= 0x0500)
++_Win32_SetLastError_
+ 
+ // DEPRECATED, please use Locale Names and call EnumSystemLocalesEx
+ WINBASEAPI
+@@ -2696,6 +2751,7 @@ WINAPI
+ EnumSystemLocalesA(
+     _In_ LOCALE_ENUMPROCA lpLocaleEnumProc,
+     _In_ DWORD            dwFlags);
++_Win32_SetLastError_
+ // DEPRECATED, please use Locale Names and call EnumSystemLocalesEx
+ WINBASEAPI
+ BOOL
+@@ -2718,6 +2774,7 @@ EnumSystemLocalesW(
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
+ 
+ #if(WINVER >= 0x0500)
++_Win32_SetLastError_
+ 
+ DEPRECATED("The Language Group concept is obsolete and no longer supported. Set DISABLE_NLS_DEPRECATION to disable this warning.")
+ WINBASEAPI
+@@ -2725,21 +2782,23 @@ BOOL
+ WINAPI
+ EnumSystemLanguageGroupsA(
+     _In_ LANGUAGEGROUP_ENUMPROCA lpLanguageGroupEnumProc,
+-    _In_ DWORD                   dwFlags,
++    _Win32_AssociatedEnum_(ENUM_SYSTEM_LANGUAGE_GROUPS_FLAGS) _In_ DWORD                   dwFlags,
+     _In_ LONG_PTR                lParam);
++_Win32_SetLastError_
+ DEPRECATED("The Language Group concept is obsolete and no longer supported. Set DISABLE_NLS_DEPRECATION to disable this warning.")
+ WINBASEAPI
+ BOOL
+ WINAPI
+ EnumSystemLanguageGroupsW(
+     _In_ LANGUAGEGROUP_ENUMPROCW lpLanguageGroupEnumProc,
+-    _In_ DWORD                   dwFlags,
++    _Win32_AssociatedEnum_(ENUM_SYSTEM_LANGUAGE_GROUPS_FLAGS) _In_ DWORD                   dwFlags,
+     _In_ LONG_PTR                lParam);
+ #ifdef UNICODE
+ #define EnumSystemLanguageGroups  EnumSystemLanguageGroupsW
+ #else
+ #define EnumSystemLanguageGroups  EnumSystemLanguageGroupsA
+ #endif // !UNICODE
++_Win32_SetLastError_
+ 
+ DEPRECATED("The Language Group concept is obsolete and no longer supported. Set DISABLE_NLS_DEPRECATION to disable this warning.")
+ WINBASEAPI
+@@ -2750,6 +2809,7 @@ EnumLanguageGroupLocalesA(
+     _In_ LGRPID                    LanguageGroup,
+     _In_ DWORD                     dwFlags,
+     _In_ LONG_PTR                  lParam);
++_Win32_SetLastError_
+ DEPRECATED("The Language Group concept is obsolete and no longer supported. Set DISABLE_NLS_DEPRECATION to disable this warning.")
+ WINBASEAPI
+ BOOL
+@@ -2770,6 +2830,7 @@ EnumLanguageGroupLocalesW(
+ 
+ #pragma region Application Family or OneCore Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
++_Win32_SetLastError_
+ 
+ // DEPRECATED: use the user language profile instead.
+ WINBASEAPI
+@@ -2779,6 +2840,7 @@ EnumUILanguagesA(
+     _In_ UILANGUAGE_ENUMPROCA lpUILanguageEnumProc,
+     _In_ DWORD                dwFlags,
+     _In_ LONG_PTR             lParam);
++_Win32_SetLastError_
+ // DEPRECATED: use the user language profile instead.
+ WINBASEAPI
+ BOOL
+@@ -2800,6 +2862,7 @@ EnumUILanguagesW(
+ 
+ #pragma region Desktop or PC Family or OneCore Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_PC_APP  | WINAPI_PARTITION_SYSTEM)
++_Win32_SetLastError_
+ 
+ // Please use Unicode instead.  Use of other code pages/encodings is discouraged.
+ WINBASEAPI
+@@ -2807,14 +2870,15 @@ BOOL
+ WINAPI
+ EnumSystemCodePagesA(
+     _In_ CODEPAGE_ENUMPROCA lpCodePageEnumProc,
+-    _In_ DWORD              dwFlags);
++    _Win32_AssociatedEnum_(ENUM_SYSTEM_CODE_PAGES_FLAGS) _In_ DWORD              dwFlags);
++_Win32_SetLastError_
+ // Please use Unicode instead.  Use of other code pages/encodings is discouraged.
+ WINBASEAPI
+ BOOL
+ WINAPI
+ EnumSystemCodePagesW(
+     _In_ CODEPAGE_ENUMPROCW lpCodePageEnumProc,
+-    _In_ DWORD              dwFlags);
++    _Win32_AssociatedEnum_(ENUM_SYSTEM_CODE_PAGES_FLAGS) _In_ DWORD              dwFlags);
+ #ifdef UNICODE
+ #define EnumSystemCodePages  EnumSystemCodePagesW
+ #else
+@@ -2832,6 +2896,7 @@ EnumSystemCodePagesW(
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
+ 
+ #if (WINVER >= 0x0600)
++_Win32_SetLastError_
+ 
+ //
+ // IDN (International Domain Name) Functions
+@@ -2843,6 +2908,7 @@ WINAPI IdnToAscii(_In_                           DWORD    dwFlags,
+                   _In_                        	 int      cchUnicodeChar,
+                   _Out_writes_opt_(cchASCIIChar) LPWSTR   lpASCIICharStr,
+                   _In_                        	 int      cchASCIIChar);
++_Win32_SetLastError_
+ 
+ WINNORMALIZEAPI
+ int
+@@ -2851,6 +2917,7 @@ WINAPI IdnToUnicode(_In_                         	 DWORD   dwFlags,
+                     _In_                         	 int     cchASCIIChar,
+                     _Out_writes_opt_(cchUnicodeChar) LPWSTR  lpUnicodeCharStr,
+                     _In_                         	 int     cchUnicodeChar);
++_Win32_SetLastError_
+ 
+ WINNORMALIZEAPI
+ int
+@@ -2869,6 +2936,7 @@ WINAPI IdnToNameprepUnicode(_In_                            	DWORD   dwFlags,
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
+ 
+ #if (WINVER >= 0x0600)
++_Win32_SetLastError_
+ 
+ WINNORMALIZEAPI
+ int
+@@ -2877,12 +2945,14 @@ WINAPI NormalizeString( _In_                          NORM_FORM NormForm,
+                         _In_                          int       cwSrcLength,
+                         _Out_writes_opt_(cwDstLength) LPWSTR    lpDstString,
+                         _In_                          int       cwDstLength );
++_Win32_SetLastError_
+ 
+ WINNORMALIZEAPI
+ BOOL
+ WINAPI IsNormalizedString( _In_                   NORM_FORM NormForm,
+                            _In_reads_(cwLength)  LPCWSTR   lpString,
+                            _In_                   int       cwLength );
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ BOOL
+@@ -2892,6 +2962,7 @@ WINAPI VerifyScripts(
+     _In_    int     cchLocaleScripts,   // size of locale script list string
+     _In_    LPCWSTR lpTestScripts,      // test scripts string
+     _In_    int     cchTestScripts);    // size of test list string
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ int
+@@ -2919,6 +2990,7 @@ WINAPI GetStringScripts(
+ #define LOCALE_NAME_USER_DEFAULT            NULL
+ #define LOCALE_NAME_INVARIANT               L""
+ #define LOCALE_NAME_SYSTEM_DEFAULT          L"!x-sys-default-locale"
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ int
+@@ -2935,6 +3007,7 @@ GetLocaleInfoEx(
+ 
+ #pragma region Desktop or PC Family or OneCore Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_PC_APP | WINAPI_PARTITION_SYSTEM)
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ int
+@@ -2942,7 +3015,7 @@ WINAPI
+ GetCalendarInfoEx(
+     _In_opt_ LPCWSTR lpLocaleName,
+     _In_ CALID Calendar,
+-    _In_opt_ LPCWSTR lpReserved,
++    _Reserved_ _In_opt_ LPCWSTR lpReserved,
+     _In_ CALTYPE CalType,
+     _Out_writes_opt_(cchData) LPWSTR lpCalData,
+     _In_ int cchData,
+@@ -2956,6 +3029,7 @@ GetCalendarInfoEx(
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP)
+ 
+ #ifndef GetDurationFormatEx_DEFINED
++_Win32_SetLastError_
+ WINBASEAPI
+ int
+ WINAPI
+@@ -2975,6 +3049,7 @@ GetDurationFormatEx(
+ 
+ #pragma region Application Family or OneCore Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ int
+@@ -2987,6 +3062,7 @@ GetNumberFormatEx(
+     _Out_writes_opt_(cchNumber) LPWSTR lpNumberStr,
+     _In_ int cchNumber
+ );
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ int
+@@ -2999,6 +3075,7 @@ GetCurrencyFormatEx(
+     _Out_writes_opt_(cchCurrency) LPWSTR lpCurrencyStr,
+     _In_ int cchCurrency
+ );
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ int
+@@ -3013,6 +3090,7 @@ GetUserDefaultLocaleName(
+ 
+ #pragma region Desktop or PC Family or OneCore Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_PC_APP | WINAPI_PARTITION_SYSTEM)
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ int
+@@ -3021,6 +3099,7 @@ GetSystemDefaultLocaleName(
+     _Out_writes_(cchLocaleName) LPWSTR lpLocaleName,
+     _In_ int cchLocaleName
+ );
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ BOOL
+@@ -3031,6 +3110,7 @@ IsNLSDefinedString(
+     _In_ LPNLSVERSIONINFO lpVersionInformation,
+     _In_reads_(cchStr) LPCWSTR          lpString,
+     _In_ INT              cchStr);
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ BOOL
+@@ -3057,6 +3137,7 @@ IsValidNLSVersion(
+ 
+ #pragma region Application Family or OneCore or Gamaes Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ int
+@@ -3070,11 +3151,12 @@ FindNLSStringEx(
+     _In_ int cchValue,
+     _Out_opt_ LPINT pcchFound,
+     _In_opt_ LPNLSVERSIONINFO lpVersionInformation,
+-    _In_opt_ LPVOID lpReserved,
++    _Reserved_ _In_opt_ LPVOID lpReserved,
+     _In_opt_ LPARAM sortHandle
+ );
+ 
+ #if (WINVER >= _WIN32_WINNT_WIN8)
++_Win32_SetLastError_
+ _When_((dwMapFlags & (LCMAP_SORTKEY | LCMAP_BYTEREV | LCMAP_HASH | LCMAP_SORTHANDLE)) != 0, _At_((LPBYTE) lpDestStr, _Out_writes_bytes_opt_(cchDest)))
+ #else
+ _When_((dwMapFlags & (LCMAP_SORTKEY | LCMAP_BYTEREV)) != 0, _At_((LPBYTE) lpDestStr, _Out_writes_bytes_opt_(cchDest)))
+@@ -3092,7 +3174,7 @@ LCMapStringEx(
+     _Out_writes_opt_(cchDest) LPWSTR lpDestStr,
+     _In_ int cchDest,
+     _In_opt_ LPNLSVERSIONINFO lpVersionInformation,
+-    _In_opt_ LPVOID lpReserved,
++    _Reserved_ _In_opt_ LPVOID lpReserved,
+     _In_opt_ LPARAM sortHandle
+ );
+ 
+@@ -3110,6 +3192,7 @@ IsValidLocaleName(
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_PC_APP | WINAPI_PARTITION_SYSTEM)
+ 
+ typedef BOOL (CALLBACK* CALINFO_ENUMPROCEXEX)(LPWSTR, CALID, LPWSTR, LPARAM);
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ BOOL
+@@ -3118,12 +3201,13 @@ EnumCalendarInfoExEx(
+     _In_ CALINFO_ENUMPROCEXEX pCalInfoEnumProcExEx,
+     _In_opt_ LPCWSTR lpLocaleName,
+     _In_ CALID Calendar,
+-    _In_opt_ LPCWSTR lpReserved,
++    _Reserved_ _In_opt_ LPCWSTR lpReserved,
+     _In_ CALTYPE CalType,
+     _In_ LPARAM lParam
+ );
+ 
+ typedef BOOL (CALLBACK* DATEFMT_ENUMPROCEXEX)(LPWSTR, CALID, LPARAM);
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ BOOL
+@@ -3131,11 +3215,12 @@ WINAPI
+ EnumDateFormatsExEx(
+     _In_ DATEFMT_ENUMPROCEXEX lpDateFmtEnumProcExEx,
+     _In_opt_ LPCWSTR lpLocaleName,
+-    _In_ DWORD dwFlags,
++    _Win32_AssociatedEnum_(ENUM_DATE_FORMATS_FLAGS) _In_ DWORD dwFlags,
+     _In_ LPARAM lParam
+ );
+ 
+ typedef BOOL (CALLBACK* TIMEFMT_ENUMPROCEX)(LPWSTR, LPARAM);
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ BOOL
+@@ -3154,6 +3239,7 @@ EnumTimeFormatsEx(
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_PC_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
+ 
+ typedef BOOL (CALLBACK* LOCALE_ENUMPROCEX)(LPWSTR, DWORD, LPARAM);
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ BOOL
+@@ -3162,7 +3248,7 @@ EnumSystemLocalesEx(
+     _In_ LOCALE_ENUMPROCEX lpLocaleEnumProcEx,
+     _In_ DWORD dwFlags,
+     _In_ LPARAM lParam,
+-    _In_opt_ LPVOID lpReserved
++    _Reserved_ _In_opt_ LPVOID lpReserved
+ );
+ 
+ #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_PC_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */
+@@ -3174,6 +3260,7 @@ EnumSystemLocalesEx(
+ 
+ #pragma region Application Family or OneCore or Games Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ int
+@@ -3212,3 +3299,19 @@ ResolveLocaleName(
+ 
+ 
+ #endif // _WINNLS_
++
++#ifndef _WIN32METADATA_WINNLS_NATIVE_C_64_GROUPS_
++#define _WIN32METADATA_WINNLS_NATIVE_C_64_GROUPS_
++_Win32_Enum_(ENUM_SYSTEM_LANGUAGE_GROUPS_FLAGS, unsigned int, LGRPID_INSTALLED, LGRPID_SUPPORTED);
++_Win32_Enum_(IS_VALID_LOCALE_FLAGS, unsigned int, LCID_INSTALLED, LCID_SUPPORTED);
++_Win32_Enum_(ENUM_SYSTEM_CODE_PAGES_FLAGS, unsigned int, CP_INSTALLED, CP_SUPPORTED);
++#endif
++
++#ifndef _WIN32METADATA_WINNLS_MANUAL_28_GROUPS_
++#define _WIN32METADATA_WINNLS_MANUAL_28_GROUPS_
++_Win32_FlagsEnum_(FOLD_STRING_MAP_FLAGS, unsigned int, MAP_COMPOSITE, MAP_EXPAND_LIGATURES, MAP_FOLDCZONE, MAP_FOLDDIGITS, MAP_PRECOMPOSED);
++_Win32_Enum_(ENUM_DATE_FORMATS_FLAGS, unsigned int, DATE_SHORTDATE, DATE_LONGDATE, DATE_YEARMONTH, DATE_MONTHDAY, DATE_AUTOLAYOUT, DATE_LTRREADING, DATE_RTLREADING, DATE_USE_ALT_CALENDAR);
++_Win32_FlagsEnum_(TIME_FORMAT_FLAGS, unsigned int, TIME_NOMINUTESORSECONDS, TIME_NOSECONDS, TIME_NOTIMEMARKER, TIME_FORCE24HOURFORMAT);
++_Win32_FlagsEnum_(MULTI_BYTE_TO_WIDE_CHAR_FLAGS, unsigned int, MB_COMPOSITE, MB_ERR_INVALID_CHARS, MB_PRECOMPOSED, MB_USEGLYPHCHARS);
++_Win32_FlagsEnum_(COMPARE_STRING_FLAGS, unsigned int, LINGUISTIC_IGNORECASE, LINGUISTIC_IGNOREDIACRITIC, NORM_IGNORECASE, NORM_IGNOREKANATYPE, NORM_IGNORENONSPACE, NORM_IGNORESYMBOLS, NORM_IGNOREWIDTH, NORM_LINGUISTIC_CASING, SORT_DIGITSASNUMBERS, SORT_STRINGSORT);
++#endif

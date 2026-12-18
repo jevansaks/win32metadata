@@ -66,6 +66,9 @@ extern "C"{
 /* interface __MIDL_itf_opmapi_0000_0000 */
 /* [local] */ 
 
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] __MIDL___MIDL_itf_opmapi_0000_0000_0002;
+#endif
 #include <winapifamily.h>
 #ifndef OPM_API_DEFINED
 #define OPM_API_DEFINED
@@ -488,7 +491,7 @@ EXTERN_C const IID IID_IOPMVideoOutput;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IOPMVideoOutput * This,
+            __RPC__in IOPMVideoOutput * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -496,15 +499,15 @@ EXTERN_C const IID IID_IOPMVideoOutput;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IOPMVideoOutput * This);
+            __RPC__in IOPMVideoOutput * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IOPMVideoOutput * This);
+            __RPC__in IOPMVideoOutput * This);
         
         DECLSPEC_XFGVIRT(IOPMVideoOutput, StartInitialization)
         HRESULT ( STDMETHODCALLTYPE *StartInitialization )( 
-            IOPMVideoOutput * This,
+            __RPC__in IOPMVideoOutput * This,
             /* [annotation][out] */ 
             _Out_  OPM_RANDOM_NUMBER *prnRandomNumber,
             /* [annotation][out] */ 
@@ -514,13 +517,13 @@ EXTERN_C const IID IID_IOPMVideoOutput;
         
         DECLSPEC_XFGVIRT(IOPMVideoOutput, FinishInitialization)
         HRESULT ( STDMETHODCALLTYPE *FinishInitialization )( 
-            IOPMVideoOutput * This,
+            __RPC__in IOPMVideoOutput * This,
             /* [annotation][in] */ 
             _In_  const OPM_ENCRYPTED_INITIALIZATION_PARAMETERS *pParameters);
         
         DECLSPEC_XFGVIRT(IOPMVideoOutput, GetInformation)
         HRESULT ( STDMETHODCALLTYPE *GetInformation )( 
-            IOPMVideoOutput * This,
+            __RPC__in IOPMVideoOutput * This,
             /* [annotation][in] */ 
             _In_  const OPM_GET_INFO_PARAMETERS *pParameters,
             /* [annotation][out] */ 
@@ -528,7 +531,7 @@ EXTERN_C const IID IID_IOPMVideoOutput;
         
         DECLSPEC_XFGVIRT(IOPMVideoOutput, COPPCompatibleGetInformation)
         HRESULT ( STDMETHODCALLTYPE *COPPCompatibleGetInformation )( 
-            IOPMVideoOutput * This,
+            __RPC__in IOPMVideoOutput * This,
             /* [annotation][in] */ 
             _In_  const OPM_COPP_COMPATIBLE_GET_INFO_PARAMETERS *pParameters,
             /* [annotation][out] */ 
@@ -536,7 +539,7 @@ EXTERN_C const IID IID_IOPMVideoOutput;
         
         DECLSPEC_XFGVIRT(IOPMVideoOutput, Configure)
         HRESULT ( STDMETHODCALLTYPE *Configure )( 
-            IOPMVideoOutput * This,
+            __RPC__in IOPMVideoOutput * This,
             /* [annotation][in] */ 
             _In_  const OPM_CONFIGURE_PARAMETERS *pParameters,
             /* [annotation][in] */ 

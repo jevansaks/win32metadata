@@ -1,0 +1,38 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/shared/tbs.h b/generation/WinSDK/RecompiledIdlHeaders/shared/tbs.h
+index 4340cf3e..ab2ed913 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/shared/tbs.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/shared/tbs.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ /*+--------------------------------------------------------------------------
+ 
+ Microsoft Windows
+@@ -66,12 +67,16 @@ typedef UINT32 TBS_HANDLE;
+ #define TBS_COMMAND_PRIORITY_SYSTEM     400
+ #define TBS_COMMAND_PRIORITY_MAX        0x80000000
+ 
++_Win32_Enum_(TBS_COMMAND_PRIORITY, unsigned int, TBS_COMMAND_PRIORITY_LOW, TBS_COMMAND_PRIORITY_NORMAL, TBS_COMMAND_PRIORITY_SYSTEM, TBS_COMMAND_PRIORITY_HIGH, TBS_COMMAND_PRIORITY_MAX);
++
+ #define TBS_COMMAND_LOCALITY_ZERO       0
+ #define TBS_COMMAND_LOCALITY_ONE        1
+ #define TBS_COMMAND_LOCALITY_TWO        2
+ #define TBS_COMMAND_LOCALITY_THREE      3
+ #define TBS_COMMAND_LOCALITY_FOUR       4
+ 
++_Win32_Enum_(TBS_COMMAND_LOCALITY, unsigned int, TBS_COMMAND_LOCALITY_ZERO, TBS_COMMAND_LOCALITY_ONE, TBS_COMMAND_LOCALITY_TWO, TBS_COMMAND_LOCALITY_THREE, TBS_COMMAND_LOCALITY_FOUR);
++
+ #define TBS_SUCCESS                     0
+ 
+ #define TBS_IN_OUT_BUF_SIZE_MAX         (256*1024)
+@@ -111,8 +116,8 @@ Tbsip_Context_Close(
+ TBS_RESULT WINAPI
+ Tbsip_Submit_Command(
+     _In_ TBS_HCONTEXT hContext,
+-    _In_ TBS_COMMAND_LOCALITY Locality,
+-    _In_ TBS_COMMAND_PRIORITY Priority,
++    _In_ _Win32_AssociatedEnum_(TBS_COMMAND_LOCALITY) TBS_COMMAND_LOCALITY Locality,
++    _In_ _Win32_AssociatedEnum_(TBS_COMMAND_PRIORITY) TBS_COMMAND_PRIORITY Priority,
+     _In_reads_bytes_(cbCommand) PCBYTE pabCommand,
+     _In_ UINT32 cbCommand,
+     _Out_writes_bytes_(*pcbResult) PBYTE pabResult,

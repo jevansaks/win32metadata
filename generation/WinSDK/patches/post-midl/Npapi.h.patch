@@ -1,0 +1,98 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Npapi.h b/generation/WinSDK/RecompiledIdlHeaders/um/Npapi.h
+index 3e99aab7..1692045e 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/Npapi.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/Npapi.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ /*++
+ 
+ Copyright (c) Microsoft Corporation. All rights reserved.
+@@ -63,7 +64,7 @@ NPAddConnection3 (
+     _In_     LPNETRESOURCEW lpNetResource,
+     _In_opt_ LPWSTR         lpPassword,
+     _In_opt_ LPWSTR         lpUserName,
+-    _In_     DWORD          dwFlags
++    _Win32_AssociatedEnum_(NET_CONNECT_FLAGS) _In_     DWORD          dwFlags
+     );
+ 
+ typedef DWORD (APIENTRY *PF_NPAddConnection3) (
+@@ -155,7 +156,7 @@ typedef DWORD (APIENTRY *PF_NPGetConnection3) (
+ DWORD APIENTRY
+ NPGetUniversalName (
+     _In_ LPCWSTR    lpLocalPath,
+-    _In_ DWORD      dwInfoLevel,
++    _Win32_AssociatedEnum_(UNC_INFO_LEVEL) _In_ DWORD      dwInfoLevel,
+     _Out_writes_bytes_(*lpBufferSize) LPVOID lpBuffer,
+     _Inout_ LPDWORD lpBufferSize
+     );
+@@ -413,7 +414,7 @@ NPFormatNetworkName(
+     _In_    LPWSTR   lpRemoteName,
+     _Out_writes_(*lpnLength) LPWSTR lpFormattedName,
+     _Inout_ LPDWORD  lpnLength,
+-    _In_    DWORD    dwFlags,
++    _Win32_AssociatedEnum_(NETWORK_NAME_FORMAT_FLAGS) _In_    DWORD    dwFlags,
+     _In_    DWORD    dwAveCharPerLine
+     );
+ 
+@@ -434,7 +435,7 @@ typedef DWORD (APIENTRY *PF_NPFormatNetworkName) (
+ DWORD APIENTRY
+ NPGetPropertyText(
+     _In_ DWORD  iButton,
+-    _In_ DWORD  nPropSel,
++    _Win32_AssociatedEnum_(NP_PROPERTY_DIALOG_SELECTION) _In_ DWORD  nPropSel,
+     _In_ LPWSTR lpName,
+     _Out_writes_(nButtonNameLen) LPWSTR lpButtonName,
+     _In_ DWORD  nButtonNameLen,
+@@ -454,7 +455,7 @@ DWORD APIENTRY
+ NPPropertyDialog(
+     _In_ HWND   hwndParent,
+     _In_ DWORD  iButtonDlg,
+-    _In_ DWORD  nPropSel,
++    _Win32_AssociatedEnum_(NP_PROPERTY_DIALOG_SELECTION) _In_ DWORD  nPropSel,
+     _In_ LPWSTR lpFileName,
+     _In_ DWORD  nType
+     );
+@@ -496,7 +497,7 @@ DWORD APIENTRY
+ NPDirectoryNotify (
+     _In_ HWND    hwnd,
+     _In_ LPWSTR  lpDir,
+-    _In_ DWORD   dwOper
++    _Win32_AssociatedEnum_(NPDIRECTORY_NOTIFY_OPERATION) _In_ DWORD   dwOper
+     );
+ 
+ typedef DWORD (APIENTRY *PF_NPDirectoryNotify) (
+@@ -679,7 +680,7 @@ DWORD APIENTRY
+ NPFMXEditPerm (
+     _In_ LPWSTR lpDriveName,
+     _In_ HWND   hwndFMX,
+-    _In_ DWORD  nDialogType
++    _Win32_AssociatedEnum_(WNPERM_DLG) _In_ DWORD  nDialogType
+     );
+ 
+ typedef DWORD (APIENTRY *PF_NPFMXEditPerm) (
+@@ -691,7 +692,7 @@ typedef DWORD (APIENTRY *PF_NPFMXEditPerm) (
+ DWORD APIENTRY
+ NPFMXGetPermHelp (
+     _In_    LPWSTR  lpDriveName,
+-    _In_    DWORD   nDialogType,
++    _Win32_AssociatedEnum_(WNPERM_DLG) _In_    DWORD   nDialogType,
+     _In_    BOOL    fDirectory,
+     _Out_writes_(*lpBufferSize) LPVOID lpFileNameBuffer,
+     _Inout_ LPDWORD lpBufferSize,
+@@ -721,3 +722,15 @@ typedef DWORD (APIENTRY *PF_NPFMXGetPermHelp) (
+ #pragma endregion
+ 
+ #endif  // _NPAPI_INCLUDED
++
++#ifndef _WIN32METADATA_NPAPI_FRESH_DIRECT_38_GROUPS_
++#define _WIN32METADATA_NPAPI_FRESH_DIRECT_38_GROUPS_
++_Win32_AnnotateField_(NOTIFYADD::dwAddFlags, _Win32_AssociatedEnum_(NET_CONNECT_FLAGS));
++#endif
++
++#ifndef _WIN32METADATA_NPAPI_NATIVE_OWNER_16_GROUPS_
++#define _WIN32METADATA_NPAPI_NATIVE_OWNER_16_GROUPS_
++_Win32_Enum_(WNPERM_DLG, unsigned int, WNPERM_DLG_PERM, WNPERM_DLG_AUDIT, WNPERM_DLG_OWNER);
++_Win32_Enum_(NP_PROPERTY_DIALOG_SELECTION, unsigned int, WNPS_FILE, WNPS_DIR, WNPS_MULT);
++_Win32_Enum_(NPDIRECTORY_NOTIFY_OPERATION, unsigned int, WNDN_MKDIR, WNDN_RMDIR, WNDN_MVDIR);
++#endif

@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /********************************************************************************
 *                                                                               *
 * commapi.h - ApiSet Contract for api-ms-win-core-comm-l1                       *
@@ -59,6 +60,7 @@ EscapeCommFunction(
     _In_ DWORD dwFunc
     );
 
+_Win32_SetLastError_
 WINBASEAPI
 _Success_(return != FALSE)
 BOOL
@@ -85,6 +87,7 @@ GetCommModemStatus(
     _Out_ LPDWORD lpModemStat
     );
 
+_Win32_SetLastError_
 WINBASEAPI
 BOOL
 WINAPI
@@ -93,6 +96,7 @@ GetCommProperties(
     _Inout_ LPCOMMPROP lpCommProp
     );
 
+_Win32_SetLastError_
 WINBASEAPI
 BOOL
 WINAPI
@@ -117,6 +121,7 @@ PurgeComm(
     _In_ DWORD dwFlags
     );
 
+_Win32_SetLastError_
 WINBASEAPI
 BOOL
 WINAPI
@@ -141,6 +146,7 @@ SetCommMask(
     _In_ DWORD dwEvtMask
     );
 
+_Win32_SetLastError_
 WINBASEAPI
 BOOL
 WINAPI

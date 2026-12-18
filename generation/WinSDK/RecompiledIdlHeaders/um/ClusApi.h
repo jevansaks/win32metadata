@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 
 /*++
 
@@ -668,6 +669,7 @@ typedef DWORD
     _In_opt_    LPCWSTR lpszNodeName,
     _Out_       LPDWORD pdwClusterState
     );
+_Win32_SetLastError_
 
 HCLUSTER
 WINAPI
@@ -681,6 +683,7 @@ typedef HCLUSTER
     );
 
 #if (CLUSAPI_VERSION >= CLUSAPI_VERSION_SERVER2008R2)
+_Win32_SetLastError_
 HCLUSTER
 WINAPI
 OpenClusterEx(
@@ -1312,6 +1315,7 @@ typedef struct _CLUSTER_MEMBERSHIP_INFO {
 
 #if ( !MIDL_PASS && !__midl )
 #if ( CLUSAPI_VERSION >= CLUSAPI_VERSION_WINDOWS8 )
+_Win32_SetLastError_
 //
 // V2 Notifications DLL Functions
 //
@@ -1404,6 +1408,7 @@ typedef DWORD
 
 
 #endif // (CLUSAPI_VERSION >= CLUSAPI_VERSION_WINDOWS8)
+_Win32_SetLastError_
 
 //
 // Begin original notification DLL function defs
@@ -1511,6 +1516,7 @@ typedef enum CLUSTER_ENUM {
 #endif // _CLUSTER_API_TYPES_
 
 #if ( !MIDL_PASS && !__midl )
+_Win32_SetLastError_
 HCLUSENUM
 WINAPI
 ClusterOpenEnum(
@@ -1567,6 +1573,7 @@ typedef DWORD
     );
 
 #if (CLUSAPI_VERSION >= CLUSAPI_VERSION_SERVER2008R2)
+_Win32_SetLastError_
 
 HCLUSENUMEX
 WINAPI
@@ -1632,6 +1639,7 @@ typedef DWORD
 #define CLUSGROUPSET_STATUS_GROUPS_ONLINE                                           0x0000000000000002
 #define CLUSGROUPSET_STATUS_OS_HEARTBEAT                                            0x0000000000000004
 #define CLUSGROUPSET_STATUS_APPLICATION_READY                                       0x0000000000000008
+_Win32_SetLastError_
 
 HGROUPSET
 WINAPI
@@ -1645,6 +1653,7 @@ typedef HGROUPSET
     _In_ HCLUSTER hCluster,
     _In_ LPCWSTR lpszGroupSetName
     );
+_Win32_SetLastError_
 
 HGROUPSET
 WINAPI
@@ -1658,6 +1667,7 @@ typedef HGROUPSET
     _In_ HCLUSTER hCluster,
     _In_ LPCWSTR lpszGroupSetName
     );
+_Win32_SetLastError_
 
 BOOL
 WINAPI
@@ -2085,6 +2095,7 @@ typedef DWORD
     );
 
 #endif
+_Win32_SetLastError_
 
 HGROUPSETENUM
 WINAPI
@@ -2113,6 +2124,7 @@ WINAPI
 ClusterGroupSetCloseEnum(
     IN HGROUPSETENUM hGroupSetEnum
     );
+_Win32_SetLastError_
 
 HCLUSTER
 WINAPI
@@ -2382,6 +2394,7 @@ typedef enum CLUSTER_NODE_FAILBACK_STATUS {
 //
 
 #if ( !MIDL_PASS && !__midl )
+_Win32_SetLastError_
 HNODE
 WINAPI
 OpenClusterNode(
@@ -2396,6 +2409,7 @@ typedef HNODE
     );
 
 #if (CLUSAPI_VERSION >= CLUSAPI_VERSION_SERVER2008R2)
+_Win32_SetLastError_
 HNODE
 WINAPI
 OpenClusterNodeEx(
@@ -2428,6 +2442,7 @@ typedef HNODE
     __in DWORD nodeId
     );
 #endif
+_Win32_SetLastError_
 
 BOOL
 WINAPI
@@ -2439,6 +2454,7 @@ typedef BOOL
 (WINAPI * PCLUSAPI_CLOSE_CLUSTER_NODE)(
     _In_ HNODE hNode
     );
+_Win32_SetLastError_
 
 CLUSTER_NODE_STATE
 WINAPI
@@ -2469,6 +2485,7 @@ typedef DWORD
 
 #define GetCurrentClusterNodeId(_lpszNodeId_, _lpcchName_) \
     GetClusterNodeId(NULL, (_lpszNodeId_), (_lpcchName_))
+_Win32_SetLastError_
 
 HCLUSTER
 WINAPI
@@ -2513,6 +2530,7 @@ typedef DWORD
 (WINAPI * PCLUSAPI_EVICT_CLUSTER_NODE)(
     _In_ HNODE hNode
     );
+_Win32_SetLastError_
 
 HNETINTERFACEENUM
 WINAPI
@@ -2537,6 +2555,7 @@ WINAPI
 ClusterNetInterfaceCloseEnum(
   _In_ HNETINTERFACEENUM hNetInterfaceEnum
 );
+_Win32_SetLastError_
 
 HNODEENUM
 WINAPI
@@ -2552,6 +2571,7 @@ typedef HNODEENUM
     );
 
 #if (CLUSAPI_VERSION >= CLUSAPI_VERSION_SERVER2008R2)
+_Win32_SetLastError_
 
 HNODEENUMEX
 WINAPI
@@ -2695,6 +2715,7 @@ typedef DWORD
 //
 
 #if ( !MIDL_PASS && !__midl )
+_Win32_SetLastError_
 HKEY
 WINAPI
 GetClusterResourceTypeKey(
@@ -2797,6 +2818,7 @@ typedef struct _CLUSTER_RESOURCE_ENUM_ITEM {
 #endif // _CLUSTER_API_TYPES_
 
 #if ( !MIDL_PASS && !__midl )
+_Win32_SetLastError_
 HGROUP
 WINAPI
 CreateClusterGroup(
@@ -2809,6 +2831,7 @@ typedef HGROUP
     _In_ HCLUSTER hCluster,
     _In_ LPCWSTR lpszGroupName
     );
+_Win32_SetLastError_
 
 HGROUP
 WINAPI
@@ -2824,6 +2847,7 @@ typedef HGROUP
     );
 
 #if (CLUSAPI_VERSION >= CLUSAPI_VERSION_SERVER2008R2)
+_Win32_SetLastError_
 HGROUP
 WINAPI
 OpenClusterGroupEx(
@@ -3043,6 +3067,7 @@ typedef DWORD
 #define CLUSRES_STATUS_OS_HEARTBEAT                                            0x0000000000000080
 #define CLUSRES_STATUS_APPLICATION_READY                                       0x0000000000000100
 #define CLUSRES_STATUS_OFFLINE_NOT_LOCAL_DISK_OWNER                            0x0000000000000200
+_Win32_SetLastError_
 
 HRESENUMEX
 WINAPI
@@ -3290,6 +3315,7 @@ typedef DWORD
 #endif
 
 #endif // (CLUSAPI_VERSION >= CLUSAPI_VERSION_WINDOWS8)
+_Win32_SetLastError_
 
 BOOL
 WINAPI
@@ -3301,6 +3327,7 @@ typedef BOOL
 (WINAPI * PCLUSAPI_CLOSE_CLUSTER_GROUP)(
     _In_ HGROUP hGroup
     );
+_Win32_SetLastError_
 
 HCLUSTER
 WINAPI
@@ -3312,6 +3339,7 @@ typedef HCLUSTER
 (WINAPI * PCLUSAPI_GET_CLUSTER_FROM_GROUP)(
     _In_ HGROUP hGroup
     );
+_Win32_SetLastError_
 
 _Success_(return >= 0) //!= ClusterGroupStateUnknown
 CLUSTER_GROUP_STATE
@@ -3481,6 +3509,7 @@ typedef DWORD
     );
 
 #endif
+_Win32_SetLastError_
 
 HGROUPENUM
 WINAPI
@@ -3596,6 +3625,7 @@ typedef enum CLUSTER_SHARED_VOLUME_SNAPSHOT_STATE {
 //
 
 #if ( !MIDL_PASS && !__midl )
+_Win32_SetLastError_
 HRESOURCE
 WINAPI
 CreateClusterResource(
@@ -3635,6 +3665,7 @@ typedef HRESOURCE
     );
 
 #endif
+_Win32_SetLastError_
 
 HRESOURCE
 WINAPI
@@ -3650,6 +3681,7 @@ typedef HRESOURCE
     );
 
 #if (CLUSAPI_VERSION >= CLUSAPI_VERSION_SERVER2008R2)
+_Win32_SetLastError_
 HRESOURCE
 WINAPI
 OpenClusterResourceEx(
@@ -3667,6 +3699,7 @@ typedef HRESOURCE
     _Out_opt_ LPDWORD lpdwGrantedAccess
     );
 #endif
+_Win32_SetLastError_
 
 BOOL
 WINAPI
@@ -3678,6 +3711,7 @@ typedef BOOL
 (WINAPI * PCLUSAPI_CLOSE_CLUSTER_RESOURCE)(
     HRESOURCE hResource
     );
+_Win32_SetLastError_
 
 HCLUSTER
 WINAPI
@@ -3717,6 +3751,7 @@ typedef DWORD
     );
 
 #endif
+_Win32_SetLastError_
 
 _Success_(return >= 0) // != ClusterResourceStateUnknown
 CLUSTER_RESOURCE_STATE
@@ -4063,6 +4098,7 @@ typedef DWORD
     );
 
 #if (CLUSAPI_VERSION >= CLUSAPI_VERSION_SERVER2008R2)
+_Win32_SetLastError_
 DWORD
 WINAPI
 ClusterSharedVolumeSetSnapshotState(
@@ -4406,6 +4442,7 @@ typedef DWORD
     );
 
 #endif
+_Win32_SetLastError_
 
 _Success_(return != FALSE)
 BOOL
@@ -6880,6 +6917,7 @@ typedef enum CLUSTER_RESOURCE_TYPE_ENUM {
 #endif // _CLUSTER_API_TYPES_
 
 #if ( !MIDL_PASS && !__midl )
+_Win32_SetLastError_
 HRESENUM
 WINAPI
 ClusterResourceOpenEnum(
@@ -7010,6 +7048,7 @@ typedef DWORD
     );
 
 #endif
+_Win32_SetLastError_
 
 HRESTYPEENUM
 WINAPI
@@ -7109,6 +7148,7 @@ typedef enum CLUSTER_NETWORK_ROLE {
 //
 
 #if ( !MIDL_PASS && !__midl )
+_Win32_SetLastError_
 HNETWORK
 WINAPI
 OpenClusterNetwork(
@@ -7123,6 +7163,7 @@ typedef HNETWORK
     );
 
 #if (CLUSAPI_VERSION >= CLUSAPI_VERSION_SERVER2008R2)
+_Win32_SetLastError_
 HNETWORK
 WINAPI
 OpenClusterNetworkEx(
@@ -7140,6 +7181,7 @@ typedef HNETWORK
     _Out_opt_ LPDWORD lpdwGrantedAccess
     );
 #endif
+_Win32_SetLastError_
 
 BOOL
 WINAPI
@@ -7151,6 +7193,7 @@ typedef BOOL
 (WINAPI * PCLUSAPI_CLOSE_CLUSTER_NETWORK)(
     _In_ HNETWORK hNetwork
     );
+_Win32_SetLastError_
 
 HCLUSTER
 WINAPI
@@ -7162,6 +7205,7 @@ typedef HCLUSTER
 (WINAPI * PCLUSAPI_GET_CLUSTER_FROM_NETWORK)(
     _In_ HNETWORK hNetwork
     );
+_Win32_SetLastError_
 
 HNETWORKENUM
 WINAPI
@@ -7217,6 +7261,7 @@ typedef DWORD
 (WINAPI * PCLUSAPI_CLUSTER_NETWORK_CLOSE_ENUM)(
     _In_ HNETWORKENUM hNetworkEnum
     );
+_Win32_SetLastError_
 
 CLUSTER_NETWORK_STATE
 WINAPI
@@ -7355,6 +7400,7 @@ typedef enum CLUSTER_NETINTERFACE_STATE {
 //
 
 #if ( !MIDL_PASS && !__midl )
+_Win32_SetLastError_
 HNETINTERFACE
 WINAPI
 OpenClusterNetInterface(
@@ -7369,6 +7415,7 @@ typedef HNETINTERFACE
     );
 
 #if (CLUSAPI_VERSION >= CLUSAPI_VERSION_SERVER2008R2)
+_Win32_SetLastError_
 HNETINTERFACE
 WINAPI
 OpenClusterNetInterfaceEx(
@@ -7417,6 +7464,7 @@ typedef DWORD
     _Out_writes_to_opt_(*lpcchInterfaceName, *lpcchInterfaceName + 1) LPWSTR lpszInterfaceName,
     _Inout_ LPDWORD lpcchInterfaceName
     );
+_Win32_SetLastError_
 
 BOOL
 WINAPI
@@ -7428,6 +7476,7 @@ typedef BOOL
 (WINAPI * PCLUSAPI_CLOSE_CLUSTER_NET_INTERFACE)(
     _In_ HNETINTERFACE hNetInterface
     );
+_Win32_SetLastError_
 
 HCLUSTER
 WINAPI
@@ -7439,6 +7488,7 @@ typedef HCLUSTER
 (WINAPI * PCLUSAPI_GET_CLUSTER_FROM_NET_INTERFACE)(
     _In_ HNETINTERFACE hNetInterface
     );
+_Win32_SetLastError_
 
 CLUSTER_NETINTERFACE_STATE
 WINAPI
@@ -7515,6 +7565,7 @@ typedef DWORD
 //
 
 #if ( !MIDL_PASS && !__midl )
+_Win32_SetLastError_
 HKEY
 WINAPI
 GetClusterKey(
@@ -7527,6 +7578,7 @@ typedef HKEY
      HCLUSTER hCluster,
      REGSAM samDesired
      );
+_Win32_SetLastError_
 
 HKEY
 WINAPI
@@ -7540,6 +7592,7 @@ typedef HKEY
     HGROUP hGroup,
     REGSAM samDesired
     );
+_Win32_SetLastError_
 
 HKEY
 WINAPI
@@ -7553,6 +7606,7 @@ typedef HKEY
     HRESOURCE hResource,
     REGSAM samDesired
     );
+_Win32_SetLastError_
 
 HKEY
 WINAPI
@@ -7566,6 +7620,7 @@ typedef HKEY
     HNODE hNode,
     REGSAM samDesired
     );
+_Win32_SetLastError_
 
 HKEY
 WINAPI
@@ -7579,6 +7634,7 @@ typedef HKEY
     _In_ HNETWORK hNetwork,
     _In_ REGSAM samDesired
     );
+_Win32_SetLastError_
 
 HKEY
 WINAPI
@@ -7724,6 +7780,7 @@ typedef LONG
     _Inout_ LPDWORD lpcchName,
     _Out_ PFILETIME lpftLastWriteTime
     );
+_Win32_SetLastError_
 
 DWORD
 WINAPI
@@ -8177,6 +8234,7 @@ typedef BOOL
     DWORD                           dwPercentComplete,
     _In_opt_ PCWSTR                 lpszObjectName,
     DWORD                           dwStatus );
+_Win32_SetLastError_
 
 HCLUSTER
 WINAPI
@@ -8192,6 +8250,7 @@ typedef HCLUSTER
     _In_opt_ PCLUSTER_SETUP_PROGRESS_CALLBACK   pfnProgressCallback,
     _In_opt_ PVOID              pvCallbackArg
     );
+_Win32_SetLastError_
 
 HCLUSTER
 WINAPI
@@ -8296,6 +8355,7 @@ RegisterClusterResourceTypeNotifyV2 (
     __in  LPCWSTR resTypeName,
     __in  DWORD_PTR dwNotifyKey
     );
+_Win32_SetLastError_
 
 HNODE
 WINAPI

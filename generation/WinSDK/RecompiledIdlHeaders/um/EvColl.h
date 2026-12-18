@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*++
 Copyright (C) Microsoft Corporation.  All rights reserved. 
 
@@ -177,6 +178,7 @@ typedef enum _EC_SUBSCRIPTION_RUNTIME_STATUS_ACTIVE_STATUS
     EcRuntimeStatusActiveStatusInactive,
     EcRuntimeStatusActiveStatusTrying
 } EC_SUBSCRIPTION_RUNTIME_STATUS_ACTIVE_STATUS;
+_Win32_SetLastError_
 
 
 EC_HANDLE WINAPI EcOpenSubscriptionEnum(
@@ -190,6 +192,7 @@ BOOL WINAPI EcEnumNextSubscription(
     LPWSTR SubscriptionNameBuffer,
     _Out_ PDWORD SubscriptionNameBufferUsed
     );
+_Win32_SetLastError_
 
 EC_HANDLE WINAPI EcOpenSubscription(
     LPCWSTR SubscriptionName,

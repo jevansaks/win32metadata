@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 //+---------------------------------------------------------------------------
 //
@@ -28,7 +29,7 @@ HRESULT WINAPI
 ADsGetObject(
     LPCWSTR lpszPathName,
     REFIID riid,
-    VOID * * ppObject
+    _COM_Outptr_ VOID * * ppObject
     );
 
 
@@ -73,8 +74,9 @@ ADsOpenObject(
     LPCWSTR lpszPassword,
     DWORD  dwReserved,
     REFIID riid,
-    void FAR * FAR * ppObject
+    _COM_Outptr_ void FAR * FAR * ppObject
     );
+_Win32_SetLastError_
 
 //
 // Helper functions for extended error support

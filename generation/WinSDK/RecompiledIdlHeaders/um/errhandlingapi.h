@@ -14,6 +14,7 @@
 #define _ERRHANDLING_H_
 
 #include <apiset.h>
+#include <win32metadata_annotations.h>
 #include <apisetcconv.h>
 #include <minwindef.h>
 
@@ -88,6 +89,7 @@ GetLastError(
 
 #endif
 
+_Win32_SetLastError_
 WINBASEAPI
 VOID
 WINAPI
@@ -237,6 +239,7 @@ GetThreadErrorMode(
     VOID
     );
 
+_Win32_SetLastError_
 WINBASEAPI
 BOOL
 WINAPI

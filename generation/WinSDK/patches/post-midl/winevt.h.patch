@@ -1,0 +1,336 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winevt.h b/generation/WinSDK/RecompiledIdlHeaders/um/winevt.h
+index a5d8211d..41c33726 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/winevt.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/winevt.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+  
+ /*++
+ Copyright (C) Microsoft Corporation.  All rights reserved.
+@@ -154,6 +155,7 @@ typedef struct _EVT_RPC_LOGIN
+ 
+ 
+ // Timeout and Flags must currently be 0
++_Win32_SetLastError_
+ EVT_HANDLE
+ WINAPI
+ EvtOpenSession(
+@@ -162,6 +164,7 @@ EvtOpenSession(
+     _Reserved_ DWORD Timeout,
+     _Reserved_ DWORD Flags
+     );
++_Win32_SetLastError_
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ //
+@@ -175,6 +178,7 @@ WINAPI
+ EvtClose(
+     _In_ _Post_invalid_ EVT_HANDLE Object
+     );
++_Win32_SetLastError_
+ 
+ 
+ BOOL
+@@ -223,6 +227,7 @@ typedef enum _EVT_SEEK_FLAGS
+ } EVT_SEEK_FLAGS;
+ 
+ 
++_Win32_SetLastError_
+ EVT_HANDLE
+ WINAPI
+ EvtQuery(
+@@ -231,6 +236,7 @@ EvtQuery(
+     _In_opt_z_ LPCWSTR Query,
+     DWORD Flags
+     );
++_Win32_SetLastError_
+ 
+ _Success_(return != 0)
+ BOOL
+@@ -243,6 +249,7 @@ EvtNext(
+     DWORD Flags,
+     _Out_range_(0, EventsSize) PDWORD Returned
+     );
++_Win32_SetLastError_
+ 
+ // Timeout must currently be 0
+ BOOL
+@@ -286,6 +293,7 @@ typedef DWORD (WINAPI *EVT_SUBSCRIBE_CALLBACK)(
+     _Maybenull_ PVOID UserContext,
+     _In_ EVT_HANDLE Event );
+ 
++_Win32_SetLastError_
+ EVT_HANDLE
+ WINAPI
+ EvtSubscribe(
+@@ -345,6 +353,7 @@ typedef enum _EVT_RENDER_FLAGS
+ 
+  } EVT_RENDER_FLAGS;
+ 
++_Win32_SetLastError_
+ EVT_HANDLE
+ WINAPI
+ EvtCreateRenderContext(
+@@ -352,6 +361,7 @@ EvtCreateRenderContext(
+     _In_reads_opt_(ValuePathsCount) LPCWSTR* ValuePaths,
+     DWORD Flags
+     );
++_Win32_SetLastError_
+ 
+ _Success_(return != 0)
+ BOOL
+@@ -361,7 +371,7 @@ EvtRender(
+     _In_ EVT_HANDLE Fragment,
+     DWORD Flags,
+     DWORD BufferSize,
+-    _Out_writes_bytes_to_opt_(BufferSize, *BufferUsed) PVOID Buffer,
++    _Win32_ContainsInteriorPointers_ _Out_writes_bytes_to_opt_(BufferSize, *BufferUsed) PVOID Buffer,
+     _Out_ PDWORD BufferUsed,
+     _Out_ PDWORD PropertyCount
+     );
+@@ -379,6 +389,7 @@ typedef enum _EVT_FORMAT_MESSAGE_FLAGS
+     EvtFormatMessageXml,
+ 
+  } EVT_FORMAT_MESSAGE_FLAGS;
++_Win32_SetLastError_
+ 
+ 
+ // PublisherMetadata is NULL for forwarded events
+@@ -423,6 +434,7 @@ typedef enum _EVT_LOG_PROPERTY_ID
+ 
+ } EVT_LOG_PROPERTY_ID;
+ 
++_Win32_SetLastError_
+ EVT_HANDLE
+ WINAPI
+ EvtOpenLog(
+@@ -430,6 +442,7 @@ EvtOpenLog(
+     _In_z_ LPCWSTR Path,
+     DWORD Flags
+     );
++_Win32_SetLastError_
+ 
+ _Success_(return != 0)
+ BOOL
+@@ -441,6 +454,7 @@ EvtGetLogInfo(
+     _Out_writes_bytes_to_opt_(PropertyValueBufferSize, *PropertyValueBufferUsed) PEVT_VARIANT PropertyValueBuffer,
+     _Out_ PDWORD PropertyValueBufferUsed
+     );
++_Win32_SetLastError_
+ 
+ BOOL
+ WINAPI
+@@ -460,6 +474,7 @@ typedef enum _EVT_EXPORTLOG_FLAGS
+     EvtExportLogOverwrite = 0x2000
+ 
+ } EVT_EXPORTLOG_FLAGS;
++_Win32_SetLastError_
+ 
+ BOOL
+ WINAPI
+@@ -470,6 +485,7 @@ EvtExportLog(
+     _In_z_ LPCWSTR TargetFilePath,
+     DWORD Flags
+     );
++_Win32_SetLastError_
+ 
+ 
+ BOOL
+@@ -546,12 +562,14 @@ typedef enum _EVT_CHANNEL_SID_TYPE
+ } EVT_CHANNEL_SID_TYPE;
+ 
+ 
++_Win32_SetLastError_
+ EVT_HANDLE
+ WINAPI
+ EvtOpenChannelEnum(
+     _In_opt_ EVT_HANDLE Session,
+     DWORD Flags
+     );
++_Win32_SetLastError_
+ 
+ _Success_(return != 0)
+ BOOL
+@@ -563,6 +581,7 @@ EvtNextChannelPath(
+     _Out_ PDWORD ChannelPathBufferUsed
+     );
+ 
++_Win32_SetLastError_
+ EVT_HANDLE
+ WINAPI
+ EvtOpenChannelConfig(
+@@ -570,6 +589,7 @@ EvtOpenChannelConfig(
+     _In_z_ LPCWSTR ChannelPath,
+     DWORD Flags
+     );
++_Win32_SetLastError_
+ 
+ 
+ BOOL
+@@ -578,6 +598,7 @@ EvtSaveChannelConfig(
+     _In_ EVT_HANDLE ChannelConfig,
+     DWORD Flags
+     );
++_Win32_SetLastError_
+ 
+ BOOL
+ WINAPI
+@@ -587,6 +608,7 @@ EvtSetChannelConfigProperty(
+     DWORD Flags,
+     _In_ PEVT_VARIANT PropertyValue
+     );
++_Win32_SetLastError_
+ 
+ _Success_(return != 0)
+ BOOL
+@@ -596,7 +618,7 @@ EvtGetChannelConfigProperty(
+     EVT_CHANNEL_CONFIG_PROPERTY_ID PropertyId,
+     DWORD Flags,
+     DWORD PropertyValueBufferSize,
+-    _Out_writes_bytes_to_opt_(PropertyValueBufferSize, *PropertyValueBufferUsed) PEVT_VARIANT PropertyValueBuffer,
++    _Win32_ContainsInteriorPointers_ _Out_writes_bytes_to_opt_(PropertyValueBufferSize, *PropertyValueBufferUsed) PEVT_VARIANT PropertyValueBuffer,
+     _Out_ PDWORD PropertyValueBufferUsed
+     );
+ 
+@@ -654,12 +676,14 @@ typedef enum _EVT_PUBLISHER_METADATA_PROPERTY_ID
+ } EVT_PUBLISHER_METADATA_PROPERTY_ID;
+ 
+ 
++_Win32_SetLastError_
+ EVT_HANDLE
+ WINAPI
+ EvtOpenPublisherEnum(
+     _In_opt_ EVT_HANDLE Session,
+     DWORD Flags
+     );
++_Win32_SetLastError_
+ 
+ _Success_(return != 0)
+ BOOL
+@@ -671,6 +695,7 @@ EvtNextPublisherId(
+     _Out_ PDWORD PublisherIdBufferUsed
+     );
+ 
++_Win32_SetLastError_
+ EVT_HANDLE
+ WINAPI
+ EvtOpenPublisherMetadata(
+@@ -680,6 +705,7 @@ EvtOpenPublisherMetadata(
+     LCID Locale,
+     DWORD Flags
+     );
++_Win32_SetLastError_
+ 
+ _Success_(return != 0)
+ BOOL
+@@ -689,7 +715,7 @@ EvtGetPublisherMetadataProperty(
+     EVT_PUBLISHER_METADATA_PROPERTY_ID PropertyId,
+     DWORD Flags,
+     DWORD PublisherMetadataPropertyBufferSize,
+-    _Out_writes_bytes_to_opt_(PublisherMetadataPropertyBufferSize, *PublisherMetadataPropertyBufferUsed) PEVT_VARIANT PublisherMetadataPropertyBuffer,
++    _Win32_ContainsInteriorPointers_ _Out_writes_bytes_to_opt_(PublisherMetadataPropertyBufferSize, *PublisherMetadataPropertyBufferUsed) PEVT_VARIANT PublisherMetadataPropertyBuffer,
+     _Out_ PDWORD PublisherMetadataPropertyBufferUsed
+     );
+ 
+@@ -715,6 +741,7 @@ typedef enum _EVT_EVENT_METADATA_PROPERTY_ID
+ } EVT_EVENT_METADATA_PROPERTY_ID;
+ 
+ 
++_Win32_SetLastError_
+ EVT_HANDLE
+ WINAPI
+ EvtOpenEventMetadataEnum(
+@@ -722,12 +749,14 @@ EvtOpenEventMetadataEnum(
+     DWORD Flags
+     );
+ 
++_Win32_SetLastError_
+ EVT_HANDLE
+ WINAPI
+ EvtNextEventMetadata(
+     _In_ EVT_HANDLE EventMetadataEnum,
+     DWORD Flags
+     );
++_Win32_SetLastError_
+ 
+ _Success_(return != 0)
+ BOOL
+@@ -737,7 +766,7 @@ EvtGetEventMetadataProperty(
+     EVT_EVENT_METADATA_PROPERTY_ID PropertyId,
+     DWORD Flags,
+     DWORD EventMetadataPropertyBufferSize,
+-    _Out_writes_bytes_to_opt_(EventMetadataPropertyBufferSize, *EventMetadataPropertyBufferUsed) PEVT_VARIANT EventMetadataPropertyBuffer,
++    _Win32_ContainsInteriorPointers_ _Out_writes_bytes_to_opt_(EventMetadataPropertyBufferSize, *EventMetadataPropertyBufferUsed) PEVT_VARIANT EventMetadataPropertyBuffer,
+     _Out_ PDWORD EventMetadataPropertyBufferUsed
+     );
+ 
+@@ -748,6 +777,7 @@ EvtGetEventMetadataProperty(
+ ////////////////////////////////////////////////////////////////////////////////
+ 
+ typedef HANDLE EVT_OBJECT_ARRAY_PROPERTY_HANDLE;
++_Win32_SetLastError_
+ 
+ 
+ _Success_(return != 0)
+@@ -757,6 +787,7 @@ EvtGetObjectArraySize(
+     _In_ EVT_OBJECT_ARRAY_PROPERTY_HANDLE ObjectArray,
+     _Out_ PDWORD ObjectArraySize
+     );
++_Win32_SetLastError_
+ 
+ _Success_(return != 0)
+ BOOL
+@@ -767,7 +798,7 @@ EvtGetObjectArrayProperty(
+     DWORD ArrayIndex,
+     DWORD Flags,
+     DWORD PropertyValueBufferSize,
+-    _Out_writes_bytes_to_opt_(PropertyValueBufferSize, *PropertyValueBufferUsed) PEVT_VARIANT PropertyValueBuffer,
++    _Win32_ContainsInteriorPointers_ _Out_writes_bytes_to_opt_(PropertyValueBufferSize, *PropertyValueBufferUsed) PEVT_VARIANT PropertyValueBuffer,
+     _Out_ PDWORD PropertyValueBufferUsed
+     );
+ 
+@@ -803,6 +834,7 @@ typedef enum _EVT_EVENT_PROPERTY_ID
+     EvtEventPropertyIdEND
+ 
+ } EVT_EVENT_PROPERTY_ID;
++_Win32_SetLastError_
+ 
+ 
+ _Success_(return != 0)
+@@ -812,15 +844,17 @@ EvtGetQueryInfo(
+     _In_ EVT_HANDLE QueryOrSubscription,
+     EVT_QUERY_PROPERTY_ID PropertyId,
+     DWORD PropertyValueBufferSize,
+-    _Out_writes_bytes_to_opt_(PropertyValueBufferSize, *PropertyValueBufferUsed) PEVT_VARIANT PropertyValueBuffer,
++    _Win32_ContainsInteriorPointers_ _Out_writes_bytes_to_opt_(PropertyValueBufferSize, *PropertyValueBufferUsed) PEVT_VARIANT PropertyValueBuffer,
+     _Out_ PDWORD PropertyValueBufferUsed
+     );
+ 
++_Win32_SetLastError_
+ EVT_HANDLE
+ WINAPI
+ EvtCreateBookmark(
+     _In_opt_z_ LPCWSTR BookmarkXml
+     );
++_Win32_SetLastError_
+ 
+ BOOL
+ WINAPI
+@@ -828,6 +862,7 @@ EvtUpdateBookmark(
+     _In_ EVT_HANDLE Bookmark,
+     _In_ EVT_HANDLE Event
+     );
++_Win32_SetLastError_
+ 
+ _Success_(return != 0)
+ BOOL
+@@ -836,7 +871,7 @@ EvtGetEventInfo(
+     _In_ EVT_HANDLE Event,
+     EVT_EVENT_PROPERTY_ID PropertyId,
+     DWORD PropertyValueBufferSize,
+-    _Out_writes_bytes_to_opt_(PropertyValueBufferSize, *PropertyValueBufferUsed) PEVT_VARIANT PropertyValueBuffer,
++    _Win32_ContainsInteriorPointers_ _Out_writes_bytes_to_opt_(PropertyValueBufferSize, *PropertyValueBufferUsed) PEVT_VARIANT PropertyValueBuffer,
+     _Out_ PDWORD PropertyValueBufferUsed
+     );
+ 

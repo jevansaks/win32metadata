@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*++
 
 Copyright (c) Microsoft Corporation.  All rights reserved.
@@ -1513,6 +1514,7 @@ typedef DWORD
     _In_reads_bytes_(cbInPropertyListSize) const PVOID pInPropertyList,
     _In_ DWORD cbInPropertyListSize
     );
+_Win32_SetLastError_
 
 PWSTR
 WINAPI
@@ -1541,6 +1543,7 @@ typedef DWORD
     _Outptr_result_bytebuffer_to_maybenull_(*pcbOutValueSize, *pcbOutValueSize) LPBYTE *ppbOutValue,
     _Out_ LPDWORD pcbOutValueSize
     );
+_Win32_SetLastError_
 
 LPWSTR
 WINAPI
@@ -1554,6 +1557,7 @@ typedef LPWSTR
     IN HKEY hkeyClusterKey,
     IN LPCWSTR pszValueName
     );
+_Win32_SetLastError_
 
 LPWSTR
 WINAPI
@@ -1873,6 +1877,7 @@ typedef DWORD
     OUT LPBYTE * ppPropertyList,
     OUT LPDWORD pcbPropertyListSize
     );
+_Win32_SetLastError_
 
 LPVOID
 WINAPI
@@ -1895,6 +1900,7 @@ typedef DWORD
 (WINAPI * PRESUTIL_FREE_ENVIRONMENT)(
     IN LPVOID lpEnvironment
     );
+_Win32_SetLastError_
 
 LPWSTR
 WINAPI
@@ -2268,6 +2274,7 @@ typedef DWORD
     IN LPRESOURCE_CALLBACK_EX   pResCallBack,
     IN PVOID                    pParameter
     );
+_Win32_SetLastError_
 
 HRESOURCE
 WINAPI
@@ -2281,6 +2288,7 @@ typedef HRESOURCE
     IN HANDLE       hSelf,
     IN LPCWSTR      lpszResourceType
     );
+_Win32_SetLastError_
 
 HRESOURCE
 WINAPI
@@ -2298,6 +2306,7 @@ typedef HRESOURCE
     IN LPCWSTR  lpszResourceType,
     IN BOOL     bRecurse
     );
+_Win32_SetLastError_
 
 HRESOURCE
 WINAPI
@@ -2315,6 +2324,7 @@ typedef HRESOURCE
     IN PCLUS_RESOURCE_CLASS_INFO    prci,
     IN BOOL                         bRecurse
     );
+_Win32_SetLastError_
 
 HRESOURCE
 WINAPI
@@ -2354,6 +2364,7 @@ DWORD
     _Out_writes_to_(*pcchNetwork, *pcchNetwork) LPWSTR pszNetwork,
     _Inout_ DWORD *pcchNetwork
     );
+_Win32_SetLastError_
 
 _Success_( return == ERROR_SUCCESS )
 DWORD
@@ -2487,6 +2498,7 @@ typedef enum _CLUSTER_ROLE_STATE {
     ClusterRoleClustered,
     ClusterRoleUnclustered
 } CLUSTER_ROLE_STATE;
+_Win32_SetLastError_
 
 _Success_(return >= 0) // != ClusterRoleUnknown
 CLUSTER_ROLE_STATE
@@ -2507,6 +2519,7 @@ typedef BOOL
 (WINAPI * PCLUSTER_IS_PATH_ON_SHARED_VOLUME)(
     _In_ LPCWSTR lpszPathName
     );
+_Win32_SetLastError_
 
 BOOL
 WINAPI
@@ -2522,6 +2535,7 @@ typedef BOOL
     _Out_  LPWSTR lpszVolumePathName,
     _In_   DWORD cchBufferLength
     );
+_Win32_SetLastError_
 
 BOOL
 WINAPI
@@ -2611,6 +2625,7 @@ typedef DWORD
     IN PVOID                    pParameter,
     IN DWORD                    dwDesiredAccess
     );
+_Win32_SetLastError_
 
 HRESOURCE
 WINAPI
@@ -2626,6 +2641,7 @@ typedef HRESOURCE
     IN LPCWSTR      lpszResourceType,
     IN DWORD        dwDesiredAccess
     );
+_Win32_SetLastError_
 
 HRESOURCE
 WINAPI
@@ -2645,6 +2661,7 @@ typedef HRESOURCE
     IN BOOL     bRecurse,
     IN DWORD    dwDesiredAccess
     );
+_Win32_SetLastError_
 
 HRESOURCE
 WINAPI
@@ -2664,6 +2681,7 @@ typedef HRESOURCE
     IN BOOL                         bRecurse,
     IN DWORD                        dwDesiredAccess
     );
+_Win32_SetLastError_
 
 HRESOURCE
 WINAPI

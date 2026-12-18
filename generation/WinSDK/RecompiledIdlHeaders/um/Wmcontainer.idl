@@ -1,3 +1,4 @@
+cpp_quote("#include <win32metadata_annotations.h>")
 //*@@@+++@@@@******************************************************************
 //
 // Microsoft Windows Media Foundation
@@ -516,6 +517,8 @@ interface IMFASFSplitter : IUnknown
         [out]     DWORD               *pdwLastSendTime);
 
 };
+
+cpp_quote("_Win32_AnnotateParameter_(IMFASFSplitter::GetNextSample, pdwStatusFlags, _Win32_AssociatedEnum_(ASF_STATUSFLAGS));")
 
 cpp_quote("STDAPI MFCreateASFSplitter( ")
 cpp_quote("        /* out */     IMFASFSplitter        **ppISplitter);")

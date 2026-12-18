@@ -258,13 +258,14 @@ _Win32_PreserveResult_ virtual int __stdcall Method(_Out_ _Win32_Retval_ int* va
         public void NativeResultPrefix_KeepsTheFirstSdkRetvalParameter(string target)
         {
             string definition = MidlHeaderTests.InterfaceDefinition(Owner("Iads.h"), "IADsPropertyList");
-            Match declaration = Regex.Match(definition, @"virtual[^;]*?\bNext\s*\([^;]+;");
+            Match declaration = Regex.Match(definition, @"_Win32_PreserveResult_\s+virtual[^;]*?\bNext\s*\([^;]+;");
             Assert.IsTrue(declaration.Success);
             byte[]? signature = null;
             foreach (bool preserveResult in new[] { false, true })
             {
                 using var fixture = new LastErrorHeaderTests.Fixture();
-                string native = (preserveResult ? "_Win32_PreserveResult_ " : "") + declaration.Value;
+                string native = preserveResult ? declaration.Value :
+                    declaration.Value.Replace("_Win32_PreserveResult_", "", StringComparison.Ordinal);
                 var result = fixture.Scrape("#define STDMETHODCALLTYPE __stdcall\n#include <rpcsal.h>\n" +
                     "typedef long HRESULT; struct VARIANT { int value; };\n" +
                     "struct __declspec(uuid(\"c6f602b6-8f69-11d0-8528-00c04fd8d503\")) IADsPropertyList {\n" +
@@ -335,6 +336,20 @@ _Win32_PreserveResult_ virtual int __stdcall Method(_Out_ _Win32_Retval_ int* va
                 Assert.AreEqual(0, result.ExitCode, result.Output);
                 AssertResult(fixture.Emit(), "Example", metadata);
             }
+        }
+
+        [DataTestMethod]
+        [DataRow("xmllite.h", "IXmlReader", "Read")]
+        [DataRow("mileffects.h", "IMILBitmapEffectPrimitiveImpl", "IsDirty")]
+        [DataRow("ObjIdlbase.h", "ISequentialStream", "Read")]
+        public void MidlResultCarrier_FollowsCompleteOwner(string file, string owner, string method)
+        {
+            string header = Owner(file);
+            string definition = MidlHeaderTests.InterfaceDefinition(header, owner);
+            StringAssert.Contains(definition, "STDMETHODCALLTYPE " + method);
+            int carrier = header.IndexOf($"_WIN32META_ANNOTATE_METHOD_({owner}::{method}, _Win32_PreserveResult_);",
+                StringComparison.Ordinal);
+            Assert.IsTrue(carrier >= header.IndexOf(definition, StringComparison.Ordinal) + definition.Length);
         }
 
         internal static void AssertResult(string output, string name, bool preserved)

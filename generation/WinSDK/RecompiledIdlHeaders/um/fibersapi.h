@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /********************************************************************************
 *                                                                               *
 * fibersapi.h - ApiSet Contract for api-ms-win-core-fibers-l1                   *
@@ -29,6 +30,7 @@ extern "C" {
 #ifndef FLS_OUT_OF_INDEXES
 #define FLS_OUT_OF_INDEXES ((DWORD)0xFFFFFFFF)
 #endif
+_Win32_SetLastError_
 
 WINBASEAPI
 DWORD
@@ -36,6 +38,7 @@ WINAPI
 FlsAlloc(
     _In_opt_ PFLS_CALLBACK_FUNCTION lpCallback
     );
+_Win32_SetLastError_
 
 WINBASEAPI
 PVOID
@@ -43,6 +46,7 @@ WINAPI
 FlsGetValue(
     _In_ DWORD dwFlsIndex
     );
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL
@@ -51,6 +55,7 @@ FlsSetValue(
     _In_ DWORD dwFlsIndex,
     _In_opt_ PVOID lpFlsData
     );
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL

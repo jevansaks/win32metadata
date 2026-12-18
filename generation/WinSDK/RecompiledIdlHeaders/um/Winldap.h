@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*++
 
 Copyright (c) 1996-1999  Microsoft Corporation
@@ -629,6 +630,7 @@ WINLDAPAPI LDAP * LDAPAPI ldap_init( _In_ PSTR HostName, ULONG PortNumber );
 WINLDAPAPI LDAP * LDAPAPI ldap_sslinit( _In_ PSTR HostName, ULONG PortNumber, int secure );
 
 #endif
+_Win32_SetLastError_
 
 //
 //  This is similar to ldap_open except it creates a connection block for
@@ -641,6 +643,7 @@ WINLDAPAPI LDAP * LDAPAPI ldap_sslinit( _In_ PSTR HostName, ULONG PortNumber, in
 //
 
 WINLDAPAPI LDAP * LDAPAPI cldap_openW( _In_ PWSTR HostName, ULONG PortNumber );
+_Win32_SetLastError_
 WINLDAPAPI LDAP * LDAPAPI cldap_openA( _In_ PSTR HostName, ULONG PortNumber );
 
 
@@ -649,6 +652,7 @@ WINLDAPAPI LDAP * LDAPAPI cldap_openA( _In_ PSTR HostName, ULONG PortNumber );
 #define cldap_open cldap_openW
 
 #else
+_Win32_SetLastError_
 
 WINLDAPAPI LDAP * LDAPAPI cldap_open( _In_ PSTR HostName, ULONG PortNumber );
 
@@ -2497,6 +2501,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_set_dbg_flags( ULONG NewFlags );
 typedef ULONG (_cdecl *DBGPRINT)( PCCH Format, ... );
 
 WINLDAPAPI VOID LDAPAPI ldap_set_dbg_routine( DBGPRINT DebugPrintRoutine );
+_Win32_SetLastError_
 
 //
 //  These routines are possibly useful by other modules.  Note that Win95
@@ -2512,6 +2517,7 @@ LdapUTF8ToUnicode(
     _Out_writes_(cchDest) LPWSTR lpDestStr,
     int cchDest
     );
+_Win32_SetLastError_
 
 WINLDAPAPI
 int LDAPAPI
@@ -2755,6 +2761,7 @@ WINLDAPAPI ULONG LDAPAPI ldap_parse_page_control (
 
 #define LDAP_PAGED_RESULT_OID_STRING "1.2.840.113556.1.4.319"
 #define LDAP_PAGED_RESULT_OID_STRING_W L"1.2.840.113556.1.4.319"
+_Win32_SetLastError_
 
 WINLDAPAPI PLDAPSearch LDAPAPI ldap_search_init_pageW(
         PLDAP           ExternalHandle,
@@ -2769,6 +2776,7 @@ WINLDAPAPI PLDAPSearch LDAPAPI ldap_search_init_pageW(
         ULONG           TotalSizeLimit,
         PLDAPSortKeyW  *SortKeys
     );
+_Win32_SetLastError_
 
 WINLDAPAPI PLDAPSearch LDAPAPI ldap_search_init_pageA(
         PLDAP           ExternalHandle,
@@ -2789,6 +2797,7 @@ WINLDAPAPI PLDAPSearch LDAPAPI ldap_search_init_pageA(
 #define ldap_search_init_page ldap_search_init_pageW
 
 #else
+_Win32_SetLastError_
 
 WINLDAPAPI PLDAPSearch LDAPAPI ldap_search_init_page(
         PLDAP           ExternalHandle,
@@ -3231,7 +3240,7 @@ WINLDAPAPI ULONG LDAPAPI LdapGetLastError( VOID );
 //  Translate from LdapError to closest Win32 error code.
 //
 
-WINLDAPAPI ULONG LDAPAPI LdapMapErrorToWin32( ULONG LdapError );
+WINLDAPAPI ULONG LDAPAPI LdapMapErrorToWin32( _Win32_AssociatedEnum_(LDAP_RETCODE) ULONG LdapError );
 
 //
 // This is an arrangement for specifying client certificates while establishing

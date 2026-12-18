@@ -341,6 +341,7 @@ extern "C"{
 /* interface __MIDL_itf_ocidl_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 //+-------------------------------------------------------------------------
 //
@@ -530,7 +531,7 @@ EXTERN_C const IID IID_IEnumConnections;
         
         DECLSPEC_XFGVIRT(IEnumConnections, Next)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Next )( 
-            IEnumConnections * This,
+            __RPC__in IEnumConnections * This,
             /* [annotation][in] */ 
             _In_  ULONG cConnections,
             /* [annotation][length_is][size_is][out] */ 
@@ -616,6 +617,15 @@ void __RPC_STUB IEnumConnections_RemoteNext_Stub(
 
 #endif 	/* __IEnumConnections_INTERFACE_DEFINED__ */
 
+
+/* interface __MIDL_itf_ocidl_0000_0002 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IEnumConnections::Next, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_ocidl_0000_0002_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_ocidl_0000_0002_v0_0_s_ifspec;
 
 #ifndef __IConnectionPoint_INTERFACE_DEFINED__
 #define __IConnectionPoint_INTERFACE_DEFINED__
@@ -828,7 +838,7 @@ EXTERN_C const IID IID_IEnumConnectionPoints;
         
         DECLSPEC_XFGVIRT(IEnumConnectionPoints, Next)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Next )( 
-            IEnumConnectionPoints * This,
+            __RPC__in IEnumConnectionPoints * This,
             /* [annotation][in] */ 
             _In_  ULONG cConnections,
             /* [annotation][length_is][size_is][out] */ 
@@ -914,6 +924,15 @@ void __RPC_STUB IEnumConnectionPoints_RemoteNext_Stub(
 
 #endif 	/* __IEnumConnectionPoints_INTERFACE_DEFINED__ */
 
+
+/* interface __MIDL_itf_ocidl_0000_0004 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IEnumConnectionPoints::Next, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_ocidl_0000_0004_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_ocidl_0000_0004_v0_0_s_ifspec;
 
 #ifndef __IConnectionPointContainer_INTERFACE_DEFINED__
 #define __IConnectionPointContainer_INTERFACE_DEFINED__
@@ -1081,7 +1100,7 @@ EXTERN_C const IID IID_IClassFactory2;
             /* [annotation][in] */ 
             __RPC__in  BSTR bstrKey,
             /* [annotation][iid_is][out] */ 
-            __RPC__deref_out_opt  PVOID *ppvObj) = 0;
+            _COM_Outptr_  PVOID *ppvObj) = 0;
         
     };
     
@@ -1110,7 +1129,7 @@ EXTERN_C const IID IID_IClassFactory2;
         
         DECLSPEC_XFGVIRT(IClassFactory, CreateInstance)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *CreateInstance )( 
-            IClassFactory2 * This,
+            __RPC__in IClassFactory2 * This,
             /* [annotation][unique][in] */ 
             _In_opt_  IUnknown *pUnkOuter,
             /* [annotation][in] */ 
@@ -1120,7 +1139,7 @@ EXTERN_C const IID IID_IClassFactory2;
         
         DECLSPEC_XFGVIRT(IClassFactory, LockServer)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *LockServer )( 
-            IClassFactory2 * This,
+            __RPC__in IClassFactory2 * This,
             /* [annotation][in] */ 
             _In_  BOOL fLock);
         
@@ -1140,7 +1159,7 @@ EXTERN_C const IID IID_IClassFactory2;
         
         DECLSPEC_XFGVIRT(IClassFactory2, CreateInstanceLic)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *CreateInstanceLic )( 
-            IClassFactory2 * This,
+            __RPC__in IClassFactory2 * This,
             /* [annotation][in] */ 
             _In_opt_  IUnknown *pUnkOuter,
             /* [annotation][in] */ 
@@ -1150,7 +1169,7 @@ EXTERN_C const IID IID_IClassFactory2;
             /* [annotation][in] */ 
             __RPC__in  BSTR bstrKey,
             /* [annotation][iid_is][out] */ 
-            __RPC__deref_out_opt  PVOID *ppvObj);
+            _COM_Outptr_  PVOID *ppvObj);
         
         END_INTERFACE
     } IClassFactory2Vtbl;
@@ -1904,6 +1923,15 @@ EXTERN_C const IID IID_IOleControlSite;
 #endif 	/* __IOleControlSite_INTERFACE_DEFINED__ */
 
 
+/* interface __MIDL_itf_ocidl_0000_0011 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_PARAMETER_(IOleControlSite::TransformCoords, dwFlags, _Win32_AssociatedEnum_(XFORMCOORDS));
+
+
+extern RPC_IF_HANDLE __MIDL_itf_ocidl_0000_0011_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_ocidl_0000_0011_v0_0_s_ifspec;
+
 #ifndef __IPropertyPage_INTERFACE_DEFINED__
 #define __IPropertyPage_INTERFACE_DEFINED__
 
@@ -2460,6 +2488,15 @@ EXTERN_C const IID IID_IPropertyPageSite;
 #endif 	/* __IPropertyPageSite_INTERFACE_DEFINED__ */
 
 
+/* interface __MIDL_itf_ocidl_0000_0014 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_PARAMETER_(IPropertyPageSite::OnStatusChange, dwFlags, _Win32_AssociatedEnum_(PROPPAGESTATUS));
+
+
+extern RPC_IF_HANDLE __MIDL_itf_ocidl_0000_0014_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_ocidl_0000_0014_v0_0_s_ifspec;
+
 #ifndef __IPropertyNotifySink_INTERFACE_DEFINED__
 #define __IPropertyNotifySink_INTERFACE_DEFINED__
 
@@ -2735,7 +2772,7 @@ EXTERN_C const IID IID_IPersistMemory;
         
         DECLSPEC_XFGVIRT(IPersistMemory, Load)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Load )( 
-            IPersistMemory * This,
+            __RPC__in IPersistMemory * This,
             /* [annotation][size_is][in] */ 
             _In_reads_(cbSize)  LPVOID pMem,
             /* [annotation][in] */ 
@@ -2743,7 +2780,7 @@ EXTERN_C const IID IID_IPersistMemory;
         
         DECLSPEC_XFGVIRT(IPersistMemory, Save)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Save )( 
-            IPersistMemory * This,
+            __RPC__in IPersistMemory * This,
             /* [annotation][size_is][out] */ 
             _Out_writes_(cbSize)  LPVOID pMem,
             /* [annotation][in] */ 
@@ -2845,6 +2882,15 @@ void __RPC_STUB IPersistMemory_RemoteSave_Stub(
 
 #endif 	/* __IPersistMemory_INTERFACE_DEFINED__ */
 
+
+/* interface __MIDL_itf_ocidl_0000_0017 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IPersistMemory::IsDirty, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_ocidl_0000_0017_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_ocidl_0000_0017_v0_0_s_ifspec;
 
 #ifndef __IPersistStreamInit_INTERFACE_DEFINED__
 #define __IPersistStreamInit_INTERFACE_DEFINED__
@@ -2993,6 +3039,15 @@ EXTERN_C const IID IID_IPersistStreamInit;
 #endif 	/* __IPersistStreamInit_INTERFACE_DEFINED__ */
 
 
+/* interface __MIDL_itf_ocidl_0000_0018 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IPersistStreamInit::IsDirty, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_ocidl_0000_0018_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_ocidl_0000_0018_v0_0_s_ifspec;
+
 #ifndef __IPersistPropertyBag_INTERFACE_DEFINED__
 #define __IPersistPropertyBag_INTERFACE_DEFINED__
 
@@ -3016,7 +3071,7 @@ EXTERN_C const IID IID_IPersistPropertyBag;
             /* [annotation][in] */ 
             _In_  IPropertyBag *pPropBag,
             /* [annotation][unique][in] */ 
-            _In_  IErrorLog *pErrorLog) = 0;
+            _In_opt_  IErrorLog *pErrorLog) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Save( 
             /* [annotation][in] */ 
@@ -3067,7 +3122,7 @@ EXTERN_C const IID IID_IPersistPropertyBag;
             /* [annotation][in] */ 
             _In_  IPropertyBag *pPropBag,
             /* [annotation][unique][in] */ 
-            _In_  IErrorLog *pErrorLog);
+            _In_opt_  IErrorLog *pErrorLog);
         
         DECLSPEC_XFGVIRT(IPersistPropertyBag, Save)
         HRESULT ( STDMETHODCALLTYPE *Save )( 
@@ -4372,7 +4427,7 @@ EXTERN_C const IID IID_IFontEventsDisp;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFontEventsDisp * This,
+            __RPC__in IFontEventsDisp * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -4510,7 +4565,7 @@ EXTERN_C const IID IID_IFontDisp;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IFontDisp * This,
+            __RPC__in IFontDisp * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -4648,7 +4703,7 @@ EXTERN_C const IID IID_IPictureDisp;
         
         DECLSPEC_XFGVIRT(IDispatch, Invoke)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
-            IPictureDisp * This,
+            __RPC__in IPictureDisp * This,
             /* [annotation][in] */ 
             _In_  DISPID dispIdMember,
             /* [annotation][in] */ 
@@ -5149,7 +5204,7 @@ EXTERN_C const IID IID_IOleInPlaceSiteWindowless;
         
         virtual HRESULT STDMETHODCALLTYPE GetDC( 
             /* [annotation][unique][in] */ 
-            _In_  LPCRECT pRect,
+            _In_opt_  LPCRECT pRect,
             /* [annotation][in] */ 
             _In_  DWORD grfFlags,
             /* [annotation][out] */ 
@@ -5161,7 +5216,7 @@ EXTERN_C const IID IID_IOleInPlaceSiteWindowless;
         
         virtual HRESULT STDMETHODCALLTYPE InvalidateRect( 
             /* [annotation][unique][in] */ 
-            _In_  LPCRECT pRect,
+            _In_opt_  LPCRECT pRect,
             /* [annotation][in] */ 
             _In_  BOOL fErase) = 0;
         
@@ -5334,7 +5389,7 @@ EXTERN_C const IID IID_IOleInPlaceSiteWindowless;
         HRESULT ( STDMETHODCALLTYPE *GetDC )( 
             __RPC__in IOleInPlaceSiteWindowless * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCRECT pRect,
+            _In_opt_  LPCRECT pRect,
             /* [annotation][in] */ 
             _In_  DWORD grfFlags,
             /* [annotation][out] */ 
@@ -5350,7 +5405,7 @@ EXTERN_C const IID IID_IOleInPlaceSiteWindowless;
         HRESULT ( STDMETHODCALLTYPE *InvalidateRect )( 
             __RPC__in IOleInPlaceSiteWindowless * This,
             /* [annotation][unique][in] */ 
-            _In_  LPCRECT pRect,
+            _In_opt_  LPCRECT pRect,
             /* [annotation][in] */ 
             _In_  BOOL fErase);
         
@@ -5655,7 +5710,7 @@ EXTERN_C const IID IID_IViewObjectEx;
         
         DECLSPEC_XFGVIRT(IViewObject, Draw)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Draw )( 
-            IViewObjectEx * This,
+            __RPC__in IViewObjectEx * This,
             /* [annotation][in] */ 
             _In_  DWORD dwDrawAspect,
             /* [annotation][in] */ 
@@ -5680,7 +5735,7 @@ EXTERN_C const IID IID_IViewObjectEx;
         
         DECLSPEC_XFGVIRT(IViewObject, GetColorSet)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetColorSet )( 
-            IViewObjectEx * This,
+            __RPC__in IViewObjectEx * This,
             /* [annotation][in] */ 
             _In_  DWORD dwDrawAspect,
             /* [annotation][in] */ 
@@ -5696,7 +5751,7 @@ EXTERN_C const IID IID_IViewObjectEx;
         
         DECLSPEC_XFGVIRT(IViewObject, Freeze)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Freeze )( 
-            IViewObjectEx * This,
+            __RPC__in IViewObjectEx * This,
             /* [annotation][in] */ 
             _In_  DWORD dwDrawAspect,
             /* [annotation][in] */ 
@@ -5720,11 +5775,11 @@ EXTERN_C const IID IID_IViewObjectEx;
             /* [annotation][in] */ 
             _In_  DWORD advf,
             /* [annotation][unique][in] */ 
-            _In_  IAdviseSink *pAdvSink);
+            _In_opt_  IAdviseSink *pAdvSink);
         
         DECLSPEC_XFGVIRT(IViewObject, GetAdvise)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *GetAdvise )( 
-            IViewObjectEx * This,
+            __RPC__in IViewObjectEx * This,
             /* [annotation][unique][out] */ 
             _Out_opt_  DWORD *pAspects,
             /* [annotation][unique][out] */ 
@@ -5740,7 +5795,7 @@ EXTERN_C const IID IID_IViewObjectEx;
             /* [annotation][in] */ 
             _In_  LONG lindex,
             /* [annotation][unique][in] */ 
-            _In_  DVTARGETDEVICE *ptd,
+            _In_opt_  DVTARGETDEVICE *ptd,
             /* [annotation][out] */ 
             _Out_  LPSIZEL lpsizel);
         
@@ -6246,7 +6301,7 @@ EXTERN_C const IID IID_IEnumOleUndoUnits;
         
         DECLSPEC_XFGVIRT(IEnumOleUndoUnits, Next)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *Next )( 
-            IEnumOleUndoUnits * This,
+            __RPC__in IEnumOleUndoUnits * This,
             /* [annotation][in] */ 
             _In_  ULONG cElt,
             /* [annotation][length_is][size_is][out] */ 
@@ -6332,6 +6387,15 @@ void __RPC_STUB IEnumOleUndoUnits_RemoteNext_Stub(
 
 #endif 	/* __IEnumOleUndoUnits_INTERFACE_DEFINED__ */
 
+
+/* interface __MIDL_itf_ocidl_0000_0033 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IEnumOleUndoUnits::Next, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_ocidl_0000_0033_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_ocidl_0000_0033_v0_0_s_ifspec;
 
 #ifndef __IOleUndoManager_INTERFACE_DEFINED__
 #define __IOleUndoManager_INTERFACE_DEFINED__
@@ -6570,6 +6634,15 @@ EXTERN_C const IID IID_IOleUndoManager;
 #endif 	/* __IOleUndoManager_INTERFACE_DEFINED__ */
 
 
+/* interface __MIDL_itf_ocidl_0000_0034 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IOleUndoManager::Close, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_ocidl_0000_0034_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_ocidl_0000_0034_v0_0_s_ifspec;
+
 #ifndef __IPointerInactive_INTERFACE_DEFINED__
 #define __IPointerInactive_INTERFACE_DEFINED__
 
@@ -6720,6 +6793,15 @@ EXTERN_C const IID IID_IPointerInactive;
 
 #endif 	/* __IPointerInactive_INTERFACE_DEFINED__ */
 
+
+/* interface __MIDL_itf_ocidl_0000_0035 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_PARAMETER_(IPointerInactive::GetActivationPolicy, pdwPolicy, _Win32_AssociatedEnum_(POINTERINACTIVE));
+
+
+extern RPC_IF_HANDLE __MIDL_itf_ocidl_0000_0035_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_ocidl_0000_0035_v0_0_s_ifspec;
 
 #ifndef __IObjectWithSite_INTERFACE_DEFINED__
 #define __IObjectWithSite_INTERFACE_DEFINED__
@@ -7064,11 +7146,11 @@ EXTERN_C const IID IID_IPropertyBag2;
             /* [annotation][size_is][in] */ 
             _In_reads_(cProperties)  PROPBAG2 *pPropBag,
             /* [annotation][unique][in] */ 
-            _In_  IErrorLog *pErrLog,
+            _In_opt_  IErrorLog *pErrLog,
             /* [annotation][size_is][out] */ 
             _Out_writes_(cProperties)  VARIANT *pvarValue,
             /* [annotation][size_is][unique][out][in] */ 
-            _Inout_updates_(cProperties)  HRESULT *phrError) = 0;
+            _Inout_updates_opt_(cProperties)  HRESULT *phrError) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Write( 
             /* [annotation][in] */ 
@@ -7100,7 +7182,7 @@ EXTERN_C const IID IID_IPropertyBag2;
             /* [annotation][in] */ 
             _In_  IUnknown *pUnkObject,
             /* [annotation][unique][in] */ 
-            _In_  IErrorLog *pErrLog) = 0;
+            _In_opt_  IErrorLog *pErrLog) = 0;
         
     };
     
@@ -7135,11 +7217,11 @@ EXTERN_C const IID IID_IPropertyBag2;
             /* [annotation][size_is][in] */ 
             _In_reads_(cProperties)  PROPBAG2 *pPropBag,
             /* [annotation][unique][in] */ 
-            _In_  IErrorLog *pErrLog,
+            _In_opt_  IErrorLog *pErrLog,
             /* [annotation][size_is][out] */ 
             _Out_writes_(cProperties)  VARIANT *pvarValue,
             /* [annotation][size_is][unique][out][in] */ 
-            _Inout_updates_(cProperties)  HRESULT *phrError);
+            _Inout_updates_opt_(cProperties)  HRESULT *phrError);
         
         DECLSPEC_XFGVIRT(IPropertyBag2, Write)
         HRESULT ( STDMETHODCALLTYPE *Write )( 
@@ -7179,7 +7261,7 @@ EXTERN_C const IID IID_IPropertyBag2;
             /* [annotation][in] */ 
             _In_  IUnknown *pUnkObject,
             /* [annotation][unique][in] */ 
-            _In_  IErrorLog *pErrLog);
+            _In_opt_  IErrorLog *pErrLog);
         
         END_INTERFACE
     } IPropertyBag2Vtbl;
@@ -7265,7 +7347,7 @@ EXTERN_C const IID IID_IPersistPropertyBag2;
             /* [annotation][in] */ 
             _In_  IPropertyBag2 *pPropBag,
             /* [annotation][unique][in] */ 
-            _In_  IErrorLog *pErrLog) = 0;
+            _In_opt_  IErrorLog *pErrLog) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Save( 
             /* [annotation][in] */ 
@@ -7318,7 +7400,7 @@ EXTERN_C const IID IID_IPersistPropertyBag2;
             /* [annotation][in] */ 
             _In_  IPropertyBag2 *pPropBag,
             /* [annotation][unique][in] */ 
-            _In_  IErrorLog *pErrLog);
+            _In_opt_  IErrorLog *pErrLog);
         
         DECLSPEC_XFGVIRT(IPersistPropertyBag2, Save)
         HRESULT ( STDMETHODCALLTYPE *Save )( 
@@ -7387,6 +7469,7 @@ EXTERN_C const IID IID_IPersistPropertyBag2;
 /* interface __MIDL_itf_ocidl_0000_0039 */
 /* [local] */ 
 
+_WIN32META_ANNOTATE_METHOD_(IPersistPropertyBag2::IsDirty, _Win32_PreserveResult_);
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM) */
 #pragma endregion
 #pragma region Desktop Family or OneCore Family
@@ -7444,7 +7527,7 @@ EXTERN_C const IID IID_IAdviseSinkEx;
         
         DECLSPEC_XFGVIRT(IAdviseSink, OnDataChange)
         /* [local] */ void ( STDMETHODCALLTYPE *OnDataChange )( 
-            IAdviseSinkEx * This,
+            __RPC__in IAdviseSinkEx * This,
             /* [annotation][unique][in] */ 
             _In_  FORMATETC *pFormatetc,
             /* [annotation][unique][in] */ 
@@ -7452,7 +7535,7 @@ EXTERN_C const IID IID_IAdviseSinkEx;
         
         DECLSPEC_XFGVIRT(IAdviseSink, OnViewChange)
         /* [local] */ void ( STDMETHODCALLTYPE *OnViewChange )( 
-            IAdviseSinkEx * This,
+            __RPC__in IAdviseSinkEx * This,
             /* [annotation][in] */ 
             _In_  DWORD dwAspect,
             /* [annotation][in] */ 
@@ -7460,21 +7543,21 @@ EXTERN_C const IID IID_IAdviseSinkEx;
         
         DECLSPEC_XFGVIRT(IAdviseSink, OnRename)
         /* [local] */ void ( STDMETHODCALLTYPE *OnRename )( 
-            IAdviseSinkEx * This,
+            __RPC__in IAdviseSinkEx * This,
             /* [annotation][in] */ 
             _In_  IMoniker *pmk);
         
         DECLSPEC_XFGVIRT(IAdviseSink, OnSave)
         /* [local] */ void ( STDMETHODCALLTYPE *OnSave )( 
-            IAdviseSinkEx * This);
+            __RPC__in IAdviseSinkEx * This);
         
         DECLSPEC_XFGVIRT(IAdviseSink, OnClose)
         /* [local] */ void ( STDMETHODCALLTYPE *OnClose )( 
-            IAdviseSinkEx * This);
+            __RPC__in IAdviseSinkEx * This);
         
         DECLSPEC_XFGVIRT(IAdviseSinkEx, OnViewStatusChange)
         /* [local] */ void ( STDMETHODCALLTYPE *OnViewStatusChange )( 
-            IAdviseSinkEx * This,
+            __RPC__in IAdviseSinkEx * This,
             /* [annotation][in] */ 
             _In_  DWORD dwViewStatus);
         
@@ -7659,7 +7742,7 @@ EXTERN_C const IID IID_IQuickActivate;
         
         DECLSPEC_XFGVIRT(IQuickActivate, QuickActivate)
         /* [local] */ HRESULT ( STDMETHODCALLTYPE *QuickActivate )( 
-            IQuickActivate * This,
+            __RPC__in IQuickActivate * This,
             /* [annotation][in] */ 
             _In_  QACONTAINER *pQaContainer,
             /* [annotation][out][in] */ 
@@ -7841,7 +7924,7 @@ unsigned char * __RPC_USER  VARIANT_UserUnmarshal64(__RPC__in unsigned long *, _
 void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned long *, __RPC__in VARIANT * ); 
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IEnumConnections_Next_Proxy( 
-    IEnumConnections * This,
+    __RPC__in IEnumConnections * This,
     /* [annotation][in] */ 
     _In_  ULONG cConnections,
     /* [annotation][length_is][size_is][out] */ 
@@ -7860,7 +7943,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     _Out_  ULONG *pcFetched);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IEnumConnectionPoints_Next_Proxy( 
-    IEnumConnectionPoints * This,
+    __RPC__in IEnumConnectionPoints * This,
     /* [annotation][in] */ 
     _In_  ULONG cConnections,
     /* [annotation][length_is][size_is][out] */ 
@@ -7879,7 +7962,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     _Out_  ULONG *pcFetched);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IClassFactory2_CreateInstanceLic_Proxy( 
-    IClassFactory2 * This,
+    __RPC__in IClassFactory2 * This,
     /* [annotation][in] */ 
     _In_opt_  IUnknown *pUnkOuter,
     /* [annotation][in] */ 
@@ -7889,7 +7972,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     /* [annotation][in] */ 
     __RPC__in  BSTR bstrKey,
     /* [annotation][iid_is][out] */ 
-    __RPC__deref_out_opt  PVOID *ppvObj);
+    _COM_Outptr_  PVOID *ppvObj);
 
 
 /* [call_as] */ HRESULT STDMETHODCALLTYPE IClassFactory2_CreateInstanceLic_Stub( 
@@ -7902,7 +7985,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     _COM_Outptr_  IUnknown **ppvObj);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IPersistMemory_Load_Proxy( 
-    IPersistMemory * This,
+    __RPC__in IPersistMemory * This,
     /* [annotation][size_is][in] */ 
     _In_reads_(cbSize)  LPVOID pMem,
     /* [annotation][in] */ 
@@ -7917,7 +8000,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     _In_  ULONG cbSize);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IPersistMemory_Save_Proxy( 
-    IPersistMemory * This,
+    __RPC__in IPersistMemory * This,
     /* [annotation][size_is][out] */ 
     _Out_writes_(cbSize)  LPVOID pMem,
     /* [annotation][in] */ 
@@ -7936,7 +8019,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     _In_  ULONG cbSize);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IEnumOleUndoUnits_Next_Proxy( 
-    IEnumOleUndoUnits * This,
+    __RPC__in IEnumOleUndoUnits * This,
     /* [annotation][in] */ 
     _In_  ULONG cElt,
     /* [annotation][length_is][size_is][out] */ 
@@ -7955,7 +8038,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     _Out_  ULONG *pcEltFetched);
 
 /* [local] */ void STDMETHODCALLTYPE IAdviseSinkEx_OnViewStatusChange_Proxy( 
-    IAdviseSinkEx * This,
+    __RPC__in IAdviseSinkEx * This,
     /* [annotation][in] */ 
     _In_  DWORD dwViewStatus);
 
@@ -7966,7 +8049,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     _In_  DWORD dwViewStatus);
 
 /* [local] */ HRESULT STDMETHODCALLTYPE IQuickActivate_QuickActivate_Proxy( 
-    IQuickActivate * This,
+    __RPC__in IQuickActivate * This,
     /* [annotation][in] */ 
     _In_  QACONTAINER *pQaContainer,
     /* [annotation][out][in] */ 

@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 //
 //  Copyright 2002 - 2004, Microsoft Corporation
 //
@@ -101,6 +102,7 @@ typedef struct _BLUETOOTH_FIND_RADIO_PARAMS {
 } BLUETOOTH_FIND_RADIO_PARAMS;
 
 typedef HANDLE      HBLUETOOTH_RADIO_FIND;
+_Win32_SetLastError_
 
 //
 //  Description:
@@ -141,6 +143,7 @@ BluetoothFindFirstRadio(
     _In_ const BLUETOOTH_FIND_RADIO_PARAMS * pbtfrp,
     _Out_ HANDLE * phRadio
     );
+_Win32_SetLastError_
 
 //
 //  Description:
@@ -199,6 +202,7 @@ BluetoothFindNextRadio(
 //          ERROR_INVALID_HANDLE
 //              The handle is NULL.
 //
+_Win32_SetLastError_
 BOOL
 WINAPI
 BluetoothFindRadioClose(
@@ -225,6 +229,7 @@ typedef struct _BLUETOOTH_RADIO_INFO {
                                                 // list, goto the Bluetooth specification website and get the Bluetooth
                                                 // assigned numbers document.
 } BLUETOOTH_RADIO_INFO, *PBLUETOOTH_RADIO_INFO;
+_Win32_SetLastError_
 
 //
 //  Description:
@@ -384,6 +389,7 @@ typedef struct _BLUETOOTH_DEVICE_SEARCH_PARAMS {
 } BLUETOOTH_DEVICE_SEARCH_PARAMS;
 
 typedef HANDLE      HBLUETOOTH_DEVICE_FIND;
+_Win32_SetLastError_
 
 //
 //  Description:
@@ -426,6 +432,7 @@ BluetoothFindFirstDevice(
     _In_ const   BLUETOOTH_DEVICE_SEARCH_PARAMS * pbtsp,
     _Inout_ BLUETOOTH_DEVICE_INFO *   pbtdi
     );
+_Win32_SetLastError_
 
 //
 //  Description:
@@ -488,6 +495,7 @@ BluetoothFindNextDevice(
 //          ERROR_INVALID_HANDLE
 //              The handle is NULL.
 //
+_Win32_SetLastError_
 BOOL
 WINAPI
 BluetoothFindDeviceClose(
@@ -676,6 +684,7 @@ typedef struct _BLUETOOTH_SELECT_DEVICE_PARAMS {
                                                 //      call BluetoothSelectDevicesFree() to free
 
 } BLUETOOTH_SELECT_DEVICE_PARAMS;
+_Win32_SetLastError_
 
 //
 //  Description:
@@ -734,6 +743,7 @@ BluetoothSelectDevicesFree(
     );
 
 #endif //!defined(_ARM_)
+_Win32_SetLastError_
 
 // ***************************************************************************
 //
@@ -1278,6 +1288,7 @@ BluetoothIsConnectable(
 typedef HANDLE HBLUETOOTH_AUTHENTICATION_REGISTRATION;
 
 typedef BOOL (CALLBACK *PFN_AUTHENTICATION_CALLBACK)(LPVOID pvParam, PBLUETOOTH_DEVICE_INFO pDevice);
+_Win32_SetLastError_
 
 //
 //  Description:
@@ -1383,6 +1394,7 @@ BluetoothRegisterForAuthenticationEx(
     );
 
 #endif // >= SP1+KB942567
+_Win32_SetLastError_
 
 //
 //  Description:
@@ -1897,6 +1909,7 @@ typedef BOOL (CALLBACK *PFN_BLUETOOTH_ENUM_ATTRIBUTES_CALLBACK)(
 //          other Win32 errors.
 //
 #define BluetoothEnumAttributes BluetoothSdpEnumAttributes
+_Win32_SetLastError_
 
 _Must_inspect_result_
 BOOL

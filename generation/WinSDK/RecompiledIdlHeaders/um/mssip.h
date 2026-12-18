@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows - Internet Security
@@ -250,6 +251,7 @@ typedef struct SIP_INDIRECT_DATA_
 } SIP_INDIRECT_DATA, *PSIP_INDIRECT_DATA;
 
 #pragma pack()
+_Win32_SetLastError_
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -277,7 +279,7 @@ typedef struct SIP_INDIRECT_DATA_
 //
 extern BOOL WINAPI CryptSIPGetSignedDataMsg(
                                 IN      SIP_SUBJECTINFO *pSubjectInfo,
-                                OUT     DWORD           *pdwEncodingType,
+                                _Win32_AssociatedEnum_(CERT_QUERY_ENCODING_TYPE) OUT     DWORD           *pdwEncodingType,
                                 IN      DWORD           dwIndex,
                                 IN OUT  DWORD           *pcbSignedDataMsg,
                                 OUT     BYTE            *pbSignedDataMsg);
@@ -288,6 +290,7 @@ typedef BOOL (WINAPI * pCryptSIPGetSignedDataMsg)(
                                 IN      DWORD           dwIndex,
                                 IN OUT  DWORD           *pcbSignedDataMsg,
                                 OUT     BYTE            *pbSignedDataMsg);
+_Win32_SetLastError_
 
 
 //////////////////////////////////////////////////////////////////////////////
@@ -323,7 +326,7 @@ typedef BOOL (WINAPI * pCryptSIPGetSignedDataMsg)(
 //
 extern BOOL WINAPI CryptSIPPutSignedDataMsg(
                                 IN      SIP_SUBJECTINFO *pSubjectInfo,
-                                IN      DWORD           dwEncodingType,
+                                _Win32_AssociatedEnum_(CERT_QUERY_ENCODING_TYPE) IN      DWORD           dwEncodingType,
                                 OUT     DWORD           *pdwIndex,
                                 IN      DWORD           cbSignedDataMsg,
                                 IN      BYTE            *pbSignedDataMsg);
@@ -334,6 +337,7 @@ typedef BOOL (WINAPI * pCryptSIPPutSignedDataMsg)(
                                 OUT     DWORD           *pdwIndex,
                                 IN      DWORD           cbSignedDataMsg,
                                 IN      BYTE            *pbSignedDataMsg);
+_Win32_SetLastError_
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -365,6 +369,7 @@ typedef BOOL (WINAPI * pCryptSIPCreateIndirectData)(
                                 IN      SIP_SUBJECTINFO     *pSubjectInfo,
                                 IN OUT  DWORD               *pcbIndirectData,
                                 OUT     SIP_INDIRECT_DATA   *pIndirectData);
+_Win32_SetLastError_
 
 
 
@@ -396,6 +401,7 @@ extern BOOL WINAPI CryptSIPVerifyIndirectData(
 typedef BOOL (WINAPI * pCryptSIPVerifyIndirectData)(
                                 IN      SIP_SUBJECTINFO     *pSubjectInfo,
                                 IN      SIP_INDIRECT_DATA   *pIndirectData);
+_Win32_SetLastError_
 
 
 //////////////////////////////////////////////////////////////////////////////
@@ -480,6 +486,7 @@ typedef struct SIP_ADD_NEWPROVIDER_
 #define SIP_MAX_MAGIC_NUMBER        4
 
 #pragma pack()
+_Win32_SetLastError_
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -493,6 +500,7 @@ typedef struct SIP_ADD_NEWPROVIDER_
 extern BOOL WINAPI CryptSIPLoad(IN const GUID               *pgSubject,     // GUID for the requried sip
                                 IN DWORD                    dwFlags,        // Reserved - MUST BE ZERO
                                 IN OUT SIP_DISPATCH_INFO    *pSipDispatch); // Table of functions
+_Win32_SetLastError_
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -508,6 +516,7 @@ extern BOOL WINAPI CryptSIPLoad(IN const GUID               *pgSubject,     // G
 extern BOOL WINAPI CryptSIPRetrieveSubjectGuid(IN LPCWSTR FileName,   // wide file name
                                                IN OPTIONAL HANDLE hFileIn,     // or handle of open file
                                                OUT GUID *pgSubject);           // defined SIP's GUID
+_Win32_SetLastError_
 
 //////////////////////////////////////////////////////////////////////////////
 //
@@ -525,6 +534,7 @@ extern BOOL WINAPI CryptSIPRetrieveSubjectGuid(IN LPCWSTR FileName,   // wide fi
 extern BOOL WINAPI CryptSIPRetrieveSubjectGuidForCatalogFile(IN LPCWSTR FileName,   // wide file name
                                                              IN OPTIONAL HANDLE hFileIn,     // or handle of open file
                                                              OUT GUID *pgSubject);           // defined SIP's GUID
+_Win32_SetLastError_
 
 
 //////////////////////////////////////////////////////////////////////////////
@@ -537,6 +547,7 @@ extern BOOL WINAPI CryptSIPRetrieveSubjectGuidForCatalogFile(IN LPCWSTR FileName
 //      FALSE:                          Errors occured.  See GetLastError()
 //
 extern BOOL WINAPI CryptSIPAddProvider(IN SIP_ADD_NEWPROVIDER *psNewProv);
+_Win32_SetLastError_
 
 //////////////////////////////////////////////////////////////////////////////
 //

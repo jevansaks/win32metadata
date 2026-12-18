@@ -1,0 +1,67 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/winrt/roapi.h b/generation/WinSDK/RecompiledIdlHeaders/winrt/roapi.h
+index 15d6aa13..e997910b 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/winrt/roapi.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/winrt/roapi.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ // Copyright (c) Microsoft Corporation. All rights reserved.
+ 
+ #ifndef __ROAPI_H_
+@@ -53,6 +54,7 @@ typedef HRESULT (STDAPICALLTYPE * PFNGETACTIVATIONFACTORY)(HSTRING, IActivationF
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
+ 
+ // forward declarations of the dllexport'd versions
++_Win32_PreserveResult_
+ ROAPI
+ _Check_return_
+ HRESULT
+@@ -75,6 +77,14 @@ RoActivateInstance(
+     _In_ HSTRING activatableClassId,
+     _COM_Outptr_ IInspectable** instance
+     );
++#if defined(WIN32METADATA) && defined(__clang__)
++ROAPI
++void
++WINAPI
++RoRevokeActivationFactories(
++    _In_ RO_REGISTRATION_COOKIE cookie
++    );
++#endif
+ 
+ ROAPI
+ _Check_return_
+@@ -84,7 +94,7 @@ RoRegisterActivationFactories(
+     _In_reads_(count) HSTRING* activatableClassIds,
+     _In_reads_(count) PFNGETACTIVATIONFACTORY* activationFactoryCallbacks,
+     _In_ UINT32 count,
+-    _Out_ RO_REGISTRATION_COOKIE* cookie
++    _Out_ _Win32_RAIIFree_(RoRevokeActivationFactories) RO_REGISTRATION_COOKIE* cookie
+     );
+ 
+ ROAPI
+@@ -106,6 +116,15 @@ RoGetActivationFactory(
+ 
+ typedef interface IApartmentShutdown IApartmentShutdown;
+ DECLARE_HANDLE(APARTMENT_SHUTDOWN_REGISTRATION_COOKIE);
++#if defined(WIN32METADATA) && defined(__clang__)
++ROAPI
++_Check_return_
++HRESULT
++WINAPI
++RoUnregisterForApartmentShutdown(
++    _In_ APARTMENT_SHUTDOWN_REGISTRATION_COOKIE regCookie
++    );
++#endif
+ 
+ ROAPI
+ _Check_return_
+@@ -114,7 +133,7 @@ WINAPI
+ RoRegisterForApartmentShutdown(
+     _In_ IApartmentShutdown* callbackObject,
+     _Out_ UINT64* apartmentIdentifier,
+-    _Out_ APARTMENT_SHUTDOWN_REGISTRATION_COOKIE* regCookie
++    _Out_ _Win32_RAIIFree_(RoUnregisterForApartmentShutdown) APARTMENT_SHUTDOWN_REGISTRATION_COOKIE* regCookie
+     );
+ 
+ ROAPI

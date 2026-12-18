@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /********************************************************************************
 *                                                                               *
 * consoleapi.h -- ApiSet Contract for api-ms-win-core-namespace-l1              *
@@ -43,6 +44,7 @@ OpenPrivateNamespaceW(
     _In_ LPVOID lpBoundaryDescriptor,
     _In_ LPCWSTR lpAliasPrefix
     );
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOLEAN
@@ -52,6 +54,15 @@ ClosePrivateNamespace(
     _In_ ULONG Flags
     );
 
+#if defined(WIN32METADATA) && defined(__clang__)
+WINBASEAPI
+VOID
+WINAPI
+DeleteBoundaryDescriptor(
+    _In_ HANDLE BoundaryDescriptor
+    );
+#endif
+_Win32_RAIIFree_(DeleteBoundaryDescriptor)
 WINBASEAPI
 HANDLE
 WINAPI
@@ -59,6 +70,7 @@ CreateBoundaryDescriptorW(
     _In_ LPCWSTR Name,
     _In_ ULONG Flags
     );
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL
