@@ -18,6 +18,13 @@ The base settings passed into ClangSharp are defined within [baseSettings.rsp](.
 
 Project-specific settings are included within [scraper.settings.rsp](../generation/WinSDK/scraper.settings.rsp) along with adjacent domain-specific response files like [libMappings.rsp](../generation/WinSDK/libMappings.rsp), [supportedOS.rsp](../generation/WinSDK/supportedOS.rsp), and [WithSetLastError.rsp](../generation/WinSDK/WithSetLastError.rsp).
 
+For migrated APIs, the declaration owns last-error behavior, library overrides,
+resource cleanup, enum associations and parameter annotations. Update the
+[SDK ingestion patches](copilot/plans/shift-left-annotation-spec.md#sdk-ingestion-patches)
+and their prepared headers together. Patch the owning IDL for regenerated headers;
+edit repository-supplied `AdditionalHeaders` directly. The remaining settings cover
+facts that have not moved to a declaration.
+
 [scraper.header.txt](../generation/WinSDK/scraper.header.txt) includes using statements that are added to the generated C# files to resolve cross-namespace dependencies.
 
 The [scraper](../sources/Win32MetadataScraper) reads [header annotations](copilot/plans/shift-left-annotation-spec.md),

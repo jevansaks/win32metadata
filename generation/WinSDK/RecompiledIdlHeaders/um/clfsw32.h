@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*=============================================================================
 
     Copyright (c) 1998-2001  Microsoft Corporation
@@ -155,6 +156,7 @@ CLFSUSER_API ULONG WINAPI LsnRecordSequence (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // CreateLogFile
 //
@@ -167,12 +169,13 @@ CLFSUSER_API HANDLE WINAPI CreateLogFile (
                     IN ACCESS_MASK fDesiredAccess,
                     IN DWORD dwShareMode,
                     IN LPSECURITY_ATTRIBUTES psaLogFile OPTIONAL,
-                    IN ULONG fCreateDisposition,
+                    _Win32_AssociatedEnum_(FILE_CREATION_DISPOSITION) IN ULONG fCreateDisposition,
                     IN ULONG fFlagsAndAttributes
                     );
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // DeleteLogByHandle
 //
@@ -184,6 +187,7 @@ CLFSUSER_API BOOL WINAPI DeleteLogByHandle (IN HANDLE hLog);
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // DeleteLogFile
 //
@@ -198,6 +202,7 @@ CLFSUSER_API BOOL WINAPI DeleteLogFile (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // AddLogContainer
 //
@@ -214,6 +219,7 @@ CLFSUSER_API BOOL WINAPI AddLogContainer (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // AddLogContainerSet
 //
@@ -231,6 +237,7 @@ CLFSUSER_API BOOL WINAPI AddLogContainerSet (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // RemoveLogContainer
 //
@@ -247,6 +254,7 @@ CLFSUSER_API BOOL WINAPI RemoveLogContainer (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // RemoveLogContainerSet
 //
@@ -265,6 +273,7 @@ CLFSUSER_API BOOL WINAPI RemoveLogContainerSet (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // SetLogArchiveTail
 //
@@ -280,6 +289,7 @@ CLFSUSER_API BOOL WINAPI SetLogArchiveTail (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // SetEndOfLog
 //
@@ -300,6 +310,7 @@ CLFSUSER_API BOOL WINAPI SetEndOfLog (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_LONGHORN)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // TruncateLog
 //
@@ -317,6 +328,7 @@ CLFSUSER_API BOOL WINAPI TruncateLog (
 
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // CreateLogContainerScanContext
 //
@@ -335,6 +347,7 @@ CLFSUSER_API BOOL WINAPI CreateLogContainerScanContext (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // ScanLogContainers
 //
@@ -350,6 +363,7 @@ CLFSUSER_API BOOL WINAPI ScanLogContainers (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // AlignReservedLog
 //
@@ -366,6 +380,7 @@ CLFSUSER_API BOOL WINAPI AlignReservedLog (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // AllocReservedLog
 //
@@ -381,6 +396,7 @@ CLFSUSER_API BOOL WINAPI AllocReservedLog (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // FreeReservedLog
 //
@@ -396,6 +412,7 @@ CLFSUSER_API BOOL WINAPI FreeReservedLog (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // GetLogFileInformation
 //
@@ -411,6 +428,7 @@ CLFSUSER_API BOOL WINAPI GetLogFileInformation (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // SetLogArchiveMode
 //
@@ -424,6 +442,7 @@ CLFSUSER_API BOOL WINAPI SetLogArchiveMode (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // ReadLogRestartArea
 //
@@ -442,6 +461,7 @@ CLFSUSER_API BOOL WINAPI ReadLogRestartArea (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // ReadPreviousLogRestartArea
 //
@@ -460,6 +480,7 @@ CLFSUSER_API BOOL WINAPI ReadPreviousLogRestartArea (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // WriteLogRestartArea
 //
@@ -471,7 +492,7 @@ CLFSUSER_API BOOL WINAPI WriteLogRestartArea (
                     IN PVOID pvRestartBuffer,
                     IN ULONG cbRestartBuffer,
                     IN PCLFS_LSN plsnBase OPTIONAL,
-                    IN ULONG fFlags,
+                    _Win32_AssociatedEnum_(CLFS_FLAG) IN ULONG fFlags,
                     OUT PULONG pcbWritten OPTIONAL,
                     OUT PCLFS_LSN plsnNext OPTIONAL,
                     IN OUT LPOVERLAPPED pOverlapped OPTIONAL
@@ -494,6 +515,7 @@ CLFSUSER_API BOOL WINAPI GetLogReservationInfo (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // AdvanceLogBase
 //
@@ -509,6 +531,7 @@ CLFSUSER_API BOOL WINAPI AdvanceLogBase (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // CloseAndResetLogFile
 //
@@ -521,6 +544,7 @@ CLFSUSER_API BOOL WINAPI CloseAndResetLogFile (IN HANDLE hLog);
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // CreateLogMarshallingArea
 //
@@ -541,6 +565,7 @@ CLFSUSER_API BOOL WINAPI CreateLogMarshallingArea (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // DeleteLogMarshallingArea
 //
@@ -552,6 +577,7 @@ CLFSUSER_API BOOL WINAPI DeleteLogMarshallingArea (IN PVOID pvMarshal);
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // ReserveAndAppendLog
 //
@@ -567,13 +593,14 @@ CLFSUSER_API BOOL WINAPI ReserveAndAppendLog (
                     IN PCLFS_LSN plsnPrevious OPTIONAL,
                     IN ULONG cReserveRecords,
                     IN OUT LONGLONG rgcbReservation [] OPTIONAL,
-                    IN ULONG fFlags,
+                    _Win32_AssociatedEnum_(CLFS_FLAG) IN ULONG fFlags,
                     OUT PCLFS_LSN plsn OPTIONAL,
                     IN OUT LPOVERLAPPED pOverlapped OPTIONAL
                     );
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // ReserveAndAppendLogAligned
 //
@@ -590,13 +617,14 @@ CLFSUSER_API BOOL WINAPI ReserveAndAppendLogAligned (
                     IN PCLFS_LSN plsnPrevious OPTIONAL,
                     IN ULONG cReserveRecords,
                     IN OUT LONGLONG rgcbReservation [] OPTIONAL,
-                    IN ULONG fFlags,
+                    _Win32_AssociatedEnum_(CLFS_FLAG) IN ULONG fFlags,
                     OUT PCLFS_LSN plsn OPTIONAL,
                     IN OUT LPOVERLAPPED pOverlapped OPTIONAL
                     );
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // FlushLogBuffers
 // 
@@ -605,12 +633,13 @@ CLFSUSER_API BOOL WINAPI ReserveAndAppendLogAligned (
 //------------------------------------------------------------------------------
 
 CLFSUSER_API BOOL WINAPI FlushLogBuffers (
-                    IN PVOID pvMarshal,
-                    IN OUT LPOVERLAPPED pOverlapped OPTIONAL
+                    _In_ IN PVOID pvMarshal,
+                    _Inout_opt_ _In_opt_ _Win32_Retained_ IN OUT LPOVERLAPPED pOverlapped OPTIONAL
                     );
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // FlushLogToLsn
 // 
@@ -627,6 +656,7 @@ CLFSUSER_API BOOL WINAPI FlushLogToLsn (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // ReadLogRecord
 //
@@ -650,6 +680,7 @@ CLFSUSER_API BOOL WINAPI ReadLogRecord (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // ReadNextLogRecord
 //
@@ -671,6 +702,7 @@ CLFSUSER_API BOOL WINAPI ReadNextLogRecord (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // TerminateReadLog
 //
@@ -681,6 +713,7 @@ CLFSUSER_API BOOL WINAPI TerminateReadLog (IN PVOID pvCursorContext);
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // DumpLogRecords
 //
@@ -704,6 +737,7 @@ CLFSUSER_API BOOL WINAPI DumpLogRecords (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // PrepareLogArchive
 //
@@ -731,6 +765,7 @@ CLFSUSER_API BOOL WINAPI PrepareLogArchive (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // ReadLogArchiveMetadata
 //
@@ -749,6 +784,7 @@ CLFSUSER_API BOOL WINAPI ReadLogArchiveMetadata(
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // GetNextLogArchiveExtent
 //
@@ -766,6 +802,7 @@ CLFSUSER_API BOOL WINAPI GetNextLogArchiveExtent (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // TerminateLogArchive
 //
@@ -780,6 +817,7 @@ CLFSUSER_API BOOL WINAPI TerminateLogArchive (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // ValidateLog
 //
@@ -797,6 +835,7 @@ CLFSUSER_API BOOL WINAPI ValidateLog (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // GetLogContainerName
 //
@@ -814,6 +853,7 @@ CLFSUSER_API BOOL WINAPI GetLogContainerName (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // GetLogIoStatistics
 //

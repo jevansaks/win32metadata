@@ -128,6 +128,9 @@ extern "C"{
 /* interface __MIDL_itf_docobj_0000_0000 */
 /* [local] */ 
 
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] __MIDL_IPrint_0001;
+#endif
 //=--------------------------------------------------------------------------=
 // DocObj.h
 //=--------------------------------------------------------------------------=
@@ -192,9 +195,9 @@ EXTERN_C const IID IID_IOleDocument;
     public:
         virtual HRESULT STDMETHODCALLTYPE CreateView( 
             /* [annotation][unique][in] */ 
-            _In_  IOleInPlaceSite *pIPSite,
+            _In_opt_  IOleInPlaceSite *pIPSite,
             /* [annotation][unique][in] */ 
-            _In_  IStream *pstm,
+            _In_opt_  IStream *pstm,
             /* [annotation][in] */ 
             _In_  DWORD dwReserved,
             /* [annotation][out] */ 
@@ -239,9 +242,9 @@ EXTERN_C const IID IID_IOleDocument;
         HRESULT ( STDMETHODCALLTYPE *CreateView )( 
             __RPC__in IOleDocument * This,
             /* [annotation][unique][in] */ 
-            _In_  IOleInPlaceSite *pIPSite,
+            _In_opt_  IOleInPlaceSite *pIPSite,
             /* [annotation][unique][in] */ 
-            _In_  IStream *pstm,
+            _In_opt_  IStream *pstm,
             /* [annotation][in] */ 
             _In_  DWORD dwReserved,
             /* [annotation][out] */ 
@@ -434,7 +437,7 @@ EXTERN_C const IID IID_IOleDocumentView;
     public:
         virtual HRESULT STDMETHODCALLTYPE SetInPlaceSite( 
             /* [annotation][unique][in] */ 
-            _In_  IOleInPlaceSite *pIPSite) = 0;
+            _In_opt_  IOleInPlaceSite *pIPSite) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE GetInPlaceSite( 
             /* [annotation][out] */ 
@@ -454,13 +457,13 @@ EXTERN_C const IID IID_IOleDocumentView;
         
         virtual /* [input_sync] */ HRESULT STDMETHODCALLTYPE SetRectComplex( 
             /* [annotation][unique][in] */ 
-            _In_  LPRECT prcView,
+            _In_opt_  LPRECT prcView,
             /* [annotation][unique][in] */ 
-            _In_  LPRECT prcHScroll,
+            _In_opt_  LPRECT prcHScroll,
             /* [annotation][unique][in] */ 
-            _In_  LPRECT prcVScroll,
+            _In_opt_  LPRECT prcVScroll,
             /* [annotation][unique][in] */ 
-            _In_  LPRECT prcSizeBox) = 0;
+            _In_opt_  LPRECT prcSizeBox) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Show( 
             /* [annotation][in] */ 
@@ -519,7 +522,7 @@ EXTERN_C const IID IID_IOleDocumentView;
         HRESULT ( STDMETHODCALLTYPE *SetInPlaceSite )( 
             __RPC__in IOleDocumentView * This,
             /* [annotation][unique][in] */ 
-            _In_  IOleInPlaceSite *pIPSite);
+            _In_opt_  IOleInPlaceSite *pIPSite);
         
         DECLSPEC_XFGVIRT(IOleDocumentView, GetInPlaceSite)
         HRESULT ( STDMETHODCALLTYPE *GetInPlaceSite )( 
@@ -549,13 +552,13 @@ EXTERN_C const IID IID_IOleDocumentView;
         /* [input_sync] */ HRESULT ( STDMETHODCALLTYPE *SetRectComplex )( 
             __RPC__in IOleDocumentView * This,
             /* [annotation][unique][in] */ 
-            _In_  LPRECT prcView,
+            _In_opt_  LPRECT prcView,
             /* [annotation][unique][in] */ 
-            _In_  LPRECT prcHScroll,
+            _In_opt_  LPRECT prcHScroll,
             /* [annotation][unique][in] */ 
-            _In_  LPRECT prcVScroll,
+            _In_opt_  LPRECT prcVScroll,
             /* [annotation][unique][in] */ 
-            _In_  LPRECT prcSizeBox);
+            _In_opt_  LPRECT prcSizeBox);
         
         DECLSPEC_XFGVIRT(IOleDocumentView, Show)
         HRESULT ( STDMETHODCALLTYPE *Show )( 
@@ -745,7 +748,7 @@ EXTERN_C const IID IID_IEnumOleDocumentViews;
         
         DECLSPEC_XFGVIRT(IEnumOleDocumentViews, Next)
         /* [local] */ HRESULT ( __stdcall *Next )( 
-            IEnumOleDocumentViews * This,
+            __RPC__in IEnumOleDocumentViews * This,
             /* [annotation][in] */ 
             _In_  ULONG cViews,
             /* [annotation][out] */ 
@@ -868,7 +871,7 @@ EXTERN_C const IID IID_IContinueCallback;
             /* [annotation][in] */ 
             _In_  LONG nCurPage,
             /* [annotation][unique][in] */ 
-            _In_  wchar_t *pwszPrintStatus) = 0;
+            _In_opt_  wchar_t *pwszPrintStatus) = 0;
         
     };
     
@@ -907,7 +910,7 @@ EXTERN_C const IID IID_IContinueCallback;
             /* [annotation][in] */ 
             _In_  LONG nCurPage,
             /* [annotation][unique][in] */ 
-            _In_  wchar_t *pwszPrintStatus);
+            _In_opt_  wchar_t *pwszPrintStatus);
         
         END_INTERFACE
     } IContinueCallbackVtbl;
@@ -1023,7 +1026,7 @@ EXTERN_C const IID IID_IPrint;
             /* [annotation][out][in] */ 
             _Inout_  PAGESET **ppPageSet,
             /* [annotation][unique][out][in] */ 
-            _Inout_  STGMEDIUM *pstgmOptions,
+            _Inout_opt_  STGMEDIUM *pstgmOptions,
             /* [annotation][in] */ 
             _In_  IContinueCallback *pcallback,
             /* [annotation][in] */ 
@@ -1074,7 +1077,7 @@ EXTERN_C const IID IID_IPrint;
         
         DECLSPEC_XFGVIRT(IPrint, Print)
         /* [local] */ HRESULT ( __stdcall *Print )( 
-            IPrint * This,
+            __RPC__in IPrint * This,
             /* [annotation][in] */ 
             _In_  DWORD grfFlags,
             /* [annotation][out][in] */ 
@@ -1082,7 +1085,7 @@ EXTERN_C const IID IID_IPrint;
             /* [annotation][out][in] */ 
             _Inout_  PAGESET **ppPageSet,
             /* [annotation][unique][out][in] */ 
-            _Inout_  STGMEDIUM *pstgmOptions,
+            _Inout_opt_  STGMEDIUM *pstgmOptions,
             /* [annotation][in] */ 
             _In_  IContinueCallback *pcallback,
             /* [annotation][in] */ 
@@ -1140,7 +1143,7 @@ EXTERN_C const IID IID_IPrint;
     /* [annotation][out][in] */ 
     _Inout_  PAGESET **pppageset,
     /* [annotation][unique][out][in] */ 
-    _Inout_  RemSTGMEDIUM *pstgmOptions,
+    _Inout_opt_  RemSTGMEDIUM *pstgmOptions,
     /* [annotation][in] */ 
     _In_  IContinueCallback *pcallback,
     /* [annotation][in] */ 
@@ -1372,25 +1375,25 @@ EXTERN_C const IID IID_IOleCommandTarget;
     public:
         virtual /* [input_sync] */ HRESULT STDMETHODCALLTYPE QueryStatus( 
             /* [annotation][unique][in] */ 
-            _In_  const GUID *pguidCmdGroup,
+            _In_opt_  const GUID *pguidCmdGroup,
             /* [annotation][in] */ 
             _In_  ULONG cCmds,
             /* [annotation][out][in][size_is] */ 
-            _Inout_  OLECMD prgCmds[  ],
+            _Inout_updates_(cCmds)  OLECMD prgCmds[  ],
             /* [annotation][unique][out][in] */ 
-            _Inout_  OLECMDTEXT *pCmdText) = 0;
+            _Inout_opt_  OLECMDTEXT *pCmdText) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Exec( 
             /* [annotation][unique][in] */ 
-            _In_  const GUID *pguidCmdGroup,
+            _In_opt_  const GUID *pguidCmdGroup,
             /* [annotation][in] */ 
             _In_  DWORD nCmdID,
             /* [annotation][in] */ 
             _In_  DWORD nCmdexecopt,
             /* [annotation][unique][in] */ 
-            _In_  VARIANT *pvaIn,
+            _In_opt_  VARIANT *pvaIn,
             /* [annotation][unique][out][in] */ 
-            _Inout_  VARIANT *pvaOut) = 0;
+            _Inout_opt_  VARIANT *pvaOut) = 0;
         
     };
     
@@ -1421,27 +1424,27 @@ EXTERN_C const IID IID_IOleCommandTarget;
         /* [input_sync] */ HRESULT ( STDMETHODCALLTYPE *QueryStatus )( 
             __RPC__in IOleCommandTarget * This,
             /* [annotation][unique][in] */ 
-            _In_  const GUID *pguidCmdGroup,
+            _In_opt_  const GUID *pguidCmdGroup,
             /* [annotation][in] */ 
             _In_  ULONG cCmds,
             /* [annotation][out][in][size_is] */ 
-            _Inout_  OLECMD prgCmds[  ],
+            _Inout_updates_(cCmds)  OLECMD prgCmds[  ],
             /* [annotation][unique][out][in] */ 
-            _Inout_  OLECMDTEXT *pCmdText);
+            _Inout_opt_  OLECMDTEXT *pCmdText);
         
         DECLSPEC_XFGVIRT(IOleCommandTarget, Exec)
         HRESULT ( STDMETHODCALLTYPE *Exec )( 
             __RPC__in IOleCommandTarget * This,
             /* [annotation][unique][in] */ 
-            _In_  const GUID *pguidCmdGroup,
+            _In_opt_  const GUID *pguidCmdGroup,
             /* [annotation][in] */ 
             _In_  DWORD nCmdID,
             /* [annotation][in] */ 
             _In_  DWORD nCmdexecopt,
             /* [annotation][unique][in] */ 
-            _In_  VARIANT *pvaIn,
+            _In_opt_  VARIANT *pvaIn,
             /* [annotation][unique][out][in] */ 
-            _Inout_  VARIANT *pvaOut);
+            _Inout_opt_  VARIANT *pvaOut);
         
         END_INTERFACE
     } IOleCommandTargetVtbl;
@@ -2004,7 +2007,7 @@ unsigned char * __RPC_USER  VARIANT_UserUnmarshal64(__RPC__in unsigned long *, _
 void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned long *, __RPC__in VARIANT * ); 
 
 /* [local] */ HRESULT __stdcall IEnumOleDocumentViews_Next_Proxy( 
-    IEnumOleDocumentViews * This,
+    __RPC__in IEnumOleDocumentViews * This,
     /* [annotation][in] */ 
     _In_  ULONG cViews,
     /* [annotation][out] */ 
@@ -2023,7 +2026,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     _Out_  ULONG *pcFetched);
 
 /* [local] */ HRESULT __stdcall IPrint_Print_Proxy( 
-    IPrint * This,
+    __RPC__in IPrint * This,
     /* [annotation][in] */ 
     _In_  DWORD grfFlags,
     /* [annotation][out][in] */ 
@@ -2031,7 +2034,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     /* [annotation][out][in] */ 
     _Inout_  PAGESET **ppPageSet,
     /* [annotation][unique][out][in] */ 
-    _Inout_  STGMEDIUM *pstgmOptions,
+    _Inout_opt_  STGMEDIUM *pstgmOptions,
     /* [annotation][in] */ 
     _In_  IContinueCallback *pcallback,
     /* [annotation][in] */ 
@@ -2051,7 +2054,7 @@ void                      __RPC_USER  VARIANT_UserFree64(     __RPC__in unsigned
     /* [annotation][out][in] */ 
     _Inout_  PAGESET **pppageset,
     /* [annotation][unique][out][in] */ 
-    _Inout_  RemSTGMEDIUM *pstgmOptions,
+    _Inout_opt_  RemSTGMEDIUM *pstgmOptions,
     /* [annotation][in] */ 
     _In_  IContinueCallback *pcallback,
     /* [annotation][in] */ 

@@ -3715,10 +3715,10 @@ EXTERN_C const IID IID_IXFeedEnclosure;
 /* [custom][version][lcid][helpstring][uuid] */ 
 
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #pragma warning(pop)

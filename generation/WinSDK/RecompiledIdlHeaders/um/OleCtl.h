@@ -420,10 +420,9 @@ STDAPI DllUnregisterServer(void);
 // Property frame APIs
 
 WINOLECTLAPI OleCreatePropertyFrame(HWND hwndOwner, UINT x, UINT y,
-    LPCOLESTR lpszCaption, ULONG cObjects, LPUNKNOWN FAR* ppUnk, ULONG cPages,
-    LPCLSID pPageClsID, LCID lcid, DWORD dwReserved, LPVOID pvReserved);
-
-WINOLECTLAPI OleCreatePropertyFrameIndirect(LPOCPFIPARAMS lpParams);
+    LPCOLESTR lpszCaption, ULONG cObjects, _In_ LPUNKNOWN FAR* ppUnk, ULONG cPages,
+    _In_ LPCLSID pPageClsID, LCID lcid, DWORD dwReserved, LPVOID pvReserved);
+WINOLECTLAPI OleCreatePropertyFrameIndirect(_In_ LPOCPFIPARAMS lpParams);
 
 
 /////////////////////////////////////////////////////////////////////////////
@@ -433,24 +432,24 @@ WINOLECTLAPI OleTranslateColor(OLE_COLOR clr, HPALETTE hpal,
     COLORREF* lpcolorref);
 
 WINOLECTLAPI OleCreateFontIndirect(LPFONTDESC lpFontDesc, REFIID riid,
-    LPVOID FAR* lplpvObj);
+    _COM_Outptr_ LPVOID FAR* lplpvObj);
 
 WINOLECTLAPI OleCreatePictureIndirect(LPPICTDESC lpPictDesc, REFIID riid,
-    BOOL fOwn, LPVOID FAR* lplpvObj);
+    BOOL fOwn, _COM_Outptr_ LPVOID FAR* lplpvObj);
 
 WINOLECTLAPI OleLoadPicture(LPSTREAM lpstream, LONG lSize, BOOL fRunmode,
-    REFIID riid, LPVOID FAR* lplpvObj);
+    REFIID riid, _COM_Outptr_ LPVOID FAR* lplpvObj);
 
 WINOLECTLAPI OleLoadPictureEx(LPSTREAM lpstream, LONG lSize, BOOL fRunmode,
     REFIID riid, DWORD xSizeDesired, DWORD ySizeDesired, DWORD dwFlags,
-    LPVOID FAR* lplpvObj);
+    _Out_ LPVOID FAR* lplpvObj);
 
 WINOLECTLAPI OleLoadPicturePath(  _In_ LPOLESTR  szURLorPath,
 				  LPUNKNOWN punkCaller,
 				  DWORD     dwReserved,
 				  OLE_COLOR clrReserved,
 				  REFIID    riid,
-				  LPVOID *  ppvRet );
+				  _COM_Outptr_ LPVOID *  ppvRet );
 
 WINOLECTLAPI OleLoadPictureFile(VARIANT varFileName,
     LPDISPATCH* lplpdispPicture);

@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /********************************************************************************
 *                                                                               *
 * Pathcch.h -- ApiSet Contract for api-ms-win-core-Path-l1                      *
@@ -20,7 +21,11 @@ extern "C" {
 #pragma region Application Family or OneCore Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
-typedef enum PATHCCH_OPTIONS
+typedef enum
+#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
+[[clang::flag_enum]]
+#endif
+PATHCCH_OPTIONS
 {
     PATHCCH_NONE = 0x0,
 
@@ -87,6 +92,7 @@ PathCchIsRoot(
     _In_opt_ PCWSTR pszPath
     );
 
+_Win32_PreserveResult_
 WINPATHCCHAPI
 HRESULT
 APIENTRY
@@ -97,6 +103,7 @@ PathCchAddBackslashEx(
     _Out_opt_ size_t* pcchRemaining
     );
 
+_Win32_PreserveResult_
 WINPATHCCHAPI
 HRESULT
 APIENTRY
@@ -115,6 +122,7 @@ PathCchRemoveBackslashEx(
     _Out_opt_ size_t* pcchRemaining
     );
 
+_Win32_PreserveResult_
 WINPATHCCHAPI
 HRESULT
 APIENTRY
@@ -131,6 +139,7 @@ PathCchSkipRoot(
     _Outptr_ PCWSTR* ppszRootEnd
     );
 
+_Win32_PreserveResult_
 WINPATHCCHAPI
 HRESULT
 APIENTRY
@@ -190,7 +199,7 @@ PathCchCanonicalizeEx(
     _Out_writes_(cchPathOut) PWSTR pszPathOut,
     _In_ size_t cchPathOut,
     _In_ PCWSTR pszPathIn,
-    _In_ ULONG dwFlags
+    _In_ _Win32_AssociatedEnum_(PATHCCH_OPTIONS) ULONG dwFlags
     );
 
 WINPATHCCHAPI
@@ -211,7 +220,7 @@ PathCchCombineEx(
     _In_ size_t cchPathOut,
     _In_opt_ PCWSTR pszPathIn,
     _In_opt_ PCWSTR pszMore,
-    _In_ ULONG dwFlags
+    _In_ _Win32_AssociatedEnum_(PATHCCH_OPTIONS) ULONG dwFlags
     );
 
 WINPATHCCHAPI
@@ -232,7 +241,7 @@ PathCchAppendEx(
     _Inout_updates_(cchPath) PWSTR pszPath,
     _In_ size_t cchPath,
     _In_opt_ PCWSTR pszMore,
-    _In_ ULONG dwFlags
+    _In_ _Win32_AssociatedEnum_(PATHCCH_OPTIONS) ULONG dwFlags
     );
 
 WINPATHCCHAPI
@@ -244,6 +253,7 @@ PathCchAppend(
     _In_opt_ PCWSTR pszMore
     );
 
+_Win32_PreserveResult_
 WINPATHCCHAPI
 HRESULT
 APIENTRY
@@ -259,7 +269,7 @@ APIENTRY
 PathAllocCombine(
     _In_opt_ PCWSTR pszPathIn,
     _In_opt_ PCWSTR pszMore,
-    _In_ ULONG dwFlags,
+    _In_ _Win32_AssociatedEnum_(PATHCCH_OPTIONS) ULONG dwFlags,
     _Outptr_ PWSTR* ppszPathOut
     );
 
@@ -269,7 +279,7 @@ HRESULT
 APIENTRY
 PathAllocCanonicalize(
     _In_ PCWSTR pszPathIn,
-    _In_ ULONG dwFlags,
+    _In_ _Win32_AssociatedEnum_(PATHCCH_OPTIONS) ULONG dwFlags,
     _Outptr_ PWSTR* ppszPathOut
     );
 

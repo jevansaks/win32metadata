@@ -1,3 +1,7 @@
+cpp_quote("#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)")
+cpp_quote("enum [[clang::flag_enum]] __MIDL_IPrint_0001;")
+cpp_quote("#endif")
+
 //+---------------------------------------------------------------------------
 //
 //  Copyright Microsoft Corporation. All Rights Reserved.

@@ -1,3 +1,9 @@
+cpp_quote("#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)")
+cpp_quote("enum [[clang::flag_enum]] __MIDL___MIDL_itf_bdaiface_0000_0019_0001;")
+cpp_quote("#endif")
+
+cpp_quote("#include <win32metadata_annotations.h>")
+#include <win32metadata_annotations.h>
 //------------------------------------------------------------------------------
 // File: BDAIface.idl
 //
@@ -1103,6 +1109,7 @@ interface IEnumPIDMap : IUnknown
         [out]   IEnumPIDMap **  ppIEnumPIDMap
         ) ;
 } ;
+_Win32_AnnotateMethod_(IEnumPIDMap::Next, _Win32_PreserveResult_)
 
 //---------------------------------------------------------------------
 // IMPEG2PIDMap interface

@@ -1,3 +1,8 @@
+cpp_quote("#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)")
+cpp_quote("enum [[clang::flag_enum]] __MIDL___MIDL_itf_dbgprop_0000_0000_0001;")
+cpp_quote("enum [[clang::flag_enum]] __MIDL___MIDL_itf_dbgprop_0000_0000_0002;")
+cpp_quote("#endif")
+
 // Debug Property
 
 cpp_quote("#include <winapifamily.h>")
@@ -336,7 +341,7 @@ interface IEnumDebugPropertyInfo : IUnknown
 	[local]
     HRESULT Next(
         [in] ULONG celt,
-		[out] DebugPropertyInfo *pi,
+		[out, annotation("_Out_writes_to_(celt,*pcEltsfetched)")] DebugPropertyInfo *pi,
 		[out] ULONG *pcEltsfetched
 		);
 

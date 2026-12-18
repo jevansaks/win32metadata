@@ -1,0 +1,74 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/jobapi2.h b/generation/WinSDK/RecompiledIdlHeaders/um/jobapi2.h
+index 984429f9..a52a4b19 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/jobapi2.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/jobapi2.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ /********************************************************************************
+ *                                                                               *
+ * jobapiset2.h -- ApiSet Contract for api-ms-win-core-job-l2                     *
+@@ -31,6 +32,7 @@ typedef struct JOBOBJECT_IO_RATE_CONTROL_INFORMATION {
+     ULONG BaseIoSize;
+     ULONG ControlFlags;
+ } JOBOBJECT_IO_RATE_CONTROL_INFORMATION;
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ HANDLE
+@@ -46,6 +48,7 @@ WINAPI
+ FreeMemoryJobObject(
+     _In_ _Frees_ptr_ VOID* Buffer
+     );
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ HANDLE
+@@ -55,6 +58,7 @@ OpenJobObjectW(
+     _In_ BOOL bInheritHandle,
+     _In_ LPCWSTR lpName
+     );
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ BOOL
+@@ -63,6 +67,7 @@ AssignProcessToJobObject(
+     _In_ HANDLE hJob,
+     _In_ HANDLE hProcess
+     );
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ BOOL
+@@ -71,6 +76,7 @@ TerminateJobObject(
+     _In_ HANDLE hJob,
+     _In_ UINT uExitCode
+     );
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ BOOL
+@@ -81,6 +87,7 @@ SetInformationJobObject(
+     _In_reads_bytes_(cbJobObjectInformationLength) LPVOID lpJobObjectInformation,
+     _In_ DWORD cbJobObjectInformationLength
+     );
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ DWORD
+@@ -89,6 +96,7 @@ SetIoRateControlInformationJobObject(
+     _In_ HANDLE hJob,
+     _In_ JOBOBJECT_IO_RATE_CONTROL_INFORMATION* IoRateControlInfo
+     );
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ BOOL
+@@ -100,6 +108,7 @@ QueryInformationJobObject(
+     _In_ DWORD cbJobObjectInformationLength,
+     _Out_opt_ LPDWORD lpReturnLength
+     );
++_Win32_SetLastError_
+ 
+ WINBASEAPI
+ DWORD

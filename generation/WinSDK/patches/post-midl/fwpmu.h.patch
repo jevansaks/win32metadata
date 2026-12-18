@@ -1,0 +1,41 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/fwpmu.h b/generation/WinSDK/RecompiledIdlHeaders/um/fwpmu.h
+index 207e490f..0332c1f0 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/fwpmu.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/fwpmu.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ /*
+    Copyright (c) Microsoft Corporation
+ 
+@@ -3332,6 +3333,10 @@ static const IPSEC_CIPHER_TRANSFORM_ID0 IPSEC_CIPHER_TRANSFORM_ID_GCM_AES_256 =
+ 
+ void WINAPI FwpmFreeMemory0(_Inout_ void** p);
+ 
++DWORD
++WINAPI
++FwpmEngineClose0(_Inout_ HANDLE engineHandle);
++
+ 
+ ///////////////////////////////////////////////////////////////////////////////
+ //
+@@ -3342,17 +3347,13 @@ void WINAPI FwpmFreeMemory0(_Inout_ void** p);
+ DWORD
+ WINAPI
+ FwpmEngineOpen0(
+-   _In_opt_ const wchar_t* serverName,
++   _Reserved_ _In_opt_ const wchar_t* serverName,
+    _In_ UINT32 authnService,
+    _In_opt_ SEC_WINNT_AUTH_IDENTITY_W* authIdentity,
+    _In_opt_ const FWPM_SESSION0* session,
+-   _Out_ HANDLE* engineHandle
++   _Out_ _Win32_RAIIFree_Handle_(FwpmEngineClose0) HANDLE* engineHandle
+    );
+ 
+-DWORD
+-WINAPI
+-FwpmEngineClose0(_Inout_ HANDLE engineHandle);
+-
+ DWORD
+ WINAPI
+ FwpmEngineGetOption0(

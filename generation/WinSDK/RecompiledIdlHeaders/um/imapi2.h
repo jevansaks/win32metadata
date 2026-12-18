@@ -7510,7 +7510,7 @@ EXTERN_C const IID IID_IStreamPseudoRandomBased;
         HRESULT ( STDMETHODCALLTYPE *Commit )( 
             __RPC__in IStreamPseudoRandomBased * This,
             /* [annotation][in] */ 
-            _In_  DWORD grfCommitFlags);
+            _In_ _Win32_AssociatedEnum_(STGC)  DWORD grfCommitFlags);
         
         DECLSPEC_XFGVIRT(IStream, Revert)
         HRESULT ( STDMETHODCALLTYPE *Revert )( 
@@ -7524,7 +7524,7 @@ EXTERN_C const IID IID_IStreamPseudoRandomBased;
             /* [annotation][in] */ 
             _In_  ULARGE_INTEGER cb,
             /* [annotation][in] */ 
-            _In_  DWORD dwLockType);
+            _In_ _Win32_AssociatedEnum_(LOCKTYPE)  DWORD dwLockType);
         
         DECLSPEC_XFGVIRT(IStream, UnlockRegion)
         HRESULT ( STDMETHODCALLTYPE *UnlockRegion )( 
@@ -7542,7 +7542,7 @@ EXTERN_C const IID IID_IStreamPseudoRandomBased;
             /* [annotation][out] */ 
             _Out_  STATSTG *pstatstg,
             /* [annotation][in] */ 
-            _In_  DWORD grfStatFlag);
+            _In_ _Win32_AssociatedEnum_(STATFLAG)  DWORD grfStatFlag);
         
         DECLSPEC_XFGVIRT(IStream, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
@@ -7773,7 +7773,7 @@ EXTERN_C const IID IID_IStreamConcatenate;
         HRESULT ( STDMETHODCALLTYPE *Commit )( 
             __RPC__in IStreamConcatenate * This,
             /* [annotation][in] */ 
-            _In_  DWORD grfCommitFlags);
+            _In_ _Win32_AssociatedEnum_(STGC)  DWORD grfCommitFlags);
         
         DECLSPEC_XFGVIRT(IStream, Revert)
         HRESULT ( STDMETHODCALLTYPE *Revert )( 
@@ -7787,7 +7787,7 @@ EXTERN_C const IID IID_IStreamConcatenate;
             /* [annotation][in] */ 
             _In_  ULARGE_INTEGER cb,
             /* [annotation][in] */ 
-            _In_  DWORD dwLockType);
+            _In_ _Win32_AssociatedEnum_(LOCKTYPE)  DWORD dwLockType);
         
         DECLSPEC_XFGVIRT(IStream, UnlockRegion)
         HRESULT ( STDMETHODCALLTYPE *UnlockRegion )( 
@@ -7805,7 +7805,7 @@ EXTERN_C const IID IID_IStreamConcatenate;
             /* [annotation][out] */ 
             _Out_  STATSTG *pstatstg,
             /* [annotation][in] */ 
-            _In_  DWORD grfStatFlag);
+            _In_ _Win32_AssociatedEnum_(STATFLAG)  DWORD grfStatFlag);
         
         DECLSPEC_XFGVIRT(IStream, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 
@@ -8023,7 +8023,7 @@ EXTERN_C const IID IID_IStreamInterleave;
         HRESULT ( STDMETHODCALLTYPE *Commit )( 
             __RPC__in IStreamInterleave * This,
             /* [annotation][in] */ 
-            _In_  DWORD grfCommitFlags);
+            _In_ _Win32_AssociatedEnum_(STGC)  DWORD grfCommitFlags);
         
         DECLSPEC_XFGVIRT(IStream, Revert)
         HRESULT ( STDMETHODCALLTYPE *Revert )( 
@@ -8037,7 +8037,7 @@ EXTERN_C const IID IID_IStreamInterleave;
             /* [annotation][in] */ 
             _In_  ULARGE_INTEGER cb,
             /* [annotation][in] */ 
-            _In_  DWORD dwLockType);
+            _In_ _Win32_AssociatedEnum_(LOCKTYPE)  DWORD dwLockType);
         
         DECLSPEC_XFGVIRT(IStream, UnlockRegion)
         HRESULT ( STDMETHODCALLTYPE *UnlockRegion )( 
@@ -8055,7 +8055,7 @@ EXTERN_C const IID IID_IStreamInterleave;
             /* [annotation][out] */ 
             _Out_  STATSTG *pstatstg,
             /* [annotation][in] */ 
-            _In_  DWORD grfStatFlag);
+            _In_ _Win32_AssociatedEnum_(STATFLAG)  DWORD grfStatFlag);
         
         DECLSPEC_XFGVIRT(IStream, Clone)
         HRESULT ( STDMETHODCALLTYPE *Clone )( 

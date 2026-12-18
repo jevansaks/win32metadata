@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 
 /*****************************************************************************\
@@ -64,6 +65,7 @@ extern "C" {            /* Assume C declarations for C++ */
 
 #pragma region Desktop Family or Gaming Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_GAMES)
+_Win32_SetLastError_
 
 SHSTDAPI_(LPWSTR *)  CommandLineToArgvW(_In_ LPCWSTR lpCmdLine, _Out_ int* pNumArgs);
 
@@ -238,7 +240,9 @@ SHSTDAPI_(DWORD)   DoEnvironmentSubstW(_Inout_updates_(cchSrc) LPWSTR pszSrc, UI
 #endif // !UNICODE
 
 #define EIRESID(x) (-1 * (int)(x))
+_Win32_SetLastError_
 SHSTDAPI_(UINT) ExtractIconExA(_In_ LPCSTR lpszFile, int nIconIndex, _Out_writes_opt_(nIcons) HICON *phiconLarge, _Out_writes_opt_(nIcons) HICON *phiconSmall, UINT nIcons);
+_Win32_SetLastError_
 SHSTDAPI_(UINT) ExtractIconExW(_In_ LPCWSTR lpszFile, int nIconIndex, _Out_writes_opt_(nIcons) HICON *phiconLarge, _Out_writes_opt_(nIcons) HICON *phiconSmall, UINT nIcons);
 #ifdef UNICODE
 #define ExtractIconEx  ExtractIconExW
@@ -327,8 +331,10 @@ typedef LPSHFILEOPSTRUCTW LPSHFILEOPSTRUCT;
 typedef SHFILEOPSTRUCTA SHFILEOPSTRUCT;
 typedef LPSHFILEOPSTRUCTA LPSHFILEOPSTRUCT;
 #endif
+_Win32_SetLastError_
 
 SHSTDAPI_(int) SHFileOperationA(_Inout_ LPSHFILEOPSTRUCTA lpFileOp);
+_Win32_SetLastError_
 SHSTDAPI_(int) SHFileOperationW(_Inout_ LPSHFILEOPSTRUCTW lpFileOp);
 #ifdef UNICODE
 #define SHFileOperation  SHFileOperationW
@@ -505,8 +511,10 @@ typedef LPSHELLEXECUTEINFOW LPSHELLEXECUTEINFO;
 typedef SHELLEXECUTEINFOA SHELLEXECUTEINFO;
 typedef LPSHELLEXECUTEINFOA LPSHELLEXECUTEINFO;
 #endif // UNICODE
+_Win32_SetLastError_
 
 SHSTDAPI_(BOOL) ShellExecuteExA(_Inout_ SHELLEXECUTEINFOA *pExecInfo);
+_Win32_SetLastError_
 SHSTDAPI_(BOOL) ShellExecuteExW(_Inout_ SHELLEXECUTEINFOW *pExecInfo);
 #ifdef UNICODE
 #define ShellExecuteEx  ShellExecuteExW
@@ -532,6 +540,7 @@ typedef struct _SHCREATEPROCESSINFOW
     LPSTARTUPINFOW lpStartupInfo;
     LPPROCESS_INFORMATION lpProcessInformation;
 } SHCREATEPROCESSINFOW, *PSHCREATEPROCESSINFOW;
+_Win32_SetLastError_
 
 SHSTDAPI_(BOOL) SHCreateProcessAsUserW(_Inout_ PSHCREATEPROCESSINFOW pscpi);
 #endif // (NTDDI_VERSION >= NTDDI_WIN2K)
@@ -1011,7 +1020,7 @@ SHSTDAPI SHQueryUserNotificationState(_Out_ QUERY_USER_NOTIFICATION_STATE *pquns
 
 #if (NTDDI_VERSION >= NTDDI_WIN7)
 // This api retrieves an IPropertyStore that stores the window's properties.
-SHSTDAPI SHGetPropertyStoreForWindow(_In_ HWND hwnd, _In_ REFIID riid, _Outptr_ void** ppv);
+SHSTDAPI SHGetPropertyStoreForWindow(_In_ HWND hwnd, _In_ REFIID riid, _COM_Outptr_ void** ppv);
 #endif
 
 
@@ -1189,8 +1198,8 @@ typedef struct _NOTIFYICONIDENTIFIER {
 } NOTIFYICONIDENTIFIER, *PNOTIFYICONIDENTIFIER;
 
 
-SHSTDAPI_(BOOL) Shell_NotifyIconA(DWORD dwMessage, _In_ PNOTIFYICONDATAA lpData);
-SHSTDAPI_(BOOL) Shell_NotifyIconW(DWORD dwMessage, _In_ PNOTIFYICONDATAW lpData);
+SHSTDAPI_(BOOL) Shell_NotifyIconA(_Win32_AssociatedEnum_(NOTIFY_ICON_MESSAGE) DWORD dwMessage, _In_ PNOTIFYICONDATAA lpData);
+SHSTDAPI_(BOOL) Shell_NotifyIconW(_Win32_AssociatedEnum_(NOTIFY_ICON_MESSAGE) DWORD dwMessage, _In_ PNOTIFYICONDATAW lpData);
 #ifdef UNICODE
 #define Shell_NotifyIcon  Shell_NotifyIconW
 #else
@@ -1411,7 +1420,7 @@ typedef enum SHSTOCKICONID
 
 #define SIID_INVALID ((SHSTOCKICONID)-1)
 
-SHSTDAPI SHGetStockIconInfo(SHSTOCKICONID siid, UINT uFlags, _Inout_ SHSTOCKICONINFO *psii);
+SHSTDAPI SHGetStockIconInfo(SHSTOCKICONID siid, _Win32_AssociatedEnum_(SHGSI_FLAGS) UINT uFlags, _Inout_ SHSTOCKICONINFO *psii);
 
 #endif // (NTDDI_VERSION >= NTDDI_VISTA)
 
@@ -1585,19 +1594,21 @@ SHSTDAPI SHGetLocalizedName(_In_ PCWSTR pszPath, _Out_writes_(cch) PWSTR pszResM
 #else
 #define LWSTDAPIV_(type)  STDAPIV_(type)
 #endif
+_Win32_SetLastError_
 
 LWSTDAPIV_(int) ShellMessageBoxA(
     _In_opt_ HINSTANCE hAppInst,
     _In_opt_ HWND hWnd,
     _In_ LPCSTR lpcText,
     _In_opt_ LPCSTR lpcTitle,
-    _In_ UINT fuStyle, ...);
+    _Win32_AssociatedEnum_(MESSAGEBOX_STYLE) _In_ UINT fuStyle, ...);
+_Win32_SetLastError_
 LWSTDAPIV_(int) ShellMessageBoxW(
     _In_opt_ HINSTANCE hAppInst,
     _In_opt_ HWND hWnd,
     _In_ LPCWSTR lpcText,
     _In_opt_ LPCWSTR lpcTitle,
-    _In_ UINT fuStyle, ...);
+    _Win32_AssociatedEnum_(MESSAGEBOX_STYLE) _In_ UINT fuStyle, ...);
 #ifdef UNICODE
 #define ShellMessageBox  ShellMessageBoxW
 #else
@@ -1648,7 +1659,7 @@ STDAPI_(BOOL)   SHTestTokenMembership(_In_opt_ HANDLE hToken, ULONG ulRID);
 #if         _WIN32_IE >= 0x0600
 
 #if (NTDDI_VERSION >= NTDDI_WINXP)
-SHSTDAPI SHGetImageList(_In_ int iImageList, _In_ REFIID riid, _Outptr_ void **ppvObj);
+SHSTDAPI SHGetImageList(_In_ int iImageList, _In_ REFIID riid, _COM_Outptr_ void **ppvObj);
 #endif // (NTDDI_VERSION >= NTDDI_WINXP)
 
 
@@ -1752,4 +1763,21 @@ STDAPI SHGetDriveMedia(_In_ PCWSTR pszDrive, _Out_ DWORD *pdwMediaContent);
 
 #if defined(_MSC_VER) && (_MSC_VER >= 1200)
 #pragma warning(pop)
+#endif
+
+#ifndef _WIN32METADATA_SHELLAPI_NATIVE_91_GROUPS_
+#define _WIN32METADATA_SHELLAPI_NATIVE_91_GROUPS_
+_Win32_Enum_(NOTIFY_ICON_MESSAGE, unsigned int, NIM_ADD, NIM_MODIFY, NIM_DELETE, NIM_SETFOCUS, NIM_SETVERSION);
+_Win32_FlagsEnum_(NOTIFY_ICON_DATA_FLAGS, unsigned int, NIF_MESSAGE, NIF_ICON, NIF_TIP, NIF_STATE, NIF_INFO, NIF_GUID, NIF_REALTIME, NIF_SHOWTIP);
+_Win32_AnnotateField_(NOTIFYICONDATAA::uFlags, _Win32_AssociatedEnum_(NOTIFY_ICON_DATA_FLAGS));
+_Win32_AnnotateField_(NOTIFYICONDATAW::uFlags, _Win32_AssociatedEnum_(NOTIFY_ICON_DATA_FLAGS));
+_Win32_FlagsEnum_(NOTIFY_ICON_INFOTIP_FLAGS, unsigned int, NIIF_NONE, NIIF_INFO, NIIF_WARNING, NIIF_ERROR, NIIF_USER, NIIF_ICON_MASK, NIIF_NOSOUND, NIIF_LARGE_ICON, NIIF_RESPECT_QUIET_TIME);
+_Win32_AnnotateField_(NOTIFYICONDATAW::dwInfoFlags, _Win32_AssociatedEnum_(NOTIFY_ICON_INFOTIP_FLAGS));
+_Win32_AnnotateField_(NOTIFYICONDATAA::dwInfoFlags, _Win32_AssociatedEnum_(NOTIFY_ICON_INFOTIP_FLAGS));
+_Win32_FlagsEnum_(NOTIFY_ICON_STATE, unsigned int, NIS_HIDDEN, NIS_SHAREDICON);
+_Win32_AnnotateField_(NOTIFYICONDATAW::dwState, _Win32_AssociatedEnum_(NOTIFY_ICON_STATE));
+_Win32_AnnotateField_(NOTIFYICONDATAW::dwStateMask, _Win32_AssociatedEnum_(NOTIFY_ICON_STATE));
+_Win32_AnnotateField_(NOTIFYICONDATAA::dwState, _Win32_AssociatedEnum_(NOTIFY_ICON_STATE));
+_Win32_AnnotateField_(NOTIFYICONDATAA::dwStateMask, _Win32_AssociatedEnum_(NOTIFY_ICON_STATE));
+_Win32_FlagsEnum_(SHGSI_FLAGS, unsigned int, SHGSI_ICONLOCATION, SHGSI_ICON, SHGSI_SYSICONINDEX, SHGSI_LINKOVERLAY, SHGSI_SELECTED, SHGSI_LARGEICON, SHGSI_SMALLICON, SHGSI_SHELLICONSIZE);
 #endif

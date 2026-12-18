@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 
 #if _MSC_VER >= 1200
@@ -82,7 +83,7 @@ WINOLEAUTAPI_(_Post_equal_to_(pbstr == NULL ? 0 : _String_length_(pbstr)) UINT) 
 
 #if (defined (_WIN32) || defined (_WIN64))
 WINOLEAUTAPI_(_Post_equal_to_(_String_length_(bstr) * sizeof(OLECHAR)) UINT) SysStringByteLen(_In_opt_ BSTR bstr);
-WINOLEAUTAPI_(BSTR) SysAllocStringByteLen(_In_opt_z_ LPCSTR psz, _In_ UINT len);
+WINOLEAUTAPI_(BSTR) SysAllocStringByteLen(_In_reads_opt_(len) LPCSTR psz, _In_ UINT len);
 
 #endif /* (defined (_WIN32) || defined (_WIN64)) */
 
@@ -179,10 +180,10 @@ _Check_return_
 WINOLEAUTAPI VariantCopyInd(_Inout_ VARIANT * pvarDest, _In_ const VARIANTARG * pvargSrc);
 _Check_return_
 WINOLEAUTAPI VariantChangeType(_Inout_ VARIANTARG * pvargDest,
-               _In_ const VARIANTARG * pvarSrc, _In_ USHORT wFlags, _In_ VARTYPE vt);
+               _In_ const VARIANTARG * pvarSrc, _Win32_AssociatedEnum_(VAR_CHANGE_FLAGS) _In_ USHORT wFlags, _In_ VARTYPE vt);
 _Check_return_
 WINOLEAUTAPI VariantChangeTypeEx(_Inout_ VARIANTARG * pvargDest,
-               _In_ const VARIANTARG * pvarSrc, _In_ LCID lcid, _In_ USHORT wFlags, _In_ VARTYPE vt);
+               _In_ const VARIANTARG * pvarSrc, _In_ LCID lcid, _Win32_AssociatedEnum_(VAR_CHANGE_FLAGS) _In_ USHORT wFlags, _In_ VARTYPE vt);
 
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM) */
 #pragma endregion
@@ -1301,7 +1302,7 @@ WINOLEAUTAPI DispCallFunc(_In_opt_ void * pvInstance, ULONG_PTR oVft, CALLCONV c
 
 _Check_return_
 WINOLEAUTAPI RegisterActiveObject(IUnknown * punk, REFCLSID rclsid,
-            DWORD dwFlags, DWORD * pdwRegister);
+            _Win32_AssociatedEnum_(ACTIVEOBJECT_FLAGS) DWORD dwFlags, DWORD * pdwRegister);
 
 WINOLEAUTAPI RevokeActiveObject(DWORD dwRegister, void * pvReserved);
 
@@ -1433,4 +1434,13 @@ WINOLEAUTAPI_(void) OaEnablePerUserTLibRegistration(void);
 
 #if _MSC_VER >= 1200
 #pragma warning(pop)
+#endif
+
+#ifndef _WIN32METADATA_OLEAUTO_NATIVE_C_64_GROUPS_
+#define _WIN32METADATA_OLEAUTO_NATIVE_C_64_GROUPS_
+_Win32_FlagsEnum_(ACTIVEOBJECT_FLAGS, unsigned int, ACTIVEOBJECT_STRONG, ACTIVEOBJECT_WEAK);
+_Win32_FlagsEnum_(NUMPARSE_FLAGS, unsigned int, NUMPRS_LEADING_WHITE, NUMPRS_TRAILING_WHITE, NUMPRS_LEADING_PLUS, NUMPRS_TRAILING_PLUS, NUMPRS_LEADING_MINUS, NUMPRS_TRAILING_MINUS, NUMPRS_HEX_OCT, NUMPRS_PARENS, NUMPRS_DECIMAL, NUMPRS_THOUSANDS, NUMPRS_CURRENCY, NUMPRS_EXPONENT, NUMPRS_USE_ALL, NUMPRS_STD, NUMPRS_NEG, NUMPRS_INEXACT);
+_Win32_AnnotateField_(NUMPARSE::dwInFlags, _Win32_AssociatedEnum_(NUMPARSE_FLAGS));
+_Win32_AnnotateField_(NUMPARSE::dwOutFlags, _Win32_AssociatedEnum_(NUMPARSE_FLAGS));
+_Win32_FlagsEnum_(VAR_CHANGE_FLAGS, unsigned short, VARIANT_NOVALUEPROP, VARIANT_ALPHABOOL, VARIANT_NOUSEROVERRIDE, VARIANT_CALENDAR_HIJRI, VARIANT_LOCALBOOL, VARIANT_CALENDAR_THAI, VARIANT_CALENDAR_GREGORIAN, VARIANT_USE_NLS);
 #endif

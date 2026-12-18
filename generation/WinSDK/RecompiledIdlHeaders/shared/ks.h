@@ -189,7 +189,11 @@ DEFINE_GUIDSTRUCT("97E99BA0-BDEA-11CF-A5D6-28DB04C10000", KSPROPTYPESETID_Genera
 #define KSPROPTYPESETID_General DEFINE_GUIDNAMED(KSPROPTYPESETID_General)
 
 #if defined(_NTDDK_) && !defined(__wtypes_h__)
-enum VARENUM {
+enum
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+[[clang::flag_enum]]
+#endif
+VARENUM {
     VT_EMPTY = 0,
     VT_NULL = 1,
     VT_I2 = 2,

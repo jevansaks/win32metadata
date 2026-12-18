@@ -1,0 +1,21 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/ExDisp.Idl b/generation/WinSDK/RecompiledIdlHeaders/um/ExDisp.Idl
+index 3c6abfab..b2ea323d 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/ExDisp.Idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/ExDisp.Idl
+@@ -1,3 +1,4 @@
++cpp_quote("#include <win32metadata_annotations.h>")
+ //+-------------------------------------------------------------------------
+ //
+ //  Microsoft Windows
+@@ -1111,5 +1112,10 @@ cpp_quote("//;end_internal")
+ 
+ };  // SHDocVw library
+ 
++cpp_quote("_Win32_AnnotateParameter_(IShellWindows::FindWindowSW, swClass, _Win32_AssociatedEnum_(ShellWindowTypeConstants));")
++cpp_quote("_Win32_AnnotateParameter_(IShellWindows::Register, swClass, _Win32_AssociatedEnum_(ShellWindowTypeConstants));")
++cpp_quote("_Win32_AnnotateParameter_(IShellWindows::RegisterPending, swClass, _Win32_AssociatedEnum_(ShellWindowTypeConstants));")
++cpp_quote("_Win32_AnnotateParameter_(IShellWindows::FindWindowSW, swfwOptions, _Win32_AssociatedEnum_(ShellWindowFindWindowOptions));")
++
+ cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP) */")
+ #pragma endregion

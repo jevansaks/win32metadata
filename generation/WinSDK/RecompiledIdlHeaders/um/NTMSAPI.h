@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*++
 
 Copyright (c) Microsoft Corporation. All rights reserved
@@ -154,12 +155,14 @@ enum NtmsAsyncOperations {
 enum NtmsSessionOptions {
     NTMS_SESSION_QUERYEXPEDITE      = 0x1
 };
+_Win32_SetLastError_
 
 HANDLE WINAPI OpenNtmsSessionW(
     LPCWSTR lpServer,
     LPCWSTR lpApplication,
     DWORD   dwOptions
     );
+_Win32_SetLastError_
 
 HANDLE WINAPI OpenNtmsSessionA(
     LPCSTR lpServer,
@@ -1866,6 +1869,7 @@ DWORD WINAPI ExportNtmsDatabase(
 #endif  // MIDL_PASS
 
 #ifndef MIDL_PASS
+_Win32_SetLastError_
 
 HANDLE WINAPI OpenNtmsNotification(
     HANDLE hSession,

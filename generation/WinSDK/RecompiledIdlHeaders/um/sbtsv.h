@@ -2470,7 +2470,7 @@ EXTERN_C const IID IID_ITsSbPropertySet;
             /* [annotation][out][in] */ 
             _Inout_  VARIANT *pVar,
             /* [annotation][unique][in] */ 
-            _In_  IErrorLog *pErrorLog);
+            _In_opt_  IErrorLog *pErrorLog);
         
         DECLSPEC_XFGVIRT(IPropertyBag, Write)
         HRESULT ( STDMETHODCALLTYPE *Write )( 
@@ -2569,7 +2569,7 @@ EXTERN_C const IID IID_ITsSbPluginPropertySet;
             /* [annotation][out][in] */ 
             _Inout_  VARIANT *pVar,
             /* [annotation][unique][in] */ 
-            _In_  IErrorLog *pErrorLog);
+            _In_opt_  IErrorLog *pErrorLog);
         
         DECLSPEC_XFGVIRT(IPropertyBag, Write)
         HRESULT ( STDMETHODCALLTYPE *Write )( 
@@ -2669,7 +2669,7 @@ EXTERN_C const IID IID_ITsSbClientConnectionPropertySet;
             /* [annotation][out][in] */ 
             _Inout_  VARIANT *pVar,
             /* [annotation][unique][in] */ 
-            _In_  IErrorLog *pErrorLog);
+            _In_opt_  IErrorLog *pErrorLog);
         
         DECLSPEC_XFGVIRT(IPropertyBag, Write)
         HRESULT ( STDMETHODCALLTYPE *Write )( 
@@ -2769,7 +2769,7 @@ EXTERN_C const IID IID_ITsSbTargetPropertySet;
             /* [annotation][out][in] */ 
             _Inout_  VARIANT *pVar,
             /* [annotation][unique][in] */ 
-            _In_  IErrorLog *pErrorLog);
+            _In_opt_  IErrorLog *pErrorLog);
         
         DECLSPEC_XFGVIRT(IPropertyBag, Write)
         HRESULT ( STDMETHODCALLTYPE *Write )( 
@@ -2869,7 +2869,7 @@ EXTERN_C const IID IID_ITsSbEnvironmentPropertySet;
             /* [annotation][out][in] */ 
             _Inout_  VARIANT *pVar,
             /* [annotation][unique][in] */ 
-            _In_  IErrorLog *pErrorLog);
+            _In_opt_  IErrorLog *pErrorLog);
         
         DECLSPEC_XFGVIRT(IPropertyBag, Write)
         HRESULT ( STDMETHODCALLTYPE *Write )( 

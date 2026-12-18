@@ -1,0 +1,18 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winefs.h b/generation/WinSDK/RecompiledIdlHeaders/um/winefs.h
+index 30e1a95a..87564845 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/winefs.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/winefs.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ #include <winapifamily.h>
+ //+---------------------------------------------------------------------------
+ //
+@@ -397,6 +398,7 @@ WINAPI
+ FreeEncryptionCertificateHashList(
+     _In_    PENCRYPTION_CERTIFICATE_HASH_LIST       pUsers
+     );
++_Win32_SetLastError_
+ 
+ WINADVAPI
+ BOOL

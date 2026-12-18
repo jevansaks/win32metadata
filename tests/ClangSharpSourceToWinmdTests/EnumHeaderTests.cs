@@ -219,12 +219,10 @@ namespace ClangSharpSourceToWinmdTests
             using var fixture = new LastErrorHeaderTests.Fixture();
             string root = LastErrorHeaderTests.RepositoryRoot();
             string owner = File.ReadAllText(Path.Combine(root, "generation", "WinSDK", "RecompiledIdlHeaders", "um", "winhttp.h"));
-            const string groups = @"_Win32_FlagsEnum_(WINHTTP_OPEN_REQUEST_FLAGS, DWORD,
-    WINHTTP_FLAG_BYPASS_PROXY_CACHE, WINHTTP_FLAG_ESCAPE_DISABLE, WINHTTP_FLAG_ESCAPE_DISABLE_QUERY,
-    WINHTTP_FLAG_ESCAPE_PERCENT, WINHTTP_FLAG_NULL_CODEPAGE, WINHTTP_FLAG_REFRESH, WINHTTP_FLAG_SECURE);
-_Win32_Enum_(WINHTTP_ACCESS_TYPE, DWORD,
-    WINHTTP_ACCESS_TYPE_NO_PROXY, WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
-    WINHTTP_ACCESS_TYPE_NAMED_PROXY, WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY);";
+            string[] names = { "WINHTTP_OPEN_REQUEST_FLAGS", "WINHTTP_ACCESS_TYPE" };
+            string groups = string.Join("\n", names.Select(name =>
+                Regex.Match(owner, @"_Win32_(?:FlagsEnum|Enum)_\(" + name + @",[\s\S]*?\);").Value));
+            Assert.IsTrue(names.All(name => groups.Contains(name, StringComparison.Ordinal)));
             string[] members = Regex.Matches(groups, @"WINHTTP_(?:FLAG_[A-Z_]+|ACCESS_TYPE_[A-Z_]+)")
                 .Select(match => match.Value).Distinct().ToArray();
             string defines = string.Join("\n", members.Select(member =>
@@ -234,9 +232,8 @@ _Win32_Enum_(WINHTTP_ACCESS_TYPE, DWORD,
                 Regex.Match(owner, @"WINHTTPAPI\s+HINTERNET\s+WINAPI\s+" + name + @"\s*\([\s\S]*?\);").Value));
             string prefix = "#include <windows.h>\n#define WINHTTPAPI DECLSPEC_IMPORT\n" +
                 Regex.Match(owner, @"typedef LPVOID HINTERNET;").Value + "\n" + defines + "\n";
-            string declarations = record + "\n" + functions;
-            string annotated = Regex.Replace(declarations, @"DWORD\s+dwAccessType\b", "_Win32_AssociatedEnum_(WINHTTP_ACCESS_TYPE) $&")
-                .Replace("IN DWORD dwFlags", "IN _Win32_AssociatedEnum_(WINHTTP_OPEN_REQUEST_FLAGS) DWORD dwFlags");
+            string annotated = record + "\n" + functions;
+            string declarations = Regex.Replace(annotated, @"_Win32_AssociatedEnum_\(WINHTTP_(ACCESS_TYPE|OPEN_REQUEST_FLAGS)\) ", "");
             string source = prefix + groups + "\n" + annotated;
             string sdk = Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0");
             var vc = LastErrorHeaderTests.Run("pwsh", "-NoProfile", "-NonInteractive", "-Command",

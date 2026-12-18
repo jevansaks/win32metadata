@@ -723,27 +723,27 @@ EXTERN_C const IID IID_IUrlHistoryNotify;
         /* [input_sync] */ HRESULT ( STDMETHODCALLTYPE *QueryStatus )( 
             __RPC__in IUrlHistoryNotify * This,
             /* [annotation][unique][in] */ 
-            _In_  const GUID *pguidCmdGroup,
+            _In_opt_  const GUID *pguidCmdGroup,
             /* [annotation][in] */ 
             _In_  ULONG cCmds,
             /* [annotation][out][in][size_is] */ 
-            _Inout_  OLECMD prgCmds[  ],
+            _Inout_updates_(cCmds)  OLECMD prgCmds[  ],
             /* [annotation][unique][out][in] */ 
-            _Inout_  OLECMDTEXT *pCmdText);
+            _Inout_opt_  OLECMDTEXT *pCmdText);
         
         DECLSPEC_XFGVIRT(IOleCommandTarget, Exec)
         HRESULT ( STDMETHODCALLTYPE *Exec )( 
             __RPC__in IUrlHistoryNotify * This,
             /* [annotation][unique][in] */ 
-            _In_  const GUID *pguidCmdGroup,
+            _In_opt_  const GUID *pguidCmdGroup,
             /* [annotation][in] */ 
             _In_  DWORD nCmdID,
             /* [annotation][in] */ 
             _In_  DWORD nCmdexecopt,
             /* [annotation][unique][in] */ 
-            _In_  VARIANT *pvaIn,
+            _In_opt_  VARIANT *pvaIn,
             /* [annotation][unique][out][in] */ 
-            _Inout_  VARIANT *pvaOut);
+            _Inout_opt_  VARIANT *pvaOut);
         
         END_INTERFACE
     } IUrlHistoryNotifyVtbl;

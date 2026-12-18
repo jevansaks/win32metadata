@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*****************************************************************************\
 *                                                                             *
 * dde.h -       Dynamic Data Exchange structures and definitions              *
@@ -171,6 +172,7 @@ typedef struct {
 	short	 cfFormat;
 	BYTE	 rgb[1];
 } DDEUP;
+_Win32_SetLastError_
 
 
 /*
@@ -183,6 +185,7 @@ DdeSetQualityOfService(
     HWND hwndClient,
     CONST SECURITY_QUALITY_OF_SERVICE *pqosNew,
     PSECURITY_QUALITY_OF_SERVICE pqosPrev);
+_Win32_SetLastError_
 
 BOOL
 WINAPI

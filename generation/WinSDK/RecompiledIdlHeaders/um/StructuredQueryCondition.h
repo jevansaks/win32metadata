@@ -328,13 +328,13 @@ EXTERN_C const IID IID_ICondition;
         HRESULT ( STDMETHODCALLTYPE *Load )( 
             __RPC__in ICondition * This,
             /* [annotation][unique][in] */ 
-            _In_  IStream *pStm);
+            _In_opt_  IStream *pStm);
         
         DECLSPEC_XFGVIRT(IPersistStream, Save)
         HRESULT ( STDMETHODCALLTYPE *Save )( 
             __RPC__in ICondition * This,
             /* [annotation][unique][in] */ 
-            _In_  IStream *pStm,
+            _In_opt_  IStream *pStm,
             /* [annotation][in] */ 
             _In_  BOOL fClearDirty);
         
@@ -568,13 +568,13 @@ EXTERN_C const IID IID_ICondition2;
         HRESULT ( STDMETHODCALLTYPE *Load )( 
             __RPC__in ICondition2 * This,
             /* [annotation][unique][in] */ 
-            _In_  IStream *pStm);
+            _In_opt_  IStream *pStm);
         
         DECLSPEC_XFGVIRT(IPersistStream, Save)
         HRESULT ( STDMETHODCALLTYPE *Save )( 
             __RPC__in ICondition2 * This,
             /* [annotation][unique][in] */ 
-            _In_  IStream *pStm,
+            _In_opt_  IStream *pStm,
             /* [annotation][in] */ 
             _In_  BOOL fClearDirty);
         

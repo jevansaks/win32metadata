@@ -1,0 +1,18 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/Sfc.h b/generation/WinSDK/RecompiledIdlHeaders/um/Sfc.h
+index 8707a75a..0e2a2ca6 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/Sfc.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/Sfc.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ 
+ /*++
+ 
+@@ -55,6 +56,7 @@ typedef struct _PROTECTED_FILE_DATA {
+     WCHAR   FileName[MAX_PATH];
+     DWORD   FileNumber;
+ } PROTECTED_FILE_DATA, *PPROTECTED_FILE_DATA;
++_Win32_SetLastError_
+ 
+ 
+ BOOL

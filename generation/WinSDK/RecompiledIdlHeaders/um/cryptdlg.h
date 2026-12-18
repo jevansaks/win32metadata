@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 //+---------------------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -152,6 +153,7 @@ typedef PCERT_SELECT_STRUCT_W PCERT_SELECT_STRUCT;
 typedef CERT_SELECT_STRUCT_A CERT_SELECT_STRUCT;
 typedef PCERT_SELECT_STRUCT_A PCERT_SELECT_STRUCT;
 #endif // UNICODE
+_Win32_SetLastError_
 
 CRYPTDLGAPI
 BOOL
@@ -162,6 +164,7 @@ CertSelectCertificateA(
 #ifdef MAC
 #define CertSelectCertificate CertSelectCertificateA
 #else   // !MAC
+_Win32_SetLastError_
 CRYPTDLGAPI
 BOOL
 WINAPI

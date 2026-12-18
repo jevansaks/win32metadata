@@ -1,0 +1,14 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/dhcpsapi.h b/generation/WinSDK/RecompiledIdlHeaders/um/dhcpsapi.h
+index 67c97f84..fbdf64e7 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/dhcpsapi.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/dhcpsapi.h
+@@ -1892,7 +1892,7 @@ DhcpEnumSubnets(
+     _In_opt_z_   DHCP_CONST WCHAR    *ServerIpAddress,
+     _Inout_      DHCP_RESUME_HANDLE  *ResumeHandle,
+     _In_         DWORD               PreferredMaximum,
+-    _Inout_      LPDHCP_IP_ARRAY     *EnumInfo,
++    _Out_        LPDHCP_IP_ARRAY     *EnumInfo,
+     _Out_        DWORD               *ElementsRead,
+     _Out_        DWORD               *ElementsTotal
+     );

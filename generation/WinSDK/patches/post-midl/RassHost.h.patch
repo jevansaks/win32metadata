@@ -1,0 +1,44 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/RassHost.h b/generation/WinSDK/RecompiledIdlHeaders/um/RassHost.h
+index 18ab38ca..3f172385 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/RassHost.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/RassHost.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ /*++
+ 
+ Copyright (c) Microsoft Corporation. All rights reserved.
+@@ -31,7 +32,7 @@ typedef HANDLE  HPORT;
+ 
+ typedef struct _SECURITY_MESSAGE
+ {
+-    DWORD dwMsgId;
++    _Win32_AssociatedEnum_(SECURITY_MESSAGE_MSG_ID) DWORD dwMsgId;
+ 
+     HPORT hPort;
+ 
+@@ -117,6 +118,7 @@ DWORD WINAPI
+ RasSecurityDialogEnd(
+     IN HPORT    hPort           // RAS handle to port.
+ );
++_Win32_SetLastError_
+ 
+ //
+ // The following entrypoints should be loaded by calling GetProcAddress from
+@@ -132,6 +134,7 @@ RasSecurityDialogSend(
+     IN PBYTE    pBuffer,        // Pointer to buffer containing data to send
+     IN WORD     BufferLength    // Length of above buffer.
+ );
++_Win32_SetLastError_
+ 
+ //
+ // Called to receive data from remote host
+@@ -164,3 +167,8 @@ RasSecurityDialogGetInfo(
+ #pragma endregion
+ 
+ #endif
++
++#ifndef _WIN32METADATA_RASSHOST_MANUAL_28_GROUPS_
++#define _WIN32METADATA_RASSHOST_MANUAL_28_GROUPS_
++_Win32_Enum_(SECURITY_MESSAGE_MSG_ID, unsigned int, SECURITYMSG_SUCCESS, SECURITYMSG_FAILURE, SECURITYMSG_ERROR);
++#endif

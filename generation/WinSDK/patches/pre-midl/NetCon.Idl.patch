@@ -1,0 +1,23 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/NetCon.Idl b/generation/WinSDK/RecompiledIdlHeaders/um/NetCon.Idl
+index 700dd7f3..ca735100 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/NetCon.Idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/NetCon.Idl
+@@ -1,3 +1,4 @@
++cpp_quote("#include <win32metadata_annotations.h>")
+ //+---------------------------------------------------------------------------
+ //
+ //  Microsoft Windows
+@@ -213,10 +214,12 @@ cpp_quote("#define S_OBJECT_NO_LONGER_VALID ((HRESULT)0x00000002L)")
+ };
+ 
+ cpp_quote("")
++cpp_quote("_Win32_ImportLibrary_(\"Netshell.dll\")")
+ cpp_quote("STDAPI_(VOID) NcFreeNetconProperties (NETCON_PROPERTIES* pProps);")
+ cpp_quote("")
+ 
+ cpp_quote("")
++cpp_quote("_Win32_ImportLibrary_(\"Netshell.dll\")")
+ cpp_quote("STDAPI_(BOOL) NcIsValidConnectionName (PCWSTR pszwName);")
+ cpp_quote("")
+ 

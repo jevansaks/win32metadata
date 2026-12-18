@@ -1,3 +1,4 @@
+cpp_quote("#include <win32metadata_annotations.h>")
 //+---------------------------------------------------------------------------
 //
 //  Microsoft Windows
@@ -213,10 +214,12 @@ cpp_quote("#define S_OBJECT_NO_LONGER_VALID ((HRESULT)0x00000002L)")
 };
 
 cpp_quote("")
+cpp_quote("_Win32_ImportLibrary_(\"Netshell.dll\")")
 cpp_quote("STDAPI_(VOID) NcFreeNetconProperties (NETCON_PROPERTIES* pProps);")
 cpp_quote("")
 
 cpp_quote("")
+cpp_quote("_Win32_ImportLibrary_(\"Netshell.dll\")")
 cpp_quote("STDAPI_(BOOL) NcIsValidConnectionName (PCWSTR pszwName);")
 cpp_quote("")
 

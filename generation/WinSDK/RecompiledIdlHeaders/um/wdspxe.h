@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*++
 
 Copyright (c) Microsoft Corporation. All rights reserved.
@@ -354,6 +355,7 @@ PxeTraceV (
     _In_ LPCWSTR pszFormat,
     _In_ va_list Params
     );
+_Win32_SetLastError_
 
 //
 // Packet Allocation

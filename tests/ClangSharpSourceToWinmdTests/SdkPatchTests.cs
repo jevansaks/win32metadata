@@ -432,16 +432,18 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
         }
 
         [TestMethod]
-        public void DxgiRetval_NativeMarkerSurvivesProductionMidl()
+        public void DxgiRetval_ReplaysAuthoritativeOwnerThroughProductionMidl()
         {
             using var fixture = new Fixture();
             string sdk = LastErrorHeaderTests.SdkPackagePath();
             string include = Path.Combine(sdk, "c", "include", "10.0.28000.0");
-            string original = File.ReadAllText(Path.Combine(include, "shared", "dxgi.idl"));
-            string annotated = original.Replace("[out, annotation(\"_Out_\")] DXGI_ADAPTER_DESC *pDesc",
-                "[out, retval] DXGI_ADAPTER_DESC *pDesc", StringComparison.Ordinal);
-            Assert.AreNotEqual(original, annotated);
-            string input = fixture.Header("dxgi.idl", Encoding.UTF8.GetBytes(annotated), "shared");
+            string input = fixture.Header("dxgi.idl", File.ReadAllBytes(Path.Combine(include, "shared", "dxgi.idl")), "shared");
+            string sdkRoot = Path.Combine(Root(), "generation", "WinSDK");
+            var patch = fixture.Run($"& {Quote(Script("ApplySDKPatches.ps1"))} -Phase pre-midl " +
+                $"-HeaderRoot {Quote(fixture.Headers)} -MidlInputRoot {Quote(include)} -SdkVersion {Version} " +
+                "-SelectedPatches 'pre-midl/dxgi.idl.patch'");
+            Assert.AreEqual(0, patch.ExitCode, patch.Output);
+            string prepared = Path.Combine(sdkRoot, "RecompiledIdlHeaders");
             string converted = Path.Combine(fixture.Path, "converted");
             Directory.CreateDirectory(converted);
             var pending = new Queue<string>(new[] { "dxgi.idl" });
@@ -452,12 +454,13 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 string name = pending.Dequeue();
                 if (!seen.Add(name)) continue;
                 string source = name == "dxgi.idl" ? input : new[] { "um", "shared", "winrt" }
-                    .Select(area => Path.Combine(include, area, name)).Single(File.Exists);
+                    .Select(area => Path.Combine(prepared, area, name)).Single(File.Exists);
                 foreach (Match import in Regex.Matches(File.ReadAllText(source),
                     @"(?im)^\s*(?:import\s+|#include\s*)[""<]([^"">]+\.idl)["">]"))
                     pending.Enqueue(import.Groups[1].Value);
+                bool patched = File.Exists(Path.Combine(sdkRoot, "patches", "pre-midl", name + ".patch"));
                 command += $"& {Quote(Script("ConvertMidlAttributesToSalAnnotations.ps1"))} {Quote(source)} " +
-                    $"{Quote(Path.Combine(converted, name))}; ";
+                    $"{Quote(Path.Combine(converted, name))} -Legacy:${!patched}; ";
             }
             string header = Path.Combine(fixture.Headers, "shared", "dxgi.h");
             command += ". " + Quote(Script("CommonUtils.ps1")) +
@@ -468,11 +471,13 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 " /DBUILD_UMS_ENABLED=0 /DBUILD_WOW64_ENABLED=0 /DBUILD_ARM64X_ENABLED=0 /DEXECUTABLE_WRITES_SUPPORT=0" +
                 " /D_USE_DECLSPECS_FOR_SAL=1 /D_CONTROL_FLOW_GUARD_SVCTAB=1 /DMIDL_PASS=1 /D_AMD64_ /D_WIN64 /D_WCHAR_T_DEFINED" +
                 " /no_stamp /nologo /no_settings_comment /lcid 1033 /sal /sal_local /amd64 /target NT100 /Zp8" +
-                " /I " + Quote(converted) + " /I " + Quote(Path.Combine(include, "um")) +
-                " /I " + Quote(Path.Combine(include, "shared")) + " /I " + Quote(Path.Combine(include, "winrt")) +
+                " /I " + Quote(converted) + " /I " + Quote(Path.Combine(prepared, "um")) +
+                " /I " + Quote(Path.Combine(prepared, "shared")) + " /I " + Quote(Path.Combine(prepared, "winrt")) +
                 " /I " + Quote(Path.Combine(Root(), "scripts", "inc")) + "; exit $LASTEXITCODE";
             var result = fixture.Run(command);
             Assert.AreEqual(0, result.ExitCode, result.Output);
+            Assert.AreEqual(File.ReadAllText(Path.Combine(prepared, "shared", "dxgi.h")).ReplaceLineEndings(),
+                File.ReadAllText(header).ReplaceLineEndings());
             Assert.AreEqual(3, Regex.Matches(File.ReadAllText(header),
                 @"/\* \[annotation\]\[retval\]\[out\] \*/\s+_Out_\s+DXGI_ADAPTER_DESC \*pDesc").Count);
             Assert.IsFalse(File.ReadAllText(header).Contains("_Win32_Retval_", StringComparison.Ordinal));
@@ -1006,6 +1011,40 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
         }
 
         [TestMethod]
+        public void SelectedSdkPatches_ReproducePreparedOwners()
+        {
+            using var fixture = new Fixture();
+            string include = Path.Combine(LastErrorHeaderTests.SdkPackagePath(), "c", "include", "10.0.28000.0");
+            string sdkRoot = Path.Combine(Root(), "generation", "WinSDK");
+            foreach (string phase in new[] { "pre-midl", "post-midl" })
+            {
+                var owners = new List<string>();
+                foreach (string patch in Directory.GetFiles(Path.Combine(sdkRoot, "patches", phase), "*.patch"))
+                {
+                    string name = Path.GetFileNameWithoutExtension(patch);
+                    string target = File.ReadLines(patch).First(line => line.StartsWith("+++ ", StringComparison.Ordinal));
+                    string area = Regex.Match(target, @"^\+\+\+ b/generation/WinSDK/RecompiledIdlHeaders/(um|shared|winrt|ucrt)/").Groups[1].Value;
+                    Assert.AreEqual($"+++ b/generation/WinSDK/RecompiledIdlHeaders/{area}/{name}", target, patch);
+                    fixture.Header(name, File.ReadAllBytes(Path.Combine(include, area, name)), area);
+                    owners.Add(Path.Combine(area, name));
+                }
+
+                Assert.IsTrue(owners.Count > 0, phase);
+                var result = fixture.Run($". {Quote(Script("CommonUtils.ps1"))}; " +
+                    $"$patches = @(Get-SdkHeaderPatchSelections | Where-Object {{ $_ -like '{phase}/*' }}); " +
+                    $"& {Quote(Script("ApplySDKPatches.ps1"))} -Phase {phase} -HeaderRoot {Quote(fixture.Headers)} " +
+                    $"-SdkVersion {Version} -MidlInputRoot {Quote(include)} -SelectedPatches $patches", timeout: 240000);
+                Assert.AreEqual(0, result.ExitCode, result.Output);
+                foreach (string owner in owners)
+                {
+                    // Preserve legacy SDK bytes while allowing Git's checkout line endings.
+                    string Read(string root) => Encoding.Latin1.GetString(File.ReadAllBytes(Path.Combine(root, owner))).Replace("\r\n", "\n");
+                    Assert.IsTrue(Read(Path.Combine(sdkRoot, "RecompiledIdlHeaders")) == Read(fixture.Headers), owner);
+                }
+            }
+        }
+
+        [TestMethod]
         public void DefaultMsBuildSelection_IncludesEachAvailablePatchExactlyOnce()
         {
             string patches = Path.Combine(Root(), "generation", "WinSDK", "patches");
@@ -1162,14 +1201,14 @@ struct IUnknown { virtual HRESULT __stdcall QueryInterface(REFIID iid, _COM_Outp
                 Assert.AreEqual(success, result.ExitCode == 0, result.Output);
             }
 
-            public (int ExitCode, string Output) Run(string command)
+            public (int ExitCode, string Output) Run(string command, int timeout = 60000)
             {
                 var info = new ProcessStartInfo("pwsh") { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, WorkingDirectory = Path };
                 foreach (string argument in new[] { "-NoProfile", "-NonInteractive", "-Command", "$ErrorActionPreference = 'Stop'; " + command }) info.ArgumentList.Add(argument);
                 using var process = Process.Start(info) ?? throw new InvalidOperationException("PowerShell did not start.");
                 var output = process.StandardOutput.ReadToEndAsync();
                 var error = process.StandardError.ReadToEndAsync();
-                if (!process.WaitForExit(60000)) { process.Kill(true); throw new TimeoutException("SDK patch fixture timed out."); }
+                if (!process.WaitForExit(timeout)) { process.Kill(true); throw new TimeoutException("SDK patch fixture timed out."); }
                 return (process.ExitCode, output.GetAwaiter().GetResult() + error.GetAwaiter().GetResult());
             }
 

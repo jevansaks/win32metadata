@@ -1,0 +1,41 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/wmsdkidl.idl b/generation/WinSDK/RecompiledIdlHeaders/um/wmsdkidl.idl
+index eb0664bf..12c3595b 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/wmsdkidl.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/wmsdkidl.idl
+@@ -2983,7 +2983,7 @@ interface IWMProfileManager2 : IWMProfileManager
+     // so be sure to set this to the latest version if that is the desired
+     // result.
+     //
+-    HRESULT GetSystemProfileVersion( WMT_VERSION *pdwVersion );
++    HRESULT GetSystemProfileVersion( [out] WMT_VERSION *pdwVersion );
+     HRESULT SetSystemProfileVersion( WMT_VERSION dwVersion );
+ };
+ 
+@@ -3002,7 +3002,7 @@ interface IWMProfileManagerLanguage : IUnknown
+     // LANGID we support and the corresponding localized profile must
+     // present. Or we'll use English as default
+     //
+-    HRESULT GetUserLanguageID( WORD *wLangID );
++    HRESULT GetUserLanguageID( [out] WORD *wLangID );
+     HRESULT SetUserLanguageID( WORD wLangID );
+ };
+ 
+@@ -5297,7 +5297,7 @@ interface IWMDRMMessageParser : IUnknown
+     // the Device Certificate, Device Id and action
+     //
+     HRESULT ParseLicenseRequestMsg(
+-            [in, size_is(pbLicenseRequestMsg)] BYTE *pbLicenseRequestMsg,
++            [in, size_is(cbLicenseRequestMsg)] BYTE *pbLicenseRequestMsg,
+             [in] DWORD cbLicenseRequestMsg,
+             [out] INSSBuffer **ppDeviceCert,
+             [out] DRM_VAL16 *pDeviceSerialNumber,
+@@ -5470,7 +5470,7 @@ interface IWMReaderAccelerator : IUnknown
+ {
+     HRESULT GetCodecInterface( [in]             DWORD  dwOutputNum,
+                                [in]             REFIID riid,
+-                               [out] void     **ppvCodecInterface );
++                               [out, annotation("_COM_Outptr_")] void     **ppvCodecInterface );
+ 
+     HRESULT Notify( [in]  DWORD             dwOutputNum,
+                     [in]  WM_MEDIA_TYPE    *pSubtype );

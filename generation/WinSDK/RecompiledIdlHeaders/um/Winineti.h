@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 
 #include <winapifamily.h>
 
@@ -690,11 +691,17 @@ typedef enum  _HTTP_PUSH_WAIT_TYPE
     HttpPushWaitSendComplete
 } HTTP_PUSH_WAIT_TYPE;
 
+#if defined(WIN32METADATA) && defined(__clang__)
+INTERNETAPI_(VOID)
+HttpPushClose(
+    _In_ HTTP_PUSH_WAIT_HANDLE hWait
+);
+#endif
 INTERNETAPI_(DWORD)
 HttpPushEnable(
     _In_ HINTERNET hRequest,
     _In_ HTTP_PUSH_TRANSPORT_SETTING *pTransportSetting,
-    _Out_ HTTP_PUSH_WAIT_HANDLE *phWait
+    _Out_ _Win32_RAIIFree_(HttpPushClose) HTTP_PUSH_WAIT_HANDLE *phWait
 );
 
 INTERNETAPI_(DWORD)
@@ -1041,6 +1048,7 @@ URLCACHEAPI_(DWORD) CommitUrlCacheEntryBinaryBlob(
 #define INTERNET_CACHE_CONTAINER_BLOOM_FILTER (0x20)
 #define INTERNET_CACHE_CONTAINER_SHARE_READ (0x100)
 #define INTERNET_CACHE_CONTAINER_SHARE_READ_WRITE (0x300)
+_Win32_SetLastError_
 
 BOOLAPI CreateUrlCacheContainerA(
     _In_ LPCSTR Name,
@@ -1052,6 +1060,7 @@ BOOLAPI CreateUrlCacheContainerA(
     _Reserved_ LPVOID pvBuffer,
     _Reserved_ LPDWORD cbBuffer
     );
+_Win32_SetLastError_
 BOOLAPI CreateUrlCacheContainerW(
     _In_ LPCWSTR Name,
     _In_ LPCWSTR lpCachePrefix,
@@ -1067,11 +1076,13 @@ BOOLAPI CreateUrlCacheContainerW(
 #else
 #define CreateUrlCacheContainer  CreateUrlCacheContainerA
 #endif // !UNICODE
+_Win32_SetLastError_
 
 BOOLAPI DeleteUrlCacheContainerA(
     _In_ LPCSTR Name,
     _In_ DWORD dwOptions
     );
+_Win32_SetLastError_
 BOOLAPI DeleteUrlCacheContainerW(
     _In_ LPCWSTR Name,
     _In_ DWORD dwOptions
@@ -1159,6 +1170,7 @@ typedef enum {
     WININET_SYNC_MODE_AUTOMATIC,
     WININET_SYNC_MODE_DEFAULT = WININET_SYNC_MODE_AUTOMATIC
 } WININET_SYNC_MODE;
+_Win32_SetLastError_
 
 
 BOOLAPI FreeUrlCacheSpaceA(
@@ -1166,6 +1178,7 @@ BOOLAPI FreeUrlCacheSpaceA(
     _In_ DWORD dwSize,
     _In_ DWORD dwFilter
     );
+_Win32_SetLastError_
 BOOLAPI FreeUrlCacheSpaceW(
     _In_opt_ LPCWSTR lpszCachePath,
     _In_ DWORD dwSize,
@@ -1228,6 +1241,7 @@ DWORD UrlCacheGetGlobalCacheSize(
 #define CACHE_CONFIG_USER_MODE_FC                                    0x00001000
 #define CACHE_CONFIG_CONTENT_USAGE_FC                                0x00002000
 #define CACHE_CONFIG_STICKY_CONTENT_USAGE_FC                         0x00004000
+_Win32_SetLastError_
 
 BOOLAPI
 GetUrlCacheConfigInfoA(
@@ -1235,6 +1249,7 @@ GetUrlCacheConfigInfoA(
     _Reserved_ LPDWORD lpcbCacheConfigInfo,
     _In_ DWORD dwFieldControl
     );
+_Win32_SetLastError_
 BOOLAPI
 GetUrlCacheConfigInfoW(
     _Inout_ LPINTERNET_CACHE_CONFIG_INFOW lpCacheConfigInfo,
@@ -1782,12 +1797,14 @@ INTERNETAPI_(DWORD) InternetHangUp(
 #define INTERENT_GOONLINE_REFRESH  0x00000001
 #define INTERENT_GOONLINE_NOPROMPT 0x00000002
 #define INTERENT_GOONLINE_MASK     0x00000003
+_Win32_SetLastError_
 
 BOOLAPI InternetGoOnlineA(
     _In_opt_ LPCSTR lpszURL,
     _In_ HWND     hwndParent,
     _In_ DWORD    dwFlags
     );
+_Win32_SetLastError_
 
 BOOLAPI InternetGoOnlineW(
     _In_opt_ LPCWSTR lpszURL,
@@ -1801,6 +1818,7 @@ BOOLAPI InternetGoOnlineW(
 #ifdef _WINX32_
 #define InternetGoOnline  InternetGoOnlineA
 #else
+_Win32_SetLastError_
 BOOLAPI InternetGoOnline(
     _In_opt_ LPSTR   lpszURL,
     _In_ HWND     hwndParent,
@@ -1808,6 +1826,7 @@ BOOLAPI InternetGoOnline(
     );
 #endif // _WINX32_
 #endif // !UNICODE
+_Win32_SetLastError_
 
 BOOLAPI InternetAutodial(
     _In_       DWORD  dwFlags,
@@ -1821,12 +1840,15 @@ BOOLAPI InternetAutodial(
 
 
 #define INTERNET_AUTODIAL_FLAGS_MASK (INTERNET_AUTODIAL_FORCE_ONLINE | INTERNET_AUTODIAL_FORCE_UNATTENDED | INTERNET_AUTODIAL_FAILIFSECURITYCHECK | INTERNET_AUTODIAL_OVERRIDE_NET_PRESENT)
+_Win32_SetLastError_
 BOOLAPI InternetAutodialHangup(
     _Reserved_ DWORD    dwReserved);
+_Win32_SetLastError_
 
 BOOLAPI InternetGetConnectedState(
     _Out_  LPDWORD  lpdwFlags,
     _Reserved_ DWORD    dwReserved);
+_Win32_SetLastError_
 
 BOOLAPI
 InternetGetConnectedStateExA(
@@ -1835,6 +1857,7 @@ InternetGetConnectedStateExA(
     _In_ DWORD cchNameLen,
     _Reserved_ DWORD dwReserved
 );
+_Win32_SetLastError_
 
 BOOLAPI
 InternetGetConnectedStateExW(
@@ -1878,11 +1901,13 @@ ReadGuidsForConnectedNetworks(
 #define INTERNET_AUTOPROXY_INIT_ONLYQUERY 0x8
 
 #define INTERNET_AUTOPROXY_INIT_MASK (INTERNET_AUTOPROXY_INIT_DEFAULT|INTERNET_AUTOPROXY_INIT_DOWNLOADSYNC|INTERNET_AUTOPROXY_INIT_QUERYSTATE|INTERNET_AUTOPROXY_INIT_ONLYQUERY)
+_Win32_SetLastError_
 
 
 BOOLAPI InternetInitializeAutoProxyDll(
     _In_ DWORD dwReserved
     );
+_Win32_SetLastError_
 
 BOOLAPI DetectAutoProxyUrl(
     _Out_writes_(cchAutoProxyUrl) PSTR pszAutoProxyUrl,
@@ -1903,6 +1928,7 @@ BOOLAPI CreateMD5SSOHash (
 #ifdef _WINX32_
 #define InternetGetConnectedStateEx  InternetGetConnectedStateExA
 #else
+_Win32_SetLastError_
 BOOLAPI InternetGetConnectedStateEx(
     _Out_ LPDWORD lpdwFlags,
     _Out_writes_opt_(dwNameLen) LPSTR lpszConnectionName,

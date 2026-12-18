@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*++
 
 Copyright (c) Microsoft Corporation.  All rights reserved.
@@ -87,6 +88,7 @@ APIENTRY
 LZInit(
     _In_ INT hfSource
     );
+_Win32_SetLastError_
 
 _Success_(return >= 0)
 _Check_return_
@@ -96,6 +98,7 @@ GetExpandedNameA(
     _In_ LPSTR lpszSource,
     _Out_writes_(MAX_PATH) LPSTR lpszBuffer
     );
+_Win32_SetLastError_
 _Success_(return >= 0)
 _Check_return_
 INT

@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*++ BUILD Version: 0001    // Increment this if a change has global effects
 
 Copyright (c) 1991-1999  Microsoft Corporation
@@ -68,7 +69,7 @@ NetRemoteTOD (
 NET_API_STATUS NET_API_FUNCTION
 NetRemoteComputerSupports(
     IN LPCWSTR UncServerName OPTIONAL,   // Must start with "\\".
-    IN DWORD OptionsWanted,             // Set SUPPORTS_ bits wanted.
+    _Win32_AssociatedEnum_(NET_REMOTE_COMPUTER_SUPPORTS_OPTIONS) IN DWORD OptionsWanted,             // Set SUPPORTS_ bits wanted.
     OUT LPDWORD OptionsSupported        // Supported features, masked.
     );
 
@@ -151,3 +152,8 @@ typedef struct _TIME_OF_DAY_INFO {
 #pragma endregion
 
 #endif //_LMREMUTL_
+
+#ifndef _WIN32METADATA_LMREMUTL_MANUAL_28_GROUPS_
+#define _WIN32METADATA_LMREMUTL_MANUAL_28_GROUPS_
+_Win32_Enum_(NET_REMOTE_COMPUTER_SUPPORTS_OPTIONS, unsigned int, SUPPORTS_REMOTE_ADMIN_PROTOCOL, SUPPORTS_RPC, SUPPORTS_SAM_PROTOCOL, SUPPORTS_UNICODE, SUPPORTS_LOCAL);
+#endif

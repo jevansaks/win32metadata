@@ -54,6 +54,10 @@ extern "C"{
 /* interface __MIDL_itf_wtypes_0000_0000 */
 /* [local] */ 
 
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] tagSTGC;
+enum [[clang::flag_enum]] VARENUM;
+#endif
 //+-------------------------------------------------------------------------
 //
 //  Microsoft Windows

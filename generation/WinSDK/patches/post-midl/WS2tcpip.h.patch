@@ -1,0 +1,98 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h b/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h
+index e67b9cb2..607c126b 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/WS2tcpip.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ /*
+ **  WS2TCPIP.H - WinSock2 Extension for TCP/IP protocols
+ **
+@@ -114,6 +115,7 @@ typedef ADDRINFOEXA     ADDRINFOEX, *PADDRINFOEX;
+ #ifdef __cplusplus
+ extern "C" {
+ #endif
++_Win32_SetLastError_
+ 
+ WINSOCK_API_LINKAGE
+ INT
+@@ -392,6 +394,7 @@ INT
+ #endif
+ 
+ #endif
++_Win32_SetLastError_
+ 
+ WINSOCK_API_LINKAGE
+ VOID
+@@ -494,6 +497,7 @@ void
+ #endif
+ 
+ typedef int socklen_t;
++_Win32_SetLastError_
+ 
+ WINSOCK_API_LINKAGE
+ INT
+@@ -567,6 +571,7 @@ INT
+ 
+ 
+ #if (NTDDI_VERSION >= NTDDI_VISTA)
++_Win32_SetLastError_
+ WINSOCK_API_LINKAGE
+ INT
+ WSAAPI
+@@ -587,6 +592,7 @@ InetPtonW(
+     _When_(Family == AF_INET6, _Out_writes_bytes_(sizeof(IN6_ADDR)))
+                                               PVOID           pAddrBuf
+     );
++_Win32_SetLastError_
+ 
+ PCSTR
+ WSAAPI
+@@ -1224,6 +1230,7 @@ WSASetReceivedProcessorOption(
+ #ifdef _SECURE_SOCKET_TYPES_DEFINED_
+ #pragma region Desktop Family or AppRuntime Package
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_PKG_APPRUNTIME)
++_Win32_SetLastError_
+ 
+ //
+ // Secure socket API definitions
+@@ -1239,6 +1246,7 @@ WSASetSocketSecurity (
+    _In_opt_ LPWSAOVERLAPPED Overlapped,
+    _In_opt_ LPWSAOVERLAPPED_COMPLETION_ROUTINE CompletionRoutine
+ );
++_Win32_SetLastError_
+ 
+ WINSOCK_API_LINKAGE
+ INT
+@@ -1252,6 +1260,7 @@ WSAQuerySocketSecurity (
+    _In_opt_ LPWSAOVERLAPPED Overlapped,
+    _In_opt_ LPWSAOVERLAPPED_COMPLETION_ROUTINE CompletionRoutine
+ );
++_Win32_SetLastError_
+ 
+ WINSOCK_API_LINKAGE
+ INT
+@@ -1263,6 +1272,7 @@ WSASetSocketPeerTargetName (
+    _In_opt_ LPWSAOVERLAPPED Overlapped,
+    _In_opt_ LPWSAOVERLAPPED_COMPLETION_ROUTINE CompletionRoutine
+ );
++_Win32_SetLastError_
+ 
+ WINSOCK_API_LINKAGE
+ INT
+@@ -1274,6 +1284,7 @@ WSADeleteSocketPeerTargetName (
+    _In_opt_ LPWSAOVERLAPPED Overlapped,
+    _In_opt_ LPWSAOVERLAPPED_COMPLETION_ROUTINE CompletionRoutine
+ );
++_Win32_SetLastError_
+ 
+ WINSOCK_API_LINKAGE
+ INT
+@@ -1283,6 +1294,7 @@ WSAImpersonateSocketPeer (
+    _In_reads_bytes_opt_(PeerAddrLen) const struct sockaddr* PeerAddr,
+    _In_ ULONG PeerAddrLen
+ );
++_Win32_SetLastError_
+ 
+ WINSOCK_API_LINKAGE
+ INT

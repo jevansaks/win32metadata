@@ -204,7 +204,7 @@ EXTERN_C const IID IID_IFilter;
             /* [annotation][in] */ 
             _In_  ULONG cAttributes,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cAttributes)  const FULLPROPSPEC *aAttributes,
+            _In_reads_opt_(cAttributes)  const FULLPROPSPEC *aAttributes,
             /* [annotation][out] */ 
             _Out_  ULONG *pFlags) = 0;
         
@@ -228,7 +228,7 @@ EXTERN_C const IID IID_IFilter;
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _Out_  void **ppunk) = 0;
+            _COM_Outptr_  void **ppunk) = 0;
         
     };
     
@@ -263,7 +263,7 @@ EXTERN_C const IID IID_IFilter;
             /* [annotation][in] */ 
             _In_  ULONG cAttributes,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cAttributes)  const FULLPROPSPEC *aAttributes,
+            _In_reads_opt_(cAttributes)  const FULLPROPSPEC *aAttributes,
             /* [annotation][out] */ 
             _Out_  ULONG *pFlags);
         
@@ -289,13 +289,13 @@ EXTERN_C const IID IID_IFilter;
         
         DECLSPEC_XFGVIRT(IFilter, BindRegion)
         /* [local] */ SCODE ( STDMETHODCALLTYPE *BindRegion )( 
-            IFilter * This,
+            __RPC__in IFilter * This,
             /* [annotation][in] */ 
             _In_  FILTERREGION origPos,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _Out_  void **ppunk);
+            _COM_Outptr_  void **ppunk);
         
         END_INTERFACE
     } IFilterVtbl;
@@ -384,7 +384,7 @@ EXTERN_C const IID IID_IPixelFilter;
             /* [annotation][in] */ 
             _In_  FLOAT scalingFactor,
             /* [annotation][unique][in] */ 
-            _In_  const RECT *sourceRect,
+            _In_opt_  const RECT *sourceRect,
             /* [annotation][in] */ 
             _In_  ULONG pixelBufferSize,
             /* [annotation][size_is][out] */ 
@@ -423,7 +423,7 @@ EXTERN_C const IID IID_IPixelFilter;
             /* [annotation][in] */ 
             _In_  ULONG cAttributes,
             /* [annotation][unique][size_is][in] */ 
-            _In_reads_(cAttributes)  const FULLPROPSPEC *aAttributes,
+            _In_reads_opt_(cAttributes)  const FULLPROPSPEC *aAttributes,
             /* [annotation][out] */ 
             _Out_  ULONG *pFlags);
         
@@ -449,13 +449,13 @@ EXTERN_C const IID IID_IPixelFilter;
         
         DECLSPEC_XFGVIRT(IFilter, BindRegion)
         /* [local] */ SCODE ( STDMETHODCALLTYPE *BindRegion )( 
-            IPixelFilter * This,
+            __RPC__in IPixelFilter * This,
             /* [annotation][in] */ 
             _In_  FILTERREGION origPos,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][out] */ 
-            _Out_  void **ppunk);
+            _COM_Outptr_  void **ppunk);
         
         DECLSPEC_XFGVIRT(IPixelFilter, GetImageInfo)
         HRESULT ( STDMETHODCALLTYPE *GetImageInfo )( 
@@ -469,7 +469,7 @@ EXTERN_C const IID IID_IPixelFilter;
             /* [annotation][in] */ 
             _In_  FLOAT scalingFactor,
             /* [annotation][unique][in] */ 
-            _In_  const RECT *sourceRect,
+            _In_opt_  const RECT *sourceRect,
             /* [annotation][in] */ 
             _In_  ULONG pixelBufferSize,
             /* [annotation][size_is][out] */ 

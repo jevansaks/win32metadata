@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*****************************************************************************\
 *                                                                             *
 * scrnsave.h    Windows NT 3.1 screensaver defines and definitions.           *
@@ -127,6 +128,7 @@ LRESULT WINAPI DefScreenSaverProc (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lP
  * ScreenSaverConfigure to allow the main function to access it...
  */
 BOOL WINAPI ScreenSaverConfigureDialog (HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
+_Win32_SetLastError_
 
 /* To allow the programmer the ability to register child control windows, this
  * function is called prior to the creation of the dialog box.  Any

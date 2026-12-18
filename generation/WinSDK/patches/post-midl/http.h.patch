@@ -1,0 +1,231 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/http.h b/generation/WinSDK/RecompiledIdlHeaders/um/http.h
+index 75abc5a5..c056302e 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/http.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/http.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ 
+ 
+ /*++
+@@ -79,6 +80,11 @@ extern "C" {
+ #define HTTP_INITIALIZE_CONFIG          0x00000002
+ #define HTTP_DEMAND_CBT                 0x00000004
+ 
++#ifndef _WIN32METADATA_HTTP_HTTPINIT_1_GROUPS_
++#define _WIN32METADATA_HTTP_HTTPINIT_1_GROUPS_
++_Win32_FlagsEnum_(HTTP_INITIALIZE, unsigned int, HTTP_INITIALIZE_CONFIG, HTTP_INITIALIZE_SERVER);
++#endif
++
+ 
+ #if _WIN32_WINNT >= 0x0600
+ 
+@@ -3002,7 +3008,7 @@ ULONG
+ WINAPI
+ HttpInitialize(
+     IN HTTPAPI_VERSION Version,
+-    IN ULONG Flags,
++    _Win32_AssociatedEnum_(HTTP_INITIALIZE) IN ULONG Flags,
+     _Reserved_ IN OUT PVOID pReserved
+     );
+ 
+@@ -3012,7 +3018,7 @@ HTTPAPI_LINKAGE
+ ULONG
+ WINAPI
+ HttpTerminate(
+-    IN ULONG Flags,
++    _Win32_AssociatedEnum_(HTTP_INITIALIZE) IN ULONG Flags,
+     _Reserved_ IN OUT PVOID pReserved
+     );
+ 
+@@ -3037,6 +3043,13 @@ HttpCreateHttpHandle(
+ 
+ #if _WIN32_WINNT >= 0x0600
+ 
++HTTPAPI_LINKAGE
++ULONG
++WINAPI
++HttpCloseRequestQueue(
++    IN HANDLE RequestQueueHandle
++    );
++
+ //
+ // Extended Request Queue manipulation APIs.
+ //
+@@ -3049,17 +3062,10 @@ ULONG
+ WINAPI
+ HttpCreateRequestQueue(
+     IN HTTPAPI_VERSION Version,
+-    IN PCWSTR Name OPTIONAL,
+-    IN PSECURITY_ATTRIBUTES SecurityAttributes OPTIONAL,
+-    IN ULONG Flags OPTIONAL,
+-    OUT PHANDLE RequestQueueHandle
+-    );
+-
+-HTTPAPI_LINKAGE
+-ULONG
+-WINAPI
+-HttpCloseRequestQueue(
+-    IN HANDLE RequestQueueHandle
++    _In_opt_ IN PCWSTR Name OPTIONAL,
++    _In_opt_ IN PSECURITY_ATTRIBUTES SecurityAttributes OPTIONAL,
++    _In_opt_ IN ULONG Flags OPTIONAL,
++    _Out_ _Win32_RAIIFree_(HttpCloseRequestQueue, 0) OUT PHANDLE RequestQueueHandle
+     );
+ 
+ HTTPAPI_LINKAGE
+@@ -3134,10 +3140,10 @@ HttpReceiveClientCertificate(
+     IN HANDLE RequestQueueHandle,
+     IN HTTP_CONNECTION_ID ConnectionId,
+     IN ULONG Flags,
+-    _Out_writes_bytes_to_(SslClientCertInfoSize, *BytesReceived) PHTTP_SSL_CLIENT_CERT_INFO SslClientCertInfo,
++    _Win32_ContainsInteriorPointers_ _Out_writes_bytes_to_(SslClientCertInfoSize, *BytesReceived) PHTTP_SSL_CLIENT_CERT_INFO SslClientCertInfo,
+     IN ULONG SslClientCertInfoSize,
+     _Out_opt_ PULONG BytesReceived,
+-    IN LPOVERLAPPED Overlapped OPTIONAL
++    _Inout_opt_ _Win32_Retained_ IN LPOVERLAPPED Overlapped OPTIONAL
+     );
+ 
+ #if _WIN32_WINNT >= 0x0600
+@@ -3297,12 +3303,11 @@ HttpReceiveHttpRequest(
+     IN HANDLE RequestQueueHandle,
+     IN HTTP_REQUEST_ID RequestId,
+     IN ULONG Flags,
+-    _Out_writes_bytes_to_(RequestBufferLength, *BytesReturned) PHTTP_REQUEST RequestBuffer,
++    _Win32_ContainsInteriorPointers_ _Out_writes_bytes_to_(RequestBufferLength, *BytesReturned) PHTTP_REQUEST RequestBuffer,
+     IN ULONG RequestBufferLength,
+     _Out_opt_ PULONG BytesReturned,
+-    IN LPOVERLAPPED Overlapped OPTIONAL
++    _Inout_opt_ _Win32_Retained_ IN LPOVERLAPPED Overlapped OPTIONAL
+     );
+-
+ HTTPAPI_LINKAGE
+ ULONG
+ WINAPI
+@@ -3313,7 +3318,7 @@ HttpReceiveRequestEntityBody(
+     _Out_writes_bytes_to_(EntityBufferLength, *BytesReturned) PVOID EntityBuffer,
+     IN ULONG EntityBufferLength,
+     _Out_opt_ PULONG BytesReturned,
+-    IN LPOVERLAPPED Overlapped OPTIONAL
++    _Inout_opt_ _Win32_Retained_ IN LPOVERLAPPED Overlapped OPTIONAL
+     );
+ 
+ #if _WIN32_WINNT >= 0x0600
+@@ -3326,12 +3331,12 @@ HttpSendHttpResponse(
+     IN HTTP_REQUEST_ID RequestId,
+     IN ULONG Flags,
+     IN PHTTP_RESPONSE HttpResponse,
+-    IN PHTTP_CACHE_POLICY CachePolicy OPTIONAL,
+-    OUT PULONG BytesSent OPTIONAL,
++    _In_opt_ IN PHTTP_CACHE_POLICY CachePolicy OPTIONAL,
++    _Out_opt_ OUT PULONG BytesSent OPTIONAL,
+     _Reserved_ PVOID Reserved1,
+     _Reserved_ ULONG Reserved2,
+-    IN LPOVERLAPPED Overlapped OPTIONAL,
+-    IN PHTTP_LOG_DATA LogData OPTIONAL
++    _Inout_opt_ _Win32_Retained_ IN LPOVERLAPPED Overlapped OPTIONAL,
++    _In_opt_ IN PHTTP_LOG_DATA LogData OPTIONAL
+     );
+ 
+ #else // _WIN32_WINNT >= 0x0600
+@@ -3363,13 +3368,13 @@ HttpSendResponseEntityBody(
+     IN HANDLE RequestQueueHandle,
+     IN HTTP_REQUEST_ID RequestId,
+     IN ULONG Flags,
+-    IN USHORT EntityChunkCount OPTIONAL,
++    _In_opt_ IN USHORT EntityChunkCount OPTIONAL,
+     _In_reads_opt_(EntityChunkCount) PHTTP_DATA_CHUNK EntityChunks,
+-    OUT PULONG BytesSent OPTIONAL,
++    _Out_opt_ OUT PULONG BytesSent OPTIONAL,
+     _Reserved_ PVOID Reserved1 OPTIONAL,
+     _Reserved_ ULONG Reserved2 OPTIONAL,
+-    IN LPOVERLAPPED Overlapped OPTIONAL,
+-    IN PHTTP_LOG_DATA LogData OPTIONAL
++    _Inout_opt_ _Win32_Retained_ IN LPOVERLAPPED Overlapped OPTIONAL,
++    _In_opt_ IN PHTTP_LOG_DATA LogData OPTIONAL
+     );
+ 
+ #else // _WIN32_WINNT >= 0x0600
+@@ -3411,7 +3416,7 @@ WINAPI
+ HttpWaitForDisconnect(
+     IN HANDLE RequestQueueHandle,
+     IN HTTP_CONNECTION_ID ConnectionId,
+-    IN LPOVERLAPPED Overlapped OPTIONAL
++    _Inout_opt_ _Win32_Retained_ IN LPOVERLAPPED Overlapped OPTIONAL
+     );
+ 
+ #if _WIN32_WINNT >= 0x0600
+@@ -3422,25 +3427,23 @@ WINAPI
+ HttpWaitForDisconnectEx(
+     IN HANDLE RequestQueueHandle,
+     IN HTTP_CONNECTION_ID ConnectionId,
+-    _Reserved_ IN ULONG Reserved OPTIONAL,
+-    IN LPOVERLAPPED Overlapped OPTIONAL
++    _Reserved_ _In_opt_ IN ULONG Reserved OPTIONAL,
++    _Inout_opt_ _Win32_Retained_ IN LPOVERLAPPED Overlapped OPTIONAL
+     );
+-
+ HTTPAPI_LINKAGE
+ ULONG
+ WINAPI
+ HttpCancelHttpRequest(
+     IN HANDLE RequestQueueHandle,
+     IN HTTP_REQUEST_ID RequestId,
+-    IN LPOVERLAPPED Overlapped OPTIONAL
++    _Inout_opt_ _Win32_Retained_ IN LPOVERLAPPED Overlapped OPTIONAL
+     );
+-
+ HTTPAPI_LINKAGE
+ ULONG
+ WINAPI
+ HttpWaitForDemandStart(
+     IN HANDLE RequestQueueHandle,
+-    IN LPOVERLAPPED Overlapped OPTIONAL
++    _Inout_opt_ _Win32_Retained_ IN LPOVERLAPPED Overlapped OPTIONAL
+     );
+ 
+ BOOL
+@@ -3484,9 +3487,8 @@ HttpFlushResponseCache(
+     IN HANDLE RequestQueueHandle,
+     IN PCWSTR UrlPrefix,
+     IN ULONG Flags,
+-    IN LPOVERLAPPED Overlapped OPTIONAL
++    _Inout_opt_ _Win32_Retained_ IN LPOVERLAPPED Overlapped OPTIONAL
+     );
+-
+ HTTPAPI_LINKAGE
+ ULONG
+ WINAPI
+@@ -3495,20 +3497,19 @@ HttpAddFragmentToCache(
+     IN PCWSTR UrlPrefix,
+     IN PHTTP_DATA_CHUNK DataChunk,
+     IN PHTTP_CACHE_POLICY CachePolicy,
+-    IN LPOVERLAPPED Overlapped OPTIONAL
++    _Inout_opt_ _Win32_Retained_ IN LPOVERLAPPED Overlapped OPTIONAL
+     );
+-
+ HTTPAPI_LINKAGE
+ ULONG
+ WINAPI
+ HttpReadFragmentFromCache(
+     IN HANDLE RequestQueueHandle,
+     IN PCWSTR UrlPrefix,
+-    IN PHTTP_BYTE_RANGE ByteRange OPTIONAL,
++    _In_opt_ IN PHTTP_BYTE_RANGE ByteRange OPTIONAL,
+     _Out_writes_bytes_to_(BufferLength, *BytesRead) PVOID Buffer,
+     IN ULONG BufferLength,
+     _Out_opt_ PULONG BytesRead,
+-    IN LPOVERLAPPED Overlapped OPTIONAL
++    _Inout_opt_ _Win32_Retained_ IN LPOVERLAPPED Overlapped OPTIONAL
+     );
+ 
+ //
+@@ -3556,7 +3557,7 @@ HttpQueryServiceConfiguration(
+     _In_ HTTP_SERVICE_CONFIG_ID ConfigId,
+     _In_reads_bytes_opt_(InputLength) PVOID pInput,
+     _In_ ULONG InputLength,
+-    _Out_writes_bytes_to_opt_(OutputLength, *pReturnLength) PVOID pOutput,
++    _Win32_ContainsInteriorPointers_ _Out_writes_bytes_to_opt_(OutputLength, *pReturnLength) PVOID pOutput,
+     _In_ ULONG OutputLength,
+     _Out_opt_ PULONG pReturnLength,
+     _Reserved_ LPOVERLAPPED pOverlapped

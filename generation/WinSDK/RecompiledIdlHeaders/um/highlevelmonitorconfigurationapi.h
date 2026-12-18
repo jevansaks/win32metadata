@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 //
 //    Copyright (C) Microsoft.  All rights reserved.
 //
@@ -115,16 +116,19 @@ _BOOL WINAPI GetMonitorCapabilities
     _Out_ LPDWORD pdwMonitorCapabilities, 
     _Out_ LPDWORD pdwSupportedColorTemperatures 
     );
+_Win32_SetLastError_
 
 /******************************************************************************
     Monitor setting persistence functions 
 ******************************************************************************/
 _BOOL WINAPI SaveCurrentMonitorSettings( HANDLE hMonitor );
+_Win32_SetLastError_
 
 /******************************************************************************
     Monitor meta-data functions
 ******************************************************************************/
 _BOOL WINAPI GetMonitorTechnologyType( HANDLE hMonitor, LPMC_DISPLAY_TECHNOLOGY_TYPE pdtyDisplayTechnologyType );
+_Win32_SetLastError_
 
 /******************************************************************************
     Monitor image calibration functions 
@@ -136,6 +140,7 @@ _BOOL WINAPI GetMonitorBrightness
     _Out_ LPDWORD pdwCurrentBrightness, 
     _Out_ LPDWORD pdwMaximumBrightness 
     );
+_Win32_SetLastError_
 _BOOL WINAPI GetMonitorContrast
     ( 
     HANDLE hMonitor, 
@@ -143,7 +148,9 @@ _BOOL WINAPI GetMonitorContrast
     _Out_ LPDWORD pdwCurrentContrast, 
     _Out_ LPDWORD pdwMaximumContrast 
     );
+_Win32_SetLastError_
 _BOOL WINAPI GetMonitorColorTemperature( HANDLE hMonitor, _Out_ LPMC_COLOR_TEMPERATURE pctCurrentColorTemperature );
+_Win32_SetLastError_
 _BOOL WINAPI GetMonitorRedGreenOrBlueDrive
     ( 
     HANDLE hMonitor, 
@@ -152,6 +159,7 @@ _BOOL WINAPI GetMonitorRedGreenOrBlueDrive
     _Out_ LPDWORD pdwCurrentDrive,
     _Out_ LPDWORD pdwMaximumDrive
     );
+_Win32_SetLastError_
 _BOOL WINAPI GetMonitorRedGreenOrBlueGain
     ( 
     HANDLE hMonitor, 
@@ -160,13 +168,18 @@ _BOOL WINAPI GetMonitorRedGreenOrBlueGain
     _Out_ LPDWORD pdwCurrentGain,
     _Out_ LPDWORD pdwMaximumGain
     );
+_Win32_SetLastError_
 
 _BOOL WINAPI SetMonitorBrightness( HANDLE hMonitor, DWORD dwNewBrightness );
+_Win32_SetLastError_
 _BOOL WINAPI SetMonitorContrast( HANDLE hMonitor, DWORD dwNewContrast );
+_Win32_SetLastError_
 _BOOL WINAPI SetMonitorColorTemperature( HANDLE hMonitor, MC_COLOR_TEMPERATURE ctCurrentColorTemperature );
 _BOOL WINAPI SetMonitorRedGreenOrBlueDrive( HANDLE hMonitor, MC_DRIVE_TYPE dtDriveType, DWORD dwNewDrive );
 _BOOL WINAPI SetMonitorRedGreenOrBlueGain( HANDLE hMonitor, MC_GAIN_TYPE gtGainType, DWORD dwNewGain );
+_Win32_SetLastError_
 _BOOL WINAPI DegaussMonitor( HANDLE hMonitor );
+_Win32_SetLastError_
 
 /******************************************************************************
     Monitor image size and position calibration functions 
@@ -179,6 +192,7 @@ _BOOL WINAPI GetMonitorDisplayAreaSize
     _Out_ LPDWORD pdwCurrentWidthOrHeight,
     _Out_ LPDWORD pdwMaximumWidthOrHeight
     );
+_Win32_SetLastError_
 _BOOL WINAPI GetMonitorDisplayAreaPosition
     ( 
     HANDLE hMonitor, 
@@ -187,23 +201,27 @@ _BOOL WINAPI GetMonitorDisplayAreaPosition
     _Out_ LPDWORD pdwCurrentPosition,
     _Out_ LPDWORD pdwMaximumPosition
     );
+_Win32_SetLastError_
 _BOOL WINAPI SetMonitorDisplayAreaSize
     (
     HANDLE hMonitor,
     MC_SIZE_TYPE stSizeType,
     DWORD dwNewDisplayAreaWidthOrHeight
     );
+_Win32_SetLastError_
 _BOOL WINAPI SetMonitorDisplayAreaPosition
     (
     HANDLE hMonitor,
     MC_POSITION_TYPE ptPositionType, 
     DWORD dwNewPosition
     );
+_Win32_SetLastError_
 
 /******************************************************************************
     Restore to defaults functions
 ******************************************************************************/
 _BOOL WINAPI RestoreMonitorFactoryColorDefaults( HANDLE hMonitor );
+_Win32_SetLastError_
 _BOOL WINAPI RestoreMonitorFactoryDefaults( HANDLE hMonitor );
 
 #pragma pack( pop )

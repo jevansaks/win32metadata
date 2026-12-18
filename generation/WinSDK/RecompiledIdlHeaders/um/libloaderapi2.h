@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /********************************************************************************
 *                                                                               *
 * libloaderapi2.h -- ApiSet Contract for api-ms-win-core-libraryloader-l2       *
@@ -45,6 +46,7 @@ LoadPackagedLibrary(
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
 #if (_WIN32_WINNT >= 0x0602)
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL

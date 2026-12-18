@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /********************************************************************************
 *                                                                               *
 * realtimeapi.h -- ApiSet Contract for api-ms-win-core-realtime-l1              *
@@ -25,6 +26,7 @@ extern "C" {
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
 #if (_WIN32_WINNT >= 0x0600)
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL
@@ -33,6 +35,7 @@ QueryThreadCycleTime(
     _In_ HANDLE ThreadHandle,
     _Out_ PULONG64 CycleTime
     );
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL
@@ -41,6 +44,7 @@ QueryProcessCycleTime(
     _In_ HANDLE ProcessHandle,
     _Out_ PULONG64 CycleTime
     );
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL

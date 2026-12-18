@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 //
 //    Copyright (C) Microsoft.  All rights reserved.
 //
@@ -39,6 +40,7 @@ typedef struct _PHYSICAL_MONITOR
     HANDLE hPhysicalMonitor;
     WCHAR szPhysicalMonitorDescription[PHYSICAL_MONITOR_DESCRIPTION_SIZE];
 } PHYSICAL_MONITOR, *LPPHYSICAL_MONITOR;
+_Win32_SetLastError_
 
 /******************************************************************************
     Physical Monitor Enumeration Functions
@@ -53,6 +55,7 @@ HRESULT WINAPI GetNumberOfPhysicalMonitorsFromIDirect3DDevice9
     _In_ IDirect3DDevice9* pDirect3DDevice9,
     _Out_ LPDWORD pdwNumberOfPhysicalMonitors
     );
+_Win32_SetLastError_
 
 _BOOL WINAPI GetPhysicalMonitorsFromHMONITOR
     ( 
@@ -66,8 +69,10 @@ HRESULT WINAPI GetPhysicalMonitorsFromIDirect3DDevice9
     _In_ DWORD dwPhysicalMonitorArraySize,
     _Out_writes_(dwPhysicalMonitorArraySize) LPPHYSICAL_MONITOR pPhysicalMonitorArray
     );
+_Win32_SetLastError_
 
 _BOOL WINAPI DestroyPhysicalMonitor( _In_ HANDLE hMonitor );
+_Win32_SetLastError_
 _BOOL WINAPI DestroyPhysicalMonitors
     ( 
     _In_ DWORD dwPhysicalMonitorArraySize,

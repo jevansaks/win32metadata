@@ -1,0 +1,146 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h b/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h
+index 23be69c9..88bee223 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/mscat.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ //+-------------------------------------------------------------------------
+ //
+ //  Microsoft Windows
+@@ -236,9 +237,9 @@ typedef void (WINAPI *PFN_CDF_PARSE_ERROR_CALLBACK)(IN DWORD dwErrorArea,
+ //
+ 
+ extern HANDLE WINAPI CryptCATOpen(_In_        LPWSTR pwszFileName,
+-                                  IN          DWORD fdwOpenFlags,
++                                  _Win32_AssociatedEnum_(CRYPTCAT_OPEN_FLAGS) IN          DWORD fdwOpenFlags,
+                                   IN OPTIONAL HCRYPTPROV hProv,
+-                                  IN OPTIONAL DWORD dwPublicVersion,
++                                  _Win32_AssociatedEnum_(CRYPTCAT_VERSION) IN OPTIONAL DWORD dwPublicVersion,
+                                   IN OPTIONAL DWORD dwEncodingType);
+ 
+ // WOB #1496767
+@@ -292,6 +293,7 @@ extern CRYPTCATSTORE * WINAPI CryptCATStoreFromHandle(IN HANDLE hCatalog);
+ //      ERROR_INVALID_PARAMETER:        an input parameter is incorrect
+ //
+ extern HANDLE WINAPI CryptCATHandleFromStore(IN CRYPTCATSTORE *pCatStore);
++_Win32_SetLastError_
+ 
+ 
+ /////////////////////////////////////////////////////////////////////////////
+@@ -322,6 +324,7 @@ extern BOOL WINAPI CryptCATPersistStore(IN HANDLE hCatalog);
+ //
+ extern CRYPTCATATTRIBUTE * WINAPI CryptCATGetCatAttrInfo(IN HANDLE hCatalog,
+                                                          _In_ LPWSTR pwszReferenceTag);
++_Win32_SetLastError_
+ 
+ /////////////////////////////////////////////////////////////////////////////
+ //
+@@ -407,6 +410,7 @@ extern CRYPTCATMEMBER * WINAPI CryptCATAllocSortedMemberInfo(IN HANDLE hCatalog,
+ //
+ extern void WINAPI CryptCATFreeSortedMemberInfo(IN HANDLE hCatalog, 
+                                                       IN CRYPTCATMEMBER *pCatMember);
++_Win32_SetLastError_
+ 
+ /////////////////////////////////////////////////////////////////////////////
+ //
+@@ -421,6 +425,7 @@ extern void WINAPI CryptCATFreeSortedMemberInfo(IN HANDLE hCatalog,
+ extern CRYPTCATATTRIBUTE * WINAPI CryptCATGetAttrInfo(IN HANDLE hCatalog,
+                                                       IN CRYPTCATMEMBER *pCatMember,
+                                                       _In_ LPWSTR pwszReferenceTag);
++_Win32_SetLastError_
+ 
+ /////////////////////////////////////////////////////////////////////////////
+ //
+@@ -444,6 +449,7 @@ extern CRYPTCATMEMBER * WINAPI CryptCATPutMemberInfo(IN HANDLE hCatalog,
+                                                      IN          DWORD dwCertVersion,
+                                                      IN          DWORD cbSIPIndirectData,
+                                                      IN          BYTE *pbSIPIndirectData);
++_Win32_SetLastError_
+ 
+ /////////////////////////////////////////////////////////////////////////////
+ //
+@@ -594,6 +600,7 @@ extern CRYPTCATATTRIBUTE *WINAPI CryptCATCDFEnumAttributes(IN          CRYPTCATC
+ //
+ extern BOOL WINAPI      IsCatalogFile(IN OPTIONAL HANDLE hFile,
+                                       _In_opt_z_ WCHAR *pwszFileName);
++_Win32_SetLastError_
+ 
+ 
+ //////////////////////////////////////////////////////////////////////////
+@@ -683,6 +690,7 @@ extern BOOL WINAPI CryptCATAdminAcquireContext(
+ //
+ //  
+ #if (NTDDI_VERSION >= NTDDI_WIN8) 
++_Win32_SetLastError_
+ _Success_(return != FALSE)
+ extern BOOL WINAPI CryptCATAdminAcquireContext2(
+     _Out_       HCATADMIN   *phCatAdmin,
+@@ -730,6 +738,7 @@ extern BOOL WINAPI      CryptCATAdminReleaseContext(IN HCATADMIN hCatAdmin,
+ extern BOOL WINAPI CryptCATAdminReleaseCatalogContext(IN HCATADMIN hCatAdmin,
+                                                       IN HCATINFO hCatInfo,
+                                                       IN DWORD dwFlags);
++_Win32_SetLastError_
+ 
+ //////////////////////////////////////////////////////////////////////////
+ //
+@@ -828,6 +837,7 @@ extern BOOL WINAPI CryptCATAdminCalcHashFromFileHandle(
+ //      zero.
+ //
+ #if (NTDDI_VERSION >= NTDDI_WIN8)
++_Win32_SetLastError_
+ _Success_(return != FALSE)
+ extern BOOL WINAPI CryptCATAdminCalcHashFromFileHandle2(
+     _In_        HCATADMIN   hCatAdmin,
+@@ -872,6 +882,7 @@ extern BOOL WINAPI CryptCATAdminCalcHashFromFileHandle2(
+ //
+ 
+ #if (NTDDI_VERSION < NTDDI_WINBLUE)
++_Win32_SetLastError_
+ extern HCATINFO WINAPI CryptCATAdminAddCatalog(
+     _In_ HCATADMIN hCatAdmin,
+     _In_ PWSTR pwszCatalogFile,
+@@ -879,6 +890,7 @@ extern HCATINFO WINAPI CryptCATAdminAddCatalog(
+     _Reserved_ DWORD dwFlags
+     );
+ #else
++_Win32_SetLastError_
+ extern HCATINFO WINAPI CryptCATAdminAddCatalog(
+     _In_ HCATADMIN hCatAdmin,
+     _In_ PWSTR pwszCatalogFile,
+@@ -886,6 +898,7 @@ extern HCATINFO WINAPI CryptCATAdminAddCatalog(
+     _In_ DWORD dwFlags
+     );
+ #endif //#if (NTDDI_VERSION < NTDDI_WINBLUE)
++_Win32_SetLastError_
+ 
+ //////////////////////////////////////////////////////////////////////////
+ //
+@@ -909,6 +922,7 @@ extern HCATINFO WINAPI CryptCATAdminAddCatalog(
+ extern BOOL WINAPI CryptCATAdminRemoveCatalog(IN HCATADMIN hCatAdmin,
+                                               IN LPCWSTR pwszCatalogFile,
+                                               IN DWORD dwFlags);
++_Win32_SetLastError_
+ 
+ //////////////////////////////////////////////////////////////////////////
+ //
+@@ -936,6 +950,7 @@ extern BOOL WINAPI CryptCATCatalogInfoFromContext(
+     _Inout_ CATALOG_INFO *psCatInfo,
+     _In_    DWORD dwFlags
+     );
++_Win32_SetLastError_
+ 
+ //////////////////////////////////////////////////////////////////////////
+ //
+@@ -1003,3 +1018,11 @@ extern BOOL WINAPI CryptCATAdminPauseServiceForBackup(IN DWORD dwFlags,
+ 
+ #endif // MSCAT_H
+ 
++#ifndef _WIN32METADATA_MSCAT_SECURITY_SYSTEM_91_GROUPS_
++#define _WIN32METADATA_MSCAT_SECURITY_SYSTEM_91_GROUPS_
++_Win32_Enum_(CRYPTCAT_VERSION, unsigned int, CRYPTCAT_VERSION_1, CRYPTCAT_VERSION_2);
++_Win32_FlagsEnum_(CRYPTCAT_OPEN_FLAGS, unsigned int, CRYPTCAT_OPEN_ALWAYS, CRYPTCAT_OPEN_CREATENEW, CRYPTCAT_OPEN_EXISTING, CRYPTCAT_OPEN_EXCLUDE_PAGE_HASHES, CRYPTCAT_OPEN_INCLUDE_PAGE_HASHES, CRYPTCAT_OPEN_VERIFYSIGHASH, CRYPTCAT_OPEN_NO_CONTENT_HCRYPTMSG, CRYPTCAT_OPEN_SORTED, CRYPTCAT_OPEN_FLAGS_MASK);
++_Win32_AnnotateField_(CRYPTCATSTORE::fdwStoreFlags, _Win32_AssociatedEnum_(CRYPTCAT_OPEN_FLAGS));
++_Win32_FlagsEnum_(CRYPTCATATTRIBUTE_FLAGS, unsigned int, CRYPTCAT_ATTR_AUTHENTICATED, CRYPTCAT_ATTR_UNAUTHENTICATED, CRYPTCAT_ATTR_NAMEASCII, CRYPTCAT_ATTR_NAMEOBJID, CRYPTCAT_ATTR_DATAASCII, CRYPTCAT_ATTR_DATABASE64, CRYPTCAT_ATTR_DATAREPLACE, CRYPTCAT_ATTR_NO_AUTO_COMPAT_ENTRY);
++_Win32_AnnotateField_(CRYPTCATATTRIBUTE::dwAttrTypeAndAction, _Win32_AssociatedEnum_(CRYPTCATATTRIBUTE_FLAGS));
++#endif

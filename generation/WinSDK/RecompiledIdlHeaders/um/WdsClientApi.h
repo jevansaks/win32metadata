@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*++
 
 Copyright (c) 2006 Microsoft Corporation
@@ -156,6 +157,7 @@ typedef enum _WDS_CLI_IMAGE_PARAM_TYPE
     WDS_CLI_IMAGE_PARAM_SPARSE_FILE = 1,
     WDS_CLI_IMAGE_PARAM_SUPPORTED_FIRMWARES = 2,
 } WDS_CLI_IMAGE_PARAM_TYPE, *PWDS_CLI_IMAGE_PARAM_TYPE;
+_Win32_SetLastError_
 
 //
 // Session functions

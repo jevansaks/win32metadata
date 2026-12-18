@@ -79,6 +79,9 @@ extern "C"{
 /* interface __MIDL_itf_mmstream_0000_0000 */
 /* [local] */ 
 
+#if defined(WIN32METADATA) && defined(__clang__) && defined(__cplusplus)
+enum [[clang::flag_enum]] __MIDL___MIDL_itf_mmstream_0000_0000_0004;
+#endif
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -226,7 +229,7 @@ EXTERN_C const IID IID_IMultiMediaStream;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IMultiMediaStream * This,
+            __RPC__in IMultiMediaStream * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -234,15 +237,15 @@ EXTERN_C const IID IID_IMultiMediaStream;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IMultiMediaStream * This);
+            __RPC__in IMultiMediaStream * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IMultiMediaStream * This);
+            __RPC__in IMultiMediaStream * This);
         
         DECLSPEC_XFGVIRT(IMultiMediaStream, GetInformation)
         HRESULT ( STDMETHODCALLTYPE *GetInformation )( 
-            IMultiMediaStream * This,
+            __RPC__in IMultiMediaStream * This,
             /* [annotation][out] */ 
             _Out_  DWORD *pdwFlags,
             /* [annotation][out] */ 
@@ -250,7 +253,7 @@ EXTERN_C const IID IID_IMultiMediaStream;
         
         DECLSPEC_XFGVIRT(IMultiMediaStream, GetMediaStream)
         HRESULT ( STDMETHODCALLTYPE *GetMediaStream )( 
-            IMultiMediaStream * This,
+            __RPC__in IMultiMediaStream * This,
             /* [annotation][in] */ 
             _In_  REFMSPID idPurpose,
             /* [annotation][out] */ 
@@ -258,7 +261,7 @@ EXTERN_C const IID IID_IMultiMediaStream;
         
         DECLSPEC_XFGVIRT(IMultiMediaStream, EnumMediaStreams)
         HRESULT ( STDMETHODCALLTYPE *EnumMediaStreams )( 
-            IMultiMediaStream * This,
+            __RPC__in IMultiMediaStream * This,
             /* [annotation][in] */ 
             _In_  long Index,
             /* [annotation][out] */ 
@@ -266,37 +269,37 @@ EXTERN_C const IID IID_IMultiMediaStream;
         
         DECLSPEC_XFGVIRT(IMultiMediaStream, GetState)
         HRESULT ( STDMETHODCALLTYPE *GetState )( 
-            IMultiMediaStream * This,
+            __RPC__in IMultiMediaStream * This,
             /* [annotation][out] */ 
             _Out_  STREAM_STATE *pCurrentState);
         
         DECLSPEC_XFGVIRT(IMultiMediaStream, SetState)
         HRESULT ( STDMETHODCALLTYPE *SetState )( 
-            IMultiMediaStream * This,
+            __RPC__in IMultiMediaStream * This,
             /* [annotation][in] */ 
             _In_  STREAM_STATE NewState);
         
         DECLSPEC_XFGVIRT(IMultiMediaStream, GetTime)
         HRESULT ( STDMETHODCALLTYPE *GetTime )( 
-            IMultiMediaStream * This,
+            __RPC__in IMultiMediaStream * This,
             /* [annotation][out] */ 
             _Out_  STREAM_TIME *pCurrentTime);
         
         DECLSPEC_XFGVIRT(IMultiMediaStream, GetDuration)
         HRESULT ( STDMETHODCALLTYPE *GetDuration )( 
-            IMultiMediaStream * This,
+            __RPC__in IMultiMediaStream * This,
             /* [annotation][out] */ 
             _Out_  STREAM_TIME *pDuration);
         
         DECLSPEC_XFGVIRT(IMultiMediaStream, Seek)
         HRESULT ( STDMETHODCALLTYPE *Seek )( 
-            IMultiMediaStream * This,
+            __RPC__in IMultiMediaStream * This,
             /* [annotation][in] */ 
             _In_  STREAM_TIME SeekTime);
         
         DECLSPEC_XFGVIRT(IMultiMediaStream, GetEndOfStreamEventHandle)
         HRESULT ( STDMETHODCALLTYPE *GetEndOfStreamEventHandle )( 
-            IMultiMediaStream * This,
+            __RPC__in IMultiMediaStream * This,
             /* [annotation][out] */ 
             _Out_  HANDLE *phEOS);
         
@@ -591,7 +594,7 @@ EXTERN_C const IID IID_IStreamSample;
         
         DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
         HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
-            IStreamSample * This,
+            __RPC__in IStreamSample * This,
             /* [annotation][in] */ 
             _In_  REFIID riid,
             /* [annotation][iid_is][out] */ 
@@ -599,21 +602,21 @@ EXTERN_C const IID IID_IStreamSample;
         
         DECLSPEC_XFGVIRT(IUnknown, AddRef)
         ULONG ( STDMETHODCALLTYPE *AddRef )( 
-            IStreamSample * This);
+            __RPC__in IStreamSample * This);
         
         DECLSPEC_XFGVIRT(IUnknown, Release)
         ULONG ( STDMETHODCALLTYPE *Release )( 
-            IStreamSample * This);
+            __RPC__in IStreamSample * This);
         
         DECLSPEC_XFGVIRT(IStreamSample, GetMediaStream)
         HRESULT ( STDMETHODCALLTYPE *GetMediaStream )( 
-            IStreamSample * This,
+            __RPC__in IStreamSample * This,
             /* [annotation][in] */ 
             _In_  IMediaStream **ppMediaStream);
         
         DECLSPEC_XFGVIRT(IStreamSample, GetSampleTimes)
         HRESULT ( STDMETHODCALLTYPE *GetSampleTimes )( 
-            IStreamSample * This,
+            __RPC__in IStreamSample * This,
             /* [annotation][out] */ 
             _Out_  STREAM_TIME *pStartTime,
             /* [annotation][out] */ 
@@ -623,7 +626,7 @@ EXTERN_C const IID IID_IStreamSample;
         
         DECLSPEC_XFGVIRT(IStreamSample, SetSampleTimes)
         HRESULT ( STDMETHODCALLTYPE *SetSampleTimes )( 
-            IStreamSample * This,
+            __RPC__in IStreamSample * This,
             /* [annotation][in] */ 
             _In_  const STREAM_TIME *pStartTime,
             /* [annotation][in] */ 
@@ -631,7 +634,7 @@ EXTERN_C const IID IID_IStreamSample;
         
         DECLSPEC_XFGVIRT(IStreamSample, Update)
         HRESULT ( STDMETHODCALLTYPE *Update )( 
-            IStreamSample * This,
+            __RPC__in IStreamSample * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][in] */ 
@@ -643,7 +646,7 @@ EXTERN_C const IID IID_IStreamSample;
         
         DECLSPEC_XFGVIRT(IStreamSample, CompletionStatus)
         HRESULT ( STDMETHODCALLTYPE *CompletionStatus )( 
-            IStreamSample * This,
+            __RPC__in IStreamSample * This,
             /* [annotation][in] */ 
             _In_  DWORD dwFlags,
             /* [annotation][in] */ 

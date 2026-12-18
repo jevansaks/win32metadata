@@ -1,0 +1,57 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/propvarutil.h b/generation/WinSDK/RecompiledIdlHeaders/um/propvarutil.h
+index 48e52747..7d12e0d9 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/propvarutil.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/propvarutil.h
+@@ -41,7 +41,11 @@ typedef _Return_type_success_(return >= 0) LONG NTSTATUS;
+ #pragma region Desktop Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
+ 
+-enum tagPSTIME_FLAGS
++enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++tagPSTIME_FLAGS
+ {
+     PSTF_UTC   = 0x00000000,
+     PSTF_LOCAL = 0x00000001,
+@@ -215,7 +219,11 @@ typedef enum
+     PVCU_YEAR    = 6
+ } PROPVAR_COMPARE_UNIT;
+ 
+-enum tagPROPVAR_COMPARE_FLAGS
++enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++tagPROPVAR_COMPARE_FLAGS
+ {
+     PVCF_DEFAULT                 = 0x00000000,   // When comparing strings, use StrCmpLogical
+     PVCF_TREATEMPTYASGREATERTHAN = 0x00000001,   // Empty/null values are greater-than non-empty values
+@@ -233,7 +241,11 @@ PSSTDAPI_(int) PropVariantCompareEx(_In_ REFPROPVARIANT propvar1, _In_ REFPROPVA
+ int PropVariantCompare(_In_ REFPROPVARIANT propvar1, _In_ REFPROPVARIANT propvar2);
+ #endif
+ 
+-enum tagPROPVAR_CHANGE_FLAGS
++enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++tagPROPVAR_CHANGE_FLAGS
+ {
+     PVCHF_DEFAULT           = 0x00000000,
+     PVCHF_NOVALUEPROP       = 0x00000001,       // Maps to VARIANT_NOVALUEPROP for VariantChangeType
+@@ -414,7 +426,11 @@ PSSTDAPI_(int) VariantCompare(_In_ REFVARIANT var1, _In_ REFVARIANT var2);
+ // propvar.caul.pElems[0] = current progress
+ // propvar.caul.pElems[1] = total progress
+ // propvar.caul.pElems[2] = DRAWPROGRESSFLAGS (see below);
+-typedef enum DRAWPROGRESSFLAGS
++typedef enum
++#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
++[[clang::flag_enum]]
++#endif
++DRAWPROGRESSFLAGS
+ {
+     DPF_NONE                = 0x0,  // No progress flags.
+     DPF_MARQUEE             = 0x1,  // The progress bar should draw in marquee mode.

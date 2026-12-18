@@ -1926,9 +1926,9 @@ EXTERN_C const IID IID_IWbemEventSink;
             /* [annotation][in] */ 
             _In_  HRESULT hResult,
             /* [annotation][unique][in] */ 
-            _In_  BSTR strParam,
+            _In_opt_  BSTR strParam,
             /* [annotation][unique][in] */ 
-            _In_  IWbemClassObject *pObjParam);
+            _In_opt_  IWbemClassObject *pObjParam);
         
         DECLSPEC_XFGVIRT(IWbemEventSink, SetSinkSecurity)
         HRESULT ( STDMETHODCALLTYPE *SetSinkSecurity )( 

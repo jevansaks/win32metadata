@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*=============================================================================
 
     Copyright (c) 2003  Microsoft Corporation
@@ -86,6 +87,7 @@ typedef struct _LOG_MANAGEMENT_CALLBACKS
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // RegisterManageableLogClient
 // 
@@ -100,6 +102,7 @@ CLFSUSER_API BOOL WINAPI RegisterManageableLogClient (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // DeregisterManageableLogClient
 // 
@@ -114,6 +117,7 @@ CLFSUSER_API BOOL WINAPI DeregisterManageableLogClient (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // ReadLogNotification
 // 
@@ -129,6 +133,7 @@ CLFSUSER_API BOOL WINAPI ReadLogNotification (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // InstallLogPolicy
 // 
@@ -142,6 +147,7 @@ CLFSUSER_API BOOL WINAPI InstallLogPolicy (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // InstallLogPolicy
 // 
@@ -156,6 +162,7 @@ CLFSUSER_API BOOL WINAPI RemoveLogPolicy (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // QueryLogPolicy
 // 
@@ -170,6 +177,7 @@ CLFSUSER_API BOOL WINAPI QueryLogPolicy (
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // SetLogFileSizeWithPolicy
 // 
@@ -178,12 +186,13 @@ CLFSUSER_API BOOL WINAPI QueryLogPolicy (
 //------------------------------------------------------------------------------
 CLFSUSER_API BOOL WINAPI SetLogFileSizeWithPolicy(
     IN  HANDLE     hLog,
-    IN  PULONGLONG pDesiredSize,
-    OUT PULONGLONG pResultingSize
+    _In_  PULONGLONG pDesiredSize,
+    _Out_ PULONGLONG pResultingSize
     );
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // HandleLogFull
 // 
@@ -199,6 +208,7 @@ CLFSUSER_API BOOL WINAPI HandleLogFull(
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // LogTailAdvanceFailure
 // 
@@ -212,6 +222,7 @@ CLFSUSER_API BOOL WINAPI LogTailAdvanceFailure(
 #endif /* _WIN32_WINNT */
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WS03)
+_Win32_SetLastError_
 //------------------------------------------------------------------------------
 // RegisterForLogWriteNotification
 // 

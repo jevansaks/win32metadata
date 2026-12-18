@@ -1,4 +1,6 @@
+#include <win32metadata_annotations.h>
 cpp_quote("#include <winapifamily.h>")
+cpp_quote("#include <win32metadata_annotations.h>")
 
 //+-------------------------------------------------------------------------
 //
@@ -350,6 +352,8 @@ interface IEnumMoniker : IUnknown
     HRESULT Clone(
         [out] IEnumMoniker **ppenum);
 }
+_Win32_AnnotateMethod_(IEnumMoniker::Next, _Win32_PreserveResult_)
+_Win32_AnnotateMethod_(IEnumMoniker::Skip, _Win32_PreserveResult_)
 
 cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */")
 #pragma endregion
@@ -494,6 +498,7 @@ interface IPersistStream : IPersist
     );
 
 }
+_Win32_AnnotateMethod_(IPersistStream::IsDirty, _Win32_PreserveResult_)
 
 [
     object,
@@ -538,7 +543,7 @@ interface IMoniker : IPersistStream
         [in, unique, annotation("_In_")] IBindCtx *pbc,
         [in, unique, annotation("_In_opt_")] IMoniker *pmkToLeft,
         [in, annotation("_In_")] REFIID riidResult,
-        [out, iid_is(riidResult), annotation("_Outptr_")] void **ppvResult);
+        [out, iid_is(riidResult), annotation("_COM_Outptr_")] void **ppvResult);
 
     [call_as(BindToObject)]
     HRESULT RemoteBindToObject(
@@ -552,7 +557,7 @@ interface IMoniker : IPersistStream
         [in, unique, annotation("_In_")] IBindCtx *pbc,
         [in, unique, annotation("_In_opt_")] IMoniker *pmkToLeft,
         [in, annotation("_In_")] REFIID riid,
-        [out, iid_is(riid), annotation("_Outptr_")] void **ppvObj);
+        [out, iid_is(riid), annotation("_COM_Outptr_")] void **ppvObj);
 
     [call_as(BindToStorage)]
     HRESULT RemoteBindToStorage(
@@ -619,6 +624,7 @@ interface IMoniker : IPersistStream
         [out] DWORD *pdwMksys);
 
 }
+_Win32_AnnotateMethod_(IMoniker::IsEqual, _Win32_PreserveResult_)
 
 cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */")
 #pragma endregion
@@ -759,7 +765,7 @@ interface IStorage : IUnknown
         [in, string] const OLECHAR * pwcsName,
         [in, unique] IStorage *pstgDest,
         [in, string] const OLECHAR *pwcsNewName,
-        [in] DWORD grfFlags);
+        [in, annotation("_In_ _Win32_AssociatedEnum_(STGMOVE)")] DWORD grfFlags);
 
     HRESULT Commit(
         [in] DWORD grfCommitFlags);
@@ -852,6 +858,7 @@ interface IPersistFile : IPersist
         [out] LPOLESTR *ppszFileName
     );
 }
+_Win32_AnnotateMethod_(IPersistFile::IsDirty, _Win32_PreserveResult_)
 
 [
     object,
@@ -895,6 +902,7 @@ interface IPersistStorage : IPersist
         void
     );
 }
+_Win32_AnnotateMethod_(IPersistStorage::IsDirty, _Win32_PreserveResult_)
 
 cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM) */")
 #pragma endregion
@@ -1018,6 +1026,7 @@ midl_pragma warning( default: 2480 )
     HRESULT Clone(
         [out] IEnumFORMATETC **ppenum);
 }
+_Win32_AnnotateMethod_(IEnumFORMATETC::Next, _Win32_PreserveResult_)
 
 [
     object,
@@ -1479,6 +1488,8 @@ interface IDataObject : IUnknown
         [out] IEnumSTATDATA **ppenumAdvise);
 
 }
+_Win32_AnnotateMethod_(IDataObject::GetCanonicalFormatEtc, _Win32_PreserveResult_)
+_Win32_AnnotateMethod_(IDataObject::QueryGetData, _Win32_PreserveResult_)
 
 cpp_quote("#endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES) */")
 #pragma endregion

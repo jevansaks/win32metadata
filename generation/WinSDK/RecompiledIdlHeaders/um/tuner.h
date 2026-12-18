@@ -16756,13 +16756,13 @@ EXTERN_C const IID IID_IESOpenMmiEvent;
         HRESULT ( STDMETHODCALLTYPE *GetEventId )( 
             __RPC__in IESOpenMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwEventId);
+            _Out_  DWORD *pdwEventId);
         
         DECLSPEC_XFGVIRT(IESEvent, GetEventType)
         HRESULT ( STDMETHODCALLTYPE *GetEventType )( 
             __RPC__in IESOpenMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pguidEventType);
+            _Out_  GUID *pguidEventType);
         
         DECLSPEC_XFGVIRT(IESEvent, SetCompletionStatus)
         HRESULT ( STDMETHODCALLTYPE *SetCompletionStatus )( 
@@ -16774,13 +16774,13 @@ EXTERN_C const IID IID_IESOpenMmiEvent;
         HRESULT ( STDMETHODCALLTYPE *GetData )( 
             __RPC__in IESOpenMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData);
+            _Out_  SAFEARRAY * *pbData);
         
         DECLSPEC_XFGVIRT(IESEvent, GetStringData)
         HRESULT ( STDMETHODCALLTYPE *GetStringData )( 
             __RPC__in IESOpenMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IESOpenMmiEvent, GetDialogNumber)
         HRESULT ( STDMETHODCALLTYPE *GetDialogNumber )( 
@@ -16920,13 +16920,13 @@ EXTERN_C const IID IID_IESCloseMmiEvent;
         HRESULT ( STDMETHODCALLTYPE *GetEventId )( 
             __RPC__in IESCloseMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwEventId);
+            _Out_  DWORD *pdwEventId);
         
         DECLSPEC_XFGVIRT(IESEvent, GetEventType)
         HRESULT ( STDMETHODCALLTYPE *GetEventType )( 
             __RPC__in IESCloseMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pguidEventType);
+            _Out_  GUID *pguidEventType);
         
         DECLSPEC_XFGVIRT(IESEvent, SetCompletionStatus)
         HRESULT ( STDMETHODCALLTYPE *SetCompletionStatus )( 
@@ -16938,13 +16938,13 @@ EXTERN_C const IID IID_IESCloseMmiEvent;
         HRESULT ( STDMETHODCALLTYPE *GetData )( 
             __RPC__in IESCloseMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData);
+            _Out_  SAFEARRAY * *pbData);
         
         DECLSPEC_XFGVIRT(IESEvent, GetStringData)
         HRESULT ( STDMETHODCALLTYPE *GetStringData )( 
             __RPC__in IESCloseMmiEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IESCloseMmiEvent, GetDialogNumber)
         HRESULT ( STDMETHODCALLTYPE *GetDialogNumber )( 
@@ -17053,13 +17053,13 @@ EXTERN_C const IID IID_IESValueUpdatedEvent;
         HRESULT ( STDMETHODCALLTYPE *GetEventId )( 
             __RPC__in IESValueUpdatedEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwEventId);
+            _Out_  DWORD *pdwEventId);
         
         DECLSPEC_XFGVIRT(IESEvent, GetEventType)
         HRESULT ( STDMETHODCALLTYPE *GetEventType )( 
             __RPC__in IESValueUpdatedEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pguidEventType);
+            _Out_  GUID *pguidEventType);
         
         DECLSPEC_XFGVIRT(IESEvent, SetCompletionStatus)
         HRESULT ( STDMETHODCALLTYPE *SetCompletionStatus )( 
@@ -17071,13 +17071,13 @@ EXTERN_C const IID IID_IESValueUpdatedEvent;
         HRESULT ( STDMETHODCALLTYPE *GetData )( 
             __RPC__in IESValueUpdatedEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData);
+            _Out_  SAFEARRAY * *pbData);
         
         DECLSPEC_XFGVIRT(IESEvent, GetStringData)
         HRESULT ( STDMETHODCALLTYPE *GetStringData )( 
             __RPC__in IESValueUpdatedEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IESValueUpdatedEvent, GetValueNames)
         HRESULT ( STDMETHODCALLTYPE *GetValueNames )( 
@@ -17198,13 +17198,13 @@ EXTERN_C const IID IID_IESRequestTunerEvent;
         HRESULT ( STDMETHODCALLTYPE *GetEventId )( 
             __RPC__in IESRequestTunerEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwEventId);
+            _Out_  DWORD *pdwEventId);
         
         DECLSPEC_XFGVIRT(IESEvent, GetEventType)
         HRESULT ( STDMETHODCALLTYPE *GetEventType )( 
             __RPC__in IESRequestTunerEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pguidEventType);
+            _Out_  GUID *pguidEventType);
         
         DECLSPEC_XFGVIRT(IESEvent, SetCompletionStatus)
         HRESULT ( STDMETHODCALLTYPE *SetCompletionStatus )( 
@@ -17216,13 +17216,13 @@ EXTERN_C const IID IID_IESRequestTunerEvent;
         HRESULT ( STDMETHODCALLTYPE *GetData )( 
             __RPC__in IESRequestTunerEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData);
+            _Out_  SAFEARRAY * *pbData);
         
         DECLSPEC_XFGVIRT(IESEvent, GetStringData)
         HRESULT ( STDMETHODCALLTYPE *GetStringData )( 
             __RPC__in IESRequestTunerEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IESRequestTunerEvent, GetPriority)
         HRESULT ( STDMETHODCALLTYPE *GetPriority )( 
@@ -17370,13 +17370,13 @@ EXTERN_C const IID IID_IESIsdbCasResponseEvent;
         HRESULT ( STDMETHODCALLTYPE *GetEventId )( 
             __RPC__in IESIsdbCasResponseEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwEventId);
+            _Out_  DWORD *pdwEventId);
         
         DECLSPEC_XFGVIRT(IESEvent, GetEventType)
         HRESULT ( STDMETHODCALLTYPE *GetEventType )( 
             __RPC__in IESIsdbCasResponseEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pguidEventType);
+            _Out_  GUID *pguidEventType);
         
         DECLSPEC_XFGVIRT(IESEvent, SetCompletionStatus)
         HRESULT ( STDMETHODCALLTYPE *SetCompletionStatus )( 
@@ -17388,13 +17388,13 @@ EXTERN_C const IID IID_IESIsdbCasResponseEvent;
         HRESULT ( STDMETHODCALLTYPE *GetData )( 
             __RPC__in IESIsdbCasResponseEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData);
+            _Out_  SAFEARRAY * *pbData);
         
         DECLSPEC_XFGVIRT(IESEvent, GetStringData)
         HRESULT ( STDMETHODCALLTYPE *GetStringData )( 
             __RPC__in IESIsdbCasResponseEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IESIsdbCasResponseEvent, GetRequestId)
         HRESULT ( STDMETHODCALLTYPE *GetRequestId )( 
@@ -17772,13 +17772,13 @@ EXTERN_C const IID IID_IESLicenseRenewalResultEvent;
         HRESULT ( STDMETHODCALLTYPE *GetEventId )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwEventId);
+            _Out_  DWORD *pdwEventId);
         
         DECLSPEC_XFGVIRT(IESEvent, GetEventType)
         HRESULT ( STDMETHODCALLTYPE *GetEventType )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pguidEventType);
+            _Out_  GUID *pguidEventType);
         
         DECLSPEC_XFGVIRT(IESEvent, SetCompletionStatus)
         HRESULT ( STDMETHODCALLTYPE *SetCompletionStatus )( 
@@ -17790,13 +17790,13 @@ EXTERN_C const IID IID_IESLicenseRenewalResultEvent;
         HRESULT ( STDMETHODCALLTYPE *GetData )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData);
+            _Out_  SAFEARRAY * *pbData);
         
         DECLSPEC_XFGVIRT(IESEvent, GetStringData)
         HRESULT ( STDMETHODCALLTYPE *GetStringData )( 
             __RPC__in IESLicenseRenewalResultEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IESLicenseRenewalResultEvent, GetCallersId)
         HRESULT ( STDMETHODCALLTYPE *GetCallersId )( 
@@ -18015,13 +18015,13 @@ EXTERN_C const IID IID_IESFileExpiryDateEvent;
         HRESULT ( STDMETHODCALLTYPE *GetEventId )( 
             __RPC__in IESFileExpiryDateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  DWORD *pdwEventId);
+            _Out_  DWORD *pdwEventId);
         
         DECLSPEC_XFGVIRT(IESEvent, GetEventType)
         HRESULT ( STDMETHODCALLTYPE *GetEventType )( 
             __RPC__in IESFileExpiryDateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  GUID *pguidEventType);
+            _Out_  GUID *pguidEventType);
         
         DECLSPEC_XFGVIRT(IESEvent, SetCompletionStatus)
         HRESULT ( STDMETHODCALLTYPE *SetCompletionStatus )( 
@@ -18033,13 +18033,13 @@ EXTERN_C const IID IID_IESFileExpiryDateEvent;
         HRESULT ( STDMETHODCALLTYPE *GetData )( 
             __RPC__in IESFileExpiryDateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  SAFEARRAY * *pbData);
+            _Out_  SAFEARRAY * *pbData);
         
         DECLSPEC_XFGVIRT(IESEvent, GetStringData)
         HRESULT ( STDMETHODCALLTYPE *GetStringData )( 
             __RPC__in IESFileExpiryDateEvent * This,
             /* [annotation][retval][out] */ 
-            _Out_retval_  BSTR *pbstrData);
+            _Out_  BSTR *pbstrData);
         
         DECLSPEC_XFGVIRT(IESFileExpiryDateEvent, GetTunerId)
         HRESULT ( STDMETHODCALLTYPE *GetTunerId )( 

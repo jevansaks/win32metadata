@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 // Copyright (C) Microsoft Corporation. All rights reserved.
 #ifndef _DWMAPI_H_
 #define _DWMAPI_H_
@@ -432,7 +433,7 @@ DwmGetCompositionTimingInfo(
 DWMAPI
 DwmGetWindowAttribute(
     HWND hwnd,
-    DWORD dwAttribute,
+    _Win32_AssociatedEnum_(DWMWINDOWATTRIBUTE) DWORD dwAttribute,
     _Out_writes_bytes_(cbAttribute) PVOID pvAttribute,
     DWORD cbAttribute
     );
@@ -477,7 +478,7 @@ DwmSetPresentParameters(
 DWMAPI
 DwmSetWindowAttribute(
     HWND hwnd,
-    DWORD dwAttribute,
+    _Win32_AssociatedEnum_(DWMWINDOWATTRIBUTE) DWORD dwAttribute,
     _In_reads_bytes_(cbAttribute) LPCVOID pvAttribute,
     DWORD cbAttribute
     );

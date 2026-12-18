@@ -138,7 +138,7 @@ typedef const EVENT_DESCRIPTOR *PCEVENT_DESCRIPTOR;
 
 #endif
 #pragma warning(push)
-#pragma warning (disable:4201) 
+#pragma warning(disable: 4201)
 #ifndef EVENT_HEADER_DEF
 #define EVENT_HEADER_DEF
 typedef struct _EVENT_HEADER

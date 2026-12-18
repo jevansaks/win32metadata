@@ -185,6 +185,7 @@ extern "C"{
 /* interface __MIDL_itf_bits3_0_0000_0000 */
 /* [local] */ 
 
+#include <win32metadata_annotations.h>
 #include <winapifamily.h>
 #pragma region Desktop Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
@@ -368,7 +369,7 @@ EXTERN_C const IID IID_IEnumBitsPeerCacheRecords;
             _In_  ULONG celt,
             /* [length_is][size_is][out] */ __RPC__out_ecount_part(celt, pceltFetched ? *pceltFetched : celt) IBitsPeerCacheRecord **rgelt,
             /* [annotation][unique][out][in] */ 
-            _Inout_  ULONG *pceltFetched) = 0;
+            _Inout_opt_  ULONG *pceltFetched) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Skip( 
             /* [annotation][in] */ 
@@ -416,7 +417,7 @@ EXTERN_C const IID IID_IEnumBitsPeerCacheRecords;
             _In_  ULONG celt,
             /* [length_is][size_is][out] */ __RPC__out_ecount_part(celt, pceltFetched ? *pceltFetched : celt) IBitsPeerCacheRecord **rgelt,
             /* [annotation][unique][out][in] */ 
-            _Inout_  ULONG *pceltFetched);
+            _Inout_opt_  ULONG *pceltFetched);
         
         DECLSPEC_XFGVIRT(IEnumBitsPeerCacheRecords, Skip)
         HRESULT ( STDMETHODCALLTYPE *Skip )( 
@@ -616,7 +617,7 @@ EXTERN_C const IID IID_IEnumBitsPeers;
             _In_  ULONG celt,
             /* [length_is][size_is][out] */ __RPC__out_ecount_part(celt, pceltFetched ? *pceltFetched : celt) IBitsPeer **rgelt,
             /* [annotation][unique][out][in] */ 
-            _Inout_  ULONG *pceltFetched) = 0;
+            _Inout_opt_  ULONG *pceltFetched) = 0;
         
         virtual HRESULT STDMETHODCALLTYPE Skip( 
             /* [annotation][in] */ 
@@ -664,7 +665,7 @@ EXTERN_C const IID IID_IEnumBitsPeers;
             _In_  ULONG celt,
             /* [length_is][size_is][out] */ __RPC__out_ecount_part(celt, pceltFetched ? *pceltFetched : celt) IBitsPeer **rgelt,
             /* [annotation][unique][out][in] */ 
-            _Inout_  ULONG *pceltFetched);
+            _Inout_opt_  ULONG *pceltFetched);
         
         DECLSPEC_XFGVIRT(IEnumBitsPeers, Skip)
         HRESULT ( STDMETHODCALLTYPE *Skip )( 
@@ -971,6 +972,15 @@ EXTERN_C const IID IID_IBitsPeerCacheAdministration;
 
 #endif 	/* __IBitsPeerCacheAdministration_INTERFACE_DEFINED__ */
 
+
+/* interface __MIDL_itf_bits3_0_0000_0005 */
+/* [local] */ 
+
+_WIN32META_ANNOTATE_METHOD_(IBitsPeerCacheAdministration::SetMaximumContentAge, _Win32_PreserveResult_);
+
+
+extern RPC_IF_HANDLE __MIDL_itf_bits3_0_0000_0005_v0_0_c_ifspec;
+extern RPC_IF_HANDLE __MIDL_itf_bits3_0_0000_0005_v0_0_s_ifspec;
 
 #ifndef __IBackgroundCopyJob4_INTERFACE_DEFINED__
 #define __IBackgroundCopyJob4_INTERFACE_DEFINED__

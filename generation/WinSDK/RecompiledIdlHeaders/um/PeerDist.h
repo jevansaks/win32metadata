@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*++
 
 Copyright (c) Microsoft Corporation.  All rights reserved.
@@ -114,6 +115,7 @@ DWORD WINAPI PeerDistRegisterForStatusChangeNotification(
         _In_     LPOVERLAPPED lpOverlapped,
         _Out_    PEERDIST_STATUS * pPeerDistStatus
         );
+_Win32_SetLastError_
 
 DWORD WINAPI PeerDistUnregisterForStatusChangeNotification(
     _In_ PEERDIST_INSTANCE_HANDLE hPeerDist
@@ -178,6 +180,7 @@ DWORD WINAPI PeerDistServerCloseContentInformation(
         _In_ PEERDIST_INSTANCE_HANDLE  hPeerDist,
         _In_ PEERDIST_CONTENTINFO_HANDLE hContentInfo
         );
+_Win32_SetLastError_
 
 DWORD WINAPI PeerDistServerCancelAsyncOperation(
         _In_ PEERDIST_INSTANCE_HANDLE hPeerDist,
@@ -246,6 +249,7 @@ DWORD WINAPI PeerDistClientFlushContent(
         _In_opt_ ULONG_PTR ulCompletionKey,
         _In_ LPOVERLAPPED lpOverlapped
         );
+_Win32_SetLastError_
 
 DWORD WINAPI PeerDistClientCancelAsyncOperation(
         _In_ PEERDIST_INSTANCE_HANDLE hPeerDist,
@@ -263,11 +267,12 @@ DWORD WINAPI PeerDistClientCancelAsyncOperation(
 #define PEERDIST_RETRIEVAL_OPTIONS_CONTENTINFO_VERSION_1 1L
 #define PEERDIST_RETRIEVAL_OPTIONS_CONTENTINFO_VERSION_2 2L
 
+_Win32_Enum_(PEERDIST_RETRIEVAL_OPTIONS_CONTENTINFO_VERSION_VALUE, unsigned int, PEERDIST_RETRIEVAL_OPTIONS_CONTENTINFO_VERSION_1, PEERDIST_RETRIEVAL_OPTIONS_CONTENTINFO_VERSION_2, PEERDIST_RETRIEVAL_OPTIONS_CONTENTINFO_VERSION);
 typedef struct peerdist_retrieval_options_tag 
 {
     DWORD cbSize;
-    DWORD dwContentInfoMinVersion;
-    DWORD dwContentInfoMaxVersion;
+    _Win32_AssociatedEnum_(PEERDIST_RETRIEVAL_OPTIONS_CONTENTINFO_VERSION_VALUE) DWORD dwContentInfoMinVersion;
+    _Win32_AssociatedEnum_(PEERDIST_RETRIEVAL_OPTIONS_CONTENTINFO_VERSION_VALUE) DWORD dwContentInfoMaxVersion;
     DWORD dwReserved;
 } PEERDIST_RETRIEVAL_OPTIONS, *PPEERDIST_RETRIEVAL_OPTIONS;
 typedef const PEERDIST_RETRIEVAL_OPTIONS * PCPEERDIST_RETRIEVAL_OPTIONS;
@@ -276,8 +281,8 @@ typedef struct peerdist_status_info_tag
 {
     DWORD cbSize;
     PEERDIST_STATUS status;
-    DWORD dwMinVer;
-    DWORD dwMaxVer;
+    _Win32_AssociatedEnum_(PEERDIST_RETRIEVAL_OPTIONS_CONTENTINFO_VERSION_VALUE) DWORD dwMinVer;
+    _Win32_AssociatedEnum_(PEERDIST_RETRIEVAL_OPTIONS_CONTENTINFO_VERSION_VALUE) DWORD dwMaxVer;
 } PEERDIST_STATUS_INFO, *PPEERDIST_STATUS_INFO;
 typedef const PEERDIST_STATUS_INFO * PCPEERDIST_STATUS_INFO;
 

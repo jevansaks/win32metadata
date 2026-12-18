@@ -1,0 +1,152 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/combaseapi.h b/generation/WinSDK/RecompiledIdlHeaders/um/combaseapi.h
+index b23bc93c..67eef132 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/combaseapi.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/combaseapi.h
+@@ -16,6 +16,7 @@
+ 
+ #include <rpc.h>
+ #include <rpcndr.h>
++#include <win32metadata_annotations.h>
+ 
+ #if (NTDDI_VERSION >= NTDDI_VISTA && !defined(_WIN32_WINNT))
+ #define _WIN32_WINNT 0x0600
+@@ -433,11 +434,12 @@ CoGetCurrentProcess(
+ #pragma region Application or OneCore Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
+ 
++_Win32_PreserveResult_
+ _Check_return_
+ WINOLEAPI
+ CoInitializeEx(
+-    _In_opt_ LPVOID pvReserved,
+-    _In_ DWORD dwCoInit
++    _In_opt_ _Reserved_ LPVOID pvReserved,
++    _In_ _Win32_AssociatedEnum_(COINIT) DWORD dwCoInit
+     );
+ 
+ #endif // WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
+@@ -489,7 +491,7 @@ WINOLEAPI
+ CoGetDefaultContext(
+     _In_ APTTYPE aptType,
+     _In_ REFIID riid,
+-    _Outptr_ void** ppv
++    _COM_Outptr_ void** ppv
+     );
+ 
+ #endif // WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
+@@ -601,7 +603,7 @@ _Check_return_
+ WINOLEAPI
+ CoGetObjectContext(
+     _In_ REFIID riid,
+-    _Outptr_ LPVOID  FAR * ppv
++    _COM_Outptr_ LPVOID  FAR * ppv
+     );
+ 
+ #endif // WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
+@@ -616,10 +618,10 @@ _Check_return_
+ WINOLEAPI
+ CoGetClassObject(
+     _In_ REFCLSID rclsid,
+-    _In_ DWORD dwClsContext,
++    _In_ _Win32_AssociatedEnum_(CLSCTX) DWORD dwClsContext,
+     _In_opt_ LPVOID pvReserved,
+     _In_ REFIID riid,
+-    _Outptr_ LPVOID  FAR * ppv
++    _COM_Outptr_ LPVOID  FAR * ppv
+     );
+ 
+ #endif // WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
+@@ -634,7 +636,7 @@ CoRegisterClassObject(
+     _In_ REFCLSID rclsid,
+     _In_ LPUNKNOWN pUnk,
+     _In_ DWORD dwClsContext,
+-    _In_ DWORD flags,
++    _In_ _Win32_AssociatedEnum_(REGCLS) DWORD flags,
+     _Out_ LPDWORD lpdwRegister
+     );
+ 
+@@ -925,12 +927,12 @@ CoInitializeSecurity(
+     _In_opt_ PSECURITY_DESCRIPTOR pSecDesc,
+     _In_ LONG cAuthSvc,
+     _In_reads_opt_(cAuthSvc) SOLE_AUTHENTICATION_SERVICE* asAuthSvc,
+-    _In_opt_ void* pReserved1,
++    _In_opt_ _Reserved_ void* pReserved1,
+     _In_ DWORD dwAuthnLevel,
+     _In_ DWORD dwImpLevel,
+     _In_opt_ void* pAuthList,
+-    _In_ DWORD dwCapabilities,
+-    _In_opt_ void* pReserved3
++    _In_ _Win32_AssociatedEnum_(EOLE_AUTHENTICATION_CAPABILITIES) DWORD dwCapabilities,
++    _In_opt_ _Reserved_ void* pReserved3
+     );
+ 
+ #endif // WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
+@@ -943,7 +945,7 @@ _Check_return_
+ WINOLEAPI
+ CoGetCallContext(
+     _In_ REFIID riid,
+-    _Outptr_ void** ppInterface
++    _COM_Outptr_ void** ppInterface
+     );
+ 
+ _Check_return_
+@@ -969,7 +971,7 @@ CoSetProxyBlanket(
+     _In_ DWORD dwAuthnLevel,
+     _In_ DWORD dwImpLevel,
+     _In_opt_ RPC_AUTH_IDENTITY_HANDLE pAuthInfo,
+-    _In_ DWORD dwCapabilities
++    _In_ _Win32_AssociatedEnum_(EOLE_AUTHENTICATION_CAPABILITIES) DWORD dwCapabilities
+     );
+ 
+ _Check_return_
+@@ -1114,7 +1116,7 @@ WINOLEAPI
+ CoGetCancelObject(
+     _In_ DWORD dwThreadId,
+     _In_ REFIID iid,
+-    _Outptr_ void** ppUnk
++    _COM_Outptr_ void** ppUnk
+     );
+ 
+ _Check_return_
+@@ -1139,13 +1141,13 @@ CoTestCancel(
+ _Check_return_
+ WINOLEAPI
+ CoEnableCallCancellation(
+-    _In_opt_ LPVOID pReserved
++    _In_opt_ _Reserved_ LPVOID pReserved
+     );
+ 
+ _Check_return_
+ WINOLEAPI
+ CoDisableCallCancellation(
+-    _In_opt_ LPVOID pReserved
++    _In_opt_ _Reserved_ LPVOID pReserved
+     );
+ 
+ #endif // WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
+@@ -1323,6 +1325,7 @@ CoWaitForMultipleObjects(
+ #pragma region Desktop or OneCore Family
+ #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
+ 
++_Win32_PreserveResult_
+ _Check_return_
+ WINOLEAPI
+ CoGetTreatAsClass(
+@@ -1384,7 +1387,7 @@ RoGetAgileReference(
+  * the same time.
+  */
+ 
+-typedef HRESULT (STDAPICALLTYPE * LPFNGETCLASSOBJECT) (REFCLSID, REFIID, LPVOID *);
++typedef HRESULT (STDAPICALLTYPE * LPFNGETCLASSOBJECT) (REFCLSID, REFIID, _COM_Outptr_ LPVOID *);
+ typedef HRESULT (STDAPICALLTYPE * LPFNCANUNLOADNOW)(void);
+ 
+ _Check_return_
+@@ -1458,4 +1461,7 @@ CoRevokeDeviceCatalog(
+ #include <poppack.h>
+ #endif // RC_INVOKED
+ 
++_Win32_Enum_(RPC_C_AUTHN_LEVEL, unsigned long, RPC_C_AUTHN_LEVEL_DEFAULT, RPC_C_AUTHN_LEVEL_NONE, RPC_C_AUTHN_LEVEL_CONNECT, RPC_C_AUTHN_LEVEL_CALL, RPC_C_AUTHN_LEVEL_PKT, RPC_C_AUTHN_LEVEL_PKT_INTEGRITY, RPC_C_AUTHN_LEVEL_PKT_PRIVACY);
++_Win32_Enum_(RPC_C_IMP_LEVEL, unsigned long, RPC_C_IMP_LEVEL_DEFAULT, RPC_C_IMP_LEVEL_ANONYMOUS, RPC_C_IMP_LEVEL_IDENTIFY, RPC_C_IMP_LEVEL_IMPERSONATE, RPC_C_IMP_LEVEL_DELEGATE);
++
+ #endif     // __COMBASEAPI_H__

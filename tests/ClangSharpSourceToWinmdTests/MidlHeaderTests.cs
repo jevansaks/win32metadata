@@ -81,10 +81,20 @@ struct IAMTunerNotification {};
                         Match declaration = Regex.Match(definition, @"virtual HRESULT STDMETHODCALLTYPE " + method + @"\s*\([^;]+;");
                         Assert.IsTrue(declaration.Success, group.Key.Owner + "::" + method);
                         string native = declaration.Value;
-                        if (annotated)
+                        foreach (var site in group.Where(c => c.Method == method))
                         {
-                            foreach (var site in group.Where(c => c.Method == method))
-                                native = Regex.Replace(native, @"\b\w+\s+\*?" + site.Parameter + @"\b", site.Sal + " $&");
+                            string parameter = @"\b\w+\s+\*?" + site.Parameter + @"\b";
+                            // strmif.idl still uses /sal; only simulate /sal_local for that owner.
+                            if (site.Header == "strmif.h")
+                            {
+                                if (annotated) native = Regex.Replace(native, parameter, site.Sal + " $&");
+                            }
+                            else
+                            {
+                                string sal = Regex.Escape(site.Sal) + @"\s+(?=" + parameter + ")";
+                                StringAssert.Matches(native, new Regex(sal), site.Parameter);
+                                if (!annotated) native = Regex.Replace(native, sal, "");
+                            }
                         }
                         declarations += native + "\n";
                     }

@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /*++
 Copyright (c) Microsoft Corporation.  All rights reserved.
 
@@ -198,6 +199,12 @@ WINAPI
     IN PVOID  Buffer,
     IN ULONG  BufferSize
 );
+#if defined(WIN32METADATA) && defined(__clang__)
+ULONG WINAPI
+PerfStopProvider(
+    _In_ HANDLE ProviderHandle
+    );
+#endif
 
 // Usually PerfSetCounterSetInfo() calls is automatically generated PerfAutoStartUp() function (generated
 // by schema generation/parsing tool) to inform PERFLIB the layout of specific counterset.
@@ -206,7 +213,7 @@ ULONG WINAPI
 PerfStartProvider(
     _In_     LPGUID          ProviderGuid,
     _In_opt_ PERFLIBREQUEST  ControlCallback,
-    _Out_    HANDLE        * phProvider
+    _Out_    _Win32_RAIIFree_(PerfStopProvider) HANDLE        * phProvider
 );
 
 // Start PERFLIB V2 provider with customized memory allocation/free routines.
@@ -227,7 +234,7 @@ ULONG WINAPI
 PerfStartProviderEx(
     _In_ LPGUID ProviderGuid,
     _In_opt_ PPERF_PROVIDER_CONTEXT ProviderContext,
-    _Out_ PHANDLE Provider
+    _Out_ _Win32_RAIIFree_(PerfStopProvider) PHANDLE Provider
     );
 
 ULONG WINAPI
@@ -248,6 +255,7 @@ PerfSetCounterSetInfo(
     _Inout_updates_bytes_(TemplateSize) PPERF_COUNTERSET_INFO Template,
     _In_ ULONG TemplateSize
     );
+_Win32_SetLastError_
 
 PPERF_COUNTERSET_INSTANCE WINAPI
 PerfCreateInstance(
@@ -262,6 +270,7 @@ PerfDeleteInstance(
     _In_ HANDLE Provider,
     _In_ PPERF_COUNTERSET_INSTANCE InstanceBlock
     );
+_Win32_SetLastError_
 
 PPERF_COUNTERSET_INSTANCE WINAPI
 PerfQueryInstance(
@@ -806,12 +815,20 @@ phQuery:
 Receives the query handle. The handle should be closed with
 PerfCloseQueryHandle when it is no longer needed.
 */
+#if defined(WIN32METADATA) && defined(__clang__)
+_Success_(return == ERROR_SUCCESS)
+ULONG
+WINAPI
+PerfCloseQueryHandle(
+    _In_ HANDLE hQuery
+    );
+#endif
 _Success_(return == ERROR_SUCCESS)
 ULONG
 WINAPI
 PerfOpenQueryHandle(
     _In_opt_z_ LPCWSTR szMachine,
-    _Out_ HANDLE * phQuery
+    _Out_ _Win32_RAIIFree_(PerfCloseQueryHandle) HANDLE * phQuery
     );
 
 /*
@@ -1016,3 +1033,9 @@ PerfDeleteCounters(
 #pragma endregion
 
 #endif /* _PERFLIB_H_ */
+
+#ifndef _WIN32METADATA_PERFLIB_SECURITY_SYSTEM_91_GROUPS_
+#define _WIN32METADATA_PERFLIB_SECURITY_SYSTEM_91_GROUPS_
+_Win32_Enum_(PERF_COUNTER_AGGREGATE_FUNC, unsigned int, PERF_AGGREGATE_UNDEFINED, PERF_AGGREGATE_TOTAL, PERF_AGGREGATE_AVG, PERF_AGGREGATE_MIN, PERF_AGGREGATE_MAX);
+_Win32_AnnotateField_(PERF_COUNTER_REG_INFO::AggregateFunc, _Win32_AssociatedEnum_(PERF_COUNTER_AGGREGATE_FUNC));
+#endif

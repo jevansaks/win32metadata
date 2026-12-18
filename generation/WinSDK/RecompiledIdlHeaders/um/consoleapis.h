@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 #include <windows.h>
 
 #ifdef __cplusplus
@@ -51,6 +52,7 @@ typedef struct _CONSOLE_CARET_INFO
     IN RECT rc;
 } CONSOLE_CARET_INFO, *PCONSOLE_CARET_INFO;
 
+_Win32_ImportLibrary_("USER32.dll")
 NTSTATUS ConsoleControl(
   _In_ CONSOLECONTROL Command,
   _In_reads_bytes_(ConsoleInformationLength) PVOID ConsoleInformation,

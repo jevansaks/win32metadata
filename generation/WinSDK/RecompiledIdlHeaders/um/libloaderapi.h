@@ -1,3 +1,4 @@
+#include <win32metadata_annotations.h>
 /********************************************************************************
 *                                                                               *
 * libloaderapi.h -- ApiSet Contract for api-ms-win-core-libraryloader-l1        *
@@ -126,6 +127,7 @@ typedef ENUMRESLANGPROCA ENUMRESLANGPROC;
 
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL
@@ -150,6 +152,7 @@ FindResourceExW(
 #endif
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_WIN7)
+_Win32_SetLastError_
 
 WINBASEAPI
 int
@@ -164,6 +167,7 @@ FindStringOrdinal(
     );
 
 #endif // (_WIN32_WINNT >= _WIN32_WINNT_WIN7)
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL
@@ -199,6 +203,7 @@ FreeResource(
 
 #pragma region Application Family or OneCore Family or Games Family
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM | WINAPI_PARTITION_GAMES)
+_Win32_SetLastError_
 
 WINBASEAPI
 _Success_(return != 0)
@@ -210,6 +215,7 @@ GetModuleFileNameA(
     _Out_writes_to_(nSize,((return < nSize) ? (return + 1) : nSize)) LPSTR lpFilename,
     _In_ DWORD nSize
     );
+_Win32_SetLastError_
 
 WINBASEAPI
 _Success_(return != 0)
@@ -227,6 +233,7 @@ GetModuleFileNameW(
 #else
 #define GetModuleFileName  GetModuleFileNameA
 #endif // !UNICODE
+_Win32_SetLastError_
 
 WINBASEAPI
 _When_(lpModuleName == NULL,_Ret_notnull_)
@@ -236,6 +243,7 @@ WINAPI
 GetModuleHandleA(
     _In_opt_ LPCSTR lpModuleName
     );
+_Win32_SetLastError_
 
 WINBASEAPI
 _When_(lpModuleName == NULL,_Ret_notnull_)
@@ -279,6 +287,7 @@ PGET_MODULE_HANDLE_EXW)(
 #else
 #define PGET_MODULE_HANDLE_EX  PGET_MODULE_HANDLE_EXA
 #endif // !UNICODE
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL
@@ -288,6 +297,7 @@ GetModuleHandleExA(
     _In_opt_ LPCSTR lpModuleName,
     _Out_ HMODULE* phModule
     );
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL
@@ -305,6 +315,7 @@ GetModuleHandleExW(
 #endif // !UNICODE
 
 #endif
+_Win32_SetLastError_
 
 WINBASEAPI
 FARPROC
@@ -331,6 +342,7 @@ typedef struct _REDIRECTION_DESCRIPTOR {
 } REDIRECTION_DESCRIPTOR, *PREDIRECTION_DESCRIPTOR;
 
 typedef const REDIRECTION_DESCRIPTOR *PCREDIRECTION_DESCRIPTOR;
+_Win32_SetLastError_
 
 WINBASEAPI
 _Ret_maybenull_
@@ -339,9 +351,10 @@ WINAPI
 LoadLibraryExA(
     _In_ LPCSTR lpLibFileName,
     _Reserved_ HANDLE hFile,
-    _In_ DWORD dwFlags
+    _Win32_AssociatedEnum_(LOAD_LIBRARY_FLAGS) _In_ DWORD dwFlags
     );
 
+_Win32_SetLastError_
 WINBASEAPI
 _Ret_maybenull_
 HMODULE
@@ -349,7 +362,7 @@ WINAPI
 LoadLibraryExW(
     _In_ LPCWSTR lpLibFileName,
     _Reserved_ HANDLE hFile,
-    _In_ DWORD dwFlags
+    _Win32_AssociatedEnum_(LOAD_LIBRARY_FLAGS) _In_ DWORD dwFlags
     );
 
 #ifdef UNICODE
@@ -394,6 +407,7 @@ LoadLibraryExW(
 #define LOAD_LIBRARY_OS_INTEGRITY_CONTINUITY   0x00008000
 
 #endif
+_Win32_SetLastError_
 
 WINBASEAPI
 _Ret_maybenull_
@@ -404,6 +418,7 @@ LoadResource(
     _In_ HRSRC hResInfo
     );
 
+_Win32_SetLastError_
 WINUSERAPI
 int
 WINAPI
@@ -414,6 +429,7 @@ LoadStringA(
     _In_ int cchBufferMax
     );
 
+_Win32_SetLastError_
 WINUSERAPI
 int
 WINAPI
@@ -436,6 +452,7 @@ WINAPI
 LockResource(
     _In_ HGLOBAL hResData
     );
+_Win32_SetLastError_
 
 WINBASEAPI
 DWORD
@@ -452,6 +469,7 @@ SizeofResource(
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
 
 typedef PVOID DLL_DIRECTORY_COOKIE, *PDLL_DIRECTORY_COOKIE;
+_Win32_SetLastError_
 
 WINBASEAPI
 DLL_DIRECTORY_COOKIE
@@ -459,6 +477,7 @@ WINAPI
 AddDllDirectory(
     _In_ PCWSTR NewDirectory
     );
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL
@@ -466,12 +485,13 @@ WINAPI
 RemoveDllDirectory(
     _In_ DLL_DIRECTORY_COOKIE Cookie
     );
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL
 WINAPI
 SetDefaultDllDirectories(
-    _In_ DWORD DirectoryFlags
+    _Win32_AssociatedEnum_(LOAD_LIBRARY_FLAGS) _In_ DWORD DirectoryFlags
     );
 
 #endif // WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_SYSTEM)
@@ -481,6 +501,7 @@ SetDefaultDllDirectories(
 #if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP | WINAPI_PARTITION_SYSTEM)
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_VISTA)
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL
@@ -494,6 +515,7 @@ EnumResourceLanguagesExA(
     DWORD dwFlags,
     LANGID LangId
     );
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL
@@ -513,6 +535,7 @@ EnumResourceLanguagesExW(
 #else
 #define EnumResourceLanguagesEx  EnumResourceLanguagesExA
 #endif // !UNICODE
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL
@@ -525,6 +548,7 @@ EnumResourceNamesExA(
     DWORD dwFlags,
     LANGID LangId
     );
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL
@@ -543,6 +567,7 @@ EnumResourceNamesExW(
 #else
 #define EnumResourceNamesEx  EnumResourceNamesExA
 #endif // !UNICODE
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL
@@ -554,6 +579,7 @@ EnumResourceTypesExA(
     DWORD dwFlags,
     LANGID LangId
     );
+_Win32_SetLastError_
 
 WINBASEAPI
 BOOL
@@ -593,6 +619,7 @@ FindResourceW(
 #ifdef UNICODE
 #define FindResource  FindResourceW
 #endif
+_Win32_SetLastError_
 
 WINBASEAPI
 _Ret_maybenull_
@@ -601,6 +628,7 @@ WINAPI
 LoadLibraryA(
     _In_ LPCSTR lpLibFileName
     );
+_Win32_SetLastError_
 
 WINBASEAPI
 _Ret_maybenull_
@@ -632,6 +660,7 @@ EnumResourceNamesW(
     _In_ LONG_PTR lParam
     );
 
+_Win32_SetLastError_
 WINBASEAPI
 BOOL
 WINAPI
@@ -657,3 +686,8 @@ EnumResourceNamesA(
 
 #endif // _APISETLIBLOADER_
 
+
+#ifndef _WIN32METADATA_LIBLOADERAPI_MANUAL_28_GROUPS_
+#define _WIN32METADATA_LIBLOADERAPI_MANUAL_28_GROUPS_
+_Win32_FlagsEnum_(LOAD_LIBRARY_FLAGS, unsigned int, DONT_RESOLVE_DLL_REFERENCES, LOAD_LIBRARY_AS_DATAFILE, LOAD_WITH_ALTERED_SEARCH_PATH, LOAD_IGNORE_CODE_AUTHZ_LEVEL, LOAD_LIBRARY_AS_IMAGE_RESOURCE, LOAD_LIBRARY_AS_DATAFILE_EXCLUSIVE, LOAD_LIBRARY_REQUIRE_SIGNED_TARGET, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR, LOAD_LIBRARY_SEARCH_APPLICATION_DIR, LOAD_LIBRARY_SEARCH_USER_DIRS, LOAD_LIBRARY_SEARCH_SYSTEM32, LOAD_LIBRARY_SEARCH_DEFAULT_DIRS, LOAD_LIBRARY_SAFE_CURRENT_DIRS, LOAD_LIBRARY_SEARCH_SYSTEM32_NO_FORWARDER);
+#endif

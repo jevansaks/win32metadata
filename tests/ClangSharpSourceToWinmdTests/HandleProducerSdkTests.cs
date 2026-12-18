@@ -23,12 +23,11 @@ namespace ClangSharpSourceToWinmdTests
             const string dependencies = "#define WINAPI __stdcall\ntypedef void* HANDLE, *PVOID;\n" +
                 "typedef HANDLE* PHANDLE;\ntypedef unsigned long DWORD, *PDWORD;\n";
             string header = File.ReadAllText(Sdk("RecompiledIdlHeaders/um/wlanapi.h"));
-            string producer = Regex.Match(header, @"DWORD WINAPI\s+WlanOpenHandle\([^;]+;").Value;
+            string annotated = Regex.Match(header, @"DWORD WINAPI\s+WlanOpenHandle\([^;]+;").Value;
             string cleanup = Regex.Match(header, @"DWORD WINAPI\s+WlanCloseHandle\([^;]+;").Value;
             StringAssert.Contains(cleanup, "_Reserved_ PVOID pReserved");
-            StringAssert.Contains(producer, "_Out_ PHANDLE phClientHandle");
-            string annotated = producer.Replace("_Out_ PHANDLE phClientHandle",
-                "_Out_ _Win32_RAIIFree_(WlanCloseHandle) PHANDLE phClientHandle", StringComparison.Ordinal);
+            StringAssert.Contains(annotated, "_Out_ _Win32_RAIIFree_(WlanCloseHandle) PHANDLE phClientHandle");
+            string producer = annotated.Replace("_Win32_RAIIFree_(WlanCloseHandle) ", "", StringComparison.Ordinal);
             using var fixture = new LastErrorHeaderTests.Fixture();
             var result = fixture.Scrape(dependencies + cleanup + producer, target, sal: true);
             Assert.AreEqual(0, result.ExitCode, result.Output);
@@ -128,6 +127,7 @@ namespace ClangSharpSourceToWinmdTests
 typedef char PointerWidth[(sizeof(HANDLE) == " + pointerSize + @") ? 1 : -1];
 typedef char LocalWidth[(sizeof(HLOCAL) == sizeof(void*)) ? 1 : -1];
 typedef char OutputWidth[(sizeof(*((LPHANDLE)0)) == sizeof(void*)) ? 1 : -1];
+BOOL (WINAPI *openPrinterA)(LPSTR, void**, LPPRINTER_DEFAULTSA) = &OpenPrinterA;
 BOOL (WINAPI *openPrinter)(LPWSTR, void**, LPPRINTER_DEFAULTSW) = &OpenPrinterW;
 BOOL (WINAPI *closePrinter)(void*) = &ClosePrinter;
 void* (WINAPI *getHeap)(void) = &GetProcessHeap;

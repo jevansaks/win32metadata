@@ -826,7 +826,7 @@ extern "C"{
 #define _CLUSTER_API_TYPES_
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4668) 
+#pragma warning(disable: 4668)
 #pragma once
 #pragma region Input Buffer SAL 1 compatibility macros
 #pragma endregion Input Buffer SAL 1 compatibility macros
@@ -835,10 +835,10 @@ extern "C"{
 #pragma warning(pop)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(push)
-#pragma warning(disable:4001) 
+#pragma warning(disable: 4001)
 #pragma once
 #pragma warning(pop)
 #pragma warning(pop)

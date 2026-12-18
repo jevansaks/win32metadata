@@ -1,0 +1,34 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/netfw.idl b/generation/WinSDK/RecompiledIdlHeaders/um/netfw.idl
+index 420edde1..3dd69ef8 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/netfw.idl
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/netfw.idl
+@@ -1,3 +1,4 @@
++cpp_quote("#include <win32metadata_annotations.h>")
+ ///////////////////////////////////////////////////////////////////////////////
+ //
+ // Copyright (c) Microsoft Corporation.
+@@ -115,6 +116,7 @@ cpp_quote("WINAPI")
+ cpp_quote("NetworkIsolationUnregisterForAppContainerChanges(")
+ cpp_quote("    _In_ HANDLE registrationObject ")
+ cpp_quote("    );")
++cpp_quote("_Win32_ImportLibrary_(\"Firewallapi.dll\")")
+ cpp_quote("HRESULT")
+ cpp_quote("WINAPI")
+ cpp_quote("NetworkIsolationEnumerateAppContainerRules(")
+@@ -176,6 +178,7 @@ cpp_quote("    );")
+ 
+ cpp_quote("#define NETISO_GEID_FOR_WDAG 0x01")
+ cpp_quote("#define NETISO_GEID_FOR_NEUTRAL_AWARE 0x02")
++cpp_quote("_Win32_ImportLibrary_(\"Firewallapi.dll\")")
+ cpp_quote("DWORD")
+ cpp_quote("WINAPI")
+ cpp_quote("NetworkIsolationGetEnterpriseIdAsync(")
+@@ -185,6 +188,7 @@ cpp_quote("    _In_opt_ void *  context,")
+ cpp_quote("    _In_   PNETISO_EDP_ID_CALLBACK_FN callback,")
+ cpp_quote("    _Out_  HANDLE *hOperation ")
+ cpp_quote("    );")
++cpp_quote("_Win32_ImportLibrary_(\"Firewallapi.dll\")")
+ cpp_quote("DWORD")
+ cpp_quote("WINAPI")
+ cpp_quote("NetworkIsolationGetEnterpriseIdClose(")

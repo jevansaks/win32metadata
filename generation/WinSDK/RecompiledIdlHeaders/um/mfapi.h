@@ -554,7 +554,7 @@ STDAPI MFCreateDXGICrossAdapterBuffer(
 
 STDAPI MFCreateVideoSampleAllocatorEx(
     _In_   REFIID riid,
-    _Outptr_  void** ppSampleAllocator
+    _COM_Outptr_  void** ppSampleAllocator
     );
 
 STDAPI
@@ -1834,7 +1834,7 @@ typedef struct tagHistogramDataHeader
 
 STDAPI
 MFCreateAttributes(
-    _Out_   IMFAttributes** ppMFAttributes,
+    _COM_Outptr_   IMFAttributes** ppMFAttributes,
     _In_    UINT32          cInitialSize
     );
 
@@ -2013,7 +2013,11 @@ MFTEnum(
 
 #if (WINVER >= _WIN32_WINNT_WIN7)
 
-enum _MFT_ENUM_FLAG
+enum
+#if defined(WIN32METADATA) && defined(__cplusplus) && defined(__clang__)
+[[clang::flag_enum]]
+#endif
+_MFT_ENUM_FLAG
 {
     MFT_ENUM_FLAG_SYNCMFT                         = 0x00000001, // Enumerates V1 MFTs. This is default.
     MFT_ENUM_FLAG_ASYNCMFT                        = 0x00000002, // Enumerates only software async MFTs also known as V2 MFTs
@@ -2171,7 +2175,7 @@ MFCreateMediaExtensionActivate(
     _In_        PCWSTR          szActivatableClassId,
     _In_opt_    IUnknown*       pConfiguration,
     _In_        REFIID          riid,
-    _Outptr_    LPVOID*         ppvObject
+    _COM_Outptr_    LPVOID*         ppvObject
     );
 
 #endif /* WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_APP | WINAPI_PARTITION_GAMES) */

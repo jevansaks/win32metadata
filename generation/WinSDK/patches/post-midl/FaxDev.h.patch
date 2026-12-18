@@ -1,0 +1,74 @@
+# SDK-Version: 10.0.28000.2705
+diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/FaxDev.h b/generation/WinSDK/RecompiledIdlHeaders/um/FaxDev.h
+index 8b686f40..c88b0a4e 100644
+--- a/generation/WinSDK/RecompiledIdlHeaders/um/FaxDev.h
++++ b/generation/WinSDK/RecompiledIdlHeaders/um/FaxDev.h
+@@ -1,3 +1,4 @@
++#include <win32metadata_annotations.h>
+ /*++
+ 
+ Copyright (c) Microsoft Corporation.  All rights reserved.
+@@ -115,6 +116,7 @@ typedef void
+     IN DWORD_PTR dwParam2,
+     IN DWORD_PTR dwParam3
+     );
++_Win32_SetLastError_
+ 
+ BOOL WINAPI
+ FaxDevInitialize(
+@@ -127,6 +129,7 @@ FaxDevInitialize(
+ HRESULT WINAPI FaxDevShutdown(
+     void
+ );
++_Win32_SetLastError_
+ 
+ BOOL WINAPI
+ FaxDevVirtualDeviceCreation(
+@@ -136,6 +139,7 @@ FaxDevVirtualDeviceCreation(
+     IN  HANDLE CompletionPort,
+     IN  ULONG_PTR CompletionKey
+     );
++_Win32_SetLastError_
+ 
+ BOOL WINAPI
+ FaxDevStartJob(
+@@ -145,6 +149,7 @@ FaxDevStartJob(
+     IN  HANDLE CompletionPortHandle,
+     IN  ULONG_PTR CompletionKey
+     );
++_Win32_SetLastError_
+ 
+ BOOL WINAPI
+ FaxDevEndJob(
+@@ -158,6 +163,7 @@ typedef BOOL
+     IN DWORD Reserved1,
+     IN DWORD Reserved2
+     );
++_Win32_SetLastError_
+ 
+ BOOL WINAPI
+ FaxDevSend(
+@@ -167,6 +173,7 @@ FaxDevSend(
+     );
+ 
+ #define FAXDEVRECEIVE_SIZE 4096
++_Win32_SetLastError_
+ 
+ BOOL WINAPI
+ FaxDevReceive(
+@@ -176,6 +183,7 @@ FaxDevReceive(
+     );
+ 
+ #define FAXDEVREPORTSTATUS_SIZE 4096
++_Win32_SetLastError_
+ 
+ BOOL WINAPI
+ FaxDevReportStatus(
+@@ -184,6 +192,7 @@ FaxDevReportStatus(
+     IN  DWORD FaxStatusSize,
+     OUT LPDWORD FaxStatusSizeRequired
+     );
++_Win32_SetLastError_
+ 
+ BOOL WINAPI
+ FaxDevAbortOperation(
