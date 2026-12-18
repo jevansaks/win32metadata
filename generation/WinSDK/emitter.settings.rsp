@@ -1203,6 +1203,9 @@ CreateStreamOnHGlobal::hGlobal=[Optional]
 D3D11CreateDevice::Software=[Optional]
 ShellExecuteA::return=[DoNotRelease]
 ShellExecuteW::return=[DoNotRelease]
+# Keep the SDK's mutable pointer types for native OpenPrinter function pointers.
+OpenPrinterA::pPrinterName=[Const]
+OpenPrinterW::pPrinterName=[Const]
 # Changes to make oledb.h functions consistent with old annotations
 IRowsetKeys::ListKeys::prgColumns=[-In][NativeArrayInfo(CountParamIndex=0)]
 IScopedOperations::Copy::pAuthenticate=[Optional]

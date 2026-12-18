@@ -1349,7 +1349,7 @@ _Win32_SetLastError_
 BOOL
 WINAPI
 OpenPrinterA(
-_In_opt_    LPCSTR             pPrinterName,
+_In_opt_    LPSTR             pPrinterName,
 _Out_ _Win32_RAIIFree_Handle_(ClosePrinter) LPHANDLE phPrinter,
 _In_opt_    LPPRINTER_DEFAULTSA pDefault
 );
@@ -1357,7 +1357,7 @@ _Win32_SetLastError_
 BOOL
 WINAPI
 OpenPrinterW(
-_In_opt_    LPCWSTR             pPrinterName,
+_In_opt_    LPWSTR             pPrinterName,
 _Out_ _Win32_RAIIFree_Handle_(ClosePrinter) LPHANDLE phPrinter,
 _In_opt_    LPPRINTER_DEFAULTSW pDefault
 );

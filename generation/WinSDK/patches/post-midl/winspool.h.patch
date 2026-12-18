@@ -1,6 +1,6 @@
 # SDK-Version: 10.0.28000.2705
 diff --git a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h b/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h
-index 25d49f69..5fe296b5 100644
+index 25d49f69..5112759c 100644
 --- a/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h
 +++ b/generation/WinSDK/RecompiledIdlHeaders/um/winspool.h
 @@ -19,6 +19,7 @@ Revision History:
@@ -70,9 +70,8 @@ index 25d49f69..5fe296b5 100644
  BOOL
  WINAPI
  OpenPrinterA(
--_In_opt_    LPSTR             pPrinterName,
+ _In_opt_    LPSTR             pPrinterName,
 -_Out_       LPHANDLE            phPrinter,
-+_In_opt_    LPCSTR             pPrinterName,
 +_Out_ _Win32_RAIIFree_Handle_(ClosePrinter) LPHANDLE phPrinter,
  _In_opt_    LPPRINTER_DEFAULTSA pDefault
  );
@@ -80,9 +79,8 @@ index 25d49f69..5fe296b5 100644
  BOOL
  WINAPI
  OpenPrinterW(
--_In_opt_    LPWSTR             pPrinterName,
+ _In_opt_    LPWSTR             pPrinterName,
 -_Out_       LPHANDLE            phPrinter,
-+_In_opt_    LPCWSTR             pPrinterName,
 +_Out_ _Win32_RAIIFree_Handle_(ClosePrinter) LPHANDLE phPrinter,
  _In_opt_    LPPRINTER_DEFAULTSW pDefault
  );

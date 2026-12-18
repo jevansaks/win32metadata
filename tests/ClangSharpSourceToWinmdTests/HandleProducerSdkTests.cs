@@ -127,6 +127,7 @@ namespace ClangSharpSourceToWinmdTests
 typedef char PointerWidth[(sizeof(HANDLE) == " + pointerSize + @") ? 1 : -1];
 typedef char LocalWidth[(sizeof(HLOCAL) == sizeof(void*)) ? 1 : -1];
 typedef char OutputWidth[(sizeof(*((LPHANDLE)0)) == sizeof(void*)) ? 1 : -1];
+BOOL (WINAPI *openPrinterA)(LPSTR, void**, LPPRINTER_DEFAULTSA) = &OpenPrinterA;
 BOOL (WINAPI *openPrinter)(LPWSTR, void**, LPPRINTER_DEFAULTSW) = &OpenPrinterW;
 BOOL (WINAPI *closePrinter)(void*) = &ClosePrinter;
 void* (WINAPI *getHeap)(void) = &GetProcessHeap;
